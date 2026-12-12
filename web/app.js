@@ -1989,7 +1989,9 @@ function updateTimer() {
   if (!state) return;
   if (state.phase === "lobby") {
     const n = state.players.filter((p) => p.online).length;
-    const lage = t(n < state.minPlayers ? "topp_vantar_vandrare" : "topp_vantar_redo");
+    // Ett kliv in-torn startar självt efter en stund (klivin.go).
+    const left = state.deadlineMs > 0 ? Math.ceil(Math.max(0, state.deadlineMs - (performance.now() - state.receivedAt)) / 1000) : 0;
+    const lage = left > 0 ? t("topp_borjar_om", { sek: left }) : t(n < state.minPlayers ? "topp_vantar_vandrare" : "topp_vantar_redo");
     el.textContent = t("topp_lobby", { lage, storlek: state.size });
     el.classList.remove("urgent");
     return;
@@ -2152,6 +2154,7 @@ const Intro = (() => {
     const btn = $("openTowers");
     const list = $("openList");
     const any = choosing && cloud !== "nej" && openTowers.length > 0;
+    $("introRow").hidden = !choosing || !ready || (cloud !== "ja" && cloud !== "tillbaka");
     btn.hidden = !any && !openShown;
     btn.textContent = t("intro_oppna", { antal: openTowers.length });
     btn.setAttribute("aria-expanded", String(openShown));
@@ -2186,6 +2189,19 @@ const Intro = (() => {
     openTowers = await window.Natet.molnet.oppna();
     renderOpen();
   }
+  // Kliv in: tornväktaren ger ett torn utan spelledare på sidans språk,
+  // och sidan går in i det som när man öppnar länken.
+  let walking = false;
+  $("walkIn").onclick = async () => {
+    if (walking) return;
+    walking = true;
+    try {
+      window.Natet.molnet.spela(await window.Natet.molnet.klivIn(UI.sprak));
+    } catch (e) {
+      walking = false;
+      $("choiceNote").textContent = t(e.message === "full" ? "intro_kliv_in_fullt" : "intro_kliv_in_fel");
+    }
+  };
   $("openTowers").onclick = () => {
     openShown = !openShown;
     renderOpen();
@@ -2334,6 +2350,7 @@ const Intro = (() => {
       b.classList.remove("waiting");
       b.classList.add("appear");
       $("enterTab").classList.remove("waiting");
+      renderOpen(); // Kliv in och Öppna torn kommer med knapparna
       $("gate").classList.add("glow");
       if (Intro.active()) b.focus();
     };

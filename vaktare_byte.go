@@ -47,7 +47,8 @@ type towerState struct {
 	Pid     int       `json:"pid"`
 	Version string    `json:"version"`
 	Start   time.Time `json:"start"`
-	Oppet   bool      `json:"oppet,omitempty"` // öppet torn (vaktare_oppna.go)
+	Oppet   bool      `json:"oppet,omitempty"`  // öppet torn (vaktare_oppna.go)
+	KlivIn  bool      `json:"klivin,omitempty"` // kliv in-torn (vaktare_klivin.go)
 }
 
 type vaktareState struct {
@@ -116,7 +117,7 @@ func (v *vaktare) writeState() (int, error) {
 		}
 		st.Torn = append(st.Torn, towerState{
 			Kod: t.code, Nyckel: t.playerKey, Vard: hex.EncodeToString(t.hostHash[:]),
-			Uttag: t.sock, Pid: t.pid, Version: t.version, Start: t.started, Oppet: t.open,
+			Uttag: t.sock, Pid: t.pid, Version: t.version, Start: t.started, Oppet: t.open, KlivIn: t.walkin,
 		})
 	}
 	v.mu.Unlock()
@@ -169,7 +170,9 @@ func (v *vaktare) adopt() (int, error) {
 	v.mu.Lock()
 	for _, t := range adopted {
 		v.towers[t.code] = t
-		v.byHost[t.hostHash] = t
+		if !t.walkin {
+			v.byHost[t.hostHash] = t
+		}
 	}
 	v.mu.Unlock()
 	for _, t := range adopted {
@@ -195,7 +198,7 @@ func (v *vaktare) adoptOne(ts towerState) *tower {
 	}
 	t := &tower{
 		code: ts.Kod, playerKey: ts.Nyckel, sock: ts.Uttag, version: ts.Version,
-		started: ts.Start, pid: ts.Pid, done: make(chan struct{}), open: ts.Oppet,
+		started: ts.Start, pid: ts.Pid, done: make(chan struct{}), open: ts.Oppet, walkin: ts.KlivIn,
 		transport: socketTransport(ts.Uttag),
 	}
 	copy(t.hostHash[:], hash)

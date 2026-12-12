@@ -947,6 +947,9 @@
     "lobby": [
       "Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready and enough have come (at least {min})."
     ],
+    "lobby_kliv_in": [
+      "Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, and at the latest {sek} seconds after the first one came. The tower fills up with wanderers it steers itself."
+    ],
     "redo_andra": [
       "{namn} is ready."
     ],
@@ -1368,6 +1371,9 @@
     ],
     "nytt_torn": [
       "A new tower rises out of the mist. Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready and enough have come (at least {min})."
+    ],
+    "nytt_torn_kliv_in": [
+      "A new tower rises out of the mist. Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, and at the latest {sek} seconds after the first one came."
     ],
     "spela_igen": [
       "Press Enter to go into a new tower (on a touch screen: New tower)."

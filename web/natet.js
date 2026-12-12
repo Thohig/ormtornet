@@ -327,6 +327,24 @@ window.Natet = (() => {
           return [];
         }
       },
+      // klivIn ger ett kliv in-torn på språket, utan spelledare (docs/niva4.md).
+      // Ett fel kastas med tornväktarens kod.
+      async klivIn(sprak) {
+        let r;
+        try {
+          r = await window.fetch(server + "/kliv-in", {
+            method: "POST",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sprak }),
+          });
+        } catch {
+          throw new Error("svarar_inte");
+        }
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.kod || !d.nyckel) throw new Error(d.fel || "fel");
+        return d;
+      },
       // spela går in i ett torn som spelare, med länken.
       spela(t) {
         location.hash = "torn=" + encodeURIComponent(t.kod) + "&nyckel=" + encodeURIComponent(t.nyckel) + "&moln=1";

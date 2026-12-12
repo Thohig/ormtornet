@@ -558,3 +558,47 @@ func TestVaktareOpen(t *testing.T) {
 		t.Errorf("privat igen: %d", n)
 	}
 }
+
+// Kliv in ger ett kliv in-torn på sidans språk: samma torn så länge det
+// är i lobbyn med plats, annars ett nytt, inom gränserna.
+func TestVaktareWalkin(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{MaxWalkin: 1, WalkinPerMin: 3})
+	c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`})
+	if c != 200 || m["kod"] == nil || m["nyckel"] == nil {
+		t.Fatalf("kliv in: %d %v", c, m)
+	}
+	code := m["kod"].(string)
+	v.mu.Lock()
+	tw := v.towers[code]
+	v.mu.Unlock()
+	if tw == nil || !tw.walkin {
+		t.Fatal("inget kliv in-torn")
+	}
+	// Läget finns redan när svaret kommer, så nästa kliv in kommer hit.
+	v.mu.Lock()
+	var s towerStatus
+	json.Unmarshal(tw.status, &s)
+	v.mu.Unlock()
+	if s.Phase != phaseLobby || s.AI != walkinCrowd || s.Humans != 1 || s.Lang != "sv" {
+		t.Fatalf("läget: %+v", s)
+	}
+	if c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`}); c != 200 || m["kod"] != code {
+		t.Errorf("andra kliv in: %d %v", c, m)
+	}
+	// Ett annat språk behöver ett nytt torn, men bara ett kliv in-torn får finnas.
+	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"en"}`}); c != 503 {
+		t.Errorf("över gränsen: %d", c)
+	}
+	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`}); c != 429 {
+		t.Errorf("för många från samma adress: %d", c)
+	}
+	// Kliv in-tornet har ingen spelledare och står inte i listan.
+	if strings.Contains(fmt.Sprint(do2(t, srv, "/ormtornet/oppna")), code) {
+		t.Error("kliv in-tornet står i listan över öppna torn")
+	}
+}
+
+func do2(t *testing.T, srv *httptest.Server, path string) map[string]any {
+	_, m := do(t, srv, vReq{path: path})
+	return m
+}

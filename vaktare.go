@@ -79,6 +79,8 @@ type vaktareConfig struct {
 	Link          string        // sidan spelarna öppnar, t.ex. https://thohig.github.io/ormtornet/
 	MaxTowers     int           // torn samtidigt
 	NewPerIPHour  int           // nya torn per IP-adress och timme
+	MaxWalkin     int           // kliv in-torn samtidigt, av MaxTowers
+	WalkinPerMin  int           // kliv in per IP-adress och minut
 	ConnsPerIP    int           // WebSocket-förbindelser per IP-adress
 	ConnsPerTower int           // WebSocket-förbindelser per torn
 	BadPerIPMin   int           // okända koder och fel nycklar per IP-adress och minut
@@ -103,6 +105,7 @@ type tower struct {
 	transport *http.Transport
 	status    json.RawMessage // tornets läge, senast tornväktaren frågade (vaktare_utfall.go)
 	open      bool            // öppet torn: står i listan /ormtornet/oppna (vaktare_oppna.go)
+	walkin    bool            // kliv in-torn utan spelledare (vaktare_klivin.go)
 	conns     int
 	done      chan struct{}
 	stopping  bool
@@ -117,6 +120,8 @@ type vaktare struct {
 	opening   map[[32]byte]bool   // värdnycklar vars torn startar just nu
 	starting  int                 // torn som startar, räknas mot MaxTowers
 	newByIP   map[string][]time.Time
+	walkByIP  map[string][]time.Time // kliv in per IP-adress (vaktare_klivin.go)
+	walkStart int                    // kliv in-torn som startar
 	badByIP   map[string][]time.Time
 	connsIP   map[string]int
 	closedAt  map[string]time.Time // torn som har stängt, på kod
@@ -138,6 +143,8 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	}
 	def(&cfg.MaxTowers, 20)
 	def(&cfg.NewPerIPHour, 5)
+	def(&cfg.MaxWalkin, 8)
+	def(&cfg.WalkinPerMin, 10)
 	def(&cfg.ConnsPerIP, 20)
 	def(&cfg.ConnsPerTower, 30)
 	def(&cfg.BadPerIPMin, 20)
@@ -177,7 +184,7 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	}
 	v := &vaktare{
 		cfg: cfg, towers: map[string]*tower{}, byHost: map[[32]byte]*tower{},
-		opening: map[[32]byte]bool{}, newByIP: map[string][]time.Time{},
+		opening: map[[32]byte]bool{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{},
 		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, closedAt: map[string]time.Time{},
 		stopTick: make(chan struct{}), pollNow: make(chan struct{}, 1),
 	}
@@ -232,6 +239,8 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		v.setOpen(w, r)
 	case rest == "oppna" && r.Method == http.MethodGet:
 		v.openList(w, r)
+	case rest == "kliv-in" && r.Method == http.MethodPost:
+		v.walkIn(w, r)
 	default:
 		code, path, _ := strings.Cut(rest, "/")
 		v.forward(w, r, code, "/"+path)
@@ -408,7 +417,7 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	}
 	v.mu.Unlock()
 
-	t, err := v.start(code, hash, body)
+	t, err := v.start(code, hash, body, false)
 
 	v.mu.Lock()
 	v.starting--
@@ -429,12 +438,15 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 }
 
 // start startar tornet och väntar på raden redo.
-func (v *vaktare) start(code string, hash [32]byte, settings []byte) (*tower, error) {
+func (v *vaktare) start(code string, hash [32]byte, settings []byte, walkin bool) (*tower, error) {
 	t := &tower{
 		code: code, playerKey: randomKey(), hostHash: hash, started: time.Now(),
-		sock: filepath.Join(v.cfg.SocketDir, code+".sock"), done: make(chan struct{}),
+		sock: filepath.Join(v.cfg.SocketDir, code+".sock"), done: make(chan struct{}), walkin: walkin,
 	}
 	args := append([]string{"-moln", "-addr", "unix:" + t.sock}, v.cfg.TowerArgs...)
+	if walkin {
+		args = append(args, "-kliv-in")
+	}
 	cmd := v.cfg.Command(args)
 	env := cmd.Env
 	if env == nil {

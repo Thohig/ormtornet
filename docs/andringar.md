@@ -32,6 +32,13 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Nivå 4, steg 3: Kliv in
+
+- I molnet har introt knappen **Kliv in**, för den som bara vill vandra.
+  Man hamnar i ett torn utan spelledare, som fylls upp med AI-spelare till
+  fyra vandrare och startar när alla är redo, eller 30 sekunder efter att
+  den första kom (docs/niva4.md).
+
 ### Nivå 4, steg 2: öppna torn
 
 - I molnet kan spelledaren göra tornet **Öppet** under Bjud in på

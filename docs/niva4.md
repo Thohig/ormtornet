@@ -2,7 +2,7 @@
 
 Status: **förslag 2026-12-12, besluten tagna samma dag** (se
 [Beslut](#beslut)): alla förslag gäller. Stegen i den ordning de byggs står
-sist, och varje byggt steg får en anteckning där. Steg 1–2 är byggda.
+sist, och varje byggt steg får en anteckning där. Steg 1–3 är byggda.
 
 Nivå 3 (tornet i molnet, [server.md](server.md)) är byggd och utlagd, och
 allt här bygger på den: samma tornväktare, samma torn i molnläge, samma
@@ -261,6 +261,33 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
 3. **Kliv in.** Tornet utan spelledare, starten efter väntetiden, AI som
    fyller upp, `POST /ormtornet/kliv-in` och knappen i introt. Gränserna
    för kliv in-torn.
+
+   *Byggt 2026-12-12.* `klivin.go` (tornet), `vaktare_klivin.go`
+   (tornväktaren), knappen `walkIn` i `web/app.js`. Avvikelser och fynd:
+   - Tornväktaren startar kliv in-torn med flaggan `-kliv-in`, som inte
+     går att sätta utifrån, och inställningarna Normal, sidans språk och
+     frånvarande vandrare efter 2 rundor. Värdnyckeln är slumpad och känd
+     av ingen, så tornet har ingen spelledare.
+   - AI-spelare fyller upp till fyra vandrare och ger plats när människor
+     kommer. Väntetiden, 30 sekunder, börjar när den första människan
+     kommer in i lobbyn och stoppas om alla går. Översta raden visar
+     "vandringen börjar om 23 s", och lobbyns rad säger att vandringen
+     börjar senast efter 30 sekunder (`lobby_kliv_in`, `nytt_torn_kliv_in`).
+   - När alla människor har gått från slutskärmen går tornet tillbaka
+     till lobbyn och kan ta emot nya.
+   - `POST /ormtornet/kliv-in` med `{"sprak": "sv"}` väljer det kliv
+     in-torn på språket i lobbyn med plats som har väntat längst, men inte
+     ett som startar inom 5 sekunder (`start_om` i läget). Annars startar
+     ett nytt, högst 8 samtidigt, och högst 10 kliv in per adress och
+     minut. Kliv in-tornen står inte i listan över öppna torn, och följer
+     med över ett versionsbyte (`klivin` i `vaktare.json`).
+   - Fynd i provet: två kliv in direkt efter varandra fick två torn, eftersom
+     läget för det nya tornet inte var hämtat än. Tornväktaren frågar nu
+     det nya tornet direkt. Två kliv in under de två sekunder ett torn
+     startar kan fortfarande ge två torn.
+   - Provat i webbläsaren mot en lokal tornväktare: Kliv in i introt,
+     lobbyn med tre AI-spelare och nedräkningen, och att klassvalet
+     började av sig självt efter 30 sekunder. Webbläsarprovet kördes inte.
 4. **Repriserna sparas och delas.** `utfall.jsonl`, `repriser/`,
    `GET /ormtornet/repris/<id>`, `repris.html` och Dela reprisen, och
    städningen efter 30 dagar och 200 MB.

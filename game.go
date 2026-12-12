@@ -59,6 +59,7 @@ type Config struct {
 	Difficulty   string // id för ett förval i data/svarighet.json, tomt för standard
 	Lang         string // språket: "sv" eller "en" (se lang.go)
 	Seed         uint64 // frö för första vandringen, 0 för ett slumpat
+	Walkin       bool   // kliv in-torn utan spelledare (klivin.go)
 }
 
 type Dir int
@@ -439,7 +440,8 @@ type Game struct {
 	round     int
 	deadline  time.Time
 	timer     *time.Timer
-	chooseGen int // räknas upp vid varje klassval, så att en gammal tidsgräns inte startar något
+	walkin    *time.Timer // startar ett kliv in-torn efter väntetiden (klivin.go)
+	chooseGen int         // räknas upp vid varje klassval, så att en gammal tidsgräns inte startar något
 
 	deck      []string // ormkorten som är kvar
 	deckSleep int      // antal sovkort när leken byggdes
@@ -1037,6 +1039,9 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		st.NameParts = g.namePartsFor(me)
 		g.eventState(me, &st)
 	}
+	if g.phase == phaseLobby && g.walkin != nil {
+		st.DeadlineMs = max(0, time.Until(g.deadline).Milliseconds())
+	}
 	if g.phase == phaseChoose {
 		st.Offer = g.classCards(me)
 		st.DeadlineMs = max(0, time.Until(g.deadline).Milliseconds())
@@ -1351,8 +1356,13 @@ func (g *Game) Join(c *Client, rawName string) {
 			g.logTo(p, fill(pick(g.aiTexts(g.data.AI.Ansluter, g.data.AI.AnsluterDolt)), "namn", b.Name, "horn", g.data.Horn[b.Corner]), "info")
 		}
 	}
-	g.logTo(p, g.data.Text("lobby", "min", strconv.Itoa(g.cfg.MinPlayers)), "info")
+	if g.cfg.Walkin && g.phase == phaseLobby {
+		g.logTo(p, g.data.Text("lobby_kliv_in", "sek", strconv.Itoa(int(walkinWait.Seconds()))), "info")
+	} else {
+		g.logTo(p, g.data.Text("lobby", "min", strconv.Itoa(g.cfg.MinPlayers)), "info")
+	}
 	g.logOthers(p, g.hiddenText("ansluter", "namn", name, "horn", horn), "info")
+	g.walkinJoined()
 }
 
 func (g *Game) Leave(c *Client) {
@@ -1389,6 +1399,7 @@ func (g *Game) Leave(c *Client) {
 		g.players[p.Slot] = nil
 		g.fitTower(nil)
 		g.syncBots(true)
+		g.walkinArm()
 		g.startAfterLeave()
 	} else if g.allChosen() && !g.paused {
 		g.resolve()
@@ -1405,14 +1416,18 @@ const leaveWait = 10 * time.Second
 // kvar då är redo och ingen vandring har börjat.
 func (g *Game) startAfterLeave() {
 	if g.leaveWait <= 0 {
-		g.checkStart()
+		if !g.checkStart() {
+			g.walkinEmptyEnd()
+		}
 		return
 	}
 	time.AfterFunc(g.leaveWait, func() {
 		g.mu.Lock()
 		defer g.mu.Unlock()
 		if g.phase == phaseLobby || g.phase == phaseEnd {
-			g.checkStart()
+			if !g.checkStart() {
+				g.walkinEmptyEnd()
+			}
 		}
 	})
 }
@@ -1469,6 +1484,7 @@ func (g *Game) checkStart() bool {
 // begin går från lobbyn till klassvalet, eller direkt in i vandringen när
 // klasserna är avstängda.
 func (g *Game) begin() {
+	g.walkinStop()
 	// De som lämnade förra vandringen och inte kom tillbaka är inte med längre.
 	// Det görs här och inte när vandringen startar, så att den som tappar
 	// anslutningen under klassvalet får behålla sin plats.
@@ -1511,9 +1527,14 @@ func (g *Game) toLobby(why string) {
 	g.sun = g.sunMax
 	for _, p := range g.players {
 		if p != nil && p.client != nil {
-			g.logTo(p, g.data.Text("nytt_torn", "min", strconv.Itoa(g.cfg.MinPlayers)), "syn")
+			if g.cfg.Walkin {
+				g.logTo(p, g.data.Text("nytt_torn_kliv_in", "sek", strconv.Itoa(int(walkinWait.Seconds()))), "syn")
+			} else {
+				g.logTo(p, g.data.Text("nytt_torn", "min", strconv.Itoa(g.cfg.MinPlayers)), "syn")
+			}
 		}
 	}
+	g.walkinArm()
 	g.broadcastState()
 }
 

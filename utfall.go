@@ -6,7 +6,10 @@ package main
 // GET /moln/utfall, så att det tål ett versionsbyte. Inget här har
 // IP-adresser, nycklar eller fri text; namnen är de som tornet gav.
 
-import "time"
+import (
+	"math"
+	"time"
+)
 
 // maxOutcomes är hur många vandringar tornet håller innan tornväktaren har
 // hämtat dem. Fler än så tar bort de äldsta.
@@ -47,6 +50,7 @@ type towerStatus struct {
 	DiffName   string `json:"svarighet_namn"` // på tornets språk
 	Lang       string `json:"sprak"`
 	Round      int    `json:"runda"`
+	StartsIn   int    `json:"start_om,omitempty"` // sekunder tills ett kliv in-torn startar (klivin.go)
 }
 
 // noteOutcome skriver ner vandringen som just tog slut, när tornet körs i
@@ -97,6 +101,9 @@ func (g *Game) Status() towerStatus {
 	n, bots := g.vandrare(), g.botCount()
 	s := towerStatus{Phase: g.phase, Humans: n - bots, AI: bots, Free: max(0, maxPlayers-n),
 		Difficulty: g.cfg.Difficulty, Lang: g.base.Lang, Round: g.round}
+	if g.walkin != nil && g.phase == phaseLobby {
+		s.StartsIn = int(math.Ceil(time.Until(g.deadline).Seconds()))
+	}
 	if d := g.base.difficulty(g.cfg.Difficulty); d != nil {
 		s.DiffName = d.Namn
 	}
