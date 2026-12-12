@@ -120,7 +120,9 @@ lobbyn när antalet vandrare ändras. Resten gäller från nästa omgång. Under
 är inställningarna låsta. Om tornet är fullt när en människa ansluter i
 lobbyn kliver en AI-spelare åt sidan, och kommer tillbaka om platsen blir
 ledig igen. Knappen Starta nu börjar vandringen även om inte alla har
-tryckt Enter.
+tryckt Enter. I lobbyn och slutet kan spelledaren kasta ut en vandrare
+med Kasta ut. Hen kommer tillbaka till introt, eller salen på Pages, och
+kommer inte in i tornet igen förrän nästa vandring har börjat.
 
 Om en spelare lämnar mitt i en vandring tar en AI-spelare över vandraren
 efter två rundor (ändras under "Frånvarande vandrare", eller sätts till "står
@@ -170,8 +172,10 @@ kommer inte åt den.
    röst: vandringen börjar genast när alla är redo, och tio sekunder
    efter att fler än hälften är det, och de som inte var redo följer med.
    Översta raden visar till exempel "2 av 3 redo · vandringen börjar om
-   8 s". AI-spelarna har inga röster. Samma sak gäller Nytt torn i
-   slutet (docs/salen.md).
+   8 s". AI-spelarna har inga röster, och den som inte har gjort något
+   på två minuter räknas inte när majoriteten räknas, men behövs för att
+   vandringen ska börja genast. Samma sak gäller Nytt torn i slutet
+   (docs/salen.md, docs/missbruk.md).
 
 ### Vad en spelare ser
 

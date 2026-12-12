@@ -100,6 +100,7 @@ func main() {
 		// Servern har ingen data/ och sparar inga inställningar; de kommer
 		// från spelledarens webbläsare och sparas där.
 		isHost = cloudHost
+		addrOf = cloudAddr
 		// Efter ett versionsbyte är tornväktarens ände av stdout stängd.
 		// Utan det här skulle tornet dö av SIGPIPE nästa gång det skriver
 		// något, till exempel när det stänger.
@@ -216,7 +217,7 @@ func main() {
 		if err != nil {
 			return
 		}
-		game.serve(conn, isHost(r))
+		game.serve(conn, isHost(r), addrOf(r))
 	})
 
 	ln, err := listen(*addr)

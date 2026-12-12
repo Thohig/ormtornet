@@ -1384,6 +1384,12 @@
     "spela_igen": [
       "Press Enter to go into a new tower (on a touch screen: New tower)."
     ],
+    "utkastad": [
+      "The game master has thrown you out of the tower. You can come back once the next wandering has begun."
+    ],
+    "utkastad_andra": [
+      "The game master threw {namn} out."
+    ],
     "spel_pagar": [
       "The wandering has already begun. Wait until the sun has gone down."
     ],

@@ -334,15 +334,16 @@ type Player struct {
 	classID string  // vald klass, tom om ingen
 	items   []*Item // föremål i väskan
 
-	initiated    bool    // vandraren har viskat tornets hemlighet
-	guessLevel   int     // nivån då vandraren senast viskade
-	parts        [3]bool // delarna av ormens namn som vandraren har fått
-	partsFound   []int   // delarna i den ordning vandraren hittade dem
-	calmed       bool    // den invigde har lugnat ormen under vandringen
-	priestCalm   bool    // ormens präst har lugnat ormen en gång under vandringen
-	tookVisit    bool    // har tagit en näve sedan hen kom in i kammaren
-	breathAt     [2]int  // rummet där vandraren senast hörde andetagen genom väggen, x+1 och y+1
-	safeDraw     bool    // den invigdes nästa näve väcker inte ormen
+	lastDone     time.Time // senast människan gjorde något eller kom in (rosterna.go)
+	initiated    bool      // vandraren har viskat tornets hemlighet
+	guessLevel   int       // nivån då vandraren senast viskade
+	parts        [3]bool   // delarna av ormens namn som vandraren har fått
+	partsFound   []int     // delarna i den ordning vandraren hittade dem
+	calmed       bool      // den invigde har lugnat ormen under vandringen
+	priestCalm   bool      // ormens präst har lugnat ormen en gång under vandringen
+	tookVisit    bool      // har tagit en näve sedan hen kom in i kammaren
+	breathAt     [2]int    // rummet där vandraren senast hörde andetagen genom väggen, x+1 och y+1
+	safeDraw     bool      // den invigdes nästa näve väcker inte ormen
 	X, Y         int
 	client       *Client
 	Ready        bool
@@ -418,7 +419,8 @@ type Client struct {
 	send   chan []byte
 	player *Player
 	closed bool
-	local  bool // ansluten från datorn som kör tornet
+	local  bool   // ansluten från datorn som kör tornet
+	addr   string // vem som är ansluten, för utkastningen (addrOf i host.go); tom om det inte går att veta
 }
 
 type Game struct {
@@ -461,11 +463,13 @@ type Game struct {
 
 	usedClues map[string]bool // ledtrådar som redan har delats ut
 
-	lastActive time.Time // senast en människa var ansluten eller en sida syntes på tornets dator
-	lastReal   time.Time // senast någon gjorde något eller en sida syntes
-	lastDone   time.Time // senast en människa gjorde ett drag, var redo, valde klass eller viskade (activity.go)
-	donePhase  string    // fasen när lastDone senast räknades; en ny fas börjar om räkningen
-	closeAt    time.Time // när tornet stänger om ingen kommer, satt under sista minuten
+	lastActive time.Time       // senast en människa var ansluten eller en sida syntes på tornets dator
+	lastReal   time.Time       // senast någon gjorde något eller en sida syntes
+	lastDone   time.Time       // senast en människa gjorde ett drag, var redo, valde klass eller viskade (activity.go)
+	phaseSince time.Time       // när fasen började (setPhase)
+	stillTimer *time.Timer     // räknar rösterna igen när någon blir stilla (rosterna.go)
+	banned     map[string]bool // adresser som spelledaren har kastat ut till nästa vandring (utkastning.go)
+	closeAt    time.Time       // när tornet stänger om ingen kommer, satt under sista minuten
 
 	paused    bool          // rundan står still: ingen människa är ansluten
 	pauseLeft time.Duration // tid som var kvar när rundan pausades
@@ -518,7 +522,7 @@ type Game struct {
 
 func NewGame(d *Data, cfg Config) *Game {
 	cfg.Difficulty = d.difficultyID(cfg.Difficulty)
-	g := &Game{base: d, data: d.withDifficulty(cfg.Difficulty), cfg: cfg, level: 1, phase: phaseLobby, sun: cfg.SunMax, usedClues: map[string]bool{}, lastActive: time.Now(), lastReal: time.Now(), lastDone: time.Now(), leaveWait: leaveWait}
+	g := &Game{base: d, data: d.withDifficulty(cfg.Difficulty), cfg: cfg, level: 1, phase: phaseLobby, phaseSince: time.Now(), sun: cfg.SunMax, usedClues: map[string]bool{}, lastActive: time.Now(), lastReal: time.Now(), lastDone: time.Now(), leaveWait: leaveWait}
 	g.size = g.towerSize()
 	g.rooms = newGrid[Room](g.size)
 	g.sunMax = g.scaledSun()
@@ -1278,6 +1282,10 @@ func (g *Game) Join(c *Client, rawName string) {
 	if c.player != nil {
 		return
 	}
+	if g.isBanned(c) {
+		g.send(c, logMsg{T: "utkastad", Text: g.data.Text("utkastad")})
+		return
+	}
 	// Spelarsidan skickar namnet tornet gav den förra gången, eller inget.
 	// Utan namn lottar tornet ett (names.go).
 	name := cleanName(rawName)
@@ -1298,6 +1306,7 @@ func (g *Game) Join(c *Client, rawName string) {
 				return
 			}
 			p.awayRound, p.still = 0, 0
+			p.lastDone = time.Now()
 			p.client, c.player = c, p
 			p.vard = c.local
 			g.checkAwait()
@@ -1342,7 +1351,7 @@ func (g *Game) Join(c *Client, rawName string) {
 		return
 	}
 	g.nextID++
-	p := &Player{ID: g.nextID, Name: name, Slot: slot, client: c}
+	p := &Player{ID: g.nextID, Name: name, Slot: slot, client: c, lastDone: time.Now()}
 	g.players[slot] = p
 	c.player = p
 	p.vard = c.local
@@ -1473,13 +1482,16 @@ func (g *Game) checkStart() bool {
 	if g.phase == phaseChoose {
 		return g.checkChosen()
 	}
-	n, humans, ready := g.votes()
+	n, humans, active, ready := g.votes()
 	if humans == 0 || n < g.cfg.MinPlayers {
 		g.voteStop()
 		return false
 	}
 	if ready < humans {
-		g.voteCount(ready, humans)
+		// Alla redo börjar genast; en majoritet av dem som inte står still
+		// räknar ner (rosterna.go).
+		g.voteCount(ready, active)
+		g.watchStill()
 		return false
 	}
 	g.launch()
@@ -1527,7 +1539,7 @@ func (g *Game) toLobby(why string) {
 	if g.nextData != nil {
 		g.useData(g.nextData)
 	}
-	g.phase = phaseLobby
+	g.setPhase(phaseLobby)
 	g.level = 1 // tornet i lobbyn har inte börjat avslöja något
 	if why != "" {
 		// Före raderna om AI-spelare som kommer eller går.
@@ -1621,7 +1633,7 @@ func (g *Game) startGame() {
 	if g.towerSize() != g.size {
 		g.newTower() // fler eller färre vandrare än när tornet byggdes
 	}
-	g.phase = phasePlay
+	g.setPhase(phasePlay)
 	g.sunMax = g.scaledSun()
 	g.sun = g.sunMax
 	g.turn = g.turnTime() // ligger fast under vandringen
@@ -2012,7 +2024,7 @@ func (g *Game) sunWarning(before int) {
 }
 
 func (g *Game) endGame() {
-	g.phase = phaseEnd
+	g.setPhase(phaseEnd)
 	g.paused = false
 	if g.timer != nil {
 		g.timer.Stop()
@@ -2268,8 +2280,8 @@ type msgConn interface {
 	Close() error
 }
 
-func (g *Game) serve(conn msgConn, local bool) {
-	c := &Client{conn: conn, send: make(chan []byte, 64), local: local}
+func (g *Game) serve(conn msgConn, local bool, addr string) {
+	c := &Client{conn: conn, send: make(chan []byte, 64), local: local, addr: addr}
 	if b, err := json.Marshal(versionMsg()); err == nil {
 		c.send <- b // först av allt: vilken version tornet är
 	}
@@ -2302,7 +2314,12 @@ func (g *Game) serve(conn msgConn, local bool) {
 		g.seen() // en spelare gör något, eller säger att sidan syns (puls)
 		switch m.T {
 		case "act", "ready", "klass", "viska":
-			g.lastDone = time.Now() // en puls eller en ny förbindelse räknas inte (activity.go)
+			// En puls eller en ny förbindelse räknas inte (activity.go,
+			// rosterna.go).
+			g.lastDone = time.Now()
+			if c.player != nil {
+				c.player.lastDone = g.lastDone
+			}
 		}
 		switch m.T {
 		case "join":

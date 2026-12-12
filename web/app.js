@@ -508,6 +508,12 @@ function handle(msg) {
     case "ping":
       MapView.ping(msg.x, msg.y, msg.slot);
       break;
+    case "utkastad":
+      // Spelledaren har kastat ut den här vandraren (utkastning.go): som
+      // ett fel före anslutningen, utan att sidan ansluter igen.
+      joined = false;
+      towerClosed = true;
+    // fall through
     case "error":
       if (!joined) {
         $("nameerr").textContent = msg.text;

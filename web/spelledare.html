@@ -488,6 +488,16 @@ function render(v) {
         b.textContent = t("ai_tar_over");
         li.append(b);
       }
+      if (p.canKick) {
+        // Utkastningen (docs/missbruk.md, steg 4).
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn small";
+        b.dataset.kick = String(slot);
+        b.dataset.name = p.name;
+        b.textContent = t("kasta_ut");
+        li.append(b);
+      }
     } else {
       li.className = "emptyslot";
       name.className = "name empty";
@@ -666,6 +676,21 @@ $("settings").addEventListener("change", async () => {
 });
 
 $("slots").addEventListener("click", async (ev) => {
+  const k = ev.target.closest("button[data-kick]");
+  if (k) {
+    if (!confirm(t("kasta_ut_fraga", { namn: k.dataset.name }))) return;
+    k.disabled = true;
+    try {
+      const r = await post("/spelledare/kasta-ut", { slot: +k.dataset.kick });
+      if (!r.ok) {
+        const data = await r.json().catch(() => ({}));
+        alert(data.fel || t("kasta_ut_fel"));
+      }
+    } catch {
+      alert(t("svarar_inte"));
+    }
+    return;
+  }
   const b = ev.target.closest("button[data-slot]");
   if (!b) return;
   b.disabled = true;

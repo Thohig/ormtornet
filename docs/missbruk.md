@@ -1,6 +1,6 @@
 # Missbruk av servern
 
-*Förslag 2026-12-12. Steg 1–3 byggdes samma dag, med siffrorna i förslaget och avvikelserna som står vid varje steg.* Det bygger på en
+*Förslag 2026-12-12. Steg 1–4 byggdes samma dag, med siffrorna i förslaget och avvikelserna som står vid varje steg.* Det bygger på en
 genomgång av tornväktaren (`vaktare*.go`), tornen i molnläge (`moln.go`,
 `activity.go`, `rosterna.go`, `ws.go`) och filerna i `deploy/`. Ingenting
 är provat mot den riktiga servern.
@@ -81,15 +81,24 @@ vem som helst kan välja sin egen adress för alla gränserna.
   servern och läggs bara ut efter ägarens klartecken (`installera.sh`
   måste köras igen, eftersom utläggningen inte byter tjänstefilen).
 
-### Steg 4: lobbyn
+### Steg 4: lobbyn (byggt)
 
 - **Den som står still räknas inte i majoriteten.** En vandrare som inte
   har gjort något på två minuter i lobbyn räknas inte bland människorna i
-  `majority`, och kan alltså inte hindra att de andra blir redo.
+  `majority`, och kan alltså inte hindra att de andra blir redo. Det
+  gäller också i slutet. För att börja genast behövs fortfarande alla, så
+  den som står still får nedräkningen på tio sekunder och kan hinna göra
+  något, och då räknas hen igen (`isStill` och `watchStill` i
+  `rosterna.go`).
 - **Spelledaren kan kasta ut någon** under Vid porten på värdsidan, i
   lobbyn och i slutet. Den som kastas ut kommer tillbaka till salen och
   kommer inte in i samma torn igen förrän nästa vandring. I Kliv in-tornen
-  finns ingen spelledare; där är punkten ovan skyddet.
+  finns ingen spelledare; där är punkten ovan skyddet. Tornet känner igen
+  den utkastade på adressen: i molnet en hash som tornväktaren räknar fram
+  med ett eget salt (`X-Ormtornet-Adress`, `addrHash`), så att tornet
+  aldrig ser adressen. Den som delar adress med den utkastade, som i
+  samma wifi, kommer inte heller in. Efter ett versionsbyte får adressen
+  en ny hash, och utkastningen glöms (`utkastning.go`).
 - Robotar som tar alla platser i ett torn stoppas inte helt; steg 1 och 3
   gör det dyrare.
 

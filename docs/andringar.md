@@ -32,6 +32,15 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Missbruk av servern, steg 4: lobbyn
+
+- Den som inte har gjort något på två minuter i lobbyn eller slutet
+  räknas inte när majoriteten räknas, och kan inte längre hindra de andra
+  från att börja. Alla behövs fortfarande för att börja genast.
+- Spelledaren kan kasta ut en vandrare under Vid porten på värdsidan, i
+  lobbyn och i slutet. Hen får ett besked och kommer inte in i tornet
+  igen förrän nästa vandring har börjat.
+
 ### Missbruk av servern, steg 3: takten och processorn
 
 - Tornväktaren tar emot högst 20 förfrågningar i sekunden från en adress,

@@ -14,8 +14,16 @@ import (
 // testerna kan korta den.
 var voteWait = 10 * time.Second
 
-// votes räknar vandrarna som är här, människorna och de som är redo.
-func (g *Game) votes() (n, humans, ready int) {
+// lobbyStill är hur länge en människa får stå still i lobbyn och slutet
+// innan hen inte räknas i majoriteten (docs/missbruk.md, steg 4). Den som
+// står still kan alltså inte hindra de andra från att börja. En variabel,
+// så att testerna kan korta den.
+var lobbyStill = 2 * time.Minute
+
+// votes räknar vandrarna som är här, människorna, de som räknas i
+// majoriteten (inte står still) och de som är redo.
+func (g *Game) votes() (n, humans, active, ready int) {
+	now := time.Now()
 	for _, p := range g.players {
 		if p == nil || !p.present() {
 			continue
@@ -23,21 +31,91 @@ func (g *Game) votes() (n, humans, ready int) {
 		n++
 		if p.bot == nil {
 			humans++
+			if p.Ready || !g.isStill(p, now) {
+				active++
+			}
 			if p.Ready {
 				ready++
 			}
 		}
 	}
-	return n, humans, ready
+	return n, humans, active, ready
+}
+
+// isStill är sant när människan inte har gjort något sedan fasen började
+// eller hen kom in, på lobbyStill.
+func (g *Game) isStill(p *Player, now time.Time) bool {
+	return now.Sub(later(p.lastDone, g.phaseSince)) >= lobbyStill
+}
+
+// later är den senare av två tider.
+func later(a, b time.Time) time.Time {
+	if a.After(b) {
+		return a
+	}
+	return b
+}
+
+// setPhase byter fas och minns när.
+func (g *Game) setPhase(phase string) {
+	g.phase = phase
+	g.phaseSince = time.Now()
+	if phase == phasePlay {
+		g.banned = nil // de utkastade får komma tillbaka i slutet (utkastning.go)
+	}
+}
+
+// watchStill räknar rösterna igen när nästa människa som inte är redo blir
+// stilla, om någon är redo, så att majoriteten kan räcka utan hen.
+func (g *Game) watchStill() {
+	if g.stillTimer != nil {
+		g.stillTimer.Stop()
+		g.stillTimer = nil
+	}
+	if g.phase != phaseLobby && g.phase != phaseEnd {
+		return
+	}
+	now := time.Now()
+	var next time.Time
+	anyReady := false
+	for _, p := range g.players {
+		if p == nil || !p.present() || p.bot != nil {
+			continue
+		}
+		if p.Ready {
+			anyReady = true
+			continue
+		}
+		if g.isStill(p, now) {
+			continue
+		}
+		if at := later(p.lastDone, g.phaseSince).Add(lobbyStill); next.IsZero() || at.Before(next) {
+			next = at
+		}
+	}
+	if !anyReady || next.IsZero() {
+		return
+	}
+	var t *time.Timer
+	t = time.AfterFunc(time.Until(next)+10*time.Millisecond, func() {
+		g.mu.Lock()
+		defer g.mu.Unlock()
+		if g.stillTimer != t {
+			return
+		}
+		g.stillTimer = nil
+		g.recount()
+	})
+	g.stillTimer = t
 }
 
 // majority är sant när fler än hälften av människorna är redo.
 func majority(ready, humans int) bool { return humans > 0 && 2*ready > humans }
 
-// voteCount startar nedräkningen när en majoritet är redo, och stoppar den
-// när det inte längre finns någon.
-func (g *Game) voteCount(ready, humans int) {
-	if !majority(ready, humans) {
+// voteCount startar nedräkningen när en majoritet av dem som räknas
+// (active) är redo, och stoppar den när det inte längre finns någon.
+func (g *Game) voteCount(ready, active int) {
+	if !majority(ready, active) {
 		g.voteStop()
 		return
 	}
@@ -65,8 +143,8 @@ func (g *Game) voteCount(ready, humans int) {
 		if g.phase != phaseLobby && g.phase != phaseEnd {
 			return
 		}
-		n, humans, ready := g.votes()
-		if n >= g.cfg.MinPlayers && majority(ready, humans) {
+		n, _, active, ready := g.votes()
+		if n >= g.cfg.MinPlayers && majority(ready, active) {
 			g.launch()
 		} else {
 			g.broadcastState()

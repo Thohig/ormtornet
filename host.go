@@ -21,16 +21,17 @@ type hostAddrs struct {
 }
 
 type hostPlayer struct {
-	Name   string `json:"name"`
-	Slot   int    `json:"slot"`
-	Bot    bool   `json:"bot"`
-	Online bool   `json:"online"`
-	Ready  bool   `json:"ready"`
-	Status string `json:"status"`
-	AI     bool   `json:"ai"`          // en AI-spelare styr medan människan är borta
-	CanAI  bool   `json:"canTakeOver"` // spelledaren kan låta AI:n ta över
-	Chosen bool   `json:"chosen"`      // har valt klass under klassvalet
-	Vard   bool   `json:"vard"`        // spelledarens egen vandrare
+	Name    string `json:"name"`
+	Slot    int    `json:"slot"`
+	Bot     bool   `json:"bot"`
+	Online  bool   `json:"online"`
+	Ready   bool   `json:"ready"`
+	Status  string `json:"status"`
+	AI      bool   `json:"ai"`          // en AI-spelare styr medan människan är borta
+	CanAI   bool   `json:"canTakeOver"` // spelledaren kan låta AI:n ta över
+	Chosen  bool   `json:"chosen"`      // har valt klass under klassvalet
+	Vard    bool   `json:"vard"`        // spelledarens egen vandrare
+	CanKick bool   `json:"canKick"`     // spelledaren kan kasta ut vandraren (utkastning.go)
 }
 
 type hostView struct {
@@ -86,6 +87,7 @@ func (g *Game) HostView(visible bool) hostView {
 			Name: p.Name, Slot: p.Slot, Bot: p.bot != nil, Online: p.present(),
 			Ready: p.Ready || p.bot != nil, Status: p.Status,
 			AI: p.takenOver, CanAI: g.canTakeOver(p), Chosen: p.classID != "", Vard: p.vard,
+			CanKick: g.canKick(p),
 		})
 	}
 	return v
@@ -128,6 +130,25 @@ const cloudHeader = "X-Ormtornet-Vard"
 // samma dator bakom tornväktaren.
 func cloudHost(r *http.Request) bool {
 	return r.Header.Get(cloudHeader) == "1"
+}
+
+// addrHeader sätts av tornväktaren till en hash av spelarens adress, så att
+// tornet kan känna igen den som spelledaren har kastat ut (utkastning.go)
+// utan att se adressen. Det går att lita på av samma skäl som cloudHeader.
+const addrHeader = "X-Ormtornet-Adress"
+
+// addrOf säger vem som ansluter, för utkastningen: adressen på den egna
+// datorn, och tornväktarens hash i molnet (cloudAddr).
+var addrOf = func(r *http.Request) string {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		return ""
+	}
+	return host
+}
+
+func cloudAddr(r *http.Request) string {
+	return r.Header.Get(addrHeader)
 }
 
 // isLocal är sant när förfrågan kommer från den här datorn, oavsett om den
@@ -228,6 +249,16 @@ func addHostRoutes(mux *http.ServeMux, web fs.FS, game *Game, addrs hostAddrs, h
 		}
 		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 256)).Decode(&req); err != nil || !game.TakeOverSlot(req.Slot) {
 			writeJSON(w, http.StatusConflict, map[string]string{"fel": game.HostText("server_ta_over")})
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	mux.HandleFunc("POST /spelledare/kasta-ut", hostAction(func(w http.ResponseWriter, r *http.Request) {
+		var req struct {
+			Slot int `json:"slot"`
+		}
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 256)).Decode(&req); err != nil || !game.Kick(req.Slot) {
+			writeJSON(w, http.StatusConflict, map[string]string{"fel": game.HostText("server_kasta_ut")})
 			return
 		}
 		w.WriteHeader(http.StatusNoContent)

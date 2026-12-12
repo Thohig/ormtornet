@@ -130,7 +130,7 @@ func (g *Game) freeClasses(p *Player) []string {
 // valt. Den som inte har valt när tiden är slut får ett av de lediga korten,
 // och vandringen börjar när alla har en klass.
 func (g *Game) startChoosing() {
-	g.phase = phaseChoose
+	g.setPhase(phaseChoose)
 	g.resetClasses()
 	g.chooseGen++
 	gen := g.chooseGen

@@ -19,6 +19,7 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -343,6 +344,17 @@ func rawClientIP(r *http.Request) string {
 	}
 	return host
 }
+
+// addrHash är adressen som tornet får se: en hash med ett salt som
+// slumpas när tornväktaren startar, så att den inte går att räkna
+// tillbaka. Efter ett versionsbyte får samma adress en ny hash, och den
+// som kastades ut kan komma in igen; det händer sällan.
+func addrHash(ip string) string {
+	h := sha256.Sum256([]byte(addrSalt + ip))
+	return hex.EncodeToString(h[:12])
+}
+
+var addrSalt = randomKey()
 
 // recent ger tiderna i list som ligger inom window, och om de är färre än
 // limit.
@@ -723,12 +735,15 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 		Rewrite: func(pr *httputil.ProxyRequest) {
 			pr.Out.URL = &url.URL{Scheme: "http", Host: "torn", Path: path, RawQuery: q.Encode()}
 			pr.Out.Host = "torn"
-			for _, h := range []string{headerKey, headerHostKey, cloudHeader, vaktareHeader, "Cookie"} {
+			for _, h := range []string{headerKey, headerHostKey, cloudHeader, vaktareHeader, addrHeader, "Cookie"} {
 				pr.Out.Header.Del(h)
 			}
 			if host {
 				pr.Out.Header.Set(cloudHeader, "1")
 			}
+			// Vem som ansluter, för utkastningen, utan att tornet ser
+			// adressen (utkastning.go).
+			pr.Out.Header.Set(addrHeader, addrHash(ip))
 		},
 		ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
 			vError(w, http.StatusBadGateway, errUnknown)

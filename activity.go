@@ -59,12 +59,9 @@ func (g *Game) ShouldClose(empty, abandoned time.Duration) bool {
 	}
 	consider(empty, g.lastActive, "stanger_snart")
 	consider(abandoned, g.lastReal, "stanger_snart")
-	if g.phase != g.donePhase {
-		g.donePhase = g.phase
-		g.lastDone = now
-	}
 	if g.phase == phaseLobby || g.phase == phaseEnd {
-		consider(g.cfg.IdleClose, g.lastDone, "stanger_snart_stilla")
+		// En ny fas börjar om räkningen.
+		consider(g.cfg.IdleClose, later(g.lastDone, g.phaseSince), "stanger_snart_stilla")
 	}
 	switch {
 	case left < 0:

@@ -1439,6 +1439,12 @@
     "spela_igen": [
       "Tryck Enter för att gå in i ett nytt torn (på en pekskärm: Nytt torn)."
     ],
+    "utkastad": [
+      "Spelledaren har kastat ut dig ur tornet. Du kan komma tillbaka när nästa vandring har börjat."
+    ],
+    "utkastad_andra": [
+      "Spelledaren kastade ut {namn}."
+    ],
     "spel_pagar": [
       "Vandringen har redan börjat. Vänta tills solen har gått ner."
     ],

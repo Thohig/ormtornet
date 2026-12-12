@@ -152,7 +152,7 @@ func (c *chanConn) Close() error             { return nil }
 func TestVersionFirst(t *testing.T) {
 	g := testGame(t)
 	c := &chanConn{in: make(chan []byte), out: make(chan []byte, 16)}
-	go g.serve(c, false)
+	go g.serve(c, false, "")
 	defer close(c.in)
 	select {
 	case b := <-c.out:
