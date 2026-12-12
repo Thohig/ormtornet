@@ -1478,6 +1478,7 @@
     "pack_lika": ["Ni bär ungefär lika mycket."],
     "plats_du": ["Du kom på plats {plats} av {antal}."],
     "stanger_snart": ["Tornet stänger om en minut om ingen är kvar."],
+    "stanger_snart_stilla": ["Tornet stänger om en minut om ingen gör något."],
     "intro_ljud": [
       "klicka för att höra stormen"
     ],

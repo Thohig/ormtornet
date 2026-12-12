@@ -291,7 +291,7 @@ tower").
 | Förbindelser per torn | 30 | Åtta vandrare, värdsidan och flikar som laddas om. |
 | Okänd kod eller fel nyckel per IP-adress | 20 per minut | Gör det dyrt att gissa. |
 | Meddelandestorlek | 64 kB | Som `wsMaxMessage` idag. |
-| Tornets livslängd | `-autostopp 10m` och `-autostopp-max 12h` | Som programmet idag. |
+| Tornets livslängd | `-autostopp 10m`, `-autostopp-max 12h` och `-autostopp-lobby 30m` | Som programmet idag, och i lobbyn och slutet 30 minuter utan att någon människa gör något (docs/missbruk.md). |
 | Hård gräns | 24 timmar från start | Om autostoppet aldrig slår till. |
 | Origin | `https://thohig.github.io` | `-origins`, lokalt `http://localhost:8000`. Förbindelser utan Origin avvisas. |
 

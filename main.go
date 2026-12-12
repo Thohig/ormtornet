@@ -38,6 +38,7 @@ func main() {
 	awake := flag.Bool("vaken", false, "håll datorn vaken så länge servern är igång")
 	autostop := flag.Duration("autostopp", 10*time.Minute, "stäng tornet när ingen spelare är ansluten och ingen sida har synts på den här datorn så här länge (0 = aldrig)")
 	abandoned := flag.Duration("autostopp-max", 12*time.Hour, "stäng tornet när ingen har gjort något så här länge, även om flikar står öppna (0 = aldrig)")
+	idleClose := flag.Duration("autostopp-lobby", 30*time.Minute, "med -moln och tornväktaren: stäng tornet i lobbyn och slutet när ingen människa har gjort något så här länge, även om förbindelser står öppna (0 = aldrig)")
 	simulate := flag.Int("simulera", 0, "spela så många vandringar med bara AI-spelare (-ai, förval 4) och skriv hur det gick, utan att öppna tornet")
 	check := flag.Bool("kontrollera", false, "kontrollera datafilerna och avsluta")
 	site := flag.String("sida", "", "skriv sidorna för GitHub Pages till mappen och avsluta (verktyg/bygg-sida.sh)")
@@ -85,7 +86,7 @@ func main() {
 			// tornväktaren har stängt.
 			state = filepath.Clean(dir) + "-tillstand"
 		}
-		args := []string{"-autostopp", autostop.String(), "-autostopp-max", abandoned.String()}
+		args := []string{"-autostopp", autostop.String(), "-autostopp-max", abandoned.String(), "-autostopp-lobby", idleClose.String()}
 		runVaktare(*addr, vaktareConfig{
 			Origins: strings.Split(*origins, ","), SocketDir: dir, StateDir: state, Link: *link,
 			MaxTowers: *maxTowers, Lifetime: *lifetime,
@@ -145,6 +146,9 @@ func main() {
 	cfg = settings.applyTo(cfg)
 	cfg.Seed = *seed
 	cfg.Walkin = *walkin && *cloud
+	if *cloud {
+		cfg.IdleClose = max(0, *idleClose)
+	}
 	if cfg.Walkin && validDay(*daily) {
 		cfg.Daily = *daily
 		cfg.Seed = daySeed(*daily)
@@ -401,11 +405,12 @@ func lanIPs() []string {
 // autoClose stänger tornet när det har stått tomt i empty eller ingen har
 // gjort något på abandoned (0 = regeln gäller inte).
 func autoClose(game *Game, empty, abandoned time.Duration, closeTower func()) {
-	if empty <= 0 && abandoned <= 0 {
+	idle := game.cfg.IdleClose
+	if empty <= 0 && abandoned <= 0 && idle <= 0 {
 		return
 	}
 	every := 15 * time.Second
-	for _, d := range []time.Duration{empty, abandoned} {
+	for _, d := range []time.Duration{empty, abandoned, idle} {
 		if d > 0 {
 			every = min(every, d/4)
 		}

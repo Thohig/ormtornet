@@ -32,6 +32,14 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Missbruk av servern, steg 2: torn som ingen använder
+
+- I molnet stänger tornet i lobbyn och slutet när ingen människa har gjort
+  ett drag, tryckt Redo, valt klass eller viskat på 30 minuter
+  (`-autostopp-lobby`), även om förbindelser står öppna. En minut innan
+  står "Tornet stänger om en minut om ingen gör något." i loggen. Tornet
+  på den egna datorn påverkas inte.
+
 ### Dagens torn efter ett versionsbyte
 
 - Ett Dagens torn var ett vanligt kliv in-torn efter ett versionsbyte på

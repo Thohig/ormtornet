@@ -163,3 +163,42 @@ func TestIntroRumors(t *testing.T) {
 		t.Fatalf("inga rykten: %+v", v)
 	}
 }
+
+// I molnet stänger lobbyn och slutet när ingen människa har gjort något,
+// också om förbindelser står öppna (docs/missbruk.md, steg 2).
+func TestAutostopIdleLobby(t *testing.T) {
+	const empty, abandoned = 10 * time.Minute, 12 * time.Hour
+	g := testGame(t)
+	g.cfg.IdleClose = 30 * time.Minute
+	a := testClient()
+	g.Join(a, "Alva")
+	g.ShouldClose(empty, abandoned) // fasen räknas in
+	g.lastDone = time.Now().Add(-31 * time.Minute)
+	if !g.ShouldClose(empty, abandoned) {
+		t.Fatal("en lobby där ingen har gjort något på 31 minuter stängde inte")
+	}
+	g.lastDone = time.Now().Add(-20 * time.Minute)
+	if g.ShouldClose(empty, abandoned) {
+		t.Fatal("lobbyn stängde efter 20 minuter")
+	}
+	// Under vandringen gäller regeln inte, och en ny fas börjar om räkningen.
+	g.phase = phasePlay
+	g.lastDone = time.Now().Add(-time.Hour)
+	if g.ShouldClose(empty, abandoned) {
+		t.Fatal("tornet stängde under vandringen")
+	}
+	g.lastDone = time.Now().Add(-time.Hour)
+	g.phase = phaseEnd
+	if g.ShouldClose(empty, abandoned) {
+		t.Fatal("slutet började inte räkna om")
+	}
+	g.lastDone = time.Now().Add(-31 * time.Minute)
+	if !g.ShouldClose(empty, abandoned) {
+		t.Fatal("slutet stängde inte")
+	}
+	// Utan inställningen gäller den inte.
+	g.cfg.IdleClose = 0
+	if g.ShouldClose(empty, abandoned) {
+		t.Fatal("stängde utan autostopp-lobby")
+	}
+}

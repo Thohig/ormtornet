@@ -8,6 +8,11 @@ package main
 //     (introt eller värdsidan): tornet stänger efter autostopp, 10 min.
 //   - Ingen har gjort något alls, inte ens med en flik som står öppen men
 //     gömd: tornet stänger efter autostopp-max, 12 timmar.
+//   - I molnet, i lobbyn och i slutet: ingen människa har gjort ett drag,
+//     tryckt Redo, valt klass eller viskat. Tornet stänger efter
+//     autostopp-lobby, 30 minuter, också om förbindelser står öppna, så att
+//     ingen kan hålla platser på servern med förbindelser som inte gör
+//     något (docs/missbruk.md, steg 2).
 //
 // En minut innan får alla som är anslutna en varning.
 
@@ -42,16 +47,25 @@ func (g *Game) ShouldClose(empty, abandoned time.Duration) bool {
 		g.lastActive = now
 	}
 	left := time.Duration(-1)
-	consider := func(limit time.Duration, since time.Time) {
+	warning := "stanger_snart"
+	consider := func(limit time.Duration, since time.Time, text string) {
 		if limit <= 0 {
 			return
 		}
 		if l := limit - now.Sub(since); left < 0 || l < left {
 			left = max(0, l)
+			warning = text
 		}
 	}
-	consider(empty, g.lastActive)
-	consider(abandoned, g.lastReal)
+	consider(empty, g.lastActive, "stanger_snart")
+	consider(abandoned, g.lastReal, "stanger_snart")
+	if g.phase != g.donePhase {
+		g.donePhase = g.phase
+		g.lastDone = now
+	}
+	if g.phase == phaseLobby || g.phase == phaseEnd {
+		consider(g.cfg.IdleClose, g.lastDone, "stanger_snart_stilla")
+	}
 	switch {
 	case left < 0:
 		return false
@@ -60,7 +74,7 @@ func (g *Game) ShouldClose(empty, abandoned time.Duration) bool {
 	case left <= closeWarning:
 		if g.closeAt.IsZero() {
 			g.closeAt = now.Add(left)
-			g.logAll(g.data.Text("stanger_snart"), "varn")
+			g.logAll(g.data.Text(warning), "varn")
 		}
 	default:
 		g.closeAt = time.Time{}

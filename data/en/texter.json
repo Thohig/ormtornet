@@ -1423,6 +1423,7 @@
     "pack_lika": ["You carry about the same."],
     "plats_du": ["You came in place {plats} of {antal}."],
     "stanger_snart": ["The tower closes in a minute if no one is left."],
+    "stanger_snart_stilla": ["The tower closes in a minute if no one does anything."],
     "intro_ljud": [
       "click to hear the storm"
     ],

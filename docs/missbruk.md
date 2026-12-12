@@ -1,6 +1,6 @@
 # Missbruk av servern
 
-*Förslag 2026-12-12. Steg 1 är byggt samma dag, med siffrorna i förslaget; resten är inte beslutat.* Det bygger på en
+*Förslag 2026-12-12. Steg 1–2 byggdes samma dag, med siffrorna i förslaget och avvikelserna som står vid varje steg.* Det bygger på en
 genomgång av tornväktaren (`vaktare*.go`), tornen i molnläge (`moln.go`,
 `activity.go`, `rosterna.go`, `ws.go`) och filerna i `deploy/`. Ingenting
 är provat mot den riktiga servern.
@@ -48,13 +48,19 @@ vem som helst kan välja sin egen adress för alla gränserna.
 - **Listorna rensas.** `tick` tar bort tider som är äldre än sitt fönster
   ur `newByIP`, `walkByIP` och `badByIP`, och tomma listor helt.
 
-### Steg 2: torn som ingen använder
+### Steg 2: torn som ingen använder (byggt)
 
 - **Lobbyn stänger efter 30 minuter utan att någon gör något**, en ny
   flagga `-autostopp-lobby` som tornväktaren ger tornen. "Gör något" är
-  samma sak som för `lastReal`: ett drag, Redo, eller en sida som syns.
-  En WebSocket som bara står öppen räcker inte. Under vandringen och i
-  slutet gäller reglerna som idag.
+  ett drag, Redo, klassvalet eller en viskning från en människa
+  (`lastDone` i `activity.go`). En WebSocket som bara står öppen räcker
+  inte, och inte heller pulsen som en synlig sida skickar, eftersom ett
+  skript kan skicka den lika gärna. Under vandringen gäller reglerna som
+  idag.
+- **Avvikelse: slutet räknas också.** Annars kunde den som vill hålla en
+  plats starta en vandring med sju AI-spelare, låta solen gå ner och sedan
+  stå i slutet i tolv timmar. Räkningen börjar om när fasen byts, och
+  varningen en minut innan säger "om ingen gör något" (`stanger_snart_stilla`).
 - Tillsammans med steg 1 kan en adress då hålla två torn i en halvtimme i
   taget, och måste göra något i dem hela tiden för att hålla dem öppna.
 

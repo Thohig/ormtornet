@@ -56,12 +56,13 @@ type Config struct {
 	SunMax       int
 	TurnTime     time.Duration
 	MinPlayers   int
-	Difficulty   string // id för ett förval i data/svarighet.json, tomt för standard
-	Lang         string // språket: "sv" eller "en" (se lang.go)
-	Seed         uint64 // frö för första vandringen, 0 för ett slumpat
-	Walkin       bool   // kliv in-torn utan spelledare (klivin.go)
-	Daily        string // dagens torn: datumet, och dagens frö i varje vandring (dagens.go)
-	TowerName    int    // tornets namn i salen: platsen i tornnamn i namn.json, -1 för inget (utfall.go)
+	Difficulty   string        // id för ett förval i data/svarighet.json, tomt för standard
+	Lang         string        // språket: "sv" eller "en" (se lang.go)
+	Seed         uint64        // frö för första vandringen, 0 för ett slumpat
+	Walkin       bool          // kliv in-torn utan spelledare (klivin.go)
+	Daily        string        // dagens torn: datumet, och dagens frö i varje vandring (dagens.go)
+	TowerName    int           // tornets namn i salen: platsen i tornnamn i namn.json, -1 för inget (utfall.go)
+	IdleClose    time.Duration // i molnet: stäng i lobbyn och slutet när ingen människa har gjort något så länge, 0 = aldrig (activity.go)
 }
 
 type Dir int
@@ -462,6 +463,8 @@ type Game struct {
 
 	lastActive time.Time // senast en människa var ansluten eller en sida syntes på tornets dator
 	lastReal   time.Time // senast någon gjorde något eller en sida syntes
+	lastDone   time.Time // senast en människa gjorde ett drag, var redo, valde klass eller viskade (activity.go)
+	donePhase  string    // fasen när lastDone senast räknades; en ny fas börjar om räkningen
 	closeAt    time.Time // när tornet stänger om ingen kommer, satt under sista minuten
 
 	paused    bool          // rundan står still: ingen människa är ansluten
@@ -515,7 +518,7 @@ type Game struct {
 
 func NewGame(d *Data, cfg Config) *Game {
 	cfg.Difficulty = d.difficultyID(cfg.Difficulty)
-	g := &Game{base: d, data: d.withDifficulty(cfg.Difficulty), cfg: cfg, level: 1, phase: phaseLobby, sun: cfg.SunMax, usedClues: map[string]bool{}, lastActive: time.Now(), lastReal: time.Now(), leaveWait: leaveWait}
+	g := &Game{base: d, data: d.withDifficulty(cfg.Difficulty), cfg: cfg, level: 1, phase: phaseLobby, sun: cfg.SunMax, usedClues: map[string]bool{}, lastActive: time.Now(), lastReal: time.Now(), lastDone: time.Now(), leaveWait: leaveWait}
 	g.size = g.towerSize()
 	g.rooms = newGrid[Room](g.size)
 	g.sunMax = g.scaledSun()
@@ -2291,6 +2294,10 @@ func (g *Game) serve(conn msgConn, local bool) {
 		}
 		g.mu.Lock()
 		g.seen() // en spelare gör något, eller säger att sidan syns (puls)
+		switch m.T {
+		case "act", "ready", "klass", "viska":
+			g.lastDone = time.Now() // en puls eller en ny förbindelse räknas inte (activity.go)
+		}
 		switch m.T {
 		case "join":
 			g.Join(c, m.Name)
