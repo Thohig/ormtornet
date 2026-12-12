@@ -1948,6 +1948,22 @@ body:not(.touch) #spelkort { width: 165px; }
   text-shadow: inherit;
 }
 #introBok:hover, #introBok:focus-visible { color: var(--hi); border-color: var(--dim); outline: none; }
+#sprakVal {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  z-index: 5;
+  font: inherit;
+  font-size: 12px;
+  color: var(--dim);
+  background: transparent;
+  border: 1px solid var(--faint);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+#sprakVal[hidden] { display: none; }
+#sprakVal:hover, #sprakVal:focus-visible { color: var(--hi); border-color: var(--dim); outline: none; }
 #intro.entering #introBok, #intro.quick #introBok { opacity: 0; pointer-events: none; transition: opacity 0.6s; }
 #helpbox .bokrad { cursor: pointer; }
 #helpbox .bokrad:hover { color: var(--hi); }

@@ -32,6 +32,14 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Språkvalet i introt och salen
+
+- Introt och salen på GitHub Pages har knappen **In English** (**På
+  svenska**) uppe till höger. Kliv in, Dagens torn och ett nytt torn
+  får det valda språket, så den som vill spela på engelska kan nu göra
+  det utan en spelledare. Valet sparas i webbläsaren, och utan val följer
+  sidan webbläsarens språk.
+
 ### Nivå 4, steg 7: Dagens torn
 
 - Salen har knappen **Dagens torn**: samma torn för alla under en dag,

@@ -153,9 +153,13 @@ window.Natet = (() => {
       // nytt öppnar ett torn med inställningarna från förra gången, eller ger
       // det som redan är öppet. Ett fel kastas med tornväktarens kod.
       async nytt() {
+        // Spelledarens sparade inställningar, på det språk som är valt i
+        // salen (PageLang i web/app.js).
         let settings = "{}";
         try {
-          settings = localStorage.getItem("ormtornet-installningar") || "{}";
+          const s = JSON.parse(localStorage.getItem("ormtornet-installningar") || "{}");
+          if (window.UI && (UI.sprak === "sv" || UI.sprak === "en")) s.sprak = UI.sprak;
+          settings = JSON.stringify(s);
         } catch {}
         let r;
         try {

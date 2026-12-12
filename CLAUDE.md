@@ -121,7 +121,9 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   vandringens frö och nästa vandrings, som går att skriva in eller slumpa.
 - **språket**: inställningen Språk på värdsidan (`-sprak`), svenska eller
   engelska, för hela tornet (`lang.go`). Översättningarna ligger i
-  `data/en/` med bara texter.
+  `data/en/` med bara texter. På Pages har introt och salen **språkvalet**,
+  knappen In English / På svenska, som ger språket för Kliv in, Dagens
+  torn och ett nytt torn (`PageLang` i `web/app.js`).
 - **sidornas texter**: spelarsidans och värdsidans egna texter i
   `data/spelarsidan.json` och `data/vardsidan.json`. HTML:en har nycklar
   (`data-t`), skripten använder `t()` (`web/texter.js`), och Go-koden
@@ -315,19 +317,20 @@ Skriv dit när ett steg är klart.
   guld, solen som sjunker fortare när hälften är ute eller döda och
   källarvalven nära där man föll).
 - [docs/niva4.md](docs/niva4.md): nivå 4 av servern, med öppna torn,
-  Kliv in (torn utan spelledare), annalerna och delade repriser, och
-  Dagens torn senare. Besluten är tagna (avsnittet Beslut), och avsnittet
-  Steg säger vad som är byggt. Fråga inte om besluten igen; stanna efter
-  varje steg.
+  Kliv in (torn utan spelledare), annalerna, delade repriser och Dagens
+  torn. Alla sju stegen är byggda och utlagda 2026-12-12; kvar är
+  provspelet med människor. Salen ersatte listan i introt och Privat och
+  Öppet.
 - [docs/salen.md](docs/salen.md): salen, en sida med alla torn i molnet
   och knappen för ett nytt, utan privata torn och utan tornet i fliken,
   och vandringen som börjar när en majoritet av människorna är redo.
-  Besluten är tagna (avsnittet Beslut), och avsnittet Steg säger vad som
-  är byggt. Fråga inte om besluten igen; stanna efter varje steg.
+  Allt är byggt (2026-12-12).
 - [docs/provspel-2026-12-12.md](docs/provspel-2026-12-12.md): tornet i
   molnet över internet med robotar och värdlänken i telefonens storlek,
-  felet med den stängda värdsidan som frågade servern, och listan för
-  provspelet med människor, som återstår.
+  felet med den stängda värdsidan som frågade servern, robotarna i
+  salen med Kliv in, repriserna och annalerna, utfallet som kunde gå
+  förlorat när tornet stängdes, och listan för provspelet med människor,
+  som återstår.
 - [docs/ormkorten.md](docs/ormkorten.md): att ormkorten syns, med kortet
   som vänds upp, sömnmätaren, uppvaknandet, leken bredvid guldhögen och
   korten i krönikan. Allt är byggt.

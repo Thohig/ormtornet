@@ -19,8 +19,10 @@ något eller vara på samma wifi.
 1. Alla öppnar <https://thohig.github.io/ormtornet/> i Chrome, Edge,
    Safari eller Firefox, på en dator, telefon eller surfplatta.
 2. Introt leder till **salen**, med alla torn som står öppna just nu, deras
-   namn och läge. Där kliver man in i ett torn som väntar, eller startar
-   ett nytt.
+   namn och läge. Där kliver man in i ett torn som väntar, startar ett
+   nytt, trycker **Kliv in** för att hamna i ett torn utan spelledare,
+   eller **Dagens torn** för samma torn som alla andra i dag. Knappen In
+   English uppe till höger byter till engelska.
 3. Den som startar ett nytt torn blir dess spelledare och kommer till
    värdsidan. Där kopierar knapparna under Bjud in en inbjudan med länken,
    att skicka till spelarna. Spelledaren spelar med genom "Gå in själv".
@@ -1173,6 +1175,15 @@ Tornet kan visas på svenska eller engelska. Spelledaren väljer under Inför
 nästa vandring på värdsidan, eller med `-sprak en`. Bytet gäller genast i
 lobbyn, där tornet byggs om, och annars från nästa torn.
 
+På GitHub Pages har introt och salen knappen **In English** (**På
+svenska**) uppe till höger. Valet sparas i webbläsaren; utan val blir det
+svenska om webbläsaren har svenska bland sina språk, annars engelska.
+Kliv in och Dagens torn ger ett torn på det språket, och ett nytt torn
+startar på det. Inne i ett torn gäller tornets språk, och ett språk som
+spelledaren väljer på värdsidan blir också valet i introt nästa gång
+(`PageLang` i `web/app.js`). Bygget lägger spelarsidans texter på båda
+språken i `texter/`, med introts rykten.
+
 De svenska filerna är grunden. Översättningen ligger i `data/en/` med samma
 filnamn och innehåller bara texter. Siffror och val står bara i de svenska
 filerna, så att en ändring av balansen görs på ett ställe. Listor som
@@ -1200,11 +1211,10 @@ laddar. Sedan byts den mot titeln på tornets språk:
 | Sida | Svenska | Engelska |
 |---|---|---|
 | Spelarsidan | Ormtornet | The Serpent Tower |
-| Skalet på Pages, innan tornet har startat | Ormtornet – tornet | The Serpent Tower – the tower |
 | Värdsidan | Ormtornet – värd | The Serpent Tower – Keeper |
 
-Titlarna är `sidans_titel` i `data/spelarsidan.json` och `skal_sidtitel`,
-och `sidtitel` i `data/vardsidan.json`.
+Titlarna är `sidans_titel` i `data/spelarsidan.json` och `sidtitel` i
+`data/vardsidan.json`.
 
 En viskning till tornet räknas på båda språken.
 

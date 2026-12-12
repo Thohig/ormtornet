@@ -140,5 +140,13 @@ const Salen = (() => {
   el("salenKlivIn").onclick = () => walkIn(false);
   el("salenDagens").onclick = () => walkIn(true);
 
+  // Språket byts i salen: knappen och raderna på det nya språket.
+  PageLang.onChange(() => {
+    el("salenNytt").textContent = t(own ? "salen_tillbaka" : "salen_nytt");
+    for (const row of rows.values()) row.remove();
+    rows.clear();
+    render();
+  });
+
   return { open };
 })();

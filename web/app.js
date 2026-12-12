@@ -2173,6 +2173,55 @@ function renderOverlay() {
   el.hidden = false;
 }
 
+// PageLang är sidans språk på GitHub Pages innan man är i ett torn, i
+// introt och salen. Valet sparas i webbläsaren; utan val blir det svenska
+// om webbläsaren har svenska bland sina språk, annars engelska. Kliv in,
+// Dagens torn och ett nytt torn får språket (web/natet.js). Inne i ett
+// torn gäller tornets språk.
+const PageLang = (() => {
+  const KEY = "ormtornet-sprak";
+  const hooks = [];
+  function chosen() {
+    try {
+      const l = localStorage.getItem(KEY);
+      if (l === "sv" || l === "en") return l;
+    } catch {}
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "sv"];
+    return langs.some((l) => /^sv\b/i.test(l)) ? "sv" : "en";
+  }
+  // load hämtar spelarsidans texter på språket lang, som bygget lägger
+  // bredvid varandra (sida.go).
+  function load(lang) {
+    if (lang === UI.sprak) return Promise.resolve(true);
+    return new Promise((done) => {
+      const s = document.createElement("script");
+      s.src = "texter/spelarsidan" + (lang === "sv" ? "" : "." + lang) + ".js" + (window.ORMTORNET_V || "");
+      s.onload = () => {
+        applyTexts();
+        hooks.forEach((f) => f());
+        done(true);
+      };
+      s.onerror = () => done(false);
+      document.head.appendChild(s);
+    });
+  }
+  function show() {
+    const b = $("sprakVal");
+    b.hidden = false;
+    b.onclick = () => {
+      const lang = UI.sprak === "en" ? "sv" : "en";
+      try {
+        localStorage.setItem(KEY, lang);
+      } catch {}
+      load(lang);
+    };
+  }
+  function hide() {
+    $("sprakVal").hidden = true;
+  }
+  return { chosen, load, show, hide, onChange: (f) => hooks.push(f) };
+})();
+
 // Introt: tornet i en storm vid solnedgången, med rykten som tonar fram.
 // Ljudet får bara starta efter ett klick eller en tangent. "Gå in i tornet"
 // visas först efter en stund, utom för den som redan har sett introt i
@@ -2394,15 +2443,28 @@ const Intro = (() => {
         return fetch("/intro" + (document.visibilityState === "visible" ? "?synlig" : ""), { cache: "no-store" })
           .then((r) => r.json());
       }
-      // Inget torn finns än; det som introt behöver står i texterna.
+      // Inget torn finns än; det som introt behöver står i texterna, på
+      // det språk besökaren har valt.
       choosing = true;
       document.body.classList.add("valet");
-      renderChoice();
-      askCloud();
-      return Object.assign({}, window.ORMTORNET_INTRO);
+      PageLang.onChange(() => {
+        const info = window.ORMTORNET_INTRO || {};
+        rumors = (info.rykten || []).slice().sort(() => Math.random() - 0.5);
+        next = 0;
+        $("rumor").textContent = rumors[0] || "";
+        next = 1;
+        $("listen").textContent = (touch && info.ljudTryck) || info.ljud || "";
+        renderChoice();
+      });
+      return PageLang.load(PageLang.chosen()).then(() => {
+        PageLang.show();
+        renderChoice();
+        askCloud();
+        return Object.assign({}, window.ORMTORNET_INTRO);
+      });
     })
     .then((info) => {
-      if (info.sprak && info.sprak !== UI.sprak) changeLanguage(info.sprak, false);
+      if (!choosing && info.sprak && info.sprak !== UI.sprak) changeLanguage(info.sprak, false);
       toHostPage = info.vard && !wantsToPlay;
       // Spelledaren som kommer från värdsidan har redan sett introt.
       // Ljudet startar då vid första tryck eller klick, eftersom

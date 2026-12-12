@@ -654,6 +654,9 @@ $("settings").addEventListener("change", async () => {
     if (inCloud && r.ok && data.settings) {
       try {
         localStorage.setItem("ormtornet-installningar", JSON.stringify(data.settings));
+        // Språket som spelledaren väljer här gäller också i introt och
+        // salen nästa gång (PageLang i web/app.js).
+        if (data.settings.sprak) localStorage.setItem("ormtornet-sprak", data.settings.sprak);
       } catch {}
     }
   } catch {

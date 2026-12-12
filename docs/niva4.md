@@ -2,12 +2,19 @@
 
 Status: **förslag 2026-12-12, besluten tagna samma dag** (se
 [Beslut](#beslut)): alla förslag gäller. Stegen i den ordning de byggs står
-sist, och varje byggt steg får en anteckning där. Steg 1–3 är byggda.
+sist, och varje byggt steg får en anteckning där. **Alla sju stegen är
+byggda och utlagda 2026-12-12**; kvar är provspelet med människor (steg 6,
+listan i [provspel-2026-12-12.md](provspel-2026-12-12.md)).
+
+Samma dag ersatte salen ([salen.md](salen.md)) några av förslagen nedan:
+introt leder till salen, där alla torn står och Kliv in och Dagens torn
+finns, och tornet i fliken och privata torn är borta. Det som står om
+listan i introt, Privat och Öppet och tornet i fliken är därför historia;
+anteckningarna under stegen säger hur det blev.
 
 Nivå 3 (tornet i molnet, [server.md](server.md)) är byggd och utlagd, och
 allt här bygger på den: samma tornväktare, samma torn i molnläge, samma
-sidor på GitHub Pages. Tornet i fliken och privata torn i molnet fungerar
-som idag.
+sidor på GitHub Pages.
 
 Målet: **den som inte har fått någon länk ska kunna vandra med andra inom
 en halv minut**, och en vandring ska kunna leva vidare efteråt, i en lista

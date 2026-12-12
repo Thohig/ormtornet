@@ -1,9 +1,11 @@
 # Salen: alla torn på ett ställe
 
 *Förslag 2026-12-12, beslutat samma dag: förslagen i tabellen under
-Beslut gäller som de står. Avsnittet Steg säger vad som är byggt.* Det bygger på
-nivå 4 (docs/niva4.md), där steg 1–3 är byggda. Om förslaget tas ersätter
-det steg 2 (Privat eller Öppet) och ändrar steg 3 (Kliv in).
+Beslut gäller som de står. Alla tre stegen är byggda och utlagda
+2026-12-12.* Det bygger på nivå 4 (docs/niva4.md) och ersatte steg 2
+(Privat eller Öppet) och ändrade steg 3 (Kliv in). Sedan fick salen
+också knappen Dagens torn (niva4.md, steg 7) och språkvalet uppe till
+höger (README, Språk).
 
 ## Idén
 

@@ -1,7 +1,9 @@
 # Tornet i molnet
 
 Status: förslag, skrivet 2026-12-12. Besluten togs samma dag: alla
-förslag under [Beslut](#beslut) gäller. Steg 1–8 är byggda.
+förslag under [Beslut](#beslut) gäller. Steg 1–8 är byggda, och i steg 9
+återstår provspelet med människor
+([provspel-2026-12-12.md](provspel-2026-12-12.md)).
 
 Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från

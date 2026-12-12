@@ -16,7 +16,9 @@ Kvar att ta ställning till:
   went north to The Silent Chapel."
 - Värdsidans svar till en annan dator än tornets ("Den här sidan visas
   bara på datorn som kör tornet.") är fortfarande bara på svenska.
-- Ryktena i introt byts inte förrän sidan laddas om.
+- Ryktena i introt byts inte förrän sidan laddas om, utom på GitHub
+  Pages, där språkvalet i introt och salen byter dem genast
+  (2026-12-12).
 
 ## Beslut
 

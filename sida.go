@@ -25,7 +25,8 @@ import (
 
 // writeSite skriver sidorna med texterna i data. Språken i other får
 // spelarsidans texter bredvid, som texter/spelarsidan.<språk>.js, för
-// sidan repris.html (web/repris-sida.js).
+// sidan repris.html (web/repris-sida.js) och språkvalet i introt och
+// salen (PageLang i web/app.js).
 func writeSite(dir string, data *Data, other ...*Data) error {
 	sub, err := fs.Sub(webFS, "web")
 	if err != nil {
@@ -40,18 +41,27 @@ func writeSite(dir string, data *Data, other ...*Data) error {
 	// sidornas protokoll (version.go), och ORMTORNET_MOLN serverns adress
 	// för tornet i molnet, från miljön när sidan byggs (docs/server.md).
 	extra := fmt.Sprintf("window.ORMTORNET_PROTOKOLL = %d;\n", protocol)
-	intro := ""
-	if moln := cloudURL(); moln != "" {
+	moln := cloudURL()
+	if moln != "" {
 		b, _ := json.Marshal(moln)
 		extra += fmt.Sprintf("window.ORMTORNET_MOLN = %s;\n", b)
-		// Introt med valet visas innan något torn finns, så det som introt
-		// annars får från tornet (/intro) står i spelarsidans texter.
-		b, err := json.Marshal(introInfo{Sprak: data.Lang, Rykten: data.Texter["rykten"], Vanta: data.Intro.Vanta,
-			Ljud: data.Text("intro_ljud"), LjudTryck: data.Text("intro_ljud_tryck"), Version: version, Protokoll: protocol})
-		if err != nil {
-			return err
+	}
+	// Introt visas innan något torn finns, så det som introt annars får
+	// från tornet (/intro) står i spelarsidans texter, på varje språk.
+	introFor := func(d *Data) (string, error) {
+		if moln == "" {
+			return "", nil
 		}
-		intro = fmt.Sprintf("window.ORMTORNET_INTRO = %s;\n", b)
+		b, err := json.Marshal(introInfo{Sprak: d.Lang, Rykten: d.Texter["rykten"], Vanta: d.Intro.Vanta,
+			Ljud: d.Text("intro_ljud"), LjudTryck: d.Text("intro_ljud_tryck"), Version: version, Protokoll: protocol})
+		if err != nil {
+			return "", err
+		}
+		return fmt.Sprintf("window.ORMTORNET_INTRO = %s;\n", b), nil
+	}
+	intro, err := introFor(data)
+	if err != nil {
+		return err
 	}
 	for page, texts := range map[string]map[string]string{"spelarsidan": data.Spelarsidan, "vardsidan": data.Vardsidan} {
 		b, err := json.Marshal(map[string]any{"sprak": data.Lang, "texter": texts})
@@ -71,7 +81,11 @@ func writeSite(dir string, data *Data, other ...*Data) error {
 		if err != nil {
 			return err
 		}
-		js := fmt.Sprintf("window.UI = %s;\n", b)
+		in, err := introFor(d)
+		if err != nil {
+			return err
+		}
+		js := fmt.Sprintf("window.UI = %s;\n", b) + in
 		if err := writeFile(filepath.Join(dir, "texter", "spelarsidan."+d.Lang+".js"), []byte(js)); err != nil {
 			return err
 		}
