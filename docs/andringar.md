@@ -32,6 +32,14 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Salen, steg 1: majoriteten
+
+- **Redo är en röst.** Vandringen börjar genast när alla människor är
+  redo, och tio sekunder efter att fler än hälften är det; de som inte var
+  redo följer med. AI-spelarna har inga röster. Översta raden visar till
+  exempel "2 av 3 redo · vandringen börjar om 9 s". Samma sak gäller Nytt
+  torn i slutet (docs/salen.md).
+
 ### Nivå 4, steg 3: Kliv in
 
 - I molnet har introt knappen **Kliv in**, för den som bara vill vandra.

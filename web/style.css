@@ -256,6 +256,7 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 #choiceNote:empty { display: none; }
 /* Kliv in och Öppna torn: små knappar på en rad, och listan under. */
 #introRow { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+#introRow[hidden], #openList[hidden] { display: none; }
 #walkIn, #openTowers {
   background: none;
   border: none;

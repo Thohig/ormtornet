@@ -1,6 +1,7 @@
 # Salen: alla torn på ett ställe
 
-*Förslag 2026-12-12. Inget här är byggt eller bestämt.* Det bygger på
+*Förslag 2026-12-12, beslutat samma dag: förslagen i tabellen under
+Beslut gäller som de står. Avsnittet Steg säger vad som är byggt.* Det bygger på
 nivå 4 (docs/niva4.md), där steg 1–3 är byggda. Om förslaget tas ersätter
 det steg 2 (Privat eller Öppet) och ändrar steg 3 (Kliv in).
 
@@ -106,9 +107,11 @@ still för att ingen ska komma iväg. Förslaget:
   Gränserna per adress (nya torn, kliv in, felaktiga försök) gäller som
   idag.
 
-## Att besluta
+## Beslut
 
-| # | Fråga | Förslag |
+Tagna 2026-12-12: förslagen i tabellen gäller som de står.
+
+| # | Fråga | Beslut |
 |---|---|---|
 | 1 | Vad heter sidan med tornen? | Salen. |
 | 2 | Ska pågående vandringar stå i salen? | Ja, men inte gå att gå in i. |
@@ -125,6 +128,30 @@ still för att ingen ska komma iväg. Förslaget:
 
 1. **Majoriteten.** Redo som röst, nedräkningen och raden överst. Det
    rör bara spelet och går att prova direkt, också utan salen.
+
+   *Byggt 2026-12-12.* `rosterna.go`, `checkStart` och `launch` i
+   `game.go`, `updateTimer` i `web/app.js`. Avvikelser och fynd:
+   - Alla redo börjar genast, som förut. Fler än hälften startar
+     nedräkningen på 10 sekunder, och när den är slut räknas rösterna
+     igen. Minsta antalet vandrare (`-min`) gäller som förut, med
+     AI-spelarna inräknade, fast de inte röstar.
+   - Det går inte att ta tillbaka Redo; det har aldrig gått. Majoriteten
+     försvinner bara när någon ny kommer (då stannar nedräkningen genast)
+     eller när någon som var redo går (då räknas den om när nedräkningen
+     är slut).
+   - Alla får en rad i loggen när nedräkningen börjar (`majoritet_redo`,
+     och `majoritet_nytt` i slutet). Översta raden visar till exempel "2
+     av 3 redo · vandringen börjar om 9 s", i slutet "nytt torn om 9 s".
+     Texterna om lobbyn säger nu att tio sekunder efter att fler än hälften
+     är redo räcker.
+   - Kliv in-tornens 30 sekunder står kvar; raden visar den närmaste av de
+     två tiderna, och tornväktaren ser den i `start_om`.
+   - Fynd i provet: Kliv in syntes på introt i ett torn utan molnet,
+     eftersom raden hade `display: flex`, som tog över `hidden`. Felet kom
+     med steg 3 i niva4.md och är rättat.
+   - Provat i webbläsaren med tre spelare i var sin flik: två redo gav
+     nedräkningen hos alla, och den tredje följde med in i klassvalet.
+     Webbläsarprovet kördes inte (Playwright finns inte på datorn).
 2. **Salen.** `GET /ormtornet/torn` med alla torn och deras läge, sidan
    med listan, Kliv in och Starta ett nytt torn. Introt leder dit.
    Privat och Öppet tas bort.

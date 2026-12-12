@@ -441,7 +441,9 @@ type Game struct {
 	deadline  time.Time
 	timer     *time.Timer
 	walkin    *time.Timer // startar ett kliv in-torn efter väntetiden (klivin.go)
-	chooseGen int         // räknas upp vid varje klassval, så att en gammal tidsgräns inte startar något
+	vote      *time.Timer // nedräkningen när en majoritet är redo (rosterna.go)
+	voteAt    time.Time
+	chooseGen int // räknas upp vid varje klassval, så att en gammal tidsgräns inte startar något
 
 	deck      []string // ormkorten som är kvar
 	deckSleep int      // antal sovkort när leken byggdes
@@ -1039,8 +1041,8 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		st.NameParts = g.namePartsFor(me)
 		g.eventState(me, &st)
 	}
-	if g.phase == phaseLobby && g.walkin != nil {
-		st.DeadlineMs = max(0, time.Until(g.deadline).Milliseconds())
+	if at := g.startAt(); !at.IsZero() {
+		st.DeadlineMs = max(0, time.Until(at).Milliseconds())
 	}
 	if g.phase == phaseChoose {
 		st.Offer = g.classCards(me)
@@ -1339,6 +1341,7 @@ func (g *Game) Join(c *Client, rawName string) {
 		g.logTo(p, g.data.Text("namn_givet", "namn", name), "rost")
 		g.logTo(p, g.data.Text("sen_ankomst", "namn", name), "syn")
 		g.logOthers(p, g.hiddenText("ansluter", "namn", name, "horn", g.data.Horn[slot]), "info")
+		g.recount()
 		return
 	}
 	horn := g.data.Horn[slot]
@@ -1363,6 +1366,7 @@ func (g *Game) Join(c *Client, rawName string) {
 	}
 	g.logOthers(p, g.hiddenText("ansluter", "namn", name, "horn", horn), "info")
 	g.walkinJoined()
+	g.recount()
 }
 
 func (g *Game) Leave(c *Client) {
@@ -1447,44 +1451,46 @@ func (g *Game) Ready(c *Client) {
 	}
 }
 
-// checkStart startar spelet när alla anslutna människor är redo.
-// Datorspelare är alltid redo, men minst en människa måste vara med.
+// checkStart startar spelet när alla anslutna människor är redo, och
+// räknar ner när fler än hälften är det (rosterna.go). AI-spelarna har
+// inga röster, men minst en människa måste vara med.
 func (g *Game) checkStart() bool {
 	if g.phase == phaseChoose {
 		return g.checkChosen()
 	}
-	n, humans := 0, 0
-	for _, p := range g.players {
-		if p == nil || !p.present() {
-			continue
-		}
-		if p.bot == nil {
-			if !p.Ready {
-				return false
-			}
-			humans++
-		}
-		n++
-	}
+	n, humans, ready := g.votes()
 	if humans == 0 || n < g.cfg.MinPlayers {
+		g.voteStop()
 		return false
 	}
+	if ready < humans {
+		g.voteCount(ready, humans)
+		return false
+	}
+	g.launch()
+	return true
+}
+
+// launch går vidare från lobbyn eller slutet: till klassvalet, eller från
+// slutet till ett nytt torn i lobbyn.
+func (g *Game) launch() {
+	g.voteStop()
 	if g.phase == phaseEnd && g.cfg.Classes {
 		// Nytt torn: tillbaka till lobbyn, där alla får välja klass igen.
 		g.toLobby("")
-		return true
+		return
 	}
 	if g.phase == phaseEnd {
 		g.towerForNext()
 	}
 	g.begin()
-	return true
 }
 
 // begin går från lobbyn till klassvalet, eller direkt in i vandringen när
 // klasserna är avstängda.
 func (g *Game) begin() {
 	g.walkinStop()
+	g.voteStop()
 	// De som lämnade förra vandringen och inte kom tillbaka är inte med längre.
 	// Det görs här och inte när vandringen startar, så att den som tappar
 	// anslutningen under klassvalet får behålla sin plats.
@@ -1502,6 +1508,7 @@ func (g *Game) begin() {
 // lobbyn. När alla är redo igen väljer de nya klasser. why är en textnyckel
 // som står före raden om det nya tornet, eller tom.
 func (g *Game) toLobby(why string) {
+	g.voteStop()
 	if g.nextData != nil {
 		g.useData(g.nextData)
 	}

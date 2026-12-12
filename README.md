@@ -171,8 +171,12 @@ kommer inte åt den.
    och uppmaningen att klicka under `intro_ljud`.
 2. Tornet ger dig ett namn, till exempel "Dagny Ekfot", och loggen säger
    "Tornet kallar dig Dagny Ekfot." Ingen skriver något namn.
-3. Tryck Enter, eller Redo i översta raden, när du är redo. Vandringen
-   börjar när alla är redo.
+3. Tryck Enter, eller Redo i översta raden, när du är redo. Redo är en
+   röst: vandringen börjar genast när alla är redo, och tio sekunder
+   efter att fler än hälften är det, och de som inte var redo följer med.
+   Översta raden visar till exempel "2 av 3 redo · vandringen börjar om
+   8 s". AI-spelarna har inga röster. Samma sak gäller Nytt torn i
+   slutet (docs/salen.md).
 
 ### Vad en spelare ser
 
@@ -506,7 +510,7 @@ på skärmen sedan 2026-11-24.
 
 ### Klasser
 
-När alla är redo i lobbyn kommer klassvalet: en skärm med ett spelkort
+När lobbyn har röstat kommer klassvalet: en skärm med ett spelkort
 för varje klass. Var och en väljer ett kort med 1–9, ett klick eller ett
 tryck; de två sista av de elva korten har ingen siffra. Ingen klass finns två gånger i samma torn, så kort som andra har
 tagit går inte att välja. Vandringen börjar när alla har valt, eller när

@@ -1987,11 +1987,16 @@ let lastTick = -1;
 function updateTimer() {
   const el = $("turn");
   if (!state) return;
+  // Nedräkningen när en majoritet är redo (rosterna.go), eller när ett
+  // kliv in-torn startar självt (klivin.go).
+  const left = (state.phase === "lobby" || state.phase === "slut") && state.deadlineMs > 0
+    ? Math.ceil(Math.max(0, state.deadlineMs - (performance.now() - state.receivedAt)) / 1000) : 0;
   if (state.phase === "lobby") {
     const n = state.players.filter((p) => p.online).length;
-    // Ett kliv in-torn startar självt efter en stund (klivin.go).
-    const left = state.deadlineMs > 0 ? Math.ceil(Math.max(0, state.deadlineMs - (performance.now() - state.receivedAt)) / 1000) : 0;
-    const lage = left > 0 ? t("topp_borjar_om", { sek: left }) : t(n < state.minPlayers ? "topp_vantar_vandrare" : "topp_vantar_redo");
+    const humans = state.players.filter((p) => p.online && !p.bot);
+    const ready = humans.filter((p) => p.ready).length;
+    let lage = left > 0 ? t("topp_borjar_om", { sek: left }) : t(n < state.minPlayers ? "topp_vantar_vandrare" : "topp_vantar_redo");
+    if (humans.length > 1 && ready > 0) lage = t("topp_redo", { redo: ready, av: humans.length }) + " · " + lage;
     el.textContent = t("topp_lobby", { lage, storlek: state.size });
     el.classList.remove("urgent");
     return;
@@ -2002,7 +2007,7 @@ function updateTimer() {
     return;
   }
   if (state.phase === "slut") {
-    el.textContent = t(state.sun > 0 ? "topp_slut" : "topp_solen_nere");
+    el.textContent = t(state.sun > 0 ? "topp_slut" : "topp_solen_nere") + (left > 0 ? " · " + t("topp_nytt_om", { sek: left }) : "");
     el.classList.remove("urgent");
     return;
   }

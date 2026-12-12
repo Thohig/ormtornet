@@ -314,9 +314,11 @@ Skriv dit när ett steg är klart.
   Dagens torn senare. Besluten är tagna (avsnittet Beslut), och avsnittet
   Steg säger vad som är byggt. Fråga inte om besluten igen; stanna efter
   varje steg.
-- [docs/salen.md](docs/salen.md): förslaget om salen, en sida med alla
-  torn i molnet och knappen för ett nytt, utan privata torn och kanske
-  utan tornet i fliken. Inget är bestämt; fråga innan du bygger.
+- [docs/salen.md](docs/salen.md): salen, en sida med alla torn i molnet
+  och knappen för ett nytt, utan privata torn och utan tornet i fliken,
+  och vandringen som börjar när en majoritet av människorna är redo.
+  Besluten är tagna (avsnittet Beslut), och avsnittet Steg säger vad som
+  är byggt. Fråga inte om besluten igen; stanna efter varje steg.
 - [docs/provspel-2026-12-12.md](docs/provspel-2026-12-12.md): tornet i
   molnet över internet med robotar och värdlänken i telefonens storlek,
   felet med den stängda värdsidan som frågade servern, och listan för

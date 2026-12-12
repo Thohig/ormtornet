@@ -945,16 +945,22 @@
       "{namn}, the wandering has just ended. You will be part of it when the next tower rises. Press Enter when you are ready (on a touch screen: New tower)."
     ],
     "lobby": [
-      "Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready and enough have come (at least {min})."
+      "Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, or ten seconds after more than half are, and enough have come (at least {min})."
     ],
     "lobby_kliv_in": [
-      "Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, and at the latest {sek} seconds after the first one came. The tower fills up with wanderers it steers itself."
+      "Press Enter when you are ready (on a touch screen: Ready). The wandering begins when more than half are ready, and at the latest {sek} seconds after the first one came. The tower fills up with wanderers it steers itself."
     ],
     "redo_andra": [
       "{namn} is ready."
     ],
     "vantar_pa_andra": [
       "You wait for the others by the gate."
+    ],
+    "majoritet_redo": [
+      "More than half are ready. The wandering begins in {sek} seconds, and those who are not ready come along."
+    ],
+    "majoritet_nytt": [
+      "More than half want to go on. A new tower rises in {sek} seconds."
     ],
     "start": [
       "The sun stands {sol} hand-breadths above the horizon.",
@@ -1370,10 +1376,10 @@
       "The game master has changed the tower. The wandering that was is over."
     ],
     "nytt_torn": [
-      "A new tower rises out of the mist. Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready and enough have come (at least {min})."
+      "A new tower rises out of the mist. Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, or ten seconds after more than half are, and enough have come (at least {min})."
     ],
     "nytt_torn_kliv_in": [
-      "A new tower rises out of the mist. Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, and at the latest {sek} seconds after the first one came."
+      "A new tower rises out of the mist. Press Enter when you are ready (on a touch screen: Ready). The wandering begins when more than half are ready, and at the latest {sek} seconds after the first one came."
     ],
     "spela_igen": [
       "Press Enter to go into a new tower (on a touch screen: New tower)."
