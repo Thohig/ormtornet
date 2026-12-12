@@ -43,12 +43,36 @@ func main() {
 	check := flag.Bool("kontrollera", false, "kontrollera datafilerna och avsluta")
 	site := flag.String("sida", "", "skriv sidorna för GitHub Pages till mappen och avsluta (verktyg/bygg-sida.sh lägger till tornet)")
 	lang := flag.String("sprak", defaultSettings.Sprak, "språket i spelet och på värdsidan: sv eller en (texter som inte är översatta visas på svenska)")
+	cloud := flag.Bool("moln", false, "kör tornet åt tornväktaren på servern (docs/server.md): inställningarna som JSON på stdin, spelledaren känns igen på tornväktarens huvud, raden redo på stdout")
+	showVersion := flag.Bool("version", false, "skriv tornets version och avsluta")
 	flag.Parse()
+	if *showVersion {
+		fmt.Println(version)
+		return
+	}
+	dataSet := false
+	flag.Visit(func(f *flag.Flag) { dataSet = dataSet || f.Name == "data" })
+	if *cloud {
+		// Servern har ingen data/ och sparar inga inställningar; de kommer
+		// från spelledarens webbläsare och sparas där.
+		isHost = cloudHost
+		*settingsPath = ""
+		*openPage, *awake = false, false
+		if !dataSet {
+			*dataPath = ""
+		}
+	}
 
 	// Spelledarens sparade inställningar gäller, utom det som anges med
 	// flaggor: de gäller bara den här gången. Solen, turtiden och minsta
 	// antalet är inga inställningar; flaggorna finns för den som provar.
-	settings, err := loadSettings(*settingsPath)
+	var settings Settings
+	var err error
+	if *cloud {
+		settings, err = readSettings(os.Stdin)
+	} else {
+		settings, err = loadSettings(*settingsPath)
+	}
 	if err != nil {
 		fmt.Printf("Kunde inte läsa sparade inställningar (%v). Använder standard.\n", err)
 	}
@@ -116,6 +140,11 @@ func main() {
 	mux := http.NewServeMux()
 	mux.Handle("/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
+		if *cloud {
+			// Sidorna kommer från GitHub Pages.
+			http.NotFound(w, r)
+			return
+		}
 		files.ServeHTTP(w, r)
 	}))
 	mux.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
@@ -123,11 +152,11 @@ func main() {
 		if err != nil {
 			return
 		}
-		game.serve(conn, isLocal(r))
+		game.serve(conn, isHost(r))
 	})
 
-	ln, err := net.Listen("tcp", *addr)
-	if err != nil {
+	ln, err := listen(*addr)
+	if err != nil && !isUnixAddr(*addr) {
 		_, port, _ := net.SplitHostPort(*addr)
 		if errors.Is(err, syscall.EADDRINUSE) && towerRunning(port) {
 			fmt.Println("Ormtornet är redan igång på den här datorn.")
@@ -142,6 +171,9 @@ func main() {
 		}
 		log.Fatalf("kan inte lyssna på %s: %v", *addr, err)
 	}
+	if err != nil {
+		log.Fatalf("kan inte lyssna på %s: %v", *addr, err)
+	}
 	_, port, _ := net.SplitHostPort(ln.Addr().String())
 
 	// Tornet stänger på samma sätt från knappen på värdsidan och från
@@ -151,6 +183,11 @@ func main() {
 		fmt.Println("Tornet stänger ...")
 		game.Close()
 		time.Sleep(1500 * time.Millisecond) // låt meddelandet nå fram
+		if isUnixAddr(*addr) {
+			// Lyssnaren får vara kvar tills programmet slutar (annars
+			// avslutar http.Serve med ett fel), men uttaget städas bort.
+			os.Remove(strings.TrimPrefix(*addr, "unix:"))
+		}
 		fmt.Println("Tornet är stängt.")
 		os.Exit(0)
 	})
@@ -167,8 +204,14 @@ func main() {
 		os.Exit(1)
 	}()
 	addrs := hostAddrs{Name: "http://" + localName() + ":" + port, IPs: []string{}}
-	for _, ip := range lanIPs() {
-		addrs.IPs = append(addrs.IPs, "http://"+ip+":"+port)
+	if *cloud {
+		// Länken till Bjud in, från tornväktaren. Den står i miljön och
+		// inte på kommandoraden, där andra program kan läsa den.
+		addrs.Name = os.Getenv("ORMTORNET_LANK")
+	} else {
+		for _, ip := range lanIPs() {
+			addrs.IPs = append(addrs.IPs, "http://"+ip+":"+port)
+		}
 	}
 	addHostRoutes(mux, sub, game, addrs, hostHooks{
 		Close: closeTower,
@@ -178,6 +221,13 @@ func main() {
 			return d, err
 		},
 	})
+
+	if *cloud {
+		autoClose(game, *autostop, *abandoned, closeTower)
+		// Tornväktaren väntar på den här raden innan den skickar någon hit.
+		fmt.Println(readyLine())
+		log.Fatal(http.Serve(ln, mux))
+	}
 
 	fmt.Println("Ormtornet är vaket.")
 	fmt.Println("Texter från:", src)
@@ -212,28 +262,13 @@ func main() {
 		}
 	}
 	fmt.Println("Stäng tornet med Ctrl+C eller knappen på värdsidan.")
-	if *autostop > 0 || *abandoned > 0 {
-		if *autostop > 0 {
-			fmt.Printf("Tornet stänger av sig självt när det har stått tomt i %s.\n", short(*autostop))
-		}
-		if *abandoned > 0 {
-			fmt.Printf("Senast när ingen har gjort något på %s.\n", short(*abandoned))
-		}
-		every := 15 * time.Second
-		for _, d := range []time.Duration{*autostop, *abandoned} {
-			if d > 0 {
-				every = min(every, d/4)
-			}
-		}
-		go func() {
-			for range time.Tick(every) {
-				if game.ShouldClose(*autostop, *abandoned) {
-					fmt.Print("\nIngen är kvar vid tornet.")
-					closeTower()
-				}
-			}
-		}()
+	if *autostop > 0 {
+		fmt.Printf("Tornet stänger av sig självt när det har stått tomt i %s.\n", short(*autostop))
 	}
+	if *abandoned > 0 {
+		fmt.Printf("Senast när ingen har gjort något på %s.\n", short(*abandoned))
+	}
+	autoClose(game, *autostop, *abandoned, closeTower)
 	fmt.Println()
 	if *openPage {
 		openBrowser("http://localhost:" + port + "/")
@@ -299,4 +334,26 @@ func lanIPs() []string {
 		}
 	}
 	return ips
+}
+
+// autoClose stänger tornet när det har stått tomt i empty eller ingen har
+// gjort något på abandoned (0 = regeln gäller inte).
+func autoClose(game *Game, empty, abandoned time.Duration, closeTower func()) {
+	if empty <= 0 && abandoned <= 0 {
+		return
+	}
+	every := 15 * time.Second
+	for _, d := range []time.Duration{empty, abandoned} {
+		if d > 0 {
+			every = min(every, d/4)
+		}
+	}
+	go func() {
+		for range time.Tick(every) {
+			if game.ShouldClose(empty, abandoned) {
+				fmt.Print("\nIngen är kvar vid tornet.")
+				closeTower()
+			}
+		}
+	}()
 }

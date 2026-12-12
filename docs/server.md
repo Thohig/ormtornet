@@ -1,7 +1,7 @@
 # Tornet i molnet
 
-Status: förslag, skrivet 2026-12-12. Inget är byggt. Frågorna under
-[Att besluta](#att-besluta) behöver svar innan steg 1 börjar.
+Status: förslag, skrivet 2026-12-12. Besluten togs samma dag: alla
+förslag under [Beslut](#beslut) gäller. Steg 1 är byggt.
 
 Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från
@@ -199,7 +199,7 @@ Värdnyckeln ersätter `localOnly` när tornet är i molnet.
   `…/ormtornet/#torn=<kod>&nyckel=<spelarnyckel>&moln=1&vard=<värdnyckel>`.
   Sidan som öppnar den sparar värdnyckeln i sin `localStorage` och tar bort
   den ur adressfältet med `history.replaceState`. Det är så spelledaren
-  stänger datorn och fortsätter som spelledare på telefonen (se fråga 3).
+  stänger datorn och fortsätter som spelledare på telefonen (beslut 3).
 
 Värdnyckeln är inte ett konto och skyddar inte mot den som skapar en ny
 nyckel för varje torn. Det skyddet är gränserna per IP-adress.
@@ -513,9 +513,11 @@ Inget här gör dem svåra:
   är tornväktarens egna. Nya vägar som `/ormtornet/oppna` och
   `/ormtornet/repris/<id>` får plats bredvid.
 
-## Att besluta
+## Beslut
 
-| # | Fråga | Förslag |
+Tagna 2026-12-12: förslagen i tabellen gäller som de står.
+
+| # | Fråga | Beslut |
 |---|---|---|
 | 1 | Ska molnet vara förvalt när servern svarar? | Ja, som för Kille. Öppna tornet i molnet står först och är den stora knappen; Öppna tornet i min flik står bredvid. |
 | 2 | Tornväktaren som eget program eller läge i samma program? | Läge i samma program (`-vaktare`), se ovan. |
@@ -537,6 +539,37 @@ fungerar som förut efter vart och ett.
    bakom `localOnly`, `/intro` och `/ws`, lyssna på ett unix-uttag,
    inställningar från stdin, `ORMTORNET_LANK`, raden `redo` på stdout,
    `-version`, `version` och `protokoll` i välkomstmeddelandet. Tester.
+   *Byggt 2026-12-12.* `moln.go` (uttaget, inställningarna, raden `redo`),
+   `version.go` (`version`, `protocol` och meddelandet `version`, som är
+   det första tornet skickar på `/ws`, i programmet, i skalet och i molnet),
+   `isHost` och `cloudHost` i `host.go`. `-addr unix:/sökväg` fungerar
+   också utan `-moln`. `version` och `protokoll` står även i `/intro`.
+   `verktyg/bygg-sida.sh` bygger in versionen i `torn.wasm` när
+   `GITHUB_SHA` finns. Avvikelser och fynd:
+   - Med `-moln` läses de inbyggda datafilerna, om inte `-data` anges.
+     Inställningarna sparas inte, och `-oppna` och `-vaken` gäller inte.
+     Introt, tornets banner och adresserna i nätverket skrivs inte ut;
+     stdout har raden `redo` och sedan tornets vanliga rader (fröet för
+     varje vandring och när tornet stänger), som tornväktaren hoppar över
+     eftersom de inte börjar med `{`.
+   - När tornet stänger tas uttagsfilen bort, men lyssnaren får vara kvar
+     tills programmet slutar. Att stänga lyssnaren gjorde att tornet
+     avslutades med fel (hittat av testerna).
+   - Spelarsidan och robotarna struntar i meddelandet `version` än så
+     länge; sidan använder det i steg 4.
+   - Provat: `moln_test.go` startar ett riktigt torn i molnläge (testprogrammet
+     kör sig självt, `TestMain`) och frågar det över uttaget: raden `redo`,
+     `/intro` med och utan huvudet, värdsidan som svarar 403 utan huvudet,
+     inställningarna från stdin, länken från `ORMTORNET_LANK`, 404 på `/`,
+     `version` först på `/ws` och Stäng tornet, som avslutar programmet och
+     tar bort uttaget. Robotarna spelade fyra vandringar utan trasiga
+     texter, och lobbyn fungerar i webbläsaren från programmet.
+     Webbläsarprovet kördes inte, eftersom Playwright inte är installerat
+     här.
+   - Prova för hand:
+     `echo '{"ai":2}' | go run . -moln -addr unix:/tmp/torn.sock` och i en
+     annan terminal
+     `curl --unix-socket /tmp/torn.sock -H 'X-Ormtornet-Vard: 1' http://torn/spelledare/status`.
 2. **Tornväktaren.** `-vaktare`: skapa, skicka vidare (HTTP och WebSocket),
    nycklar, Origin, CORS, gränser, hälsa, `mitt`, städning och hård gräns.
    `vaktare_test.go` med riktiga torn. Går att prova med `curl` och

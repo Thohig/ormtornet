@@ -99,6 +99,8 @@ type introInfo struct {
 	Vanta     int      `json:"vanta"`     // sekunder innan knappen visas
 	Ljud      string   `json:"ljud"`      // uppmaningen att klicka för att höra stormen
 	LjudTryck string   `json:"ljudTryck"` // samma uppmaning på en pekskärm
+	Version   string   `json:"version"`   // tornets version (version.go)
+	Protokoll int      `json:"protokoll"` // tornets protokoll (version.go)
 }
 
 // Intro väljer rykten till startsidan.
@@ -106,7 +108,26 @@ func (g *Game) Intro() introInfo {
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	return introInfo{Sprak: g.base.Lang, Rykten: g.data.Texter["rykten"],
-		Vanta: g.data.Intro.Vanta, Ljud: g.data.Text("intro_ljud"), LjudTryck: g.data.Text("intro_ljud_tryck")}
+		Vanta: g.data.Intro.Vanta, Ljud: g.data.Text("intro_ljud"), LjudTryck: g.data.Text("intro_ljud_tryck"),
+		Version: version, Protokoll: protocol}
+}
+
+// isHost avgör om en förfrågan kommer från spelledaren. Det är isLocal i
+// programmet och i webbläsaren, och cloudHost när tornet körs i molnet
+// (-moln, docs/server.md).
+var isHost = isLocal
+
+// cloudHeader sätts av tornväktaren när värdnyckeln stämmer. Tornet i
+// molnet lyssnar på ett unix-uttag som bara tornväktaren når, och
+// tornväktaren tar bort huvudet från det som kommer utifrån; därför går det
+// att lita på.
+const cloudHeader = "X-Ormtornet-Vard"
+
+// cloudHost är isHost för tornet i molnet: spelledaren känns igen på
+// huvudet från tornväktaren, inte på adressen, eftersom allt kommer från
+// samma dator bakom tornväktaren.
+func cloudHost(r *http.Request) bool {
+	return r.Header.Get(cloudHeader) == "1"
 }
 
 // isLocal är sant när förfrågan kommer från den här datorn, oavsett om den
@@ -137,7 +158,7 @@ func isLocal(r *http.Request) bool {
 
 func localOnly(h http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		if !isLocal(r) {
+		if !isHost(r) {
 			http.Error(w, "Den här sidan visas bara på datorn som kör tornet.", http.StatusForbidden)
 			return
 		}
@@ -289,7 +310,7 @@ func addHostRoutes(mux *http.ServeMux, web fs.FS, game *Game, addrs hostAddrs, h
 	mux.HandleFunc("GET /intro", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		info := game.Intro()
-		info.Vard = isLocal(r)
+		info.Vard = isHost(r)
 		if info.Vard && r.URL.Query().Has("synlig") {
 			game.Touch() // introt syns på tornets dator
 		}

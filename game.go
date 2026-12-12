@@ -2224,6 +2224,9 @@ type msgConn interface {
 
 func (g *Game) serve(conn msgConn, local bool) {
 	c := &Client{conn: conn, send: make(chan []byte, 64), local: local}
+	if b, err := json.Marshal(versionMsg()); err == nil {
+		c.send <- b // först av allt: vilken version tornet är
+	}
 	go func() {
 		for b := range c.send {
 			if err := conn.WriteText(b); err != nil {

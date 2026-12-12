@@ -15,6 +15,8 @@ dir="${1:-sida}"
 
 rm -rf "$dir"
 go run . -sida "$dir"
-GOOS=js GOARCH=wasm go build -trimpath -ldflags="-s -w" -o "$dir/torn.wasm" .
+# Tornets version är början av commiten, som sidornas (sida.go, version.go).
+ver=$(printf '%s' "${GITHUB_SHA:-}" | cut -c1-8)
+GOOS=js GOARCH=wasm go build -trimpath -ldflags="-s -w${ver:+ -X main.version=$ver}" -o "$dir/torn.wasm" .
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" "$dir/"
 echo "Tornet är byggt i $dir/ ($(du -h "$dir/torn.wasm" | cut -f1) för torn.wasm)."

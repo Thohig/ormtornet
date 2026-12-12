@@ -4,6 +4,19 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som spelar
 eller leder tornet.
 
+## 2026-12-12
+
+### Tornet i molnet, steg 1
+
+Förberedelse för att tornet ska kunna köras på servern
+([docs/server.md](server.md)). Inget ändras för den som spelar:
+
+- Tornet kan köras i molnläge (`-moln`) och lyssna på ett unix-uttag.
+  Då känns spelledaren igen på ett huvud från tornväktaren i stället för
+  på datorn, och inställningarna kommer från spelledarens webbläsare.
+- Tornet säger sin version och sitt protokoll när någon ansluter, och i
+  `/intro`. `-version` skriver versionen.
+
 ## 2026-11-26
 
 ### Ingen blir instängd
