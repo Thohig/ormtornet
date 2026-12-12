@@ -45,9 +45,36 @@ func main() {
 	lang := flag.String("sprak", defaultSettings.Sprak, "språket i spelet och på värdsidan: sv eller en (texter som inte är översatta visas på svenska)")
 	cloud := flag.Bool("moln", false, "kör tornet åt tornväktaren på servern (docs/server.md): inställningarna som JSON på stdin, spelledaren känns igen på tornväktarens huvud, raden redo på stdout")
 	showVersion := flag.Bool("version", false, "skriv tornets version och avsluta")
+	vaktareMode := flag.Bool("vaktare", false, "kör tornväktaren, som startar ett torn i molnläge per spelledare och skickar /ormtornet/<kod>/ dit (docs/server.md)")
+	origins := flag.String("origins", "https://thohig.github.io", "tornväktaren: webbplatserna som får använda tornen, med komma emellan")
+	socketDir := flag.String("uttag", "", "tornväktaren: mappen för tornens uttag (standard: RUNTIME_DIRECTORY från systemd, annars en tillfällig mapp)")
+	maxTowers := flag.Int("max-torn", 20, "tornväktaren: högst så många torn samtidigt")
+	lifetime := flag.Duration("livslangd", 24*time.Hour, "tornväktaren: ett torn stängs senast efter så lång tid")
+	link := flag.String("lank", "https://thohig.github.io/ormtornet/", "tornväktaren: sidan som spelarnas länk går till")
+	towerFlags := flag.String("torn-flaggor", "", "tornväktaren: fler flaggor till tornen, som \"-sol 12 -turtid 3s -min 1\" (för den som provar)")
 	flag.Parse()
 	if *showVersion {
 		fmt.Println(version)
+		return
+	}
+	if *vaktareMode {
+		dir := *socketDir
+		if dir == "" {
+			dir = os.Getenv("RUNTIME_DIRECTORY")
+		}
+		if dir == "" {
+			tmp, err := os.MkdirTemp("", "ormtornet")
+			if err != nil {
+				log.Fatal(err)
+			}
+			dir = tmp
+		}
+		args := []string{"-autostopp", autostop.String(), "-autostopp-max", abandoned.String()}
+		runVaktare(*addr, vaktareConfig{
+			Origins: strings.Split(*origins, ","), SocketDir: dir, Link: *link,
+			MaxTowers: *maxTowers, Lifetime: *lifetime,
+			TowerArgs: append(args, strings.Fields(*towerFlags)...),
+		})
 		return
 	}
 	dataSet := false

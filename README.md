@@ -1083,6 +1083,7 @@ till nästa gång. Flaggorna nedan gäller före det sparade, men bara den gång
 - `-autostopp 10m` stänger tornet när ingen spelare är ansluten och ingen sida har synts på tornets dator så länge (`0` = aldrig)
 - `-autostopp-max 12h` stänger tornet när ingen har gjort något så länge, även om flikar står öppna (`0` = aldrig)
 - `-moln` kör tornet åt tornväktaren på servern ([docs/server.md](docs/server.md)): inställningarna läses som JSON på stdin, spelledaren känns igen på tornväktarens huvud `X-Ormtornet-Vard` i stället för på datorn, och tornet skriver en rad `{"t":"redo",…}` när det lyssnar. Används med `-addr unix:/sökväg`, som också fungerar utan `-moln`
+- `-vaktare` kör tornväktaren, som startar ett torn i molnläge per spelledare och skickar `/ormtornet/<kod>/` dit ([docs/server.md](docs/server.md)). Den har egna flaggor: `-origins` (webbplatserna som får använda tornen, standard `https://thohig.github.io`), `-uttag` (mappen för tornens uttag), `-max-torn 20`, `-livslangd 24h` (ett torn stängs senast då), `-lank` (sidan spelarnas länk går till) och `-torn-flaggor` (fler flaggor till tornen, för den som provar, till exempel `"-sol 12 -turtid 3s"`). `-autostopp` och `-autostopp-max` går vidare till tornen
 - `-version` skriver tornets version (början av commiten när det är byggt på GitHub, annars `utveckling`) och avslutar
 - `-installningar fil` var spelledarens inställningar sparas (standard `~/Library/Application Support/Ormtornet/installningar.json`, tom för att inte spara)
 

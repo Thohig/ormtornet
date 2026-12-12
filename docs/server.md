@@ -1,7 +1,7 @@
 # Tornet i molnet
 
 Status: förslag, skrivet 2026-12-12. Besluten togs samma dag: alla
-förslag under [Beslut](#beslut) gäller. Steg 1 är byggt.
+förslag under [Beslut](#beslut) gäller. Steg 1–2 är byggda.
 
 Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från
@@ -418,8 +418,9 @@ servern `systemctl disable --now ormtornet` och import-raden ur Caddyfile.
 ## Säkerhet
 
 - **Nycklarna** är slumpade med `crypto/rand`, 120 bitar eller mer.
-  Tornväktaren sparar bara hashar och loggar aldrig nycklar eller adresser
-  med nycklar i.
+  Tornväktaren sparar bara en hash av värdnyckeln. Spelarnyckeln hålls i
+  minnet, eftersom Tillbaka till ditt torn behöver den. Tornväktaren
+  loggar aldrig nycklar, adresser med nycklar i eller IP-adresser.
 - **Spelledarens IP-adress** syns inte för någon. Spelarna pratar bara med
   servern. Servern ser allas IP-adresser, men håller dem bara i minnet för
   gränserna.
@@ -574,6 +575,43 @@ fungerar som förut efter vart och ett.
    nycklar, Origin, CORS, gränser, hälsa, `mitt`, städning och hård gräns.
    `vaktare_test.go` med riktiga torn. Går att prova med `curl` och
    `websocat`, ännu utan sida.
+   *Byggt 2026-12-12* i `vaktare.go`, med flaggorna `-vaktare`, `-origins`,
+   `-uttag`, `-max-torn`, `-livslangd`, `-lank` och `-torn-flaggor`;
+   `-autostopp` och `-autostopp-max` går vidare till tornen. Avvikelser
+   och fynd:
+   - `POST /ormtornet/nytt` tar värdnyckeln i huvudet
+     `X-Ormtornet-Vardnyckel`, som allt annat, och inställningarna som
+     JSON i kroppen. Svaret har `kod`, `nyckel`, `lank`, `version` och
+     `finns` (sant när värdnyckeln redan hade ett torn). En värdnyckel är
+     20–64 tecken bokstäver, siffror, `-` och `_`.
+   - Felen är korta koder, inte texter: `{"fel":"full"}`, `for_manga`,
+     `okant`, `trasig`, `origin`, `starta`, `oppnas` och `saknas`.
+     Sidan får texterna i steg 4–5.
+   - Okänd kod och fel spelarnyckel ger samma svar (404 `okant`), så att
+     det inte går att se vilka koder som finns.
+   - Spelarnyckeln hålls i minnet, inte som hash, eftersom `mitt` och ett
+     nytt försök med samma värdnyckel lämnar ut den igen.
+   - Hälsan svarar också utan Origin, för utläggningens kontroll.
+     `?detaljer` med minne per torn kommer i steg 6.
+   - Tornen får `GOMEMLIMIT=48MiB`, och på Linux `oom_score_adj` 500.
+     Det är inte provat på Linux än.
+   - SIGTERM och Ctrl+C stänger alla torn, så att spelarna får beskedet,
+     och väntar högst 20 sekunder på varje. Versionsbytet med SIGHUP
+     kommer i steg 3.
+   - Provat: `vaktare_test.go` startar riktiga torn (testprogrammet i
+     molnläge) och provar skapa, samma värdnyckel igen, `mitt`,
+     spelarnyckeln i huvudet och i adressen, värdnyckeln som gör en till
+     spelledare och ett eget `X-Ormtornet-Vard` som inte räknas,
+     värdsidan som svarar 403 för spelare, Origin och CORS, WebSocket
+     genom tornväktaren, Stäng tornet, alla gränserna, `X-Forwarded-For`
+     bakom Caddy, den hårda gränsen och att alla torn stängs. För hand med
+     `curl` mot programmet: inställningarna från `nytt` gäller i tornet
+     (AI-spelare och svårighet), `-torn-flaggor` når tornet, och uttaget
+     tas bort när tornväktaren stängs.
+   - Prova för hand:
+     `go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000`
+     och sedan
+     `curl -X POST -H 'Origin: http://localhost:8000' -H 'X-Ormtornet-Vardnyckel: minvardnyckel1234567890' -d '{"ai":2}' http://127.0.0.1:8790/ormtornet/nytt`.
 3. **Versionsbytet.** `SIGHUP`, `vaktare.json`, `exec` och att ta över
    tornen. Tester som byter version mitt i en vandring.
 4. **Den tredje vägen i natet.js och värdsidan i molnet.** `ORMTORNET_MOLN`

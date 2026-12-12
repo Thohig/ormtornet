@@ -17,6 +17,14 @@ Förberedelse för att tornet ska kunna köras på servern
 - Tornet säger sin version och sitt protokoll när någon ansluter, och i
   `/intro`. `-version` skriver versionen.
 
+### Tornet i molnet, steg 2
+
+- Tornväktaren (`-vaktare`) startar ett torn per spelledare, skickar
+  spelarna dit med spelarnyckeln och gör den med värdnyckeln till
+  spelledare. Den har gränser för antalet torn, nya torn och förbindelser
+  per IP-adress och för gissningar, och ett torn lever högst ett dygn.
+  Ingen sida använder den än.
+
 ## 2026-11-26
 
 ### Ingen blir instängd

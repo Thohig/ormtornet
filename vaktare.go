@@ -1,0 +1,651 @@
+//go:build !js
+
+package main
+
+// Tornväktaren (-vaktare, docs/server.md): startar ett torn i molnläge per
+// spelledare och skickar /ormtornet/<kod>/… vidare till tornets unix-uttag.
+// Den kontrollerar nycklarna, Origin och gränserna, men tittar aldrig i det
+// som skickas mellan spelarsidan och tornet.
+//
+//	GET  /ormtornet/halsa      om servern går att använda, och versionen
+//	POST /ormtornet/nytt       skapa ett torn (värdnyckeln i huvudet,
+//	                           inställningarna som JSON)
+//	GET  /ormtornet/mitt       tornet som värdnyckeln redan har öppnat
+//	     /ormtornet/<kod>/…    till tornet, med spelarnyckeln
+//
+// Felen är korta koder ({"fel":"full"}); sidan har texterna.
+
+import (
+	"bufio"
+	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"net"
+	"net/http"
+	"net/http/httputil"
+	"net/url"
+	"os"
+	"os/exec"
+	"os/signal"
+	"path/filepath"
+	"runtime"
+	"slices"
+	"strings"
+	"sync"
+	"syscall"
+	"time"
+)
+
+const (
+	vaktarePrefix  = "/ormtornet"
+	headerKey      = "X-Ormtornet-Nyckel"     // spelarnyckeln
+	headerHostKey  = "X-Ormtornet-Vardnyckel" // värdnyckeln
+	keyAlphabet    = "abcdefghijkmnpqrstuvwxyz23456789"
+	keyLength      = 20
+	towerMemLimit  = "48MiB"
+	towerReadyWait = 15 * time.Second
+	towerStopWait  = 20 * time.Second
+)
+
+// Felkoderna tornväktaren svarar med.
+const (
+	errFull     = "full"      // högst så många torn samtidigt
+	errTooMany  = "for_manga" // för många försök från samma adress
+	errUnknown  = "okant"     // okänd kod eller fel nyckel
+	errBadReq   = "trasig"    // felaktig förfrågan
+	errOrigin   = "origin"    // från en annan webbplats
+	errStart    = "starta"    // tornet startade inte
+	errOpening  = "oppnas"    // samma värdnyckel öppnar redan ett torn
+	errNotFound = "saknas"    // värdnyckeln har inget torn
+)
+
+// vaktareConfig är tornväktarens inställningar. Nollor ger förvalen i
+// newVaktare.
+type vaktareConfig struct {
+	Origins       []string      // webbplatserna som får använda tornen
+	SocketDir     string        // mappen för tornens uttag
+	Link          string        // sidan spelarna öppnar, t.ex. https://thohig.github.io/ormtornet/
+	MaxTowers     int           // torn samtidigt
+	NewPerIPHour  int           // nya torn per IP-adress och timme
+	ConnsPerIP    int           // WebSocket-förbindelser per IP-adress
+	ConnsPerTower int           // WebSocket-förbindelser per torn
+	BadPerIPMin   int           // okända koder och fel nycklar per IP-adress och minut
+	Lifetime      time.Duration // hård gräns för ett torns liv
+	Tick          time.Duration // hur ofta livslängden kontrolleras
+	TowerArgs     []string      // flaggor till tornen, som -autostopp 10m
+
+	// Command bygger kommandot som startar ett torn; testerna byter ut det.
+	Command func(args []string) *exec.Cmd
+}
+
+type tower struct {
+	code      string
+	playerKey string // behövs för Tillbaka till ditt torn
+	hostHash  [32]byte
+	sock      string
+	version   string
+	started   time.Time
+	cmd       *exec.Cmd
+	transport *http.Transport
+	conns     int
+	done      chan struct{}
+	stopping  bool
+}
+
+type vaktare struct {
+	cfg vaktareConfig
+
+	mu       sync.Mutex
+	towers   map[string]*tower   // på kod
+	byHost   map[[32]byte]*tower // på värdnyckelns hash
+	opening  map[[32]byte]bool   // värdnycklar vars torn startar just nu
+	starting int                 // torn som startar, räknas mot MaxTowers
+	newByIP  map[string][]time.Time
+	badByIP  map[string][]time.Time
+	connsIP  map[string]int
+	closed   bool
+	stopTick chan struct{}
+}
+
+func newVaktare(cfg vaktareConfig) (*vaktare, error) {
+	def := func(v *int, d int) {
+		if *v <= 0 {
+			*v = d
+		}
+	}
+	def(&cfg.MaxTowers, 20)
+	def(&cfg.NewPerIPHour, 5)
+	def(&cfg.ConnsPerIP, 20)
+	def(&cfg.ConnsPerTower, 30)
+	def(&cfg.BadPerIPMin, 20)
+	if cfg.Lifetime <= 0 {
+		cfg.Lifetime = 24 * time.Hour
+	}
+	if cfg.Tick <= 0 {
+		cfg.Tick = time.Minute
+	}
+	if cfg.Link == "" {
+		cfg.Link = "https://thohig.github.io/ormtornet/"
+	}
+	if cfg.Command == nil {
+		exe, err := os.Executable()
+		if err != nil {
+			return nil, err
+		}
+		cfg.Command = func(args []string) *exec.Cmd { return exec.Command(exe, args...) }
+	}
+	if cfg.SocketDir == "" {
+		return nil, errors.New("mappen för uttagen saknas")
+	}
+	if err := os.MkdirAll(cfg.SocketDir, 0o700); err != nil {
+		return nil, err
+	}
+	if err := os.Chmod(cfg.SocketDir, 0o700); err != nil {
+		return nil, err
+	}
+	v := &vaktare{
+		cfg: cfg, towers: map[string]*tower{}, byHost: map[[32]byte]*tower{},
+		opening: map[[32]byte]bool{}, newByIP: map[string][]time.Time{},
+		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, stopTick: make(chan struct{}),
+	}
+	go v.tick()
+	return v, nil
+}
+
+// ServeHTTP tar emot allt under /ormtornet.
+func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	rest, ok := strings.CutPrefix(r.URL.Path, vaktarePrefix+"/")
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Cache-Control", "no-store")
+	origin := r.Header.Get("Origin")
+	allowed := slices.Contains(v.cfg.Origins, origin)
+	if allowed {
+		h := w.Header()
+		h.Set("Access-Control-Allow-Origin", origin)
+		h.Set("Vary", "Origin")
+	}
+	if r.Method == http.MethodOptions {
+		if !allowed {
+			vError(w, http.StatusForbidden, errOrigin)
+			return
+		}
+		h := w.Header()
+		h.Set("Access-Control-Allow-Methods", "GET, POST")
+		h.Set("Access-Control-Allow-Headers", "Content-Type, X-Ormtornet, "+headerKey+", "+headerHostKey)
+		h.Set("Access-Control-Max-Age", "600")
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	if rest == "halsa" && r.Method == http.MethodGet {
+		v.health(w)
+		return
+	}
+	// Allt annat bara från sidan: webbläsare skickar alltid Origin till en
+	// annan webbplats.
+	if !allowed {
+		vError(w, http.StatusForbidden, errOrigin)
+		return
+	}
+	switch {
+	case rest == "nytt" && r.Method == http.MethodPost:
+		v.create(w, r)
+	case rest == "mitt" && r.Method == http.MethodGet:
+		v.mine(w, r)
+	default:
+		code, path, _ := strings.Cut(rest, "/")
+		v.forward(w, r, code, "/"+path)
+	}
+}
+
+func vError(w http.ResponseWriter, status int, code string) {
+	writeJSON(w, status, map[string]string{"fel": code})
+}
+
+func (v *vaktare) health(w http.ResponseWriter) {
+	v.mu.Lock()
+	n := len(v.towers)
+	free := max(0, v.cfg.MaxTowers-n-v.starting)
+	v.mu.Unlock()
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok": true, "torn": n, "plats": free, "version": version, "protokoll": protocol,
+	})
+}
+
+// clientIP är spelarens adress. Bakom Caddy står den sist i
+// X-Forwarded-For, men det huvudet räknas bara när förbindelsen kommer från
+// den här datorn.
+func clientIP(r *http.Request) string {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		host = r.RemoteAddr
+	}
+	if ip := net.ParseIP(host); ip != nil && ip.IsLoopback() {
+		if xff := r.Header.Values("X-Forwarded-For"); len(xff) > 0 {
+			parts := strings.Split(xff[len(xff)-1], ",")
+			if last := strings.TrimSpace(parts[len(parts)-1]); last != "" {
+				return last
+			}
+		}
+	}
+	return host
+}
+
+// recent ger tiderna i list som ligger inom window, och om de är färre än
+// limit.
+func recent(list []time.Time, window time.Duration, limit int) ([]time.Time, bool) {
+	cut := time.Now().Add(-window)
+	list = slices.DeleteFunc(list, func(t time.Time) bool { return t.Before(cut) })
+	return list, len(list) < limit
+}
+
+// tooManyBad är sant när adressen har gissat fel för ofta den senaste minuten.
+func (v *vaktare) tooManyBad(ip string) bool {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	list, ok := recent(v.badByIP[ip], time.Minute, v.cfg.BadPerIPMin)
+	v.badByIP[ip] = list
+	return !ok
+}
+
+func (v *vaktare) countBad(ip string) {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	v.badByIP[ip] = append(v.badByIP[ip], time.Now())
+}
+
+// hostKeyHash läser värdnyckeln ur huvudet eller adressen. En nyckel som
+// inte ser ut som en nyckel räknas som ingen.
+func hostKeyHash(r *http.Request) ([32]byte, bool) {
+	k := r.Header.Get(headerHostKey)
+	if k == "" {
+		k = r.URL.Query().Get("vard")
+	}
+	if !validKey(k) {
+		return [32]byte{}, false
+	}
+	return sha256.Sum256([]byte(k)), true
+}
+
+// validKey är sant för 20–64 tecken bokstäver, siffror, - och _.
+func validKey(k string) bool {
+	if len(k) < 20 || len(k) > 64 {
+		return false
+	}
+	for _, c := range k {
+		if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {
+			return false
+		}
+	}
+	return true
+}
+
+func randomKey() string {
+	b := make([]byte, keyLength)
+	rand.Read(b)
+	for i := range b {
+		b[i] = keyAlphabet[int(b[i])%len(keyAlphabet)]
+	}
+	return string(b)
+}
+
+func (v *vaktare) linkFor(t *tower) string {
+	return v.cfg.Link + "#torn=" + t.code + "&nyckel=" + t.playerKey + "&moln=1"
+}
+
+func (v *vaktare) towerReply(t *tower, exists bool) map[string]any {
+	return map[string]any{"kod": t.code, "nyckel": t.playerKey, "lank": v.linkFor(t), "finns": exists, "version": t.version}
+}
+
+// create skapar ett torn åt värdnyckeln, eller ger det som redan är öppet.
+func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
+	ip := clientIP(r)
+	hash, ok := hostKeyHash(r)
+	if !ok {
+		vError(w, http.StatusBadRequest, errBadReq)
+		return
+	}
+	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxSettingsJSON))
+	if err != nil {
+		vError(w, http.StatusBadRequest, errBadReq)
+		return
+	}
+	if len(strings.TrimSpace(string(body))) == 0 {
+		body = []byte("{}")
+	}
+	var settings Settings
+	if json.Unmarshal(body, &settings) != nil {
+		vError(w, http.StatusBadRequest, errBadReq)
+		return
+	}
+
+	v.mu.Lock()
+	if t := v.byHost[hash]; t != nil && !t.stopping {
+		reply := v.towerReply(t, true)
+		v.mu.Unlock()
+		writeJSON(w, http.StatusOK, reply)
+		return
+	}
+	if v.opening[hash] {
+		v.mu.Unlock()
+		vError(w, http.StatusConflict, errOpening)
+		return
+	}
+	list, ok := recent(v.newByIP[ip], time.Hour, v.cfg.NewPerIPHour)
+	v.newByIP[ip] = list
+	if !ok {
+		v.mu.Unlock()
+		vError(w, http.StatusTooManyRequests, errTooMany)
+		return
+	}
+	if v.closed || len(v.towers)+v.starting >= v.cfg.MaxTowers {
+		v.mu.Unlock()
+		vError(w, http.StatusServiceUnavailable, errFull)
+		return
+	}
+	v.starting++
+	v.opening[hash] = true
+	v.newByIP[ip] = append(v.newByIP[ip], time.Now())
+	code := randomKey()
+	for v.towers[code] != nil {
+		code = randomKey()
+	}
+	v.mu.Unlock()
+
+	t, err := v.start(code, hash, body)
+
+	v.mu.Lock()
+	v.starting--
+	delete(v.opening, hash)
+	if err == nil {
+		v.towers[t.code] = t
+		v.byHost[hash] = t
+		log.Printf("Ett torn öppnades (%d av %d).", len(v.towers), v.cfg.MaxTowers)
+	}
+	v.mu.Unlock()
+	if err != nil {
+		log.Printf("Ett torn startade inte: %v", err)
+		vError(w, http.StatusServiceUnavailable, errStart)
+		return
+	}
+	go v.watch(t)
+	writeJSON(w, http.StatusOK, v.towerReply(t, false))
+}
+
+// start startar tornet och väntar på raden redo.
+func (v *vaktare) start(code string, hash [32]byte, settings []byte) (*tower, error) {
+	t := &tower{
+		code: code, playerKey: randomKey(), hostHash: hash, started: time.Now(),
+		sock: filepath.Join(v.cfg.SocketDir, code+".sock"), done: make(chan struct{}),
+	}
+	args := append([]string{"-moln", "-addr", "unix:" + t.sock}, v.cfg.TowerArgs...)
+	cmd := v.cfg.Command(args)
+	env := cmd.Env
+	if env == nil {
+		env = os.Environ()
+	}
+	env = slices.DeleteFunc(env, func(e string) bool {
+		return strings.HasPrefix(e, "ORMTORNET_LANK=") || strings.HasPrefix(e, "GOMEMLIMIT=")
+	})
+	cmd.Env = append(env, "ORMTORNET_LANK="+v.linkFor(t), "GOMEMLIMIT="+towerMemLimit)
+	cmd.Stdin = strings.NewReader(string(settings))
+	cmd.Stderr = os.Stderr
+	out, err := cmd.StdoutPipe()
+	if err != nil {
+		return nil, err
+	}
+	if err := cmd.Start(); err != nil {
+		return nil, err
+	}
+	t.cmd = cmd
+	if runtime.GOOS == "linux" {
+		// Tar minnet slut i tjänsten ska ett torn stoppas, inte tornväktaren.
+		os.WriteFile(fmt.Sprintf("/proc/%d/oom_score_adj", cmd.Process.Pid), []byte("500"), 0)
+	}
+
+	ready := make(chan string, 1)
+	go func() {
+		sc := bufio.NewScanner(out)
+		for sc.Scan() {
+			line := sc.Text()
+			if strings.HasPrefix(line, "{") {
+				var m struct {
+					T       string `json:"t"`
+					Version string `json:"version"`
+				}
+				if json.Unmarshal([]byte(line), &m) == nil && m.T == "redo" {
+					select {
+					case ready <- m.Version:
+					default:
+					}
+				}
+			}
+		}
+		io.Copy(io.Discard, out)
+	}()
+	select {
+	case ver := <-ready:
+		t.version = ver
+	case <-time.After(towerReadyWait):
+		cmd.Process.Kill()
+		cmd.Wait()
+		os.Remove(t.sock)
+		return nil, errors.New("tornet blev aldrig redo")
+	}
+	t.transport = &http.Transport{
+		DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
+			return (&net.Dialer{}).DialContext(ctx, "unix", t.sock)
+		},
+		MaxIdleConnsPerHost: 4,
+		IdleConnTimeout:     30 * time.Second,
+	}
+	return t, nil
+}
+
+// watch väntar tills tornet avslutas och tar bort det.
+func (v *vaktare) watch(t *tower) {
+	err := t.cmd.Wait()
+	v.mu.Lock()
+	delete(v.towers, t.code)
+	if v.byHost[t.hostHash] == t {
+		delete(v.byHost, t.hostHash)
+	}
+	n := len(v.towers)
+	v.mu.Unlock()
+	t.transport.CloseIdleConnections()
+	os.Remove(t.sock)
+	close(t.done)
+	if err != nil {
+		log.Printf("Ett torn avslutades (%v). %d torn kvar.", err, n)
+	} else {
+		log.Printf("Ett torn stängde. %d torn kvar.", n)
+	}
+}
+
+// mine ger tornet som värdnyckeln redan har öppnat.
+func (v *vaktare) mine(w http.ResponseWriter, r *http.Request) {
+	hash, ok := hostKeyHash(r)
+	if !ok {
+		vError(w, http.StatusBadRequest, errBadReq)
+		return
+	}
+	v.mu.Lock()
+	t := v.byHost[hash]
+	var reply map[string]any
+	if t != nil && !t.stopping {
+		reply = v.towerReply(t, true)
+	}
+	v.mu.Unlock()
+	if reply == nil {
+		vError(w, http.StatusNotFound, errNotFound)
+		return
+	}
+	writeJSON(w, http.StatusOK, reply)
+}
+
+// forward skickar förfrågan till tornet med koden, om spelarnyckeln
+// stämmer. Värdnyckeln blir huvudet X-Ormtornet-Vard; nycklarna går aldrig
+// vidare.
+func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path string) {
+	ip := clientIP(r)
+	if v.tooManyBad(ip) {
+		vError(w, http.StatusTooManyRequests, errTooMany)
+		return
+	}
+	q := r.URL.Query()
+	key := r.Header.Get(headerKey)
+	if key == "" {
+		key = q.Get("nyckel")
+	}
+	hash, hasHostKey := hostKeyHash(r)
+
+	v.mu.Lock()
+	t := v.towers[code]
+	if t != nil && (t.stopping || subtle.ConstantTimeCompare([]byte(key), []byte(t.playerKey)) != 1) {
+		t = nil
+	}
+	v.mu.Unlock()
+	if t == nil {
+		v.countBad(ip)
+		vError(w, http.StatusNotFound, errUnknown)
+		return
+	}
+	host := hasHostKey && subtle.ConstantTimeCompare(hash[:], t.hostHash[:]) == 1
+
+	ws := headerHas(r.Header, "Upgrade", "websocket")
+	if ws {
+		v.mu.Lock()
+		if v.connsIP[ip] >= v.cfg.ConnsPerIP || t.conns >= v.cfg.ConnsPerTower {
+			v.mu.Unlock()
+			vError(w, http.StatusTooManyRequests, errTooMany)
+			return
+		}
+		v.connsIP[ip]++
+		t.conns++
+		v.mu.Unlock()
+		defer func() {
+			v.mu.Lock()
+			if v.connsIP[ip]--; v.connsIP[ip] <= 0 {
+				delete(v.connsIP, ip)
+			}
+			t.conns--
+			v.mu.Unlock()
+		}()
+	}
+
+	q.Del("nyckel")
+	q.Del("vard")
+	proxy := &httputil.ReverseProxy{
+		Transport: t.transport,
+		Rewrite: func(pr *httputil.ProxyRequest) {
+			pr.Out.URL = &url.URL{Scheme: "http", Host: "torn", Path: path, RawQuery: q.Encode()}
+			pr.Out.Host = "torn"
+			for _, h := range []string{headerKey, headerHostKey, cloudHeader, "Cookie"} {
+				pr.Out.Header.Del(h)
+			}
+			if host {
+				pr.Out.Header.Set(cloudHeader, "1")
+			}
+		},
+		ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
+			vError(w, http.StatusBadGateway, errUnknown)
+		},
+	}
+	proxy.ServeHTTP(w, r)
+}
+
+// tick stänger torn som har levt längre än den hårda gränsen.
+func (v *vaktare) tick() {
+	tk := time.NewTicker(v.cfg.Tick)
+	defer tk.Stop()
+	for {
+		select {
+		case <-v.stopTick:
+			return
+		case <-tk.C:
+		}
+		var old []*tower
+		v.mu.Lock()
+		for _, t := range v.towers {
+			if !t.stopping && time.Since(t.started) > v.cfg.Lifetime {
+				t.stopping = true
+				old = append(old, t)
+			}
+		}
+		v.mu.Unlock()
+		for _, t := range old {
+			log.Printf("Ett torn har levt i %s och stängs.", short(v.cfg.Lifetime))
+			go stopTower(t)
+		}
+	}
+}
+
+// stopTower ber tornet stänga, så att spelarna får beskedet, och tvingar
+// det om det inte hinner.
+func stopTower(t *tower) {
+	t.cmd.Process.Signal(syscall.SIGTERM)
+	select {
+	case <-t.done:
+	case <-time.After(towerStopWait):
+		t.cmd.Process.Kill()
+		<-t.done
+	}
+}
+
+// Close stänger alla torn och tar inte emot fler.
+func (v *vaktare) Close() {
+	v.mu.Lock()
+	if v.closed {
+		v.mu.Unlock()
+		return
+	}
+	v.closed = true
+	close(v.stopTick)
+	var all []*tower
+	for _, t := range v.towers {
+		t.stopping = true
+		all = append(all, t)
+	}
+	v.mu.Unlock()
+	var wg sync.WaitGroup
+	for _, t := range all {
+		wg.Go(func() { stopTower(t) })
+	}
+	wg.Wait()
+}
+
+// runVaktare kör tornväktaren tills den får SIGTERM eller Ctrl+C.
+func runVaktare(addr string, cfg vaktareConfig) {
+	v, err := newVaktare(cfg)
+	if err != nil {
+		log.Fatalf("tornväktaren: %v", err)
+	}
+	ln, err := listen(addr)
+	if err != nil {
+		log.Fatalf("kan inte lyssna på %s: %v", addr, err)
+	}
+	srv := &http.Server{Handler: v, ReadHeaderTimeout: 10 * time.Second}
+	sigs := make(chan os.Signal, 1)
+	signal.Notify(sigs, os.Interrupt, syscall.SIGTERM)
+	go func() {
+		<-sigs
+		log.Print("Tornväktaren stänger alla torn ...")
+		srv.Close()
+		v.Close()
+		os.Exit(0)
+	}()
+	log.Printf("Tornväktaren %s lyssnar på %s%s/ (högst %d torn, uttagen i %s).",
+		version, addr, vaktarePrefix, v.cfg.MaxTowers, v.cfg.SocketDir)
+	if err := srv.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		log.Fatal(err)
+	}
+	select {} // vänta på att Close blir klar
+}

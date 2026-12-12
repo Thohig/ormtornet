@@ -1,0 +1,388 @@
+//go:build !js
+
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"io"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"os/exec"
+	"strings"
+	"testing"
+	"time"
+)
+
+const testOrigin = "http://localhost:8000"
+
+// testVaktare startar en tornväktare vars torn är testprogrammet självt i
+// molnläge (TestMain i moln_test.go).
+func testVaktare(t *testing.T, cfg vaktareConfig) (*vaktare, *httptest.Server) {
+	t.Helper()
+	if testing.Short() {
+		t.Skip("startar torn")
+	}
+	cfg.Origins = []string{testOrigin}
+	cfg.SocketDir = shortDir(t)
+	cfg.TowerArgs = []string{"-autostopp", "0", "-autostopp-max", "0"}
+	cfg.Command = func(args []string) *exec.Cmd {
+		cmd := exec.Command(os.Args[0], "-test.run=^$")
+		cmd.Env = append(os.Environ(), "ORMTORNET_TESTTORN=1", "ORMTORNET_TESTFLAGGOR="+strings.Join(args, " "))
+		return cmd
+	}
+	v, err := newVaktare(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(v)
+	t.Cleanup(func() {
+		srv.Close()
+		v.Close()
+	})
+	return v, srv
+}
+
+// hostKey ger en giltig värdnyckel för spelledare nummer n.
+func hostKey(n int) string {
+	return strings.Repeat(string(rune('a'+n)), 24)
+}
+
+type vReq struct {
+	method, path, body string
+	origin             string // tomt ger testOrigin, "-" inget
+	key, host          string
+	header             map[string]string
+}
+
+func do(t *testing.T, srv *httptest.Server, q vReq) (int, map[string]any) {
+	t.Helper()
+	if q.method == "" {
+		q.method = "GET"
+	}
+	req, _ := http.NewRequest(q.method, srv.URL+q.path, strings.NewReader(q.body))
+	switch q.origin {
+	case "":
+		req.Header.Set("Origin", testOrigin)
+	case "-":
+	default:
+		req.Header.Set("Origin", q.origin)
+	}
+	if q.key != "" {
+		req.Header.Set(headerKey, q.key)
+	}
+	if q.host != "" {
+		req.Header.Set(headerHostKey, q.host)
+	}
+	for k, val := range q.header {
+		req.Header.Set(k, val)
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatalf("%s %s: %v", q.method, q.path, err)
+	}
+	defer resp.Body.Close()
+	var m map[string]any
+	b, _ := io.ReadAll(resp.Body)
+	json.Unmarshal(b, &m)
+	return resp.StatusCode, m
+}
+
+func createTower(t *testing.T, srv *httptest.Server, host, settings string) (string, string) {
+	t.Helper()
+	code, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", host: host, body: settings})
+	if code != 200 {
+		t.Fatalf("nytt torn: %d %v", code, m)
+	}
+	return m["kod"].(string), m["nyckel"].(string)
+}
+
+func waitFor(t *testing.T, what string, cond func() bool) {
+	t.Helper()
+	for end := time.Now().Add(15 * time.Second); time.Now().Before(end); time.Sleep(50 * time.Millisecond) {
+		if cond() {
+			return
+		}
+	}
+	t.Fatalf("väntade förgäves på att %s", what)
+}
+
+func TestVaktareTower(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{Link: "https://example.org/ormtornet/"})
+
+	code, m := do(t, srv, vReq{path: "/ormtornet/halsa", origin: "-"})
+	if code != 200 || m["ok"] != true || m["torn"] != 0.0 || m["plats"] != 20.0 || m["version"] != version {
+		t.Fatalf("hälsan: %d %v", code, m)
+	}
+
+	// Utan värdnyckel blir det inget torn.
+	if code, m = do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", body: "{}"}); code != 400 || m["fel"] != errBadReq {
+		t.Fatalf("utan värdnyckel: %d %v", code, m)
+	}
+	if code, _ = do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", host: "kort"}); code != 400 {
+		t.Fatalf("en för kort värdnyckel: %d", code)
+	}
+
+	code, m = do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", host: hostKey(0), body: `{"ai":2}`})
+	if code != 200 || m["finns"] != false || m["version"] != version {
+		t.Fatalf("nytt torn: %d %v", code, m)
+	}
+	kod, nyckel := m["kod"].(string), m["nyckel"].(string)
+	if len(kod) != keyLength || len(nyckel) != keyLength || m["lank"] != "https://example.org/ormtornet/#torn="+kod+"&nyckel="+nyckel+"&moln=1" {
+		t.Fatalf("koden, nyckeln och länken: %v", m)
+	}
+	if _, m = do(t, srv, vReq{path: "/ormtornet/halsa"}); m["torn"] != 1.0 || m["plats"] != 19.0 {
+		t.Fatalf("hälsan med ett torn: %v", m)
+	}
+
+	// Samma värdnyckel får samma torn, också från mitt.
+	if code, m = do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", host: hostKey(0)}); code != 200 || m["kod"] != kod || m["finns"] != true {
+		t.Fatalf("samma värdnyckel igen: %d %v", code, m)
+	}
+	if code, m = do(t, srv, vReq{path: "/ormtornet/mitt", host: hostKey(0)}); code != 200 || m["kod"] != kod || m["nyckel"] != nyckel {
+		t.Fatalf("mitt: %d %v", code, m)
+	}
+	if code, m = do(t, srv, vReq{path: "/ormtornet/mitt", host: hostKey(1)}); code != 404 || m["fel"] != errNotFound {
+		t.Fatalf("mitt utan torn: %d %v", code, m)
+	}
+
+	// Till tornet: spelarnyckeln krävs, värdnyckeln gör en till spelledare,
+	// och ett eget huvude X-Ormtornet-Vard räknas inte.
+	base := "/ormtornet/" + kod
+	if code, m = do(t, srv, vReq{path: base + "/intro"}); code != 404 || m["fel"] != errUnknown {
+		t.Fatalf("utan spelarnyckel: %d %v", code, m)
+	}
+	if code, _ = do(t, srv, vReq{path: "/ormtornet/finnsinte1234567890ab/intro", key: nyckel}); code != 404 {
+		t.Fatalf("okänd kod: %d", code)
+	}
+	if code, m = do(t, srv, vReq{path: base + "/intro", key: nyckel, header: map[string]string{cloudHeader: "1"}}); code != 200 || m["vard"] != false || m["version"] != version {
+		t.Fatalf("spelaren med eget huvud: %d %v", code, m)
+	}
+	if code, m = do(t, srv, vReq{path: base + "/intro?nyckel=" + nyckel}); code != 200 || m["vard"] != false {
+		t.Fatalf("spelarnyckeln i adressen: %d %v", code, m)
+	}
+	if code, m = do(t, srv, vReq{path: base + "/intro", key: nyckel, host: hostKey(1)}); code != 200 || m["vard"] != false {
+		t.Fatalf("någon annans värdnyckel: %d %v", code, m)
+	}
+	if code, m = do(t, srv, vReq{path: base + "/intro", key: nyckel, host: hostKey(0)}); code != 200 || m["vard"] != true {
+		t.Fatalf("spelledaren: %d %v", code, m)
+	}
+	if code, _ = do(t, srv, vReq{path: base + "/spelledare/status", key: nyckel}); code != 403 {
+		t.Fatalf("värdsidan för en spelare: %d", code)
+	}
+	code, m = do(t, srv, vReq{path: base + "/spelledare/status", key: nyckel, host: hostKey(0)})
+	if code != 200 || m["bots"] != 2.0 || !strings.Contains(m["addrs"].(map[string]any)["name"].(string), "moln=1") {
+		t.Fatalf("värdsidan för spelledaren: %d %v", code, m)
+	}
+	if code, m = do(t, srv, vReq{path: base + "/intro", key: nyckel, origin: "https://annan.example"}); code != 403 || m["fel"] != errOrigin {
+		t.Fatalf("en annan webbplats: %d %v", code, m)
+	}
+	if code, _ = do(t, srv, vReq{path: base + "/intro", key: nyckel, origin: "-"}); code != 403 {
+		t.Fatalf("utan Origin: %d", code)
+	}
+
+	// WebSocket genom tornväktaren: versionen kommer först.
+	ws := dialWS(t, srv, base+"/ws?nyckel="+nyckel, testOrigin)
+	msg, err := ws.ReadMessage()
+	if err != nil || !strings.Contains(string(msg), `"t":"version"`) {
+		t.Fatalf("första meddelandet: %s %v", msg, err)
+	}
+	ws.Close()
+	if code := wsStatus(t, srv, base+"/ws", testOrigin); code != 404 {
+		t.Fatalf("WebSocket utan spelarnyckel: %d", code)
+	}
+	if code := wsStatus(t, srv, base+"/ws?nyckel="+nyckel, "https://annan.example"); code != 403 {
+		t.Fatalf("WebSocket från en annan webbplats: %d", code)
+	}
+
+	// Stäng tornet från värdsidan: det försvinner.
+	code, _ = do(t, srv, vReq{method: "POST", path: base + "/spelledare/stang", key: nyckel, host: hostKey(0),
+		header: map[string]string{"X-Ormtornet": "spelledare"}})
+	if code != 204 {
+		t.Fatalf("stäng: %d", code)
+	}
+	waitFor(t, "tornet stänger", func() bool {
+		v.mu.Lock()
+		defer v.mu.Unlock()
+		return len(v.towers) == 0
+	})
+	if code, _ = do(t, srv, vReq{path: base + "/intro", key: nyckel}); code != 404 {
+		t.Fatalf("efter stäng: %d", code)
+	}
+	if entries, _ := os.ReadDir(v.cfg.SocketDir); len(entries) != 0 {
+		t.Fatalf("uttag ligger kvar: %v", entries)
+	}
+	if code, _ = do(t, srv, vReq{path: "/ormtornet/mitt", host: hostKey(0)}); code != 404 {
+		t.Fatalf("mitt efter stäng: %d", code)
+	}
+}
+
+func TestVaktareCORS(t *testing.T) {
+	_, srv := testVaktare(t, vaktareConfig{})
+	req, _ := http.NewRequest("OPTIONS", srv.URL+"/ormtornet/nytt", nil)
+	req.Header.Set("Origin", testOrigin)
+	req.Header.Set("Access-Control-Request-Method", "POST")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != 204 || resp.Header.Get("Access-Control-Allow-Origin") != testOrigin ||
+		!strings.Contains(resp.Header.Get("Access-Control-Allow-Headers"), headerHostKey) {
+		t.Fatalf("förfrågan före: %d %v", resp.StatusCode, resp.Header)
+	}
+	req.Header.Set("Origin", "https://annan.example")
+	resp, _ = http.DefaultClient.Do(req)
+	resp.Body.Close()
+	if resp.StatusCode != 403 || resp.Header.Get("Access-Control-Allow-Origin") != "" {
+		t.Fatalf("en annan webbplats: %d %v", resp.StatusCode, resp.Header)
+	}
+	if code, _ := do(t, srv, vReq{path: "/annat"}); code != 404 {
+		t.Fatalf("utanför /ormtornet: %d", code)
+	}
+}
+
+func TestVaktareLimits(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{MaxTowers: 2, NewPerIPHour: 3, BadPerIPMin: 3})
+	createTower(t, srv, hostKey(0), "")
+	createTower(t, srv, hostKey(1), "")
+	if code, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", host: hostKey(2)}); code != 503 || m["fel"] != errFull {
+		t.Fatalf("fullt: %d %v", code, m)
+	}
+	if _, m := do(t, srv, vReq{path: "/ormtornet/halsa"}); m["plats"] != 0.0 {
+		t.Fatalf("hälsan när det är fullt: %v", m)
+	}
+	// Ett torn till från samma adress räknas mot timmen när det finns plats.
+	v.mu.Lock()
+	v.cfg.MaxTowers = 10
+	v.mu.Unlock()
+	createTower(t, srv, hostKey(3), "")
+	if code, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", host: hostKey(4)}); code != 429 || m["fel"] != errTooMany {
+		t.Fatalf("för många nya torn: %d %v", code, m)
+	}
+	// Från en annan adress bakom Caddy går det.
+	v.mu.Lock()
+	v.newByIP = map[string][]time.Time{"127.0.0.1": v.newByIP["127.0.0.1"]}
+	v.mu.Unlock()
+	if code, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", host: hostKey(4),
+		header: map[string]string{"X-Forwarded-For": "203.0.113.7"}}); code != 200 {
+		t.Fatalf("en annan adress bakom Caddy: %d", code)
+	}
+
+	// Gissningar: efter tre fel svarar tornväktaren 429 även på rätt.
+	for range 3 {
+		do(t, srv, vReq{path: "/ormtornet/abcdefghijkmnpqrstuv/intro", key: "fel"})
+	}
+	if code, m := do(t, srv, vReq{path: "/ormtornet/abcdefghijkmnpqrstuv/intro", key: "fel"}); code != 429 || m["fel"] != errTooMany {
+		t.Fatalf("för många gissningar: %d %v", code, m)
+	}
+}
+
+func TestVaktareConnLimits(t *testing.T) {
+	_, srv := testVaktare(t, vaktareConfig{ConnsPerIP: 2})
+	kod, nyckel := createTower(t, srv, hostKey(0), "")
+	path := "/ormtornet/" + kod + "/ws?nyckel=" + nyckel
+	a := dialWS(t, srv, path, testOrigin)
+	b := dialWS(t, srv, path, testOrigin)
+	if code := wsStatus(t, srv, path, testOrigin); code != 429 {
+		t.Fatalf("en tredje förbindelse: %d", code)
+	}
+	a.Close()
+	waitFor(t, "en förbindelse blir ledig", func() bool { return wsStatus(t, srv, path, testOrigin) == 101 })
+	b.Close()
+}
+
+func TestVaktareLifetime(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{Lifetime: 500 * time.Millisecond, Tick: 100 * time.Millisecond})
+	createTower(t, srv, hostKey(0), "")
+	waitFor(t, "tornet stängs efter sin livslängd", func() bool {
+		v.mu.Lock()
+		defer v.mu.Unlock()
+		return len(v.towers) == 0
+	})
+}
+
+func TestVaktareClose(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{})
+	createTower(t, srv, hostKey(0), "")
+	createTower(t, srv, hostKey(1), "")
+	v.Close()
+	v.mu.Lock()
+	n := len(v.towers)
+	v.mu.Unlock()
+	if n != 0 {
+		t.Fatalf("%d torn kvar efter Close", n)
+	}
+	if code, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", host: hostKey(2)}); code != 503 || m["fel"] != errFull {
+		t.Fatalf("nytt torn efter Close: %d %v", code, m)
+	}
+}
+
+func TestClientIP(t *testing.T) {
+	r := httptest.NewRequest("GET", "/", nil)
+	r.RemoteAddr = "198.51.100.4:1234"
+	r.Header.Set("X-Forwarded-For", "203.0.113.7")
+	if ip := clientIP(r); ip != "198.51.100.4" {
+		t.Fatalf("X-Forwarded-For utifrån ska inte räknas: %s", ip)
+	}
+	r.RemoteAddr = "127.0.0.1:1234"
+	r.Header.Set("X-Forwarded-For", "10.0.0.1, 203.0.113.7")
+	if ip := clientIP(r); ip != "203.0.113.7" {
+		t.Fatalf("bakom Caddy: %s", ip)
+	}
+}
+
+func TestValidKey(t *testing.T) {
+	for k, want := range map[string]bool{
+		strings.Repeat("a", 19): false, strings.Repeat("a", 20): true, strings.Repeat("Z9-_", 16): true,
+		strings.Repeat("a", 65): false, strings.Repeat("å", 20): false, "": false,
+	} {
+		if validKey(k) != want {
+			t.Errorf("validKey(%q) = %v", k, !want)
+		}
+	}
+	if k := randomKey(); len(k) != keyLength || !validKey(k) {
+		t.Fatalf("randomKey: %q", k)
+	}
+}
+
+// dialWS ansluter med WebSocket och läser svaret på uppgraderingen.
+func dialWS(t *testing.T, srv *httptest.Server, path, origin string) *wsConn {
+	t.Helper()
+	conn, br, code := wsHandshake(t, srv, path, origin)
+	if code != 101 {
+		conn.Close()
+		t.Fatalf("WebSocket %s: %d", path, code)
+	}
+	conn.SetDeadline(time.Now().Add(10 * time.Second))
+	return &wsConn{conn: conn, br: br}
+}
+
+func wsStatus(t *testing.T, srv *httptest.Server, path, origin string) int {
+	t.Helper()
+	conn, _, code := wsHandshake(t, srv, path, origin)
+	conn.Close()
+	return code
+}
+
+func wsHandshake(t *testing.T, srv *httptest.Server, path, origin string) (net.Conn, *bufio.Reader, int) {
+	t.Helper()
+	conn, err := net.DialTimeout("tcp", strings.TrimPrefix(srv.URL, "http://"), 2*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	conn.SetDeadline(time.Now().Add(5 * time.Second))
+	io.WriteString(conn, "GET "+path+" HTTP/1.1\r\nHost: torn\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"+
+		"Origin: "+origin+"\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n")
+	br := bufio.NewReader(conn)
+	resp, err := http.ReadResponse(br, nil)
+	if err != nil {
+		t.Fatalf("svaret på uppgraderingen: %v", err)
+	}
+	if resp.StatusCode != 101 {
+		resp.Body.Close()
+	}
+	return conn, br, resp.StatusCode
+}
