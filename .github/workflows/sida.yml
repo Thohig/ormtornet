@@ -1,6 +1,6 @@
 # Bygger Ormtornet som en sida och publicerar den på GitHub Pages vid varje
 # push till main (docs/github-pages.md). Bygget är verktyg/bygg-sida.sh:
-# sidorna i web/, sidornas texter, tornet som WebAssembly och wasm_exec.js.
+# sidorna i web/ och sidornas texter. Tornen ligger på servern.
 #
 # Pages måste vara påslaget i repots inställningar med källan
 # "GitHub Actions", och repot måste vara publikt (eller ha en betald plan).
@@ -48,8 +48,8 @@ jobs:
       - name: Bygg sidan
         run: verktyg/bygg-sida.sh sida
         env:
-          # Tornväktarens adress (https://…/ormtornet). Utan den finns inget
-          # moln, och sidan blir som förut.
+          # Tornväktarens adress (https://…/ormtornet). Utan den går det inte
+          # att spela från sidan, och introt säger att molnet inte svarar.
           ORMTORNET_MOLN: ${{ secrets.ORMTORNET_MOLN }}
 
       - uses: actions/configure-pages@v5

@@ -16,41 +16,36 @@ Vad som är nytt står i [docs/andringar.md](docs/andringar.md).
 Spelet spelas från en länk på GitHub Pages. Ingen behöver installera
 något eller vara på samma wifi.
 
-1. Spelledaren öppnar <https://thohig.github.io/ormtornet/> i Chrome,
-   Edge eller Safari på en dator, Mac eller Windows.
-2. Introt leder till värdsidan. Där kopierar knapparna under Bjud in en
-   inbjudan med länken, att skicka till spelarna.
-3. Spelarna öppnar länken på en dator, telefon eller surfplatta, var de
-   än är. Spelledaren spelar med genom "Gå in själv".
+1. Alla öppnar <https://thohig.github.io/ormtornet/> i Chrome, Edge,
+   Safari eller Firefox, på en dator, telefon eller surfplatta.
+2. Introt leder till **salen**, med alla torn som står öppna just nu, deras
+   namn och läge. Där kliver man in i ett torn som väntar, eller startar
+   ett nytt.
+3. Den som startar ett nytt torn blir dess spelledare och kommer till
+   värdsidan. Där kopierar knapparna under Bjud in en inbjudan med länken,
+   att skicka till spelarna. Spelledaren spelar med genom "Gå in själv".
 
-Tornet körs i spelledarens flik, med samma spel som programmet man kan
-ladda ner. Spelarna ansluter direkt till spelledarens webbläsare. Den som
-har länken kommer in, så ge den bara till dem som ska spela.
+Tornen ligger på en server, tornväktaren ([docs/server.md](docs/server.md),
+[docs/salen.md](docs/salen.md)). Spelledaren kan stänga fliken eller datorn
+och spela vidare från telefonen; vandringen fortsätter. Ett torn stänger av
+sig självt när ingen har varit där på tio minuter.
 
-- Tornets flik måste vara öppen hela vandringen. Stängs den eller laddas
-  den om stängs tornet. "Gå in själv" byter sida i fliken, så spelledaren
-  spelar i tornets egen flik. Fliken får också ligga i bakgrunden.
-- Avsluta med "Stäng tornet" på värdsidan innan du stänger fliken. Då får
-  spelarna beskedet att tornet stänger. Stängs bara fliken tror deras
-  sidor att anslutningen bröts och börjar leta efter tornet igen.
-- En dator är bäst. På en telefon kan tornet stanna när skärmen släcks.
 - Den som tappar anslutningen öppnar länken igen i samma webbläsare och får
   tillbaka sin vandrare.
-- Vissa nät stoppar anslutningen, oftast mobilnät och nät på jobb och
-  skolor. Det finns ingen reläserver (TURN) än; prova då ett annat nät.
-- Spelarna kan se spelledarens publika IP-adress, som i ett videosamtal.
-- Inställningarna sparas i spelledarens webbläsare. Läs om innehållet
-  läser bara det innehåll som följde med bygget; ändringar i `data/` kommer
-  ut när de pushas till `main`.
-- Kommer ni inte in alls går tornet att ladda ner och köra på en Mac (se
+- Inställningarna sparas i spelledarens webbläsare och följer med till
+  nästa torn. Läs om innehållet läser bara det innehåll som följde med
+  bygget; ändringar i `data/` kommer ut när de pushas till `main`.
+- Svarar servern inte säger introt det, och knappen blir Försök igen. Då
+  går tornet att ladda ner och köra på en Mac i ett lokalt nätverk (se
   Ladda ner och kör tornet själv).
 
-Hur det är byggt står under Tornet i webbläsaren och i
-[docs/github-pages.md](docs/github-pages.md).
+Tornet kunde förut köras i spelledarens flik, med WebRTC till spelarna.
+Det togs bort 2026-12-12. En gammal länk till ett torn i en flik leder
+till introt, som säger att sådana torn inte finns längre.
 
 ### Värdsidan
 
-Värdsidan är det spelledaren ser i tornets flik efter introt. Där står
+Värdsidan är det spelledaren ser efter att ha startat ett torn i salen. Där står
 länken spelarna ska öppna, med knappar som kopierar en färdig inbjudan att
 skicka i en gruppchatt. Sidan visar också vilka som har anslutit och är redo,
 och vad man kan göra om någon inte kommer in.
@@ -150,10 +145,8 @@ i slutet finns också Till värdsidan bredvid Nytt torn. Under vandringen
 öppnar ett tryck på "spelledare" värdsidan i en ny flik, så att
 spelarsidan är kvar och vandraren inte räknas som frånvarande; Till
 spelet i den fliken går tillbaka till spelets flik. Har spelledaren en
-vandrare under vandringen heter knappen på värdsidan Till spelet. På
-GitHub Pages byter ramen i skalet sida, så tornets flik står kvar, och
-under vandringen är "spelledare" bara ordet, eftersom den som går till
-värdsidan då räknas som frånvarande. I ett nedladdat torn ligger värdsidan
+vandrare under vandringen heter knappen på värdsidan Till spelet. I ett
+nedladdat torn ligger värdsidan
 på `http://localhost:8080/spelledare`, och andra datorer i nätverket
 kommer inte åt den.
 
@@ -1015,8 +1008,7 @@ Avslöjandet går inte att stänga av (sedan 2026-11-23).
 Det vanliga är att spela från länken (se Starta). Att ladda ner spelet och
 köra tornet på en egen dator behövs bara när länken inte räcker:
 
-- länken kommer inte fram, till exempel på ett nät som stoppar
-  anslutningen (det finns ingen reläserver, TURN, än),
+- servern svarar inte, eller ett nät stoppar den,
 - ni sitter på samma wifi och vill klara er utan internet,
 - du ändrar i `data/` och vill prova direkt, utan att pusha till `main`,
 - du vill använda flaggorna nedan, till exempel `-sol`, `-turtid` eller
@@ -1083,7 +1075,7 @@ till nästa gång. Flaggorna nedan gäller före det sparade, men bara den gång
 - `-sprak en` språket i spelet och på värdsidan: `sv` eller `en`. Det som inte är översatt visas på svenska (se Språk nedan)
 - `-simulera 500` spelar 500 vandringar med bara AI-spelare och skriver hur det gick, utan att öppna tornet (se Simulera nedan)
 - `-kontrollera` kontrollerar datafilerna och avslutar, utan att öppna tornet
-- `-sida mapp` skriver sidorna för GitHub Pages till mappen och avslutar. Använd hellre `verktyg/bygg-sida.sh`, som också bygger tornet (se Tornet i webbläsaren nedan)
+- `-sida mapp` skriver sidorna för GitHub Pages till mappen och avslutar. Använd hellre `verktyg/bygg-sida.sh` (se Sidan för GitHub Pages nedan)
 - `-fro 0` frö för den första vandringen. Varje vandring skriver sitt frö i terminalen och under Fröet på värdsidan, där nästa vandrings frö också går att skriva in eller slumpa. Startar du med samma frö och vandrarna gör samma drag blir tornet detsamma, rum för rum, så att en konstig vandring kan spelas upp igen. `0` ger ett slumpat frö
 - `-oppna` öppnar introt i webbläsaren när servern har startat; på den här datorn leder det till värdsidan
 - `-vaken` håller datorn vaken så länge servern är igång
@@ -1273,8 +1265,6 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `lang.go` språken: översättningarna i `data/en/` läggs över de svenska texterna
 - `web/texter.js` sidornas texter: `t()`, `applyTexts()` och språkbytet
 - `ws.go` en liten websocket-implementation utan beroenden
-- `wasm.go` tornet i webbläsaren, byggt till WebAssembly (se Tornet i
-  webbläsaren)
 - `sida.go` skriver sidorna för GitHub Pages (`-sida`)
 - `verktyg/bygg-sida.sh` bygger allt för GitHub Pages till `sida/`
 - `.github/workflows/kontroll.yml` kontrollerar formateringen, testerna och
@@ -1285,13 +1275,9 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
     och spelet
   - `spelledare.html` värdsidan
   - `spelledare.css` värdsidans stil
-  - `torn.html` och `torn.js` skalet: tornets flik när spelet kommer från
-    GitHub Pages, och `torn-arbetare.js` workern som kör tornet i den
-  - `natet.js` vägen till tornet från GitHub Pages, i samma webbläsare
-    eller över WebRTC från länken; gör ingenting när sidorna kommer från
-    tornets program
-  - `rtc/rtc.js` WebRTC med Trystero, byggt från `klient/`
-    (rör den inte för hand)
+  - `natet.js` vägen till tornet i molnet från GitHub Pages; gör
+    ingenting när sidorna kommer från tornets program
+  - `salen.js` salen med alla torn i molnet
   - `map.js` räknar ut kartans utsnitt och zoom, så att kartan följer
     rummet vandraren står i. Den skapar kartan snett ovanifrån, eller visar en
     text där WebGL saknas
@@ -1309,13 +1295,12 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
   - `iso/iso.js` kartan snett ovanifrån, byggd från `klient/` (rör den inte
     för hand). Den läser utsnittet från `map.js`
 - `klient/` kartan snett ovanifrån i TypeScript med Three.js (se
-  [docs/isometrisk.md](docs/isometrisk.md)) och WebRTC för GitHub Pages
-  (`src/rtc.ts`), byggda med Vite. Kartan är `src/karta.ts` (tornet,
+  [docs/isometrisk.md](docs/isometrisk.md)), byggd med Vite. Kartan är `src/karta.ts` (tornet,
   ljuset, brickorna och ormleken), `src/modeller.ts` (vandrarna,
   varelserna, socklarna och fällorna), `src/inredning.ts` (rummens
   inredning) och `src/krita.ts` (texturerna: sten, murverk, trä, krita och
-  korten). De byggda skripten `web/iso/iso.js` och
-  `web/rtc/rtc.js` checkas in, så att spelet byggs utan Node. Efter en
+  korten). Det byggda skriptet `web/iso/iso.js` checkas in, så att
+  spelet byggs utan Node. Efter en
   ändring i `klient/src/`:
 
   ```bash
@@ -1336,49 +1321,32 @@ Spellogiken har tester:
 go test ./...
 ```
 
-### Tornet i webbläsaren
+### Sidan för GitHub Pages
 
-Spelet ska kunna spelas från en länk på GitHub Pages
-([docs/github-pages.md](docs/github-pages.md)). Då körs tornet i
-spelledarens webbläsare, i en flik som heter skalet (`web/torn.html`).
-Sidorna i samma webbläsare når det över en `BroadcastChannel`
-(`web/natet.js`). Spelarna kommer med en länk med en rumskod och en nyckel,
-`…/ormtornet/#torn=<kod>&nyckel=<nyckel>`, som värdsidan visar under Bjud
-in. Deras webbläsare hittar tornets flik genom
-publika Nostr-reläer och ansluter sedan direkt med WebRTC
-(`web/rtc/rtc.js`, Trystero). Nyckeln krypterar utbytet, och den som har
-länken kommer in. Länken är densamma så länge tornets flik är öppen, också
-om den laddas om.
+Från GitHub Pages ligger tornen på servern, hos tornväktaren
+([docs/server.md](docs/server.md), [docs/salen.md](docs/salen.md)).
+Sidorna får serverns adress från miljövariabeln `ORMTORNET_MOLN` när de
+byggs, och `web/natet.js` skickar tornets `fetch` och WebSocket dit när
+länken har `&moln=1`. Utan länk visar introt salen. Lokalt:
 
 ```bash
-verktyg/bygg-sida.sh
+go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000
+```
+
+```bash
+ORMTORNET_MOLN=http://127.0.0.1:8790/ormtornet verktyg/bygg-sida.sh
 ```
 
 ```bash
 python3 -m http.server 8000 -d sida
 ```
 
-Tornet självt går i en Web Worker (`web/torn-arbetare.js`), så att det
-inte saktas ner när fliken ligger i bakgrunden; skalet för bara vidare
-meddelandena. Bygget sätter ett versionsnummer (`?v=`) på sidornas skript,
-stilar och bilder, så att en ny version slår igenom på en gång trots att
-Pages låter webbläsaren spara filerna en stund.
+Öppna `http://localhost:8000/`. Bygget sätter ett versionsnummer (`?v=`)
+på sidornas skript, stilar och bilder, så att en ny version slår igenom på
+en gång trots att Pages låter webbläsaren spara filerna en stund.
 
-Öppna `http://localhost:8000/`. Introt märker att inget torn är öppet och
-öppnar skalet, som visar introt och sedan värdsidan. "Gå in själv" på
-värdsidan byter till spelarsidan i samma flik. Länken under Bjud in går också
-att öppna i en annan webbläsare; den ansluter över WebRTC. Skalets flik
-måste vara öppen så länge tornet ska vara det.
-
-Inställningarna sparas i webbläsaren. Läs om innehållet läser bara det
-inbyggda innehållet, eftersom det inte finns någon `data/` att läsa.
-
-Med miljövariabeln `ORMTORNET_MOLN` (till exempel
-`http://localhost:8790/ormtornet`) får sidorna också vägen till tornet i
-molnet ([docs/server.md](docs/server.md)): en länk med `&moln=1` går med
-vanlig `fetch` och WebSocket till tornväktaren i stället för WebRTC.
-Lokalt startas tornväktaren med
-`go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000`.
+Tornet i spelledarens flik (skalet, WebAssembly och WebRTC) togs bort
+2026-12-12.
 
 Vid varje push till `main` bygger GitHub Action `Sida`
 (`.github/workflows/sida.yml`) samma sak och publicerar den på GitHub
@@ -1389,7 +1357,7 @@ Source: GitHub Actions).
 Samma arbetsflöde lägger ut tornväktaren på servern i jobbet
 `tornvaktaren`, före sidan, med filerna i `deploy/`
 ([docs/server.md](docs/server.md), Utläggningen). Jobbet hoppas över så
-länge hemligheterna saknas, och sidan publiceras då som förut. Misslyckas
+länge hemligheterna saknas. Misslyckas
 utläggningen publiceras sidan inte, utom när arbetsflödet körs för hand
 med valet `utan-servern`.
 

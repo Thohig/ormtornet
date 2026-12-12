@@ -1,9 +1,6 @@
-// Bygger klient/src till två skript som laddas som de andra skripten i web/:
-//
-//   vite build              src/main.ts till web/iso/iso.js (IsoKarta)
-//   vite build --mode rtc   src/rtc.ts till web/rtc/rtc.js (TornetRTC)
-//
-// Go bäddar in dem med resten av web/, så de byggda skripten checkas in.
+// Bygger klient/src/main.ts till web/iso/iso.js (IsoKarta), som laddas som
+// de andra skripten i web/. Go bäddar in det med resten av web/, så det
+// byggda skriptet checkas in.
 import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 
@@ -26,19 +23,11 @@ const skript = {
     name: "IsoKarta",
     banner: [{ namn: "three.js", url: "https://threejs.org", licens: "node_modules/three/LICENSE" }],
   },
-  rtc: {
-    entry: "src/rtc.ts",
-    name: "TornetRTC",
-    banner: [
-      { namn: "Trystero", url: "https://github.com/dmotz/trystero", licens: "node_modules/@trystero-p2p/core/LICENSE" },
-      { namn: "noble-secp256k1", url: "https://github.com/paulmillr/noble-secp256k1", licens: "node_modules/@noble/secp256k1/LICENSE" },
-    ],
-  },
 };
 
-export default defineConfig(({ mode }) => {
-  const s = mode === "rtc" ? skript.rtc : skript.iso;
-  const namn = mode === "rtc" ? "rtc" : "iso";
+export default defineConfig(() => {
+  const s = skript.iso;
+  const namn = "iso";
   const text = banner(s.banner);
   return {
     plugins: [

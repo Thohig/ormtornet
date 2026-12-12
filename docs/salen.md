@@ -190,6 +190,22 @@ Tagna 2026-12-12: förslagen i tabellen gäller som de står.
      kördes inte (Playwright finns inte på datorn).
 3. **Fliken tas bort** från Pages: skalet, WebRTC och WebAssembly, och
    valet i introt. README, CLAUDE.md och docs/github-pages.md skrivs om.
+
+   *Byggt 2026-12-12.* Borta: `web/torn.html`, `web/torn.js`,
+   `web/torn-arbetare.js`, `wasm.go`, `web/rtc/` och `klient/src/rtc.ts`
+   med Trystero, byggtaggarna `!js` och texterna om fliken. `natet.js` har
+   bara vägen till molnet kvar. Avvikelser och fynd:
+   - Svarar molnet inte blir introts knapp Försök igen, med raden om att
+     salen inte svarar. Har servern en annan version står det att sidan ska
+     laddas om.
+   - En länk utan `moln=1` är från ett torn i en flik. Den tas bort ur
+     adressfältet, och introt säger att sådana torn inte finns längre.
+   - Värdsidan på Pages utan länk går till introt.
+   - `web/iso/iso.js` byggdes inte om: Node-paketen finns inte på datorn,
+     och kartan ändrades inte. `package-lock.json` rättades för hand.
+   - Provat i webbläsaren mot en lokal tornväktare: introt utan
+     tornväktare, Försök igen när den kom, salen, Starta ett nytt torn till
+     värdsidan, en gammal länk och värdsidan utan länk.
 4. Sedan steg 4–7 i niva4.md som planerat (repriserna, annalerna,
    provspelet och Dagens torn). Annalerna kan stå som en flik i salen
    också.

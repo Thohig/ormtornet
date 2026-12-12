@@ -7,7 +7,8 @@ Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från
 telefonen, och spelarna ser aldrig spelledarens IP-adress. Tornet i
 spelledarens flik (skalet och WebRTC, [github-pages.md](github-pages.md))
-finns kvar och fungerar som idag, också när servern ligger nere.
+fanns kvar till 2026-12-12, då det togs bort ([salen.md](salen.md), steg
+3). Det som står nedan om fliken gällde fram till dess.
 
 Servern är samma Hetzner CX23 som kör reläet för Midsommarnattens tjuv och
 Killes bordstjänst, bakom samma Caddy och samma

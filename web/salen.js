@@ -134,7 +134,6 @@ const Salen = (() => {
       fail(e, "intro_kliv_in_fullt", "intro_kliv_in_fel");
     }
   };
-  el("salenFlik").onclick = () => window.Natet.molnet.fliken();
 
   return { open };
 })();

@@ -107,7 +107,7 @@
   <main id="host">
     <h1 data-t="rubrik"></h1>
     <p class="dimtext" data-t="bara_din_dator"></p>
-    <p id="tabWarn" data-t="sida_flik" hidden></p>
+    <p id="tabWarn" data-t="sida_moln" hidden></p>
 
     <div id="bar">
       <span id="barPhase">…</span>
@@ -227,11 +227,11 @@
           <li data-t="hjalp_macos"></li>
           <li data-t="hjalp_tappar"></li>
         </ul>
-        <!-- På GitHub Pages: spelarna kommer med länken över WebRTC. -->
+        <!-- På GitHub Pages: spelarna kommer med länken till tornet på servern. -->
         <ul id="helpPages" hidden>
           <li data-t="hjalp_sida_lanken"></li>
-          <li data-t="hjalp_sida_natet" id="helpNet"></li>
-          <li data-t="hjalp_sida_fliken" id="helpTab"></li>
+          <li data-t="hjalp_moln_natet"></li>
+          <li data-t="hjalp_moln_servern"></li>
           <li data-t="hjalp_sida_tappar"></li>
         </ul>
         </details>
@@ -269,31 +269,23 @@ const openedAt = Date.now();
 let helpShown = false;
 let closed = false;
 
-// På GitHub Pages kommer spelarna med en länk över internet i stället för
-// till en adress på samma wifi (docs/github-pages.md).
+// På GitHub Pages ligger tornet på servern (docs/server.md), och spelarna
+// kommer med en länk över internet i stället för till en adress på samma
+// wifi. Värdsidan kommer från länken med moln=1 och värdnyckeln i
+// webbläsaren, och kan tas till en annan enhet med värdlänken. Utan länken
+// finns inget torn här, och sidan går till introt och salen.
 const onPages = !!window.ORMTORNET_SIDA;
-if (onPages) {
-  document.body.classList.add("sida");
+const inCloud = !!(window.Natet && window.Natet.moln);
+if (onPages && !inCloud) location.replace("./");
+if (inCloud) {
+  document.body.classList.add("sida", "moln");
   document.querySelector('[data-t="bjud_in_text"]').dataset.t = "bjud_in_text_sida";
   $("copyAddr").dataset.t = "kopiera_lanken";
-  document.querySelector('[data-t="stang_not"]').dataset.t = "stang_not_sida";
+  document.querySelector('[data-t="stang_not"]').dataset.t = "stang_not_moln";
+  document.querySelector('[data-t="bara_din_dator"]').dataset.t = "bara_du_moln";
   $("tabWarn").hidden = false;
   $("help").hidden = true;
   $("helpPages").hidden = false;
-  applyTexts();
-}
-
-// Tornet i molnet (docs/server.md): tornet ligger på servern, inte i den
-// här fliken. Värdsidan kommer från länken med moln=1 och värdnyckeln i
-// webbläsaren, och kan tas till en annan enhet med värdlänken.
-const inCloud = !!(window.Natet && window.Natet.moln);
-if (inCloud) {
-  document.body.classList.add("moln");
-  $("tabWarn").dataset.t = "sida_moln";
-  document.querySelector('[data-t="bara_din_dator"]').dataset.t = "bara_du_moln";
-  document.querySelector('[data-t="stang_not_sida"]').dataset.t = "stang_not_moln";
-  $("helpNet").dataset.t = "hjalp_moln_natet";
-  $("helpTab").dataset.t = "hjalp_moln_servern";
   $("joinSelf").href = window.Natet.href("./?spela");
   $("otherDevice").hidden = !window.Natet.vardlank();
   applyTexts();
@@ -452,7 +444,7 @@ function tag(p, phase) {
 }
 
 function render(v) {
-  // I molnet följer länken sidan spelledaren har öppnat, som i skalet.
+  // I molnet följer länken sidan spelledaren har öppnat.
   if (inCloud) v.addrs.name = window.Natet.lank();
   $("addr").textContent = v.addrs.name;
   const ips = $("ips");

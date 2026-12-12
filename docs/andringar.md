@@ -32,6 +32,16 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Salen, steg 3: fliken tas bort
+
+- På GitHub Pages ligger alla torn i molnet. Tornet i spelledarens flik,
+  med WebAssembly och WebRTC, är borta, och så knappen Öppna tornet i min
+  flik i introt och i salen. Programmet för Mac i ett lokalt nätverk finns
+  kvar.
+- Svarar servern inte säger introt det, och knappen blir Försök igen.
+- En gammal länk till ett torn i en flik leder till introt, som säger att
+  sådana torn inte finns längre. Värdsidan utan länk går till introt.
+
 ### Salen, steg 2: salen
 
 - På GitHub Pages leder introt nu till **salen**, med alla torn i molnet:

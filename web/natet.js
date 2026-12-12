@@ -1,28 +1,24 @@
-// Vägen till tornet när sidorna kommer från GitHub Pages (docs/github-pages.md).
+// Vägen till tornet när sidorna kommer från GitHub Pages (docs/server.md,
+// docs/salen.md). Då ligger tornet på servern, hos tornväktaren
+// (window.ORMTORNET_MOLN):
 //
-// Då finns ingen server att fråga. Tornet körs i stället i en flik i
-// spelledarens webbläsare, skalet torn.html. Det här skriptet byter ut fetch
-// för tornets adresser (de som börjar med /, som /intro och
-// /spelledare/status) och WebSocket för /ws, så att resten av sidornas
-// skript inte märker någon skillnad. Vägen dit är en av två:
+// - Från länken till ett torn (#torn=...&nyckel=...&moln=1) byter skriptet
+//   ut fetch för tornets adresser (de som börjar med /, som /intro och
+//   /spelledare/status) och WebSocket för /ws, så att de går till tornet på
+//   servern och resten av sidornas skript inte märker någon skillnad.
+// - Utan länk visar introt salen med alla torn (web/salen.js), och
+//   skriptet ger det som salen behöver (molnet).
 //
-// - I spelledarens egen webbläsare går allt över en BroadcastChannel.
-// - Från länken med rumskoden (#torn=...&nyckel=...) går allt över WebRTC
-//   till spelledarens webbläsare, genom web/rtc/rtc.js.
-// - Från länken till ett torn i molnet (#torn=...&nyckel=...&moln=1) går allt
-//   med vanlig fetch och WebSocket till tornväktaren på servern
-//   (window.ORMTORNET_MOLN, docs/server.md).
-//
-// Meddelandena är desamma åt båda hållen. När sidorna kommer från tornets
-// program (main.go) gör skriptet ingenting. Från Pages sätter texter/*.js
-// window.ORMTORNET_SIDA.
+// Tornet i spelledarens flik, med WebRTC, togs bort 2026-12-12. När
+// sidorna kommer från tornets program (main.go) gör skriptet ingenting.
+// Från Pages sätter texter/*.js window.ORMTORNET_SIDA.
 "use strict";
 
 window.Natet = (() => {
   if (!window.ORMTORNET_SIDA) return null;
 
   const script = document.currentScript ? document.currentScript.src : location.href;
-  // Mappen sidorna ligger i, så att två torn på samma värd inte hör varandra.
+  // Mappen sidorna ligger i.
   const base = new URL(".", script).pathname;
   const link = new URLSearchParams(location.hash.slice(1));
   // Värdnyckeln för torn i molnet (docs/server.md, Värdnyckeln).
@@ -30,126 +26,19 @@ window.Natet = (() => {
   const HOST_HEADER = "X-Ormtornet-Vardnyckel";
   const VALID_KEY = /^[A-Za-z0-9_-]{20,64}$/;
   const remote = !!(link.get("torn") && link.get("nyckel"));
-  if (remote && link.get("moln") === "1" && window.ORMTORNET_MOLN) return cloud();
-  if (!remote && typeof BroadcastChannel === "undefined") return null;
+  if (remote && window.ORMTORNET_MOLN && link.get("moln") === "1") return cloud();
 
-  const me = Math.random().toString(36).slice(2) + Date.now().toString(36);
-  const realFetch = window.fetch.bind(window);
-  const RealWebSocket = window.WebSocket;
+  // En länk utan moln=1 är från ett torn i en flik, som inte finns sedan
+  // 2026-12-12. Den tas bort ur adressfältet, och introt säger det.
+  if (remote) history.replaceState(history.state, "", location.pathname + location.search);
 
-  let towerSeen = false;
-  let lastBeat = 0;
-  let waiting = []; // det som väntar på att tornet ska höras
-  const pending = new Map(); // förfrågningar som väntar på svar, på id
-  const sockets = new Map(); // öppna anslutningar, på id
-  let nextId = 1;
+  return {
+    base, remote: false, moln: false, href: (path) => path,
+    gammalLank: remote,
+    molnet: window.ORMTORNET_MOLN ? cloudApi() : null,
+  };
 
-  // post skickar till tornet.
-  let post;
-  if (remote) {
-    let room = null;
-    let tower = null; // tornets flik bland dem i rummet
-    const queue = [];
-    post = (m) => {
-      if (room && tower) room.skicka(m, tower);
-      else queue.push(m);
-    };
-    const start = () => {
-      room = window.TornetRTC.rum(link.get("torn"), link.get("nyckel"));
-      room.vidMeddelande((m, from) => {
-        if (m.typ === "har" || m.typ === "lever") {
-          if (tower !== from) {
-            tower = from;
-            for (const q of queue.splice(0)) room.skicka(q, tower);
-          }
-        } else if (from !== tower) {
-          return; // bara tornet svarar
-        }
-        receive(m);
-      });
-      room.vidNy((peer) => room.skicka({ typ: "finns", fran: me }, peer));
-      room.vidBorta((peer) => {
-        if (peer !== tower) return;
-        tower = null;
-        lost();
-      });
-      window.addEventListener("pagehide", () => room.lamna());
-    };
-    // rtc.js laddas bara när länken behöver det.
-    const s = document.createElement("script");
-    // Med samma versionsnummer som det här skriptet (sida.go).
-    const u = new URL("rtc/rtc.js", script);
-    u.search = new URL(script).search;
-    s.src = u.href;
-    s.onload = start;
-    s.onerror = () => status("natet_fel");
-    document.head.appendChild(s);
-  } else {
-    const channel = new BroadcastChannel("ormtornet:" + base);
-    channel.onmessage = (ev) => {
-      const m = ev.data;
-      // Det som andra sidor skickar till tornet har fran; det tornet
-      // skickar har det inte.
-      if (!m || typeof m !== "object" || m.fran) return;
-      if (m.till && m.till !== me) return;
-      receive(m);
-    };
-    post = (m) => channel.postMessage(m);
-  }
-
-  function receive(m) {
-    if (m.typ === "har" || m.typ === "lever") {
-      lastBeat = Date.now();
-      if (!towerSeen) {
-        towerSeen = true;
-        status(null);
-        for (const fn of waiting.splice(0)) fn();
-      }
-      return;
-    }
-    if (m.typ === "borta") {
-      lost();
-      return;
-    }
-    if (m.typ === "svar") {
-      const p = pending.get(m.id);
-      if (!p) return;
-      pending.delete(m.id);
-      clearTimeout(p.timer);
-      const empty = m.status === 204 || m.status === 205 || m.status === 304;
-      p.resolve(new Response(empty ? null : m.kropp, { status: m.status, headers: m.innehall ? { "Content-Type": m.innehall } : {} }));
-      return;
-    }
-    const s = sockets.get(m.conn);
-    if (!s) return;
-    if (m.typ === "oppen") s._opened();
-    else if (m.typ === "fran") s._message(m.data);
-    else if (m.typ === "stangd") s._closed();
-  }
-
-  // Tornet är borta: anslutningarna bryts, så att sidan försöker igen.
-  function lost() {
-    if (!towerSeen) return;
-    towerSeen = false;
-    for (const s of sockets.values()) s._closed();
-    if (remote) searching();
-  }
-
-  // whenTower kör fn när tornet hörs, direkt om det redan har hörts.
-  function whenTower(fn) {
-    if (towerSeen) fn();
-    else waiting.push(fn);
-  }
-
-  // Tornets flik säger då och då att den lever. Hörs den inte på länge är
-  // den stängd.
-  setInterval(() => {
-    if (sockets.size) post({ typ: "lever", fran: me });
-    if (towerSeen && Date.now() - lastBeat > 10000) lost();
-  }, 3000);
-
-  // Med länken syns en rad längst ned medan sidan letar efter tornet.
-  let statusTimers = [];
+  // Medan tornet inte går att nå syns en rad längst ned.
   function status(key) {
     let el = document.getElementById("natetLage");
     if (!key) {
@@ -166,129 +55,14 @@ window.Natet = (() => {
     }
     el.textContent = typeof t === "function" ? t(key) : key;
   }
-  function searching() {
-    for (const id of statusTimers) clearTimeout(id);
-    statusTimers = [
-      setTimeout(() => !towerSeen && status("natet_letar"), 3000),
-      setTimeout(() => !towerSeen && status("natet_hittar_inte"), 30000),
-    ];
-  }
-  if (remote) {
-    if (document.body) searching();
-    else document.addEventListener("DOMContentLoaded", searching);
-  }
 
   function isTowerPath(url) {
     return typeof url === "string" && url.startsWith("/") && !url.startsWith("//");
   }
 
-  window.fetch = function (input, init) {
-    if (!isTowerPath(input)) return realFetch(input, init);
-    init = init || {};
-    const headers = {};
-    new Headers(init.headers || {}).forEach((v, k) => (headers[k] = v));
-    const id = nextId++;
-    return new Promise((resolve, reject) => {
-      const fail = () => {
-        pending.delete(id);
-        reject(new TypeError("tornet svarar inte"));
-      };
-      // Med länken får tornet längre tid på sig att hittas första gången.
-      const p = { resolve, timer: setTimeout(fail, remote ? 60000 : 10000) };
-      pending.set(id, p);
-      whenTower(() => {
-        if (!pending.has(id)) return;
-        clearTimeout(p.timer);
-        p.timer = setTimeout(fail, 10000);
-        post({
-          typ: "fraga", id, fran: me, metod: (init.method || "GET").toUpperCase(), vag: input,
-          huvud: headers, kropp: typeof init.body === "string" ? init.body : "",
-        });
-      });
-    });
-  };
-
-  // TornSocket ser ut som en WebSocket för web/app.js.
-  class TornSocket {
-    constructor() {
-      this.id = me + "-" + nextId++;
-      this.readyState = 0;
-      this.onopen = this.onmessage = this.onclose = this.onerror = null;
-      sockets.set(this.id, this);
-      whenTower(() => {
-        if (this.readyState !== 0) return;
-        post({ typ: "oppna", conn: this.id, fran: me });
-        this._timer = setTimeout(() => this._closed(), remote ? 15000 : 5000);
-      });
-    }
-    send(data) {
-      if (this.readyState !== 1) return;
-      post({ typ: "till", conn: this.id, fran: me, data: String(data) });
-    }
-    close() {
-      if (this.readyState >= 2) return;
-      post({ typ: "stang", conn: this.id, fran: me });
-      this._closed();
-    }
-    _opened() {
-      if (this.readyState !== 0) return;
-      clearTimeout(this._timer);
-      this.readyState = 1;
-      if (this.onopen) this.onopen({});
-    }
-    _message(data) {
-      if (this.readyState === 1 && this.onmessage) this.onmessage({ data });
-    }
-    _closed() {
-      if (this.readyState === 3) return;
-      clearTimeout(this._timer);
-      this.readyState = 3;
-      sockets.delete(this.id);
-      if (this.onclose) this.onclose({});
-    }
-  }
-  TornSocket.CONNECTING = 0;
-  TornSocket.OPEN = 1;
-  TornSocket.CLOSING = 2;
-  TornSocket.CLOSED = 3;
-
-  window.WebSocket = function (url, protocols) {
-    if (new URL(url, location.href).pathname === "/ws") return new TornSocket();
-    return new RealWebSocket(url, protocols);
-  };
-  Object.assign(window.WebSocket, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });
-
-  // Sidan stängs eller byts: säg till tornet direkt, så att vandraren inte
-  // står kvar som ansluten.
-  window.addEventListener("pagehide", () => {
-    for (const s of sockets.values()) post({ typ: "stang", conn: s.id, fran: me });
-  });
-
-  // Introt öppnas utan länk och utan att tornet är öppet i den här
-  // webbläsaren: då är det spelledaren som kommer, och tornet öppnas i
-  // skalet. Finns molnet får introt i stället välja (valj blir sant), och
-  // går till skalet först när spelledaren väljer sin flik (docs/server.md,
-  // Introt: valet).
-  let choose = Promise.resolve(false);
-  if (!remote) {
-    post({ typ: "finns", fran: me });
-    const page = location.pathname.slice(base.length);
-    if (window.top === window && (page === "" || page === "index.html")) {
-      const wait = new Promise((done) => setTimeout(() => done(!towerSeen), 1200));
-      if (window.ORMTORNET_MOLN) choose = wait;
-      else wait.then((none) => none && location.replace(base + "torn.html" + location.search));
-    }
-  }
-
-  return {
-    base, remote, moln: false, towerSeen: () => towerSeen, href: (path) => path,
-    valj: choose,
-    molnet: window.ORMTORNET_MOLN ? cloudApi() : null,
-  };
-
-  // cloudApi är det introt behöver för att välja: fråga om molnet svarar,
-  // om spelledaren redan har ett torn där, öppna ett och gå till det, eller
-  // öppna tornet i fliken som förut.
+  // cloudApi är det introt och salen behöver: fråga om molnet svarar, om
+  // spelledaren redan har ett torn där, listan med alla torn, Kliv in, och
+  // öppna ett nytt torn och gå till det.
   function cloudApi() {
     const server = String(window.ORMTORNET_MOLN).replace(/\/+$/, "");
     const get = (path, headers) =>
@@ -389,10 +163,6 @@ window.Natet = (() => {
       vardsidan(t) {
         location.href = base + "spelledare.html#torn=" + encodeURIComponent(t.kod) +
           "&nyckel=" + encodeURIComponent(t.nyckel) + "&moln=1";
-      },
-      // fliken öppnar tornet i den här fliken, med värdsidan direkt.
-      fliken() {
-        location.replace(base + "torn.html?vardsidan");
       },
     };
   }

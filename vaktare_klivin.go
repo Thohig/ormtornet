@@ -1,5 +1,3 @@
-//go:build !js
-
 package main
 
 // Kliv in (docs/niva4.md, Kliv in): den som bara vill vandra får en plats i

@@ -2247,8 +2247,7 @@ type clientMsg struct {
 }
 
 // serve sköter en websocket-anslutning tills den stängs.
-// msgConn är en anslutning till en spelarsida: en websocket när tornet är ett
-// program (ws.go), eller en kanal i webbläsaren när tornet körs där (wasm.go).
+// msgConn är en anslutning till en spelarsida, en websocket (ws.go).
 type msgConn interface {
 	ReadMessage() ([]byte, error)
 	WriteText([]byte) error

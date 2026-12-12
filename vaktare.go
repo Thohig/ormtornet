@@ -1,5 +1,3 @@
-//go:build !js
-
 package main
 
 // Tornväktaren (-vaktare, docs/server.md): startar ett torn i molnläge per

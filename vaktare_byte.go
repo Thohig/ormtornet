@@ -1,5 +1,3 @@
-//go:build !js
-
 package main
 
 // Versionsbytet (docs/server.md, Byte av version utan att stoppa tornen).

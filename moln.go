@@ -1,5 +1,3 @@
-//go:build !js
-
 package main
 
 // Tornet i molnet (-moln, docs/server.md). Tornväktaren på servern startar

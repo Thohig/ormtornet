@@ -39,16 +39,12 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   eller fröet i slutet stängs slutskärmen och alla kommer till lobbyn med
   ett nytt torn (`towerChanged` i `seed.go`). **Gå in själv** byter till spelarsidan
   i samma flik och heter Till spelet när spelledaren har en vandrare under
-  vandringen. På Pages visas den i skalet och har länken och en varning
-  om att hålla tornets flik öppen. QR-koden togs bort 2026-11-22.
-- **skalet**: tornets flik när spelet kommer från GitHub Pages
-  (`web/torn.html`, `web/torn.js`). Det kör tornet i en Web Worker
-  (`web/torn-arbetare.js`, `wasm.go`) och visar värdsidan eller
-  spelarsidan i en ram.
-- **länken**: adressen med rumskod och nyckel
-  (`#torn=<kod>&nyckel=<nyckel>`) som spelarna öppnar för att ansluta till
-  skalet över WebRTC (`web/natet.js`, `web/rtc/rtc.js` från
-  `klient/src/rtc.ts`).
+  vandringen. På Pages kommer den från salen, har länken och säger att
+  tornet ligger på servern. QR-koden togs bort 2026-11-22.
+- **länken**: adressen med kod och nyckel
+  (`#torn=<kod>&nyckel=<nyckel>&moln=1`) som spelarna öppnar för att
+  ansluta till ett torn i molnet (`web/natet.js`). Skalet, tornet i
+  spelledarens flik med WebAssembly och WebRTC, togs bort 2026-12-12.
 - **salen**: skärmen på spelarsidan efter introt på GitHub Pages, med
   alla torn i molnet, deras namn (`tornnamn` i `data/namn.json`) och läge,
   knappen Starta ett nytt torn och Kliv in (`web/salen.js`,
@@ -253,10 +249,9 @@ Skriv dit när ett steg är klart.
   inte är planerat. Fråga vilka delar som ska byggas innan du börjar på
   något som inte står under På gång.
 - [docs/github-pages.md](docs/github-pages.md): att spela från en länk på
-  GitHub Pages, med tornet i spelledarens webbläsare och WebRTC. Steg 0–4
-  är byggda och publiceras vid varje push till `main`. Kvar är steg 5, ett
-  provspel över internet, och kanske TURN efter det. Fråga innan du börjar
-  på nästa steg.
+  GitHub Pages. Sidorna publiceras vid varje push till `main`. Tornet i
+  spelledarens webbläsare med WebRTC byggdes 2026-11-21 och togs bort
+  2026-12-12; nu ligger tornen på servern (server.md, salen.md).
 - [docs/server.md](docs/server.md): tornet i molnet (nivå 3), där en
   tornväktare på servern startar ett torn per spelledare och spelarna
   ansluter med WebSocket. Besluten är tagna (avsnittet Beslut), och
@@ -333,8 +328,8 @@ Skriv dit när ett steg är klart.
   korten i krönikan. Allt är byggt.
 - [docs/isometrisk.md](docs/isometrisk.md): kartan snett ovanifrån, den
   enda kartan sedan 2026-11-22, med Three.js och 3D-modeller, i
-  TypeScript i `klient/` och byggd med Vite till `web/iso/iso.js` (och
-  WebRTC till `web/rtc/rtc.js`). Bygg om och checka in skripten efter en
+  TypeScript i `klient/` och byggd med Vite till `web/iso/iso.js`. Bygg
+  om och checka in skriptet efter en
   ändring i `klient/src/`. Avsnittet Stegen säger vad som är byggt, och
   Spelbrädet hur kartan fick sten, facklor, inredning, miniatyrer och
   brickor 2026-11-22.

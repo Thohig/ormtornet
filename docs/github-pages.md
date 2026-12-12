@@ -1,9 +1,12 @@
 # Ormtornet på GitHub Pages
 
-Status: skrivet som förslag 2026-11-21. Steg 0–4 är byggda och
-publicerade på <https://thohig.github.io/ormtornet/>. Kvar är steg 5, ett
-provspel över internet. README beskriver under Spela från en länk hur det
-används.
+Status: skrivet som förslag 2026-11-21. Steg 0–4 byggdes och
+publicerades på <https://thohig.github.io/ormtornet/>. Tornet i
+spelledarens flik, med WebAssembly och WebRTC, **togs bort 2026-12-12**:
+nu ligger alla torn på servern, och introt leder till salen
+([server.md](server.md), [salen.md](salen.md)). Sidorna byggs och
+publiceras som förut. Det som står nedan om skalet, WebRTC och
+signaleringen är historia; steg 5 och TURN görs inte.
 
 Målet är att man ska kunna spela Ormtornet från en länk, utan att
 installera något och även när vandrarna sitter på olika nät. Sedan

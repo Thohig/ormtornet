@@ -3,13 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "bygg": "tsc --noEmit && vite build && vite build --mode rtc",
+    "bygg": "tsc --noEmit && vite build",
     "bevaka": "vite build --watch",
     "kontrollera": "tsc --noEmit"
   },
   "dependencies": {
-    "three": "^0.187.0",
-    "trystero": "^0.27.0"
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",

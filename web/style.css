@@ -168,7 +168,7 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 
 /* Knappen syns först efter en stund. Då glimmar porten. */
 #enter { transition: opacity 2.5s; }
-#enter.waiting, #enterTab.waiting { opacity: 0; visibility: hidden; animation: none; }
+#enter.waiting { opacity: 0; visibility: hidden; animation: none; }
 #enter.appear { animation: appear 2.5s ease-out, breathe 5s ease-in-out 2.5s infinite; }
 @keyframes appear {
   from { opacity: 0; letter-spacing: 0.6em; }
@@ -195,7 +195,7 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 /* Övergången: bilden sugs in mot porten, porten drar ihop sig, allt blir svart. */
 #intro.entering #introTitle, #intro.entering #rumor, #intro.entering #enter,
 #intro.quick #introTitle, #intro.quick #rumor, #intro.quick #enter,
-#intro.entering #enterTab, #intro.entering #choiceNote, #intro.quick #enterTab, #intro.quick #choiceNote {
+#intro.entering #choiceNote, #intro.quick #choiceNote {
   opacity: 0;
   transition: opacity 0.6s;
   animation: none;
@@ -228,20 +228,7 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 }
 #enter:hover, #enter:focus { color: var(--hi); outline: none; }
 
-/* Valet mellan molnet och fliken (docs/server.md): den andra vägen står
-   mindre under den stora knappen, och raden under säger varför. */
-#enterTab {
-  background: none;
-  border: none;
-  color: var(--fg);
-  font: inherit;
-  font-size: 14px;
-  letter-spacing: 0.2em;
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 2.5s;
-}
-#enterTab:hover, #enterTab:focus { color: var(--hi); opacity: 1; outline: none; }
+/* Raden under knappen i introt på Pages säger varför molnet inte svarar. */
 #choiceNote {
   margin: 0;
   max-width: 34em;
@@ -269,7 +256,7 @@ body.valet #introBok { display: none; }
 #salenNote:empty { display: none; }
 #salenTom[hidden] { display: none; }
 .salenKnappar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.salenKnappar button, #salenFlik {
+.salenKnappar button {
   background: none;
   border: 1px solid var(--dim);
   color: var(--fg);
@@ -279,9 +266,8 @@ body.valet #introBok { display: none; }
   cursor: pointer;
 }
 .salenKnappar button.main { color: var(--hi); border-color: var(--fg); }
-.salenKnappar button:hover:not(:disabled), .salenKnappar button:focus-visible, #salenFlik:hover { color: var(--hi); border-color: var(--hi); outline: none; }
+.salenKnappar button:hover:not(:disabled), .salenKnappar button:focus-visible { color: var(--hi); border-color: var(--hi); outline: none; }
 .salenKnappar button:disabled { opacity: 0.4; cursor: default; }
-#salenFlik { align-self: center; border: none; font-size: 12px; opacity: 0.6; }
 #salenLista { display: flex; flex-direction: column; gap: 6px; }
 .salenRad {
   display: grid;

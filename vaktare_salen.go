@@ -1,5 +1,3 @@
-//go:build !js
-
 package main
 
 // Salen (docs/salen.md): alla torn som finns just nu, för sidan som

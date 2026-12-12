@@ -1,12 +1,9 @@
-//go:build !js
-
 package main
 
-// Tornet som en sida för GitHub Pages (docs/github-pages.md). writeSite
-// skriver web/ till en mapp, med det som en vanlig webbserver behöver för
-// att visa sidorna utan tornets program: sidornas texter som färdiga
-// skript. Tornet själv, torn.wasm och
-// wasm_exec.js, läggs dit av verktyg/bygg-sida.sh.
+// Sidorna för GitHub Pages (docs/github-pages.md). writeSite skriver web/
+// till en mapp, med det som en vanlig webbserver behöver för att visa
+// sidorna utan tornets program: sidornas texter som färdiga skript. Tornen
+// ligger på servern (docs/server.md, docs/salen.md).
 //
 // GitHub Pages låter webbläsaren spara filerna en stund. För att en ny
 // version ska slå igenom på en gång får sidornas skript, stilar och bilder

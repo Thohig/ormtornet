@@ -1,5 +1,3 @@
-//go:build !js
-
 package main
 
 // Mätningen av tornen för /ormtornet/halsa?detaljer (docs/server.md, Prova

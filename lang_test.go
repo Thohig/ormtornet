@@ -165,8 +165,7 @@ func TestPageTextKeysExist(t *testing.T) {
 	re := regexp.MustCompile(`(?:\bt\(|data-t(?:-html|-title|-placeholder|-aria)?=)"([a-z0-9_]+)"`)
 	for file, texts := range map[string]map[string]string{
 		"web/index.html": sv.Spelarsidan, "web/app.js": sv.Spelarsidan,
-		"web/spelledare.html": sv.Vardsidan,
-		"web/torn.html":       sv.Vardsidan, "web/torn.js": sv.Vardsidan,
+		"web/spelledare.html": sv.Vardsidan, "web/salen.js": sv.Spelarsidan,
 	} {
 		raw, err := os.ReadFile(file)
 		if err != nil {

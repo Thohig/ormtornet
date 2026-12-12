@@ -1,5 +1,3 @@
-//go:build !js
-
 package main
 
 // Tornväktaren frågar tornen om deras läge och om vandringar som har tagit
