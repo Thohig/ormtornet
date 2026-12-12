@@ -327,7 +327,7 @@ Skriv dit när ett steg är klart.
   Allt är byggt (2026-12-12).
 - [docs/missbruk.md](docs/missbruk.md): hur servern kan missbrukas
   (fylla alla torn, IPv6, störa andras torn, takten, annalerna) och
-  förslag i fem steg. Inget är beslutat; fråga vilka steg som ska byggas,
+  förslag i fem steg. Steg 1 är byggt; fråga vilka steg som ska byggas,
   och servern ändras bara efter ägarens klartecken.
 - [docs/provspel-2026-12-12.md](docs/provspel-2026-12-12.md): tornet i
   molnet över internet med robotar och värdlänken i telefonens storlek,

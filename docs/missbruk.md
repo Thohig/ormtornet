@@ -1,6 +1,6 @@
 # Missbruk av servern
 
-*Förslag 2026-12-12. Inget är beslutat eller byggt.* Det bygger på en
+*Förslag 2026-12-12. Steg 1 är byggt samma dag, med siffrorna i förslaget; resten är inte beslutat.* Det bygger på en
 genomgång av tornväktaren (`vaktare*.go`), tornen i molnläge (`moln.go`,
 `activity.go`, `rosterna.go`, `ws.go`) och filerna i `deploy/`. Ingenting
 är provat mot den riktiga servern.
@@ -35,7 +35,7 @@ vem som helst kan välja sin egen adress för alla gränserna.
 
 ## Förslag
 
-### Steg 1: gränserna per adress
+### Steg 1: gränserna per adress (byggt)
 
 - **IPv6 per /64.** En ny funktion, `ipKey`, gör om adressen från
   `clientIP` till den nyckel gränserna räknas på: IPv4 som den är, IPv6

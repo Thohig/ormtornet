@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -252,7 +253,7 @@ func TestVaktareCORS(t *testing.T) {
 }
 
 func TestVaktareLimits(t *testing.T) {
-	v, srv := testVaktare(t, vaktareConfig{MaxTowers: 2, NewPerIPHour: 3, BadPerIPMin: 3})
+	v, srv := testVaktare(t, vaktareConfig{MaxTowers: 2, NewPerIPHour: 3, TowersPerIP: 10, BadPerIPMin: 3})
 	createTower(t, srv, hostKey(0), "")
 	createTower(t, srv, hostKey(1), "")
 	if code, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", host: hostKey(2)}); code != 503 || m["fel"] != errFull {
@@ -284,6 +285,72 @@ func TestVaktareLimits(t *testing.T) {
 	}
 	if code, m := do(t, srv, vReq{path: "/ormtornet/abcdefghijkmnpqrstuv/intro", key: "fel"}); code != 429 || m["fel"] != errTooMany {
 		t.Fatalf("för många gissningar: %d %v", code, m)
+	}
+}
+
+// Högst två torn samtidigt per adress; ett torn som stänger ger plats, och
+// en annan adress i samma IPv6-/64 räknas som samma.
+func TestVaktareTowersPerIP(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{NewPerIPHour: 10})
+	from := func(ip string) map[string]string { return map[string]string{"X-Forwarded-For": ip} }
+	nytt := func(n int, ip string) (int, map[string]any) {
+		return do(t, srv, vReq{method: "POST", path: "/ormtornet/nytt", host: hostKey(n), header: from(ip)})
+	}
+	for n := range 2 {
+		if code, m := nytt(n, "2001:db8:1:2::1"); code != 200 {
+			t.Fatalf("torn %d: %d %v", n, code, m)
+		}
+	}
+	if code, m := nytt(2, "2001:db8:1:2:ffff::9"); code != 429 || m["fel"] != errTooMany {
+		t.Fatalf("ett tredje torn från samma /64: %d %v", code, m)
+	}
+	// Samma värdnyckel får sitt torn som förut.
+	if code, m := nytt(0, "2001:db8:1:2::1"); code != 200 || m["finns"] != true {
+		t.Fatalf("det öppna tornet: %d %v", code, m)
+	}
+	if code, m := nytt(2, "2001:db8:1:3::1"); code != 200 {
+		t.Fatalf("ett annat /64: %d %v", code, m)
+	}
+	// Ett torn som stänger ger plats.
+	v.mu.Lock()
+	t0 := v.byHost[sha256.Sum256([]byte(hostKey(0)))]
+	v.mu.Unlock()
+	stopTower(t0)
+	waitFor(t, "tornet är borta", func() bool {
+		v.mu.Lock()
+		defer v.mu.Unlock()
+		return v.towersOf(ipKey("2001:db8:1:2::1")) == 1
+	})
+	if code, m := nytt(3, "2001:db8:1:2::1"); code != 200 {
+		t.Fatalf("efter att ett torn stängde: %d %v", code, m)
+	}
+}
+
+func TestIPKey(t *testing.T) {
+	for in, want := range map[string]string{
+		"203.0.113.7":          "203.0.113.7",
+		"2001:db8:1:2:3:4:5:6": "2001:db8:1:2::/64",
+		"2001:db8:1:2::1":      "2001:db8:1:2::/64",
+		"::ffff:203.0.113.7":   "::ffff:203.0.113.7",
+		"inte en adress":       "inte en adress",
+	} {
+		if got := ipKey(in); got != want {
+			t.Errorf("ipKey(%q) = %q, ville ha %q", in, got, want)
+		}
+	}
+}
+
+// Listorna per adress rensas, så att de inte växer med varje ny adress.
+func TestVaktarePruneIPs(t *testing.T) {
+	v := &vaktare{newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, badByIP: map[string][]time.Time{}}
+	old, now := time.Now().Add(-2*time.Hour), time.Now()
+	v.newByIP["a"] = []time.Time{old}
+	v.newByIP["b"] = []time.Time{old, now}
+	v.walkByIP["c"] = []time.Time{old}
+	v.badByIP["d"] = []time.Time{now}
+	v.pruneIPs()
+	if len(v.newByIP) != 1 || len(v.newByIP["b"]) != 1 || len(v.walkByIP) != 0 || len(v.badByIP) != 1 {
+		t.Fatalf("efter rensningen: %v %v %v", v.newByIP, v.walkByIP, v.badByIP)
 	}
 }
 

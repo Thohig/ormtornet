@@ -32,6 +32,18 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Missbruk av servern, steg 1: gränserna per adress
+
+Första steget i [docs/missbruk.md](missbruk.md). Inget ändras för den som
+spelar som vanligt:
+
+- En IPv6-adress räknas som sitt /64 i alla gränser per adress, så att
+  den som har ett helt nät inte får nya gränser för varje adress.
+- En adress kan ha högst två torn öppna samtidigt. Kliv in-tornen räknas
+  inte. Ett tredje svarar `for_manga`, och ett torn som stänger ger plats.
+- Tornväktaren rensar listorna per adress varje minut, så att de inte
+  växer med varje ny adress.
+
 ### Språkvalet i introt och salen
 
 - Introt och salen på GitHub Pages har knappen **In English** (**På

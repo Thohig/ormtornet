@@ -286,6 +286,7 @@ tower").
 | Torn samtidigt | högst 20 | Därefter "Servern är full just nu. Öppna tornet i din flik i stället." |
 | Torn per värdnyckel | 1 | Ett nytt försök får det öppna tornet. |
 | Nya torn per IP-adress | 5 per timme | |
+| Torn samtidigt per IP-adress | 2 | Kliv in-tornen räknas inte. En IPv6-adress räknas som sitt /64 i alla gränser per adress (docs/missbruk.md). |
 | Förbindelser per IP-adress | 20 | Åtta vandrare från samma wifi ryms. |
 | Förbindelser per torn | 30 | Åtta vandrare, värdsidan och flikar som laddas om. |
 | Okänd kod eller fel nyckel per IP-adress | 20 per minut | Gör det dyrt att gissa. |

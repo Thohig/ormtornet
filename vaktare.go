@@ -79,6 +79,7 @@ type vaktareConfig struct {
 	Link          string        // sidan spelarna öppnar, t.ex. https://thohig.github.io/ormtornet/
 	MaxTowers     int           // torn samtidigt
 	NewPerIPHour  int           // nya torn per IP-adress och timme
+	TowersPerIP   int           // torn samtidigt per IP-adress, utom kliv in-tornen
 	MaxWalkin     int           // kliv in-torn samtidigt, av MaxTowers
 	WalkinPerMin  int           // kliv in per IP-adress och minut
 	ConnsPerIP    int           // WebSocket-förbindelser per IP-adress
@@ -97,6 +98,7 @@ type tower struct {
 	code      string
 	playerKey string // behövs för Tillbaka till ditt torn
 	hostHash  [32]byte
+	ip        string // adressen som skapade tornet (ipKey), tom för kliv in-torn
 	sock      string
 	version   string
 	started   time.Time
@@ -120,6 +122,7 @@ type vaktare struct {
 	byHost    map[[32]byte]*tower // på värdnyckelns hash
 	opening   map[[32]byte]bool   // värdnycklar vars torn startar just nu
 	starting  int                 // torn som startar, räknas mot MaxTowers
+	startIP   map[string]int      // torn som startar, per adress
 	newByIP   map[string][]time.Time
 	walkByIP  map[string][]time.Time // kliv in per IP-adress (vaktare_klivin.go)
 	nameCount int                    // hur många namn tornen kan få (vaktare_salen.go)
@@ -148,6 +151,7 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	}
 	def(&cfg.MaxTowers, 20)
 	def(&cfg.NewPerIPHour, 5)
+	def(&cfg.TowersPerIP, 2)
 	def(&cfg.MaxWalkin, 8)
 	def(&cfg.WalkinPerMin, 10)
 	def(&cfg.ConnsPerIP, 20)
@@ -189,7 +193,7 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	}
 	v := &vaktare{
 		cfg: cfg, towers: map[string]*tower{}, byHost: map[[32]byte]*tower{},
-		opening: map[[32]byte]bool{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, naming: map[int]bool{},
+		opening: map[[32]byte]bool{}, startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, naming: map[int]bool{},
 		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, closedAt: map[string]time.Time{},
 		stopTick: make(chan struct{}), pollNow: make(chan struct{}, 1),
 	}
@@ -295,10 +299,25 @@ func (v *vaktare) health(w http.ResponseWriter, details bool) {
 	writeJSON(w, http.StatusOK, reply)
 }
 
-// clientIP är spelarens adress. Bakom Caddy står den sist i
-// X-Forwarded-For, men det huvudet räknas bara när förbindelsen kommer från
-// den här datorn.
+// clientIP är spelarens adress, som gränserna räknas på (ipKey). Bakom
+// Caddy står den sist i X-Forwarded-For, men det huvudet räknas bara när
+// förbindelsen kommer från den här datorn.
 func clientIP(r *http.Request) string {
+	return ipKey(rawClientIP(r))
+}
+
+// ipKey är det gränserna per adress räknas på: en IPv4-adress som den är,
+// och en IPv6-adress som sitt /64, eftersom den som har en IPv6-adress
+// oftast har ett helt /64 att välja ur (docs/missbruk.md).
+func ipKey(addr string) string {
+	ip := net.ParseIP(addr)
+	if ip == nil || ip.To4() != nil {
+		return addr
+	}
+	return ip.Mask(net.CIDRMask(64, 128)).String() + "/64"
+}
+
+func rawClientIP(r *http.Request) string {
 	host, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err != nil {
 		host = r.RemoteAddr
@@ -416,7 +435,7 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	}
 	list, ok := recent(v.newByIP[ip], time.Hour, v.cfg.NewPerIPHour)
 	v.newByIP[ip] = list
-	if !ok {
+	if !ok || v.towersOf(ip) >= v.cfg.TowersPerIP {
 		v.mu.Unlock()
 		vError(w, http.StatusTooManyRequests, errTooMany)
 		return
@@ -427,6 +446,7 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v.starting++
+	v.startIP[ip]++
 	v.opening[hash] = true
 	nameNo := v.pickName()
 	v.newByIP[ip] = append(v.newByIP[ip], time.Now())
@@ -438,12 +458,16 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 
 	t, err := v.start(code, hash, body, false, nameNo, "")
 	if err == nil {
+		t.ip = ip
 		// Läget direkt, så att tornet står i salen och Kliv in hittar det.
 		t.status, _ = askTower(t, "/moln/lage")
 	}
 
 	v.mu.Lock()
 	v.starting--
+	if v.startIP[ip]--; v.startIP[ip] <= 0 {
+		delete(v.startIP, ip)
+	}
 	delete(v.opening, hash)
 	delete(v.naming, nameNo)
 	if err == nil {
@@ -459,6 +483,18 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	}
 	go v.watch(t)
 	writeJSON(w, http.StatusOK, v.towerReply(t, false))
+}
+
+// towersOf är hur många torn adressen ip har öppna eller håller på att
+// öppna. Kliv in-tornen räknas inte, eftersom de delas. v.mu är låst.
+func (v *vaktare) towersOf(ip string) int {
+	n := v.startIP[ip]
+	for _, t := range v.towers {
+		if t.ip == ip && !t.stopping {
+			n++
+		}
+	}
+	return n
 }
 
 // start startar tornet och väntar på raden redo.
@@ -695,6 +731,7 @@ func (v *vaktare) tick() {
 				delete(v.closedAt, code)
 			}
 		}
+		v.pruneIPs()
 		for _, t := range v.towers {
 			if !t.stopping && time.Since(t.started) > v.cfg.Lifetime {
 				t.stopping = true
@@ -708,6 +745,24 @@ func (v *vaktare) tick() {
 				v.pollTower(t)
 				stopTower(t)
 			}()
+		}
+	}
+}
+
+// pruneIPs tar bort gamla tider ur listorna per adress, och adresser som
+// inte har några kvar, så att listorna inte växer med varje ny adress
+// (docs/missbruk.md). v.mu är låst.
+func (v *vaktare) pruneIPs() {
+	for _, l := range []struct {
+		m      map[string][]time.Time
+		window time.Duration
+	}{{v.newByIP, time.Hour}, {v.walkByIP, time.Minute}, {v.badByIP, time.Minute}} {
+		for ip, list := range l.m {
+			if list, _ = recent(list, l.window, 1); len(list) == 0 {
+				delete(l.m, ip)
+			} else {
+				l.m[ip] = list
+			}
 		}
 	}
 }
