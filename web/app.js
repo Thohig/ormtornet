@@ -2123,6 +2123,39 @@ const Intro = (() => {
   let heard = false; // besökaren har startat stormens ljud
   let flashTimer = null;
   let readyTimer = null;
+  // Valet mellan molnet och fliken, på Pages när molnet finns och ingen
+  // flik i webbläsaren har ett torn (docs/server.md, Introt: valet). cloud
+  // säger vad molnet kan: "fragar", "ja", "tillbaka" (spelledaren har ett
+  // torn där) eller "nej", och cloudWhy varför inte.
+  let choosing = false;
+  let cloud = "fragar";
+  let cloudWhy = "";
+  let choice = ""; // "moln" eller "flik"
+  let opening = null; // tornet som öppnas i molnet medan porten drar ihop sig
+
+  function renderChoice() {
+    if (!choosing) return;
+    const can = cloud !== "nej";
+    $("enter").textContent = t(cloud === "tillbaka" ? "intro_tillbaka" : can ? "intro_moln" : "intro_flik");
+    $("enterTab").hidden = !can;
+    $("choiceNote").textContent = cloudWhy ? t(cloudWhy) : cloud === "ja" ? t("intro_valet") : "";
+  }
+
+  // askCloud frågar tornväktaren om den svarar och har plats, och om
+  // spelledaren redan har ett torn där. Det tar högst tre sekunder.
+  async function askCloud() {
+    const api = window.Natet.molnet;
+    const [health, own] = await Promise.all([api.halsa(), api.mitt()]);
+    if (own) cloud = "tillbaka";
+    else if (!health || !health.ok || health.protokoll !== window.ORMTORNET_PROTOKOLL) {
+      cloud = "nej";
+      cloudWhy = "intro_moln_svarar_inte";
+    } else if (!(health.plats > 0)) {
+      cloud = "nej";
+      cloudWhy = "intro_moln_fullt";
+    } else cloud = "ja";
+    renderChoice();
+  }
 
   function showRumor() {
     if (!rumors.length || entering) return;
@@ -2247,6 +2280,7 @@ const Intro = (() => {
       const b = $("enter");
       b.classList.remove("waiting");
       b.classList.add("appear");
+      $("enterTab").classList.remove("waiting");
       $("gate").classList.add("glow");
       if (Intro.active()) b.focus();
     };
@@ -2284,8 +2318,19 @@ const Intro = (() => {
     if (heard) Sound.storm();
   }
 
-  fetch("/intro" + (document.visibilityState === "visible" ? "?synlig" : ""), { cache: "no-store" })
-    .then((r) => r.json())
+  (window.Natet && window.Natet.valj ? window.Natet.valj : Promise.resolve(false))
+    .then((choose) => {
+      if (!choose) {
+        return fetch("/intro" + (document.visibilityState === "visible" ? "?synlig" : ""), { cache: "no-store" })
+          .then((r) => r.json());
+      }
+      // Inget torn finns än; det som introt behöver står i texterna.
+      choosing = true;
+      document.body.classList.add("valet");
+      renderChoice();
+      askCloud();
+      return Object.assign({}, window.ORMTORNET_INTRO);
+    })
     .then((info) => {
       if (info.sprak && info.sprak !== UI.sprak) changeLanguage(info.sprak, false);
       toHostPage = info.vard && !wantsToPlay;
@@ -2322,6 +2367,22 @@ const Intro = (() => {
     done = true;
     clearTimeout(timer);
     Rain.stop();
+    if (choosing) {
+      if (choice === "flik") {
+        window.Natet.molnet.fliken();
+        return;
+      }
+      // Molnet: till värdsidan när tornet har öppnats. Går det inte kommer
+      // introt tillbaka med bara fliken, och raden säger varför.
+      opening.then((tower) => window.Natet.molnet.vardsidan(tower), (e) => {
+        cloud = "nej";
+        const why = { full: "intro_moln_fullt", for_manga: "intro_moln_for_manga", svarar_inte: "intro_moln_svarar_inte" };
+        cloudWhy = why[e.message] || "intro_moln_fel";
+        reset();
+        renderChoice();
+      });
+      return;
+    }
     if (toHostPage) {
       location.href = hostPage();
       return;
@@ -2334,11 +2395,21 @@ const Intro = (() => {
     connect();
   }
 
-  function enter() {
+  function enter(which) {
     if (entering) return;
     if (!ready) {
       listen(); // innan knappen syns startar ett klick bara ljudet
       return;
+    }
+    if (choosing) {
+      // Den stora knappen är molnet, utom när molnet inte går.
+      choice = which || (cloud === "nej" ? "flik" : "moln");
+      // Tornet öppnas under tiden porten drar ihop sig. Har spelledaren
+      // redan ett torn ger tornväktaren det.
+      if (choice === "moln") {
+        opening = window.Natet.molnet.nytt();
+        opening.catch(() => {}); // tas om hand i finish
+      }
     }
     entering = true;
     clearTimeout(flashTimer);
@@ -2354,6 +2425,16 @@ const Intro = (() => {
     timer = setTimeout(finish, quick ? 600 : 3000);
   }
 
+  function reset() {
+    clearTimeout(timer);
+    entering = false;
+    done = false;
+    $("intro").classList.remove("entering", "quick");
+    $("start").classList.remove("leaving");
+    showEnter(false);
+    startStorm();
+  }
+
   return {
     enter,
     // poke: ett klick någonstans på startsidan. Under övergången hoppar det
@@ -2362,15 +2443,7 @@ const Intro = (() => {
       if (entering) finish();
       else listen();
     },
-    reset() {
-      clearTimeout(timer);
-      entering = false;
-      done = false;
-      $("intro").classList.remove("entering", "quick");
-      $("start").classList.remove("leaving");
-      showEnter(false);
-      startStorm();
-    },
+    reset,
     active() { return $("start").classList.contains("active"); },
     entering() { return entering; },
   };
@@ -2434,6 +2507,10 @@ $("zoomName").addEventListener("click", () => MapView.toggleWhole());
 $("enter").addEventListener("click", (e) => {
   e.stopPropagation();
   Intro.enter();
+});
+$("enterTab").addEventListener("click", (e) => {
+  e.stopPropagation();
+  Intro.enter("flik");
 });
 $("start").addEventListener("click", () => Intro.poke());
 document.addEventListener("keydown", (e) => {

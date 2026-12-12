@@ -168,7 +168,7 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 
 /* Knappen syns först efter en stund. Då glimmar porten. */
 #enter { transition: opacity 2.5s; }
-#enter.waiting { opacity: 0; visibility: hidden; animation: none; }
+#enter.waiting, #enterTab.waiting { opacity: 0; visibility: hidden; animation: none; }
 #enter.appear { animation: appear 2.5s ease-out, breathe 5s ease-in-out 2.5s infinite; }
 @keyframes appear {
   from { opacity: 0; letter-spacing: 0.6em; }
@@ -194,7 +194,8 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 
 /* Övergången: bilden sugs in mot porten, porten drar ihop sig, allt blir svart. */
 #intro.entering #introTitle, #intro.entering #rumor, #intro.entering #enter,
-#intro.quick #introTitle, #intro.quick #rumor, #intro.quick #enter {
+#intro.quick #introTitle, #intro.quick #rumor, #intro.quick #enter,
+#intro.entering #enterTab, #intro.entering #choiceNote, #intro.quick #enterTab, #intro.quick #choiceNote {
   opacity: 0;
   transition: opacity 0.6s;
   animation: none;
@@ -226,6 +227,33 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
   animation: breathe 5s ease-in-out infinite;
 }
 #enter:hover, #enter:focus { color: var(--hi); outline: none; }
+
+/* Valet mellan molnet och fliken (docs/server.md): den andra vägen står
+   mindre under den stora knappen, och raden under säger varför. */
+#enterTab {
+  background: none;
+  border: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 2.5s;
+}
+#enterTab:hover, #enterTab:focus { color: var(--hi); opacity: 1; outline: none; }
+#choiceNote {
+  margin: 0;
+  max-width: 34em;
+  min-height: 1.2em;
+  color: var(--fg);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+  text-align: center;
+}
+#choiceNote:empty { display: none; }
+body.valet #introBok { display: none; }
 
 @keyframes breathe {
   0%, 100% { opacity: 0.55; }

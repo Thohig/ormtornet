@@ -25,6 +25,10 @@ window.Natet = (() => {
   // Mappen sidorna ligger i, så att två torn på samma värd inte hör varandra.
   const base = new URL(".", script).pathname;
   const link = new URLSearchParams(location.hash.slice(1));
+  // Värdnyckeln för torn i molnet (docs/server.md, Värdnyckeln).
+  const HOST_KEY = "ormtornet-vardnyckel";
+  const HOST_HEADER = "X-Ormtornet-Vardnyckel";
+  const VALID_KEY = /^[A-Za-z0-9_-]{20,64}$/;
   const remote = !!(link.get("torn") && link.get("nyckel"));
   if (remote && link.get("moln") === "1" && window.ORMTORNET_MOLN) return cloud();
   if (!remote && typeof BroadcastChannel === "undefined") return null;
@@ -262,31 +266,114 @@ window.Natet = (() => {
 
   // Introt öppnas utan länk och utan att tornet är öppet i den här
   // webbläsaren: då är det spelledaren som kommer, och tornet öppnas i
-  // skalet.
+  // skalet. Finns molnet får introt i stället välja (valj blir sant), och
+  // går till skalet först när spelledaren väljer sin flik (docs/server.md,
+  // Introt: valet).
+  let choose = Promise.resolve(false);
   if (!remote) {
     post({ typ: "finns", fran: me });
     const page = location.pathname.slice(base.length);
     if (window.top === window && (page === "" || page === "index.html")) {
-      setTimeout(() => {
-        if (!towerSeen) location.replace(base + "torn.html" + location.search);
-      }, 1200);
+      const wait = new Promise((done) => setTimeout(() => done(!towerSeen), 1200));
+      if (window.ORMTORNET_MOLN) choose = wait;
+      else wait.then((none) => none && location.replace(base + "torn.html" + location.search));
     }
   }
 
-  return { base, remote, moln: false, towerSeen: () => towerSeen, href: (path) => path };
+  return {
+    base, remote, moln: false, towerSeen: () => towerSeen, href: (path) => path,
+    valj: choose,
+    molnet: window.ORMTORNET_MOLN ? cloudApi() : null,
+  };
+
+  // cloudApi är det introt behöver för att välja: fråga om molnet svarar,
+  // om spelledaren redan har ett torn där, öppna ett och gå till det, eller
+  // öppna tornet i fliken som förut.
+  function cloudApi() {
+    const server = String(window.ORMTORNET_MOLN).replace(/\/+$/, "");
+    const get = (path, headers) =>
+      window.fetch(server + path, { cache: "no-store", headers, signal: AbortSignal.timeout(3000) });
+    const hostKey = (make) => {
+      let k = null;
+      try {
+        k = localStorage.getItem(HOST_KEY);
+      } catch {}
+      if (k && VALID_KEY.test(k)) return k;
+      if (!make) return null;
+      // 128 bitar, skrivna med tecken som tornväktaren godtar.
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+      k = Array.from(crypto.getRandomValues(new Uint8Array(22)), (b) => chars[b % 64]).join("");
+      try {
+        localStorage.setItem(HOST_KEY, k);
+      } catch {}
+      return k;
+    };
+    return {
+      // halsa ger tornväktarens hälsa, eller null om den inte svarar.
+      async halsa() {
+        try {
+          const r = await get("/halsa");
+          return r.ok ? await r.json() : null;
+        } catch {
+          return null;
+        }
+      },
+      // mitt ger spelledarens öppna torn, eller null.
+      async mitt() {
+        const k = hostKey(false);
+        if (!k) return null;
+        try {
+          const r = await get("/mitt", { [HOST_HEADER]: k });
+          return r.ok ? await r.json() : null;
+        } catch {
+          return null;
+        }
+      },
+      // nytt öppnar ett torn med inställningarna från förra gången, eller ger
+      // det som redan är öppet. Ett fel kastas med tornväktarens kod.
+      async nytt() {
+        let settings = "{}";
+        try {
+          settings = localStorage.getItem("ormtornet-installningar") || "{}";
+        } catch {}
+        let r;
+        try {
+          r = await window.fetch(server + "/nytt", {
+            method: "POST",
+            cache: "no-store",
+            headers: { [HOST_HEADER]: hostKey(true), "Content-Type": "application/json" },
+            body: settings,
+          });
+        } catch {
+          throw new Error("svarar_inte");
+        }
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.kod || !d.nyckel) throw new Error(d.fel || "fel");
+        return d;
+      },
+      // vardsidan går till värdsidan för tornet t (svaret från nytt eller mitt).
+      vardsidan(t) {
+        location.href = base + "spelledare.html#torn=" + encodeURIComponent(t.kod) +
+          "&nyckel=" + encodeURIComponent(t.nyckel) + "&moln=1";
+      },
+      // fliken öppnar tornet i den här fliken, med värdsidan direkt.
+      fliken() {
+        location.replace(base + "torn.html?vardsidan");
+      },
+    };
+  }
 
   // cloud är vägen till ett torn i molnet. Spelarnyckeln går med varje
   // förfrågan, och värdnyckeln om webbläsaren har den, så att tornväktaren
   // kan göra den här sidan till spelledarens (docs/server.md, Värdnyckeln).
   function cloud() {
-    const HOST_KEY = "ormtornet-vardnyckel";
     const code = link.get("torn");
     const key = link.get("nyckel");
     // Värdlänken: värdnyckeln sparas i webbläsaren och tas bort ur
     // adressfältet, så att den inte följer med när adressen delas.
     const given = link.get("vard");
     if (given !== null) {
-      if (/^[A-Za-z0-9_-]{20,64}$/.test(given)) {
+      if (VALID_KEY.test(given)) {
         try {
           localStorage.setItem(HOST_KEY, given);
         } catch {}

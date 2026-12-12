@@ -1,7 +1,7 @@
 # Tornet i molnet
 
 Status: förslag, skrivet 2026-12-12. Besluten togs samma dag: alla
-förslag under [Beslut](#beslut) gäller. Steg 1–4 är byggda.
+förslag under [Beslut](#beslut) gäller. Steg 1–5 är byggda.
 
 Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från
@@ -699,6 +699,42 @@ fungerar som förut efter vart och ett.
 5. **Introt med valet.** `texter/intro.js`, hälsan, `mitt`, de två
    knapparna och reserven när servern inte svarar. Webbläsarprovet går
    genom tornväktaren.
+   *Byggt 2026-12-12.* `valj` och `molnet` i `web/natet.js`, valet i
+   `Intro` i `web/app.js`, `?vardsidan` i `web/torn.js`. Avvikelser och
+   fynd:
+   - Det som introt behöver innan något torn finns (rykten, väntetid,
+     uppmaningen om ljudet) står som `window.ORMTORNET_INTRO` i
+     `texter/spelarsidan.js`, inte i en egen `texter/intro.js`. Då behövs
+     inget nytt skript i `index.html`, och programmet påverkas inte.
+   - `natet.js` lyssnar som förut 1,2 sekunder efter ett torn i en annan
+     flik. Finns ett, går introt dit som förut, utan val. Annars visas
+     valet; utan `ORMTORNET_MOLN` går sidan till skalet som förut.
+   - Under knapparna står en rad om skillnaden ("I molnet kan du stänga
+     datorn …"), eller varför bara fliken går: molnet svarar inte, är
+     fullt, har fått för många nya torn från samma nät, eller kunde inte
+     öppna tornet. Ett molntorn med ett annat protokoll än sidan räknas
+     som att molnet inte svarar.
+   - Tornet i molnet öppnas medan porten drar ihop sig. Går det inte
+     kommer introt tillbaka med bara Öppna tornet i min flik och raden om
+     varför.
+   - Tillbaka till ditt torn går genom `nytt`, som ger det öppna tornet.
+     Stäng det och öppna ett nytt finns inte i introt; tornet stängs från
+     värdsidan.
+   - Öppna tornet i min flik går till `torn.html?vardsidan`, som visar
+     värdsidan direkt i stället för introt en gång till.
+   - Värdnyckeln är 22 tecken (132 bitar) och skapas första gången
+     molnet väljs.
+   - Vandrarens bok döljs i introt med valet, eftersom den hämtas från
+     tornet och inget torn finns än.
+   - Webbläsarprovet går ännu inte genom tornväktaren, eftersom
+     Playwright saknas här. Det kommer med `verktyg/molnprov.mjs` i
+     steg 6.
+   - Provat i webbläsaren med en lokal tornväktare: valet med båda
+     knapparna, molnet till värdsidan med inställningarna från förra
+     gången, Tillbaka till ditt torn till samma torn, min flik till
+     skalet med värdsidan, introt utan val när ett torn redan finns i en
+     annan flik, molnet som slutar svara mitt i valet och en server som är
+     nere. Programmet visar introt som förut.
 6. **Flera torn och belastning lokalt.** `verktyg/molnprov.mjs`,
    `--moln` i provspelarna, mätningen av minnet, och gränserna justerade
    efter den. Resultatet skrivs in här.

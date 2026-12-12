@@ -140,7 +140,9 @@
       } catch {}
     }, true);
     const frame = $("sida");
-    frame.src = "./" + location.search;
+    // Från valet i introt (?vardsidan) har spelledaren redan sett introt och
+    // kommer direkt till värdsidan.
+    frame.src = new URLSearchParams(location.search).has("vardsidan") ? "./spelledare.html" : "./" + location.search;
     frame.hidden = false;
     $("skal").hidden = true;
   }

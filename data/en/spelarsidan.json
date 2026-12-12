@@ -6,6 +6,14 @@
     "intro_rubrik": "THE SERPENT TOWER",
     "intro_bild": "The tower at sunset",
     "intro_ga_in": "Enter the tower",
+    "intro_moln": "Open the tower in the cloud",
+    "intro_flik": "Open the tower in my tab",
+    "intro_tillbaka": "Back to your tower",
+    "intro_valet": "In the cloud you can close the computer and keep playing from your phone. In your tab, the tab must stay open for the whole journey.",
+    "intro_moln_svarar_inte": "The cloud does not answer right now, so the tower opens in your tab.",
+    "intro_moln_fullt": "The cloud is full right now, so the tower opens in your tab.",
+    "intro_moln_for_manga": "Many towers have been opened in the cloud from your network in the last hour, so the tower opens in your tab.",
+    "intro_moln_fel": "The tower could not be opened in the cloud. Open it in your tab instead.",
 
     "namn_tillbaka": "Back",
 

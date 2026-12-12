@@ -40,9 +40,18 @@ func writeSite(dir string, data *Data) error {
 	// sidornas protokoll (version.go), och ORMTORNET_MOLN serverns adress
 	// för tornet i molnet, från miljön när sidan byggs (docs/server.md).
 	extra := fmt.Sprintf("window.ORMTORNET_PROTOKOLL = %d;\n", protocol)
+	intro := ""
 	if moln := cloudURL(); moln != "" {
 		b, _ := json.Marshal(moln)
 		extra += fmt.Sprintf("window.ORMTORNET_MOLN = %s;\n", b)
+		// Introt med valet visas innan något torn finns, så det som introt
+		// annars får från tornet (/intro) står i spelarsidans texter.
+		b, err := json.Marshal(introInfo{Sprak: data.Lang, Rykten: data.Texter["rykten"], Vanta: data.Intro.Vanta,
+			Ljud: data.Text("intro_ljud"), LjudTryck: data.Text("intro_ljud_tryck"), Version: version, Protokoll: protocol})
+		if err != nil {
+			return err
+		}
+		intro = fmt.Sprintf("window.ORMTORNET_INTRO = %s;\n", b)
 	}
 	for page, texts := range map[string]map[string]string{"spelarsidan": data.Spelarsidan, "vardsidan": data.Vardsidan} {
 		b, err := json.Marshal(map[string]any{"sprak": data.Lang, "texter": texts})
@@ -50,6 +59,9 @@ func writeSite(dir string, data *Data) error {
 			return err
 		}
 		js := fmt.Sprintf("window.UI = %s;\nwindow.ORMTORNET_SIDA = true;\n%s", b, extra)
+		if page == "spelarsidan" {
+			js += intro
+		}
 		if err := writeFile(filepath.Join(dir, "texter", page+".js"), []byte(js)); err != nil {
 			return err
 		}

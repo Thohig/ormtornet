@@ -32,6 +32,14 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Tornet i molnet, steg 5
+
+- Introt på GitHub Pages har två knappar när molnet finns: Öppna tornet i
+  molnet och Öppna tornet i min flik. Har spelledaren redan ett torn i
+  molnet står Tillbaka till ditt torn i stället för den första.
+- Svarar molnet inte, eller är det fullt, står bara Öppna tornet i min
+  flik, med en rad om varför.
+
 ### Tornet i molnet, steg 4
 
 - Spelarsidan och värdsidan kan nå ett torn i molnet, från en länk med
