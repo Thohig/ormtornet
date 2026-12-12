@@ -1,7 +1,7 @@
 # Tornet i molnet
 
 Status: förslag, skrivet 2026-12-12. Besluten togs samma dag: alla
-förslag under [Beslut](#beslut) gäller. Steg 1–7 är byggda.
+förslag under [Beslut](#beslut) gäller. Steg 1–8 är byggda.
 
 Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från
@@ -814,6 +814,24 @@ fungerar som förut efter vart och ett.
 8. **Servern.** Efter ditt klartecken: `installera.sh`, hemligheterna och
    första utläggningen. Kontroll utifrån, och ett torn i molnet från
    telefonen.
+   *Uppsatt 2026-12-12.* Servern lästes först: port 8790 var ledig, 3,1 GB
+   minne fanns tillgängligt (x86_64, Caddy 2.6.2), och ingen spelade på
+   reläet eller hos Kille. `installera.sh` kördes som root; Caddy laddades
+   om direkt, och reläet och Kille svarade hela tiden. Import-raden står
+   överst i webbplatsblocket, före Killes. Den låsta nyckeln provades: ett
+   annat kommando (`id`) körde bara utläggningsskriptet, en första
+   utläggning (`forsta`) lyckades och samma fil en gång till gav
+   oförändrad. Ett torn öppnades utifrån över `https`, en robot spelade i
+   det över `wss`, och mitt i vandringen lades version `andra` ut: tornet
+   körde vidare på `forsta`, den nya tornväktaren tog över det, och tornet
+   hade `oom_score_adj` 500. Ett torn använde 13,6 MB och tornväktaren
+   8,8 MB enligt `/proc`. Stäng tornet gav 204 och sedan 410, fel Origin
+   gav 403, och detaljerna i hälsan syns inte genom Caddy. Värdnyckeln
+   från `ssh-keyscan` stämde med serverns egen. Environment
+   `tornvaktaren` är begränsad till `main` och har de tre
+   SSH-hemligheterna; `ORMTORNET_MOLN` är en repo-hemlighet. Den lokala
+   privata nyckeln är raderad; den finns bara som hemlighet i GitHub.
+
 9. **Provspel över internet.** Spelledaren öppnar tornet i molnet, stänger
    datorn och spelar vidare från telefonen; spelarna på olika nät. Det är
    samtidigt steg 5 i [github-pages.md](github-pages.md), för tornet i

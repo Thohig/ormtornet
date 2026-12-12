@@ -32,6 +32,13 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Tornet i molnet, steg 8
+
+- Tornväktaren är installerad på servern, bredvid reläet för
+  Midsommarnattens tjuv och Killes bordstjänst, och hemligheterna finns på
+  GitHub. Från nästa publicering visar introt på GitHub Pages valet mellan
+  molnet och fliken.
+
 ### Tornet i molnet, steg 7
 
 - Filerna för servern i `deploy/`: tjänsten, vägen i Caddy,
