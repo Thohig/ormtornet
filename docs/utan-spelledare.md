@@ -31,9 +31,9 @@ Förslaget är att ta bort spelledaren och värdsidan helt:
    som vandrare. **Kliv in** tar en till ett torn som väntar och har
    plats, eller öppnar ett nytt. Ett klick på en rad i salen tar en till
    just det tornet.
-3. I lobbyn finns knappen **Bjud in**, som kopierar länken till tornet att
-   skicka till vännerna. Den som öppnar länken kommer direkt till tornet,
-   förbi salen, som idag.
+3. Alla kommer in genom salen på GitHub Pages. Vänner som vill spela
+   ihop säger tornets namn ("gå in i Kråktornet") och väljer det i salen.
+   Det finns ingen länk att bjuda in med.
 4. Vandringen börjar när fler än hälften av människorna i lobbyn är redo,
    efter en nedräkning på 10 sekunder. En människa ensam är en majoritet.
    Tornet väntar så länge det behövs; det finns ingen väntetid som
@@ -61,7 +61,7 @@ Det går att ändra språket på tre ställen. Förslaget är A och B tillsamman
 - **A. När tornet startas.** Språkvalet i salen (In English / På svenska)
   avgör språket för Starta ett nytt torn och Kliv in, som idag. Salen visar
   varje torns språk.
-- **B. I lobbyn.** En knapp i lobbyn, bredvid Bjud in, byter tornets
+- **B. I lobbyn.** En knapp i lobbyn byter tornets
   språk för alla. Det går bara i lobbyn och i slutet, inte under
   vandringen, och loggen säger att språket byttes. Det räcker för en
   grupp där någon inte läser svenska.
@@ -87,8 +87,6 @@ Förslaget:
 - **Till salen** är ny och står bredvid. Den tar en ut ur tornet till
   salen, för att välja ett annat torn eller sluta. Den som går räknas inte
   längre i rösten.
-- **Bjud in** står kvar i slutet, så att den som kommer sent kan hoppa på
-  nästa vandring.
 - **Se vandringen igen** och **Dela reprisen** står kvar.
 - **Till värdsidan** försvinner.
 - **Ett torn i slutet står i salen** och går att kliva in i, som idag.
@@ -123,6 +121,10 @@ utveckla finns det kvar:
   `/spelledare/`.
 - **Spelledaren på spelarsidan**: märket i översta raden, Gå in själv,
   Till spelet, Till värdsidan på slutskärmen och `vard` i tillståndet.
+- **Länkarna att bjuda in med**: knapparna under Bjud in och inbjudan.
+  Tornets kod och spelarnyckel står kvar i adressfältet, så att den som
+  laddar om sidan kommer tillbaka till sitt torn, men de visas och
+  kopieras ingenstans. Delade repriser har kvar sina länkar.
 - **Värdnyckeln** i tornväktaren och sidan: huvudet, värdlänken,
   `ormtornet-vardnyckel` i webbläsaren och regeln om ett torn i taget per
   värdnyckel. Gränserna per IP-adress (docs/missbruk.md) blir skyddet mot
@@ -144,9 +146,9 @@ skrivs om; ordet "spelledare" försvinner ur spelets texter.
 
 1. **Tornen utan spelledare i molnet.** Alla torn i molnet startas som
    kliv in-torn utan väntetiden. Starta ett nytt torn tar en till lobbyn.
-   Bjud in i lobbyn. Värdnyckeln och värdsidan i molnet tas bort.
-2. **Slutet.** En vandring till, Till salen och Bjud in i slutet, och
-   Till värdsidan bort.
+   Värdnyckeln, värdsidan i molnet och länkarna att bjuda in med tas bort.
+2. **Slutet.** En vandring till och Till salen i slutet, och Till
+   värdsidan bort.
 3. **Språket i lobbyn** (B).
 4. **Städningen.** Värdsidan, `host.go`, inställningarna, svårigheterna i
    annalerna och texterna tas bort ur koden och dokumenten.
