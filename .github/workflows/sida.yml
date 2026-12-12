@@ -4,12 +4,21 @@
 #
 # Pages måste vara påslaget i repots inställningar med källan
 # "GitHub Actions", och repot måste vara publikt (eller ha en betald plan).
+#
+# Tornväktaren för tornet i molnet läggs ut på servern före sidan, i jobbet
+# tornvaktaren (docs/server.md, Utläggningen). Serverns adress står aldrig
+# här, bara i hemligheterna.
 name: Sida
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      utan-servern:
+        description: Publicera sidan även om utläggningen av tornväktaren misslyckas
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -38,6 +47,10 @@ jobs:
 
       - name: Bygg sidan
         run: verktyg/bygg-sida.sh sida
+        env:
+          # Tornväktarens adress (https://…/ormtornet). Utan den finns inget
+          # moln, och sidan blir som förut.
+          ORMTORNET_MOLN: ${{ secrets.ORMTORNET_MOLN }}
 
       - uses: actions/configure-pages@v5
 
@@ -45,8 +58,72 @@ jobs:
         with:
           path: sida
 
-  publicera:
+  # Lägger ut tornväktaren på servern över SSH. Nyckeln får bara köra
+  # ormtornet-deploy där (deploy/installera.sh), som lägger tillbaka den
+  # förra versionen om den nya inte svarar. Hoppas över, och räknas som
+  # lyckat, så länge hemligheterna saknas.
+  tornvaktaren:
     needs: bygg
+    runs-on: ubuntu-latest
+    environment: tornvaktaren
+    concurrency:
+      group: tornvaktaren
+      cancel-in-progress: false
+    env:
+      ORMTORNET_SSH_KEY: ${{ secrets.ORMTORNET_SSH_KEY }}
+      ORMTORNET_SSH_KNOWN_HOSTS: ${{ secrets.ORMTORNET_SSH_KNOWN_HOSTS }}
+      ORMTORNET_SSH_HOST: ${{ secrets.ORMTORNET_SSH_HOST }}
+      ORMTORNET_MOLN: ${{ secrets.ORMTORNET_MOLN }}
+    steps:
+      - id: koll
+        run: |
+          if [ -n "$ORMTORNET_SSH_KEY" ] && [ -n "$ORMTORNET_SSH_KNOWN_HOSTS" ] && [ -n "$ORMTORNET_SSH_HOST" ]; then
+            echo "klar=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Hemligheterna för tornväktaren saknas; ingen utläggning."
+          fi
+
+      - if: steps.koll.outputs.klar == 'ja'
+        uses: actions/checkout@v7
+
+      - if: steps.koll.outputs.klar == 'ja'
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Bygg tornväktaren
+        if: steps.koll.outputs.klar == 'ja'
+        run: |
+          ver=$(printf '%s' "$GITHUB_SHA" | cut -c1-8)
+          echo "VERSION=$ver" >> "$GITHUB_ENV"
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath \
+            -ldflags "-s -w -X main.version=$ver" -o ormtornet-linux .
+          ./ormtornet-linux -version
+
+      - name: Lägg ut
+        if: steps.koll.outputs.klar == 'ja'
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$ORMTORNET_SSH_KEY" > ~/.ssh/ormtornet
+          printf '%s\n' "$ORMTORNET_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/ormtornet ~/.ssh/known_hosts
+          ssh -T -i ~/.ssh/ormtornet -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes \
+            "ormtornet-deploy@$ORMTORNET_SSH_HOST" < ormtornet-linux
+          rm -f ~/.ssh/ormtornet
+
+      - name: Svarar utifrån
+        if: steps.koll.outputs.klar == 'ja' && env.ORMTORNET_MOLN != ''
+        run: |
+          SVAR=$(curl -fsS -m 10 -H 'Origin: https://thohig.github.io' "${ORMTORNET_MOLN%/}/halsa")
+          printf '%s' "$SVAR" | grep -q "\"version\":\"$VERSION\"" || { echo "::error::Tornväktaren svarar utan $VERSION."; exit 1; }
+          echo "Tornväktaren svarar med $VERSION."
+
+  # Sidan publiceras efter servern, så att en ny sida aldrig möter en äldre
+  # tornväktare. Med utan-servern (för hand) publiceras den ändå.
+  publicera:
+    needs: [bygg, tornvaktaren]
+    if: ${{ !cancelled() && needs.bygg.result == 'success' && (needs.tornvaktaren.result == 'success' || inputs.utan-servern) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

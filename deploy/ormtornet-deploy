@@ -1,0 +1,112 @@
+#!/bin/sh
+# Tvingat kommando för användaren ormtornet-deploy (se authorized_keys).
+# Läser ett nytt program från stdin, kontrollerar det, lägger det i en egen
+# versionsmapp, flyttar länken aktuell dit och laddar om tornväktaren.
+# Svarar den inte med den nya versionen inom 15 sekunder läggs länken
+# tillbaka och tornväktaren laddas om igen. Versioner som inget torn kör
+# längre tas bort. docs/server.md, Utläggningen.
+#
+# Miljövariablerna ORMTORNET_* finns för att prova skriptet lokalt; SSH
+# släpper inte igenom miljövariabler till ett tvingat kommando.
+set -eu
+DIR="${ORMTORNET_DIR:-/opt/ormtornet}"
+HALSA="${ORMTORNET_HALSA:-http://127.0.0.1:8790/ormtornet/halsa}"
+SYSTEMCTL="${ORMTORNET_SYSTEMCTL:-sudo -n /usr/bin/systemctl}"
+VANTA="${ORMTORNET_VANTA:-15}"
+MAX=40000000
+
+umask 022
+cd "$DIR"
+mkdir -p versioner
+NEW="$DIR/ny.$$"
+trap 'rm -f "$NEW"' EXIT
+
+head -c "$((MAX + 1))" > "$NEW"
+SIZE=$(wc -c < "$NEW" | tr -d ' ')
+if [ "$SIZE" -gt "$MAX" ] || [ "$SIZE" -eq 0 ]; then
+  echo "fel: filen är tom eller större än $MAX byte" >&2
+  exit 1
+fi
+chmod 755 "$NEW"
+if ! VER=$("$NEW" -version 2> /dev/null); then
+  echo "fel: programmet startar inte" >&2
+  exit 1
+fi
+case "$VER" in
+  "" | *[!0-9a-z]*) echo "fel: konstig version" >&2; exit 1 ;;
+esac
+# Datafilerna är inbyggda; mappen här har ingen data/.
+if ! "$NEW" -kontrollera > /dev/null 2>&1; then
+  echo "fel: datafilerna i $VER är inte i ordning" >&2
+  exit 1
+fi
+
+# Samma version och samma innehåll ger samma mapp.
+CK=$(cksum < "$NEW" | cut -d ' ' -f 1)
+TARGET="versioner/$VER-$CK"
+PREV=$(readlink aktuell 2> /dev/null || true)
+if [ "$PREV" = "$TARGET" ]; then
+  echo "oförändrad ($VER), ingen omladdning"
+  exit 0
+fi
+mkdir -p "$TARGET"
+mv -f "$NEW" "$TARGET/ormtornet"
+
+# link pekar aktuell på mappen, i ett steg där det går.
+link() {
+  ln -sfn "$1" aktuell.ny
+  if ! mv -T aktuell.ny aktuell 2> /dev/null; then
+    rm -f aktuell.ny
+    ln -sfn "$1" aktuell
+  fi
+}
+
+# health väntar på att tornväktaren svarar med versionen och skriver svaret.
+health() {
+  i=0
+  while [ "$i" -lt "$VANTA" ]; do
+    sleep 1
+    SVAR=$(curl -fsS -m 2 "$HALSA" 2> /dev/null || true)
+    if printf '%s' "$SVAR" | grep -q "\"version\":\"$1\""; then
+      printf '%s' "$SVAR"
+      return 0
+    fi
+    i=$((i + 1))
+  done
+  return 1
+}
+
+# swap laddar om en tornväktare som svarar (tornen kör vidare) och startar
+# en som inte gör det (första gången, eller om den har stannat).
+swap() {
+  if curl -fsS -m 2 "$HALSA" > /dev/null 2>&1; then
+    $SYSTEMCTL reload ormtornet
+  else
+    $SYSTEMCTL restart ormtornet
+  fi
+}
+
+link "$TARGET"
+swap
+if ! SVAR=$(health "$VER"); then
+  echo "fel: tornväktaren svarar inte med $VER, lägger tillbaka den förra versionen" >&2
+  if [ -n "$PREV" ] && [ -x "$PREV/ormtornet" ]; then
+    link "$PREV"
+    swap
+  fi
+  exit 1
+fi
+
+# Städa: behåll den nya och den förra versionen, och de som torn kör.
+KEEP=$(printf '%s' "$SVAR" | sed -n 's/.*"versioner":\[\([^]]*\)\].*/\1/p' | tr -d '"' | tr ',' ' ')
+for d in versioner/*; do
+  [ -d "$d" ] || continue
+  if [ "$d" = "$TARGET" ] || [ "$d" = "$PREV" ]; then continue; fi
+  v=${d#versioner/}
+  v=${v%-*}
+  case " $KEEP " in
+    *" $v "*) continue ;;
+  esac
+  rm -rf "$d"
+done
+echo "utlagd: $VER"

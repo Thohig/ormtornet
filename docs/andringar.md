@@ -32,6 +32,14 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Tornet i molnet, steg 7
+
+- Filerna för servern i `deploy/`: tjänsten, vägen i Caddy,
+  utläggningsskriptet som lägger tillbaka den förra versionen om den nya
+  inte svarar, och `installera.sh`.
+- Arbetsflödet för sidan lägger ut tornväktaren på servern före sidan.
+  Så länge hemligheterna saknas hoppas det över, och sidan blir som förut.
+
 ### Tornet i molnet, steg 6
 
 - `verktyg/molnprov.mjs` öppnar många torn på en tornväktare, låter

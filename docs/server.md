@@ -1,7 +1,7 @@
 # Tornet i molnet
 
 Status: förslag, skrivet 2026-12-12. Besluten togs samma dag: alla
-förslag under [Beslut](#beslut) gäller. Steg 1–6 är byggda.
+förslag under [Beslut](#beslut) gäller. Steg 1–7 är byggda.
 
 Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från
@@ -776,6 +776,41 @@ fungerar som förut efter vart och ett.
    utan hemligheter. Utläggningsskriptet provas lokalt (ny version,
    oförändrad, trasig fil, för stor fil, version som inte svarar och läggs
    tillbaka). README, CLAUDE.md och `docs/andringar.md`.
+   *Byggt 2026-12-12.* `deploy/ormtornet.service`, `deploy/ormtornet.caddy`,
+   `deploy/ormtornet-deploy`, `deploy/installera.sh` och jobbet
+   `tornvaktaren` i `.github/workflows/sida.yml`. Avvikelser och fynd:
+   - Versionsmappen heter `versioner/<version>-<cksum>`, så att samma
+     version och samma innehåll ger samma mapp, och en ny byggd fil med
+     samma version (som `utveckling`) ändå får en egen. Oförändrat
+     betyder att länken redan pekar på den mappen.
+   - Skriptet laddar om (`reload`) en tornväktare som svarar och startar
+     om (`restart`) en som inte gör det, som första gången. Det behöver
+     inte `systemctl is-active`, och sudo-regeln har bara `reload` och
+     `restart`.
+   - Efter en lyckad utläggning tas versioner bort som inte är den nya,
+     den förra eller någon som ett torn kör (`versioner` i hälsan). Svarar
+     hälsan inte städas ingenting.
+   - `installera.sh` väntar på reläet, på Killes `/kille/halsa` (`"bord":0`)
+     och på tornväktaren själv (`"torn":0`) innan Caddy laddas om, när
+     skriptet körs igen senare.
+   - `publicera` kör när `tornvaktaren` lyckades (eller hoppades över),
+     eller när arbetsflödet körs för hand med `utan-servern`.
+   - Provat lokalt med en påhittad `systemctl` (miljövariablerna
+     `ORMTORNET_*` i skriptet, som SSH inte släpper igenom till ett
+     tvingat kommando): första utläggningen startar tornväktaren, samma
+     fil en gång till ger oförändrad, en ny version laddar om och tornet
+     på den gamla kör vidare, en fil som inte är ett program och en fil
+     över 40 MB stoppas innan något byts, en version som startar men inte
+     svarar läggs tillbaka, och städningen behåller versionen som ett torn
+     kör.
+   - **Fynd:** en ny version som startar och sedan dör tar de öppna tornen
+     med sig. Tornväktaren har redan bytt sig själv mot den nya, och när
+     den dör startar systemd om tjänsten och stänger allt i den. Det är
+     ovanligt, eftersom programmet redan har svarat på `-version` och
+     `-kontrollera`, men det betyder att en trasig version avbryter
+     vandringarna som pågår.
+   - Inte provat: skriptet på Linux (`mv -T`, `/proc`), systemd och Caddy.
+     Det görs i steg 8.
 8. **Servern.** Efter ditt klartecken: `installera.sh`, hemligheterna och
    första utläggningen. Kontroll utifrån, och ett torn i molnet från
    telefonen.

@@ -256,7 +256,11 @@ Skriv dit när ett steg är klart.
   tornväktare på servern startar ett torn per spelledare och spelarna
   ansluter med WebSocket. Besluten är tagna (avsnittet Beslut), och
   avsnittet Steg säger vad som är byggt. Fråga inte om besluten igen;
-  stanna efter varje steg.
+  stanna efter varje steg. Filerna för servern ligger i `deploy/`, och
+  jobbet `tornvaktaren` i `.github/workflows/sida.yml` lägger ut
+  tornväktaren före sidan. Serverns adress står aldrig i repot, bara i
+  hemligheterna på GitHub, och servern och hemligheterna ändras bara
+  efter ägarens klartecken.
 - [docs/fler-spelare.md](docs/fler-spelare.md): klasser, tornets storlek
   och upp till 8 spelare. Allt är byggt.
 - [docs/foremal-och-hemligheten.md](docs/foremal-och-hemligheten.md):

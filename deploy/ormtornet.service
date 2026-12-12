@@ -1,0 +1,40 @@
+[Unit]
+Description=Tornväktaren för Ormtornet (docs/server.md)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/opt/ormtornet/aktuell/ormtornet
+
+[Service]
+# aktuell är en länk till versionsmappen (deploy/ormtornet-deploy). Vid
+# reload byter tornväktaren sig själv mot programmet som länken pekar på
+# nu, och tornen kör vidare på sin version.
+ExecStart=/opt/ormtornet/aktuell/ormtornet -vaktare -addr 127.0.0.1:8790 -origins https://thohig.github.io
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=2
+# Tornen får en stund att säga till spelarna innan de stängs.
+TimeoutStopSec=30
+DynamicUser=yes
+# Tornens uttag och vaktare.json vid versionsbytet. Mappen står kvar vid
+# reload, eftersom processen är densamma.
+RuntimeDirectory=ormtornet
+RuntimeDirectoryMode=0700
+StateDirectory=ormtornet
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# Allt tillsammans, tornväktaren och upp till 20 torn. Varje torn får
+# GOMEMLIMIT=48MiB av tornväktaren; ett torn använde runt 20 MB i
+# molnprovet (docs/server.md, steg 6).
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

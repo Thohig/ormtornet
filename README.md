@@ -1379,6 +1379,13 @@ Pages, på `https://<namn>.github.io/ormtornet/`. Det kräver att repot är
 publikt och att Pages är påslaget i repots inställningar (Settings, Pages,
 Source: GitHub Actions).
 
+Samma arbetsflöde lägger ut tornväktaren på servern i jobbet
+`tornvaktaren`, före sidan, med filerna i `deploy/`
+([docs/server.md](docs/server.md), Utläggningen). Jobbet hoppas över så
+länge hemligheterna saknas, och sidan publiceras då som förut. Misslyckas
+utläggningen publiceras sidan inte, utom när arbetsflödet körs för hand
+med valet `utan-servern`.
+
 ### Simulera
 
 För att se hur siffrorna i `data/` verkar kan tornet spela många
