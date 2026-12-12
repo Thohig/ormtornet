@@ -293,6 +293,9 @@ tower").
 | Meddelandestorlek | 64 kB | Som `wsMaxMessage` idag. |
 | Förfrågningar per IP-adress | 20 i sekunden, 60 på en gång | Utom WebSocket (docs/missbruk.md). |
 | Meddelanden per förbindelse | 20 i sekunden, 40 på en gång | Resten kastas; tio sekunder i sträck stänger förbindelsen. |
+| Byte i svaren per IP-adress | 100 kB i sekunden, 4 MB på en gång | Utom WebSocket (docs/missbruk.md, Trafiken). |
+| Nya WebSocket per IP-adress | 1 i sekunden, 10 på en gång | |
+| Trafiken | Varning över 5 TB i månaden, tornväktaren stoppas över 15 TB | `deploy/ormtornet-trafik`, en gång i timmen. |
 | Processorn | `CPUQuota=150%` | I tjänstefilen; serverns två processorer delas med Kille och reläet. |
 | Tornets livslängd | `-autostopp 10m`, `-autostopp-max 12h` och `-autostopp-lobby 30m` | Som programmet idag, och i lobbyn och slutet 30 minuter utan att någon människa gör något (docs/missbruk.md). |
 | Hård gräns | 24 timmar från start | Om autostoppet aldrig slår till. |

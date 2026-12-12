@@ -1,0 +1,8 @@
+[Unit]
+Description=Trafikvakten för Ormtornet (docs/missbruk.md, Trafiken)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ormtornet-trafik
+StateDirectory=ormtornet-trafik
+Environment=ORMTORNET_TRAFIK_DIR=/var/lib/ormtornet-trafik

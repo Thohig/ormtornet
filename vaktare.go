@@ -88,6 +88,10 @@ type vaktareConfig struct {
 	BadPerIPMin   int           // okända koder och fel nycklar per IP-adress och minut
 	ReqPerSec     int           // förfrågningar per IP-adress och sekund, utom WebSocket (takt.go)
 	ReqBurst      int           // så många förfrågningar på en gång
+	WSPerSec      float64       // nya WebSocket-förbindelser per IP-adress och sekund
+	WSBurst       int           // så många nya förbindelser på en gång
+	BytesPerSec   int           // byte i svaren per IP-adress och sekund, utom WebSocket (docs/missbruk.md, Trafiken)
+	BytesBurst    int           // så många byte på en gång
 	Lifetime      time.Duration // hård gräns för ett torns liv
 	Tick          time.Duration // hur ofta livslängden kontrolleras
 	Poll          time.Duration // hur ofta tornen tillfrågas om läget och utfallet (vaktare_utfall.go)
@@ -135,6 +139,8 @@ type vaktare struct {
 	connsIP   map[string]int
 	daySalt   string               // saltet för dagens frö (dagens.go)
 	reqByIP   map[string]*bucket   // takten för förfrågningar (takt.go)
+	wsByIP    map[string]*bucket   // takten för nya WebSocket-förbindelser
+	bytesByIP map[string]*bucket   // byte i svaren
 	closedAt  map[string]time.Time // torn som har stängt, på kod
 	closed    bool
 	reloading bool // versionen byts; inga nya torn
@@ -164,6 +170,12 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	def(&cfg.BadPerIPMin, 20)
 	def(&cfg.ReqPerSec, 20)
 	def(&cfg.ReqBurst, 60)
+	def(&cfg.WSBurst, 10)
+	def(&cfg.BytesPerSec, 100_000)
+	def(&cfg.BytesBurst, 4<<20)
+	if cfg.WSPerSec <= 0 {
+		cfg.WSPerSec = 1
+	}
 	if cfg.Lifetime <= 0 {
 		cfg.Lifetime = 24 * time.Hour
 	}
@@ -201,7 +213,7 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	v := &vaktare{
 		cfg: cfg, towers: map[string]*tower{}, byHost: map[[32]byte]*tower{},
 		opening: map[[32]byte]bool{}, startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, naming: map[int]bool{},
-		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, reqByIP: map[string]*bucket{}, closedAt: map[string]time.Time{},
+		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, reqByIP: map[string]*bucket{}, wsByIP: map[string]*bucket{}, bytesByIP: map[string]*bucket{}, closedAt: map[string]time.Time{},
 		stopTick: make(chan struct{}), pollNow: make(chan struct{}, 1),
 	}
 	if d, _, err := loadDataLang("", langSv); err == nil {
@@ -230,11 +242,25 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
-	// Takten per adress. WebSocket räknas för sig (ConnsPerIP), och det
-	// som skickas på en förbindelse begränsar tornet (takt.go).
-	if !headerHas(r.Header, "Upgrade", "websocket") && !v.allowRequest(clientIP(r)) {
-		vError(w, http.StatusTooManyRequests, errTooMany)
-		return
+	// Takten per adress (takt.go, docs/missbruk.md). En WebSocket räknas
+	// när den öppnas, eftersom varje ny vandrare i ett torn får alla andra
+	// där att få ett meddelande; sedan begränsar tornet det som skickas på
+	// den. Allt annat räknas i förfrågningar och i byte i svaren, så att
+	// ingen kan dra mycket trafik från servern.
+	ip := clientIP(r)
+	if headerHas(r.Header, "Upgrade", "websocket") {
+		if !v.allow(v.wsByIP, ip, v.cfg.WSPerSec, float64(v.cfg.WSBurst)) {
+			vError(w, http.StatusTooManyRequests, errTooMany)
+			return
+		}
+	} else {
+		if !v.allow(v.reqByIP, ip, float64(v.cfg.ReqPerSec), float64(v.cfg.ReqBurst)) || !v.bytesLeft(ip) {
+			vError(w, http.StatusTooManyRequests, errTooMany)
+			return
+		}
+		cw := &countWriter{ResponseWriter: w}
+		defer func() { v.spendBytes(ip, cw.n) }()
+		w = cw
 	}
 	origin := r.Header.Get("Origin")
 	allowed := slices.Contains(v.cfg.Origins, origin)
@@ -370,17 +396,54 @@ func recent(list []time.Time, window time.Duration, limit int) ([]time.Time, boo
 	return list, len(list) < limit
 }
 
-// allowRequest tar en pollett ur adressens hink.
-func (v *vaktare) allowRequest(ip string) bool {
+// allow tar en pollett ur adressens hink i m.
+func (v *vaktare) allow(m map[string]*bucket, ip string, rate, burst float64) bool {
 	v.mu.Lock()
 	defer v.mu.Unlock()
-	b := v.reqByIP[ip]
+	b := m[ip]
 	if b == nil {
 		b = &bucket{}
-		v.reqByIP[ip] = b
+		m[ip] = b
 	}
-	return b.take(time.Now(), float64(v.cfg.ReqPerSec), float64(v.cfg.ReqBurst))
+	return b.take(time.Now(), rate, burst)
 }
+
+// bytesLeft är sant när adressen har byte kvar i sin budget.
+func (v *vaktare) bytesLeft(ip string) bool {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	b := v.bytesByIP[ip]
+	if b == nil {
+		b = &bucket{}
+		v.bytesByIP[ip] = b
+	}
+	return b.left(time.Now(), float64(v.cfg.BytesPerSec), float64(v.cfg.BytesBurst))
+}
+
+// spendBytes drar ett svar från adressens budget.
+func (v *vaktare) spendBytes(ip string, n int64) {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	if b := v.bytesByIP[ip]; b != nil {
+		b.spend(time.Now(), float64(v.cfg.BytesPerSec), float64(v.cfg.BytesBurst), float64(n))
+	}
+}
+
+// countWriter räknar byte i ett svar.
+type countWriter struct {
+	http.ResponseWriter
+	n int64
+}
+
+func (c *countWriter) Write(b []byte) (int, error) {
+	n, err := c.ResponseWriter.Write(b)
+	c.n += int64(n)
+	return n, err
+}
+
+// Unwrap låter http.ResponseController (Flush i ReverseProxy) nå det
+// riktiga svaret.
+func (c *countWriter) Unwrap() http.ResponseWriter { return c.ResponseWriter }
 
 // tooManyBad är sant när adressen har gissat fel för ofta den senaste minuten.
 func (v *vaktare) tooManyBad(ip string) bool {
@@ -813,9 +876,18 @@ func (v *vaktare) pruneIPs() {
 		}
 	}
 	now := time.Now()
-	for ip, b := range v.reqByIP {
-		if b.full(now, float64(v.cfg.ReqPerSec), float64(v.cfg.ReqBurst)) {
-			delete(v.reqByIP, ip)
+	for _, h := range []struct {
+		m           map[string]*bucket
+		rate, burst float64
+	}{
+		{v.reqByIP, float64(v.cfg.ReqPerSec), float64(v.cfg.ReqBurst)},
+		{v.wsByIP, v.cfg.WSPerSec, float64(v.cfg.WSBurst)},
+		{v.bytesByIP, float64(v.cfg.BytesPerSec), float64(v.cfg.BytesBurst)},
+	} {
+		for ip, b := range h.m {
+			if b.full(now, h.rate, h.burst) {
+				delete(h.m, ip)
+			}
 		}
 	}
 }

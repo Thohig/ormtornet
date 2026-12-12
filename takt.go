@@ -11,19 +11,38 @@ type bucket struct {
 	last   time.Time
 }
 
-// take tar en pollett om det finns någon.
-func (b *bucket) take(now time.Time, rate, burst float64) bool {
+// refill fyller på hinken fram till now.
+func (b *bucket) refill(now time.Time, rate, burst float64) {
 	if b.last.IsZero() {
 		b.tokens = burst
 	} else {
 		b.tokens = min(burst, b.tokens+now.Sub(b.last).Seconds()*rate)
 	}
 	b.last = now
+}
+
+// take tar en pollett om det finns någon.
+func (b *bucket) take(now time.Time, rate, burst float64) bool {
+	b.refill(now, rate, burst)
 	if b.tokens < 1 {
 		return false
 	}
 	b.tokens--
 	return true
+}
+
+// left är sant när hinken inte är tom, för en budget som dras efteråt
+// (spend): ett svar får gå så länge det finns något kvar.
+func (b *bucket) left(now time.Time, rate, burst float64) bool {
+	b.refill(now, rate, burst)
+	return b.tokens > 0
+}
+
+// spend drar n från hinken, också under noll, så att ett stort svar betalas
+// av med tiden.
+func (b *bucket) spend(now time.Time, rate, burst, n float64) {
+	b.refill(now, rate, burst)
+	b.tokens -= n
 }
 
 // full är sant när hinken har hunnit fyllas igen och kan glömmas.

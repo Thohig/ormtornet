@@ -4,8 +4,9 @@
 #
 #   sh installera.sh "<publik nyckel för utläggningen>"
 #
-# Filerna ormtornet.service, ormtornet.caddy och ormtornet-deploy ska ligga
-# i samma mapp som skriptet. Reläet för Midsommarnattens tjuv, Killes
+# Filerna ormtornet.service, ormtornet.caddy, ormtornet-deploy och
+# ormtornet-trafik (med .service och .timer) ska ligga i samma mapp som
+# skriptet. Reläet för Midsommarnattens tjuv, Killes
 # bordstjänst och resten av Caddyfile lämnas orörda; bara en import-rad
 # läggs till i webbplatsblocket. Själva programmet kommer med första
 # utläggningen från GitHub Actions. docs/server.md, Första uppsättningen.
@@ -49,6 +50,14 @@ mv "$SUDOERS.tmp" "$SUDOERS"
 install -m 644 ormtornet.service /etc/systemd/system/ormtornet.service
 systemctl daemon-reload
 systemctl enable ormtornet > /dev/null
+
+# 2b. Trafikvakten: räknar den utgående trafiken varje timme, varnar över
+#     5 TB i månaden och stoppar tornväktaren över 15 TB (docs/missbruk.md).
+install -m 755 ormtornet-trafik /usr/local/bin/ormtornet-trafik
+install -m 644 ormtornet-trafik.service /etc/systemd/system/ormtornet-trafik.service
+install -m 644 ormtornet-trafik.timer /etc/systemd/system/ormtornet-trafik.timer
+systemctl daemon-reload
+systemctl enable --now ormtornet-trafik.timer > /dev/null
 
 # 3. Caddy: /ormtornet* till tornväktaren, i samma webbplatsblock som
 #    reläet och Kille.

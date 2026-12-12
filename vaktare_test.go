@@ -30,6 +30,12 @@ func testVaktare(t *testing.T, cfg vaktareConfig) (*vaktare, *httptest.Server) {
 	if cfg.ReqPerSec == 0 {
 		cfg.ReqPerSec, cfg.ReqBurst = 1000, 1000 // testerna frågar ofta
 	}
+	if cfg.WSPerSec == 0 {
+		cfg.WSPerSec, cfg.WSBurst = 1000, 1000
+	}
+	if cfg.BytesPerSec == 0 {
+		cfg.BytesPerSec, cfg.BytesBurst = 1<<30, 1<<30
+	}
 	cfg.SocketDir = shortDir(t)
 	cfg.TowerArgs = append([]string{"-autostopp", "0", "-autostopp-max", "0"}, cfg.TowerArgs...)
 	cfg.Command = func(args []string) *exec.Cmd {
@@ -782,5 +788,38 @@ func TestVaktareRequestRate(t *testing.T) {
 	}
 	if code, _ := do(t, srv, vReq{path: "/ormtornet/halsa", header: map[string]string{"X-Forwarded-For": "203.0.113.9"}}); code != 200 {
 		t.Fatalf("en annan adress: %d", code)
+	}
+}
+
+// Byte i svaren per adress: när budgeten är slut svarar tornväktaren 429
+// tills den har fyllts på (docs/missbruk.md, Trafiken).
+func TestVaktareByteBudget(t *testing.T) {
+	_, srv := testVaktare(t, vaktareConfig{BytesPerSec: 1, BytesBurst: 300})
+	ok := 0
+	for range 20 {
+		if code, _ := do(t, srv, vReq{path: "/ormtornet/halsa"}); code == 200 {
+			ok++
+		}
+	}
+	// Hälsan är runt 150 byte: två eller tre svar ryms innan budgeten tar slut.
+	if ok < 2 || ok > 4 {
+		t.Fatalf("%d svar på budgeten", ok)
+	}
+	if code, _ := do(t, srv, vReq{path: "/ormtornet/halsa", header: map[string]string{"X-Forwarded-For": "203.0.113.9"}}); code != 200 {
+		t.Fatalf("en annan adress: %d", code)
+	}
+}
+
+// Nya WebSocket-förbindelser per adress har en egen takt.
+func TestVaktareWSRate(t *testing.T) {
+	_, srv := testVaktare(t, vaktareConfig{WSPerSec: 0.01, WSBurst: 2})
+	kod, nyckel := createTower(t, srv, hostKey(0), "")
+	path := "/ormtornet/" + kod + "/ws?nyckel=" + nyckel
+	a := dialWS(t, srv.URL, path, testOrigin)
+	a.Close()
+	b := dialWS(t, srv.URL, path, testOrigin)
+	b.Close()
+	if code := wsStatus(t, srv.URL, path, testOrigin); code != 429 {
+		t.Fatalf("en tredje ny förbindelse: %d", code)
 	}
 }

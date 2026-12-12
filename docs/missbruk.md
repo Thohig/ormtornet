@@ -125,6 +125,30 @@ och vem som helst kunde välja sin egen adress för alla gränserna.
 - Robotar som spelar som människor går inte att stoppa. Det spelet kan
   göra är att inte belöna något utöver en plats i listan.
 
+### Trafiken (byggt 2026-12-12)
+
+Det enda en främling kan kosta ägaren är utgående trafik över det som
+ingår hos Hetzner (20 TB i månaden i Helsingfors, därefter runt en euro
+per TB). Utan gräns i byte kunde några adresser som hämtar repriser eller
+andra svar oavbrutet nå dit på några veckor, och den som går in i ett
+torn och ut igen får varje annan förbindelse där att få ungefär 3 kB.
+
+- **Byte i svaren per adress:** 100 kB i sekunden med plats för 4 MB,
+  för allt utom WebSocket (`BytesPerSec`, `countWriter` i `vaktare.go`).
+  Svaret dras efteråt, så ett stort svar får gå och betalas av med tiden.
+  Det gäller repriserna och allt annat. En adress kan då dra högst runt
+  260 GB i månaden.
+- **Nya WebSocket-förbindelser per adress:** en i sekunden med plats för
+  tio (`WSPerSec`), så att åtta vandrare från samma wifi kommer in på en
+  gång men ingen kan gå in och ut hela tiden.
+- **Trafikvakten** (`deploy/ormtornet-trafik` med en timer) räknar varje
+  timme hur mycket servern har skickat ut den här månaden, allt
+  tillsammans. Över 5 TB skriver den en varning i journalen
+  (`journalctl -t ormtornet-trafik`) och i
+  `/var/lib/ormtornet-trafik/varning`. Över 15 TB stoppar den
+  tornväktaren, och stoppar den igen varje timme resten av månaden; Kille
+  och reläet rörs inte. Den installeras med `installera.sh`.
+
 ### Inte föreslaget nu
 
 - **Repriserna (punkt 7).** De skulle kunna sparas bara när minst en

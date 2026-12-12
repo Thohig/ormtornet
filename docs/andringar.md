@@ -32,6 +32,15 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Trafiken
+
+- Tornväktaren skickar högst 100 kB i sekunden i svar till en adress, med
+  plats för 4 MB på en gång, och en adress får öppna högst en ny
+  förbindelse i sekunden, med plats för tio. Så kan ingen dra mycket
+  trafik från servern, som är det enda som skulle kunna kosta något.
+- Trafikvakten på servern räknar den utgående trafiken varje timme. Den
+  varnar över 5 TB i månaden och stoppar tornväktaren över 15 TB.
+
 ### Missbruk av servern, steg 5: annalerna
 
 - En vandring där spelledaren har skrivit in fröet räknas inte i
