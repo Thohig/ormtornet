@@ -70,6 +70,30 @@ Förslag: ta bort fliken från Pages, men **behåll programmet för Mac i ett
 lokalt nätverk**. Det hänger inte på servern och är reserven om servern
 är nere. Hela WebRTC-delen och `wasm.go` går då bort.
 
+## När vandringen börjar: majoriteten
+
+Idag börjar vandringen när **alla** människor är redo, eller när
+spelledaren trycker Starta nu, och ett kliv in-torn också efter 30
+sekunder. När vem som helst kan gå in räcker det att en främling står
+still för att ingen ska komma iväg. Förslaget:
+
+- **Redo är en röst.** När **fler än hälften** av människorna i lobbyn är
+  redo börjar en kort nedräkning, **10 sekunder**, så att de andra hinner
+  trycka. Sedan börjar vandringen, och de som inte var redo följer med
+  (som när spelledaren startar nu).
+- Tar någon tillbaka sin röst, eller kommer det nya så att det inte längre
+  är en majoritet, stannar nedräkningen.
+- **En människa ensam** är en majoritet av sig själv. Två behöver båda.
+- Översta raden säger läget: "2 av 3 redo · vandringen börjar om 8 s".
+- **Spelledaren** behåller Starta nu.
+- **Kliv in-tornens 30 sekunder** blir kvar som en övre gräns, så att ett
+  torn där ingen röstar ändå kommer iväg. Det kan också tas bort, nu när
+  majoriteten räcker.
+- **Nytt torn i slutet** röstas på samma sätt.
+- Det gäller alla torn: i molnet och i programmet för Mac. Det enda
+  läget, som allt annat i spelet.
+- AI-spelarna röstar inte; de är alltid redo men räknas inte.
+
 ## Säkerhet och störningar
 
 - Vem som helst kan gå in i vilket torn som väntar, också ett där några
@@ -92,14 +116,19 @@ lokalt nätverk**. Det hänger inte på servern och är reserven om servern
 | 5 | Ska programmet för Mac i ett lokalt nätverk finnas kvar? | Ja, som reserven när servern är nere. |
 | 6 | Ska spelledaren kunna visa ut någon? | Inte nu. |
 | 7 | Kommer man till salen före eller efter introt med stormen? | Efter: introts knapp Gå in leder till salen. |
+| 8 | När börjar vandringen? | När fler än hälften av människorna är redo, efter 10 sekunders nedräkning. |
+| 9 | Ska kliv in-tornens 30 sekunder finnas kvar? | Ja, som övre gräns. |
+| 10 | Gäller majoriteten också Nytt torn i slutet och programmet för Mac? | Ja, överallt. |
 
 ## Steg
 
-1. **Salen.** `GET /ormtornet/torn` med alla torn och deras läge, sidan
+1. **Majoriteten.** Redo som röst, nedräkningen och raden överst. Det
+   rör bara spelet och går att prova direkt, också utan salen.
+2. **Salen.** `GET /ormtornet/torn` med alla torn och deras läge, sidan
    med listan, Kliv in och Starta ett nytt torn. Introt leder dit.
    Privat och Öppet tas bort.
-2. **Fliken tas bort** från Pages: skalet, WebRTC och WebAssembly, och
+3. **Fliken tas bort** från Pages: skalet, WebRTC och WebAssembly, och
    valet i introt. README, CLAUDE.md och docs/github-pages.md skrivs om.
-3. Sedan steg 4–7 i niva4.md som planerat (repriserna, annalerna,
+4. Sedan steg 4–7 i niva4.md som planerat (repriserna, annalerna,
    provspelet och Dagens torn). Annalerna kan stå som en flik i salen
    också.
