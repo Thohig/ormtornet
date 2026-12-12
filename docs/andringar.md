@@ -59,8 +59,9 @@ Förberedelse för att tornet ska kunna köras på servern
   kastar resten. Kommer det för många i tio sekunder i sträck stängs
   förbindelsen. Det gäller också tornet på den egna datorn, men ingen
   sida skickar så många.
-- Tjänstefilen får `CPUQuota=150%`. Den läggs inte ut med en push; den
-  som äger servern kör `deploy/installera.sh` igen.
+- Tjänstefilen får `CPUQuota=150%`. Den läggs inte ut med en push, så
+  `deploy/installera.sh` kördes igen på servern samma kväll, med samma
+  nyckel för utläggningen. Gränsen gällde direkt, utan omstart.
 
 ### Missbruk av servern, steg 2: torn som ingen använder
 

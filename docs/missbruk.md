@@ -29,9 +29,9 @@ tecken för tecken, detaljerna i hälsan visas bara för den egna datorn,
 tornet ger namnen så att ingen kan skriva in egen text, och tjänsten är
 låst i systemd. Origin stoppar bara webbläsare, som server.md redan säger.
 
-En sak behöver kontrolleras på servern: att Caddys webbplatsblock inte
-har `trusted_proxies`. Då litar Caddy på `X-Forwarded-For` utifrån, och
-vem som helst kan välja sin egen adress för alla gränserna.
+Caddys webbplatsblock har ingen `trusted_proxies` (kontrollerat
+2026-12-12). Fick det det skulle Caddy lita på `X-Forwarded-For` utifrån,
+och vem som helst kunde välja sin egen adress för alla gränserna.
 
 ## Förslag
 
@@ -80,6 +80,8 @@ vem som helst kan välja sin egen adress för alla gränserna.
   aldrig tar mer än en och en halv av serverns två processorer. Det ändrar
   servern och läggs bara ut efter ägarens klartecken (`installera.sh`
   måste köras igen, eftersom utläggningen inte byter tjänstefilen).
+  *Utlagt 2026-12-12:* `installera.sh` kördes med nyckeln som redan stod
+  i `authorized_keys`, och `cpu.max` blev `150000 100000` utan omstart.
 
 ### Steg 4: lobbyn (byggt)
 
