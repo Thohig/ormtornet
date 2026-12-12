@@ -229,7 +229,8 @@ window.Bok = (() => {
   }
 
   // ritaAnnaler ritar annalerna: en lista per svårighet, den här veckan
-  // eller någonsin, med länken till reprisen.
+  // eller någonsin, eller listan för dagens torn i dag, med länken till
+  // reprisen.
   function ritaAnnaler(sida) {
     sida.appendChild(el("p", "bok-inledning", t("bok_annaler_inledning")));
     if (!annaler || annaler.fel) {
@@ -237,7 +238,7 @@ window.Bok = (() => {
       return;
     }
     const val = el("div", "bok-annalval");
-    for (const vy of ["vecka", "nagonsin"]) {
+    for (const vy of ["vecka", "nagonsin", "dagens"]) {
       const b = el("button", "bok-flik", t("bok_annaler_" + vy));
       b.type = "button";
       b.setAttribute("aria-pressed", vy === annalVy ? "true" : "false");
@@ -252,8 +253,13 @@ window.Bok = (() => {
       const d = new Date(s);
       return isNaN(d) ? "" : d.toLocaleDateString(UI.sprak === "en" ? "en-GB" : "sv-SE", { day: "numeric", month: "short" });
     };
-    for (const l of annaler.svarigheter || []) {
-      const rader = l[annalVy] || [];
+    const listor =
+      annalVy === "dagens"
+        ? [{ namn: t("bok_annaler_dagens_rubrik"), rader: (annaler.dagens && annaler.dagens.rader) || [] }]
+        : (annaler.svarigheter || []).map((l) => ({ namn: l.namn, rader: l[annalVy] || [] }));
+    if (annalVy === "dagens") sida.appendChild(el("p", "bok-inledning", t("bok_annaler_dagens_text")));
+    for (const l of listor) {
+      const rader = l.rader;
       const avsnitt = el("section", "bok-avsnitt bok-annal");
       avsnitt.appendChild(el("h3", "", l.namn));
       if (!rader.length) {
@@ -268,7 +274,8 @@ window.Bok = (() => {
         const namn = el("b", "", r.namn);
         if (arMin(r.id, r.namn)) namn.appendChild(el("span", "du", " " + t("bok_annaler_du")));
         li.append(namn, el("span", "guld", t("repris_guld", { guld: r.guld })));
-        const om = [r.klass_namn, r.titel, r.invigd ? t("bok_annaler_invigd") : "", r.torn, datum(r.tid)].filter(Boolean).join(" · ");
+        const nar = annalVy === "dagens" ? "" : datum(r.tid);
+        const om = [r.klass_namn, r.titel, r.invigd ? t("bok_annaler_invigd") : "", r.torn, nar].filter(Boolean).join(" · ");
         const rad = el("span", "om", om);
         const a = el("a", "", t("bok_annaler_repris"));
         a.href = "repris.html#id=" + encodeURIComponent(r.id) + (r.sprak === "en" ? "&sprak=en" : "");
@@ -351,10 +358,12 @@ window.Bok = (() => {
     }
   }, true);
 
-  // visaAnnaler öppnar boken på fliken Annalerna.
-  function visaAnnaler() {
+  // visaAnnaler öppnar boken på fliken Annalerna, på listan vy om den ges
+  // (vecka, nagonsin eller dagens).
+  function visaAnnaler(vy) {
     if (!molnet()) return;
     flik = "annaler";
+    if (["vecka", "nagonsin", "dagens"].includes(vy)) annalVy = vy;
     open();
   }
 

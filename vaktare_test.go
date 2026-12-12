@@ -654,3 +654,32 @@ func TestVaktareOutcomeOnClose(t *testing.T) {
 		t.Fatalf("%d vandringar efter att tornet stängdes, vill ha 1", n)
 	}
 }
+
+// Dagens torn är ett eget kliv in-torn med dagens frö: den som vill ha
+// dagens torn kommer inte till ett vanligt kliv in-torn, och tvärtom.
+func TestVaktareDailyWalkin(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{MaxWalkin: 3, WalkinPerMin: 10})
+	_, plain := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`})
+	c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv","dagens":true}`})
+	if c != 200 || m["kod"] == plain["kod"] {
+		t.Fatalf("dagens: %d %v (vanligt %v)", c, m, plain["kod"])
+	}
+	code := m["kod"].(string)
+	v.mu.Lock()
+	tw := v.towers[code]
+	var s towerStatus
+	json.Unmarshal(tw.status, &s)
+	v.mu.Unlock()
+	if tw.daily != dayOf(time.Now()) || s.Daily != tw.daily || s.Free != walkinCrowd-1 {
+		t.Fatalf("dagens torn: %q %+v", tw.daily, s)
+	}
+	if _, m2 := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv","dagens":true}`}); m2["kod"] != code {
+		t.Errorf("andra till dagens: %v", m2)
+	}
+	if _, m3 := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`}); m3["kod"] != plain["kod"] {
+		t.Errorf("vanligt kliv in: %v", m3)
+	}
+	if l := fmt.Sprint(do2(t, srv, "/ormtornet/torn")); !strings.Contains(l, "dagens:true") {
+		t.Errorf("salen: %s", l)
+	}
+}

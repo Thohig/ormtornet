@@ -1,5 +1,6 @@
 // Salen (docs/salen.md): sidan efter introt med alla torn som finns i
-// molnet just nu, knappen för ett nytt torn och Kliv in. Alla torn står
+// molnet just nu, knappen för ett nytt torn, Kliv in och Dagens torn
+// (samma torn för alla i dag, docs/niva4.md). Alla torn står
 // här; torn som väntar (lobbyn) eller är i slutet går att gå in i, och de
 // som vandrar syns med rundan. Listan kommer från tornväktaren
 // (GET /ormtornet/torn) och frågas om var femte sekund.
@@ -82,7 +83,8 @@ const Salen = (() => {
     set("namn", tw.namn || "?");
     set("lage", phaseText(tw));
     set("vem", crowdText(tw));
-    set("vad", [tw.svarighet_namn, t(tw.sprak === "en" ? "salen_en" : "salen_sv")].filter(Boolean).join(" · "));
+    set("vad", [tw.dagens ? t("salen_dagens_rad") : "", tw.svarighet_namn, t(tw.sprak === "en" ? "salen_en" : "salen_sv")]
+      .filter(Boolean).join(" · "));
     row.disabled = !tw.oppen;
     return row;
   }
@@ -103,6 +105,7 @@ const Salen = (() => {
     el("salenTom").hidden = towers.length > 0 || failed;
     el("salenNytt").disabled = busy || (!own && !(room > 0));
     el("salenKlivIn").disabled = busy;
+    el("salenDagens").disabled = busy;
     if (!busy) {
       el("salenNote").textContent = failed ? t("salen_svarar_inte") : !own && !(room > 0) ? t("salen_fullt") : "";
     }
@@ -124,16 +127,18 @@ const Salen = (() => {
       fail(e, "salen_fullt", "intro_moln_fel");
     }
   };
-  el("salenKlivIn").onclick = async () => {
+  async function walkIn(dagens) {
     if (busy) return;
     busy = true;
     render();
     try {
-      window.Natet.molnet.spela(await window.Natet.molnet.klivIn(UI.sprak));
+      window.Natet.molnet.spela(await window.Natet.molnet.klivIn(UI.sprak, dagens));
     } catch (e) {
       fail(e, "intro_kliv_in_fullt", "intro_kliv_in_fel");
     }
-  };
+  }
+  el("salenKlivIn").onclick = () => walkIn(false);
+  el("salenDagens").onclick = () => walkIn(true);
 
   return { open };
 })();

@@ -32,6 +32,15 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Nivå 4, steg 7: Dagens torn
+
+- Salen har knappen **Dagens torn**: samma torn för alla under en dag,
+  med samma rum, fällor och kammare. Det har Normal och fyra vandrare,
+  och AI-spelare fyller upp till fyra.
+- Tornets annaler i boken har en tredje lista, **Dagens torn**, med de
+  som bar ut mest guld från dagens torn i dag. Den börjar om vid
+  midnatt, och slutskärmen säger var man kom i den.
+
 ### Nivå 4, steg 6: provspel med robotar
 
 - En vandring som just har tagit slut går inte längre förlorad när

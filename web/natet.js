@@ -105,14 +105,14 @@ window.Natet = (() => {
       // klivIn ger ett torn som väntar på språket, eller ett nytt kliv in-torn
       // utan spelledare (docs/niva4.md, docs/salen.md).
       // Ett fel kastas med tornväktarens kod.
-      async klivIn(sprak) {
+      async klivIn(sprak, dagens = false) {
         let r;
         try {
           r = await window.fetch(server + "/kliv-in", {
             method: "POST",
             cache: "no-store",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ sprak }),
+            body: JSON.stringify(dagens ? { sprak, dagens: true } : { sprak }),
           });
         } catch {
           throw new Error("svarar_inte");

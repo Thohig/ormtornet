@@ -114,6 +114,8 @@ annaler**.
 
 ## Dagens torn (senare)
 
+*Byggt 2026-12-12, se steg 7 nedan.*
+
 Fröet gör en sak möjlig som Kille inte har: **samma torn för alla under en
 dag**.
 
@@ -358,3 +360,14 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
    torn stängs. Kvar är provspelet med människor, i listan där.
 7. **Dagens torn** (om du vill ha det): fröet för dagen, knappen och
    listan.
+   *Byggt 2026-12-12:* `dagens.go` ger datumet i Sverige och fröet för
+   dagen. Knappen Dagens torn står i salen bredvid Kliv in (inte i
+   introt, som ovan, eftersom introt nu leder till salen) och skickar
+   `"dagens": true` till `POST /ormtornet/kliv-in`. Tornväktaren startar
+   då ett kliv in-torn med `-dagens <datum>`, som har dagens frö i varje
+   vandring, tar emot högst fyra människor och skriver datumet i
+   utfallet. Dagens torn och vanliga kliv in-torn blandas inte, och ett
+   torn från i går tar inte emot någon i dag. Annalerna ger listan
+   `dagens` med dagens torn i dag, och platsen i den (`mina`); boken har
+   en tredje knapp, Dagens torn, och slutskärmen säger platsen. Reprisen
+   för de tio bästa i dag sparas så länge de står där.

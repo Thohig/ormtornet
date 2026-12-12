@@ -36,6 +36,9 @@ func (g *Game) seedWandering() {
 		seed = randomSeed()
 	}
 	g.nextSeed = randomSeed()
+	if g.cfg.Daily != "" {
+		g.nextSeed = daySeed(g.cfg.Daily) // dagens torn: samma frö hela dagen (dagens.go)
+	}
 	g.reseed(seed)
 	log.Printf("Vandringen börjar. Frö: %d (starta med -fro %d för samma torn)", seed, seed)
 }

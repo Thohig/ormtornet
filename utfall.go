@@ -35,7 +35,8 @@ type outcomePerson struct {
 // till (vaktare_repris.go).
 type outcome struct {
 	ID         string          `json:"id"`
-	Tower      string          `json:"torn,omitempty"` // tornets namn i salen
+	Tower      string          `json:"torn,omitempty"`   // tornets namn i salen
+	Daily      string          `json:"dagens,omitempty"` // datumet, för dagens torn (dagens.go)
 	Time       time.Time       `json:"tid"`
 	Seed       uint64          `json:"fro"`
 	Difficulty string          `json:"svarighet"`
@@ -57,6 +58,7 @@ type towerStatus struct {
 	Lang       string `json:"sprak"`
 	Round      int    `json:"runda"`
 	StartsIn   int    `json:"start_om,omitempty"` // sekunder tills ett kliv in-torn startar (klivin.go)
+	Daily      string `json:"dagens,omitempty"`   // datumet, för dagens torn (dagens.go)
 }
 
 // noteOutcome skriver ner vandringen som just tog slut, när tornet körs i
@@ -70,7 +72,7 @@ func (g *Game) noteOutcome(res []resultView) {
 		titles[sp.Name] = sp.Title
 	}
 	g.replayID = newReplayID()
-	o := outcome{ID: g.replayID, Tower: g.towerName(), Time: time.Now().UTC(), Seed: g.seed, Difficulty: g.cfg.Difficulty, Lang: g.base.Lang,
+	o := outcome{ID: g.replayID, Tower: g.towerName(), Daily: g.cfg.Daily, Time: time.Now().UTC(), Seed: g.seed, Difficulty: g.cfg.Difficulty, Lang: g.base.Lang,
 		Rounds: g.round, Replay: g.replayDone}
 	for _, r := range res {
 		op := outcomePerson{Name: r.Name, Slot: r.Slot, Gold: r.Treasure, Status: r.Status,
@@ -116,7 +118,10 @@ func (g *Game) Status() towerStatus {
 	defer g.mu.Unlock()
 	n, bots := g.vandrare(), g.botCount()
 	s := towerStatus{Phase: g.phase, Humans: n - bots, AI: bots, Free: max(0, maxPlayers-n),
-		Difficulty: g.cfg.Difficulty, Lang: g.base.Lang, Round: g.round}
+		Difficulty: g.cfg.Difficulty, Lang: g.base.Lang, Round: g.round, Daily: g.cfg.Daily}
+	if g.cfg.Daily != "" {
+		s.Free = max(0, walkinCrowd-s.Humans) // AI-spelarna ger plats (dagens.go)
+	}
 	if at := g.startAt(); !at.IsZero() && g.phase == phaseLobby {
 		s.StartsIn = int(math.Ceil(time.Until(at).Seconds()))
 	}

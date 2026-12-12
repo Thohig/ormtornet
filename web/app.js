@@ -1007,6 +1007,7 @@ $("chronShare").addEventListener("click", () => shareReplay(state && state.repri
 // har den först när den har frågat tornet, inom några sekunder, så sidan
 // frågar några gånger.
 let annalFor = "";
+let annalVy = "vecka"; // listan boken öppnas på
 function annalLine(id) {
   const el = $("chronAnnal");
   const api = window.Natet && window.Natet.molnet;
@@ -1032,7 +1033,15 @@ function annalLine(id) {
       if (tries.length && (!v || !(v.mina || []).length)) setTimeout(ask, tries.shift());
       return;
     }
+    if (mine.dagens > 0) {
+      // Dagens torn: platsen bland alla som gick in i samma torn i dag.
+      annalVy = "dagens";
+      el.textContent = t("kronika_annal_dagens", { plats: mine.dagens });
+      el.hidden = false;
+      return;
+    }
     const ever = mine.nagonsin > 0 && mine.nagonsin <= 10;
+    annalVy = ever ? "nagonsin" : "vecka";
     el.textContent = t(ever ? "kronika_annal_nagonsin" : "kronika_annal_vecka", {
       plats: ever ? mine.nagonsin : mine.vecka,
       svarighet: mine.svarighet_namn,
@@ -1041,7 +1050,7 @@ function annalLine(id) {
   };
   setTimeout(ask, tries.shift());
 }
-$("chronAnnal").addEventListener("click", () => Bok.visaAnnaler());
+$("chronAnnal").addEventListener("click", () => Bok.visaAnnaler(annalVy));
 
 // shareReplay kopierar länken till reprisen i molnet, som sidan repris.html
 // på Pages visar (docs/niva4.md, Delade repriser). Går det inte att kopiera

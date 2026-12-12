@@ -47,7 +47,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   spelledarens flik med WebAssembly och WebRTC, togs bort 2026-12-12.
 - **salen**: skärmen på spelarsidan efter introt på GitHub Pages, med
   alla torn i molnet, deras namn (`tornnamn` i `data/namn.json`) och läge,
-  knappen Starta ett nytt torn och Kliv in (`web/salen.js`,
+  knappen Starta ett nytt torn, Kliv in och **Dagens torn**, samma torn
+  för alla under en dag (`dagens.go`) (`web/salen.js`,
   `vaktare_salen.go`, `GET /ormtornet/torn`, docs/salen.md). Det finns
   inga privata torn sedan 2026-12-12.
 - **spelarsidan**: sidan på `/` som spelarna öppnar, med vyerna introt,

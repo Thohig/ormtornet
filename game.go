@@ -60,6 +60,7 @@ type Config struct {
 	Lang         string // språket: "sv" eller "en" (se lang.go)
 	Seed         uint64 // frö för första vandringen, 0 för ett slumpat
 	Walkin       bool   // kliv in-torn utan spelledare (klivin.go)
+	Daily        string // dagens torn: datumet, och dagens frö i varje vandring (dagens.go)
 	TowerName    int    // tornets namn i salen: platsen i tornnamn i namn.json, -1 för inget (utfall.go)
 }
 
@@ -1306,6 +1307,11 @@ func (g *Game) Join(c *Client, rawName string) {
 	}
 	if g.phase == phasePlay {
 		g.send(c, logMsg{T: "error", Text: g.data.Text("spel_pagar")})
+		return
+	}
+	if g.cfg.Daily != "" && g.humansPresent() >= walkinCrowd {
+		// Dagens torn är detsamma bara med fyra vandrare (dagens.go).
+		g.send(c, logMsg{T: "error", Text: g.data.Text("fullt")})
 		return
 	}
 	slot := -1

@@ -23,7 +23,8 @@ const walkinSoon = 5
 func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	ip := clientIP(r)
 	var body struct {
-		Lang string `json:"sprak"`
+		Lang  string `json:"sprak"`
+		Daily bool   `json:"dagens"` // dagens torn (dagens.go)
 	}
 	b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 256))
 	if err == nil && len(b) > 0 {
@@ -47,7 +48,11 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v.walkByIP[ip] = append(v.walkByIP[ip], time.Now())
-	if t := v.pickWalkin(lang); t != nil {
+	day := ""
+	if body.Daily {
+		day = dayOf(time.Now())
+	}
+	if t := v.pickWalkin(lang, day); t != nil {
 		reply := map[string]any{"kod": t.code, "nyckel": t.playerKey, "lank": v.linkFor(t)}
 		v.mu.Unlock()
 		v.poke()
@@ -75,7 +80,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	v.mu.Unlock()
 
 	settings, _ := json.Marshal(walkinSettings(lang))
-	t, err := v.start(code, sha256.Sum256([]byte(randomKey()+randomKey())), settings, true, nameNo)
+	t, err := v.start(code, sha256.Sum256([]byte(randomKey()+randomKey())), settings, true, nameNo, day)
 	var status []byte
 	if err == nil {
 		// Läget direkt, så att nästa kliv in kommer till samma torn.
@@ -94,7 +99,11 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 			s.Humans++
 			t.status, _ = json.Marshal(s)
 		}
-		log.Printf("Ett kliv in-torn öppnades (%d torn av %d).", len(v.towers), v.cfg.MaxTowers)
+		what := "kliv in-torn"
+		if day != "" {
+			what = "dagens torn"
+		}
+		log.Printf("Ett %s öppnades (%d torn av %d).", what, len(v.towers), v.cfg.MaxTowers)
 	}
 	v.mu.Unlock()
 	if err != nil {
@@ -110,11 +119,11 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 // pickWalkin väljer ett kliv in-torn på språket i lobbyn med plats, det
 // som har väntat längst, och räknar med den nya i läget tills tornet själv
 // har svarat. v.mu är låst.
-func (v *vaktare) pickWalkin(lang string) *tower {
+func (v *vaktare) pickWalkin(lang, day string) *tower {
 	var best *tower
 	var bestStatus towerStatus
 	for _, t := range v.towers {
-		if t.stopping || t.status == nil {
+		if t.stopping || t.status == nil || t.daily != day {
 			continue
 		}
 		var s towerStatus

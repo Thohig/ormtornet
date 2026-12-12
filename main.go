@@ -43,6 +43,7 @@ func main() {
 	site := flag.String("sida", "", "skriv sidorna för GitHub Pages till mappen och avsluta (verktyg/bygg-sida.sh)")
 	lang := flag.String("sprak", defaultSettings.Sprak, "språket i spelet och på värdsidan: sv eller en (texter som inte är översatta visas på svenska)")
 	towerName := flag.Int("tornnamn", -1, "med -moln: tornets namn i salen, som plats i tornnamn i namn.json (tornväktaren väljer det)")
+	daily := flag.String("dagens", "", "med -moln och -kliv-in: dagens torn för datumet (ÅÅÅÅ-MM-DD), med dagens frö i varje vandring (dagens.go)")
 	walkin := flag.Bool("kliv-in", false, "med -moln: ett kliv in-torn utan spelledare, som startar självt och fylls upp med AI-spelare (docs/niva4.md)")
 	cloud := flag.Bool("moln", false, "kör tornet åt tornväktaren på servern (docs/server.md): inställningarna som JSON på stdin, spelledaren känns igen på tornväktarens huvud, raden redo på stdout")
 	showVersion := flag.Bool("version", false, "skriv tornets version och avsluta")
@@ -144,6 +145,10 @@ func main() {
 	cfg = settings.applyTo(cfg)
 	cfg.Seed = *seed
 	cfg.Walkin = *walkin && *cloud
+	if cfg.Walkin && validDay(*daily) {
+		cfg.Daily = *daily
+		cfg.Seed = daySeed(*daily)
+	}
 	cfg.TowerName = -1
 	if *cloud {
 		cfg.TowerName = *towerName

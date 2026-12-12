@@ -105,6 +105,7 @@ type tower struct {
 	transport *http.Transport
 	status    json.RawMessage // tornets läge, senast tornväktaren frågade (vaktare_utfall.go)
 	walkin    bool            // kliv in-torn utan spelledare (vaktare_klivin.go)
+	daily     string          // datumet för dagens torn, tomt för andra (dagens.go)
 	nameNo    int             // tornets namn i salen (vaktare_salen.go)
 	conns     int
 	done      chan struct{}
@@ -435,7 +436,7 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	}
 	v.mu.Unlock()
 
-	t, err := v.start(code, hash, body, false, nameNo)
+	t, err := v.start(code, hash, body, false, nameNo, "")
 	if err == nil {
 		// Läget direkt, så att tornet står i salen och Kliv in hittar det.
 		t.status, _ = askTower(t, "/moln/lage")
@@ -461,14 +462,17 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 }
 
 // start startar tornet och väntar på raden redo.
-func (v *vaktare) start(code string, hash [32]byte, settings []byte, walkin bool, nameNo int) (*tower, error) {
+func (v *vaktare) start(code string, hash [32]byte, settings []byte, walkin bool, nameNo int, day string) (*tower, error) {
 	t := &tower{
 		code: code, playerKey: randomKey(), hostHash: hash, started: time.Now(),
-		sock: filepath.Join(v.cfg.SocketDir, code+".sock"), done: make(chan struct{}), walkin: walkin, nameNo: nameNo,
+		sock: filepath.Join(v.cfg.SocketDir, code+".sock"), done: make(chan struct{}), walkin: walkin, nameNo: nameNo, daily: day,
 	}
 	args := append([]string{"-moln", "-addr", "unix:" + t.sock, "-tornnamn", strconv.Itoa(nameNo)}, v.cfg.TowerArgs...)
 	if walkin {
 		args = append(args, "-kliv-in")
+		if day != "" {
+			args = append(args, "-dagens", day)
+		}
 	}
 	cmd := v.cfg.Command(args)
 	env := cmd.Env

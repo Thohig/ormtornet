@@ -508,6 +508,14 @@ ut mest guld från tornen i molnet, den här veckan och någonsin, för varje
 svårighet. Bara den som kom ut och spelade hela vandringen själv räknas,
 och ens egna rader märks du. Slutskärmen säger var man kom.
 
+**Dagens torn** är en knapp i salen bredvid Kliv in: ett kliv in-torn med
+dagens frö, räknat från datumet i Sverige, så att alla som går in samma
+dag möter samma torn. Det har alltid Normal och fyra vandrare (människor
+och AI-spelare som fyller upp), eftersom samma frö bara ger samma torn med
+lika många vandrare, och fröet följer med till nästa vandring i samma
+torn. Annalerna har en egen lista, Dagens torn i dag, som börjar om vid
+midnatt (`dagens.go`, [docs/niva4.md](docs/niva4.md)).
+
 Krönikan, händelserna runda för runda (`kronika_*` i `data/texter.json`),
 är det berättelsen och den största stunden byggs av. Den står inte längre
 på skärmen sedan 2026-11-24.
@@ -1252,6 +1260,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `berattelse.go` berättelsen om vandringen i krönikan i slutet
 - `guldbok.go` guldboken: hur var och en fick sitt guld, i slutet
 - `vaktare_annaler.go` Tornets annaler: listorna och `GET /ormtornet/annaler`
+- `dagens.go` Dagens torn: datumet i Sverige och dagens frö
 - `vaktare_repris.go` tornväktarens repriser: `utfall.jsonl`,
   `repriser/<id>.json.gz`, städningen och `GET /ormtornet/repris/<id>`
 - `replay.go` reprisen: var alla stod runda för runda, i slutet
