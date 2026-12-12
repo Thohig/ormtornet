@@ -325,6 +325,10 @@ Skriv dit när ett steg är klart.
   och knappen för ett nytt, utan privata torn och utan tornet i fliken,
   och vandringen som börjar när en majoritet av människorna är redo.
   Allt är byggt (2026-12-12).
+- [docs/missbruk.md](docs/missbruk.md): hur servern kan missbrukas
+  (fylla alla torn, IPv6, störa andras torn, takten, annalerna) och
+  förslag i fem steg. Inget är beslutat; fråga vilka steg som ska byggas,
+  och servern ändras bara efter ägarens klartecken.
 - [docs/provspel-2026-12-12.md](docs/provspel-2026-12-12.md): tornet i
   molnet över internet med robotar och värdlänken i telefonens storlek,
   felet med den stängda värdsidan som frågade servern, robotarna i
