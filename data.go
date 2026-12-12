@@ -235,10 +235,9 @@ type Data struct {
 	Tornnamn         []string            `json:"tornnamn"`    // namnen på tornen i salen (namn.json)
 	Spelkort         CardData            `json:"spelkort"`    // spelkortens ordning (texter.json)
 	Handelser        TowerEvents         `json:"handelser"`   // tornets slumpade händelser (handelser.json)
-	// Spelarsidan och Vardsidan är sidornas egna texter, på nyckel. Sidorna
-	// hämtar dem från /texter/ (se web/texter.js).
+	// Spelarsidan är sidornas egna texter, på nyckel. Sidorna hämtar dem
+	// från /texter/ (se web/texter.js).
 	Spelarsidan map[string]string `json:"spelarsidan"`
-	Vardsidan   map[string]string `json:"vardsidan"`
 	Lang        string            `json:"-"` // språket texterna är på
 }
 
@@ -297,7 +296,7 @@ type IntroData struct {
 }
 
 // Filerna i datamappen. Alla läses in i samma struktur; "texter" slås ihop.
-var dataFiles = []string{"texter.json", "fallor.json", "ormen.json", "monster.json", "avslojande.json", "ai.json", "svarighet.json", "klasser.json", "foremal.json", "namn.json", "handelser.json", "spelarsidan.json", "vardsidan.json"}
+var dataFiles = []string{"texter.json", "fallor.json", "ormen.json", "monster.json", "avslojande.json", "ai.json", "svarighet.json", "klasser.json", "foremal.json", "namn.json", "handelser.json", "spelarsidan.json"}
 
 // loadData läser filerna i mappen dir på svenska. Saknas en fil används den
 // inbyggda kopian.
@@ -447,9 +446,6 @@ func mergeData(d, part *Data) {
 	if len(part.Spelarsidan) > 0 {
 		d.Spelarsidan = part.Spelarsidan
 	}
-	if len(part.Vardsidan) > 0 {
-		d.Vardsidan = part.Vardsidan
-	}
 	if part.Regler.Liv > 0 {
 		d.Regler = part.Regler
 	}
@@ -545,16 +541,6 @@ func fill(s string, vars ...string) string {
 		s = strings.ReplaceAll(s, "{"+vars[i]+"}", vars[i+1])
 	}
 	return s
-}
-
-// HostText är en av värdsidans texter, till exempel ett besked eller ett
-// fel, med platshållarna ifyllda.
-func (d *Data) HostText(key string, vars ...string) string {
-	s, ok := d.Vardsidan[key]
-	if !ok {
-		return "[" + key + "]"
-	}
-	return fill(s, vars...)
 }
 
 // Text väljer en slumpad variant av texten med namnet key.

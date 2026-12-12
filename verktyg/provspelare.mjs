@@ -11,6 +11,12 @@
 //
 //   node verktyg/provspelare.mjs <port> <namn> <antal vandringar> [loggfil]
 //
+// Porten är den lokala tornväktarens (go run ., dev.go). Provspelaren går
+// in med Kliv in, som för alla som startar samtidigt till samma torn, på
+// språket i ORMTORNET_SPRAK (förval sv). Vandringen börjar när alla är
+// redo, så provspelaren väntar med Redo i lobbyn tills så många människor
+// som ORMTORNET_ANTAL säger (förval 1) är där. Starta dem samtidigt.
+//
 // I stället för porten går det att ge en hel adress till websocketen, som
 // för ett torn i molnet (verktyg/molnprov.mjs, docs/server.md):
 // ws://127.0.0.1:8790/ormtornet/<kod>/ws?nyckel=<nyckel>. Huvudet Origin
@@ -20,9 +26,7 @@
 //
 // Kräver Node 22 eller senare (inbyggd WebSocket). Den spelar enkelt: slåss
 // mot varelser, går mot kammaren, tar skatt högst två gånger, söker ibland,
-// använder föremål och viskar, och går ut mot närmaste kända port. Kör
-// tornet med -min satt så att alla provspelare hinner ansluta innan
-// vandringen börjar.
+// använder föremål och viskar, och går ut mot närmaste kända port.
 import fs from "node:fs";
 import { kontrollera, texterI } from "./textkontroll.mjs";
 
@@ -31,14 +35,29 @@ const games = Number(gamesArg || 1);
 const out = fs.createWriteStream(logFile || `/dev/stdout`, { flags: "a" });
 const w = (s) => out.write(`[${name}] ${s}\n`);
 
-const ws = /^wss?:\/\//.test(port)
-  ? new WebSocket(port, {
-    headers: {
-      Origin: process.env.ORMTORNET_ORIGIN || "http://localhost:8000",
-      ...(process.env.ORMTORNET_XFF ? { "X-Forwarded-For": process.env.ORMTORNET_XFF } : {}),
-    },
-  })
-  : new WebSocket(`ws://127.0.0.1:${port}/ws`);
+// walkIn går in i ett torn hos den lokala tornväktaren med Kliv in och
+// ger adressen till tornets websocket.
+async function walkIn(port) {
+  const origin = `http://127.0.0.1:${port}`;
+  const r = await fetch(`${origin}/ormtornet/kliv-in`, {
+    method: "POST",
+    headers: { Origin: origin, "Content-Type": "application/json" },
+    body: JSON.stringify({ sprak: process.env.ORMTORNET_SPRAK || "sv" }),
+  });
+  const v = await r.json().catch(() => ({}));
+  if (!r.ok || !v.kod) throw new Error(`Kliv in svarade ${r.status} ${JSON.stringify(v)}`);
+  return { url: `ws://127.0.0.1:${port}/ormtornet/${v.kod}/ws?nyckel=${v.nyckel}`, origin };
+}
+
+const dit = /^wss?:\/\//.test(port)
+  ? { url: port, origin: process.env.ORMTORNET_ORIGIN || "http://localhost:8000" }
+  : await walkIn(port);
+const ws = new WebSocket(dit.url, {
+  headers: {
+    Origin: dit.origin,
+    ...(process.env.ORMTORNET_XFF ? { "X-Forwarded-For": process.env.ORMTORNET_XFF } : {}),
+  },
+});
 let st = null, lastRound = -1, readySent = "", classSent = false, played = 0;
 let takes = 0, whispered = false, lastPhase = "";
 let sprak = "sv";
@@ -140,7 +159,8 @@ ws.onmessage = (ev) => {
   if (msg.t !== "state") return;
   st = msg;
   if (st.phase !== lastPhase) { w(`--- fas ${st.phase}`); lastPhase = st.phase; }
-  if (st.phase === "lobby" && readySent !== "lobby" + played) {
+  const humans = (st.players || []).filter((p) => p.online && !p.bot).length;
+  if (st.phase === "lobby" && readySent !== "lobby" + played && humans >= Number(process.env.ORMTORNET_ANTAL || 1)) {
     readySent = "lobby" + played;
     takes = 0; whispered = false; classSent = false; lastRound = -1;
     setTimeout(() => send({ t: "ready" }), 300);

@@ -12,7 +12,7 @@ import (
 func TestBookHasAllClasses(t *testing.T) {
 	g := testGame(t)
 	mux := http.NewServeMux()
-	addHostRoutes(mux, nil, g, hostAddrs{}, hostHooks{Close: func() {}})
+	addPageRoutes(mux, g)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/bok", nil))
 	if rec.Code != http.StatusOK {

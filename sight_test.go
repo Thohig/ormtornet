@@ -1,8 +1,6 @@
 package main
 
 import (
-	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -67,22 +65,6 @@ func TestSightMeetVagueTexts(t *testing.T) {
 		if strings.Contains(line, "Alva") {
 			t.Fatalf("namnet syns i texten om ett nytt rum: %q", line)
 		}
-	}
-}
-
-// En sparad inställningsfil från när synligheten gick att välja läses som
-// förut; valet ignoreras.
-func TestOldSightSettingIgnored(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "installningar.json")
-	if err := os.WriteFile(path, []byte(`{"ai": 3, "synlighet": "alla"}`), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	s, err := loadSettings(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if s.AI != 3 {
-		t.Fatalf("inställningarna lästes inte: %+v", s)
 	}
 }
 

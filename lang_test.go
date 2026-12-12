@@ -1,9 +1,6 @@
 package main
 
 import (
-	"encoding/json"
-	"net/http"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -105,55 +102,6 @@ func TestTranslationStatus(t *testing.T) {
 	}
 }
 
-// Byter spelledaren språk på värdsidan läses texterna in på nytt.
-func TestSettingsChangeLanguage(t *testing.T) {
-	g := testGame(t)
-	var asked string
-	var saved Settings
-	mux := http.NewServeMux()
-	addHostRoutes(mux, nil, g, hostAddrs{}, hostHooks{
-		Close: func() {},
-		Save:  func(s Settings) error { saved = s; return nil },
-		Load: func(lang string) (*Data, error) {
-			asked = lang
-			d, _, err := loadDataLang("data", lang)
-			return d, err
-		},
-	})
-	post := func(body string) map[string]any {
-		r := httptest.NewRequest("POST", "/spelledare/installningar", strings.NewReader(body))
-		r.RemoteAddr = "127.0.0.1:5000"
-		r.Header.Set("X-Ormtornet", "spelledare")
-		w := httptest.NewRecorder()
-		mux.ServeHTTP(w, r)
-		var out map[string]any
-		json.NewDecoder(w.Body).Decode(&out)
-		if w.Code != http.StatusOK {
-			t.Fatalf("kod %d: %v", w.Code, out)
-		}
-		return out
-	}
-	out := post(`{"ai":0,"min":2,"sol":40,"turtid":30,"sprak":"en","svarighet":"latt"}`)
-	if asked != langEn || saved.Sprak != langEn || g.Settings().Sprak != langEn {
-		t.Fatalf("frågade efter %q, sparade %q", asked, saved.Sprak)
-	}
-	if out["text"] == nil {
-		t.Fatalf("svaret säger inte att språket gäller: %v", out)
-	}
-	if s := g.base.difficulty("latt"); s == nil || s.Namn != "Easy" {
-		t.Fatalf("svårigheten heter %+v", s)
-	}
-	asked = ""
-	post(`{"ai":0,"min":2,"sol":40,"turtid":30,"sprak":"en"}`)
-	if asked != "" {
-		t.Fatal("texterna lästes om fast språket var detsamma")
-	}
-	post(`{"ai":0,"min":2,"sol":40,"turtid":30,"sprak":"xx"}`)
-	if g.Settings().Sprak != langSv || g.base.difficulty("latt").Namn != "Lätt" {
-		t.Fatal("ett okänt språk ska bli svenska")
-	}
-}
-
 // Varje textnyckel som sidorna och koden använder finns i datafilerna, på
 // svenska och, när översättningen är klar, på engelska. Nycklar som byggs
 // ihop i koden fångas inte här.
@@ -165,7 +113,7 @@ func TestPageTextKeysExist(t *testing.T) {
 	re := regexp.MustCompile(`(?:\bt\(|data-t(?:-html|-title|-placeholder|-aria)?=)"([a-z0-9_]+)"`)
 	for file, texts := range map[string]map[string]string{
 		"web/index.html": sv.Spelarsidan, "web/app.js": sv.Spelarsidan,
-		"web/spelledare.html": sv.Vardsidan, "web/salen.js": sv.Spelarsidan,
+		"web/salen.js":    sv.Spelarsidan,
 		"web/repris.html": sv.Spelarsidan, "web/repris-sida.js": sv.Spelarsidan,
 	} {
 		raw, err := os.ReadFile(file)
@@ -178,20 +126,6 @@ func TestPageTextKeysExist(t *testing.T) {
 			}
 			if _, ok := texts[m[1]]; !ok {
 				t.Errorf("%s använder %q, som inte finns i datafilerna", file, m[1])
-			}
-		}
-	}
-	goRe := regexp.MustCompile(`HostText\("([a-z0-9_]+)"|"(server_[a-z0-9_]+)"`)
-	files, _ := filepath.Glob("*.go")
-	for _, file := range files {
-		if strings.HasSuffix(file, "_test.go") {
-			continue
-		}
-		raw, _ := os.ReadFile(file)
-		for _, m := range goRe.FindAllStringSubmatch(string(raw), -1) {
-			key := m[1] + m[2]
-			if _, ok := sv.Vardsidan[key]; !ok {
-				t.Errorf("%s använder %q, som inte finns i vardsidan.json", file, key)
 			}
 		}
 	}

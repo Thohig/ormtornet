@@ -190,9 +190,9 @@ const health = await fetch(server + "/halsa").then((r) => r.json()).catch(() => 
 const annals = await fetch(server + "/annaler", { headers: { Origin: opts.origin } }).then((r) => r.json()).catch(() => null);
 let annalRows = 0;
 let sampleID = "";
-for (const l of (annals && annals.svarigheter) || []) {
-  annalRows += l.nagonsin.length;
-  if (!sampleID && l.nagonsin.length) sampleID = l.nagonsin[0].id;
+if (annals && annals.lista) {
+  annalRows = annals.lista.nagonsin.length;
+  if (annalRows) sampleID = annals.lista.nagonsin[0].id;
 }
 let replayOK = "ingen att hämta";
 if (sampleID) {

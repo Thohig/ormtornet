@@ -23,6 +23,20 @@ import (
 	"time"
 )
 
+// writeSiteFrom läser datafilerna i dir på båda språken och skriver
+// sidorna till mappen out.
+func writeSiteFrom(dir, out string) error {
+	sv, _, err := loadDataLang(dir, langSv)
+	if err != nil {
+		return err
+	}
+	en, _, err := loadDataLang(dir, langEn)
+	if err != nil {
+		return err
+	}
+	return writeSite(out, sv, en)
+}
+
 // writeSite skriver sidorna med texterna i data. Språken i other får
 // spelarsidans texter bredvid, som texter/spelarsidan.<språk>.js, för
 // sidan repris.html (web/repris-sida.js) och språkvalet i introt och
@@ -63,16 +77,13 @@ func writeSite(dir string, data *Data, other ...*Data) error {
 	if err != nil {
 		return err
 	}
-	for page, texts := range map[string]map[string]string{"spelarsidan": data.Spelarsidan, "vardsidan": data.Vardsidan} {
-		b, err := json.Marshal(map[string]any{"sprak": data.Lang, "texter": texts})
+	{
+		b, err := json.Marshal(map[string]any{"sprak": data.Lang, "texter": data.Spelarsidan})
 		if err != nil {
 			return err
 		}
-		js := fmt.Sprintf("window.UI = %s;\nwindow.ORMTORNET_SIDA = true;\n%s", b, extra)
-		if page == "spelarsidan" {
-			js += intro
-		}
-		if err := writeFile(filepath.Join(dir, "texter", page+".js"), []byte(js)); err != nil {
+		js := fmt.Sprintf("window.UI = %s;\nwindow.ORMTORNET_SIDA = true;\n%s", b, extra) + intro
+		if err := writeFile(filepath.Join(dir, "texter", "spelarsidan.js"), []byte(js)); err != nil {
 			return err
 		}
 	}

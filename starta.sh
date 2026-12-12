@@ -1,12 +1,13 @@
 #!/bin/sh
-# Startar Ormtornet: bygger spelet, öppnar introt (som leder till spelledarens
-# sida) och håller datorn vaken så länge tornet är öppet.
+# Startar Ormtornet för utveckling: bygger kartan om den har ändrats,
+# bygger spelet och kör en tornväktare med sidorna på den egna datorn
+# (dev.go). Öppna http://localhost:8080/ i en webbläsare. Tornen finns
+# annars bara i molnet; det här är inget sätt att spela.
 #
-#   ./starta.sh            vanliga inställningar
-#   ./starta.sh -ai 2      med två datorstyrda vandrare
+#   ./starta.sh                                 som i molnet
+#   ./starta.sh -torn-flaggor "-sol 12 -min 1"  kortare vandringar
 #
-# Alla flaggor som spelet förstår går att skicka med (se README).
-# Stäng tornet med Ctrl+C eller knappen på värdsidan.
+# Stäng med Ctrl+C.
 set -e
 cd "$(dirname "$0")"
 
@@ -29,4 +30,4 @@ fi
 
 echo "Bygger tornet ..."
 go build -o ormtornet .
-exec ./ormtornet -oppna -vaken "$@"
+exec ./ormtornet "$@"

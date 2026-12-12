@@ -30,9 +30,8 @@ type hallTower struct {
 	Difficulty string `json:"svarighet"`
 	DiffName   string `json:"svarighet_namn"`
 	Lang       string `json:"sprak"`
-	Open       bool   `json:"oppen"`             // går att gå in i nu
-	Walkin     bool   `json:"kliv_in,omitempty"` // utan spelledare
-	Daily      bool   `json:"dagens,omitempty"`  // dagens torn (dagens.go)
+	Open       bool   `json:"oppen"`            // går att gå in i nu
+	Daily      bool   `json:"dagens,omitempty"` // dagens torn (dagens.go)
 	started    time.Time
 }
 
@@ -62,7 +61,7 @@ func (v *vaktare) hall(w http.ResponseWriter, r *http.Request) {
 		}
 		list = append(list, hallTower{Code: t.code, Key: t.playerKey, Name: s.Name, Phase: s.Phase, Round: s.Round,
 			StartsIn: s.StartsIn, Humans: s.Humans, AI: s.AI, Free: s.Free, Difficulty: s.Difficulty,
-			DiffName: s.DiffName, Lang: s.Lang, Walkin: t.walkin, Daily: t.daily != "", started: t.started,
+			DiffName: s.DiffName, Lang: s.Lang, Daily: t.daily != "", started: t.started,
 			Open: (s.Phase == phaseLobby || s.Phase == phaseEnd) && s.Free > 0})
 	}
 	free := v.cfg.MaxTowers - len(v.towers) - v.starting

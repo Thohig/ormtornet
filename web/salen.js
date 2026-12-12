@@ -83,7 +83,7 @@ const Salen = (() => {
     set("namn", tw.namn || "?");
     set("lage", phaseText(tw));
     set("vem", crowdText(tw));
-    set("vad", [tw.dagens ? t("salen_dagens_rad") : "", tw.svarighet_namn, t(tw.sprak === "en" ? "salen_en" : "salen_sv")]
+    set("vad", [tw.dagens ? t("salen_dagens_rad") : "", t(tw.sprak === "en" ? "salen_en" : "salen_sv")]
       .filter(Boolean).join(" · "));
     row.disabled = !tw.oppen;
     return row;

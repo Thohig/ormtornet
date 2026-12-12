@@ -21,7 +21,8 @@ func annalOutcome(t *testing.T, id string, at time.Time, diff string, people ...
 }
 
 // Bara människor som kom ut och spelade själva räknas, och listan är mest
-// guld först och den som kom först vid lika.
+// guld först och den som kom först vid lika. En gammal vandring på en annan
+// svårighet står i samma lista, märkt med svårigheten.
 func TestAnnalsCount(t *testing.T) {
 	a := newAnnals(t.TempDir())
 	now := time.Date(2026, 12, 12, 12, 0, 0, 0, time.UTC) // en lördag
@@ -39,12 +40,7 @@ func TestAnnalsCount(t *testing.T) {
 		outcomePerson{Name: "Fia", Gold: 5, Status: statusOut, Human: true}))
 	a.add([]byte(`{"id":"inte ett id","vandrare":[]}`))
 
-	lists, _, mine := a.lists(now, langSv, id1)
-	byID := map[string]annalList{}
-	for _, l := range lists {
-		byID[l.ID] = l
-	}
-	n := byID["normal"]
+	n, _, mine := a.lists(now, langSv, id1)
 	names := func(rows []annalRow) string {
 		s := ""
 		for _, r := range rows {
@@ -52,17 +48,17 @@ func TestAnnalsCount(t *testing.T) {
 		}
 		return s
 	}
-	if got := names(n.Ever); got != "Eva:50 Alva:30 Dag:30 " {
+	if got := names(n.Ever); got != "Eva:50 Alva:30 Dag:30 Fia:5 " {
 		t.Errorf("någonsin: %s", got)
 	}
-	if got := names(n.Week); got != "Alva:30 Dag:30 " {
+	if got := names(n.Week); got != "Alva:30 Dag:30 Fia:5 " {
 		t.Errorf("veckan: %s", got)
 	}
-	if n.Count != 3 || n.Name == "" || n.Ever[1].ClassName == "" || n.Ever[1].Tower != "Mosstornet" {
-		t.Errorf("normal: %+v", n)
+	if n.Count != 4 || n.Ever[1].ClassName == "" || n.Ever[1].Tower != "Mosstornet" || n.Ever[1].DiffName != "" {
+		t.Errorf("listan: %+v", n)
 	}
-	if got := names(byID["svar"].Ever); got != "Fia:5 " {
-		t.Errorf("svår: %s", got)
+	if n.Ever[3].DiffName != "Svår" {
+		t.Errorf("den svåra vandringen är inte märkt: %+v", n.Ever[3])
 	}
 	if len(mine) != 2 || mine[0].Name != "Alva" || mine[0].Week != 1 || mine[0].Ever != 2 || mine[1].Ever != 3 {
 		t.Errorf("mina: %+v", mine)
@@ -119,20 +115,9 @@ func TestAnnalsFromFileKeepReplays(t *testing.T) {
 	if c != 200 {
 		t.Fatalf("annaler: %d %v", c, m)
 	}
-	lists := m["svarigheter"].([]any)
-	if len(lists) == 0 {
-		t.Fatal("inga listor")
-	}
-	found := false
-	for _, x := range lists {
-		l := x.(map[string]any)
-		if l["id"] == "normal" {
-			ever := l["nagonsin"].([]any)
-			found = len(ever) == 1 && ever[0].(map[string]any)["namn"] == "Alva"
-		}
-	}
-	if !found {
-		t.Errorf("Alva står inte i annalerna: %v", lists)
+	list := m["lista"].(map[string]any)
+	if ever := list["nagonsin"].([]any); len(ever) != 1 || ever[0].(map[string]any)["namn"] != "Alva" {
+		t.Errorf("Alva står inte i annalerna: %v", list)
 	}
 	if mine := m["mina"].([]any); len(mine) != 1 {
 		t.Errorf("mina: %v", mine)
@@ -177,7 +162,7 @@ func TestAnnalsDaily(t *testing.T) {
 	}
 }
 
-// En vandring med ett frö som spelledaren valde räknas inte
+// En vandring med ett valt frö räknas inte
 // (docs/missbruk.md, steg 5).
 func TestAnnalsSkipOwnSeed(t *testing.T) {
 	a := newAnnals(t.TempDir())
@@ -186,10 +171,7 @@ func TestAnnalsSkipOwnSeed(t *testing.T) {
 		People: []outcomePerson{{Name: "Alva", Gold: 99, Status: statusOut, Human: true}}})
 	a.add(b)
 	a.add(annalOutcome(t, newReplayID(), now, "normal", outcomePerson{Name: "Bo", Gold: 10, Status: statusOut, Human: true}))
-	lists, _, _ := a.lists(now, langSv, "")
-	for _, l := range lists {
-		if l.ID == "normal" && (l.Count != 1 || l.Ever[0].Name != "Bo") {
-			t.Fatalf("normal: %+v", l)
-		}
+	if l, _, _ := a.lists(now, langSv, ""); l.Count != 1 || l.Ever[0].Name != "Bo" {
+		t.Fatalf("listan: %+v", l)
 	}
 }

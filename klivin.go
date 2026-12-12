@@ -9,9 +9,12 @@ package main
 // walkinCrowd är hur många vandrare AI-spelare fyller upp till.
 const walkinCrowd = 4
 
+// walkinDifficulty är alla tornens svårighet.
+const walkinDifficulty = "normal"
+
 // walkinSettings är tornens inställningar; språket kommer från sidan.
 func walkinSettings(lang string) Settings {
-	return Settings{AI: 0, Franvaro: 2, Svarighet: "normal", Sprak: lang}
+	return Settings{AI: 0, Franvaro: 2, Svarighet: walkinDifficulty, Sprak: lang}
 }
 
 // walkinJoined körs när en människa har kommit in: AI-spelarna ger plats.

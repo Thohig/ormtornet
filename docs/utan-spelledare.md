@@ -189,9 +189,24 @@ skrivs om; ordet "spelledare" försvinner ur spelets texter.
    utan språk. Språket i salen följer med, och knappen i tornet byter det.
 4. **Städningen.** Värdsidan, `host.go`, inställningarna, svårigheterna i
    annalerna och texterna tas bort ur koden och dokumenten.
+   *Byggt 2026-12-13, tillsammans med steg 5*, eftersom båda skrev om
+   `main.go`. Värdsidan (`web/spelledare.html`, `data/vardsidan.json`),
+   utkastningen, Läs om innehållet, fröet och inställningarna från
+   värdsidan, `vard` i tillståndet och spelledarens märke är borta.
+   Annalerna är en lista (`lista` i svaret); en gammal vandring på en
+   annan svårighet står kvar, märkt med svårigheten. Salen visar inte
+   längre svårigheten.
 5. **Det lokala läget.** `go run .` startar en lokal tornväktare med
    sidorna, robotarna och webbläsarprovet går mot den, och adressen på
    samma wifi, `isLocal`, inställningsfilen, appen och flaggorna tas bort.
+   *Byggt 2026-12-13.* `go run .` och `./starta.sh` kör tornväktaren på
+   `127.0.0.1:8080` med sidorna byggda som för Pages (`dev.go`). Robotarna
+   går in med Kliv in och väntar med Redo tills `ORMTORNET_ANTAL` är där;
+   webbläsarprovet startar ett torn i salen och går in i det från salen.
+   `-installningar`, `-oppna`, `-vaken`, `-lank`, `-ai` och `-sprak`
+   (utom för `-simulera`), `skapa-app.sh` och `verktyg/app-start.zsh` är
+   borta. Flera som klivit in samtidigt hamnar nu i samma torn i stället
+   för i var sitt.
 
 Varje steg provas med robotarna och webbläsarprovet och läggs ut för sig.
 

@@ -8,7 +8,6 @@ import (
 	"io"
 	"net"
 	"net/http"
-	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -111,29 +110,6 @@ func TestListenUnix(t *testing.T) {
 	}
 }
 
-// I molnet känns spelledaren igen på tornväktarens huvud, inte på att
-// förfrågan kommer från den här datorn.
-func TestCloudHost(t *testing.T) {
-	old := isHost
-	isHost = cloudHost
-	t.Cleanup(func() { isHost = old })
-
-	h := localOnly(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
-	r := httptest.NewRequest("GET", "/spelledare/status", nil)
-	r.RemoteAddr = "127.0.0.1:5000"
-	w := httptest.NewRecorder()
-	h(w, r)
-	if w.Code != http.StatusForbidden {
-		t.Fatalf("från loopback utan huvudet: %d, vill ha 403", w.Code)
-	}
-	r.Header.Set(cloudHeader, "1")
-	w = httptest.NewRecorder()
-	h(w, r)
-	if w.Code != http.StatusNoContent {
-		t.Fatalf("med huvudet: %d, vill ha 204", w.Code)
-	}
-}
-
 // chanConn är en anslutning i minnet för game.serve.
 type chanConn struct {
 	in  chan []byte
@@ -153,7 +129,7 @@ func (c *chanConn) Close() error             { return nil }
 func TestVersionFirst(t *testing.T) {
 	g := testGame(t)
 	c := &chanConn{in: make(chan []byte), out: make(chan []byte, 16)}
-	go g.serve(c, false, "")
+	go g.serve(c)
 	defer close(c.in)
 	select {
 	case b := <-c.out:
@@ -244,16 +220,12 @@ func TestCloudTower(t *testing.T) {
 
 	code, body := get("/intro", false)
 	var intro introInfo
-	if code != 200 || json.Unmarshal(body, &intro) != nil || intro.Vard || intro.Version != version || intro.Protokoll != protocol || intro.Sprak != "en" {
+	if code != 200 || json.Unmarshal(body, &intro) != nil || intro.Version != version || intro.Protokoll != protocol || intro.Sprak != "en" {
 		t.Fatalf("/intro för en spelare: %d %s", code, body)
 	}
-	// Ingen är spelledare i molnet, inte heller med tornväktarens gamla
-	// huvud (docs/utan-spelledare.md).
-	if code, body = get("/intro", true); json.Unmarshal(body, &intro) != nil || intro.Vard {
-		t.Fatalf("/intro med huvudet: %d %s", code, body)
-	}
-	if code, _ = get("/spelledare/status", true); code != http.StatusForbidden {
-		t.Fatalf("värdsidan med huvudet: %d, vill ha 403", code)
+	// Det finns ingen värdsida (docs/utan-spelledare.md).
+	if code, _ = get("/spelledare/status", true); code != http.StatusNotFound {
+		t.Fatalf("värdsidan: %d, vill ha 404", code)
 	}
 	// Inställningarna är tornens fasta; bara språket kommer från stdin.
 	code, body = get("/moln/lage", false)

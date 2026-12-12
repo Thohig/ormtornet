@@ -39,16 +39,17 @@ type annalEntry struct {
 }
 
 // annalRow är en rad i en lista, med klassens namn på det språk som
-// frågades efter.
+// frågades efter, och svårigheten för en vandring från tiden då tornen
+// hade olika (före 2026-12-13, docs/utan-spelledare.md).
 type annalRow struct {
 	annalEntry
 	ClassName string `json:"klass_namn,omitempty"`
+	DiffName  string `json:"svarighet_namn,omitempty"`
 }
 
-// annalList är en svårighets listor.
+// annalList är annalernas lista: alla torn har samma svårighet sedan
+// 2026-12-13.
 type annalList struct {
-	ID    string     `json:"id"`
-	Name  string     `json:"namn"`
 	Week  []annalRow `json:"vecka"`
 	Ever  []annalRow `json:"nagonsin"`
 	Count int        `json:"antal"` // alla som räknas, någonsin
@@ -57,12 +58,10 @@ type annalList struct {
 // annalMine är en vandrares plats, för raden på slutskärmen. 0 är ingen
 // plats.
 type annalMine struct {
-	Name       string `json:"namn"`
-	Difficulty string `json:"svarighet"`
-	DiffName   string `json:"svarighet_namn"`
-	Week       int    `json:"vecka"`
-	Ever       int    `json:"nagonsin"`
-	Daily      int    `json:"dagens,omitempty"` // platsen i dagens torn
+	Name  string `json:"namn"`
+	Week  int    `json:"vecka"`
+	Ever  int    `json:"nagonsin"`
+	Daily int    `json:"dagens,omitempty"` // platsen i dagens torn
 }
 
 // annalDaily är listan för dagens torn: mest guld i dag.
@@ -103,7 +102,7 @@ func newAnnals(dir string) *annals {
 func (a *annals) add(raw []byte) {
 	var o outcome
 	if json.Unmarshal(raw, &o) != nil || !validReplayID(o.ID) || o.OwnSeed {
-		return // ett frö som spelledaren valde räknas inte (docs/missbruk.md, steg 5)
+		return // ett valt frö räknas inte (docs/missbruk.md, steg 5)
 	}
 	a.mu.Lock()
 	defer a.mu.Unlock()
@@ -135,12 +134,9 @@ func better(a, b annalEntry) int {
 	return a.Time.Compare(b.Time)
 }
 
-// ranked ger svårighetens vandrare i ordning, alla och den här veckan.
-func (a *annals) ranked(diff string, since time.Time) (ever, week []annalEntry) {
+// ranked ger vandrarna i ordning, alla och den här veckan.
+func (a *annals) ranked(since time.Time) (ever, week []annalEntry) {
 	for _, e := range a.entries {
-		if e.Difficulty != diff {
-			continue
-		}
 		ever = append(ever, e)
 		if !e.Time.Before(since) {
 			week = append(week, e)
@@ -165,34 +161,29 @@ func (a *annals) daily(day string) []annalEntry {
 
 // lists ger listorna på språket lang, dagens torn och platserna för
 // vandringen id.
-func (a *annals) lists(now time.Time, lang, id string) ([]annalList, annalDaily, []annalMine) {
+func (a *annals) lists(now time.Time, lang, id string) (annalList, annalDaily, []annalMine) {
 	d := a.data[lang]
 	if d == nil {
 		d = a.data[langSv]
 	}
 	day := dayOf(now)
 	if d == nil {
-		return []annalList{}, annalDaily{Day: day, Rows: []annalRow{}}, nil
+		return annalList{Week: []annalRow{}, Ever: []annalRow{}}, annalDaily{Day: day, Rows: []annalRow{}}, nil
 	}
 	since := weekStart(now)
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	today := a.daily(day)
 	dl := annalDaily{Day: day, Rows: a.rows(d, today), Count: len(today)}
-	out := []annalList{}
+	ever, week := a.ranked(since)
+	out := annalList{Week: a.rows(d, week), Ever: a.rows(d, ever), Count: len(ever)}
 	var mine []annalMine
-	for _, s := range d.difficulties() {
-		ever, week := a.ranked(s.ID, since)
-		l := annalList{ID: s.ID, Name: s.Namn, Week: a.rows(d, week), Ever: a.rows(d, ever), Count: len(ever)}
-		out = append(out, l)
-		if id == "" {
-			continue
-		}
+	if id != "" {
 		for _, e := range ever {
 			if e.ID != id {
 				continue
 			}
-			m := annalMine{Name: e.Name, Difficulty: s.ID, DiffName: s.Namn}
+			m := annalMine{Name: e.Name}
 			m.Ever = 1 + slices.IndexFunc(ever, func(x annalEntry) bool { return x.ID == id && x.Name == e.Name })
 			m.Week = 1 + slices.IndexFunc(week, func(x annalEntry) bool { return x.ID == id && x.Name == e.Name })
 			m.Daily = 1 + slices.IndexFunc(today, func(x annalEntry) bool { return x.ID == id && x.Name == e.Name })
@@ -210,6 +201,11 @@ func (a *annals) rows(d *Data, list []annalEntry) []annalRow {
 		if c := d.class(e.Class); c != nil {
 			r.ClassName = c.Namn
 		}
+		if e.Difficulty != "" && e.Difficulty != walkinDifficulty {
+			if s := d.difficulty(e.Difficulty); s != nil {
+				r.DiffName = s.Namn
+			}
+		}
 		out = append(out, r)
 	}
 	return out
@@ -225,11 +221,9 @@ func (a *annals) kept() map[string]bool {
 	}
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	for _, s := range d.difficulties() {
-		ever, _ := a.ranked(s.ID, time.Time{})
-		for _, e := range ever[:min(annalTop, len(ever))] {
-			keep[e.ID] = true
-		}
+	ever, _ := a.ranked(time.Time{})
+	for _, e := range ever[:min(annalTop, len(ever))] {
+		keep[e.ID] = true
 	}
 	// Dagens torn i dag, så att reprisen finns kvar när listan visas.
 	today := a.daily(dayOf(time.Now()))
@@ -254,8 +248,8 @@ func (v *vaktare) annalsReply(w http.ResponseWriter, r *http.Request) {
 	if !validReplayID(id) {
 		id = ""
 	}
-	lists, daily, mine := v.annals.lists(time.Now(), lang, id)
-	reply := map[string]any{"svarigheter": lists, "veckan": weekStart(time.Now())}
+	list, daily, mine := v.annals.lists(time.Now(), lang, id)
+	reply := map[string]any{"lista": list, "veckan": weekStart(time.Now())}
 	if dailyOpen {
 		reply["dagens"] = daily
 	}

@@ -111,7 +111,7 @@ func waitFor(t *testing.T, what string, cond func() bool) {
 }
 
 func TestVaktareTower(t *testing.T) {
-	v, srv := testVaktare(t, vaktareConfig{Link: "https://example.org/ormtornet/"})
+	v, srv := testVaktare(t, vaktareConfig{})
 
 	code, m := do(t, srv, vReq{path: "/ormtornet/halsa", origin: "-"})
 	if code != 200 || m["ok"] != true || m["torn"] != 0.0 || m["plats"] != 20.0 || m["version"] != version {
@@ -604,7 +604,7 @@ func TestVaktarePickName(t *testing.T) {
 // Kliv in ger ett kliv in-torn på sidans språk: samma torn så länge det
 // är i lobbyn med plats, annars ett nytt, inom gränserna.
 func TestVaktareWalkin(t *testing.T) {
-	v, srv := testVaktare(t, vaktareConfig{MaxWalkin: 1, WalkinPerMin: 3})
+	v, srv := testVaktare(t, vaktareConfig{MaxTowers: 1, WalkinPerMin: 3})
 	c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`})
 	if c != 200 || m["kod"] == nil || m["nyckel"] == nil {
 		t.Fatalf("kliv in: %d %v", c, m)
@@ -627,16 +627,38 @@ func TestVaktareWalkin(t *testing.T) {
 	if c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`}); c != 200 || m["kod"] != code {
 		t.Errorf("andra kliv in: %d %v", c, m)
 	}
-	// Ett annat språk behöver ett nytt torn, men bara ett kliv in-torn får finnas.
+	// Ett annat språk behöver ett nytt torn, men bara ett torn får finnas.
 	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"en"}`}); c != 503 {
 		t.Errorf("över gränsen: %d", c)
 	}
 	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`}); c != 429 {
 		t.Errorf("för många från samma adress: %d", c)
 	}
-	// Kliv in-tornet står i salen, märkt som kliv in.
-	if l := fmt.Sprint(do2(t, srv, "/ormtornet/torn")); !strings.Contains(l, code) || !strings.Contains(l, "kliv_in:true") {
+	// Kliv in-tornet står i salen som alla andra torn.
+	if l := fmt.Sprint(do2(t, srv, "/ormtornet/torn")); !strings.Contains(l, code) || strings.Contains(l, "kliv_in") {
 		t.Errorf("salen: %s", l)
+	}
+}
+
+// Flera som klivit in samtidigt hamnar i samma torn, inte i var sitt.
+func TestVaktareWalkinTogether(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{WalkinPerMin: 10})
+	codes := make(chan any, 3)
+	for range 3 {
+		go func() {
+			_, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`})
+			codes <- m["kod"]
+		}()
+	}
+	a, b, c := <-codes, <-codes, <-codes
+	if a == nil || a != b || b != c {
+		t.Fatalf("koderna: %v %v %v", a, b, c)
+	}
+	v.mu.Lock()
+	n := len(v.towers)
+	v.mu.Unlock()
+	if n != 1 {
+		t.Fatalf("%d torn", n)
 	}
 }
 
@@ -687,7 +709,7 @@ func playToEnd(t *testing.T, v *vaktare, srv *httptest.Server, code, key string)
 func TestVaktareDailyWalkin(t *testing.T) {
 	defer func(o bool) { dailyOpen = o }(dailyOpen)
 	dailyOpen = true
-	v, srv := testVaktare(t, vaktareConfig{MaxWalkin: 3, WalkinPerMin: 10})
+	v, srv := testVaktare(t, vaktareConfig{WalkinPerMin: 10})
 	_, plain := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`})
 	c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv","dagens":true}`})
 	if c != 200 || m["kod"] == plain["kod"] {

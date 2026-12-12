@@ -228,7 +228,7 @@ window.Bok = (() => {
       });
   }
 
-  // ritaAnnaler ritar annalerna: en lista per svårighet, den här veckan
+  // ritaAnnaler ritar annalerna: listan den här veckan
   // eller någonsin, eller listan för dagens torn i dag, med länken till
   // reprisen.
   function ritaAnnaler(sida) {
@@ -258,12 +258,12 @@ window.Bok = (() => {
     const listor =
       annalVy === "dagens"
         ? [{ namn: t("bok_annaler_dagens_rubrik"), rader: (annaler.dagens && annaler.dagens.rader) || [] }]
-        : (annaler.svarigheter || []).map((l) => ({ namn: l.namn, rader: l[annalVy] || [] }));
+        : [{ namn: "", rader: (annaler.lista && annaler.lista[annalVy]) || [] }];
     if (annalVy === "dagens") sida.appendChild(el("p", "bok-inledning", t("bok_annaler_dagens_text")));
     for (const l of listor) {
       const rader = l.rader;
       const avsnitt = el("section", "bok-avsnitt bok-annal");
-      avsnitt.appendChild(el("h3", "", l.namn));
+      if (l.namn) avsnitt.appendChild(el("h3", "", l.namn));
       if (!rader.length) {
         avsnitt.appendChild(el("p", "bok-tom", t("bok_annaler_tom")));
         sida.appendChild(avsnitt);
@@ -277,7 +277,11 @@ window.Bok = (() => {
         if (arMin(r.id, r.namn)) namn.appendChild(el("span", "du", " " + t("bok_annaler_du")));
         li.append(namn, el("span", "guld", t("repris_guld", { guld: r.guld })));
         const nar = annalVy === "dagens" ? "" : datum(r.tid);
-        const om = [r.klass_namn, r.titel, r.invigd ? t("bok_annaler_invigd") : "", r.torn, nar].filter(Boolean).join(" · ");
+        // En gammal vandring på en annan svårighet än tornens, som alla har
+        // samma sedan 2026-12-13, är märkt med svårigheten.
+        const om = [r.klass_namn, r.titel, r.invigd ? t("bok_annaler_invigd") : "", r.torn, r.svarighet_namn, nar]
+          .filter(Boolean)
+          .join(" · ");
         const rad = el("span", "om", om);
         const a = el("a", "", t("bok_annaler_repris"));
         a.href = "repris.html#id=" + encodeURIComponent(r.id) + (r.sprak === "en" ? "&sprak=en" : "");

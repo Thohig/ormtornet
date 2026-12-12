@@ -2,8 +2,9 @@ package main
 
 // Kliv in (docs/niva4.md, Kliv in): den som bara vill vandra får en plats i
 // ett kliv in-torn i lobbyn, det som har väntat längst, eller i ett nytt.
-// Kliv in-tornen har ingen spelledare: värdnyckeln är slumpad och ingen
-// känner den. Tornet själv startar och fylls upp med AI (klivin.go).
+// Tornet själv startar och fylls upp med AI (klivin.go). Kommer flera
+// samtidigt väntar de på tornet som håller på att starta, i stället för
+// att få var sitt.
 
 import (
 	"encoding/json"
@@ -51,26 +52,41 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	if body.Daily && dailyOpen {
 		day = dayOf(time.Now())
 	}
-	if t := v.pickWalkin(lang, day); t != nil {
-		reply := v.towerReply(t)
-		v.mu.Unlock()
-		v.poke()
-		writeJSON(w, http.StatusOK, reply)
-		return
-	}
-	walkins := v.walkStart
-	for _, t := range v.towers {
-		if t.walkin && !t.stopping {
-			walkins++
+	key := lang + day
+	for {
+		if t := v.pickWalkin(lang, day); t != nil {
+			reply := v.towerReply(t)
+			v.mu.Unlock()
+			v.poke()
+			writeJSON(w, http.StatusOK, reply)
+			return
 		}
+		wait := v.walkOpen[key]
+		if wait == nil {
+			break
+		}
+		v.mu.Unlock()
+		select {
+		case <-wait:
+		case <-r.Context().Done():
+			return
+		}
+		v.mu.Lock()
 	}
-	if v.closed || v.reloading || walkins >= v.cfg.MaxWalkin || len(v.towers)+v.starting >= v.cfg.MaxTowers {
+	if v.closed || v.reloading || len(v.towers)+v.starting >= v.cfg.MaxTowers {
 		v.mu.Unlock()
 		vError(w, http.StatusServiceUnavailable, errFull)
 		return
 	}
 	v.starting++
-	v.walkStart++
+	opened := make(chan struct{})
+	v.walkOpen[key] = opened
+	defer func() {
+		v.mu.Lock()
+		delete(v.walkOpen, key)
+		v.mu.Unlock()
+		close(opened)
+	}()
 	nameNo := v.pickName()
 	code := randomKey()
 	for v.towers[code] != nil {
@@ -88,7 +104,6 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 
 	v.mu.Lock()
 	v.starting--
-	v.walkStart--
 	delete(v.naming, nameNo)
 	if err == nil {
 		v.towers[t.code] = t

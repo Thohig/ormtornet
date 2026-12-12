@@ -60,9 +60,6 @@ func later(a, b time.Time) time.Time {
 func (g *Game) setPhase(phase string) {
 	g.phase = phase
 	g.phaseSince = time.Now()
-	if phase == phasePlay {
-		g.banned = nil // de utkastade får komma tillbaka i slutet (utkastning.go)
-	}
 }
 
 // watchStill räknar rösterna igen när nästa människa som inte är redo blir

@@ -1,4 +1,4 @@
-// Sidornas texter. De står i data/spelarsidan.json och data/vardsidan.json
+// Sidornas texter. De står i data/spelarsidan.json
 // och kommer på tornets språk från /texter/, som skript innan sidans eget
 // skript (window.UI). Byts språket hämtar sidan nya texter med
 // refreshTexts och ritar om det som syns.

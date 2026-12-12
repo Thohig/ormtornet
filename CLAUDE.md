@@ -1,9 +1,9 @@
 # Ormtornet
 
-En dungeon crawler för 2–8 spelare i webbläsaren, främst från en länk på
-GitHub Pages (<https://thohig.github.io/ormtornet/>), eller nedladdad på
-en Mac i ett lokalt nätverk när länken inte räcker.
-README beskriver spelet, flaggorna och filerna.
+En dungeon crawler för 1–8 spelare i webbläsaren, från en länk på GitHub
+Pages (<https://thohig.github.io/ormtornet/>). Tornen finns bara i molnet;
+`go run .` kör tornväktaren med sidorna på den egna datorn, för att
+utveckla (`dev.go`). README beskriver spelet, flaggorna och filerna.
 
 ## Arbetssätt
 
@@ -24,26 +24,15 @@ README beskriver spelet, flaggorna och filerna.
 
 Så här skiljer vi på sakerna när användaren ger instruktioner:
 
-- **spelledaren**: personen eller rollen som leder tornet.
-- **spelledaren** kan också spela själv, från tornets dator eller en
-  annan. Spelledarläget, spelledarbordet, översikten och ingreppen togs
-  bort 2026-11-22.
-- **värdsidan**: sidan på `/spelledare` på tornets dator (`host.go`,
-  `web/spelledare.html`). Överst står **raden** med fasen och knappen
-  som behövs just nu. Avsnitten heter Bjud in, Vid porten, Inför nästa
-  vandring, Fröet, Kommer någon inte in?, Läs om innehållet och Stäng tornet, och
-  står alltid i den ordningen. På en bred skärm står de i två kolumner,
-  Bjud in och Vid porten till vänster och resten till höger. Under Bjud
-  in står adressen (på Pages länken) inte utskriven; knapparna kopierar
-  den, och Visa adressen visar den. Ändras AI-spelarna, svårigheten
-  eller fröet i slutet stängs slutskärmen och alla kommer till lobbyn med
-  ett nytt torn (`towerChanged` i `seed.go`). **Gå in själv** byter till spelarsidan
-  i samma flik och heter Till spelet när spelledaren har en vandrare under
-  vandringen. På Pages kommer den från salen, har länken och säger att
-  tornet ligger på servern. QR-koden togs bort 2026-11-22.
+- **spelledaren** och **värdsidan** togs bort 2026-12-13
+  (docs/utan-spelledare.md): ingen leder tornet, alla torn har samma
+  inställningar (Normal, AI-spelare upp till fyra vandrare, `klivin.go`),
+  den som startar ett torn går in i det och spelar, och salen är den enda
+  vyn. Spelarna ser inte ordet spelledare.
 - **länken**: adressen med kod och nyckel
-  (`#torn=<kod>&nyckel=<nyckel>&moln=1`) som spelarna öppnar för att
-  ansluta till ett torn i molnet (`web/natet.js`). Skalet, tornet i
+  (`#torn=<kod>&nyckel=<nyckel>&moln=1`) som salen öppnar för att ansluta
+  till ett torn i molnet (`web/natet.js`). Ingen bjuder in med den sedan
+  2026-12-13; alla kommer in via salen. Skalet, tornet i
   spelledarens flik med WebAssembly och WebRTC, togs bort 2026-12-12.
 - **salen**: skärmen på spelarsidan efter introt på GitHub Pages, med
   alla torn i molnet, deras namn (`tornnamn` i `data/namn.json`) och läge,
@@ -61,11 +50,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 - **spelskärmen**: vyn spelet på spelarsidan. Delarna heter:
   - **översta raden**: solmätaren, **prickarna** (vandrarna i sin färg,
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
-    slutet), tiden, knappen Redo (Nytt torn i slutet) och, för
-    spelledaren, **märket**: ordet spelledare, som i lobbyn och slutet är
-    knappen Värdsidan och under vandringen öppnar värdsidan i en ny flik
-    (bara ordet på Pages) (`renderHost` i `web/app.js`, `vard` i
-    tillståndet för den som är ansluten från tornets dator),
+    slutet), tiden och knappen Redo (En vandring till i slutet),
   - **tecknen**: statusen uppe till höger på kartan (klass, liv, skatt,
     drycker, tillstånd, ormens blick ⊙ och skottpengen ¤) och föremålen
     under dem, med förklaringar,
@@ -108,27 +93,26 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     första rundan (`hearFight` i `sounds.go`).
     Teckenförklaringen togs bort 2026-11-22.
 - **namnen**: rum, fällor och varelser har inga namn för spelarna, bara
-  beskrivningar. `namn` i `data/` syns bara på värdsidan; där en text
+  beskrivningar. `namn` i `data/` syns aldrig för spelarna; där en text
   behöver nämna något står den **korta beskrivningen** (`kort`, och
   `kort_bestamd` för varelserna, och `kort_igen` när striden har pågått
   en runda). Ormen, skattkammaren och föremålen har namn.
-- **frånvarande vandrare**: inställningen Frånvarande vandrare säger efter
-  hur många rundor AI:n tar över en vandrare vars människa har lämnat
-  eller står still, alltså inte väljer något drag (`takeover.go`). Ett eget
+- **frånvarande vandrare**: AI:n tar över efter två rundor en vandrare
+  vars människa har lämnat eller står still, alltså inte väljer något drag
+  (`takeover.go`). Ett eget
   drag, eller att komma tillbaka, ger vandraren tillbaka.
 - **tornets dator**: datorn som kör servern.
 - **fröet**: talet som avgör tornet; samma frö och samma drag ger samma
-  vandring (`seed.go`). Avsnittet Fröet på värdsidan visar den här
-  vandringens frö och nästa vandrings, som går att skriva in eller slumpa.
-- **språket**: inställningen Språk på värdsidan (`-sprak`), svenska eller
-  engelska, för hela tornet (`lang.go`). Översättningarna ligger i
+  vandring (`seed.go`). Det går bara att välja med `-fro` för den som
+  provar, och en sådan vandring räknas inte i annalerna.
+- **språket**: tornets språk, svenska eller engelska, från språkvalet när
+  tornet startas (`lang.go`). Översättningarna ligger i
   `data/en/` med bara texter. På Pages har introt och salen **språkvalet**,
   knappen In English / På svenska, som ger språket för Kliv in, Dagens
   torn och ett nytt torn (`PageLang` i `web/app.js`).
-- **sidornas texter**: spelarsidans och värdsidans egna texter i
-  `data/spelarsidan.json` och `data/vardsidan.json`. HTML:en har nycklar
-  (`data-t`), skripten använder `t()` (`web/texter.js`), och Go-koden
-  `HostText`, `hostErr` och `gmNote` med nycklar som börjar med `server_`.
+- **sidornas texter**: spelarsidans egna texter i
+  `data/spelarsidan.json`. HTML:en har nycklar (`data-t`), och skripten
+  använder `t()` (`web/texter.js`).
 - **synligheten**: att vandrarna bara ser varandra när de står i samma rum
   och var och en har sin egen karta med de rum hen själv har gått igenom.
   Det är spelets enda läge; det går inte att välja något annat. Spåren och
@@ -153,7 +137,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   reprisen**, en länk till `repris.html` på Pages som tornväktaren
   lämnar ut i 30 dagar (`vaktare_repris.go`, docs/niva4.md). Hela krönikan och
   tornets dunk togs bort från slutskärmen 2026-11-24.
-  Spelledaren har där också Till värdsidan bredvid Nytt torn.
+  I slutet står En vandring till, en röst som Redo i lobbyn, och Till
+  salen (`toHall` i `web/app.js`).
 - **tangenterna vid dörrarna**: piltangenterna som står vid dörrarna i ens
   rum på kartan snett ovanifrån (`ritaTangenter` i `klient/src/karta.ts`).
 - **minikort**: ett litet spelkort framför en rad i loggen, på
@@ -238,8 +223,6 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   2026-11-24 (docs/individuell-tavling.md). Föreslå inte samarbete utan
   att användaren ber om det.
 
-Spelarna ser ordet "spelledare" i spelets texter, aldrig "värdsidan".
-
 ## Ändringar
 
 [docs/andringar.md](docs/andringar.md) säger vad som är nytt, nyast först.
@@ -251,17 +234,19 @@ Skriv dit när ett steg är klart.
   det som återstår av förslagen och nya idéer. Inget där är bestämt; ta
   fram ett förslag och fråga innan du bygger något därifrån.
 
-- [docs/spelledaren.md](docs/spelledaren.md): värdsidan. Del 1 är byggd;
-  översikten och ingreppen i del 2–3 byggdes och togs bort 2026-11-22.
-  Avsnittet Läget säger vad som är byggt, vad som är på gång och vad som
-  inte är planerat. Fråga vilka delar som ska byggas innan du börjar på
-  något som inte står under På gång.
+- [docs/utan-spelledare.md](docs/utan-spelledare.md): tornen utan
+  spelledare och värdsida, med salen som enda vy, samma inställningar i
+  alla torn, rösterna, slutsidan, det lokala läget bara för utveckling och
+  varje vandrare sitt språk. Besluten står i tabellen Att bestämma, och
+  Stegen säger vad som är byggt.
+- [docs/spelledaren.md](docs/spelledaren.md): värdsidan, som togs bort
+  2026-12-13 (utan-spelledare.md). Står kvar som historik.
 - [docs/github-pages.md](docs/github-pages.md): att spela från en länk på
   GitHub Pages. Sidorna publiceras vid varje push till `main`. Tornet i
   spelledarens webbläsare med WebRTC byggdes 2026-11-21 och togs bort
   2026-12-12; nu ligger tornen på servern (server.md, salen.md).
 - [docs/server.md](docs/server.md): tornet i molnet (nivå 3), där en
-  tornväktare på servern startar ett torn per spelledare och spelarna
+  tornväktare på servern startar tornen och spelarna
   ansluter med WebSocket. Besluten är tagna (avsnittet Beslut), och
   avsnittet Steg säger vad som är byggt. Fråga inte om besluten igen;
   stanna efter varje steg. Filerna för servern ligger i `deploy/`, och
@@ -274,8 +259,8 @@ Skriv dit när ett steg är klart.
 - [docs/foremal-och-hemligheten.md](docs/foremal-och-hemligheten.md):
   föremålen och viskningen till tornet. Allt är byggt; avsnittet Inte
   byggt säger vad som återstår.
-- [docs/engelska.md](docs/engelska.md): engelska som språk, valt på
-  värdsidan. Allt är byggt. Nya texter ska in på båda språken (`data/` och
+- [docs/engelska.md](docs/engelska.md): engelska som språk. Allt är
+  byggt. Nya texter ska in på båda språken (`data/` och
   `data/en/`); ett test kräver att allt är översatt.
 - [docs/avslojandet.md](docs/avslojandet.md): invigningen med ormens namn,
   byte vid dödande, tornets nåd (borttagen 2026-11-23), varslen och tornet som förändras. Allt är
@@ -359,11 +344,10 @@ Skriv dit när ett steg är klart.
   är byggt; detaljerna står i kronikans-stycken.md och
   farre-kommandon.md.
 - [docs/vardsida-tva-kolumner.md](docs/vardsida-tva-kolumner.md):
-  värdsidan i två kolumner på en bred skärm. Allt är byggt.
-- [docs/frot-och-bredden.md](docs/frot-och-bredden.md): avsnittet Fröet
-  på värdsidan, spelskärmen över hela bredden med loggen på kartan och
-  lådan med hela loggen, och märket som öppnar värdsidan i en ny flik.
-  Allt är byggt.
+  värdsidan i två kolumner, borttagen med värdsidan 2026-12-13.
+- [docs/frot-och-bredden.md](docs/frot-och-bredden.md): spelskärmen över
+  hela bredden med loggen på kartan och lådan med hela loggen. Avsnittet
+  Fröet och märket försvann med värdsidan 2026-12-13.
 - [docs/spelkort.md](docs/spelkort.md): spelkort för alla situationer,
   med spelkortet som ersätter rundans kort och ormkortet, och efteråt
   vandringens största stunder, klasskorten och minikorten, och raden med

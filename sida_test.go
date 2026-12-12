@@ -36,7 +36,7 @@ func TestWriteSiteVersions(t *testing.T) {
 	if b, err := os.ReadFile(filepath.Join(dir, "texter", "spelarsidan.en.js")); err != nil || !strings.Contains(string(b), `"sprak":"en"`) {
 		t.Errorf("texter/spelarsidan.en.js: %v %.80s", err, b)
 	}
-	for _, page := range []string{"index.html", "spelledare.html", "repris.html"} {
+	for _, page := range []string{"index.html", "repris.html"} {
 		b, err := os.ReadFile(filepath.Join(dir, page))
 		if err != nil {
 			t.Fatal(err)

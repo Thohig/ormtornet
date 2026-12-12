@@ -32,7 +32,7 @@ function saveName(name) {
 let joined = false;
 let mapReady = false;
 let mapSize = 0; // tornets storlek när kartan ritades upp
-let towerClosed = false; // spelledaren har stängt tornet
+let towerClosed = false; // tornet har stängt
 
 function show(id) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
@@ -508,12 +508,6 @@ function handle(msg) {
     case "ping":
       MapView.ping(msg.x, msg.y, msg.slot);
       break;
-    case "utkastad":
-      // Spelledaren har kastat ut den här vandraren (utkastning.go): som
-      // ett fel före anslutningen, utan att sidan ansluter igen.
-      joined = false;
-      towerClosed = true;
-    // fall through
     case "error":
       if (!joined) {
         $("nameerr").textContent = msg.text;
@@ -528,8 +522,8 @@ function handle(msg) {
   }
 }
 
-// Byte av språk: spelledaren har valt ett annat språk, och servern säger
-// det i läget och i svaret från /intro. Sidan hämtar de nya texterna och
+// Byte av språk: servern säger tornets språk i läget och i svaret från
+// /intro. Sidan hämtar de nya texterna och
 // ritar om det den själv har skrivit, utan att laddas om.
 async function changeLanguage(lang, againIntro) {
   if (!(await refreshTexts("spelarsidan", lang))) return;
@@ -770,7 +764,6 @@ function renderChron() {
   next.hidden = !end;
   next.textContent = me && me.ready ? t("nu_vantar") : t("knapp_nytt_torn");
   next.disabled = !!(me && me.ready);
-  $("chronHost").hidden = !end || !state.vard;
   // Till salen: ut ur tornet, för att välja ett annat eller sluta
   // (docs/utan-spelledare.md). Bara i molnet, där salen finns.
   $("chronHall").hidden = !end || !(window.Natet && window.Natet.moln);
@@ -1006,7 +999,6 @@ $("chronRestBtn").addEventListener("click", () => {
   if (chronRestOpen) $("chronRest").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 $("chronNext").addEventListener("click", () => send({ t: "ready" }));
-$("chronHost").addEventListener("click", goHost);
 $("chronReplay").addEventListener("click", () => Repris.open(state && state.repris));
 $("chronHall").addEventListener("click", toHall);
 $("chronShare").addEventListener("click", () => shareReplay(state && state.repris_id));
@@ -1054,7 +1046,6 @@ function annalLine(id) {
     annalVy = ever ? "nagonsin" : "vecka";
     el.textContent = t(ever ? "kronika_annal_nagonsin" : "kronika_annal_vecka", {
       plats: ever ? mine.nagonsin : mine.vecka,
-      svarighet: mine.svarighet_namn,
     });
     el.hidden = !(ever || mine.vecka > 0);
   };
@@ -1984,27 +1975,7 @@ function renderTop() {
   else if (state.sun <= state.sunMax / 4) m.classList.add("low");
   el.appendChild(m);
   renderCrew();
-  renderHost();
   updateTimer();
-}
-
-// renderHost visar för spelledaren, den som spelar från tornets dator, att
-// hen är det. I lobbyn och slutet är det en knapp till värdsidan i samma
-// flik. Under vandringen öppnar ordet värdsidan i en ny flik, så att
-// spelarsidan är kvar och vandraren inte blir frånvarande.
-function renderHost() {
-  const el = $("vard");
-  el.hidden = !state.vard;
-  el.textContent = "";
-  if (!state.vard) return;
-  const between = state.phase === "lobby" || state.phase === "slut";
-  const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = t(between ? "knapp_vardsidan" : "topp_spelledare");
-  b.title = t(between ? "knapp_vardsidan_tips" : "knapp_vardsidan_ny_flik");
-  b.setAttribute("aria-label", between ? b.textContent : b.title);
-  b.addEventListener("click", between ? goHost : () => window.open(hostPage(), "ormtornet-vardsidan"));
-  el.appendChild(b);
 }
 
 // toHall lämnar tornet och går till salen, förbi introts storm. Den som
@@ -2015,17 +1986,6 @@ function toHall() {
     sessionStorage.setItem("ormtornet-intro", "1");
   } catch {}
   location.href = location.pathname + location.search;
-}
-
-// goHost går till värdsidan i samma flik. Vandraren står kvar i lobbyn en
-// stund och tas tillbaka med Till spelet.
-function goHost() {
-  location.href = hostPage();
-}
-
-// hostPage är adressen till värdsidan, med länken till tornet i molnet.
-function hostPage() {
-  return window.Natet && window.Natet.href ? window.Natet.href("spelledare.html") : "spelledare.html";
 }
 
 // Vandrarna som prickar i sin färg i översta raden. Under vandringen är
@@ -2258,10 +2218,6 @@ const Intro = (() => {
   let seen = false; // har sett hela övergången förut i den här fliken
   try { seen = sessionStorage.getItem("ormtornet-intro") === "1"; } catch {}
   let rumors = [];
-  // På tornets egen dator leder introt till värdsidan, utom när man har
-  // valt att spela själv (adressen slutar med ?spela).
-  let toHostPage = false;
-  const wantsToPlay = new URLSearchParams(location.search).has("spela");
   let next = 0;
   let entering = false;
   let done = false;
@@ -2271,8 +2227,7 @@ const Intro = (() => {
   let flashTimer = null;
   let readyTimer = null;
   // Introt på Pages utan länk leder till salen (docs/salen.md). cloud
-  // säger vad molnet kan: "fragar", "ja", "tillbaka" (spelledaren har ett
-  // torn där) eller "nej", och cloudWhy varför inte. När molnet inte svarar
+  // säger vad molnet kan: "fragar", "ja" eller "nej", och cloudWhy varför inte. När molnet inte svarar
   // blir knappen Försök igen.
   let choosing = false;
   let cloud = "fragar";
@@ -2496,11 +2451,10 @@ const Intro = (() => {
     })
     .then((info) => {
       if (!choosing && info.sprak && info.sprak !== UI.sprak) changeLanguage(info.sprak, false);
-      toHostPage = info.vard && !wantsToPlay;
-      // Spelledaren som kommer från värdsidan har redan sett introt.
-      // Ljudet startar då vid första tryck eller klick, eftersom
+      // Den som kommer tillbaka till salen från ett torn har redan sett
+      // introt. Ljudet startar då vid första tryck eller klick, eftersom
       // webbläsaren bara släpper fram ljud efter något man själv gör.
-      if ((info.vard && wantsToPlay) || info.tillSalen) {
+      if (info.tillSalen) {
         wakeSoundOnTouch();
         finish();
         return;
@@ -2510,7 +2464,7 @@ const Intro = (() => {
       rumors = (info.rykten || []).slice().sort(() => Math.random() - 0.5);
       showRumor();
       setInterval(showRumor, 7500);
-      if (seen || toHostPage) showEnter(false);
+      if (seen) showEnter(false);
       else readyTimer = setTimeout(() => showEnter(true), (info.vanta || 5) * 1000);
     })
     .catch(() => showEnter(false));
@@ -2533,10 +2487,6 @@ const Intro = (() => {
     if (choosing) {
       // Till salen med alla torn (web/salen.js).
       Salen.open();
-      return;
-    }
-    if (toHostPage) {
-      location.href = hostPage();
       return;
     }
     // Tornet ger namnet. Sidan skickar det namn tornet gav förra gången,

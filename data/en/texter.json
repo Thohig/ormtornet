@@ -1372,9 +1372,6 @@
     "kronika_dod_tornet": [
       "{namn} died. No one quite knows of what."
     ],
-    "torn_andrat": [
-      "The game master has changed the tower. The wandering that was is over."
-    ],
     "nytt_torn": [
       "A new tower rises out of the mist. Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, or ten seconds after more than half are, and enough have come (at least {min})."
     ],
@@ -1383,12 +1380,6 @@
     ],
     "spela_igen": [
       "Press Enter for one more wandering (on a touch screen: One more wandering), or go to the hall."
-    ],
-    "utkastad": [
-      "The game master has thrown you out of the tower. You can come back once the next wandering has begun."
-    ],
-    "utkastad_andra": [
-      "The game master threw {namn} out."
     ],
     "spel_pagar": [
       "The wandering has already begun. Wait until the sun has gone down."

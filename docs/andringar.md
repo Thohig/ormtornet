@@ -6,6 +6,18 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### Tornet utan spelledare, steg 4 och 5: städningen och det lokala läget
+
+- Värdsidan och spelledaren är borta, och med dem utkastningen, Läs om
+  innehållet, fröet att skriva in och inställningarna.
+- Tornets annaler är en lista. En gammal vandring på en annan svårighet
+  än Normal står kvar, märkt med svårigheten.
+- Salen visar inte längre svårigheten, som är densamma i alla torn.
+- Kommer flera med Kliv in samtidigt hamnar de i samma torn.
+- Det går inte längre att köra tornet på ett lokalt nätverk eller som
+  Ormtornet.app. `go run .` och `./starta.sh` kör tornväktaren med
+  sidorna på den egna datorn, för den som utvecklar.
+
 ### Tornet utan spelledare, steg 2: slutsidan
 
 - Nytt torn heter **En vandring till**. Det är fortfarande en röst, och

@@ -1,11 +1,10 @@
 # Ormtornet
 
-En dungeon crawler för 2–8 spelare i webbläsaren. Spelledaren öppnar
-<https://thohig.github.io/ormtornet/> och skickar länken till de andra.
-Inget behöver installeras, och alla kan sitta på olika nät (se Starta).
-Mitt i ett torn på 9x9 rum (11x11 för fem eller sex, 13x13 för sju eller
-åtta) sägs en jättelik orm sova kring en skatt.
-Ta så mycket du vågar och kom ut innan solen går ner.
+En dungeon crawler för 1–8 spelare i webbläsaren, från
+<https://thohig.github.io/ormtornet/>. Inget behöver installeras, och alla
+kan sitta på olika nät (se Starta). Mitt i ett torn på 9x9 rum (11x11 för
+fem eller sex, 13x13 för sju eller åtta) sägs en jättelik orm sova kring
+en skatt. Ta så mycket du vågar och kom ut innan solen går ner.
 
 Tornet kan spelas på svenska eller engelska (The Serpent Tower); se Språk.
 
@@ -20,139 +19,61 @@ något eller vara på samma wifi.
    Safari eller Firefox, på en dator, telefon eller surfplatta.
 2. Introt leder till **salen**, med alla torn som står öppna just nu, deras
    namn och läge. Där kliver man in i ett torn som väntar, startar ett
-   nytt eller trycker **Kliv in** för att hamna i ett torn utan
-   spelledare. (Dagens torn är parkerat, se nedan.) Knappen In
-   English uppe till höger byter till engelska.
-3. Den som startar ett nytt torn blir dess spelledare och kommer till
-   värdsidan. Där kopierar knapparna under Bjud in en inbjudan med länken,
-   att skicka till spelarna. Spelledaren spelar med genom "Gå in själv".
+   nytt eller trycker **Kliv in** för att hamna i ett torn som Kliv in har
+   öppnat. (Dagens torn är parkerat, se nedan.) Knappen In English uppe
+   till höger byter till engelska.
+3. Den som startar ett nytt torn går in i det och spelar. Vänner som ska
+   spela tillsammans går in i samma torn från salen, där det står med sitt
+   namn.
 
-Tornen ligger på en server, tornväktaren ([docs/server.md](docs/server.md),
-[docs/salen.md](docs/salen.md)). Spelledaren kan stänga fliken eller datorn
-och spela vidare från telefonen; vandringen fortsätter. Ett torn stänger av
-sig självt när ingen har varit där på tio minuter.
+Det finns ingen spelledare och inga inställningar sedan 2026-12-13
+([docs/utan-spelledare.md](docs/utan-spelledare.md)). Tornen ligger på en
+server, tornväktaren ([docs/server.md](docs/server.md),
+[docs/salen.md](docs/salen.md)). Ett torn stänger av sig självt när ingen
+har varit där på tio minuter.
 
-- Den som tappar anslutningen öppnar länken igen i samma webbläsare och får
-  tillbaka sin vandrare.
-- Inställningarna sparas i spelledarens webbläsare och följer med till
-  nästa torn. Läs om innehållet läser bara det innehåll som följde med
-  bygget; ändringar i `data/` kommer ut när de pushas till `main`.
-- Svarar servern inte säger introt det, och knappen blir Försök igen. Då
-  går tornet att ladda ner och köra på en Mac i ett lokalt nätverk (se
-  Ladda ner och kör tornet själv).
+- Den som tappar anslutningen går in i samma torn igen i samma webbläsare
+  och får tillbaka sin vandrare.
+- Svarar servern inte säger introt det, och knappen blir Försök igen.
 
 Tornet kunde förut köras i spelledarens flik, med WebRTC till spelarna.
 Det togs bort 2026-12-12. En gammal länk till ett torn i en flik leder
 till introt, som säger att sådana torn inte finns längre.
 
-### Värdsidan
+### Tornen
 
-Värdsidan är det spelledaren ser efter att ha startat ett torn i salen. Där står
-länken spelarna ska öppna, med knappar som kopierar en färdig inbjudan att
-skicka i en gruppchatt. Sidan visar också vilka som har anslutit och är redo,
-och vad man kan göra om någon inte kommer in.
+Alla torn är likadana: svårigheten Normal, och AI-spelare som fyller upp
+till fyra vandrare. När en människa kommer in i lobbyn kliver en
+AI-spelare åt sidan. Fler än fyra människor kan vandra tillsammans, upp
+till åtta.
 
-Överst står en rad som följer med när sidan rullar: lobbyn, klassvalet,
-rundan och solen, eller att vandringen är slut, hur många människor och
-AI-spelare som är här och vilka som är borta. Där ligger också knappen som
-behövs just nu: Starta nu före vandringen.
-
-Avsnitten står alltid i samma ordning: Bjud in, Vid porten, Inför
-nästa vandring och Fröet. På en skärm som är minst 1100 punkter bred står de i två
-kolumner under raden: Bjud in och Vid porten till vänster, Inför nästa
-vandring och resten till höger, med förklaringen under varje val. På en
-smalare skärm är sidan en kolumn. Under Bjud in står inte adressen (eller
-länken) utskriven: knapparna kopierar inbjudan och adressen, och Visa
-adressen visar den vid behov. Går det inte att kopiera visas den av sig
-själv. Under och efter vandringen krymper Bjud in till knapparna för
-adressen, så att resten kommer upp. Ett torn i molnet står alltid i
-**salen**, sidan som introt leder till på GitHub Pages, med sitt namn
-och sitt läge; det finns inga privata torn (docs/salen.md).
-Längst ner ligger Kommer någon inte in? och Läs om
-innehållet, hopfällda, och en liten knapp som stänger tornet. Har ingen
-människa kommit in en och en halv minut efter att sidan öppnades fälls
-Kommer någon inte in? ut av sig själv.
-
-Under Fröet står den här vandringens frö, under vandringen och i slutet,
-med Kopiera och, i slutet, Samma igen, som ger nästa vandring samma frö.
-Fältet Nästa vandring visar alltid fröet nästa vandring får: tornet
-slumpar det i förväg, Slumpa drar ett nytt, och ett eget frö (1–999 999
-999) skrivs in och sparas med Använd eller Enter. Fröet gäller bara nästa
-vandring; vandringen efter får ett nytt. I lobbyn byggs tornet om med
-fröet, så att också portarna blir desamma. Samma frö ger samma torn när
-lika många vandrar, med samma svårighet och samma drag.
-
-Ändrar spelledaren fröet, svårigheten eller antalet AI-spelare i slutet
-stängs slutskärmen för alla: de kommer till lobbyn med ett nytt torn som
-följer det nya, och loggen säger att spelledaren har ändrat tornet
-(`towerChanged` i `seed.go`). Så visar placeringen aldrig en vandring med
-AI-spelare som inte längre finns. Frånvarande vandrare och språket ändrar
-inte tornet. I slutet står en rad om det under Inför nästa vandring och
-Fröet.
-
-Under Inför nästa vandring väljer spelledaren det här. Under formuläret förklarar "Vad inställningarna gör", hopfälld, varje
-inställning med några meningar (`forkl_*` i `vardsidan.json`).
-
-| Inställning | Val | Förval |
-|---|---|---|
-| AI-spelare | 0–7 | 0 |
-| Svårighet | Lätt, Normal, Svår, Mardröm | Normal |
-| Frånvarande vandrare | AI tar över efter 1–3 rundor, eller står still | 2 rundor |
-| Språk | svenska eller English | svenska |
-
-Resten går inte att välja. Tornets storlek följer antalet vandrare: 9 × 9
-rum för upp till fyra, 11 × 11 för fem eller sex och 13 × 13 för sju eller
-åtta. Solen går ner efter 40 rundor i ett torn på 9 × 9, 50 på 11 × 11
-och 60 på 13 × 13, lika många fler som vägen till kammaren är längre, och
-en fjärdedel fler på Lätt.
-Turtiden är 30 sekunder för upp till fyra människor, 35 för fem eller sex
-och 40 för sju eller åtta. AI-spelare räknas inte. Turtiden räknas ut när
-vandringen börjar och ligger fast under den. Tillägget är litet med flit:
-rundan avgörs så fort alla har valt, och ett högre tak låter bara alla
-vänta längre på den som dröjer. Vandrarna väljer alltid klass, de kan
-alltid slåss med varandra utom i portrummen, och vandringen börjar av sig
-själv när minst två är redo, AI-spelare inräknade. Kartan ritas snett
-ovanifrån i 3D; en enhet utan WebGL visar en text i stället för kartan.
-
-Under Vid porten står hur stort tornet blir och hur många rundor solen
-har. AI-spelare kommer och går direkt i lobbyn, och tornet byggs om i
-lobbyn när antalet vandrare ändras. Resten gäller från nästa omgång. Under en pågående vandring
-är inställningarna låsta. Om tornet är fullt när en människa ansluter i
-lobbyn kliver en AI-spelare åt sidan, och kommer tillbaka om platsen blir
-ledig igen. Knappen Starta nu börjar vandringen även om inte alla har
-tryckt Enter. I lobbyn och slutet kan spelledaren kasta ut en vandrare
-med Kasta ut. Hen kommer tillbaka till introt, eller salen på Pages, och
-kommer inte in i tornet igen förrän nästa vandring har börjat.
+Tornets storlek följer antalet vandrare: 9 × 9 rum för upp till fyra,
+11 × 11 för fem eller sex och 13 × 13 för sju eller åtta. Solen går ner
+efter 40 rundor i ett torn på 9 × 9, 50 på 11 × 11 och 60 på 13 × 13, lika
+många fler som vägen till kammaren är längre. Turtiden är 30 sekunder för
+upp till fyra människor, 35 för fem eller sex och 40 för sju eller åtta.
+AI-spelare räknas inte. Turtiden räknas ut när vandringen börjar och
+ligger fast under den. Tillägget är litet med flit: rundan avgörs så fort
+alla har valt, och ett högre tak låter bara alla vänta längre på den som
+dröjer. Vandrarna väljer alltid klass, och de kan alltid slåss med
+varandra utom i portrummen. Kartan ritas snett ovanifrån i 3D; en enhet
+utan WebGL visar en text i stället för kartan.
 
 Om en spelare lämnar mitt i en vandring tar en AI-spelare över vandraren
-efter två rundor (ändras under "Frånvarande vandrare", eller sätts till "står
-still"). Spelledaren kan också trycka "AI tar över" direkt. AI:n fortsätter
-med vandrarens plats, skatt och liv, och de andra ser namnet märkt "(AI)".
-Kommer spelaren tillbaka i samma webbläsare får den genast tillbaka sina
-steg. I resultatet märks den som AI har spelat åt med "~". Den som inte kommer
-tillbaka innan vandringen är slut är inte med i nästa.
+efter två rundor. AI:n fortsätter med vandrarens plats, skatt och liv, och
+de andra ser namnet märkt "(AI)". Kommer spelaren tillbaka i samma
+webbläsare får den genast tillbaka sina steg. I resultatet märks den som
+AI har spelat åt med "~". Den som inte kommer tillbaka innan vandringen är
+slut är inte med i nästa.
 
 Detsamma gäller den som är kvar men står still: låter tiden gå ut utan
-att välja något drag lika många rundor i rad (Vänta är ett drag) tar
-AI:n över, och panelen Nu säger att tornet styr stegen. Nästa drag
-spelaren själv väljer ger tillbaka vandraren direkt.
+att välja något drag två rundor i rad (Vänta är ett drag) tar AI:n över,
+och panelen Nu säger att tornet styr stegen. Nästa drag spelaren själv
+väljer ger tillbaka vandraren direkt.
 
 Är ingen människa ansluten alls, till exempel när nätet försvinner för
 alla, väntar tornet: rundan står pausad tills någon kommer tillbaka, så att
-solen inte hinner gå ner medan AI:n spelar ensam. Raden säger att rundan
-är pausad.
-
-Värdsidan visar inga skatter, positioner eller drag, så spelledaren kan spela med.
-"Gå in själv" byter till spelarsidan i samma flik, utan introt. Där står
-"spelledare" i översta raden, och i lobbyn och slutet en knapp Värdsidan;
-i slutet finns också Till värdsidan bredvid Nytt torn. Under vandringen
-öppnar ett tryck på "spelledare" värdsidan i en ny flik, så att
-spelarsidan är kvar och vandraren inte räknas som frånvarande; Till
-spelet i den fliken går tillbaka till spelets flik. Har spelledaren en
-vandrare under vandringen heter knappen på värdsidan Till spelet. I ett
-nedladdat torn ligger värdsidan
-på `http://localhost:8080/spelledare`, och andra datorer i nätverket
-kommer inte åt den.
+solen inte hinner gå ner medan AI:n spelar ensam.
 
 ## Spela
 
@@ -162,8 +83,8 @@ kommer inte åt den.
    höra stormen: en låg, hotfull ton, vind, regn och åska. Webbläsaren
    tillåter inget ljud innan man har klickat. Efter 5 sekunder tonar
    "Gå in i tornet" fram efter en blixt, och porten börjar glimma. Klicka
-   på den eller tryck Enter. Den som redan har sett introt i fliken, och
-   spelledaren på tornets dator, får knappen direkt. Ryktena står i
+   på den eller tryck Enter. Den som redan har sett introt i fliken får
+   knappen direkt. Ryktena står i
    `data/texter.json` under `rykten`. Väntetiden står under `intro` → `vanta`
    och uppmaningen att klicka under `intro_ljud`.
 2. Tornet ger dig ett namn, till exempel "Dagny Ekfot", och loggen säger
@@ -174,8 +95,9 @@ kommer inte åt den.
    Översta raden visar till exempel "2 av 3 redo · vandringen börjar om
    8 s". AI-spelarna har inga röster, och den som inte har gjort något
    på två minuter räknas inte när majoriteten räknas, men behövs för att
-   vandringen ska börja genast. Samma sak gäller Nytt torn i slutet
-   (docs/salen.md, docs/missbruk.md).
+   vandringen ska börja genast. En människa ensam är en majoritet. Samma
+   sak gäller En vandring till i slutet (docs/salen.md, docs/missbruk.md,
+   docs/utan-spelledare.md).
 
 ### Vad en spelare ser
 
@@ -204,7 +126,7 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      till vänster (se nedan). En prick är fylld när vandraren har valt drag
      (i lobbyn när den är redo), ✕ är död och ◌ ute; håll musen över den,
      eller tryck, för namn, klass och läge. I lobbyn och slutet står namnet
-     bredvid pricken, och knappen Redo (Nytt torn i slutet) står till
+     bredvid pricken, och knappen Redo (En vandring till i slutet) står till
      höger i översta raden. Panelen Nu syns bara när den har något att
      säga. Loggen är grupperad under Före vandringen (lobbyn), Vandringen
      börjar och Runda 1, 2 … Det första rumsblocket säger vid vilken port
@@ -294,20 +216,13 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      tystnar där. Visa kartan går
      till kartan med resultatrutan och loggen, där epilogen också står, och
      Visa krönikan i panelen Nu går tillbaka.
-     Enter eller Nytt torn i översta raden leder tillbaka till lobbyn när alla
-     har tryckt, med ett nytt torn. Därefter kommer ett nytt klassval.
-     Starta nu på
-     värdsidan går från lobbyn till klassvalet, och under klassvalet
-     börjar vandringen direkt.
+     Enter eller En vandring till är en röst: tornet går tillbaka till
+     lobbyn med ett nytt torn när alla vill, eller tio sekunder efter att
+     fler än hälften vill. Därefter kommer ett nytt klassval. Till salen
+     lämnar tornet.
 
 Under spelet kan spelaren också se "tornet är stängt" när tornet stänger och "förbindelsen bröts,
 försöker igen" om förbindelsen bryts.
-
-Värdsidan ser spelaren aldrig. Den som öppnar `/spelledare` från en annan
-dator får bara veta att sidan visas på datorn som kör tornet. Rutan "DU LEDER
-TORNET" visas bara på tornets dator. Där leder introt till värdsidan i
-stället för lobbyn. Den som vill spela där öppnar `/?spela` eller trycker
-"Gå in själv" på värdsidan.
 
 Spelet går i rundor. Alla väljer sitt drag samtidigt, och när alla har valt
 (eller turtiden tar slut) utförs alla drag på en gång. Du kan ändra dig tills
@@ -335,12 +250,12 @@ Kartan snett ovanifrån ritar högst 30 bilder i sekunden på en pekskärm,
 och går den trögt slår den av skuggorna och ritar med lägre upplösning.
 `/?kvalitet=lag` i adressen gör det från början.
 
-En iPhone, iPad eller Android-telefon i samma nätverk kan vara med. Öppna
-samma adress i Safari eller Chrome. På en pekskärm visas knappar i stället
+En iPhone, iPad eller Android-telefon kan vara med. Öppna samma adress i
+Safari eller Chrome. På en pekskärm visas knappar i stället
 för tangenterna, och bara de som gäller just nu: utanför strid pilarna,
 `·` (vänta), Sök och Drick; i strid pilarna (att gå är att fly), Vänta
 (håll garden), Anfall, Sök och Drick; Viska när det går att viska; och i lobbyn och
-slutet bara Redo (som Enter, och Nytt torn när vandringen är slut).
+slutet bara Redo (som Enter, och En vandring till när vandringen är slut).
 Styrningen bakom ? visar på samma sätt bara de tangenter som gäller. På kartan snett ovanifrån går det också att
 trycka på pilarna vid dörrarna (och klicka på dem med musen). På en smal
 skärm står allt i en kolumn: översta raden fast högst upp med tecknen på
@@ -541,7 +456,7 @@ sekunder med elva klasser). Den
 som inte har valt får då ett slumpat ledigt kort. Klassen står i listan
 över vandrare. AI-spelarna väljer efter sin
 personlighet, men först när alla människor har valt, så att människorna
-får de klasser de vill ha. Klassen gäller en vandring: efter Nytt torn väljer alla
+får de klasser de vill ha. Klassen gäller en vandring: efter En vandring till väljer alla
 igen.
 
 | Klass | Kraft / Försvar | Styrka | Svaghet |
@@ -583,15 +498,10 @@ Striden går inte att stänga av.
 
 ### Spela mot datorn
 
-Välj antal AI-spelare på värdsidan, eller med `-ai` i ett nedladdat torn:
-
-```bash
-go run . -ai 3
-```
-
-Datorspelarna står redo vid portarna. Omgången börjar när alla människor har
-tryckt Enter; minst en människa måste vara med. I prickarnas förklaringar
-står de som "(dator)".
+AI-spelare fyller upp varje torn till fyra vandrare, och den som går in
+ensam spelar mot tre. Datorspelarna står redo vid portarna och har inga
+röster; omgången börjar när människorna är redo. I prickarnas
+förklaringar står de som "(dator)".
 
 - De ser bara det en människa skulle se: kända rum, varelser i kända rum och
   sin egen skatt. De ser inte okända rum, ormkorten eller andras skatt.
@@ -947,7 +857,7 @@ gradvis, i fyra nivåer som följer solen:
 
 Från nivå 2 kan en människa viska till tornet med V (eller knappen Viska),
 en gång per nivå. Viskningen skrivs i en egen ruta och syns bara för
-servern och spelledaren. Rätt viskning gör vandraren **invigd**. Tornet
+servern. Rätt viskning gör vandraren **invigd**. Tornet
 svarar bara "Det vet att du vet", och de andra hör att det blev tyst
 någonstans. Rätt viskning innehåller ormens namn.
 Varje vandring lottar ett namn i tre delar ur
@@ -1031,108 +941,69 @@ Tornet förändras:
 
 Avslöjandet går inte att stänga av (sedan 2026-11-23).
 
-## Ladda ner och kör tornet själv
+## Utveckla på den egna datorn
 
-Det vanliga är att spela från länken (se Starta). Att ladda ner spelet och
-köra tornet på en egen dator behövs bara när länken inte räcker:
-
-- servern svarar inte, eller ett nät stoppar den,
-- ni sitter på samma wifi och vill klara er utan internet,
-- du ändrar i `data/` och vill prova direkt, utan att pusha till `main`,
-- du vill använda flaggorna nedan, till exempel `-sol`, `-turtid` eller
-  `-simulera`.
-
-Det kräver en Mac och Go (`brew install go`). Med en Windows-dator spelar
-man från länken. Det är bara den som kör tornet som behöver spelet. De
-andra öppnar en adress i webbläsaren, på vilken dator, telefon eller
-surfplatta som helst, i samma nätverk.
+Tornen finns bara i molnet; det går inte att spela på ett lokalt nätverk
+sedan 2026-12-13 ([docs/utan-spelledare.md](docs/utan-spelledare.md)). För
+att prova en ändring utan att pusha till `main` startar `go run .` (eller
+`./starta.sh`, som också bygger om kartan när `klient/` har ändrats) en
+tornväktare på den egna datorn med sidorna, byggda som för GitHub Pages
+(`dev.go`):
 
 ```bash
 ./starta.sh
 ```
 
-Skriptet bygger spelet, öppnar introt i webbläsaren och håller datorn vaken
-så länge tornet är öppet. På datorn som kör tornet leder introt till
-värdsidan. Flaggor skickas vidare, till exempel `./starta.sh -ai 2`.
-Är tornet redan igång öppnas bara introt.
+Öppna <http://localhost:8080/>. Introt, salen, Kliv in och tornen
+fungerar som på länken, och tornen läser `data/` när de startar, så en
+ändring där gäller i nästa torn. Sidorna i `web/` byggs in i programmet,
+så efter en ändring där behöver det startas om. Det kräver Go (`brew
+install go`). Stäng med Ctrl+C.
 
-Det går också att starta direkt med `go run .`.
-
-### Ormtornet.app
+Kortare vandringar för den som provar ges till tornen med
+`-torn-flaggor`:
 
 ```bash
-./skapa-app.sh
+go run . -torn-flaggor "-sol 12 -turtid 5s"
 ```
 
-skapar `~/Applications/Ormtornet.app` med tornets ikon. Mappen skapas om
-den saknas; ange en annan mapp som argument om du vill, till exempel
-`./skapa-app.sh ~/Desktop`. Ikonen ritas av `verktyg/appikon`, så
-appen går att ta bort och skapa igen när som helst. Dubbelklick på appen bygger spelet från den här mappen,
-startar tornet i bakgrunden och öppnar introt, som leder till värdsidan. Inget terminalfönster behövs. Loggen hamnar i `/tmp/ormtornet.log`.
-Appen behöver bara skapas om när den här mappen flyttas.
+Ett bortglömt torn stänger av sig självt:
 
-Servern lyssnar på `0.0.0.0:8080` och skriver ut adressen spelarna ska
-öppna, till exempel `http://Din-Mac.local:8080`. Alla Macar i samma nätverk
-kan öppna den i Safari eller Chrome.
-
-Stäng tornet med Ctrl+C i terminalen eller knappen "Stäng tornet" på
-värdsidan. Spelarna får då ett meddelande om att tornet stänger.
-
-Ett bortglömt torn stänger av sig självt, hur det än har startats:
-
-- efter 10 minuter utan någon ansluten spelare och utan att introt eller
-  värdsidan har synts på skärmen på tornets dator (en flik som ligger
-  gömd bakom andra räknas inte), och
-- senast när ingen har gjort något på 12 timmar, även om flikar står öppna.
-
-I molnet stänger tornet också i lobbyn och slutet när ingen människa har
-gjort ett drag, tryckt Redo, valt klass eller viskat på 30 minuter, även
-om förbindelser står öppna.
+- efter 10 minuter utan någon ansluten spelare,
+- senast när ingen har gjort något på 12 timmar, även om flikar står öppna,
+  och
+- i lobbyn och slutet när ingen människa har gjort ett drag, tryckt Redo,
+  valt klass eller viskat på 30 minuter, även om förbindelser står öppna.
 
 En minut innan får alla som är anslutna en varning. Tiderna ändras med
 `-autostopp`, `-autostopp-max` och `-autostopp-lobby`, och `0` stänger av
 regeln.
 
-Inställningarna ändras enklast på värdsidan (se Värdsidan) och sparas
-till nästa gång. Flaggorna nedan gäller före det sparade, men bara den gången.
-
 ### Flaggor
 
-- `-addr 0.0.0.0:8080` adress och port
-- `-data data` mapp med datafilerna
-- `-sol 0` antal rundor innan solen går ner; `0` är automatiskt efter tornets storlek (40 på 9 × 9, 50 på 11 × 11, 60 på 13 × 13), och två rundor till för varje rum som kammaren ligger längre från en port än mitten gör. Inte en inställning på värdsidan; för den som provar
-- `-turtid 0` längsta tid att välja drag per runda; `0` är automatiskt efter antalet människor (30–40 sekunder). Inte en inställning på värdsidan; för den som provar
-- `-min 2` minsta antal spelare för att börja, datorspelare inräknade (sätt `-min 1` för att prova ensam). Inte en inställning på värdsidan; för den som provar
-- `-ai 2` antal datorstyrda vandrare (0–7)
-- `-svarighet normal` svårighet: `latt`, `normal`, `svar` eller `mardrom`
-- `-sprak en` språket i spelet och på värdsidan: `sv` eller `en`. Det som inte är översatt visas på svenska (se Språk nedan)
-- `-simulera 500` spelar 500 vandringar med bara AI-spelare och skriver hur det gick, utan att öppna tornet (se Simulera nedan)
-- `-kontrollera` kontrollerar datafilerna och avslutar, utan att öppna tornet
-- `-sida mapp` skriver sidorna för GitHub Pages till mappen och avslutar. Använd hellre `verktyg/bygg-sida.sh` (se Sidan för GitHub Pages nedan)
-- `-fro 0` frö för den första vandringen. Varje vandring skriver sitt frö i terminalen och under Fröet på värdsidan, där nästa vandrings frö också går att skriva in eller slumpa. Startar du med samma frö och vandrarna gör samma drag blir tornet detsamma, rum för rum, så att en konstig vandring kan spelas upp igen. `0` ger ett slumpat frö
-- `-oppna` öppnar introt i webbläsaren när servern har startat; på den här datorn leder det till värdsidan
-- `-vaken` håller datorn vaken så länge servern är igång
-- `-autostopp 10m` stänger tornet när ingen spelare är ansluten och ingen sida har synts på tornets dator så länge (`0` = aldrig)
-- `-autostopp-max 12h` stänger tornet när ingen har gjort något så länge, även om flikar står öppna (`0` = aldrig)
-- `-autostopp-lobby 30m` gäller bara i molnet: stänger tornet i lobbyn och slutet när ingen människa har gjort något så länge, även om förbindelser står öppna (`0` = aldrig)
-- `-moln` kör tornet åt tornväktaren på servern ([docs/server.md](docs/server.md)): inställningarna läses som JSON på stdin, spelledaren känns igen på tornväktarens huvud `X-Ormtornet-Vard` i stället för på datorn, och tornet skriver en rad `{"t":"redo",…}` när det lyssnar. Används med `-addr unix:/sökväg`, som också fungerar utan `-moln`
-- `-vaktare` kör tornväktaren, som startar ett torn i molnläge per spelledare och skickar `/ormtornet/<kod>/` dit ([docs/server.md](docs/server.md)). Den har egna flaggor: `-origins` (webbplatserna som får använda tornen, standard `https://thohig.github.io`), `-uttag` (mappen för tornens uttag), `-tillstand` (mappen för utfallen och repriserna, standard `STATE_DIRECTORY` från systemd), `-max-torn 20`, `-livslangd 24h` (ett torn stängs senast då), `-lank` (sidan spelarnas länk går till) och `-torn-flaggor` (fler flaggor till tornen, för den som provar, till exempel `"-sol 12 -turtid 3s"`). `-autostopp`, `-autostopp-max` och `-autostopp-lobby` går vidare till tornen
-- `-version` skriver tornets version (början av commiten när det är byggt på GitHub, annars `utveckling`) och avslutar
-- `-installningar fil` var spelledarens inställningar sparas (standard `~/Library/Application Support/Ormtornet/installningar.json`, tom för att inte spara)
+Utan läge kör programmet tornväktaren för utveckling (se ovan).
 
+- `-addr 127.0.0.1:8080` adress och port (för ett torn: `unix:/sökväg`)
+- `-data data` mapp med datafilerna
+- `-torn-flaggor "…"` fler flaggor till tornen, för den som provar, till exempel `"-sol 12 -turtid 3s -min 1"`
+- `-sol 0` (till tornen) antal rundor innan solen går ner; `0` är automatiskt efter tornets storlek (40 på 9 × 9, 50 på 11 × 11, 60 på 13 × 13), och två rundor till för varje rum som kammaren ligger längre från en port än mitten gör
+- `-turtid 0` (till tornen) längsta tid att välja drag per runda; `0` är automatiskt efter antalet människor (30–40 sekunder)
+- `-min 2` (till tornen) minsta antal vandrare för att börja, datorspelare inräknade
+- `-fro 0` (till tornen) frö för den första vandringen. Varje vandring skriver sitt frö i terminalen. Startar du med samma frö och vandrarna gör samma drag blir tornet detsamma, rum för rum, så att en konstig vandring kan spelas upp igen. `0` ger ett slumpat frö. En vandring med ett valt frö räknas inte i annalerna
+- `-autostopp 10m`, `-autostopp-max 12h` och `-autostopp-lobby 30m` när tornen stänger av sig själva (se ovan; `0` = aldrig)
+- `-simulera 500` spelar 500 vandringar med bara AI-spelare och skriver hur det gick (se Simulera nedan), med `-ai 4`, `-svarighet normal` och `-sprak sv`
+- `-kontrollera` kontrollerar datafilerna och avslutar
+- `-sida mapp` skriver sidorna för GitHub Pages till mappen och avslutar. Använd hellre `verktyg/bygg-sida.sh` (se Sidan för GitHub Pages nedan)
+- `-moln` kör ett torn åt tornväktaren ([docs/server.md](docs/server.md)): språket läses som JSON på stdin, och tornet skriver en rad `{"t":"redo",…}` när det lyssnar. Används med `-addr unix:/sökväg`
+- `-vaktare` kör tornväktaren på servern, som startar tornen i molnläge och skickar `/ormtornet/<kod>/` dit ([docs/server.md](docs/server.md)). Den har egna flaggor: `-origins` (webbplatserna som får använda tornen, standard `https://thohig.github.io`), `-uttag` (mappen för tornens uttag), `-tillstand` (mappen för utfallen och repriserna, standard `STATE_DIRECTORY` från systemd), `-max-torn 20` och `-livslangd 24h` (ett torn stängs senast då), och `-torn-flaggor` och de tre `-autostopp` går vidare till tornen
+- `-version` skriver tornets version (början av commiten när det är byggt på GitHub, annars `utveckling`) och avslutar
 
 ## Ändra innehåll
 
 Allt innehåll ligger i mappen `data/`. På länken gäller innehållet i
 `main` när sidan senast byggdes, så en ändring syns där först efter en
-push. Det som står nedan om att läsa om filerna gäller ett nedladdat torn
-(se Ladda ner och kör tornet själv), där filerna läses när servern startar.
-Efter en ändring räcker det att fälla ut "Läs om innehållet" längst ner
-på värdsidan och trycka på knappen. I lobbyn gäller det nya genast och tornet
-byggs på nytt; under och efter en vandring gäller det från nästa torn. Är
-något fel i filerna står det under knappen, och tornet behåller det gamla.
-Filerna i `web/` byggs in i programmet, så efter en ändring där behöver
-servern startas om.
+push. På den egna datorn (se Utveckla på den egna datorn) läser varje
+nytt torn filerna när det startar.
 
 Tornet kontrollerar filerna när det startar och vägrar starta om något är
 fel. Felet står i terminalen med filen och fältet, till exempel ett
@@ -1140,8 +1011,8 @@ felstavat fält, en chans som inte ligger mellan 0 och 1, ett id som finns
 två gånger eller en klass i `ai.json` som inte finns i `klasser.json`.
 Fält som börjar med `_` är kommentarer och får stå var som helst.
 
-Rum, fällor och varelser har inga namn för spelarna. `namn` syns bara på
-värdsidan. Spelarna får beskrivningen och det de ser och hör, och där en
+Rum, fällor och varelser har inga namn för spelarna. `namn` står bara i
+filerna och i simuleringen. Spelarna får beskrivningen och det de ser och hör, och där en
 text behöver nämna något står dess korta beskrivning: `kort` för rummen
 ("en smal gång under låga valv") och fällorna ("ett galler av spetsiga
 järnstänger"), och `kort`, `kort_bestamd` och `kort_igen` för varelserna
@@ -1179,23 +1050,17 @@ Föremålen och klasserna visas med sina beskrivningar och behöver inget
   för delarna, den förste invigdes guld, varslen och hur tornet förändras. Rumsbeskrivningarna för varje
   nivå (`"1"` till `"4"`) ligger i `texter.json`.
 - `spelarsidan.json` spelarsidans egna texter: introt, klassvalet, styrningen, panelerna och knapparna, och Vandrarens bok (`bok_*`, med Grundernas avsnitt i ordningen under `bok_grunder`)
-- `vardsidan.json` värdsidans texter, och tornets besked och loggrader till spelledaren (`server_*`)
 - `en/` översättningarna till engelska (se Språk nedan)
 
 ### Språk
 
-Tornet kan visas på svenska eller engelska. Spelledaren väljer under Inför
-nästa vandring på värdsidan, eller med `-sprak en`. Bytet gäller genast i
-lobbyn, där tornet byggs om, och annars från nästa torn.
-
-På GitHub Pages har introt och salen knappen **In English** (**På
-svenska**) uppe till höger. Valet sparas i webbläsaren; utan val blir det
-svenska om webbläsaren har svenska bland sina språk, annars engelska.
-Kliv in och Dagens torn ger ett torn på det språket, och ett nytt torn
-startar på det. Inne i ett torn gäller tornets språk, och ett språk som
-spelledaren väljer på värdsidan blir också valet i introt nästa gång
-(`PageLang` i `web/app.js`). Bygget lägger spelarsidans texter på båda
-språken i `texter/`, med introts rykten.
+Tornet kan visas på svenska eller engelska. På GitHub Pages har introt
+och salen knappen **In English** (**På svenska**) uppe till höger. Valet
+sparas i webbläsaren; utan val blir det svenska om webbläsaren har
+svenska bland sina språk, annars engelska. Kliv in och Dagens torn ger ett
+torn på det språket, och ett nytt torn startar på det (`PageLang` i
+`web/app.js`). Inne i ett torn gäller tornets språk. Bygget lägger
+spelarsidans texter på båda språken i `texter/`, med introts rykten.
 
 De svenska filerna är grunden. Översättningen ligger i `data/en/` med samma
 filnamn och innehåller bara texter. Siffror och val står bara i de svenska
@@ -1212,8 +1077,8 @@ som inte finns, ett tal, eller en platshållare som `{namn}` som den
 svenska texten inte har. `-kontrollera` skriver hur många texter i varje
 fil som är översatta, och ett test kräver att allt är översatt.
 
-Sidorna hämtar sina texter från `/texter/spelarsidan.js` och
-`/texter/vardsidan.js` (se `web/texter.js`). HTML:en har bara nycklar
+Sidorna hämtar sina texter från `/texter/spelarsidan.js` (se
+`web/texter.js`). HTML:en har bara nycklar
 (`data-t="nyckel"`), och skripten skriver texter med `t("nyckel")`. Byts
 språket hämtar öppna sidor de nya texterna utan att laddas om.
 
@@ -1224,10 +1089,8 @@ laddar. Sedan byts den mot titeln på tornets språk:
 | Sida | Svenska | Engelska |
 |---|---|---|
 | Spelarsidan | Ormtornet | The Serpent Tower |
-| Värdsidan | Ormtornet – värd | The Serpent Tower – Keeper |
 
-Titlarna är `sidans_titel` i `data/spelarsidan.json` och `sidtitel` i
-`data/vardsidan.json`.
+Titeln är `sidans_titel` i `data/spelarsidan.json`.
 
 En viskning till tornet räknas på båda språken.
 
@@ -1262,11 +1125,14 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 
 ## Struktur
 
-- `main.go` startar webbservern, läser flaggorna och skriver ut adressen
+- `main.go` läser flaggorna och startar tornväktaren, ett torn eller ett verktyg
+- `dev.go` tornväktaren med sidorna på den egna datorn, för utveckling
 - `game.go` tornet, rummen, vandrarna, rundorna och vad var och en ser
-- `seed.go` fröet: nästa vandrings frö, som spelledaren kan skriva in eller slumpa
-- `settings.go` spelledarens inställningar och hur de sparas
-- `host.go` värdsidan och dess adresser
+- `seed.go` fröet: varje vandrings frö
+- `settings.go` tornets inställningar och AI-spelarna som fyller upp
+- `klivin.go` tornens fasta inställningar och AI-spelarna som ger plats
+- `rosterna.go` rösterna: när vandringen börjar och när en vandring till börjar
+- `host.go` sidornas adresser i tornet: `/intro`, `/bok` och `/texter/`
 - `activity.go` autostopp för ett bortglömt torn
 - `takeover.go` AI tar över en frånvarande vandrare eller en som står still
 - `pvp.go` strid mellan vandrare
@@ -1299,7 +1165,6 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `ai.go` datorstyrda vandrare
 - `data.go` läser in datafilerna
 - `validate.go` kontrollerar datafilerna när tornet startar
-- `reload.go` läser om datafilerna från värdsidan
 - `simulate.go` simulerar vandringar med bara AI-spelare (`-simulera`)
 - `verktyg/provspelare.mjs` en robot som provspelar som människa över
   websocketen och samlar alla texter (se Provspela med robotar)
@@ -1319,10 +1184,8 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `web/` klienten: HTML, CSS och JavaScript utan ramverk
   - `index.html` och `app.js` spelarsidan: introt, klassvalet
     och spelet
-  - `spelledare.html` värdsidan
-  - `spelledare.css` värdsidans stil
-  - `natet.js` vägen till tornet i molnet från GitHub Pages; gör
-    ingenting när sidorna kommer från tornets program
+  - `natet.js` vägen till tornet i molnet från GitHub Pages och från
+    tornväktaren på den egna datorn
   - `salen.js` salen med alla torn i molnet
   - `map.js` räknar ut kartans utsnitt och zoom, så att kartan följer
     rummet vandraren står i. Den skapar kartan snett ovanifrån, eller visar en
@@ -1360,8 +1223,11 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 
 ## Testa lokalt
 
-Starta servern (se Ladda ner och kör tornet själv) och öppna
-`http://localhost:8080` i två flikar. För ett snabbt test passar `go run . -sol 8 -turtid 10s`.
+Starta tornväktaren på den egna datorn (se Utveckla på den egna datorn)
+och öppna `http://localhost:8080` i två flikar: den ena startar ett nytt
+torn i salen och den andra går in i det. Varje flik i samma webbläsare är
+en egen vandrare. För ett snabbt test passar
+`go run . -torn-flaggor "-sol 8 -turtid 10s"`.
 
 Spellogiken har tester:
 
@@ -1375,7 +1241,8 @@ Från GitHub Pages ligger tornen på servern, hos tornväktaren
 ([docs/server.md](docs/server.md), [docs/salen.md](docs/salen.md)).
 Sidorna får serverns adress från miljövariabeln `ORMTORNET_MOLN` när de
 byggs, och `web/natet.js` skickar tornets `fetch` och WebSocket dit när
-länken har `&moln=1`. Utan länk visar introt salen. Lokalt:
+länken har `&moln=1`. Utan länk visar introt salen. `go run .` gör
+detta av sig självt (dev.go); för hand blir det:
 
 ```bash
 go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000
@@ -1392,9 +1259,6 @@ python3 -m http.server 8000 -d sida
 Öppna `http://localhost:8000/`. Bygget sätter ett versionsnummer (`?v=`)
 på sidornas skript, stilar och bilder, så att en ny version slår igenom på
 en gång trots att Pages låter webbläsaren spara filerna en stund.
-
-Tornet i spelledarens flik (skalet, WebAssembly och WebRTC) togs bort
-2026-12-12.
 
 Vid varje push till `main` bygger GitHub Action `Sida`
 (`.github/workflows/sida.yml`) samma sak och publicerar den på GitHub
@@ -1421,7 +1285,7 @@ go run . -simulera 500 -ai 4 -svarighet svar
 Det tar under en sekund. Utskriften säger hur många som kom ut med och
 utan skatt, dog eller blev kvar i mörkret, hur mycket skatt de bar, vad de
 dog av, hur ofta ormen vaknade och hur det gick för varje klass.
-Inställningarna är desamma som när tornet öppnas (`-sol` och de sparade). Vandringarna får frön i följd
+Inställningarna kommer från `-ai`, `-svarighet`, `-sprak` och `-sol`. Vandringarna får frön i följd
 från `-fro`, så samma kommando ger samma resultat, och en enskild vandring
 kan köras om med `-simulera 1 -fro` och dess frö.
 
@@ -1443,16 +1307,19 @@ med anslutningen, lobbyn, klassvalet, slutet och alla texter, finns en
 robot som ansluter som en människa över websocketen:
 
 ```bash
-go run . -addr 127.0.0.1:8096 -installningar "" -min 4 -ai 2 -turtid 15s
+go run . -addr 127.0.0.1:8096 -torn-flaggor "-turtid 15s"
 ```
 
 och i en annan terminal, en robot per spelare:
 
 ```bash
-node verktyg/provspelare.mjs 8096 Alva 10 provlogg.txt & node verktyg/provspelare.mjs 8096 Bertil 10 provlogg.txt & wait
+ORMTORNET_ANTAL=2 node verktyg/provspelare.mjs 8096 Alva 10 provlogg.txt & ORMTORNET_ANTAL=2 node verktyg/provspelare.mjs 8096 Bertil 10 provlogg.txt & wait
 ```
 
-Varje robot spelar tio vandringar och skriver allt den får i loggen till
+Robotarna går in med Kliv in och hamnar i samma torn, och väntar med Redo
+tills så många som `ORMTORNET_ANTAL` är där (förval 1); AI-spelare fyller
+upp till fyra. Med `ORMTORNET_SPRAK=en` spelar de på engelska. Varje robot
+spelar tio vandringar och skriver allt den får i loggen till
 `provlogg.txt`, med namnet först på varje rad. Rader som ser trasiga ut
 märks med `<<< MISSTÄNKT` och regeln, till exempel en platshållare som
 står kvar, "1 rundor", "1 lives", samma ord två gånger eller svenska ord
@@ -1463,8 +1330,7 @@ står en gång på en rad som börjar med `MISSTÄNKT`, så att
 `verktyg/textkontroll.mjs`; lägg till ett fel i
 `verktyg/textkontroll.prov.mjs` när en regel behöver bli skarpare, och kör
 `node verktyg/textkontroll.prov.mjs` (det görs också i CI). Resultatet av varje vandring står på en
-rad som börjar med `RESULTAT`. `-min` ska räkna med både robotarna och
-AI-spelarna, så att alla hinner ansluta innan vandringen börjar. Kräver Node 22 eller senare. Provspelet 2026-11-21
+rad som börjar med `RESULTAT`. Kräver Node 22 eller senare. Provspelet 2026-11-21
 beskrivs i [docs/provspel-2026-11-21.md](docs/provspel-2026-11-21.md).
 
 ### Molnprovet
@@ -1500,9 +1366,11 @@ ligger över varandra på telefonen, hittar webbläsarprovet:
 node verktyg/webbprov.mjs webbprov sv
 ```
 
-Det bygger och startar tornet (solen 8 rundor, en AI-spelare) och spelar
-en vandring i två webbläsare samtidigt, en dator (1440 × 900) och en
-telefon (iPhone 13, med tryck). Datorn spelar med piltangenterna och
+Det bygger och startar tornväktaren på den egna datorn (solen 8 rundor)
+och spelar en vandring i två webbläsare samtidigt, en dator (1440 × 900)
+och en telefon (iPhone 13, med tryck). Datorn startar ett nytt torn i
+salen och telefonen går in i det från salen; AI-spelare fyller upp till
+fyra. Datorn spelar med piltangenterna och
 telefonen med tangenterna vid dörrarna. Under vägen letar det efter
 
 - fel i skripten och i konsolen, och filer som inte går att hämta,
@@ -1515,7 +1383,7 @@ telefonen med tangenterna vid dörrarna. Under vägen letar det efter
 - en omladdning mitt i vandringen som inte berättar rummet igen,
 - och vandrare som saknas i resultatet.
 
-Det tar en bild av varje fas i båda webbläsarna (introt, lobbyn,
+Det tar en bild av varje fas i båda webbläsarna (introt, salen, lobbyn,
 klassvalet, vandringen, kortvisningen, omladdningen och slutet) och
 skriver allt det hittade till `rapport.txt` i mappen (`webbprov/` om
 ingen anges; den checkas inte in). Går något inte att trycka på på
@@ -1525,8 +1393,6 @@ ett fynd, och provet trycker på tangenten i stället. Ett klick som inte går
 igenom på tio sekunder, till exempel på en vandrare på slutskärmen, blir
 ett fynd som säger vad som låg över eller varför. Med `en` spelas vandringen på
 engelska. Det slutar med 1 om något hittades och tar ett par minuter.
-Båda webbläsarna står på tornets dator och spelar alltså som spelledaren
-med Gå in själv, med märket i översta raden.
 
 Provet kräver Go, Node 22 och Playwright med Chromium. Har du inte
 Playwright:

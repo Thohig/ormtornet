@@ -54,17 +54,29 @@ func TestNoTakeOverWhenOff(t *testing.T) {
 	}
 }
 
-func TestHostTakeOverNow(t *testing.T) {
+// takeOverNow låter AI:n ta över vandraren på en gång, som när hen har
+// varit borta i flera rundor.
+func takeOverNow(g *Game, p *Player) bool {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if !g.canTakeOver(p) {
+		return false
+	}
+	g.takeOver(p)
+	return true
+}
+
+func TestTakeOverNow(t *testing.T) {
 	g, a, b := twoPlaying(t, 0)
-	if g.TakeOverSlot(a.player.Slot) {
+	if takeOverNow(g, a.player) {
 		t.Fatal("AI:n tog över en spelare som är här")
 	}
 	bo := b.player
 	g.Leave(b)
-	if !g.TakeOverSlot(bo.Slot) || !bo.takenOver {
-		t.Fatal("spelledaren kunde inte låta AI:n ta över")
+	if !takeOverNow(g, bo) || !bo.takenOver {
+		t.Fatal("AI:n tog inte över")
 	}
-	if g.TakeOverSlot(bo.Slot) {
+	if takeOverNow(g, bo) {
 		t.Fatal("AI:n tog över två gånger")
 	}
 }
@@ -73,7 +85,7 @@ func TestTakenOverAtEndAndNextTower(t *testing.T) {
 	g, _, b := twoPlaying(t, 0)
 	bo := b.player
 	g.Leave(b)
-	g.TakeOverSlot(bo.Slot)
+	takeOverNow(g, bo)
 	g.endGame()
 	if bo.takenOver || bo.bot != nil {
 		t.Fatal("AI:n släppte inte Bo när vandringen var slut")
@@ -103,7 +115,7 @@ func TestHandBackBeforeBotActs(t *testing.T) {
 	g, _, b := twoPlaying(t, 0)
 	bo := b.player
 	g.Leave(b)
-	if !g.TakeOverSlot(bo.Slot) {
+	if !takeOverNow(g, bo) {
 		t.Fatal("AI:n tog inte över Bo")
 	}
 	round := g.round

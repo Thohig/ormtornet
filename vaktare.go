@@ -16,9 +16,7 @@ import (
 	"bufio"
 	"context"
 	"crypto/rand"
-	"crypto/sha256"
 	"crypto/subtle"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -75,11 +73,9 @@ type vaktareConfig struct {
 	Origins       []string      // webbplatserna som får använda tornen
 	SocketDir     string        // mappen för tornens uttag
 	StateDir      string        // mappen för utfallen och repriserna (vaktare_repris.go); tom för att inte spara
-	Link          string        // sidan spelarna öppnar, t.ex. https://thohig.github.io/ormtornet/
 	MaxTowers     int           // torn samtidigt
 	NewPerIPHour  int           // nya torn per IP-adress och timme
 	TowersPerIP   int           // torn samtidigt per IP-adress, utom kliv in-tornen
-	MaxWalkin     int           // kliv in-torn samtidigt, av MaxTowers
 	WalkinPerMin  int           // kliv in per IP-adress och minut
 	ConnsPerIP    int           // WebSocket-förbindelser per IP-adress
 	ConnsPerTower int           // WebSocket-förbindelser per torn
@@ -126,10 +122,10 @@ type vaktare struct {
 	starting  int               // torn som startar, räknas mot MaxTowers
 	startIP   map[string]int    // torn som startar, per adress
 	newByIP   map[string][]time.Time
-	walkByIP  map[string][]time.Time // kliv in per IP-adress (vaktare_klivin.go)
-	nameCount int                    // hur många namn tornen kan få (vaktare_salen.go)
-	naming    map[int]bool           // namn på torn som startar
-	walkStart int                    // kliv in-torn som startar
+	walkByIP  map[string][]time.Time   // kliv in per IP-adress (vaktare_klivin.go)
+	walkOpen  map[string]chan struct{} // kliv in-torn som startar, per språk och dag
+	nameCount int                      // hur många namn tornen kan få (vaktare_salen.go)
+	naming    map[int]bool             // namn på torn som startar
 	badByIP   map[string][]time.Time
 	connsIP   map[string]int
 	daySalt   string               // saltet för dagens frö (dagens.go)
@@ -158,7 +154,6 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	def(&cfg.MaxTowers, 20)
 	def(&cfg.NewPerIPHour, 5)
 	def(&cfg.TowersPerIP, 2)
-	def(&cfg.MaxWalkin, 8)
 	def(&cfg.WalkinPerMin, 10)
 	def(&cfg.ConnsPerIP, 20)
 	def(&cfg.ConnsPerTower, 30)
@@ -179,9 +174,6 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	}
 	if cfg.Poll <= 0 {
 		cfg.Poll = 5 * time.Second
-	}
-	if cfg.Link == "" {
-		cfg.Link = "https://thohig.github.io/ormtornet/"
 	}
 	if cfg.Command == nil {
 		// Tornen startas från filen som länken pekar på just nu, så att de
@@ -207,7 +199,7 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	}
 	v := &vaktare{
 		cfg: cfg, towers: map[string]*tower{},
-		startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, naming: map[int]bool{},
+		startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, walkOpen: map[string]chan struct{}{}, naming: map[int]bool{},
 		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, reqByIP: map[string]*bucket{}, wsByIP: map[string]*bucket{}, bytesByIP: map[string]*bucket{}, closedAt: map[string]time.Time{},
 		stopTick: make(chan struct{}), pollNow: make(chan struct{}, 1),
 	}
@@ -370,17 +362,6 @@ func rawClientIP(r *http.Request) string {
 	return host
 }
 
-// addrHash är adressen som tornet får se: en hash med ett salt som
-// slumpas när tornväktaren startar, så att den inte går att räkna
-// tillbaka. Efter ett versionsbyte får samma adress en ny hash, och den
-// som kastades ut kan komma in igen; det händer sällan.
-func addrHash(ip string) string {
-	h := sha256.Sum256([]byte(addrSalt + ip))
-	return hex.EncodeToString(h[:12])
-}
-
-var addrSalt = randomKey()
-
 // recent ger tiderna i list som ligger inom window, och om de är färre än
 // limit.
 func recent(list []time.Time, window time.Duration, limit int) ([]time.Time, bool) {
@@ -473,10 +454,6 @@ func randomKey() string {
 		b[i] = keyAlphabet[int(b[i])%len(keyAlphabet)]
 	}
 	return string(b)
-}
-
-func (v *vaktare) linkFor(t *tower) string {
-	return v.cfg.Link + "#torn=" + t.code + "&nyckel=" + t.playerKey + "&moln=1"
 }
 
 func (v *vaktare) towerReply(t *tower) map[string]any {
@@ -577,9 +554,9 @@ func (v *vaktare) start(code string, settings []byte, walkin bool, nameNo int, d
 		env = os.Environ()
 	}
 	env = slices.DeleteFunc(env, func(e string) bool {
-		return strings.HasPrefix(e, "ORMTORNET_LANK=") || strings.HasPrefix(e, "GOMEMLIMIT=") || strings.HasPrefix(e, daySaltEnv+"=")
+		return strings.HasPrefix(e, "GOMEMLIMIT=") || strings.HasPrefix(e, daySaltEnv+"=")
 	})
-	cmd.Env = append(env, "ORMTORNET_LANK="+v.linkFor(t), "GOMEMLIMIT="+towerMemLimit)
+	cmd.Env = append(env, "GOMEMLIMIT="+towerMemLimit)
 	if day != "" {
 		cmd.Env = append(cmd.Env, daySaltEnv+"="+v.daySalt)
 	}
@@ -728,12 +705,9 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 		Rewrite: func(pr *httputil.ProxyRequest) {
 			pr.Out.URL = &url.URL{Scheme: "http", Host: "torn", Path: path, RawQuery: q.Encode()}
 			pr.Out.Host = "torn"
-			for _, h := range []string{headerKey, vaktareHeader, addrHeader, "Cookie"} {
+			for _, h := range []string{headerKey, vaktareHeader, "Cookie"} {
 				pr.Out.Header.Del(h)
 			}
-			// Vem som ansluter, för utkastningen, utan att tornet ser
-			// adressen (utkastning.go).
-			pr.Out.Header.Set(addrHeader, addrHash(ip))
 		},
 		ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
 			vError(w, http.StatusBadGateway, errUnknown)
@@ -848,7 +822,9 @@ func (v *vaktare) Close() {
 }
 
 // runVaktare kör tornväktaren tills den får SIGTERM eller Ctrl+C.
-func runVaktare(addr string, cfg vaktareConfig) {
+// runVaktare kör tornväktaren på addr. pages visar sidorna på allt utanför
+// /ormtornet/, för utvecklingen (dev.go); på servern är den nil.
+func runVaktare(addr string, cfg vaktareConfig, pages http.Handler) {
 	v, err := newVaktare(cfg)
 	if err != nil {
 		log.Fatalf("tornväktaren: %v", err)
@@ -863,7 +839,23 @@ func runVaktare(addr string, cfg vaktareConfig) {
 	if err != nil {
 		log.Fatalf("kan inte lyssna på %s: %v", addr, err)
 	}
-	srv := &http.Server{Handler: v, ReadHeaderTimeout: 10 * time.Second}
+	var handler http.Handler = v
+	if pages != nil {
+		mux := http.NewServeMux()
+		// Sidorna och tornen har samma ursprung i utvecklingen, och då
+		// skickar webbläsaren inget Origin med en GET. Det som kommer från
+		// den egna sidan får det, så att kontrollen är densamma som för
+		// sidan på Pages.
+		mux.HandleFunc(vaktarePrefix+"/", func(w http.ResponseWriter, r *http.Request) {
+			if r.Header.Get("Origin") == "" && r.Header.Get("Sec-Fetch-Site") == "same-origin" {
+				r.Header.Set("Origin", "http://"+r.Host)
+			}
+			v.ServeHTTP(w, r)
+		})
+		mux.Handle("/", pages)
+		handler = mux
+	}
+	srv := &http.Server{Handler: handler, ReadHeaderTimeout: 10 * time.Second}
 	sigs := make(chan os.Signal, 1)
 	signal.Notify(sigs, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	go func() {
@@ -887,4 +879,15 @@ func runVaktare(addr string, cfg vaktareConfig) {
 		log.Fatal(err)
 	}
 	select {} // vänta på att Close blir klar
+}
+
+// short skriver en tid kort, som 10m eller 12h, utan nollor på slutet.
+func short(d time.Duration) string {
+	s := d.String()
+	for _, z := range []string{"0s", "0m"} {
+		if len(s) > 2 && s[len(s)-2:] == z && (s[len(s)-3] < '0' || s[len(s)-3] > '9') {
+			s = s[:len(s)-2]
+		}
+	}
+	return s
 }

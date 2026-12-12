@@ -80,11 +80,14 @@ func TestDaySalt(t *testing.T) {
 	}
 }
 
-// Ett frö som spelledaren väljer märks, ett slumpat inte, och dagens frö
-// står inte i utfallet.
+// Ett frö från -fro märks i den första vandringen, men inte i nästa, som
+// har ett slumpat frö.
 func TestOwnSeed(t *testing.T) {
-	g := testGame(t)
-	g.SetNextSeed(12345)
+	d, _, err := loadData("data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := NewGame(d, Config{SunMax: 10, TurnTime: time.Hour, MinPlayers: 1, Seed: 12345, TowerName: -1})
 	g.mu.Lock()
 	g.seedWandering()
 	own := g.ownSeed
@@ -93,12 +96,5 @@ func TestOwnSeed(t *testing.T) {
 	g.mu.Unlock()
 	if !own || again {
 		t.Fatalf("valt %v, nästa %v", own, again)
-	}
-	g.SetNextSeed(0) // slumpa
-	g.mu.Lock()
-	g.seedWandering()
-	g.mu.Unlock()
-	if g.ownSeed {
-		t.Fatal("ett slumpat frö räknades som valt")
 	}
 }

@@ -83,25 +83,12 @@ func (g *Game) reclaim(p *Player) {
 	g.broadcastState()
 }
 
-// TakeOverSlot låter spelledaren be AI:n ta över en frånvarande vandrare direkt.
-func (g *Game) TakeOverSlot(slot int) bool {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	if slot < 0 || slot >= maxPlayers || !g.canTakeOver(g.players[slot]) {
-		return false
-	}
-	g.takeOver(g.players[slot])
-	g.broadcastState()
-	return true
-}
-
 // handBack ger tillbaka vandraren till människan som kom tillbaka.
 func (g *Game) handBack(p *Player, c *Client) {
 	p.bot = nil
 	p.takenOver = false
 	p.awayRound, p.still = 0, 0
 	p.client, c.player = c, p
-	p.vard = c.local
 	g.checkAwait()
 	g.broadcastState()
 	g.logTo(p, g.data.Text("tillbaka"), "syn")

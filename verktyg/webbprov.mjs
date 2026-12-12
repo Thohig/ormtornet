@@ -4,9 +4,10 @@
 // dörrarna som ligger över varandra, en sida som är bredare än skärmen,
 // minikort som inte går att öppna, mellanslag som inte spelar efter ett
 // minikort och en omladdning som inte berättar rummet igen. Det tar en
-// bild av varje fas i båda webbläsarna. Båda står på tornets dator och är
-// alltså spelledaren som spelar själv (med märket i översta raden). Se
-// README, "Webbläsarprovet".
+// bild av varje fas i båda webbläsarna. Tornet är en tornväktare på den
+// egna datorn med sidorna som på GitHub Pages (dev.go): datorn startar ett
+// nytt torn i salen och telefonen går in i det från salen. Se README,
+// "Webbläsarprovet".
 //
 //   node verktyg/webbprov.mjs [mapp] [sv|en]
 //
@@ -53,14 +54,14 @@ const fynna = (vem, s) => {
 };
 const vanta = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Tornet: byggs till en tillfällig fil och startas med en kort vandring,
-// två människor och en AI-spelare.
+// Tornväktaren: byggs till en tillfällig fil och startas på den egna
+// datorn med sidorna. Tornen får en kort vandring; AI-spelare fyller upp
+// till fyra vandrare som i molnet.
 const bin = path.join(os.tmpdir(), `ormtornet-webbprov-${process.pid}`);
 logga(`bygger tornet …`);
 execFileSync("go", ["build", "-o", bin, "."], { cwd: rot, stdio: "inherit" });
 const server = spawn(bin, [
-  "-addr", `127.0.0.1:${port}`, "-installningar", "", "-min", "3", "-ai", "1",
-  "-sol", "8", "-turtid", "8s", "-sprak", sprak, "-autostopp", "0",
+  "-addr", `127.0.0.1:${port}`, "-torn-flaggor", "-sol 8 -turtid 8s -autostopp 0",
 ], { cwd: rot, stdio: ["ignore", "pipe", "pipe"] });
 let serverlogg = "";
 server.stdout.on("data", (d) => (serverlogg += d));
@@ -100,9 +101,11 @@ async function spelare(namn, opt) {
   page.on("response", (r) => {
     if (r.status() >= 400 && !r.url().endsWith("favicon.ico")) fynna(namn, `${r.status()} ${r.url()}`);
   });
-  // Webbläsarna står på tornets dator, där introt leder till värdsidan;
-  // ?spela går in som spelledaren gör med Gå in själv.
-  await page.goto(bas + "/?spela");
+  // Språket väljs på sidan, som med knappen In English i introt.
+  await page.addInitScript((l) => {
+    try { localStorage.setItem("ormtornet-sprak", l); } catch {}
+  }, sprak);
+  await page.goto(bas + "/");
   return s;
 }
 
@@ -143,6 +146,9 @@ async function granska(s, fas) {
     // Raden som loggen skriver ut just nu (.cursor) är inte färdig.
     const skrivs = [...document.querySelectorAll(".cursor")]
       .flatMap((e) => e.innerText.split("\n").map((r) => r.trim()));
+    // Språkvalet står på det andra språket med flit (På svenska, In English).
+    const sprakVal = document.getElementById("sprakVal");
+    if (sprakVal) skrivs.push(sprakVal.innerText.trim());
     return {
       text: document.body.innerText,
       skrivs,
@@ -225,15 +231,38 @@ async function klicka(s, loc, vad) {
 }
 const tangent = (s, k) => s.page.evaluate((k) => pressKey(k), k);
 
-// gaIn går förbi introt: Enter när knappen Gå in är redo.
+// gaIn går förbi introt till salen, och därifrån in i ett torn: datorn
+// startar ett nytt och telefonen går in i det som står i salen (Kliv in
+// fyller bara torn som Kliv in har öppnat). Efter en omladdning går sidan
+// in i tornet igen av sig själv.
 async function gaIn(s) {
-  // Med ?spela, eller efter en omladdning, går sidan ibland in av sig själv.
-  await s.page.waitForFunction(() => joined || !document.getElementById("enter").classList.contains("waiting"), null, { timeout: 20000 });
-  if (await s.page.evaluate(() => joined)) return;
-  await bild(s, "1-introt");
-  if (s.mobil) await s.page.tap("#enter");
-  else await s.page.keyboard.press("Enter");
-  await s.page.waitForFunction(() => typeof joined !== "undefined" && joined, null, { timeout: 15000 });
+  for (let steg = 0; steg < 4; steg++) {
+    // Inne, i salen eller i ett intro med knappen Gå in redo.
+    await s.page.waitForFunction(() => typeof joined !== "undefined" && (joined ||
+      document.getElementById("salen").classList.contains("active") ||
+      (document.getElementById("start").classList.contains("active") &&
+        !document.getElementById("enter").classList.contains("waiting"))), null, { timeout: 20000 });
+    const var_ = await s.page.evaluate(() => joined ? "inne" : document.getElementById("salen").classList.contains("active") ? "salen" : "introt");
+    if (var_ === "inne") return;
+    if (var_ === "introt") {
+      await bild(s, steg ? "1-introt-i-tornet" : "1-introt");
+      if (s.mobil) await s.page.tap("#enter");
+      else await s.page.keyboard.press("Enter");
+      await s.page.waitForFunction(() => joined || !document.getElementById("start").classList.contains("active"), null, { timeout: 15000 });
+      continue;
+    }
+    await s.page.locator("#salenNytt:not([disabled])").waitFor({ timeout: 15000 });
+    await bild(s, "1-salen");
+    if (s === dator) await klicka(s, s.page.locator("#salenNytt"), "Starta ett nytt torn");
+    else {
+      const rad = s.page.locator("#salenLista .salenRad:not([disabled])").first();
+      await rad.waitFor({ timeout: 15000 });
+      await granska(s, "salen");
+      await tryck(s, rad, "tornet i salen");
+    }
+    await s.page.waitForFunction(() => !document.getElementById("salen").classList.contains("active"), null, { timeout: 20000 });
+  }
+  fynna(s.namn, "kom inte in i tornet efter introt och salen");
 }
 
 // draget för en spelare: datorn trycker en pil mot en öppen dörr, och
@@ -312,7 +341,9 @@ const slut = setTimeout(() => {
 }, 5 * 60 * 1000);
 
 try {
-  await Promise.all(alla.map(gaIn));
+  // Datorn först, så att tornet står i salen när telefonen kommer dit.
+  await gaIn(dator);
+  await gaIn(telefon);
   logga("båda är inne i tornet");
   const gjort = { minikort: false, omladdning: false };
   const runda = new Map();
