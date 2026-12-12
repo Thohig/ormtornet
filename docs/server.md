@@ -831,6 +831,11 @@ fungerar som förut efter vart och ett.
    `tornvaktaren` är begränsad till `main` och har de tre
    SSH-hemligheterna; `ORMTORNET_MOLN` är en repo-hemlighet. Den lokala
    privata nyckeln är raderad; den finns bara som hemlighet i GitHub.
+   Den första körningen av arbetsflödet lyckades i alla tre jobben; servern
+   svarade med commitens version, och sidan på GitHub Pages har molnets
+   adress. Därifrån visade introt valet, och Öppna tornet i molnet kom till
+   värdsidan för ett torn på servern, utan fel i konsolen. Provtornet
+   stängdes. Inte provat: en telefon och spelare på andra nät (steg 9).
 
 9. **Provspel över internet.** Spelledaren öppnar tornet i molnet, stänger
    datorn och spelar vidare från telefonen; spelarna på olika nät. Det är
