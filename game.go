@@ -465,7 +465,10 @@ type Game struct {
 	epilog      []chronLine   // epilogen som alla fick, för krönikan på egen skärm
 	story       []storyPart   // berättelsen om vandringen, skriven när den är slut (berattelse.go)
 	storyPeople []storyPerson // raden om var och en under berättelsen
-	books       []goldBook    // allas guldbok, när vandringen är slut (guldbok.go)
+
+	keepOutcomes bool       // tornet körs i molnet och berättar om vandringarna (utfall.go)
+	outcomes     []outcome  // vandringar som tornväktaren inte har hämtat än
+	books        []goldBook // allas guldbok, när vandringen är slut (guldbok.go)
 
 	graceUsed bool // porten har redan väntat på de invigda
 	sunFaster bool // solen sjunker fortare, eftersom många är ute eller döda (sunStep)
@@ -2010,6 +2013,7 @@ func (g *Game) endGame() {
 	g.epilogue()
 	g.goldEpilogue()
 	g.buildStory()
+	g.noteOutcome(res)
 	g.logAll(g.data.Text("spela_igen"), "dim")
 	g.soundAll("slut")
 	g.broadcastState()

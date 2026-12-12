@@ -13,6 +13,7 @@ import (
 	"errors"
 	"io"
 	"net"
+	"net/http"
 	"os"
 	"strings"
 )
@@ -72,6 +73,27 @@ func readSettings(r io.Reader) (Settings, error) {
 		return defaultSettings, err
 	}
 	return s.normalize(), nil
+}
+
+// vaktareHeader sätts av tornväktaren på dess egna frågor till tornet
+// (/moln/). Tornväktaren tar bort huvudet från det som kommer utifrån och
+// skickar aldrig /moln/ vidare (vaktare.go).
+const vaktareHeader = "X-Ormtornet-Vaktare"
+
+// addCloudRoutes lägger till tornväktarens vägar: läget och vandringarna
+// som har tagit slut (utfall.go, docs/niva4.md).
+func addCloudRoutes(mux *http.ServeMux, game *Game) {
+	only := func(h func() any) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) {
+			if r.Header.Get(vaktareHeader) != "1" {
+				http.NotFound(w, r)
+				return
+			}
+			writeJSON(w, http.StatusOK, h())
+		}
+	}
+	mux.HandleFunc("GET /moln/lage", only(func() any { return game.Status() }))
+	mux.HandleFunc("GET /moln/utfall", only(func() any { return game.TakeOutcomes() }))
 }
 
 // readyLine är raden tornet skriver på stdout när det lyssnar. Tornväktaren

@@ -33,6 +33,7 @@ import (
 	"os"
 	"os/exec"
 	"os/signal"
+	pathpkg "path"
 	"path/filepath"
 	"runtime"
 	"slices"
@@ -83,6 +84,7 @@ type vaktareConfig struct {
 	BadPerIPMin   int           // okända koder och fel nycklar per IP-adress och minut
 	Lifetime      time.Duration // hård gräns för ett torns liv
 	Tick          time.Duration // hur ofta livslängden kontrolleras
+	Poll          time.Duration // hur ofta tornen tillfrågas om läget och utfallet (vaktare_utfall.go)
 	TowerArgs     []string      // flaggor till tornen, som -autostopp 10m
 
 	// Command bygger kommandot som startar ett torn; testerna byter ut det.
@@ -99,6 +101,7 @@ type tower struct {
 	pid       int
 	wait      func() error // väntar tills tornet avslutas
 	transport *http.Transport
+	status    json.RawMessage // tornets läge, senast tornväktaren frågade (vaktare_utfall.go)
 	conns     int
 	done      chan struct{}
 	stopping  bool
@@ -119,6 +122,11 @@ type vaktare struct {
 	closed    bool
 	reloading bool // versionen byts; inga nya torn
 	stopTick  chan struct{}
+
+	pollNow  chan struct{}         // fråga tornen nu (vaktare_utfall.go)
+	finished int                   // vandringar som har tagit slut sedan start
+	recent   []json.RawMessage     // de senaste vandringarna, nyast sist
+	onResult func(json.RawMessage) // tar emot varje vandring; sparas i steg 4
 }
 
 func newVaktare(cfg vaktareConfig) (*vaktare, error) {
@@ -137,6 +145,9 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	}
 	if cfg.Tick <= 0 {
 		cfg.Tick = time.Minute
+	}
+	if cfg.Poll <= 0 {
+		cfg.Poll = 5 * time.Second
 	}
 	if cfg.Link == "" {
 		cfg.Link = "https://thohig.github.io/ormtornet/"
@@ -167,9 +178,10 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 		cfg: cfg, towers: map[string]*tower{}, byHost: map[[32]byte]*tower{},
 		opening: map[[32]byte]bool{}, newByIP: map[string][]time.Time{},
 		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, closedAt: map[string]time.Time{},
-		stopTick: make(chan struct{}),
+		stopTick: make(chan struct{}), pollNow: make(chan struct{}, 1),
 	}
 	go v.tick()
+	go v.poll()
 	return v, nil
 }
 
@@ -241,6 +253,7 @@ func (v *vaktare) health(w http.ResponseWriter, details bool) {
 	// vilka den inte får ta bort.
 	reply := map[string]any{
 		"ok": true, "torn": n, "plats": free, "version": version, "protokoll": protocol, "versioner": versions,
+		"vandringar": v.finishedCount(), // vandringar som har tagit slut sedan start (vaktare_utfall.go)
 	}
 	// Detaljerna (minne och processortid) bara till den här datorn, för
 	// verktyg/molnprov.mjs.
@@ -563,6 +576,12 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 		return
 	}
 	host := hasHostKey && subtle.ConstantTimeCompare(hash[:], t.hostHash[:]) == 1
+	// Vägarna under /moln/ är tornväktarens egna frågor till tornet
+	// (vaktare_utfall.go) och går aldrig att nå utifrån.
+	if clean := pathpkg.Clean(path); clean == "/moln" || strings.HasPrefix(clean, "/moln/") {
+		http.NotFound(w, r)
+		return
+	}
 
 	ws := headerHas(r.Header, "Upgrade", "websocket")
 	if ws {
@@ -575,6 +594,7 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 		v.connsIP[ip]++
 		t.conns++
 		v.mu.Unlock()
+		v.poke() // någon kom in: läget har ändrats
 		defer func() {
 			v.mu.Lock()
 			if v.connsIP[ip]--; v.connsIP[ip] <= 0 {
@@ -582,6 +602,7 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 			}
 			t.conns--
 			v.mu.Unlock()
+			v.poke()
 		}()
 	}
 
@@ -592,7 +613,7 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 		Rewrite: func(pr *httputil.ProxyRequest) {
 			pr.Out.URL = &url.URL{Scheme: "http", Host: "torn", Path: path, RawQuery: q.Encode()}
 			pr.Out.Host = "torn"
-			for _, h := range []string{headerKey, headerHostKey, cloudHeader, "Cookie"} {
+			for _, h := range []string{headerKey, headerHostKey, cloudHeader, vaktareHeader, "Cookie"} {
 				pr.Out.Header.Del(h)
 			}
 			if host {

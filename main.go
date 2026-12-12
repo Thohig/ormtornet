@@ -258,6 +258,8 @@ func main() {
 	})
 
 	if *cloud {
+		game.keepOutcomes = true
+		addCloudRoutes(mux, game)
 		autoClose(game, *autostop, *abandoned, closeTower)
 		// Tornväktaren väntar på den här raden innan den skickar någon hit.
 		fmt.Println(readyLine())

@@ -27,7 +27,7 @@ func testVaktare(t *testing.T, cfg vaktareConfig) (*vaktare, *httptest.Server) {
 	}
 	cfg.Origins = []string{testOrigin}
 	cfg.SocketDir = shortDir(t)
-	cfg.TowerArgs = []string{"-autostopp", "0", "-autostopp-max", "0"}
+	cfg.TowerArgs = append([]string{"-autostopp", "0", "-autostopp-max", "0"}, cfg.TowerArgs...)
 	cfg.Command = func(args []string) *exec.Cmd {
 		cmd := exec.Command(os.Args[0], "-test.run=^$")
 		cmd.Env = append(os.Environ(), "ORMTORNET_TESTTORN=1", "ORMTORNET_TESTFLAGGOR="+strings.Join(args, " "))
@@ -438,5 +438,66 @@ func TestVaktareHealthDetails(t *testing.T) {
 	_, m = do(t, srv, vReq{path: "/ormtornet/halsa?detaljer", origin: "-", header: map[string]string{"X-Forwarded-For": "203.0.113.9"}})
 	if _, ok := m["detaljer"]; ok {
 		t.Error("detaljer genom Caddy")
+	}
+}
+
+// En riktig vandring i ett torn tar slut, och tornväktaren hämtar den
+// genom uttaget. Tornet håller den tills tornväktaren frågar, så den tål
+// ett versionsbyte; vägarna under /moln/ går inte att nå utifrån.
+func TestVaktareOutcome(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{Poll: time.Hour, TowerArgs: []string{"-sol", "2", "-turtid", "3s", "-min", "1"}})
+	code, key := createTower(t, srv, hostKey(1), `{"ai":0}`)
+	for _, p := range []string{"/moln/lage", "/moln/utfall", "/x/../moln/utfall", "/moln"} {
+		if c, _ := do(t, srv, vReq{path: "/ormtornet/" + code + p, key: key}); c != 404 {
+			t.Errorf("%s utifrån: %d", p, c)
+		}
+	}
+	ws := dialWS(t, srv.URL, "/ormtornet/"+code+"/ws?nyckel="+key, testOrigin)
+	defer ws.Close()
+	ws.conn.SetDeadline(time.Now().Add(90 * time.Second))
+	go func() { // läs bort det tornet skickar
+		for {
+			if _, err := ws.ReadMessage(); err != nil {
+				return
+			}
+		}
+	}()
+	for _, m := range []string{`{"t":"join","name":"Alva"}`, `{"t":"ready"}`, `{"t":"klass","name":"legoknekt"}`} {
+		if err := ws.WriteText([]byte(m)); err != nil {
+			t.Fatal(err)
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	v.mu.Lock()
+	tw := v.towers[code]
+	v.mu.Unlock()
+	// Vänta på slutet genom att fråga om läget, som inte hämtar utfallet.
+	for end := time.Now().Add(60 * time.Second); ; time.Sleep(300 * time.Millisecond) {
+		b, _ := askTower(tw, "/moln/lage")
+		var s towerStatus
+		if json.Unmarshal(b, &s) == nil && s.Phase == phaseEnd {
+			break
+		}
+		if time.Now().After(end) {
+			t.Fatalf("vandringen tog inte slut: %s", b)
+		}
+	}
+	if n := v.finishedCount(); n != 0 {
+		t.Fatalf("hämtad innan tornväktaren frågade: %d", n)
+	}
+	v.poke()
+	waitFor(t, "utfallet", func() bool { return v.finishedCount() == 1 })
+	v.mu.Lock()
+	got, status := v.recent[0], tw.status
+	v.mu.Unlock()
+	var o outcome
+	if err := json.Unmarshal(got, &o); err != nil || len(o.People) != 1 || !o.People[0].Human || o.Replay == nil {
+		t.Fatalf("utfallet: %v %s", err, got)
+	}
+	if !strings.Contains(string(status), `"fas":"slut"`) {
+		t.Errorf("läget: %s", status)
+	}
+	if b, _ := askTower(tw, "/moln/utfall"); string(b) != "[]\n" {
+		t.Errorf("tornet har kvar: %q", b)
 	}
 }

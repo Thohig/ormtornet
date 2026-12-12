@@ -1,8 +1,8 @@
 # Nivå 4: öppna torn, annalerna och delade repriser
 
-Status: **förslag 2026-12-12. Inget är byggt, och inget är beslutat.** Frågorna
-står under [Att besluta](#att-besluta), och stegen i den ordning de byggs
-står sist.
+Status: **förslag 2026-12-12, besluten tagna samma dag** (se
+[Beslut](#beslut)): alla förslag gäller. Stegen i den ordning de byggs står
+sist, och varje byggt steg får en anteckning där. Steg 1 är byggt.
 
 Nivå 3 (tornet i molnet, [server.md](server.md)) är byggd och utlagd, och
 allt här bygger på den: samma tornväktare, samma torn i molnläge, samma
@@ -181,9 +181,11 @@ den aldrig.
 
 Alla nya texter på svenska och engelska, som alltid.
 
-## Att besluta
+## Beslut
 
-| # | Fråga | Förslag |
+Tagna 2026-12-12: förslagen i tabellen gäller som de står.
+
+| # | Fråga | Beslut |
 |---|---|---|
 | 1 | Ska det finnas torn utan spelledare (Kliv in), eller bara öppna torn med en spelledare? | Båda. Kliv in är det som gör att man kan spela utan att känna någon. |
 | 2 | Hur länge väntar ett kliv in-torn innan det startar? | 30 sekunder efter den första, eller när alla är redo. |
@@ -205,6 +207,34 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
 1. **Tornet berättar.** `/moln/lage` och `/moln/utfall` i tornet, och att
    tornväktaren frågar och spärrar `/moln/` utifrån. Tester, också över ett
    versionsbyte.
+   *Byggt 2026-12-12.* `utfall.go` (tornet), `vaktare_utfall.go`
+   (tornväktaren), `addCloudRoutes` i `moln.go`. Avvikelser och fynd:
+   - Utfallet har tiden, fröet, svårigheten, språket, rundorna och för
+     varje vandrare namnet, platsen (slot), klassen, guldet, hur det gick,
+     titeln, placeringen, om det var en människa, om AI:n spelade en del
+     och om hen blev invigd, och reprisen. Den som blev kvar i tornet har
+     placeringen 0, som på slutskärmen.
+   - Tornet skriver bara ner utfallet i molnläget och håller högst 20
+     vandringar som inte är hämtade. `GET /moln/utfall` ger dem och glömmer
+     dem.
+   - Tornet svarar på `/moln/` bara med huvudet `X-Ormtornet-Vaktare: 1`,
+     och tornväktaren svarar 404 på `/moln/` utifrån (också efter
+     `path.Clean`, som `/x/../moln/utfall`) och tar bort huvudet från det
+     som skickas vidare. Det räknas inte som en gissning, eftersom
+     nyckeln redan stämmer.
+   - Tornväktaren frågar var femte sekund och strax efter att någon har
+     anslutit eller gått. I steg 1 håller den de 50 senaste vandringarna i
+     minnet och skriver en rad i loggen; att spara dem är steg 4
+     (`onResult`). Hälsan visar `vandringar`, antalet sedan start.
+   - Testat: utfallet i spelet, gränsen på 20, läget, och en riktig
+     vandring i ett torn under tornväktaren (`TestVaktareOutcome`), där
+     tornet håller utfallet tills tornväktaren frågar. Det är det som gör
+     att utfallet tål ett versionsbyte; att den nya tornväktaren når de
+     övertagna tornen genom uttaget provades i steg 3 i server.md. Ett
+     byte mitt i en vandring som sedan tar slut är inte provat för sig.
+   - Molnprovet med 5 torn och 2 vandringar var: alla 10 vandringar kom
+     fram till tornväktaren.
+
 2. **Öppna torn.** Flaggan på värdsidan, `GET /ormtornet/oppna` och
    listan i introt. Provas med molnprovet och flera webbläsare.
 3. **Kliv in.** Tornet utan spelledare, starten efter väntetiden, AI som

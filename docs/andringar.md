@@ -32,6 +32,13 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Nivå 4, steg 1: tornet berättar
+
+- Ett torn i molnet berättar för tornväktaren om sitt läge och om varje
+  vandring som tar slut, med placeringen och reprisen. Det syns inte för
+  spelarna än; det är grunden för öppna torn, annalerna och de delade
+  repriserna (docs/niva4.md).
+
 ### Tornet i molnet, steg 9 (påbörjat)
 
 - En sida för ett torn som har stängt frågar inte längre servern varje
