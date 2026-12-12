@@ -1,5 +1,5 @@
 // Sidornas texter. De står i data/spelarsidan.json
-// och kommer på tornets språk från /texter/, som skript innan sidans eget
+// och kommer på vandrarens språk från /texter/, som skript innan sidans eget
 // skript (window.UI). Byts språket hämtar sidan nya texter med
 // refreshTexts och ritar om det som syns.
 "use strict";
@@ -42,7 +42,7 @@ async function refreshTexts(page, lang) {
   if (!lang || lang === UI.sprak || textsLoading) return false;
   textsLoading = true;
   try {
-    const r = await fetch("/texter/" + page + ".json", { cache: "no-store" });
+    const r = await fetch("/texter/" + page + ".json?sprak=" + lang, { cache: "no-store" });
     if (!r.ok) return false;
     window.UI = await r.json();
     applyTexts();

@@ -1054,13 +1054,23 @@ Föremålen och klasserna visas med sina beskrivningar och behöver inget
 
 ### Språk
 
-Tornet kan visas på svenska eller engelska. På GitHub Pages har introt
-och salen knappen **In English** (**På svenska**) uppe till höger. Valet
-sparas i webbläsaren; utan val blir det svenska om webbläsaren har
-svenska bland sina språk, annars engelska. Kliv in och Dagens torn ger ett
-torn på det språket, och ett nytt torn startar på det (`PageLang` i
-`web/app.js`). Inne i ett torn gäller tornets språk. Bygget lägger
-spelarsidans texter på båda språken i `texter/`, med introts rykten.
+Tornet kan visas på svenska eller engelska, och varje vandrare ser det på
+sitt eget språk, också när två står i samma rum. Introt och salen har
+knappen **In English** (**På svenska**) uppe till höger, och inne i tornet
+står samma val i frågetecknet. Valet sparas i webbläsaren; utan val blir
+det svenska om webbläsaren har svenska bland sina språk, annars engelska
+(`PageLang` i `web/app.js`). Byts språket mitt i en vandring står loggen
+som redan står kvar, och resten kommer på det nya språket. Salen visar
+tornets namn på ens eget språk och det andra svagare under.
+
+Tornet läser datafilerna på båda språken och lägger ihop dem till en Data
+där varje text som skiljer sig står på båda språken som en markör
+(`tvasprak.go`). Spelets kod använder texterna som vanligt, och språket
+väljs för varje mottagare när något skickas. Utfallen och repriserna
+sparas med båda språken, och tornväktaren lämnar ut annalerna och en
+delad repris på läsarens språk (parametern `sprak`). Simuleringen läser
+ett språk (`-sprak`). Bygget lägger spelarsidans texter på båda språken i
+`texter/`, med introts rykten.
 
 De svenska filerna är grunden. Översättningen ligger i `data/en/` med samma
 filnamn och innehåller bara texter. Siffror och val står bara i de svenska
@@ -1077,8 +1087,8 @@ som inte finns, ett tal, eller en platshållare som `{namn}` som den
 svenska texten inte har. `-kontrollera` skriver hur många texter i varje
 fil som är översatta, och ett test kräver att allt är översatt.
 
-Sidorna hämtar sina texter från `/texter/spelarsidan.js` (se
-`web/texter.js`). HTML:en har bara nycklar
+Sidorna hämtar sina texter från `/texter/spelarsidan.js?sprak=en` (se
+`web/texter.js`), och `/intro` och `/bok` tar samma parameter. HTML:en har bara nycklar
 (`data-t="nyckel"`), och skripten skriver texter med `t("nyckel")`. Byts
 språket hämtar öppna sidor de nya texterna utan att laddas om.
 
@@ -1174,6 +1184,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
   en telefon i Chromium (se Webbläsarprovet)
 - `verktyg/kortbilder.html` visar alla spelkortens och klasskortens bilder
 - `lang.go` språken: översättningarna i `data/en/` läggs över de svenska texterna
+- `tvasprak.go` varje vandrare sitt språk: datan med båda språken som markörer, och språket som väljs när något skickas
 - `web/texter.js` sidornas texter: `t()`, `applyTexts()` och språkbytet
 - `ws.go` en liten websocket-implementation utan beroenden
 - `sida.go` skriver sidorna för GitHub Pages (`-sida`)

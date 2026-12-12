@@ -561,10 +561,12 @@ func TestVaktareHall(t *testing.T) {
 		byCode[x["kod"].(string)] = x
 	}
 	a, b := byCode[codeA], byCode[codeB]
-	if a["nyckel"] != keyA || a["fas"] != "lobby" || a["oppen"] != true || a["namn"] == "" || a["sprak"] != "sv" {
+	// Namnet står på varje språk (tvasprak.go).
+	names, _ := a["namnen"].(map[string]any)
+	if a["nyckel"] != keyA || a["fas"] != "lobby" || a["oppen"] != true || a["namn"] == "" || names["sv"] != a["namn"] || names["en"] == "" || names["en"] == names["sv"] {
 		t.Errorf("torn A: %v", a)
 	}
-	if b["sprak"] != "en" || b["namn"] == a["namn"] {
+	if b["namn"] == a["namn"] {
 		t.Errorf("torn B: %v (A heter %v)", b, a["namn"])
 	}
 	if c, _ := do(t, srv, vReq{path: "/ormtornet/torn", origin: "-"}); c != 403 {
@@ -621,15 +623,15 @@ func TestVaktareWalkin(t *testing.T) {
 	var s towerStatus
 	json.Unmarshal(tw.status, &s)
 	v.mu.Unlock()
-	if s.Phase != phaseLobby || s.AI != walkinCrowd || s.Humans != 1 || s.Lang != "sv" {
+	if s.Phase != phaseLobby || s.AI != walkinCrowd || s.Humans != 1 || !marked(s.Lang) {
 		t.Fatalf("läget: %+v", s)
 	}
 	if c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`}); c != 200 || m["kod"] != code {
 		t.Errorf("andra kliv in: %d %v", c, m)
 	}
-	// Ett annat språk behöver ett nytt torn, men bara ett torn får finnas.
-	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"en"}`}); c != 503 {
-		t.Errorf("över gränsen: %d", c)
+	// Tornet är på alla språk, så den med ett annat språk kommer också hit.
+	if c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"en"}`}); c != 200 || m["kod"] != code {
+		t.Errorf("på engelska: %d %v", c, m)
 	}
 	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`}); c != 429 {
 		t.Errorf("för många från samma adress: %d", c)

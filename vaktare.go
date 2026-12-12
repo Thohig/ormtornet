@@ -123,7 +123,7 @@ type vaktare struct {
 	startIP   map[string]int    // torn som startar, per adress
 	newByIP   map[string][]time.Time
 	walkByIP  map[string][]time.Time   // kliv in per IP-adress (vaktare_klivin.go)
-	walkOpen  map[string]chan struct{} // kliv in-torn som startar, per språk och dag
+	walkOpen  map[string]chan struct{} // kliv in-torn som startar, per dag (dagens torn)
 	nameCount int                      // hur många namn tornen kan få (vaktare_salen.go)
 	naming    map[int]bool             // namn på torn som startar
 	badByIP   map[string][]time.Time

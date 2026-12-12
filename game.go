@@ -418,6 +418,7 @@ type Client struct {
 	send   chan []byte
 	player *Player
 	closed bool
+	lang   string // språket vandraren ser tornet på (tvasprak.go)
 }
 
 type Game struct {
@@ -939,6 +940,7 @@ func (g *Game) send(c *Client, v any) {
 	if err != nil {
 		return
 	}
+	b = renderJSON(b, c.lang) // mottagarens språk (tvasprak.go)
 	select {
 	case c.send <- b:
 	default:
@@ -1287,7 +1289,7 @@ func (g *Game) Join(c *Client, rawName string) {
 	// upptaget, som när två flikar i samma webbläsare öppnar tornet, får den
 	// nya ett eget namn.
 	for _, p := range g.players {
-		if p != nil && strings.EqualFold(p.Name, name) {
+		if p != nil && sameName(p.Name, name) {
 			if p.client != nil || (p.bot != nil && !p.takenOver) {
 				name = g.randomName()
 				break
@@ -2249,10 +2251,11 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 }
 
 type clientMsg struct {
-	T    string `json:"t"`
-	Name string `json:"name"`
-	A    string `json:"a"`
-	M    int    `json:"m"`
+	T     string `json:"t"`
+	Name  string `json:"name"`
+	A     string `json:"a"`
+	M     int    `json:"m"`
+	Sprak string `json:"sprak"` // med join och sprak: vandrarens språk
 }
 
 // serve sköter en websocket-anslutning tills den stängs.
@@ -2264,7 +2267,7 @@ type msgConn interface {
 }
 
 func (g *Game) serve(conn msgConn) {
-	c := &Client{conn: conn, send: make(chan []byte, 64)}
+	c := &Client{conn: conn, send: make(chan []byte, 64), lang: languages[0]}
 	if b, err := json.Marshal(versionMsg()); err == nil {
 		c.send <- b // först av allt: vilken version tornet är
 	}
@@ -2293,6 +2296,7 @@ func (g *Game) serve(conn msgConn) {
 		if json.Unmarshal(raw, &m) != nil {
 			continue
 		}
+		m.Name = stripMarks(m.Name) // ingen får lägga in egna markörer (tvasprak.go)
 		g.mu.Lock()
 		g.seen() // en spelare gör något, eller säger att sidan syns (puls)
 		switch m.T {
@@ -2306,7 +2310,16 @@ func (g *Game) serve(conn msgConn) {
 		}
 		switch m.T {
 		case "join":
+			if m.Sprak != "" {
+				c.lang = langOrDefault(m.Sprak)
+			}
 			g.Join(c, m.Name)
+		case "sprak":
+			// Vandraren byter språk: det nya gäller från det som skickas nu.
+			c.lang = langOrDefault(m.Sprak)
+			if c.player != nil {
+				g.send(c, g.stateFor(c.player))
+			}
 		case "act":
 			g.Act(c, m.A, m.M)
 		case "ready":

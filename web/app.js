@@ -404,7 +404,8 @@ function connect() {
   savedName = ""; // spara namnet igen, med ny tid, när tornet svarar
   ws.onopen = () => {
     $("conn").textContent = "";
-    send({ t: "join", name: myName });
+    // Varje vandrare ser tornet på sitt språk (docs/utan-spelledare.md).
+    send({ t: "join", name: myName, sprak: PageLang.chosen() });
   };
   ws.onmessage = (ev) => {
     let msg;
@@ -522,7 +523,7 @@ function handle(msg) {
   }
 }
 
-// Byte av språk: servern säger tornets språk i läget och i svaret från
+// Byte av språk: servern säger vandrarens språk i läget och i svaret från
 // /intro. Sidan hämtar de nya texterna och
 // ritar om det den själv har skrivit, utan att laddas om.
 async function changeLanguage(lang, againIntro) {
@@ -545,7 +546,7 @@ async function changeLanguage(lang, againIntro) {
   }
   if (!againIntro) return;
   try {
-    const info = await (await fetch("/intro", { cache: "no-store" })).json();
+    const info = await (await fetch("/intro?sprak=" + lang, { cache: "no-store" })).json();
     if (state && mapReady) MapView.draw(state);
   } catch {}
 }
@@ -1857,6 +1858,22 @@ $("helpbox").addEventListener("click", (e) => {
 // Raden B i styrningen öppnar Vandrarens bok (web/bok.js), och i introt en
 // egen knapp, som inte ska räknas som ett klick på introt.
 $("helpBok").addEventListener("click", () => Bok.open());
+// Språket byts för en själv, också mitt i en vandring. Det som redan står
+// i loggen står kvar; resten kommer på det nya språket.
+function switchLanguage() {
+  const lang = UI.sprak === "en" ? "sv" : "en";
+  PageLang.save(lang);
+  changeLanguage(lang, false);
+  send({ t: "sprak", sprak: lang });
+}
+$("helpSprak").addEventListener("click", switchLanguage);
+$("helpSprak").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    e.stopPropagation();
+    switchLanguage();
+  }
+});
 // På en pekskärm, där styrningen inte syns, står Boken i översta raden.
 $("bokBtn").addEventListener("click", () => Bok.open());
 $("introBok").addEventListener("click", (e) => {
@@ -2160,11 +2177,10 @@ function renderOverlay() {
   el.hidden = false;
 }
 
-// PageLang är sidans språk på GitHub Pages innan man är i ett torn, i
-// introt och salen. Valet sparas i webbläsaren; utan val blir det svenska
-// om webbläsaren har svenska bland sina språk, annars engelska. Kliv in,
-// Dagens torn och ett nytt torn får språket (web/natet.js). Inne i ett
-// torn gäller tornets språk.
+// PageLang är vandrarens språk, i introt, salen och tornet. Valet sparas i
+// webbläsaren; utan val blir det svenska om webbläsaren har svenska bland
+// sina språk, annars engelska. Tornet skickar allt på det språket
+// (tvasprak.go), och knappen i frågetecknet byter det.
 const PageLang = (() => {
   const KEY = "ormtornet-sprak";
   const hooks = [];
@@ -2197,16 +2213,19 @@ const PageLang = (() => {
     b.hidden = false;
     b.onclick = () => {
       const lang = UI.sprak === "en" ? "sv" : "en";
-      try {
-        localStorage.setItem(KEY, lang);
-      } catch {}
+      save(lang);
       load(lang);
     };
+  }
+  function save(lang) {
+    try {
+      localStorage.setItem(KEY, lang);
+    } catch {}
   }
   function hide() {
     $("sprakVal").hidden = true;
   }
-  return { chosen, load, show, hide, onChange: (f) => hooks.push(f) };
+  return { chosen, load, save, show, hide, onChange: (f) => hooks.push(f) };
 })();
 
 // Introt: tornet i en storm vid solnedgången, med rykten som tonar fram.
@@ -2420,7 +2439,7 @@ const Intro = (() => {
   Promise.resolve(!!(window.Natet && !window.Natet.moln))
     .then((choose) => {
       if (!choose) {
-        return fetch("/intro" + (document.visibilityState === "visible" ? "?synlig" : ""), { cache: "no-store" })
+        return fetch("/intro?sprak=" + PageLang.chosen() + (document.visibilityState === "visible" ? "&synlig" : ""), { cache: "no-store" })
           .then((r) => r.json());
       }
       // Inget torn finns än; det som introt behöver står i texterna, på

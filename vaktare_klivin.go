@@ -52,7 +52,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	if body.Daily && dailyOpen {
 		day = dayOf(time.Now())
 	}
-	key := lang + day
+	key := day // tornen är på alla språk (tvasprak.go)
 	for {
 		if t := v.pickWalkin(lang, day); t != nil {
 			reply := v.towerReply(t)
@@ -141,7 +141,9 @@ func (v *vaktare) pickWalkin(lang, day string) *tower {
 			continue
 		}
 		var s towerStatus
-		if json.Unmarshal(t.status, &s) != nil || s.Phase != phaseLobby || s.Free <= 0 || s.Lang != lang ||
+		// Ett torn på alla språk (tvasprak.go) passar alla; ett torn från
+		// en äldre version bara den med samma språk.
+		if json.Unmarshal(t.status, &s) != nil || s.Phase != phaseLobby || s.Free <= 0 || (s.Lang != lang && !marked(s.Lang)) ||
 			(s.StartsIn > 0 && s.StartsIn < walkinSoon) {
 			continue
 		}

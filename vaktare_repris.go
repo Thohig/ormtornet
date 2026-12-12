@@ -175,8 +175,10 @@ func (s *replayStore) count() int {
 	return n
 }
 
-// replay svarar på GET /ormtornet/repris/<id>. Reprisen ligger packad och
-// skickas packad till den som tar emot gzip, som alla webbläsare gör.
+// replay svarar på GET /ormtornet/repris/<id>?sprak=en. Reprisen ligger
+// packad, med texterna på alla språk (tvasprak.go), och skickas på språket
+// i parametern sprak, packad till den som tar emot gzip, som alla
+// webbläsare gör.
 func (v *vaktare) replay(w http.ResponseWriter, r *http.Request, id string) {
 	if v.replays == nil || !validReplayID(id) {
 		vError(w, http.StatusNotFound, "okant")
@@ -187,6 +189,17 @@ func (v *vaktare) replay(w http.ResponseWriter, r *http.Request, id string) {
 		vError(w, http.StatusNotFound, "okant")
 		return
 	}
+	zr, err := gzip.NewReader(bytes.NewReader(b))
+	if err != nil {
+		vError(w, http.StatusInternalServerError, "fel")
+		return
+	}
+	raw, err := io.ReadAll(zr)
+	if err != nil {
+		vError(w, http.StatusInternalServerError, "fel")
+		return
+	}
+	raw = renderJSON(raw, langOrDefault(r.URL.Query().Get("sprak")))
 	h := w.Header()
 	h.Set("Content-Type", "application/json")
 	// En repris ändras aldrig.
@@ -194,15 +207,12 @@ func (v *vaktare) replay(w http.ResponseWriter, r *http.Request, id string) {
 	h.Add("Vary", "Accept-Encoding")
 	if strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 		h.Set("Content-Encoding", "gzip")
-		w.Write(b)
+		zw := gzip.NewWriter(w)
+		zw.Write(raw)
+		zw.Close()
 		return
 	}
-	zr, err := gzip.NewReader(bytes.NewReader(b))
-	if err != nil {
-		vError(w, http.StatusInternalServerError, "fel")
-		return
-	}
-	io.Copy(w, zr)
+	w.Write(raw)
 }
 
 // useReplayStore låter tornväktaren spara vandringarna i mappen dir.

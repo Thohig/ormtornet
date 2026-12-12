@@ -284,6 +284,7 @@ body.valet #introBok { display: none; }
   cursor: pointer;
 }
 .salenRad .namn { color: var(--hi); }
+.salenRad .namn .annat { display: block; color: var(--chalk); font-size: 11px; opacity: 0.7; }
 .salenRad .lage, .salenRad .vad { text-align: right; }
 .salenRad:hover:not(:disabled), .salenRad:focus-visible { border-color: var(--hi); outline: none; }
 .salenRad:disabled { opacity: 0.5; cursor: default; }

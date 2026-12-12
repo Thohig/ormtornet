@@ -18,20 +18,20 @@ const maxHall = 50
 
 // hallTower är ett torn i salen.
 type hallTower struct {
-	Code       string `json:"kod"`
-	Key        string `json:"nyckel"`
-	Name       string `json:"namn"`
-	Phase      string `json:"fas"`
-	Round      int    `json:"runda,omitempty"`
-	StartsIn   int    `json:"start_om,omitempty"`
-	Humans     int    `json:"manniskor"`
-	AI         int    `json:"ai"`
-	Free       int    `json:"lediga"`
-	Difficulty string `json:"svarighet"`
-	DiffName   string `json:"svarighet_namn"`
-	Lang       string `json:"sprak"`
-	Open       bool   `json:"oppen"`            // går att gå in i nu
-	Daily      bool   `json:"dagens,omitempty"` // dagens torn (dagens.go)
+	Code       string            `json:"kod"`
+	Key        string            `json:"nyckel"`
+	Name       string            `json:"namn"`   // på första språket
+	Names      map[string]string `json:"namnen"` // på varje språk (tvasprak.go)
+	Phase      string            `json:"fas"`
+	Round      int               `json:"runda,omitempty"`
+	StartsIn   int               `json:"start_om,omitempty"`
+	Humans     int               `json:"manniskor"`
+	AI         int               `json:"ai"`
+	Free       int               `json:"lediga"`
+	Difficulty string            `json:"svarighet"`
+	DiffName   string            `json:"svarighet_namn"`
+	Open       bool              `json:"oppen"`            // går att gå in i nu
+	Daily      bool              `json:"dagens,omitempty"` // dagens torn (dagens.go)
 	started    time.Time
 }
 
@@ -59,9 +59,13 @@ func (v *vaktare) hall(w http.ResponseWriter, r *http.Request) {
 		if json.Unmarshal(t.status, &s) != nil {
 			continue
 		}
-		list = append(list, hallTower{Code: t.code, Key: t.playerKey, Name: s.Name, Phase: s.Phase, Round: s.Round,
-			StartsIn: s.StartsIn, Humans: s.Humans, AI: s.AI, Free: s.Free, Difficulty: s.Difficulty,
-			DiffName: s.DiffName, Lang: s.Lang, Daily: t.daily != "", started: t.started,
+		names := map[string]string{}
+		for _, l := range languages {
+			names[l] = render(s.Name, l)
+		}
+		list = append(list, hallTower{Code: t.code, Key: t.playerKey, Name: names[languages[0]], Names: names,
+			Phase: s.Phase, Round: s.Round, StartsIn: s.StartsIn, Humans: s.Humans, AI: s.AI, Free: s.Free,
+			Difficulty: s.Difficulty, DiffName: render(s.DiffName, languages[0]), Daily: t.daily != "", started: t.started,
 			Open: (s.Phase == phaseLobby || s.Phase == phaseEnd) && s.Free > 0})
 	}
 	free := v.cfg.MaxTowers - len(v.towers) - v.starting

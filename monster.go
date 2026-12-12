@@ -146,11 +146,17 @@ func (g *Game) guardMod(a string) int {
 }
 
 func lowerFirst(s string) string {
+	if strings.HasPrefix(s, string(markStart)) {
+		return eachLang(s, func(t, _ string) string { return lowerFirst(t) })
+	}
 	r, n := utf8.DecodeRuneInString(s)
 	return string(unicode.ToLower(r)) + s[n:]
 }
 
 func upperFirst(s string) string {
+	if strings.HasPrefix(s, string(markStart)) {
+		return eachLang(s, func(t, _ string) string { return upperFirst(t) })
+	}
 	r, n := utf8.DecodeRuneInString(s)
 	return string(unicode.ToUpper(r)) + s[n:]
 }

@@ -35,8 +35,6 @@
     "salen_platser": "{antal} av {av} väntar",
     "salen_vandrare": "{antal} vandrare",
     "salen_ai": "{antal} AI",
-    "salen_sv": "svenska",
-    "salen_en": "engelska",
 
     "_namn": "Skärmen när tornet inte släpper in en, som när det är fullt.",
     "namn_tillbaka": "Tillbaka",

@@ -12,8 +12,8 @@
 //   node verktyg/provspelare.mjs <port> <namn> <antal vandringar> [loggfil]
 //
 // Porten är den lokala tornväktarens (go run ., dev.go). Provspelaren går
-// in med Kliv in, som för alla som startar samtidigt till samma torn, på
-// språket i ORMTORNET_SPRAK (förval sv). Vandringen börjar när alla är
+// in med Kliv in, som för alla som startar samtidigt till samma torn, och
+// spelar på språket i ORMTORNET_SPRAK (förval sv). Vandringen börjar när alla är
 // redo, så provspelaren väntar med Redo i lobbyn tills så många människor
 // som ORMTORNET_ANTAL säger (förval 1) är där. Starta dem samtidigt.
 //
@@ -143,7 +143,8 @@ function choose() {
   return { a: "vanta" };
 }
 
-ws.onopen = () => send({ t: "join", name });
+// Varje vandrare har sitt språk; tornet skickar allt på det (tvasprak.go).
+ws.onopen = () => send({ t: "join", name, sprak: process.env.ORMTORNET_SPRAK || "sv" });
 ws.onclose = () => { w("STÄNGD"); process.exit(0); };
 ws.onmessage = (ev) => {
   const msg = JSON.parse(ev.data);

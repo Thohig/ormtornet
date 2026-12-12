@@ -536,7 +536,22 @@ func pick(list []string) string {
 }
 
 // fill byter ut {nyckel} mot värden. vars är par: nyckel, värde, nyckel, värde ...
+// Har både texten och ett värde markörer (tvasprak.go) fylls varje språk
+// för sig, så att markörerna inte hamnar i varandra.
 func fill(s string, vars ...string) string {
+	if marked(s) {
+		for i := 1; i < len(vars); i += 2 {
+			if marked(vars[i]) {
+				return eachLang(s, func(text, lang string) string {
+					v := make([]string, len(vars))
+					for j := range vars {
+						v[j] = render(vars[j], lang)
+					}
+					return fill(text, v...)
+				})
+			}
+		}
+	}
 	for i := 0; i+1 < len(vars); i += 2 {
 		s = strings.ReplaceAll(s, "{"+vars[i]+"}", vars[i+1])
 	}

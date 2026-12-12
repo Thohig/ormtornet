@@ -187,6 +187,21 @@ skrivs om; ordet "spelledare" försvinner ur spelets texter.
 3. **Varje vandrare sitt språk.** Tornet läser alla språk, texterna
    skrivs per mottagare, slutet byggs per språk och det som sparas blir
    utan språk. Språket i salen följer med, och knappen i tornet byter det.
+   *Byggt 2026-12-13, efter steg 4 och 5*, som gjorde det enklare.
+   Tornet läser datafilerna på båda språken och lägger ihop dem till en
+   Data där varje text som skiljer sig står på båda språken som en
+   markör (`tvasprak.go`, `loadBilingual`). Spelets kod väljer, fyller i
+   och lägger ihop texterna som förut, och `g.send` väljer mottagarens
+   språk ur varje markör när meddelandet skickas. Så blev det inte 200
+   ändrade ställen utan en handfull: `fill`, `upperFirst`, viskningens
+   svar, namnen som känns igen på båda språken och berättelsen. Det som
+   sparas (utfallen och repriserna) behåller markörerna, och tornväktaren
+   väljer läsarens språk när den lämnar ut annalerna och en delad repris.
+   Salen visar tornets namn på ens eget språk med det andra svagare
+   under, och Kliv in samlar alla språk i samma torn. Språket skickas
+   med när man går in, och raden In English / På svenska i frågetecknet
+   byter det. Tester och simuleringen läser ett språk och ser inga
+   markörer.
 4. **Städningen.** Värdsidan, `host.go`, inställningarna, svårigheterna i
    annalerna och texterna tas bort ur koden och dokumenten.
    *Byggt 2026-12-13, tillsammans med steg 5*, eftersom båda skrev om

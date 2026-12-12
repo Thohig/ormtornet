@@ -261,5 +261,6 @@ func (v *vaktare) annalsReply(w http.ResponseWriter, r *http.Request) {
 	} else {
 		w.Header().Set("Cache-Control", "public, max-age=2")
 	}
-	writeJSON(w, http.StatusOK, reply)
+	// Namnen, titlarna och tornen står på alla språk (tvasprak.go).
+	writeJSONLang(w, r, http.StatusOK, reply)
 }

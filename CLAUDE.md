@@ -105,11 +105,14 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 - **fröet**: talet som avgör tornet; samma frö och samma drag ger samma
   vandring (`seed.go`). Det går bara att välja med `-fro` för den som
   provar, och en sådan vandring räknas inte i annalerna.
-- **språket**: tornets språk, svenska eller engelska, från språkvalet när
-  tornet startas (`lang.go`). Översättningarna ligger i
-  `data/en/` med bara texter. På Pages har introt och salen **språkvalet**,
-  knappen In English / På svenska, som ger språket för Kliv in, Dagens
-  torn och ett nytt torn (`PageLang` i `web/app.js`).
+- **språket**: varje vandrares eget språk, svenska eller engelska
+  (`c.lang` i `game.go`). Tornet har inget språk sedan 2026-12-13: det
+  läser båda och har varje text som skiljer sig som en **markör** med
+  båda språken, och `g.send` väljer mottagarens (`tvasprak.go`,
+  `lang.go`). Översättningarna ligger i `data/en/` med bara texter.
+  Introt och salen har **språkvalet**, knappen In English / På svenska,
+  som är ens språk och följer med in i tornet, där samma val står i
+  frågetecknet (`PageLang` i `web/app.js`).
 - **sidornas texter**: spelarsidans egna texter i
   `data/spelarsidan.json`. HTML:en har nycklar (`data-t`), och skripten
   använder `t()` (`web/texter.js`).

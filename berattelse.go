@@ -201,10 +201,12 @@ func (g *Game) storyPersons() []storyPerson {
 			// Raden börjar redan med namnet: "Sigge. Fällde en grönaktig
 			// skepnad." Krönikans texter börjar med namnet och verbet.
 			e := g.chron[best]
-			text := e.text
-			if rest, ok := strings.CutPrefix(text, p.Name+" "); ok {
-				text = upperFirst(rest)
-			}
+			text := eachLang(e.text, func(t, lang string) string {
+				if rest, ok := strings.CutPrefix(t, render(p.Name, lang)+" "); ok {
+					return upperFirst(rest)
+				}
+				return t
+			})
 			parts = append(parts, text)
 			moment = text
 			ended = sd.Slag[g.storyKind(e)].ID == "dod"
@@ -328,10 +330,11 @@ func (g *Game) storyHighlights() []storyPart {
 		}
 		for _, i := range rand.Perm(len(list)) {
 			text = upperFirst(fill(list[i], vars...))
-			shape = strings.Replace(text, upperFirst(nar), "", 1)
+			// Formen jämförs på första språket (tvasprak.go).
+			shape = strings.Replace(render(text, languages[0]), render(upperFirst(nar), languages[0]), "", 1)
 			for j := 1; j < len(e.vars); j += 2 {
 				if e.vars[j] != "" {
-					shape = strings.ReplaceAll(shape, e.vars[j], "")
+					shape = strings.ReplaceAll(shape, render(e.vars[j], languages[0]), "")
 				}
 			}
 			if !said[shape] {

@@ -124,7 +124,7 @@ func (g *Game) namePartText(src, i int) string {
 	if i < len(a.Platser) {
 		plats = pick(a.Platser[i])
 	}
-	return strings.NewReplacer("{plats}", plats, "{del}", strings.ToUpper(g.serpentName[i])).Replace(pick(a.Delar[partSources[src]]))
+	return fill(pick(a.Delar[partSources[src]]), "plats", plats, "del", strings.ToUpper(g.serpentName[i]))
 }
 
 // partsOnLevelUp: från nivå 3 hör den som inte har läst ristningen åt

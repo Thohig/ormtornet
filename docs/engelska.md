@@ -1,8 +1,12 @@
 # Engelska
 
-Plan för att tornet ska kunna spelas på engelska. Spelledaren väljer
-språket på värdsidan, och hela tornet följer valet: spelarsidan,
+Plan för att tornet ska kunna spelas på engelska. Spelledaren valde
+språket på värdsidan, och hela tornet följde valet: spelarsidan,
 värdsidan och spelets texter.
+
+Sedan 2026-12-13 har tornet inget språk: varje vandrare ser det på sitt,
+också när två står i samma rum (docs/utan-spelledare.md, Språket, och
+`tvasprak.go`). Översättningarna i `data/en/` är desamma.
 
 ## Läget
 

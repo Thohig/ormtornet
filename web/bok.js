@@ -91,7 +91,7 @@ window.Bok = (() => {
   // att den följer tornets språk och innehåll.
   function hamta() {
     if (hamtar) return hamtar;
-    hamtar = fetch("/bok", { cache: "no-store" })
+    hamtar = fetch("/bok?sprak=" + UI.sprak, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((v) => {
         innehall = v;
@@ -284,7 +284,7 @@ window.Bok = (() => {
           .join(" · ");
         const rad = el("span", "om", om);
         const a = el("a", "", t("bok_annaler_repris"));
-        a.href = "repris.html#id=" + encodeURIComponent(r.id) + (r.sprak === "en" ? "&sprak=en" : "");
+        a.href = "repris.html#id=" + encodeURIComponent(r.id) + (UI.sprak === "en" ? "&sprak=en" : "");
         a.target = "_blank";
         a.rel = "noopener";
         rad.append(" · ", a);

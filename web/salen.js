@@ -54,7 +54,9 @@ const Salen = (() => {
 
   function crowdText(tw) {
     if (!tw.oppen) return t("salen_vandrare", { antal: tw.manniskor + tw.ai });
-    return t("salen_platser", { antal: tw.manniskor, av: tw.manniskor + tw.lediga + tw.ai }) +
+    // AI-spelarna ger plats åt människor (klivin.go), så de lediga
+    // platserna räknar redan med dem.
+    return t("salen_platser", { antal: tw.manniskor, av: tw.manniskor + tw.lediga }) +
       (tw.ai > 0 ? " · " + t("salen_ai", { antal: tw.ai }) : "");
   }
 
@@ -80,11 +82,26 @@ const Salen = (() => {
       const s = row.querySelector("." + cls);
       if (s.textContent !== text) s.textContent = text;
     };
-    set("namn", tw.namn || "?");
+    // Namnet på ens eget språk, och det andra svagare under, så att vänner
+    // med olika språk hittar samma torn (docs/utan-spelledare.md).
+    const names = tw.namnen || {};
+    const own = names[UI.sprak] || tw.namn || "?";
+    const other = Object.entries(names).find(([l, n]) => l !== UI.sprak && n && n !== own);
+    const namn = row.querySelector(".namn");
+    if (namn.dataset.text !== own + "|" + (other ? other[1] : "")) {
+      namn.dataset.text = own + "|" + (other ? other[1] : "");
+      namn.textContent = own;
+      if (other) {
+        const s = document.createElement("small");
+        s.className = "annat";
+        s.lang = other[0];
+        s.textContent = other[1];
+        namn.append(s);
+      }
+    }
     set("lage", phaseText(tw));
     set("vem", crowdText(tw));
-    set("vad", [tw.dagens ? t("salen_dagens_rad") : "", t(tw.sprak === "en" ? "salen_en" : "salen_sv")]
-      .filter(Boolean).join(" · "));
+    set("vad", tw.dagens ? t("salen_dagens_rad") : "");
     row.disabled = !tw.oppen;
     return row;
   }

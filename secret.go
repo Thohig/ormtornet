@@ -31,9 +31,12 @@ func normalizeWhisper(s string) string {
 // whisperMatches är sant när viskningen innehåller något av svaren som hela ord.
 func whisperMatches(whisper string, answers []string) bool {
 	w := " " + normalizeWhisper(whisper) + " "
-	for _, a := range answers {
-		if a = normalizeWhisper(a); a != "" && strings.Contains(w, " "+a+" ") {
-			return true
+	for _, raw := range answers {
+		// Svaren gäller på alla språk (tvasprak.go).
+		for _, l := range languages {
+			if a := normalizeWhisper(render(raw, l)); a != "" && strings.Contains(w, " "+a+" ") {
+				return true
+			}
 		}
 	}
 	return false

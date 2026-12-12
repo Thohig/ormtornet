@@ -49,7 +49,7 @@ func main() {
 	site := flag.String("sida", "", "skriv sidorna för GitHub Pages till mappen och avsluta (verktyg/bygg-sida.sh)")
 	towerName := flag.Int("tornnamn", -1, "med -moln: tornets namn i salen, som plats i tornnamn i namn.json (tornväktaren väljer det)")
 	daily := flag.String("dagens", "", "med -moln: dagens torn för datumet (ÅÅÅÅ-MM-DD), med dagens frö i varje vandring (dagens.go)")
-	cloud := flag.Bool("moln", false, "kör ett torn åt tornväktaren (docs/server.md): språket som JSON på stdin, raden redo på stdout")
+	cloud := flag.Bool("moln", false, "kör ett torn åt tornväktaren (docs/server.md): inställningarna som JSON på stdin, raden redo på stdout")
 	showVersion := flag.Bool("version", false, "skriv tornets version och avsluta")
 	vaktareMode := flag.Bool("vaktare", false, "kör tornväktaren, som startar tornen i molnläge och skickar /ormtornet/<kod>/ dit (docs/server.md)")
 	origins := flag.String("origins", "https://thohig.github.io", "tornväktaren: webbplatserna som får använda tornen, med komma emellan")
@@ -150,6 +150,7 @@ func main() {
 	if err != nil {
 		fmt.Printf("Kunde inte läsa inställningarna (%v). Använder standard.\n", err)
 	}
+	// Tornet har inget språk: var och en ser det på sitt (tvasprak.go).
 	cfg = walkinSettings(langOrDefault(settings.Sprak)).applyTo(cfg)
 	cfg.Walkin = true
 	cfg.IdleClose = max(0, *idleClose)
@@ -162,7 +163,7 @@ func main() {
 	}
 	cfg.TowerName = *towerName
 
-	data, _, err := loadDataLang(*dataPath, cfg.Lang)
+	data, err := loadBilingual(*dataPath)
 	if err != nil {
 		log.Fatalf("kunde inte läsa datafilerna: %v", err)
 	}

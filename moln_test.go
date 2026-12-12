@@ -218,7 +218,8 @@ func TestCloudTower(t *testing.T) {
 		return resp.StatusCode, b
 	}
 
-	code, body := get("/intro", false)
+	// Tornet är på alla språk; introt kommer på det sidan ber om.
+	code, body := get("/intro?sprak=en", false)
 	var intro introInfo
 	if code != 200 || json.Unmarshal(body, &intro) != nil || intro.Version != version || intro.Protokoll != protocol || intro.Sprak != "en" {
 		t.Fatalf("/intro för en spelare: %d %s", code, body)
@@ -227,10 +228,10 @@ func TestCloudTower(t *testing.T) {
 	if code, _ = get("/spelledare/status", true); code != http.StatusNotFound {
 		t.Fatalf("värdsidan: %d, vill ha 404", code)
 	}
-	// Inställningarna är tornens fasta; bara språket kommer från stdin.
+	// Inställningarna är tornens fasta, och tornet är på alla språk.
 	code, body = get("/moln/lage", false)
 	var st towerStatus
-	if code != 200 || json.Unmarshal(body, &st) != nil || st.AI != walkinCrowd || st.Lang != "en" || st.Difficulty != "normal" {
+	if code != 200 || json.Unmarshal(body, &st) != nil || st.AI != walkinCrowd || !marked(st.Lang) || st.Difficulty != "normal" {
 		t.Fatalf("läget: %d %s", code, body)
 	}
 	if code, _ = get("/", false); code != http.StatusNotFound {

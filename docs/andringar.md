@@ -6,6 +6,21 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### Tornet utan spelledare, steg 3: varje vandrare sitt språk
+
+- Tornet har inget språk längre. Var och en ser det på sitt eget, också
+  när två står i samma rum: loggen, spelkorten, boken, slutet och
+  berättelsen.
+- Språket väljs med In English / På svenska i introt och salen och följer
+  med in i tornet. Inne i tornet byter raden In English / På svenska i
+  frågetecknet det, när som helst. Det som redan står i loggen står kvar.
+- Salen visar tornets namn på ditt språk och det andra svagare under, så
+  att vänner med olika språk hittar samma torn. Kliv in tar alla till
+  samma torn, oavsett språk.
+- Tornets annaler och en delad repris visas på läsarens språk.
+- Salen säger "0 av 8 väntar" i stället för att räkna AI-spelarna två
+  gånger.
+
 ### Tornet utan spelledare, steg 4 och 5: städningen och det lokala läget
 
 - Värdsidan och spelledaren är borta, och med dem utkastningen, Läs om

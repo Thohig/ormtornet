@@ -15,6 +15,17 @@ type NameData struct {
 	Tillnamn []string `json:"tillnamn"`
 }
 
+// sameName säger om name, som sidan skickar, är namnet tornet gav: på
+// något av språken, eftersom tillnamnen är översatta.
+func sameName(given, name string) bool {
+	for _, l := range languages {
+		if strings.EqualFold(render(given, l), name) {
+			return true
+		}
+	}
+	return false
+}
+
 // firstName är det första ordet i ett namn, i små bokstäver.
 func firstName(name string) string {
 	f, _, _ := strings.Cut(name, " ")

@@ -1,6 +1,7 @@
 // Sidan repris.html: en delad vandring från tornet i molnet (docs/niva4.md,
-// Delade repriser). Länken är repris.html#id=<id>, med &sprak=en för ett
-// engelskt torn. Sidan hämtar reprisen och placeringen från tornväktaren
+// Delade repriser). Länken är repris.html#id=<id>, med &sprak=en för den
+// som delade på engelska. Läsaren ser den på sitt eget språk, det hen har
+// valt i salen, och annars på länkens (tvasprak.go). Sidan hämtar reprisen och placeringen från tornväktaren
 // (GET /ormtornet/repris/<id>, vaktare_repris.go), visar placeringen och
 // spelar reprisen med web/repris.js, som på slutskärmen.
 "use strict";
@@ -10,11 +11,16 @@
   const id = link.get("id") || "";
   const $ = (id) => document.getElementById(id);
   let data = null;
+  let lang = link.get("sprak") === "en" ? "en" : "sv";
+  try {
+    const own = localStorage.getItem("ormtornet-sprak");
+    if (own === "sv" || own === "en") lang = own;
+  } catch {}
 
-  // Ett engelskt torn: texterna på engelska, som bygget lägger bredvid de
+  // På engelska: texterna på engelska, som bygget lägger bredvid de
   // svenska (sida.go).
   function loadTexts() {
-    if (link.get("sprak") !== "en") return Promise.resolve();
+    if (lang !== "en") return Promise.resolve();
     return new Promise((done) => {
       const s = document.createElement("script");
       s.src = "texter/spelarsidan.en.js" + (window.ORMTORNET_V || "");
@@ -39,7 +45,7 @@
     }
     let r;
     try {
-      r = await fetch(String(window.ORMTORNET_MOLN).replace(/\/+$/, "") + "/repris/" + id);
+      r = await fetch(String(window.ORMTORNET_MOLN).replace(/\/+$/, "") + "/repris/" + id + "?sprak=" + lang);
     } catch {
       say("rs_svarar_inte");
       return;
