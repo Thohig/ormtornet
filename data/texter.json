@@ -997,7 +997,7 @@
       "I ett hörn ligger {foremal}."
     ],
     "sen_ankomst": [
-      "{namn}, vandringen har just tagit slut. Du är med när nästa torn reser sig. Tryck Enter när du är redo (på en pekskärm: Nytt torn)."
+      "{namn}, vandringen har just tagit slut. Du är med när nästa torn reser sig. Tryck Enter när du vill vandra igen (på en pekskärm: En vandring till)."
     ],
     "lobby": [
       "Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när alla är redo, eller tio sekunder efter att fler än hälften är det, och ni är minst {min}."
@@ -1015,7 +1015,7 @@
       "Fler än hälften är redo. Vandringen börjar om {sek} sekunder, och de som inte är redo följer med."
     ],
     "majoritet_nytt": [
-      "Fler än hälften vill vidare. Ett nytt torn reser sig om {sek} sekunder."
+      "Fler än hälften vill vandra igen. Ett nytt torn reser sig om {sek} sekunder."
     ],
     "start": [
       "Solen står {sol} handsbredder över horisonten.",
@@ -1437,7 +1437,7 @@
       "Ett nytt torn reser sig ur dimman. Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när alla är redo, eller tio sekunder efter att fler än hälften är det."
     ],
     "spela_igen": [
-      "Tryck Enter för att gå in i ett nytt torn (på en pekskärm: Nytt torn)."
+      "Tryck Enter för en vandring till (på en pekskärm: En vandring till), eller gå till salen."
     ],
     "utkastad": [
       "Spelledaren har kastat ut dig ur tornet. Du kan komma tillbaka när nästa vandring har börjat."

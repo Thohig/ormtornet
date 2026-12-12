@@ -771,6 +771,9 @@ function renderChron() {
   next.textContent = me && me.ready ? t("nu_vantar") : t("knapp_nytt_torn");
   next.disabled = !!(me && me.ready);
   $("chronHost").hidden = !end || !state.vard;
+  // Till salen: ut ur tornet, för att välja ett annat eller sluta
+  // (docs/utan-spelledare.md). Bara i molnet, där salen finns.
+  $("chronHall").hidden = !end || !(window.Natet && window.Natet.moln);
   $("chronReplay").hidden = !end || !state.repris;
   $("chronShare").hidden = !end || !state.repris || !state.repris_id;
   annalLine(end ? state.repris_id : "");
@@ -1005,6 +1008,7 @@ $("chronRestBtn").addEventListener("click", () => {
 $("chronNext").addEventListener("click", () => send({ t: "ready" }));
 $("chronHost").addEventListener("click", goHost);
 $("chronReplay").addEventListener("click", () => Repris.open(state && state.repris));
+$("chronHall").addEventListener("click", toHall);
 $("chronShare").addEventListener("click", () => shareReplay(state && state.repris_id));
 
 // annalLine visar på slutskärmen var vandringen kom i Tornets annaler
@@ -2003,6 +2007,16 @@ function renderHost() {
   el.appendChild(b);
 }
 
+// toHall lämnar tornet och går till salen, förbi introts storm. Den som
+// går räknas inte längre i rösten om en vandring till.
+function toHall() {
+  try {
+    sessionStorage.setItem("ormtornet-salen", "1");
+    sessionStorage.setItem("ormtornet-intro", "1");
+  } catch {}
+  location.href = location.pathname + location.search;
+}
+
 // goHost går till värdsidan i samma flik. Vandraren står kvar i lobbyn en
 // stund och tas tillbaka med Till spelet.
 function goHost() {
@@ -2077,7 +2091,14 @@ function updateTimer() {
     return;
   }
   if (state.phase === "slut") {
-    el.textContent = t(state.sun > 0 ? "topp_slut" : "topp_solen_nere") + (left > 0 ? " · " + t("topp_nytt_om", { sek: left }) : "");
+    // Rösterna för en vandring till (rosterna.go): hur många av dem som är
+    // kvar som vill.
+    const humans = state.players.filter((p) => p.online && !p.bot);
+    const ready = humans.filter((p) => p.ready).length;
+    let lage = t(state.sun > 0 ? "topp_slut" : "topp_solen_nere");
+    if (ready > 0) lage += " · " + t("topp_vill_igen", { redo: ready, av: humans.length });
+    if (left > 0) lage += " · " + t("topp_nytt_om", { sek: left });
+    el.textContent = lage;
     el.classList.remove("urgent");
     return;
   }
@@ -2464,7 +2485,13 @@ const Intro = (() => {
         PageLang.show();
         renderChoice();
         askCloud();
-        return Object.assign({}, window.ORMTORNET_INTRO);
+        // Från Till salen i slutet: direkt till salen, utan stormen.
+        let toHallNow = false;
+        try {
+          toHallNow = sessionStorage.getItem("ormtornet-salen") === "1";
+          sessionStorage.removeItem("ormtornet-salen");
+        } catch {}
+        return Object.assign({ tillSalen: toHallNow }, window.ORMTORNET_INTRO);
       });
     })
     .then((info) => {
@@ -2473,7 +2500,7 @@ const Intro = (() => {
       // Spelledaren som kommer från värdsidan har redan sett introt.
       // Ljudet startar då vid första tryck eller klick, eftersom
       // webbläsaren bara släpper fram ljud efter något man själv gör.
-      if (info.vard && wantsToPlay) {
+      if ((info.vard && wantsToPlay) || info.tillSalen) {
         wakeSoundOnTouch();
         finish();
         return;

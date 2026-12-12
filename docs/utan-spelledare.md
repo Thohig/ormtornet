@@ -180,6 +180,10 @@ skrivs om; ordet "spelledare" försvinner ur spelets texter.
    startat.
 2. **Slutet.** En vandring till och Till salen i slutet, och Till
    värdsidan bort.
+   *Byggt 2026-12-13.* Knappen heter En vandring till, översta raden
+   säger hur många som vill, och Till salen (`toHall` i `web/app.js`) tar
+   en till salen förbi stormen. Till värdsidan försvinner med värdsidan i
+   steg 4.
 3. **Varje vandrare sitt språk.** Tornet läser alla språk, texterna
    skrivs per mottagare, slutet byggs per språk och det som sparas blir
    utan språk. Språket i salen följer med, och knappen i tornet byter det.

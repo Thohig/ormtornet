@@ -6,6 +6,14 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### Tornet utan spelledare, steg 2: slutsidan
+
+- Nytt torn heter **En vandring till**. Det är fortfarande en röst, och
+  översta raden säger hur många som vill, till exempel "2 av 3 vill en
+  vandring till".
+- **Till salen** är ny i slutet. Den tar dig ut ur tornet och till salen,
+  utan stormen, och du räknas inte längre i rösten.
+
 ### Tornet utan spelledare, steg 1: tornen i molnet
 
 - Starta ett nytt torn i salen tar dig direkt till lobbyn i det nya
