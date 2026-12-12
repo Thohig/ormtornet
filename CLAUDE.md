@@ -309,6 +309,10 @@ Skriv dit när ett steg är klart.
   (guldet hos den som blev kvar och ormens hög i berättelsen, den dödes
   guld, solen som sjunker fortare när hälften är ute eller döda och
   källarvalven nära där man föll).
+- [docs/provspel-2026-12-12.md](docs/provspel-2026-12-12.md): tornet i
+  molnet över internet med robotar och värdlänken i telefonens storlek,
+  felet med den stängda värdsidan som frågade servern, och listan för
+  provspelet med människor, som återstår.
 - [docs/ormkorten.md](docs/ormkorten.md): att ormkorten syns, med kortet
   som vänds upp, sömnmätaren, uppvaknandet, leken bredvid guldhögen och
   korten i krönikan. Allt är byggt.

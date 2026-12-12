@@ -841,3 +841,8 @@ fungerar som förut efter vart och ett.
    datorn och spelar vidare från telefonen; spelarna på olika nät. Det är
    samtidigt steg 5 i [github-pages.md](github-pages.md), för tornet i
    fliken.
+   *Påbörjat 2026-12-12.* Det som går att prova från en dator är gjort, med
+   robotar över internet och värdlänken i telefonens storlek, och ett fel
+   är rättat (en stängd värdsida frågade servern varje sekund). Provet med
+   människor på olika nät och riktiga telefoner återstår; listan står i
+   [provspel-2026-12-12.md](provspel-2026-12-12.md).

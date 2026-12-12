@@ -411,6 +411,15 @@ window.Natet = (() => {
 
     window.fetch = function (input, init) {
       if (!isTowerPath(input)) return realFetch(input, init);
+      // Ett torn som har stängt eller inte finns svarar sidan själv på, så
+      // att en sida som står kvar inte frågar servern varje sekund.
+      if (gone) {
+        const why = gone === "natet_moln_stangt" ? ["stangt", 410] : ["okant", 404];
+        return Promise.resolve(new Response(JSON.stringify({ fel: why[0] }), {
+          status: why[1],
+          headers: { "Content-Type": "application/json" },
+        }));
+      }
       init = Object.assign({}, init);
       const headers = new Headers(init.headers || {});
       headers.set("X-Ormtornet-Nyckel", key);

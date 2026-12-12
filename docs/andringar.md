@@ -32,6 +32,13 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Tornet i molnet, steg 9 (påbörjat)
+
+- En sida för ett torn som har stängt frågar inte längre servern varje
+  sekund.
+- Provspelet över internet med robotar är gjort; provet med människor
+  står i docs/provspel-2026-12-12.md.
+
 ### Tornet i molnet, steg 8
 
 - Tornväktaren är installerad på servern, bredvid reläet för
