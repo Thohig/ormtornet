@@ -11,6 +11,13 @@
 //
 //   node verktyg/provspelare.mjs <port> <namn> <antal vandringar> [loggfil]
 //
+// I stället för porten går det att ge en hel adress till websocketen, som
+// för ett torn i molnet (verktyg/molnprov.mjs, docs/server.md):
+// ws://127.0.0.1:8790/ormtornet/<kod>/ws?nyckel=<nyckel>. Huvudet Origin
+// tas då från ORMTORNET_ORIGIN (förval http://localhost:8000), och
+// X-Forwarded-For från ORMTORNET_XFF om den finns, som om förbindelsen kom
+// genom Caddy från den adressen.
+//
 // Kräver Node 22 eller senare (inbyggd WebSocket). Den spelar enkelt: slåss
 // mot varelser, går mot kammaren, tar skatt högst två gånger, söker ibland,
 // använder föremål och viskar, och går ut mot närmaste kända port. Kör
@@ -24,7 +31,14 @@ const games = Number(gamesArg || 1);
 const out = fs.createWriteStream(logFile || `/dev/stdout`, { flags: "a" });
 const w = (s) => out.write(`[${name}] ${s}\n`);
 
-const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`);
+const ws = /^wss?:\/\//.test(port)
+  ? new WebSocket(port, {
+    headers: {
+      Origin: process.env.ORMTORNET_ORIGIN || "http://localhost:8000",
+      ...(process.env.ORMTORNET_XFF ? { "X-Forwarded-For": process.env.ORMTORNET_XFF } : {}),
+    },
+  })
+  : new WebSocket(`ws://127.0.0.1:${port}/ws`);
 let st = null, lastRound = -1, readySent = "", classSent = false, played = 0;
 let takes = 0, whispered = false, lastPhase = "";
 let sprak = "sv";

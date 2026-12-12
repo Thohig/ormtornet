@@ -1,7 +1,7 @@
 # Tornet i molnet
 
 Status: förslag, skrivet 2026-12-12. Besluten togs samma dag: alla
-förslag under [Beslut](#beslut) gäller. Steg 1–5 är byggda.
+förslag under [Beslut](#beslut) gäller. Steg 1–6 är byggda.
 
 Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från
@@ -475,14 +475,14 @@ På Macen lägger tornväktaren uttagen i en tillfällig mapp.
 spela:
 
 ```bash
-node verktyg/molnprov.mjs --moln http://localhost:8790/ormtornet --torn 20 --ai 7
+node verktyg/molnprov.mjs --moln http://127.0.0.1:8790/ormtornet --torn 20 --ai 7
 ```
 
 - Varje torn skapas med `ai` 7 och startas med `/spelledare/starta`. Bara
   lokalt tar tornväktaren emot `-torn-flaggor "-sol 12 -turtid 3s -min 1"`,
   så att vandringarna går fort.
-- `verktyg/provspelare.mjs` får `--moln`, så att robotarna kan spela som
-  människor i några av tornen samtidigt.
+- `verktyg/provspelare.mjs` tar hela adressen till websocketen i stället
+  för porten, så att robotarna kan spela som människor i tornen samtidigt.
 - Skriptet läser `/ormtornet/halsa?detaljer` med minne (RSS) och processortid
   per torn, och skriver en tabell: högsta och medel per torn, och för alla
   tillsammans.
@@ -738,6 +738,40 @@ fungerar som förut efter vart och ett.
 6. **Flera torn och belastning lokalt.** `verktyg/molnprov.mjs`,
    `--moln` i provspelarna, mätningen av minnet, och gränserna justerade
    efter den. Resultatet skrivs in här.
+   *Byggt 2026-12-12.* `verktyg/molnprov.mjs`, `vaktare_matt.go` och
+   `?detaljer` i hälsan. Avvikelser:
+   - Provspelaren får ingen flagga `--moln`; i stället tar den hela
+     adressen till websocketen där porten annars står. `Origin` kommer från
+     `ORMTORNET_ORIGIN` och `X-Forwarded-For` från `ORMTORNET_XFF`.
+   - Molnprovet öppnar varje torn från en egen påhittad adress i
+     `X-Forwarded-For` (`10.99.x.y`), som tornväktaren litar på från den
+     egna datorn, som om förbindelserna kom genom Caddy. Då slår gränserna
+     per adress inte till, och de behöver inga flaggor.
+   - `/ormtornet/halsa?detaljer` ger minnet (RSS) och processortiden för
+     varje torn och för tornväktaren, utan koder. Detaljerna ges bara för
+     en förfrågan från den egna datorn utan `X-Forwarded-For`, alltså
+     aldrig genom Caddy. På Linux läses de i `/proc`, annars med `ps`.
+   - Tornen startas inte med `/spelledare/starta`: med `-min 1` börjar
+     vandringen när roboten är redo.
+
+   **Mätningen**, på en MacBook (Apple M-serien), Go 1.27, tornväktaren
+   med `-torn-flaggor "-turtid 3s -min 1"` (vandringar av vanlig längd):
+
+   | Prov | Vandringar | Per torn, högsta RSS | Per torn, medel | Tornen samtidigt | Tornväktaren | Processortid per torn |
+   |---|---|---|---|---|---|---|
+   | 20 torn, 7 AI och en robot, två vandringar var | 40 på 3,5 min | 21,6 MB | 19,8 MB | 414 MB | 24 MB | 0,2 s |
+   | 5 torn, 8 robotar, en vandring var | 40 | 21,0 MB | 18,0 MB | 102 MB | 24 MB | 0,2 s |
+
+   Inga misstänkta rader och inga fel. Alla tornen stängdes vid slutet,
+   och hälsan visade 20 lediga platser efteråt.
+
+   **Gränserna står sig.** Ett torn ligger runt 20 MB, långt under
+   `GOMEMLIMIT=48MiB`, och 20 torn med tornväktaren under 0,5 GB, inom
+   `MemoryMax=1G` med god marginal. Processortiden är försumbar; en
+   vandring med människor väntar mest på dragen. Gränsen 20 torn sätts
+   alltså inte av minnet eller processorn och skulle kunna höjas, men
+   den ändras inte nu (beslut 6). På servern mäts det igen i steg 9, där
+   `/proc` ger siffrorna för Linux.
 7. **Utläggningen.** `deploy/` och jobbet `tornvaktaren`, som hoppas över
    utan hemligheter. Utläggningsskriptet provas lokalt (ny version,
    oförändrad, trasig fil, för stor fil, version som inte svarar och läggs

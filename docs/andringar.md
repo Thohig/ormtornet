@@ -32,6 +32,14 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Tornet i molnet, steg 6
+
+- `verktyg/molnprov.mjs` öppnar många torn på en tornväktare, låter
+  robotarna spela i dem och mäter minnet och processortiden per torn.
+  20 torn med åtta vandrare i varje använder ungefär 20 MB per torn, och
+  gränserna står sig (docs/server.md).
+- Provspelaren kan ansluta till ett torn i molnet med hela adressen.
+
 ### Tornet i molnet, steg 5
 
 - Introt på GitHub Pages har två knappar när molnet finns: Öppna tornet i

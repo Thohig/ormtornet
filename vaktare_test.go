@@ -393,3 +393,50 @@ func wsHandshake(t *testing.T, base, path, origin string) (net.Conn, *bufio.Read
 	}
 	return conn, br, resp.StatusCode
 }
+
+func TestParseCPUTime(t *testing.T) {
+	for in, want := range map[string]float64{"0:01.50": 1.5, "12:00.00": 720, "1:02:03": 3723, "2-00:00:01": 172801} {
+		if got, ok := parseCPUTime(in); !ok || got != want {
+			t.Errorf("parseCPUTime(%q) = %v, %v; vill ha %v", in, got, ok, want)
+		}
+	}
+	if _, ok := parseCPUTime("x"); ok {
+		t.Error("parseCPUTime godtog x")
+	}
+}
+
+func TestMeasureSelf(t *testing.T) {
+	s, ok := measure(os.Getpid())
+	if !ok || s.RSSKB <= 0 {
+		t.Fatalf("measure = %+v, %v", s, ok)
+	}
+}
+
+// Detaljerna i hälsan (minne och processortid) syns bara från den här
+// datorn, inte genom Caddy, och har inga koder.
+func TestVaktareHealthDetails(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{})
+	defer v.Close()
+	code, _ := createTower(t, srv, hostKey(1), "{}")
+	_, m := do(t, srv, vReq{path: "/ormtornet/halsa?detaljer", origin: "-"})
+	d, ok := m["detaljer"].(map[string]any)
+	if !ok {
+		t.Fatalf("inga detaljer: %v", m)
+	}
+	list := d["tornen"].([]any)
+	if len(list) != 1 {
+		t.Fatalf("tornen: %v", list)
+	}
+	one := list[0].(map[string]any)
+	if one["matt"] != true || one["rss_kb"].(float64) <= 0 {
+		t.Errorf("tornet är inte mätt: %v", one)
+	}
+	b, _ := json.Marshal(m)
+	if strings.Contains(string(b), code) {
+		t.Error("detaljerna har tornets kod")
+	}
+	_, m = do(t, srv, vReq{path: "/ormtornet/halsa?detaljer", origin: "-", header: map[string]string{"X-Forwarded-For": "203.0.113.9"}})
+	if _, ok := m["detaljer"]; ok {
+		t.Error("detaljer genom Caddy")
+	}
+}

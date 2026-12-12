@@ -1437,6 +1437,27 @@ rad som börjar med `RESULTAT`. `-min` ska räkna med både robotarna och
 AI-spelarna, så att alla hinner ansluta innan vandringen börjar. Kräver Node 22 eller senare. Provspelet 2026-11-21
 beskrivs i [docs/provspel-2026-11-21.md](docs/provspel-2026-11-21.md).
 
+### Molnprovet
+
+`verktyg/molnprov.mjs` öppnar många torn på en tornväktare på samma dator,
+låter robotarna spela i dem och mäter minnet och processortiden per torn
+([docs/server.md](docs/server.md)):
+
+```bash
+go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000 -torn-flaggor "-turtid 3s -min 1"
+```
+
+```bash
+node verktyg/molnprov.mjs --torn 20 --ai 7 --vandringar 2
+```
+
+Med `--robotar 8 --ai 0` spelar åtta robotar i varje torn. Robotarnas
+loggar hamnar i en tillfällig mapp (eller `--loggar`), och till sist står
+antalet vandringar, misstänkta rader och en tabell över minnet. En robot
+kan också ansluta till ett torn i molnet för sig, med hela adressen i
+stället för porten:
+`node verktyg/provspelare.mjs "ws://127.0.0.1:8790/ormtornet/<kod>/ws?nyckel=<nyckel>" Alva 1`.
+
 ### Webbläsarprovet
 
 Robotarna ser bara det tornet skickar. Det som går fel på sidan, som ett

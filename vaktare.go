@@ -201,7 +201,7 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if rest == "halsa" && r.Method == http.MethodGet {
-		v.health(w)
+		v.health(w, r.URL.Query().Has("detaljer") && fromThisMachine(r))
 		return
 	}
 	// Allt annat bara från sidan: webbläsare skickar alltid Origin till en
@@ -225,7 +225,7 @@ func vError(w http.ResponseWriter, status int, code string) {
 	writeJSON(w, status, map[string]string{"fel": code})
 }
 
-func (v *vaktare) health(w http.ResponseWriter) {
+func (v *vaktare) health(w http.ResponseWriter, details bool) {
 	v.mu.Lock()
 	n := len(v.towers)
 	free := max(0, v.cfg.MaxTowers-n-v.starting)
@@ -239,9 +239,15 @@ func (v *vaktare) health(w http.ResponseWriter) {
 	slices.Sort(versions)
 	// versioner är de versioner som tornen kör, så att utläggningen vet
 	// vilka den inte får ta bort.
-	writeJSON(w, http.StatusOK, map[string]any{
+	reply := map[string]any{
 		"ok": true, "torn": n, "plats": free, "version": version, "protokoll": protocol, "versioner": versions,
-	})
+	}
+	// Detaljerna (minne och processortid) bara till den här datorn, för
+	// verktyg/molnprov.mjs.
+	if details {
+		reply["detaljer"] = v.details()
+	}
+	writeJSON(w, http.StatusOK, reply)
 }
 
 // clientIP är spelarens adress. Bakom Caddy står den sist i
