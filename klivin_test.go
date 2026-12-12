@@ -13,15 +13,12 @@ func walkinGame(t *testing.T) *Game {
 	return g
 }
 
-// Ett kliv in-torn fylls upp med AI-spelare till fyra, som ger plats för
-// människorna, och väntar bara när det finns någon i lobbyn.
+// Ett torn i molnet fylls upp med AI-spelare till fyra, som ger plats för
+// människorna.
 func TestWalkinFillsUp(t *testing.T) {
 	g := walkinGame(t)
 	if n := g.botCount(); n != walkinCrowd {
 		t.Fatalf("tomt torn: %d AI", n)
-	}
-	if g.walkin != nil {
-		t.Fatal("väntar utan människor")
 	}
 	a, b := testClient(), testClient()
 	g.Join(a, "Alva")
@@ -29,46 +26,36 @@ func TestWalkinFillsUp(t *testing.T) {
 	if n := g.botCount(); n != walkinCrowd-2 {
 		t.Fatalf("med två människor: %d AI", n)
 	}
-	if g.walkin == nil || time.Until(g.deadline) < walkinWait-time.Second {
-		t.Fatal("väntetiden började inte")
-	}
-	if st := g.stateFor(a.player); st.DeadlineMs <= 0 {
-		t.Error("sidan ser inte väntetiden")
+	if s := g.Status(); s.Free != maxPlayers-2 {
+		t.Errorf("lediga platser: %d", s.Free)
 	}
 	g.Leave(a)
 	g.Leave(b)
-	if g.walkin != nil {
-		t.Error("väntar fast alla har gått")
-	}
 	if n := g.botCount(); n != walkinCrowd {
 		t.Errorf("efter att alla gick: %d AI", n)
 	}
 }
 
-// Det startar när alla är redo, och annars när väntetiden är slut.
+// Det startar när alla är redo, och väntar annars så länge det behövs: det
+// finns ingen väntetid som startar det ändå (docs/utan-spelledare.md).
 func TestWalkinStarts(t *testing.T) {
 	g := walkinGame(t)
 	a := testClient()
 	g.Join(a, "Alva")
 	g.Ready(a)
-	if g.phase == phaseLobby || g.walkin != nil {
+	if g.phase == phaseLobby {
 		t.Fatalf("alla redo: %s", g.phase)
 	}
 
-	defer func(w time.Duration) { walkinWait = w }(walkinWait)
-	walkinWait = 50 * time.Millisecond
 	g = walkinGame(t)
-	g.Join(testClient(), "Bo")
-	for end := time.Now().Add(2 * time.Second); ; time.Sleep(10 * time.Millisecond) {
-		g.mu.Lock()
-		phase := g.phase
-		g.mu.Unlock()
-		if phase != phaseLobby {
-			break
-		}
-		if time.Now().After(end) {
-			t.Fatalf("startade inte efter väntetiden: %s", phase)
-		}
+	b := testClient()
+	g.Join(b, "Bo")
+	time.Sleep(50 * time.Millisecond)
+	if g.phase != phaseLobby || !g.startAt().IsZero() {
+		t.Fatalf("startade utan att någon var redo: %s", g.phase)
+	}
+	if st := g.stateFor(b.player); st.DeadlineMs > 0 {
+		t.Error("sidan ser en väntetid")
 	}
 }
 
@@ -94,7 +81,7 @@ func TestNotWalkin(t *testing.T) {
 	g.syncBots(false)
 	a := testClient()
 	g.Join(a, "Alva")
-	if g.botCount() != 0 || g.walkin != nil {
+	if g.botCount() != 0 {
 		t.Fatal("vanligt torn betedde sig som kliv in")
 	}
 }

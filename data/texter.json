@@ -1003,7 +1003,7 @@
       "Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när alla är redo, eller tio sekunder efter att fler än hälften är det, och ni är minst {min}."
     ],
     "lobby_kliv_in": [
-      "Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när fler än hälften är redo, och senast {sek} sekunder efter att den första kom. Tornet fyller på med vandrare som det styr självt."
+      "Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när alla är redo, eller tio sekunder efter att fler än hälften är det. Tornet fyller på med vandrare som det styr självt."
     ],
     "redo_andra": [
       "{namn} är redo."
@@ -1434,7 +1434,7 @@
       "Ett nytt torn reser sig ur dimman. Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när alla är redo, eller tio sekunder efter att fler än hälften är det, och ni är minst {min}."
     ],
     "nytt_torn_kliv_in": [
-      "Ett nytt torn reser sig ur dimman. Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när fler än hälften är redo, och senast {sek} sekunder efter att den första kom."
+      "Ett nytt torn reser sig ur dimman. Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när alla är redo, eller tio sekunder efter att fler än hälften är det."
     ],
     "spela_igen": [
       "Tryck Enter för att gå in i ett nytt torn (på en pekskärm: Nytt torn)."

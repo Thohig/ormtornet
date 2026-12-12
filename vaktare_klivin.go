@@ -6,7 +6,6 @@ package main
 // känner den. Tornet själv startar och fylls upp med AI (klivin.go).
 
 import (
-	"crypto/sha256"
 	"encoding/json"
 	"io"
 	"log"
@@ -53,7 +52,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 		day = dayOf(time.Now())
 	}
 	if t := v.pickWalkin(lang, day); t != nil {
-		reply := map[string]any{"kod": t.code, "nyckel": t.playerKey, "lank": v.linkFor(t)}
+		reply := v.towerReply(t)
 		v.mu.Unlock()
 		v.poke()
 		writeJSON(w, http.StatusOK, reply)
@@ -80,7 +79,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	v.mu.Unlock()
 
 	settings, _ := json.Marshal(walkinSettings(lang))
-	t, err := v.start(code, sha256.Sum256([]byte(randomKey()+randomKey())), settings, true, nameNo, day)
+	t, err := v.start(code, settings, true, nameNo, day)
 	var status []byte
 	if err == nil {
 		// Läget direkt, så att nästa kliv in kommer till samma torn.
@@ -113,7 +112,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	}
 	go v.watch(t)
 	v.poke()
-	writeJSON(w, http.StatusOK, map[string]any{"kod": t.code, "nyckel": t.playerKey, "lank": v.linkFor(t)})
+	writeJSON(w, http.StatusOK, v.towerReply(t))
 }
 
 // pickWalkin väljer ett kliv in-torn på språket i lobbyn med plats, det
@@ -123,7 +122,7 @@ func (v *vaktare) pickWalkin(lang, day string) *tower {
 	var best *tower
 	var bestStatus towerStatus
 	for _, t := range v.towers {
-		if t.stopping || t.status == nil || t.daily != day {
+		if t.stopping || !t.walkin || t.status == nil || t.daily != day {
 			continue
 		}
 		var s towerStatus

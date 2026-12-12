@@ -44,9 +44,8 @@ func main() {
 	site := flag.String("sida", "", "skriv sidorna för GitHub Pages till mappen och avsluta (verktyg/bygg-sida.sh)")
 	lang := flag.String("sprak", defaultSettings.Sprak, "språket i spelet och på värdsidan: sv eller en (texter som inte är översatta visas på svenska)")
 	towerName := flag.Int("tornnamn", -1, "med -moln: tornets namn i salen, som plats i tornnamn i namn.json (tornväktaren väljer det)")
-	daily := flag.String("dagens", "", "med -moln och -kliv-in: dagens torn för datumet (ÅÅÅÅ-MM-DD), med dagens frö i varje vandring (dagens.go)")
-	walkin := flag.Bool("kliv-in", false, "med -moln: ett kliv in-torn utan spelledare, som startar självt och fylls upp med AI-spelare (docs/niva4.md)")
-	cloud := flag.Bool("moln", false, "kör tornet åt tornväktaren på servern (docs/server.md): inställningarna som JSON på stdin, spelledaren känns igen på tornväktarens huvud, raden redo på stdout")
+	daily := flag.String("dagens", "", "med -moln: dagens torn för datumet (ÅÅÅÅ-MM-DD), med dagens frö i varje vandring (dagens.go)")
+	cloud := flag.Bool("moln", false, "kör tornet åt tornväktaren på servern (docs/server.md): inställningarna som JSON på stdin, raden redo på stdout; tornet har ingen spelledare och fylls upp med AI-spelare (docs/utan-spelledare.md)")
 	showVersion := flag.Bool("version", false, "skriv tornets version och avsluta")
 	vaktareMode := flag.Bool("vaktare", false, "kör tornväktaren, som startar ett torn i molnläge per spelledare och skickar /ormtornet/<kod>/ dit (docs/server.md)")
 	origins := flag.String("origins", "https://thohig.github.io", "tornväktaren: webbplatserna som får använda tornen, med komma emellan")
@@ -97,9 +96,9 @@ func main() {
 	dataSet := false
 	flag.Visit(func(f *flag.Flag) { dataSet = dataSet || f.Name == "data" })
 	if *cloud {
-		// Servern har ingen data/ och sparar inga inställningar; de kommer
-		// från spelledarens webbläsare och sparas där.
-		isHost = cloudHost
+		// Servern har ingen data/ och sparar inga inställningar. Tornet har
+		// ingen spelledare (docs/utan-spelledare.md).
+		isHost = func(*http.Request) bool { return false }
 		addrOf = cloudAddr
 		// Efter ett versionsbyte är tornväktarens ände av stdout stängd.
 		// Utan det här skulle tornet dö av SIGPIPE nästa gång det skriver
@@ -118,7 +117,10 @@ func main() {
 	var settings Settings
 	var err error
 	if *cloud {
+		// Alla torn i molnet har samma inställningar; bara språket kommer
+		// från tornväktaren (klivin.go).
 		settings, err = readSettings(os.Stdin)
+		settings = walkinSettings(langOrDefault(settings.Sprak))
 	} else {
 		settings, err = loadSettings(*settingsPath)
 	}
@@ -146,7 +148,7 @@ func main() {
 	})
 	cfg = settings.applyTo(cfg)
 	cfg.Seed = *seed
-	cfg.Walkin = *walkin && *cloud
+	cfg.Walkin = *cloud
 	if *cloud {
 		cfg.IdleClose = max(0, *idleClose)
 		// Saltet för dagens frö, från tornväktaren (dagens.go).

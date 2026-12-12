@@ -1,14 +1,13 @@
 package main
 
-// Tornväktaren (-vaktare, docs/server.md): startar ett torn i molnläge per
-// spelledare och skickar /ormtornet/<kod>/… vidare till tornets unix-uttag.
+// Tornväktaren (-vaktare, docs/server.md): startar tornen i molnläge och
+// skickar /ormtornet/<kod>/… vidare till tornets unix-uttag. Tornen har
+// ingen spelledare (docs/utan-spelledare.md).
 // Den kontrollerar nycklarna, Origin och gränserna, men tittar aldrig i det
 // som skickas mellan spelarsidan och tornet.
 //
 //	GET  /ormtornet/halsa      om servern går att använda, och versionen
-//	POST /ormtornet/nytt       skapa ett torn (värdnyckeln i huvudet,
-//	                           inställningarna som JSON)
-//	GET  /ormtornet/mitt       tornet som värdnyckeln redan har öppnat
+//	POST /ormtornet/nytt       skapa ett torn ({"sprak":"sv"})
 //	     /ormtornet/<kod>/…    till tornet, med spelarnyckeln
 //
 // Felen är korta koder ({"fel":"full"}); sidan har texterna.
@@ -45,8 +44,7 @@ import (
 
 const (
 	vaktarePrefix  = "/ormtornet"
-	headerKey      = "X-Ormtornet-Nyckel"     // spelarnyckeln
-	headerHostKey  = "X-Ormtornet-Vardnyckel" // värdnyckeln
+	headerKey      = "X-Ormtornet-Nyckel" // spelarnyckeln
 	keyAlphabet    = "abcdefghijkmnpqrstuvwxyz23456789"
 	keyLength      = 20
 	towerMemLimit  = "48MiB"
@@ -103,8 +101,7 @@ type vaktareConfig struct {
 
 type tower struct {
 	code      string
-	playerKey string // behövs för Tillbaka till ditt torn
-	hostHash  [32]byte
+	playerKey string
 	ip        string // adressen som skapade tornet (ipKey), tom för kliv in-torn
 	sock      string
 	version   string
@@ -113,7 +110,7 @@ type tower struct {
 	wait      func() error // väntar tills tornet avslutas
 	transport *http.Transport
 	status    json.RawMessage // tornets läge, senast tornväktaren frågade (vaktare_utfall.go)
-	walkin    bool            // kliv in-torn utan spelledare (vaktare_klivin.go)
+	walkin    bool            // öppnat av Kliv in, som fyller det med andra (vaktare_klivin.go)
 	daily     string          // datumet för dagens torn, tomt för andra (dagens.go)
 	nameNo    int             // tornets namn i salen (vaktare_salen.go)
 	conns     int
@@ -125,11 +122,9 @@ type vaktare struct {
 	cfg vaktareConfig
 
 	mu        sync.Mutex
-	towers    map[string]*tower   // på kod
-	byHost    map[[32]byte]*tower // på värdnyckelns hash
-	opening   map[[32]byte]bool   // värdnycklar vars torn startar just nu
-	starting  int                 // torn som startar, räknas mot MaxTowers
-	startIP   map[string]int      // torn som startar, per adress
+	towers    map[string]*tower // på kod
+	starting  int               // torn som startar, räknas mot MaxTowers
+	startIP   map[string]int    // torn som startar, per adress
 	newByIP   map[string][]time.Time
 	walkByIP  map[string][]time.Time // kliv in per IP-adress (vaktare_klivin.go)
 	nameCount int                    // hur många namn tornen kan få (vaktare_salen.go)
@@ -211,8 +206,8 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 		return nil, err
 	}
 	v := &vaktare{
-		cfg: cfg, towers: map[string]*tower{}, byHost: map[[32]byte]*tower{},
-		opening: map[[32]byte]bool{}, startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, naming: map[int]bool{},
+		cfg: cfg, towers: map[string]*tower{},
+		startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, naming: map[int]bool{},
 		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, reqByIP: map[string]*bucket{}, wsByIP: map[string]*bucket{}, bytesByIP: map[string]*bucket{}, closedAt: map[string]time.Time{},
 		stopTick: make(chan struct{}), pollNow: make(chan struct{}, 1),
 	}
@@ -276,7 +271,7 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		h := w.Header()
 		h.Set("Access-Control-Allow-Methods", "GET, POST")
-		h.Set("Access-Control-Allow-Headers", "Content-Type, X-Ormtornet, "+headerKey+", "+headerHostKey)
+		h.Set("Access-Control-Allow-Headers", "Content-Type, X-Ormtornet, "+headerKey)
 		h.Set("Access-Control-Max-Age", "600")
 		w.WriteHeader(http.StatusNoContent)
 		return
@@ -294,8 +289,6 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case rest == "nytt" && r.Method == http.MethodPost:
 		v.create(w, r)
-	case rest == "mitt" && r.Method == http.MethodGet:
-		v.mine(w, r)
 	case rest == "torn" && r.Method == http.MethodGet:
 		v.hall(w, r)
 	case rest == "kliv-in" && r.Method == http.MethodPost:
@@ -460,19 +453,6 @@ func (v *vaktare) countBad(ip string) {
 	v.badByIP[ip] = append(v.badByIP[ip], time.Now())
 }
 
-// hostKeyHash läser värdnyckeln ur huvudet eller adressen. En nyckel som
-// inte ser ut som en nyckel räknas som ingen.
-func hostKeyHash(r *http.Request) ([32]byte, bool) {
-	k := r.Header.Get(headerHostKey)
-	if k == "" {
-		k = r.URL.Query().Get("vard")
-	}
-	if !validKey(k) {
-		return [32]byte{}, false
-	}
-	return sha256.Sum256([]byte(k)), true
-}
-
 // validKey är sant för 20–64 tecken bokstäver, siffror, - och _.
 func validKey(k string) bool {
 	if len(k) < 20 || len(k) > 64 {
@@ -499,44 +479,25 @@ func (v *vaktare) linkFor(t *tower) string {
 	return v.cfg.Link + "#torn=" + t.code + "&nyckel=" + t.playerKey + "&moln=1"
 }
 
-func (v *vaktare) towerReply(t *tower, exists bool) map[string]any {
-	return map[string]any{"kod": t.code, "nyckel": t.playerKey, "lank": v.linkFor(t), "finns": exists, "version": t.version}
+func (v *vaktare) towerReply(t *tower) map[string]any {
+	return map[string]any{"kod": t.code, "nyckel": t.playerKey, "version": t.version}
 }
 
-// create skapar ett torn åt värdnyckeln, eller ger det som redan är öppet.
+// create skapar ett torn och ger det. Den som skapar det går själv in
+// som vandrare (docs/utan-spelledare.md).
 func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	ip := clientIP(r)
-	hash, ok := hostKeyHash(r)
-	if !ok {
+	var body struct {
+		Lang string `json:"sprak"`
+	}
+	raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxSettingsJSON))
+	if err != nil || (len(strings.TrimSpace(string(raw))) > 0 && json.Unmarshal(raw, &body) != nil) {
 		vError(w, http.StatusBadRequest, errBadReq)
 		return
 	}
-	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxSettingsJSON))
-	if err != nil {
-		vError(w, http.StatusBadRequest, errBadReq)
-		return
-	}
-	if len(strings.TrimSpace(string(body))) == 0 {
-		body = []byte("{}")
-	}
-	var settings Settings
-	if json.Unmarshal(body, &settings) != nil {
-		vError(w, http.StatusBadRequest, errBadReq)
-		return
-	}
+	lang := langOrDefault(body.Lang)
 
 	v.mu.Lock()
-	if t := v.byHost[hash]; t != nil && !t.stopping {
-		reply := v.towerReply(t, true)
-		v.mu.Unlock()
-		writeJSON(w, http.StatusOK, reply)
-		return
-	}
-	if v.opening[hash] {
-		v.mu.Unlock()
-		vError(w, http.StatusConflict, errOpening)
-		return
-	}
 	list, ok := recent(v.newByIP[ip], time.Hour, v.cfg.NewPerIPHour)
 	v.newByIP[ip] = list
 	if !ok || v.towersOf(ip) >= v.cfg.TowersPerIP {
@@ -551,7 +512,6 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	}
 	v.starting++
 	v.startIP[ip]++
-	v.opening[hash] = true
 	nameNo := v.pickName()
 	v.newByIP[ip] = append(v.newByIP[ip], time.Now())
 	code := randomKey()
@@ -560,10 +520,11 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	}
 	v.mu.Unlock()
 
-	t, err := v.start(code, hash, body, false, nameNo, "")
+	settings, _ := json.Marshal(walkinSettings(lang))
+	t, err := v.start(code, settings, false, nameNo, "")
 	if err == nil {
 		t.ip = ip
-		// Läget direkt, så att tornet står i salen och Kliv in hittar det.
+		// Läget direkt, så att tornet står i salen.
 		t.status, _ = askTower(t, "/moln/lage")
 	}
 
@@ -572,11 +533,9 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	if v.startIP[ip]--; v.startIP[ip] <= 0 {
 		delete(v.startIP, ip)
 	}
-	delete(v.opening, hash)
 	delete(v.naming, nameNo)
 	if err == nil {
 		v.towers[t.code] = t
-		v.byHost[hash] = t
 		log.Printf("Ett torn öppnades (%d av %d).", len(v.towers), v.cfg.MaxTowers)
 	}
 	v.mu.Unlock()
@@ -586,7 +545,8 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	go v.watch(t)
-	writeJSON(w, http.StatusOK, v.towerReply(t, false))
+	v.poke()
+	writeJSON(w, http.StatusOK, v.towerReply(t))
 }
 
 // towersOf är hur många torn adressen ip har öppna eller håller på att
@@ -602,17 +562,14 @@ func (v *vaktare) towersOf(ip string) int {
 }
 
 // start startar tornet och väntar på raden redo.
-func (v *vaktare) start(code string, hash [32]byte, settings []byte, walkin bool, nameNo int, day string) (*tower, error) {
+func (v *vaktare) start(code string, settings []byte, walkin bool, nameNo int, day string) (*tower, error) {
 	t := &tower{
-		code: code, playerKey: randomKey(), hostHash: hash, started: time.Now(),
+		code: code, playerKey: randomKey(), started: time.Now(),
 		sock: filepath.Join(v.cfg.SocketDir, code+".sock"), done: make(chan struct{}), walkin: walkin, nameNo: nameNo, daily: day,
 	}
 	args := append([]string{"-moln", "-addr", "unix:" + t.sock, "-tornnamn", strconv.Itoa(nameNo)}, v.cfg.TowerArgs...)
-	if walkin {
-		args = append(args, "-kliv-in")
-		if day != "" {
-			args = append(args, "-dagens", day)
-		}
+	if day != "" {
+		args = append(args, "-dagens", day)
 	}
 	cmd := v.cfg.Command(args)
 	env := cmd.Env
@@ -692,9 +649,6 @@ func (v *vaktare) watch(t *tower) {
 	v.mu.Lock()
 	delete(v.towers, t.code)
 	v.closedAt[t.code] = time.Now()
-	if v.byHost[t.hostHash] == t {
-		delete(v.byHost, t.hostHash)
-	}
 	n := len(v.towers)
 	v.mu.Unlock()
 	t.transport.CloseIdleConnections()
@@ -707,30 +661,8 @@ func (v *vaktare) watch(t *tower) {
 	}
 }
 
-// mine ger tornet som värdnyckeln redan har öppnat.
-func (v *vaktare) mine(w http.ResponseWriter, r *http.Request) {
-	hash, ok := hostKeyHash(r)
-	if !ok {
-		vError(w, http.StatusBadRequest, errBadReq)
-		return
-	}
-	v.mu.Lock()
-	t := v.byHost[hash]
-	var reply map[string]any
-	if t != nil && !t.stopping {
-		reply = v.towerReply(t, true)
-	}
-	v.mu.Unlock()
-	if reply == nil {
-		vError(w, http.StatusNotFound, errNotFound)
-		return
-	}
-	writeJSON(w, http.StatusOK, reply)
-}
-
 // forward skickar förfrågan till tornet med koden, om spelarnyckeln
-// stämmer. Värdnyckeln blir huvudet X-Ormtornet-Vard; nycklarna går aldrig
-// vidare.
+// stämmer. Nyckeln går aldrig vidare.
 func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path string) {
 	ip := clientIP(r)
 	if v.tooManyBad(ip) {
@@ -742,8 +674,6 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 	if key == "" {
 		key = q.Get("nyckel")
 	}
-	hash, hasHostKey := hostKeyHash(r)
-
 	v.mu.Lock()
 	t := v.towers[code]
 	if t != nil && (t.stopping || subtle.ConstantTimeCompare([]byte(key), []byte(t.playerKey)) != 1) {
@@ -762,19 +692,11 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 		vError(w, http.StatusNotFound, errUnknown)
 		return
 	}
-	host := hasHostKey && subtle.ConstantTimeCompare(hash[:], t.hostHash[:]) == 1
 	// Vägarna under /moln/ är tornväktarens egna frågor till tornet
 	// (vaktare_utfall.go) och går aldrig att nå utifrån.
 	if clean := pathpkg.Clean(path); clean == "/moln" || strings.HasPrefix(clean, "/moln/") {
 		http.NotFound(w, r)
 		return
-	}
-
-	// Spelledaren stänger tornet: hämta först det tornet har att berätta,
-	// så att en vandring som just tog slut inte går förlorad
-	// (vaktare_utfall.go).
-	if host && r.Method == http.MethodPost && pathpkg.Clean(path) == "/spelledare/stang" {
-		v.pollTower(t)
 	}
 
 	ws := headerHas(r.Header, "Upgrade", "websocket")
@@ -801,17 +723,13 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 	}
 
 	q.Del("nyckel")
-	q.Del("vard")
 	proxy := &httputil.ReverseProxy{
 		Transport: t.transport,
 		Rewrite: func(pr *httputil.ProxyRequest) {
 			pr.Out.URL = &url.URL{Scheme: "http", Host: "torn", Path: path, RawQuery: q.Encode()}
 			pr.Out.Host = "torn"
-			for _, h := range []string{headerKey, headerHostKey, cloudHeader, vaktareHeader, addrHeader, "Cookie"} {
+			for _, h := range []string{headerKey, vaktareHeader, addrHeader, "Cookie"} {
 				pr.Out.Header.Del(h)
-			}
-			if host {
-				pr.Out.Header.Set(cloudHeader, "1")
 			}
 			// Vem som ansluter, för utkastningen, utan att tornet ser
 			// adressen (utkastning.go).

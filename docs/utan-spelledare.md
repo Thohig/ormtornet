@@ -1,7 +1,8 @@
 # Förslag: tornet utan spelledare
 
-*Förslag 2026-12-12. Inget är byggt. Frågorna under Att bestämma behöver
-svar innan steg 1.*
+*Förslag 2026-12-12, beslutat samma dag: förslagen under Att bestämma
+gäller som de står. Stegen byggs i ordning; avsnittet Steg säger vad som
+är byggt.*
 
 ## Idén
 
@@ -172,6 +173,11 @@ skrivs om; ordet "spelledare" försvinner ur spelets texter.
 1. **Tornen utan spelledare i molnet.** Alla torn i molnet startas som
    kliv in-torn utan väntetiden. Starta ett nytt torn tar en till lobbyn.
    Värdnyckeln, värdsidan i molnet och länkarna att bjuda in med tas bort.
+   *Byggt 2026-12-13.* Alla torn i molnet har de fasta inställningarna
+   (`walkinSettings`) och väntar på majoriteten (`klivin.go`).
+   `POST /ormtornet/nytt` tar bara språket, och `/mitt` är borta. Kliv in
+   fyller bara torn som Kliv in har öppnat, inte ett som någon har
+   startat.
 2. **Slutet.** En vandring till och Till salen i slutet, och Till
    värdsidan bort.
 3. **Varje vandrare sitt språk.** Tornet läser alla språk, texterna
@@ -190,9 +196,10 @@ Varje steg provas med robotarna och webbläsarprovet och läggs ut för sig.
 | # | Fråga | Förslag |
 |---|---|---|
 | 1 | Ska det lokala läget tas bort? | Beslutat 2026-12-12: som ett sätt att spela, ja; för att utveckla finns det kvar, som en lokal tornväktare. |
-| 2 | Ska alla torn vara Normal, eller ska en annan svårighet vara den gemensamma? | Normal. |
-| 3 | Ska AI-spelare fylla upp till fyra, eller inte alls? | Fyra. Ensam i ett torn utan andra vandrare blir tomt, och tornet är byggt för att man ska mötas. |
-| 4 | Var ska språket kunna ändras? | Beslutat 2026-12-12: varje vandrare har sitt eget språk, valt i salen och bytt i tornet. |
-| 5 | Ska Kliv in och Starta ett nytt torn båda finnas? | Ja. Kliv in är för den som vill möta andra, ett nytt torn för den som vill spela med sina vänner. |
-| 6 | Ska Dagens torn, som nu är parkerat, följa samma regler när det öppnas igen? | Ja; det är redan ett kliv in-torn med Normal och fyra vandrare. |
-| 7 | Ska annalerna bli en lista, eller behålla svårigheterna för det som redan står där? | En lista framåt, och de gamla raderna ligger kvar i Någonsin. |
+| 2 | Ska alla torn vara Normal, eller ska en annan svårighet vara den gemensamma? | Normal. Balansen är gjord för den, och placeringarna och annalerna går att jämföra. |
+| 3 | Ska AI-spelare fylla upp till fyra, eller inte alls? | Fyra. Tornet är byggt för att man ska mötas, och människorna tar AI-spelarnas platser. |
+| 4 | Var ska språket kunna ändras? | Varje vandrare har sitt eget språk, valt i salen och bytt i tornet. |
+| 5 | Ska Kliv in och Starta ett nytt torn båda finnas? | Ja. Kliv in samlar dem som vill möta vem som helst, ett nytt torn är hur vänner får ett eget. |
+| 6 | Ska Dagens torn, som nu är parkerat, följa samma regler när det öppnas igen? | Ja; det är redan ett kliv in-torn med Normal och fyra vandrare, och med eget språk blir det ett för alla. |
+| 7 | Ska annalerna bli en lista, eller behålla svårigheterna för det som redan står där? | En lista. De gamla raderna ligger kvar i Någonsin, märkta med svårigheten. |
+| 8 | Hur står tornets namn i salen när språken skiljer sig? | På ens eget språk, med det andra svagare under, så att vänner med olika språk hittar samma torn. |

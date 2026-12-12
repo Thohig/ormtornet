@@ -1,5 +1,6 @@
 // Salen (docs/salen.md): sidan efter introt med alla torn som finns i
-// molnet just nu, knappen för ett nytt torn, Kliv in och Dagens torn
+// molnet just nu, knappen för ett nytt torn som man går in i själv
+// (docs/utan-spelledare.md), Kliv in och Dagens torn
 // (samma torn för alla i dag, docs/niva4.md). Alla torn står
 // här; torn som väntar (lobbyn) eller är i slutet går att gå in i, och de
 // som vandrar syns med rundan. Listan kommer från tornväktaren
@@ -9,7 +10,6 @@ const Salen = (() => {
   let towers = [];
   let room = 1; // lediga platser för nya torn
   let fetchedAt = 0;
-  let own = false; // spelledaren har redan ett torn
   let failed = false;
   let daily = false; // Dagens torn går att välja (dailyOpen i dagens.go)
   let busy = false;
@@ -17,10 +17,8 @@ const Salen = (() => {
   let tickTimer = null;
   const rows = new Map(); // kod -> raden, så att en rad inte byggs om under fingret
 
-  function open(hasOwn) {
-    own = hasOwn;
+  function open() {
     show("salen");
-    el("salenNytt").textContent = t(own ? "salen_tillbaka" : "salen_nytt");
     render();
     ask();
     clearInterval(pollTimer);
@@ -105,13 +103,13 @@ const Salen = (() => {
       if (list.children[i] !== row) list.insertBefore(row, list.children[i] || null);
     });
     el("salenTom").hidden = towers.length > 0 || failed;
-    el("salenNytt").disabled = busy || (!own && !(room > 0));
+    el("salenNytt").disabled = busy || !(room > 0);
     el("salenKlivIn").disabled = busy;
     el("salenDagens").disabled = busy;
     el("salenDagens").hidden = !daily;
     el("salenDagensText").hidden = !daily;
     if (!busy) {
-      el("salenNote").textContent = failed ? t("salen_svarar_inte") : !own && !(room > 0) ? t("salen_fullt") : "";
+      el("salenNote").textContent = failed ? t("salen_svarar_inte") : !(room > 0) ? t("salen_fullt") : "";
     }
   }
 
@@ -126,7 +124,8 @@ const Salen = (() => {
     busy = true;
     render();
     try {
-      window.Natet.molnet.vardsidan(await window.Natet.molnet.nytt());
+      // Den som öppnar ett torn går in i det (docs/utan-spelledare.md).
+      window.Natet.molnet.spela(await window.Natet.molnet.nytt(UI.sprak));
     } catch (e) {
       fail(e, "salen_fullt", "intro_moln_fel");
     }
@@ -146,7 +145,6 @@ const Salen = (() => {
 
   // Språket byts i salen: knappen och raderna på det nya språket.
   PageLang.onChange(() => {
-    el("salenNytt").textContent = t(own ? "salen_tillbaka" : "salen_nytt");
     for (const row of rows.values()) row.remove();
     rows.clear();
     render();

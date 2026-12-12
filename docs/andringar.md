@@ -4,6 +4,20 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som spelar
 eller leder tornet.
 
+## 2026-12-13
+
+### Tornet utan spelledare, steg 1: tornen i molnet
+
+- Starta ett nytt torn i salen tar dig direkt till lobbyn i det nya
+  tornet, som vandrare. Det finns ingen värdsida för tornen i molnet.
+- Alla torn i molnet är likadana: Normal, AI-spelare upp till fyra
+  vandrare, och AI:n tar över en frånvarande efter två rundor.
+- Vandringen börjar när alla är redo, eller tio sekunder efter att fler
+  än hälften är det. Väntetiden på 30 sekunder är borta: tornet väntar så
+  länge det behövs.
+- Värdnyckeln och Tillbaka till ditt torn är borta. Kliv in fyller bara
+  torn som Kliv in har öppnat.
+
 ## 2026-12-12
 
 ### Tornet i molnet, steg 1

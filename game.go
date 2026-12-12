@@ -445,7 +445,6 @@ type Game struct {
 	round     int
 	deadline  time.Time
 	timer     *time.Timer
-	walkin    *time.Timer // startar ett kliv in-torn efter väntetiden (klivin.go)
 	vote      *time.Timer // nedräkningen när en majoritet är redo (rosterna.go)
 	voteAt    time.Time
 	chooseGen int // räknas upp vid varje klassval, så att en gammal tidsgräns inte startar något
@@ -1387,7 +1386,7 @@ func (g *Game) Join(c *Client, rawName string) {
 		}
 	}
 	if g.cfg.Walkin && g.phase == phaseLobby {
-		g.logTo(p, g.data.Text("lobby_kliv_in", "sek", strconv.Itoa(int(walkinWait.Seconds()))), "info")
+		g.logTo(p, g.data.Text("lobby_kliv_in"), "info")
 	} else {
 		g.logTo(p, g.data.Text("lobby", "min", strconv.Itoa(g.cfg.MinPlayers)), "info")
 	}
@@ -1430,7 +1429,6 @@ func (g *Game) Leave(c *Client) {
 		g.players[p.Slot] = nil
 		g.fitTower(nil)
 		g.syncBots(true)
-		g.walkinArm()
 		g.startAfterLeave()
 	} else if g.allChosen() && !g.paused {
 		g.resolve()
@@ -1519,7 +1517,6 @@ func (g *Game) launch() {
 // begin går från lobbyn till klassvalet, eller direkt in i vandringen när
 // klasserna är avstängda.
 func (g *Game) begin() {
-	g.walkinStop()
 	g.voteStop()
 	// De som lämnade förra vandringen och inte kom tillbaka är inte med längre.
 	// Det görs här och inte när vandringen startar, så att den som tappar
@@ -1565,13 +1562,12 @@ func (g *Game) toLobby(why string) {
 	for _, p := range g.players {
 		if p != nil && p.client != nil {
 			if g.cfg.Walkin {
-				g.logTo(p, g.data.Text("nytt_torn_kliv_in", "sek", strconv.Itoa(int(walkinWait.Seconds()))), "syn")
+				g.logTo(p, g.data.Text("nytt_torn_kliv_in"), "syn")
 			} else {
 				g.logTo(p, g.data.Text("nytt_torn", "min", strconv.Itoa(g.cfg.MinPlayers)), "syn")
 			}
 		}
 	}
-	g.walkinArm()
 	g.broadcastState()
 }
 

@@ -169,15 +169,12 @@ func (g *Game) recount() {
 	}
 }
 
-// startAt är när vandringen (eller nästa torn) börjar av sig självt: den
-// närmaste av nedräkningen och kliv in-tornets väntetid, eller noll.
+// startAt är när vandringen (eller nästa torn) börjar av sig självt, när
+// tornet räknar ner, eller noll.
 func (g *Game) startAt() time.Time {
 	var at time.Time
 	if g.vote != nil {
 		at = g.voteAt
-	}
-	if g.walkin != nil && g.phase == phaseLobby && (at.IsZero() || g.deadline.Before(at)) {
-		at = g.deadline
 	}
 	return at
 }

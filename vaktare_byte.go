@@ -15,8 +15,6 @@ package main
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -40,7 +38,7 @@ const (
 type towerState struct {
 	Kod     string    `json:"kod"`
 	Nyckel  string    `json:"nyckel"`
-	Vard    string    `json:"vard"` // värdnyckelns hash
+	Vard    string    `json:"vard,omitempty"` // värdnyckelns hash, bara från äldre versioner
 	Uttag   string    `json:"uttag"`
 	Pid     int       `json:"pid"`
 	Version string    `json:"version"`
@@ -116,7 +114,7 @@ func (v *vaktare) writeState() (int, error) {
 			continue
 		}
 		st.Torn = append(st.Torn, towerState{
-			Kod: t.code, Nyckel: t.playerKey, Vard: hex.EncodeToString(t.hostHash[:]),
+			Kod: t.code, Nyckel: t.playerKey,
 			Uttag: t.sock, Pid: t.pid, Version: t.version, Start: t.started, KlivIn: t.walkin, NamnNr: t.nameNo, IP: t.ip, Dagens: t.daily,
 		})
 	}
@@ -170,9 +168,6 @@ func (v *vaktare) adopt() (int, error) {
 	v.mu.Lock()
 	for _, t := range adopted {
 		v.towers[t.code] = t
-		if !t.walkin {
-			v.byHost[t.hostHash] = t
-		}
 	}
 	v.mu.Unlock()
 	for _, t := range adopted {
@@ -182,8 +177,7 @@ func (v *vaktare) adopt() (int, error) {
 }
 
 func (v *vaktare) adoptOne(ts towerState) *tower {
-	hash, err := hex.DecodeString(ts.Vard)
-	if err != nil || len(hash) != sha256.Size || len(ts.Kod) != keyLength || len(ts.Nyckel) != keyLength ||
+	if len(ts.Kod) != keyLength || len(ts.Nyckel) != keyLength ||
 		ts.Pid <= 1 || filepath.Dir(ts.Uttag) != filepath.Clean(v.cfg.SocketDir) {
 		log.Printf("Ett torn i %s gick inte att läsa.", stateFile)
 		return nil
@@ -201,7 +195,6 @@ func (v *vaktare) adoptOne(ts towerState) *tower {
 		started: ts.Start, pid: ts.Pid, done: make(chan struct{}), walkin: ts.KlivIn, nameNo: ts.NamnNr, ip: ts.IP, daily: ts.Dagens,
 		transport: socketTransport(ts.Uttag),
 	}
-	copy(t.hostHash[:], hash)
 	t.wait = func() error { return waitPid(t.pid) }
 
 	ctx, cancel := context.WithTimeout(context.Background(), adoptCheckWait)

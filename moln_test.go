@@ -13,6 +13,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 )
@@ -227,7 +228,10 @@ func TestCloudTower(t *testing.T) {
 		t.Helper()
 		req, _ := http.NewRequest("GET", "http://torn"+path, nil)
 		if host {
-			req.Header.Set(cloudHeader, "1")
+			req.Header.Set("X-Ormtornet-Vard", "1")
+		}
+		if strings.HasPrefix(path, "/moln/") {
+			req.Header.Set(vaktareHeader, "1")
 		}
 		resp, err := client.Do(req)
 		if err != nil {
@@ -243,22 +247,19 @@ func TestCloudTower(t *testing.T) {
 	if code != 200 || json.Unmarshal(body, &intro) != nil || intro.Vard || intro.Version != version || intro.Protokoll != protocol || intro.Sprak != "en" {
 		t.Fatalf("/intro för en spelare: %d %s", code, body)
 	}
-	if code, body = get("/intro", true); json.Unmarshal(body, &intro) != nil || !intro.Vard {
-		t.Fatalf("/intro för spelledaren: %d %s", code, body)
+	// Ingen är spelledare i molnet, inte heller med tornväktarens gamla
+	// huvud (docs/utan-spelledare.md).
+	if code, body = get("/intro", true); json.Unmarshal(body, &intro) != nil || intro.Vard {
+		t.Fatalf("/intro med huvudet: %d %s", code, body)
 	}
-	if code, _ = get("/spelledare/status", false); code != http.StatusForbidden {
-		t.Fatalf("värdsidan utan huvudet: %d, vill ha 403", code)
+	if code, _ = get("/spelledare/status", true); code != http.StatusForbidden {
+		t.Fatalf("värdsidan med huvudet: %d, vill ha 403", code)
 	}
-	code, body = get("/spelledare/status", true)
-	var hv hostView
-	if code != 200 || json.Unmarshal(body, &hv) != nil {
-		t.Fatalf("värdsidan med huvudet: %d %s", code, body)
-	}
-	if hv.Settings.AI != 3 || hv.Bots != 3 || hv.Settings.Sprak != "en" {
-		t.Fatalf("inställningarna från stdin gäller inte: %+v", hv.Settings)
-	}
-	if !strings.Contains(hv.Addrs.Name, "moln=1") || len(hv.Addrs.IPs) != 0 {
-		t.Fatalf("länken till Bjud in: %+v", hv.Addrs)
+	// Inställningarna är tornens fasta; bara språket kommer från stdin.
+	code, body = get("/moln/lage", false)
+	var st towerStatus
+	if code != 200 || json.Unmarshal(body, &st) != nil || st.AI != walkinCrowd || st.Lang != "en" || st.Difficulty != "normal" {
+		t.Fatalf("läget: %d %s", code, body)
 	}
 	if code, _ = get("/", false); code != http.StatusNotFound {
 		t.Fatalf("sidorna ska inte lämnas ut i molnet: %d", code)
@@ -284,13 +285,9 @@ func TestCloudTower(t *testing.T) {
 		t.Fatalf("första meddelandet på /ws: %s %v", msg, err)
 	}
 
-	// Stäng tornet från värdsidan: programmet avslutas och uttaget försvinner.
-	req, _ := http.NewRequest("POST", "http://torn/spelledare/stang", nil)
-	req.Header.Set(cloudHeader, "1")
-	req.Header.Set("X-Ormtornet", "spelledare")
-	if resp, err := client.Do(req); err != nil || resp.StatusCode != http.StatusNoContent {
-		t.Fatalf("stäng: %v %v", resp, err)
-	}
+	// Stäng tornet som autostoppet gör: programmet avslutas och uttaget
+	// försvinner.
+	cmd.Process.Signal(syscall.SIGTERM)
 	select {
 	case err := <-done:
 		done <- err

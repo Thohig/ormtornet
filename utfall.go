@@ -125,6 +125,8 @@ func (g *Game) Status() towerStatus {
 		Difficulty: g.cfg.Difficulty, Lang: g.base.Lang, Round: g.round, Daily: g.cfg.Daily}
 	if g.cfg.Daily != "" {
 		s.Free = max(0, walkinCrowd-s.Humans) // AI-spelarna ger plats (dagens.go)
+	} else if g.cfg.Walkin {
+		s.Free = max(0, maxPlayers-s.Humans) // AI-spelarna ger plats (klivin.go)
 	}
 	if at := g.startAt(); !at.IsZero() && g.phase == phaseLobby {
 		s.StartsIn = int(math.Ceil(time.Until(at).Seconds()))

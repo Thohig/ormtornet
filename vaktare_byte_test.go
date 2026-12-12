@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"syscall"
@@ -82,9 +83,6 @@ func TestVaktareReload(t *testing.T) {
 		if q.key != "" {
 			req.Header.Set(headerKey, q.key)
 		}
-		if q.host != "" {
-			req.Header.Set(headerHostKey, q.host)
-		}
 		resp, err := http.DefaultClient.Do(req)
 		if err != nil {
 			return 0, nil
@@ -98,11 +96,10 @@ func TestVaktareReload(t *testing.T) {
 		_, m := get("/ormtornet/halsa", vReq{})
 		return m
 	}
-	create := func(host string) (string, string, string) {
+	create := func() (string, string, string) {
 		t.Helper()
 		req, _ := http.NewRequest("POST", base+"/ormtornet/nytt", strings.NewReader("{}"))
 		req.Header.Set("Origin", testOrigin)
-		req.Header.Set(headerHostKey, host)
 		resp, err := http.DefaultClient.Do(req)
 		if err != nil {
 			t.Fatal(err)
@@ -138,7 +135,7 @@ func TestVaktareReload(t *testing.T) {
 	}
 
 	waitFor(t, "tornväktaren startar", func() bool { return health() != nil })
-	kodA, nyckelA, verA := create(hostKey(0))
+	kodA, nyckelA, verA := create()
 	if verA != "v1" {
 		t.Fatalf("det första tornets version: %s", verA)
 	}
@@ -157,11 +154,8 @@ func TestVaktareReload(t *testing.T) {
 	if m := health(); m["torn"] != 1.0 || versions(m) != "v1" {
 		t.Fatalf("efter bytet: %v", m)
 	}
-	if code, m := get("/ormtornet/"+kodA+"/intro", vReq{key: nyckelA, host: hostKey(0)}); code != 200 || m["version"] != "v1" || m["vard"] != true {
+	if code, m := get("/ormtornet/"+kodA+"/intro", vReq{key: nyckelA}); code != 200 || m["version"] != "v1" {
 		t.Fatalf("tornet A efter bytet: %d %v", code, m)
-	}
-	if code, m := get("/ormtornet/mitt", vReq{host: hostKey(0)}); code != 200 || m["kod"] != kodA {
-		t.Fatalf("mitt efter bytet: %d %v", code, m)
 	}
 	ws = dialWS(t, base, "/ormtornet/"+kodA+"/ws?nyckel="+nyckelA, testOrigin)
 	if msg, err := ws.ReadMessage(); err != nil || !strings.Contains(string(msg), `"version":"v1"`) {
@@ -169,7 +163,7 @@ func TestVaktareReload(t *testing.T) {
 	}
 	ws.Close()
 
-	kodB, nyckelB, verB := create(hostKey(1))
+	kodB, nyckelB, verB := create()
 	if verB != "v2" {
 		t.Fatalf("ett nytt torn efter bytet: %s", verB)
 	}
@@ -178,14 +172,14 @@ func TestVaktareReload(t *testing.T) {
 	}
 
 	// Tornet A stänger rent, fast tornväktaren som läste dess stdout är borta.
-	req, _ := http.NewRequest("POST", base+"/ormtornet/"+kodA+"/spelledare/stang", nil)
-	req.Header.Set("Origin", testOrigin)
-	req.Header.Set(headerKey, nyckelA)
-	req.Header.Set(headerHostKey, hostKey(0))
-	req.Header.Set("X-Ormtornet", "spelledare")
-	if resp, err := http.DefaultClient.Do(req); err != nil || resp.StatusCode != 204 {
-		t.Fatalf("stäng A: %v %v", resp, err)
+	// Tornet stängs som när det stänger av sig självt: med SIGTERM, som
+	// stänger det på samma sätt som autostoppet (main.go).
+	out, err := exec.Command("pgrep", "-f", kodA).Output()
+	pidA, _ := strconv.Atoi(strings.Fields(string(out) + " 0")[0])
+	if err != nil || pidA <= 1 {
+		t.Fatalf("hittar inte tornet A: %v %q", err, out)
 	}
+	syscall.Kill(pidA, syscall.SIGTERM)
 	waitFor(t, "tornet A stänger", func() bool { m := health(); return m != nil && m["torn"] == 1.0 })
 	waitFor(t, "loggen säger att A stängde", func() bool { return strings.Contains(logs.String(), "Ett torn stängde.") })
 	if strings.Contains(logs.String(), "Ett torn avslutades") {
@@ -232,11 +226,11 @@ func TestVaktareAdoptStrangers(t *testing.T) {
 	defer func() { other.Process.Kill(); other.Wait() }()
 	// sleep är testets barn, inte ett torn: det svarar inte på något uttag.
 	st := vaktareState{Version: 1, Torn: []towerState{
-		{Kod: strings.Repeat("a", keyLength), Nyckel: strings.Repeat("b", keyLength), Vard: strings.Repeat("00", 32),
+		{Kod: strings.Repeat("a", keyLength), Nyckel: strings.Repeat("b", keyLength),
 			Uttag: filepath.Join(v.cfg.SocketDir, "a.sock"), Pid: 1},
-		{Kod: strings.Repeat("c", keyLength), Nyckel: "kort", Vard: strings.Repeat("00", 32),
+		{Kod: strings.Repeat("c", keyLength), Nyckel: "kort",
 			Uttag: filepath.Join(v.cfg.SocketDir, "c.sock"), Pid: other.Process.Pid},
-		{Kod: strings.Repeat("d", keyLength), Nyckel: strings.Repeat("b", keyLength), Vard: strings.Repeat("00", 32),
+		{Kod: strings.Repeat("d", keyLength), Nyckel: strings.Repeat("b", keyLength),
 			Uttag: "/tmp/annan.sock", Pid: other.Process.Pid},
 	}}
 	b, _ := json.Marshal(st)

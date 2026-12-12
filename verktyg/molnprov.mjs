@@ -4,7 +4,7 @@
 // /ormtornet/halsa?detaljer (docs/server.md, Prova lokalt).
 //
 //   node verktyg/molnprov.mjs [--moln http://127.0.0.1:8790/ormtornet]
-//     [--torn 20] [--ai 7] [--robotar 1] [--vandringar 1] [--minuter 20]
+//     [--torn 20] [--robotar 1] [--vandringar 1] [--minuter 20]
 //     [--klivin 0] [--origin http://localhost:8000] [--loggar mapp]
 //
 // Med --klivin N kliver N robotar dessutom in med Kliv in, var och en från
@@ -20,8 +20,8 @@
 //
 // Varje torn öppnas från en egen påhittad adress (X-Forwarded-For), så att
 // gränserna per adress inte slår till. Robotarnas loggar hamnar i en
-// tillfällig mapp, eller i --loggar. Till sist stängs tornen och en tabell
-// skrivs.
+// tillfällig mapp, eller i --loggar. Till sist skrivs en tabell; tornen
+// stänger av sig själva när ingen är kvar.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -31,7 +31,6 @@ import { fileURLToPath } from "node:url";
 const opts = {
   moln: "http://127.0.0.1:8790/ormtornet",
   torn: 20,
-  ai: 7,
   robotar: 1,
   vandringar: 1,
   minuter: 20,
@@ -56,18 +55,17 @@ const started = Date.now();
 const mb = (kb) => (kb / 1024).toFixed(1);
 const pad = (s, n) => String(s).padStart(n);
 
-// Varje torn har en egen värdnyckel och en egen påhittad adress.
+// Varje torn öppnas från en egen påhittad adress. Tornen har ingen
+// spelledare och fylls upp med AI-spelare till fyra (docs/utan-spelledare.md).
 const towers = [];
 for (let i = 0; i < opts.torn; i++) {
   towers.push({
     i,
-    host: "molnprov" + String(i).padStart(4, "0") + "x".repeat(12),
     ip: `10.99.${i >> 8}.${(i & 255) + 1}`,
   });
 }
 const headers = (t, extra = {}) => ({
   Origin: opts.origin,
-  "X-Ormtornet-Vardnyckel": t.host,
   "X-Forwarded-For": t.ip,
   ...extra,
 });
@@ -76,7 +74,7 @@ async function open(t) {
   const r = await fetch(server + "/nytt", {
     method: "POST",
     headers: headers(t, { "Content-Type": "application/json" }),
-    body: JSON.stringify({ ai: opts.ai }),
+    body: JSON.stringify({ sprak: t.i % 2 ? "en" : "sv" }),
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(`torn ${t.i}: ${r.status} ${d.fel || ""}`);
@@ -99,13 +97,10 @@ function play(t) {
   }
 }
 
-async function close(t) {
-  if (!t.kod) return;
-  await fetch(server + `/${t.kod}/spelledare/stang`, {
-    method: "POST",
-    headers: headers(t, { "X-Ormtornet-Nyckel": t.nyckel, "X-Ormtornet": "spelledare" }),
-  }).catch(() => {});
-}
+// close lämnar tornet; det stänger av sig självt när ingen är kvar
+// (-autostopp och -autostopp-lobby). Det finns ingen spelledare som kan
+// stänga det.
+async function close() {}
 
 // Mätningen: varannan sekund, per process (pid).
 const seen = new Map(); // pid -> { max, sum, n, cpu }

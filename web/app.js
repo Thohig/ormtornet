@@ -2263,8 +2263,7 @@ const Intro = (() => {
     $("choiceNote").textContent = cloudWhy ? t(cloudWhy) : window.Natet.gammalLank ? t("intro_gammal_lank") : "";
   }
 
-  // askCloud frågar tornväktaren om den svarar, och om spelledaren redan
-  // har ett torn där. Det tar högst tre sekunder.
+  // askCloud frågar tornväktaren om den svarar. Det tar högst tre sekunder.
   async function askCloud() {
     const api = window.Natet.molnet;
     if (!api) {
@@ -2273,10 +2272,9 @@ const Intro = (() => {
       renderChoice();
       return;
     }
-    const [health, own] = await Promise.all([api.halsa(), api.mitt()]);
+    const health = await api.halsa();
     cloudWhy = "";
-    if (own) cloud = "tillbaka";
-    else if (!health || !health.ok || health.protokoll !== window.ORMTORNET_PROTOKOLL) {
+    if (!health || !health.ok || health.protokoll !== window.ORMTORNET_PROTOKOLL) {
       cloud = "nej";
       cloudWhy = health && health.ok ? "intro_ny_version" : "intro_moln_svarar_inte";
     } else cloud = "ja";
@@ -2507,7 +2505,7 @@ const Intro = (() => {
     Rain.stop();
     if (choosing) {
       // Till salen med alla torn (web/salen.js).
-      Salen.open(cloud === "tillbaka");
+      Salen.open();
       return;
     }
     if (toHostPage) {
