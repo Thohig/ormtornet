@@ -20,6 +20,9 @@ Förslaget är att ta bort spelledaren och värdsidan helt:
   till lobbyn i det nya tornet.
 - **Vandringen börjar när en majoritet är redo**, och inte av sig själv
   efter en väntetid.
+- **Tornen finns bara i molnet.** Reserven att spela på en Mac i ett
+  lokalt nätverk tas bort. Att köra lokalt finns kvar bara för att
+  utveckla (se Det lokala läget).
 
 ## Så blir det för en spelare
 
@@ -93,6 +96,26 @@ Förslaget:
 - När alla har gått till salen går tornet tillbaka till lobbyn och kan ta
   emot nya, som kliv in-tornen gör idag (`walkinEmptyEnd`).
 
+## Det lokala läget
+
+Idag går det att köra tornet på en Mac (`go run .` eller
+`Ormtornet.app`) och låta spelarna ansluta på samma wifi. Det är reserven
+om servern är nere. Som ett sätt att spela tas det bort, men för att
+utveckla finns det kvar:
+
+- **Spelet finns bara på länken.** Är tornväktaren nere eller full går det
+  inte att spela, och salen säger det. Det är priset.
+- **Att utveckla:** `go run .` på den egna datorn startar en tornväktare
+  där, som visar sidorna från `web/` på `localhost`. Det blir samma väg
+  som på Pages: introt, salen och tornen, utan värdsida. Robotarna och
+  webbläsarprovet kör mot den. Det är så provspelet 2026-12-12 gjordes,
+  bara enklare att starta.
+- **Det som bara fanns för att spela lokalt tas bort:** adressen på samma
+  wifi, sättet att känna igen tornets dator (`isLocal`, `localOnly`),
+  inställningsfilen, `Ormtornet.app`, `skapa-app.sh` och flaggorna som
+  bara gällde det lokala spelet. README säger att det lokala bara är till
+  för att utveckla.
+
 ## Det här tas bort
 
 - **Värdsidan**: `host.go`, `web/spelledare.html`, `web/spelledare.css`,
@@ -114,7 +137,7 @@ Förslaget:
 - **Salen**: Tillbaka till ditt torn byts mot en rad som säger att du har
   ett torn som väntar på dig, om du lämnade ett mitt i en vandring.
 
-Ungefär 1 500 rader försvinner. Texterna i README, CLAUDE.md och docs
+Ungefär 1 500 rader försvinner, och mer med det lokala spelet. Texterna i README, CLAUDE.md och docs
 skrivs om; ordet "spelledare" försvinner ur spelets texter.
 
 ## Steg
@@ -126,8 +149,10 @@ skrivs om; ordet "spelledare" försvinner ur spelets texter.
    Till värdsidan bort.
 3. **Språket i lobbyn** (B).
 4. **Städningen.** Värdsidan, `host.go`, inställningarna, svårigheterna i
-   annalerna och texterna tas bort ur koden och dokumenten, och det
-   lokala läget görs om (se fråga 1).
+   annalerna och texterna tas bort ur koden och dokumenten.
+5. **Det lokala läget.** `go run .` startar en lokal tornväktare med
+   sidorna, robotarna och webbläsarprovet går mot den, och adressen på
+   samma wifi, `isLocal`, inställningsfilen, appen och flaggorna tas bort.
 
 Varje steg provas med robotarna och webbläsarprovet och läggs ut för sig.
 
@@ -135,7 +160,7 @@ Varje steg provas med robotarna och webbläsarprovet och läggs ut för sig.
 
 | # | Fråga | Förslag |
 |---|---|---|
-| 1 | Hur ska det lokala läget på en Mac fungera, utan värdsida? | Som molnet: `go run .` eller appen öppnar spelarsidan direkt i lobbyn, och terminalen skriver adressen till spelarna på samma wifi. Flaggorna finns kvar för den som vill ändra något. |
+| 1 | Ska det lokala läget tas bort? | Beslutat 2026-12-12: som ett sätt att spela, ja; för att utveckla finns det kvar, som en lokal tornväktare. |
 | 2 | Ska alla torn vara Normal, eller ska en annan svårighet vara den gemensamma? | Normal. |
 | 3 | Ska AI-spelare fylla upp till fyra, eller inte alls? | Fyra. Ensam i ett torn utan andra vandrare blir tomt, och tornet är byggt för att man ska mötas. |
 | 4 | Var ska språket kunna ändras? | A och B, och C senare om det behövs. |
