@@ -1,6 +1,6 @@
 # Missbruk av servern
 
-*Förslag 2026-12-12. Steg 1–2 byggdes samma dag, med siffrorna i förslaget och avvikelserna som står vid varje steg.* Det bygger på en
+*Förslag 2026-12-12. Steg 1–3 byggdes samma dag, med siffrorna i förslaget och avvikelserna som står vid varje steg.* Det bygger på en
 genomgång av tornväktaren (`vaktare*.go`), tornen i molnläge (`moln.go`,
 `activity.go`, `rosterna.go`, `ws.go`) och filerna i `deploy/`. Ingenting
 är provat mot den riktiga servern.
@@ -64,16 +64,18 @@ vem som helst kan välja sin egen adress för alla gränserna.
 - Tillsammans med steg 1 kan en adress då hålla två torn i en halvtimme i
   taget, och måste göra något i dem hela tiden för att hålla dem öppna.
 
-### Steg 3: takten och processorn
+### Steg 3: takten och processorn (byggt)
 
 - **Takten för förfrågningar** per adress i tornväktaren: en hink med 20
   förfrågningar i sekunden och plats för 60, för allt utom
   WebSocket-uppgraderingarna, som redan räknas. Den som tar slut på hinken
   får `for_manga` (429).
 - **Takten för meddelanden** per förbindelse i tornet: högst 20 i
-  sekunden. Det som kommer fortare än så kastas, och efter tio sekunder i
-  sträck stängs förbindelsen. En människa skickar några få i sekunden när
-  hen håller in en piltangent.
+  sekunden, med plats för 40 på en gång. Det som kommer fortare än så
+  kastas, och efter tio sekunder i sträck stängs förbindelsen. En människa
+  skickar några få i sekunden när hen håller in en piltangent. Hinken står
+  i `takt.go` och gäller också tornet på den egna datorn. Ping räknas
+  inte; Go svarar på dem billigt.
 - **`CPUQuota=150%`** i `deploy/ormtornet.service`, så att Ormtornet
   aldrig tar mer än en och en halv av serverns två processorer. Det ändrar
   servern och läggs bara ut efter ägarens klartecken (`installera.sh`

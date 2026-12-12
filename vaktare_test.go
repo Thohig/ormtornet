@@ -27,6 +27,9 @@ func testVaktare(t *testing.T, cfg vaktareConfig) (*vaktare, *httptest.Server) {
 		t.Skip("startar torn")
 	}
 	cfg.Origins = []string{testOrigin}
+	if cfg.ReqPerSec == 0 {
+		cfg.ReqPerSec, cfg.ReqBurst = 1000, 1000 // testerna frågar ofta
+	}
 	cfg.SocketDir = shortDir(t)
 	cfg.TowerArgs = append([]string{"-autostopp", "0", "-autostopp-max", "0"}, cfg.TowerArgs...)
 	cfg.Command = func(args []string) *exec.Cmd {
@@ -762,5 +765,22 @@ func TestVaktareDailyWalkin(t *testing.T) {
 		if want := map[string]string{code: tw.daily}[ts.Kod]; ts.Dagens != want {
 			t.Errorf("torn %s i vaktare.json: dagens %q, ville ha %q", ts.Kod, ts.Dagens, want)
 		}
+	}
+}
+
+// Takten per adress: förfrågningarna över hinken får 429, och en annan
+// adress har en egen hink (docs/missbruk.md, steg 3).
+func TestVaktareRequestRate(t *testing.T) {
+	_, srv := testVaktare(t, vaktareConfig{ReqPerSec: 1, ReqBurst: 5})
+	for i := range 5 {
+		if code, _ := do(t, srv, vReq{path: "/ormtornet/halsa"}); code != 200 {
+			t.Fatalf("förfrågan %d: %d", i, code)
+		}
+	}
+	if code, m := do(t, srv, vReq{path: "/ormtornet/halsa"}); code != 429 || m["fel"] != errTooMany {
+		t.Fatalf("den sjätte: %d %v", code, m)
+	}
+	if code, _ := do(t, srv, vReq{path: "/ormtornet/halsa", header: map[string]string{"X-Forwarded-For": "203.0.113.9"}}); code != 200 {
+		t.Fatalf("en annan adress: %d", code)
 	}
 }

@@ -2283,10 +2283,16 @@ func (g *Game) serve(conn msgConn, local bool) {
 			}
 		}
 	}()
+	var limit msgLimit
 	for {
 		raw, err := conn.ReadMessage()
 		if err != nil {
 			break
+		}
+		if ok, flood := limit.allow(time.Now()); flood {
+			break // tio sekunder i sträck med för många meddelanden (takt.go)
+		} else if !ok {
+			continue
 		}
 		var m clientMsg
 		if json.Unmarshal(raw, &m) != nil {

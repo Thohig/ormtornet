@@ -35,6 +35,9 @@ RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 # GOMEMLIMIT=48MiB av tornväktaren; ett torn använde runt 20 MB i
 # molnprovet (docs/server.md, steg 6).
 MemoryMax=1G
+# Högst en och en halv av serverns två processorer, så att Kille och
+# reläet alltid får plats (docs/missbruk.md, steg 3).
+CPUQuota=150%
 
 [Install]
 WantedBy=multi-user.target

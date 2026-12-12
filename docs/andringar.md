@@ -32,6 +32,18 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Missbruk av servern, steg 3: takten och processorn
+
+- Tornväktaren tar emot högst 20 förfrågningar i sekunden från en adress,
+  med plats för 60 på en gång, och svarar `for_manga` på resten.
+  WebSocket räknas för sig.
+- Tornet tar emot högst 20 meddelanden i sekunden från en förbindelse och
+  kastar resten. Kommer det för många i tio sekunder i sträck stängs
+  förbindelsen. Det gäller också tornet på den egna datorn, men ingen
+  sida skickar så många.
+- Tjänstefilen får `CPUQuota=150%`. Den läggs inte ut med en push; den
+  som äger servern kör `deploy/installera.sh` igen.
+
 ### Missbruk av servern, steg 2: torn som ingen använder
 
 - I molnet stänger tornet i lobbyn och slutet när ingen människa har gjort

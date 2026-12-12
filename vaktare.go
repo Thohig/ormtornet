@@ -85,6 +85,8 @@ type vaktareConfig struct {
 	ConnsPerIP    int           // WebSocket-förbindelser per IP-adress
 	ConnsPerTower int           // WebSocket-förbindelser per torn
 	BadPerIPMin   int           // okända koder och fel nycklar per IP-adress och minut
+	ReqPerSec     int           // förfrågningar per IP-adress och sekund, utom WebSocket (takt.go)
+	ReqBurst      int           // så många förfrågningar på en gång
 	Lifetime      time.Duration // hård gräns för ett torns liv
 	Tick          time.Duration // hur ofta livslängden kontrolleras
 	Poll          time.Duration // hur ofta tornen tillfrågas om läget och utfallet (vaktare_utfall.go)
@@ -130,6 +132,7 @@ type vaktare struct {
 	walkStart int                    // kliv in-torn som startar
 	badByIP   map[string][]time.Time
 	connsIP   map[string]int
+	reqByIP   map[string]*bucket   // takten för förfrågningar (takt.go)
 	closedAt  map[string]time.Time // torn som har stängt, på kod
 	closed    bool
 	reloading bool // versionen byts; inga nya torn
@@ -157,6 +160,8 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	def(&cfg.ConnsPerIP, 20)
 	def(&cfg.ConnsPerTower, 30)
 	def(&cfg.BadPerIPMin, 20)
+	def(&cfg.ReqPerSec, 20)
+	def(&cfg.ReqBurst, 60)
 	if cfg.Lifetime <= 0 {
 		cfg.Lifetime = 24 * time.Hour
 	}
@@ -194,7 +199,7 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	v := &vaktare{
 		cfg: cfg, towers: map[string]*tower{}, byHost: map[[32]byte]*tower{},
 		opening: map[[32]byte]bool{}, startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, naming: map[int]bool{},
-		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, closedAt: map[string]time.Time{},
+		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, reqByIP: map[string]*bucket{}, closedAt: map[string]time.Time{},
 		stopTick: make(chan struct{}), pollNow: make(chan struct{}, 1),
 	}
 	if d, _, err := loadDataLang("", langSv); err == nil {
@@ -218,6 +223,12 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
+	// Takten per adress. WebSocket räknas för sig (ConnsPerIP), och det
+	// som skickas på en förbindelse begränsar tornet (takt.go).
+	if !headerHas(r.Header, "Upgrade", "websocket") && !v.allowRequest(clientIP(r)) {
+		vError(w, http.StatusTooManyRequests, errTooMany)
+		return
+	}
 	origin := r.Header.Get("Origin")
 	allowed := slices.Contains(v.cfg.Origins, origin)
 	if allowed {
@@ -339,6 +350,18 @@ func recent(list []time.Time, window time.Duration, limit int) ([]time.Time, boo
 	cut := time.Now().Add(-window)
 	list = slices.DeleteFunc(list, func(t time.Time) bool { return t.Before(cut) })
 	return list, len(list) < limit
+}
+
+// allowRequest tar en pollett ur adressens hink.
+func (v *vaktare) allowRequest(ip string) bool {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	b := v.reqByIP[ip]
+	if b == nil {
+		b = &bucket{}
+		v.reqByIP[ip] = b
+	}
+	return b.take(time.Now(), float64(v.cfg.ReqPerSec), float64(v.cfg.ReqBurst))
 }
 
 // tooManyBad är sant när adressen har gissat fel för ofta den senaste minuten.
@@ -763,6 +786,12 @@ func (v *vaktare) pruneIPs() {
 			} else {
 				l.m[ip] = list
 			}
+		}
+	}
+	now := time.Now()
+	for ip, b := range v.reqByIP {
+		if b.full(now, float64(v.cfg.ReqPerSec), float64(v.cfg.ReqBurst)) {
+			delete(v.reqByIP, ip)
 		}
 	}
 }
