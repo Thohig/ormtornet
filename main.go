@@ -149,6 +149,9 @@ func main() {
 	cfg.Walkin = *walkin && *cloud
 	if *cloud {
 		cfg.IdleClose = max(0, *idleClose)
+		// Saltet för dagens frö, från tornväktaren (dagens.go).
+		daySalt = os.Getenv(daySaltEnv)
+		os.Unsetenv(daySaltEnv)
 	}
 	if cfg.Walkin && validDay(*daily) {
 		cfg.Daily = *daily

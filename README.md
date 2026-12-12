@@ -515,8 +515,9 @@ svårighet. Bara den som kom ut och spelade hela vandringen själv räknas,
 och ens egna rader märks du. Slutskärmen säger var man kom.
 
 **Dagens torn** är en knapp i salen bredvid Kliv in: ett kliv in-torn med
-dagens frö, räknat från datumet i Sverige, så att alla som går in samma
-dag möter samma torn. Det har alltid Normal och fyra vandrare (människor
+dagens frö, räknat från datumet i Sverige och ett salt som bara servern
+känner, så att alla som går in samma dag möter samma torn men ingen kan
+räkna ut det i förväg. Fröet står inte i dagens repriser. Det har alltid Normal och fyra vandrare (människor
 och AI-spelare som fyller upp), eftersom samma frö bara ger samma torn med
 lika många vandrare, och fröet följer med till nästa vandring i samma
 torn. Annalerna har en egen lista, Dagens torn i dag, som börjar om vid

@@ -460,6 +460,8 @@ type Game struct {
 	rng           *rand.Rand // tornets slump; samma frö ger samma torn
 	seed          uint64     // fröet för den pågående vandringen
 	nextSeed      uint64     // fröet nästa vandring får (seed.go)
+	ownSeed       bool       // spelledaren valde fröet för den pågående vandringen
+	nextOwnSeed   bool       // spelledaren har valt fröet för nästa vandring
 
 	usedClues map[string]bool // ledtrådar som redan har delats ut
 
@@ -528,6 +530,7 @@ func NewGame(d *Data, cfg Config) *Game {
 	g.sunMax = g.scaledSun()
 	g.sun = g.sunMax
 	g.nextSeed = cfg.Seed
+	g.nextOwnSeed = cfg.Seed != 0 && cfg.Daily == "" // -fro
 	if g.nextSeed == 0 {
 		g.nextSeed = randomSeed()
 	}

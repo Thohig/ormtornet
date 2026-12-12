@@ -176,3 +176,20 @@ func TestAnnalsDaily(t *testing.T) {
 		t.Errorf("mina: %+v", mine)
 	}
 }
+
+// En vandring med ett frö som spelledaren valde räknas inte
+// (docs/missbruk.md, steg 5).
+func TestAnnalsSkipOwnSeed(t *testing.T) {
+	a := newAnnals(t.TempDir())
+	now := time.Now()
+	b, _ := json.Marshal(outcome{ID: newReplayID(), Time: now, Difficulty: "normal", Lang: langSv, OwnSeed: true,
+		People: []outcomePerson{{Name: "Alva", Gold: 99, Status: statusOut, Human: true}}})
+	a.add(b)
+	a.add(annalOutcome(t, newReplayID(), now, "normal", outcomePerson{Name: "Bo", Gold: 10, Status: statusOut, Human: true}))
+	lists, _, _ := a.lists(now, langSv, "")
+	for _, l := range lists {
+		if l.ID == "normal" && (l.Count != 1 || l.Ever[0].Name != "Bo") {
+			t.Fatalf("normal: %+v", l)
+		}
+	}
+}

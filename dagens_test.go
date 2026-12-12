@@ -57,3 +57,48 @@ func TestDailyTowerKeepsSeed(t *testing.T) {
 		t.Errorf("vanligt torn: %d %d", g2.seed, g2.nextSeed)
 	}
 }
+
+// Saltet ändrar dagens frö, och sparas så att det gäller hela dagen också
+// efter en omstart (docs/missbruk.md, steg 5).
+func TestDaySalt(t *testing.T) {
+	defer func(s string) { daySalt = s }(daySalt)
+	day := "2026-12-12"
+	daySalt = ""
+	plain := daySeed(day)
+	dir := t.TempDir()
+	s1, err := loadDaySalt(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s2, _ := loadDaySalt(dir)
+	if s1 != s2 || !validKey(s1) {
+		t.Fatalf("saltet sparades inte: %q %q", s1, s2)
+	}
+	daySalt = s1
+	if salted := daySeed(day); salted == plain || salted == 0 || salted > maxSeed {
+		t.Fatalf("med salt: %d, utan: %d", salted, plain)
+	}
+}
+
+// Ett frö som spelledaren väljer märks, ett slumpat inte, och dagens frö
+// står inte i utfallet.
+func TestOwnSeed(t *testing.T) {
+	g := testGame(t)
+	g.SetNextSeed(12345)
+	g.mu.Lock()
+	g.seedWandering()
+	own := g.ownSeed
+	g.seedWandering()
+	again := g.ownSeed
+	g.mu.Unlock()
+	if !own || again {
+		t.Fatalf("valt %v, nästa %v", own, again)
+	}
+	g.SetNextSeed(0) // slumpa
+	g.mu.Lock()
+	g.seedWandering()
+	g.mu.Unlock()
+	if g.ownSeed {
+		t.Fatal("ett slumpat frö räknades som valt")
+	}
+}

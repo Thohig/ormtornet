@@ -38,7 +38,8 @@ type outcome struct {
 	Tower      string          `json:"torn,omitempty"`   // tornets namn i salen
 	Daily      string          `json:"dagens,omitempty"` // datumet, för dagens torn (dagens.go)
 	Time       time.Time       `json:"tid"`
-	Seed       uint64          `json:"fro"`
+	Seed       uint64          `json:"fro,omitempty"`      // inte för dagens torn, så att dagens frö inte står i reprisen
+	OwnSeed    bool            `json:"eget_fro,omitempty"` // spelledaren valde fröet; räknas inte i annalerna
 	Difficulty string          `json:"svarighet"`
 	Lang       string          `json:"sprak"`
 	Rounds     int             `json:"rundor"`
@@ -73,7 +74,10 @@ func (g *Game) noteOutcome(res []resultView) {
 	}
 	g.replayID = newReplayID()
 	o := outcome{ID: g.replayID, Tower: g.towerName(), Daily: g.cfg.Daily, Time: time.Now().UTC(), Seed: g.seed, Difficulty: g.cfg.Difficulty, Lang: g.base.Lang,
-		Rounds: g.round, Replay: g.replayDone}
+		Rounds: g.round, Replay: g.replayDone, OwnSeed: g.ownSeed}
+	if g.cfg.Daily != "" {
+		o.Seed = 0 // dagens frö ska inte gå att läsa ut ur reprisen (dagens.go)
+	}
 	for _, r := range res {
 		op := outcomePerson{Name: r.Name, Slot: r.Slot, Gold: r.Treasure, Status: r.Status,
 			Title: titles[r.Name], Place: r.Place, AI: r.AI}

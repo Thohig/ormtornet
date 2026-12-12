@@ -102,8 +102,8 @@ func newAnnals(dir string) *annals {
 // add lägger till de vandrare i ett utfall som räknas.
 func (a *annals) add(raw []byte) {
 	var o outcome
-	if json.Unmarshal(raw, &o) != nil || !validReplayID(o.ID) {
-		return
+	if json.Unmarshal(raw, &o) != nil || !validReplayID(o.ID) || o.OwnSeed {
+		return // ett frö som spelledaren valde räknas inte (docs/missbruk.md, steg 5)
 	}
 	a.mu.Lock()
 	defer a.mu.Unlock()

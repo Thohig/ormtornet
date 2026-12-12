@@ -1,6 +1,6 @@
 # Missbruk av servern
 
-*Förslag 2026-12-12. Steg 1–4 byggdes samma dag, med siffrorna i förslaget och avvikelserna som står vid varje steg.* Det bygger på en
+*Förslag 2026-12-12. Steg 1–5 byggdes samma dag, med siffrorna i förslaget och avvikelserna som står vid varje steg.* Det bygger på en
 genomgång av tornväktaren (`vaktare*.go`), tornen i molnläge (`moln.go`,
 `activity.go`, `rosterna.go`, `ws.go`) och filerna i `deploy/`. Ingenting
 är provat mot den riktiga servern.
@@ -102,15 +102,24 @@ vem som helst kan välja sin egen adress för alla gränserna.
 - Robotar som tar alla platser i ett torn stoppas inte helt; steg 1 och 3
   gör det dyrare.
 
-### Steg 5: annalerna
+### Steg 5: annalerna (byggt)
 
 - **Ett valt frö räknas inte.** En vandring där spelledaren har skrivit in
   fröet får `eget_fro` i utfallet, och annalerna hoppar över den.
-  Reprisen sparas som förut.
+  Reprisen sparas som förut. Ett frö som spelledaren slumpar räknas, och
+  så gör `-fro` inte (`ownSeed` i `seed.go`).
 - **Dagens torn får ett salt** som bara servern känner: en slumpad fil i
   `StateDirectory` som skapas när tornväktaren startar första gången och
   ges till Dagens torn när det startar. Då går fröet inte att räkna ut ur
-  koden.
+  koden. Saltet heter `dagens-salt` och ges i miljön
+  (`ORMTORNET_DAGSALT`), inte på kommandoraden.
+- **Avvikelse: fröet står inte i dagens repriser.** Utfallet för Dagens
+  torn sparas utan `fro`, eftersom vem som helst kan hämta en delad repris
+  och då skulle kunna räkna ut resten av dagens torn.
+- **Inte löst:** en delad repris av Dagens torn visar ändå de delar av
+  tornet som vandrarna gick igenom, och den som spelar dagens torn flera
+  gånger lär sig det. Repriserna kunde hållas tillbaka till nästa dag,
+  men det är inte byggt.
 - Robotar som spelar som människor går inte att stoppa. Det spelet kan
   göra är att inte belöna något utöver en plats i listan.
 

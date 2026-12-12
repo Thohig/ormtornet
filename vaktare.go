@@ -133,6 +133,7 @@ type vaktare struct {
 	walkStart int                    // kliv in-torn som startar
 	badByIP   map[string][]time.Time
 	connsIP   map[string]int
+	daySalt   string               // saltet för dagens frö (dagens.go)
 	reqByIP   map[string]*bucket   // takten för förfrågningar (takt.go)
 	closedAt  map[string]time.Time // torn som har stängt, på kod
 	closed    bool
@@ -206,6 +207,11 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	if d, _, err := loadDataLang("", langSv); err == nil {
 		v.nameCount = len(d.Tornnamn)
 	}
+	salt, err := loadDaySalt(cfg.StateDir)
+	if err != nil {
+		return nil, err
+	}
+	v.daySalt = salt
 	if cfg.StateDir != "" {
 		if err := v.useReplayStore(cfg.StateDir); err != nil {
 			return nil, err
@@ -551,9 +557,12 @@ func (v *vaktare) start(code string, hash [32]byte, settings []byte, walkin bool
 		env = os.Environ()
 	}
 	env = slices.DeleteFunc(env, func(e string) bool {
-		return strings.HasPrefix(e, "ORMTORNET_LANK=") || strings.HasPrefix(e, "GOMEMLIMIT=")
+		return strings.HasPrefix(e, "ORMTORNET_LANK=") || strings.HasPrefix(e, "GOMEMLIMIT=") || strings.HasPrefix(e, daySaltEnv+"=")
 	})
 	cmd.Env = append(env, "ORMTORNET_LANK="+v.linkFor(t), "GOMEMLIMIT="+towerMemLimit)
+	if day != "" {
+		cmd.Env = append(cmd.Env, daySaltEnv+"="+v.daySalt)
+	}
 	cmd.Stdin = strings.NewReader(string(settings))
 	cmd.Stderr = os.Stderr
 	out, err := cmd.StdoutPipe()

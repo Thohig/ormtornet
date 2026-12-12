@@ -35,6 +35,9 @@ func (g *Game) seedWandering() {
 	if seed == 0 {
 		seed = randomSeed()
 	}
+	// Ett frö som spelledaren har valt räknas inte i annalerna
+	// (docs/missbruk.md, steg 5).
+	g.ownSeed, g.nextOwnSeed = g.nextOwnSeed, false
 	g.nextSeed = randomSeed()
 	if g.cfg.Daily != "" {
 		g.nextSeed = daySeed(g.cfg.Daily) // dagens torn: samma frö hela dagen (dagens.go)
@@ -52,6 +55,7 @@ func (g *Game) SetNextSeed(seed uint64) bool {
 	}
 	g.mu.Lock()
 	defer g.mu.Unlock()
+	g.nextOwnSeed = seed != 0
 	if seed == 0 {
 		seed = randomSeed()
 	}

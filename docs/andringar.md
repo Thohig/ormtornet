@@ -32,6 +32,15 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Missbruk av servern, steg 5: annalerna
+
+- En vandring där spelledaren har skrivit in fröet räknas inte i
+  annalerna. Ett slumpat frö räknas som förut.
+- Dagens torn får sitt frö från datumet och ett salt som bara servern
+  känner, så att ingen kan räkna ut dagens torn i förväg. Fröet står inte
+  heller i dagens repriser. Dagens frö blir alltså ett annat från och med
+  utläggningen.
+
 ### Missbruk av servern, steg 4: lobbyn
 
 - Den som inte har gjort något på två minuter i lobbyn eller slutet

@@ -1,7 +1,8 @@
 package main
 
 // Dagens torn (docs/niva4.md, Dagens torn): samma torn för alla under en
-// dag. Varje dag har ett frö, räknat från datumet i Sverige. Den som väljer
+// dag. Varje dag har ett frö, räknat från datumet i Sverige och ett salt
+// som bara servern känner (daySalt). Den som väljer
 // Dagens torn i salen får ett kliv in-torn med dagens frö, Normal och fyra
 // vandrare, så att tornet blir detsamma för alla (vaktare_klivin.go).
 // Tornet startas med -dagens <datum> och behåller fröet från vandring till
@@ -10,6 +11,9 @@ package main
 
 import (
 	"hash/fnv"
+	"os"
+	"path/filepath"
+	"strings"
 	"time"
 )
 
@@ -35,9 +39,42 @@ func validDay(day string) bool {
 	return err == nil && len(day) == len(dayLayout)
 }
 
-// daySeed är fröet för dagen day, 1–maxSeed. Det beror bara på datumet.
+// daySeed är fröet för dagen day, 1–maxSeed. Det beror på datumet och
+// daySalt.
 func daySeed(day string) uint64 {
 	h := fnv.New64a()
-	h.Write([]byte("ormtornet-dagens:" + day))
+	if daySalt == "" {
+		h.Write([]byte("ormtornet-dagens:" + day))
+	} else {
+		h.Write([]byte("ormtornet-dagens:" + daySalt + ":" + day))
+	}
 	return 1 + h.Sum64()%maxSeed
+}
+
+// daySalt är ett salt som bara servern känner (docs/missbruk.md, steg 5).
+// Utan det går dagens frö att räkna ut ur koden, och hela dagens torn att
+// simulera i förväg. Tornväktaren har det i en fil i sin mapp och ger det
+// till dagens torn i miljön (daySaltEnv). Tomt på den egna datorn.
+var daySalt string
+
+const (
+	daySaltEnv  = "ORMTORNET_DAGSALT"
+	daySaltFile = "dagens-salt"
+)
+
+// loadDaySalt läser saltet i mappen dir, och skapar det första gången.
+// Utan mapp blir det ett nytt för varje start.
+func loadDaySalt(dir string) (string, error) {
+	if dir == "" {
+		return randomKey() + randomKey(), nil
+	}
+	path := filepath.Join(dir, daySaltFile)
+	if b, err := os.ReadFile(path); err == nil && validKey(strings.TrimSpace(string(b))) {
+		return strings.TrimSpace(string(b)), nil
+	}
+	salt := randomKey() + randomKey()
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return "", err
+	}
+	return salt, os.WriteFile(path, []byte(salt+"\n"), 0o600)
 }
