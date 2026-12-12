@@ -1,5 +1,6 @@
 {
   "vandrarnamn": {
     "tillnamn": ["Windeye", "Ashhand", "Greycloak", "Thinfoot", "Lightfoot", "Stoneneck", "Coalfist", "Mossback", "Sootcheek", "Strawhair", "Oakfoot", "Nighteye", "Clayhand", "Wolfstone", "Bonewhite", "Rustcheek", "Crowfoot", "Saltlip"]
-  }
+  },
+  "tornnamn": ["Crow Tower", "Ash Spire", "Tower by the Ford", "Owl's Tower", "Rust Tower", "Moss Tower", "Grey Spire", "Wind Tower", "Bone Spire", "Night Tower", "Salt Tower", "Soot Tower", "Stone Warden", "Mist Tower", "Raven Tower", "Clay Tower", "Oak Tower", "Wolf Tower", "Coal Spire", "Thistle Tower", "Iron Tower", "Heron Tower", "Mire Tower", "Moth Spire"]
 }

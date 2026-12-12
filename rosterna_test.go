@@ -39,7 +39,7 @@ func TestVoteMajority(t *testing.T) {
 	if st := g.stateFor(cs[2].player); st.DeadlineMs <= 0 {
 		t.Error("sidan ser inte nedräkningen")
 	}
-	waitFor(t, "starten", func() bool { return phaseOf(g) != phaseLobby })
+	eventually(t, "starten", func() bool { return phaseOf(g) != phaseLobby })
 	if cs[2].player.Status != statusIn {
 		t.Errorf("den som inte var redo följde inte med: %s", cs[2].player.Status)
 	}
@@ -102,5 +102,15 @@ func TestVoteAtTheEnd(t *testing.T) {
 	if g.vote == nil || g.phase != phaseEnd {
 		t.Fatalf("slutet: %s, nedräkning %v", g.phase, g.vote != nil)
 	}
-	waitFor(t, "lobbyn", func() bool { return phaseOf(g) == phaseLobby })
+	eventually(t, "lobbyn", func() bool { return phaseOf(g) == phaseLobby })
+}
+
+// eventually väntar högst två sekunder på att ok blir sant.
+func eventually(t *testing.T, what string, ok func() bool) {
+	t.Helper()
+	for end := time.Now().Add(2 * time.Second); !ok(); time.Sleep(10 * time.Millisecond) {
+		if time.Now().After(end) {
+			t.Fatalf("väntade förgäves på %s", what)
+		}
+	}
 }

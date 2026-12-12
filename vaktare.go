@@ -37,6 +37,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"syscall"
@@ -104,8 +105,8 @@ type tower struct {
 	wait      func() error // väntar tills tornet avslutas
 	transport *http.Transport
 	status    json.RawMessage // tornets läge, senast tornväktaren frågade (vaktare_utfall.go)
-	open      bool            // öppet torn: står i listan /ormtornet/oppna (vaktare_oppna.go)
 	walkin    bool            // kliv in-torn utan spelledare (vaktare_klivin.go)
+	nameNo    int             // tornets namn i salen (vaktare_salen.go)
 	conns     int
 	done      chan struct{}
 	stopping  bool
@@ -121,6 +122,8 @@ type vaktare struct {
 	starting  int                 // torn som startar, räknas mot MaxTowers
 	newByIP   map[string][]time.Time
 	walkByIP  map[string][]time.Time // kliv in per IP-adress (vaktare_klivin.go)
+	nameCount int                    // hur många namn tornen kan få (vaktare_salen.go)
+	naming    map[int]bool           // namn på torn som startar
 	walkStart int                    // kliv in-torn som startar
 	badByIP   map[string][]time.Time
 	connsIP   map[string]int
@@ -184,9 +187,12 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	}
 	v := &vaktare{
 		cfg: cfg, towers: map[string]*tower{}, byHost: map[[32]byte]*tower{},
-		opening: map[[32]byte]bool{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{},
+		opening: map[[32]byte]bool{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, naming: map[int]bool{},
 		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, closedAt: map[string]time.Time{},
 		stopTick: make(chan struct{}), pollNow: make(chan struct{}, 1),
+	}
+	if d, _, err := loadDataLang("", langSv); err == nil {
+		v.nameCount = len(d.Tornnamn)
 	}
 	go v.tick()
 	go v.poll()
@@ -235,10 +241,8 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		v.create(w, r)
 	case rest == "mitt" && r.Method == http.MethodGet:
 		v.mine(w, r)
-	case rest == "oppet" && r.Method == http.MethodPost:
-		v.setOpen(w, r)
-	case rest == "oppna" && r.Method == http.MethodGet:
-		v.openList(w, r)
+	case rest == "torn" && r.Method == http.MethodGet:
+		v.hall(w, r)
 	case rest == "kliv-in" && r.Method == http.MethodPost:
 		v.walkIn(w, r)
 	default:
@@ -359,7 +363,7 @@ func (v *vaktare) linkFor(t *tower) string {
 }
 
 func (v *vaktare) towerReply(t *tower, exists bool) map[string]any {
-	return map[string]any{"kod": t.code, "nyckel": t.playerKey, "lank": v.linkFor(t), "finns": exists, "version": t.version, "oppet": t.open}
+	return map[string]any{"kod": t.code, "nyckel": t.playerKey, "lank": v.linkFor(t), "finns": exists, "version": t.version}
 }
 
 // create skapar ett torn åt värdnyckeln, eller ger det som redan är öppet.
@@ -410,6 +414,7 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	}
 	v.starting++
 	v.opening[hash] = true
+	nameNo := v.pickName()
 	v.newByIP[ip] = append(v.newByIP[ip], time.Now())
 	code := randomKey()
 	for v.towers[code] != nil {
@@ -417,11 +422,16 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	}
 	v.mu.Unlock()
 
-	t, err := v.start(code, hash, body, false)
+	t, err := v.start(code, hash, body, false, nameNo)
+	if err == nil {
+		// Läget direkt, så att tornet står i salen och Kliv in hittar det.
+		t.status, _ = askTower(t, "/moln/lage")
+	}
 
 	v.mu.Lock()
 	v.starting--
 	delete(v.opening, hash)
+	delete(v.naming, nameNo)
 	if err == nil {
 		v.towers[t.code] = t
 		v.byHost[hash] = t
@@ -438,12 +448,12 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 }
 
 // start startar tornet och väntar på raden redo.
-func (v *vaktare) start(code string, hash [32]byte, settings []byte, walkin bool) (*tower, error) {
+func (v *vaktare) start(code string, hash [32]byte, settings []byte, walkin bool, nameNo int) (*tower, error) {
 	t := &tower{
 		code: code, playerKey: randomKey(), hostHash: hash, started: time.Now(),
-		sock: filepath.Join(v.cfg.SocketDir, code+".sock"), done: make(chan struct{}), walkin: walkin,
+		sock: filepath.Join(v.cfg.SocketDir, code+".sock"), done: make(chan struct{}), walkin: walkin, nameNo: nameNo,
 	}
-	args := append([]string{"-moln", "-addr", "unix:" + t.sock}, v.cfg.TowerArgs...)
+	args := append([]string{"-moln", "-addr", "unix:" + t.sock, "-tornnamn", strconv.Itoa(nameNo)}, v.cfg.TowerArgs...)
 	if walkin {
 		args = append(args, "-kliv-in")
 	}

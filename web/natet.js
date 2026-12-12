@@ -318,16 +318,18 @@ window.Natet = (() => {
           return null;
         }
       },
-      // oppna ger de öppna tornen i lobbyn med lediga platser.
-      async oppna() {
+      // salen ger alla torn i molnet och hur många nya som får plats, eller
+      // null om tornväktaren inte svarar (docs/salen.md).
+      async salen() {
         try {
-          const r = await get("/oppna");
-          return r.ok ? (await r.json()).torn || [] : [];
+          const r = await get("/torn");
+          return r.ok ? await r.json() : null;
         } catch {
-          return [];
+          return null;
         }
       },
-      // klivIn ger ett kliv in-torn på språket, utan spelledare (docs/niva4.md).
+      // klivIn ger ett torn som väntar på språket, eller ett nytt kliv in-torn
+      // utan spelledare (docs/niva4.md, docs/salen.md).
       // Ett fel kastas med tornväktarens kod.
       async klivIn(sprak) {
         let r;
@@ -519,26 +521,6 @@ window.Natet = (() => {
       vardlank: () => {
         const hk = hostKey();
         return hk ? new URL("spelledare.html", location.href).href.split("#")[0] + "#" + hash + "&vard=" + encodeURIComponent(hk) : "";
-      },
-      // vaktaren frågar tornväktaren om spelledarens torn: GET mitt, eller
-      // POST oppet med {oppet: true/false} (docs/niva4.md, Öppna torn).
-      // Svaret är tornet, eller null.
-      vaktaren: async (path, body) => {
-        const hk = hostKey();
-        if (!hk) return null;
-        const server = String(window.ORMTORNET_MOLN).replace(/\/+$/, "");
-        const init = { cache: "no-store", headers: { [HOST_HEADER]: hk } };
-        if (body) {
-          init.method = "POST";
-          init.headers["Content-Type"] = "application/json";
-          init.body = JSON.stringify(body);
-        }
-        try {
-          const r = await realFetch(server + "/" + path, init);
-          return r.ok ? await r.json() : null;
-        } catch {
-          return null;
-        }
       },
     };
   }

@@ -2138,79 +2138,18 @@ const Intro = (() => {
   let cloud = "fragar";
   let cloudWhy = "";
   let choice = ""; // "moln" eller "flik"
-  let opening = null; // tornet som öppnas i molnet medan porten drar ihop sig
 
   function renderChoice() {
     if (!choosing) return;
     const can = cloud !== "nej";
-    $("enter").textContent = t(cloud === "tillbaka" ? "intro_tillbaka" : can ? "intro_moln" : "intro_flik");
+    // Den stora knappen leder till salen (docs/salen.md), eller till fliken
+    // när molnet inte svarar.
+    $("enter").textContent = t(can ? "intro_ga_in" : "intro_flik");
     $("enterTab").hidden = !can;
-    $("choiceNote").textContent = cloudWhy ? t(cloudWhy) : cloud === "ja" ? t("intro_valet") : "";
-    renderOpen();
+    $("choiceNote").textContent = cloudWhy ? t(cloudWhy) : can && cloud !== "fragar" ? t("intro_valet") : "";
   }
 
-  // Öppna torn: knappen Öppna torn (3) när det finns några, och listan
-  // under den. Listan frågas om var femte sekund medan valet står kvar.
-  let openTowers = [];
-  let openShown = false;
-  let openTimer = null;
-  let openDrawn = ""; // listan som står, så att den inte byggs om i onödan
-  function renderOpen() {
-    const btn = $("openTowers");
-    const list = $("openList");
-    const any = choosing && cloud !== "nej" && openTowers.length > 0;
-    $("introRow").hidden = !choosing || !ready || (cloud !== "ja" && cloud !== "tillbaka");
-    btn.hidden = !any && !openShown;
-    btn.textContent = t("intro_oppna", { antal: openTowers.length });
-    btn.setAttribute("aria-expanded", String(openShown));
-    list.hidden = !openShown;
-    const drawn = openShown ? UI.sprak + JSON.stringify(openTowers.map((o) => [o.kod, o.manniskor, o.ai, o.lediga])) : "";
-    if (drawn === openDrawn) return;
-    openDrawn = drawn;
-    if (!openShown) return;
-    list.replaceChildren();
-    if (!openTowers.length) {
-      const p = document.createElement("p");
-      p.className = "tom";
-      p.textContent = t("intro_oppna_inga");
-      list.append(p);
-      return;
-    }
-    for (const tw of openTowers) {
-      const b = document.createElement("button");
-      b.type = "button";
-      const who = document.createElement("span");
-      who.textContent = t("intro_oppna_vantar", { antal: tw.manniskor, av: tw.manniskor + tw.lediga + tw.ai }) +
-        (tw.ai > 0 ? " · " + t("intro_oppna_ai", { antal: tw.ai }) : "");
-      const what = document.createElement("span");
-      what.textContent = [tw.svarighet_namn, t(tw.sprak === "en" ? "intro_oppna_en" : "intro_oppna_sv")].filter(Boolean).join(" · ");
-      b.append(who, what);
-      b.onclick = () => window.Natet.molnet.spela(tw);
-      list.append(b);
-    }
-  }
-  async function askOpen() {
-    if (!choosing || cloud === "nej") return;
-    openTowers = await window.Natet.molnet.oppna();
-    renderOpen();
-  }
-  // Kliv in: tornväktaren ger ett torn utan spelledare på sidans språk,
-  // och sidan går in i det som när man öppnar länken.
-  let walking = false;
-  $("walkIn").onclick = async () => {
-    if (walking) return;
-    walking = true;
-    try {
-      window.Natet.molnet.spela(await window.Natet.molnet.klivIn(UI.sprak));
-    } catch (e) {
-      walking = false;
-      $("choiceNote").textContent = t(e.message === "full" ? "intro_kliv_in_fullt" : "intro_kliv_in_fel");
-    }
-  };
-  $("openTowers").onclick = () => {
-    openShown = !openShown;
-    renderOpen();
-  };
+
 
   // askCloud frågar tornväktaren om den svarar och har plats, och om
   // spelledaren redan har ett torn där. Det tar högst tre sekunder.
@@ -2226,9 +2165,6 @@ const Intro = (() => {
       cloudWhy = "intro_moln_fullt";
     } else cloud = "ja";
     renderChoice();
-    askOpen();
-    clearInterval(openTimer);
-    openTimer = setInterval(() => (choosing && !entering ? askOpen() : clearInterval(openTimer)), 5000);
   }
 
   function showRumor() {
@@ -2355,7 +2291,6 @@ const Intro = (() => {
       b.classList.remove("waiting");
       b.classList.add("appear");
       $("enterTab").classList.remove("waiting");
-      renderOpen(); // Kliv in och Öppna torn kommer med knapparna
       $("gate").classList.add("glow");
       if (Intro.active()) b.focus();
     };
@@ -2447,15 +2382,8 @@ const Intro = (() => {
         window.Natet.molnet.fliken();
         return;
       }
-      // Molnet: till värdsidan när tornet har öppnats. Går det inte kommer
-      // introt tillbaka med bara fliken, och raden säger varför.
-      opening.then((tower) => window.Natet.molnet.vardsidan(tower), (e) => {
-        cloud = "nej";
-        const why = { full: "intro_moln_fullt", for_manga: "intro_moln_for_manga", svarar_inte: "intro_moln_svarar_inte" };
-        cloudWhy = why[e.message] || "intro_moln_fel";
-        reset();
-        renderChoice();
-      });
+      // Molnet: till salen med alla torn (web/salen.js).
+      Salen.open(cloud === "tillbaka");
       return;
     }
     if (toHostPage) {
@@ -2477,14 +2405,8 @@ const Intro = (() => {
       return;
     }
     if (choosing) {
-      // Den stora knappen är molnet, utom när molnet inte går.
+      // Den stora knappen är salen i molnet, utom när molnet inte går.
       choice = which || (cloud === "nej" ? "flik" : "moln");
-      // Tornet öppnas under tiden porten drar ihop sig. Har spelledaren
-      // redan ett torn ger tornväktaren det.
-      if (choice === "moln") {
-        opening = window.Natet.molnet.nytt();
-        opening.catch(() => {}); // tas om hand i finish
-      }
     }
     entering = true;
     clearTimeout(flashTimer);

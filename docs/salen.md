@@ -155,6 +155,39 @@ Tagna 2026-12-12: förslagen i tabellen gäller som de står.
 2. **Salen.** `GET /ormtornet/torn` med alla torn och deras läge, sidan
    med listan, Kliv in och Starta ett nytt torn. Introt leder dit.
    Privat och Öppet tas bort.
+
+   *Byggt 2026-12-12.* `web/salen.js`, `vaktare_salen.go`, `tornnamn` i
+   `data/namn.json`. Avvikelser och fynd:
+   - Introts stora knapp heter Gå in i tornet och leder till salen när
+     molnet svarar. Öppna tornet i min flik står kvar i introt och längst
+     ner i salen tills steg 3. Svarar molnet inte leder introt till fliken
+     som förut.
+   - Salen är en egen skärm på spelarsidan (`#salen`), inte en egen sida.
+     Överst står Starta ett nytt torn (Tillbaka till ditt torn när
+     spelledaren redan har ett) och Kliv in, sedan en rad per torn med
+     namnet, läget (väntar, börjar om 20 s, väljer klass, vandrar runda
+     14, vid slutet), hur många som väntar och svårigheten och språket.
+     Torn i lobbyn och slutet med plats går att klicka på; de andra är
+     släckta och står sist. Listan frågas om var femte sekund, nedräkningen
+     går varje sekund, och raderna byggs inte om under fingret.
+   - Namnen: 24 på svenska och engelska. Tornväktaren ger varje torn ett
+     namn som inget annat torn har just nu (flaggan `-tornnamn`, och
+     `namn_nr` i `vaktare.json`), och tornet visar det på sitt språk.
+   - Kliv in går nu till vilket torn som helst som väntar på språket och
+     har plats, också ett med spelledare, och startar bara ett kliv in-torn
+     när inget sådant finns. Kliv in-tornen står i salen som alla andra.
+   - `POST /ormtornet/oppet` och `GET /ormtornet/oppna` är borta, och så
+     valet Tornet är Privat/Öppet på värdsidan och listan Öppna torn i
+     introt med texterna.
+   - Fynd i provet: ett torn som just hade öppnats stod inte i salen, och
+     Kliv in hittade det inte, förrän tornväktaren hade frågat om läget.
+     Nu frågar den direkt när tornet har startat.
+   - Provat i webbläsaren mot en lokal tornväktare: introt till salen,
+     tre torn på två språk med olika namn, ett torn vid slutet efter en
+     robot, salen på telefonen, Starta ett nytt torn till värdsidan,
+     Tillbaka till ditt torn, och ett klick på ett torn som tar en in.
+     Ett torn som vandrar provades bara i Go-testerna. Webbläsarprovet
+     kördes inte (Playwright finns inte på datorn).
 3. **Fliken tas bort** från Pages: skalet, WebRTC och WebAssembly, och
    valet i introt. README, CLAUDE.md och docs/github-pages.md skrivs om.
 4. Sedan steg 4–7 i niva4.md som planerat (repriserna, annalerna,

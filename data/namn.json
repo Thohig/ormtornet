@@ -3,5 +3,7 @@
   "vandrarnamn": {
     "fornamn": ["Agnes", "Algot", "Astrid", "Arvid", "Berit", "Bror", "Dagny", "Edvin", "Elof", "Embla", "Frej", "Gerda", "Gunnar", "Halvar", "Hilda", "Jorun", "Knut", "Liv", "Malte", "Nanna", "Oskar", "Ragna", "Runa", "Sten", "Tyra", "Ulf", "Valdis", "Vidar", "Åsa", "Ebbe"],
     "tillnamn": ["Vindögd", "Askhand", "Gråkappa", "Tunnfot", "Lättfot", "Stenhals", "Kolnäve", "Mossrygg", "Sotkind", "Halmhår", "Ekfot", "Nattöga", "Lerhand", "Vargsten", "Benvit", "Rostkind", "Kråkfot", "Saltläpp"]
-  }
+  },
+  "_om_tornnamn": "Namnen på tornen i salen (docs/salen.md). Tornväktaren ger varje torn ett namn som inget annat torn har just nu.",
+  "tornnamn": ["Kråktornet", "Askspiran", "Tornet vid vadet", "Ugglans torn", "Rosttornet", "Mosstornet", "Gråspiran", "Vindtornet", "Benspiran", "Nattornet", "Salttornet", "Sottornet", "Stenvakten", "Dimtornet", "Korptornet", "Lertornet", "Ektornet", "Vargtornet", "Kolspiran", "Tisteltornet", "Järntornet", "Hägertornet", "Myrtornet", "Malspiran"]
 }

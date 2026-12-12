@@ -60,6 +60,7 @@ type Config struct {
 	Lang         string // språket: "sv" eller "en" (se lang.go)
 	Seed         uint64 // frö för första vandringen, 0 för ett slumpat
 	Walkin       bool   // kliv in-torn utan spelledare (klivin.go)
+	TowerName    int    // tornets namn i salen: platsen i tornnamn i namn.json, -1 för inget (utfall.go)
 }
 
 type Dir int

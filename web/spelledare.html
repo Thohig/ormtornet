@@ -45,16 +45,7 @@
   #settingsHelp dl { margin: 8px 0 0; }
   #settingsHelp dt { color: var(--hi); margin-top: 10px; }
   #settingsHelp dd { margin: 2px 0 0; color: var(--fg); line-height: 1.45; max-width: 70ch; }
-  #settings label, #openRow label { color: var(--fg); }
-  #openRow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
-  #openRow .note { color: var(--fg); font-size: 12px; flex-basis: 100%; }
-  #openRow select {
-    background: var(--bg);
-    color: var(--hi);
-    border: 1px solid var(--dim);
-    font: inherit;
-    padding: 3px 6px;
-  }
+  #settings label { color: var(--fg); }
   #settings .note { color: var(--fg); font-size: 12px; }
   #settings select {
     background: var(--bg);
@@ -148,15 +139,6 @@
           <button class="btn" id="otherDevice" type="button" data-t="annan_enhet" hidden></button>
         </div>
         <p id="copied"></p>
-        <!-- Öppet eller privat, bara i molnet (docs/niva4.md, Öppna torn). -->
-        <p id="openRow" hidden>
-          <label for="sOpen" data-t="oppet_val"></label>
-          <select id="sOpen">
-            <option value="0" data-t="oppet_privat"></option>
-            <option value="1" data-t="oppet_oppet"></option>
-          </select>
-          <span class="note" id="openNote"></span>
-        </p>
         </section>
 
         <section id="port">
@@ -315,37 +297,8 @@ if (inCloud) {
   $("joinSelf").href = window.Natet.href("./?spela");
   $("otherDevice").hidden = !window.Natet.vardlank();
   applyTexts();
-  initOpen();
 }
 
-// Öppet eller privat: tornväktaren håller valet, och ett öppet torn står i
-// introts lista så länge det är i lobbyn och har lediga platser.
-async function initOpen() {
-  const mine = await window.Natet.vaktaren("mitt");
-  if (!mine) return;
-  const sel = $("sOpen");
-  // Anteckningen har sin nyckel i data-t, så att den följer med när
-  // sidan byter till tornets språk.
-  const note = (key) => {
-    $("openNote").dataset.t = key;
-    $("openNote").textContent = t(key);
-  };
-  const show = (open) => {
-    sel.value = open ? "1" : "0";
-    note(open ? "oppet_not_oppet" : "oppet_not_privat");
-  };
-  show(mine.oppet);
-  $("openRow").hidden = false;
-  sel.onchange = async () => {
-    const want = sel.value === "1";
-    const r = await window.Natet.vaktaren("oppet", { oppet: want });
-    if (r) show(r.oppet);
-    else {
-      show(!want);
-      note("oppet_gick_inte");
-    }
-  };
-}
 
 // Värdlänken kopieras, eller visas för att markeras om det inte går.
 $("otherDevice").onclick = async () => {

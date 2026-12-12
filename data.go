@@ -232,6 +232,7 @@ type Data struct {
 	KlassvalExtra    int                 `json:"klassval_extra_per_kort"` // sekunder till för varje kort utöver åtta
 	Foremal          ItemData            `json:"foremal"`
 	Vandrarnamn      NameData            `json:"vandrarnamn"` // namnen tornet ger vandrarna (namn.json)
+	Tornnamn         []string            `json:"tornnamn"`    // namnen på tornen i salen (namn.json)
 	Spelkort         CardData            `json:"spelkort"`    // spelkortens ordning (texter.json)
 	Handelser        TowerEvents         `json:"handelser"`   // tornets slumpade händelser (handelser.json)
 	// Spelarsidan och Vardsidan är sidornas egna texter, på nyckel. Sidorna
@@ -421,6 +422,9 @@ func mergeData(d, part *Data) {
 	}
 	if len(part.Vandrarnamn.Tillnamn) > 0 {
 		d.Vandrarnamn.Tillnamn = part.Vandrarnamn.Tillnamn
+	}
+	if len(part.Tornnamn) > 0 {
+		d.Tornnamn = part.Tornnamn
 	}
 	if len(part.Klasser) > 0 {
 		d.Klasser = part.Klasser

@@ -503,59 +503,63 @@ func TestVaktareOutcome(t *testing.T) {
 	}
 }
 
-// Ett öppet torn står i listan så länge det är i lobbyn med lediga platser.
-// Bara spelledaren kan göra det öppet, och listan kräver sidans Origin.
-func TestVaktareOpen(t *testing.T) {
+// Salen visar alla torn med namn och läge. Två torn får inte samma namn,
+// och torn i lobbyn går att gå in i.
+func TestVaktareHall(t *testing.T) {
 	v, srv := testVaktare(t, vaktareConfig{})
 	codeA, keyA := createTower(t, srv, hostKey(1), "{}")
-	codeB, _ := createTower(t, srv, hostKey(2), "{}")
-	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/oppet", body: `{"oppet":true}`}); c != 400 {
-		t.Errorf("utan värdnyckel: %d", c)
+	codeB, _ := createTower(t, srv, hostKey(2), `{"sprak":"en"}`)
+	v.poke()
+	list := func() []map[string]any {
+		_, m := do(t, srv, vReq{path: "/ormtornet/torn"})
+		var out []map[string]any
+		for _, x := range m["torn"].([]any) {
+			out = append(out, x.(map[string]any))
+		}
+		return out
 	}
-	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/oppet", host: hostKey(3), body: `{"oppet":true}`}); c != 404 {
-		t.Errorf("utan torn: %d", c)
+	waitFor(t, "salen", func() bool { return len(list()) == 2 })
+	byCode := map[string]map[string]any{}
+	for _, x := range list() {
+		byCode[x["kod"].(string)] = x
 	}
-	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/oppet", host: hostKey(1), body: `{}`}); c != 400 {
-		t.Errorf("utan oppet: %d", c)
+	a, b := byCode[codeA], byCode[codeB]
+	if a["nyckel"] != keyA || a["fas"] != "lobby" || a["oppen"] != true || a["namn"] == "" || a["sprak"] != "sv" {
+		t.Errorf("torn A: %v", a)
 	}
-	c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/oppet", host: hostKey(1), body: `{"oppet":true}`})
-	if c != 200 || m["oppet"] != true || m["kod"] != codeA {
-		t.Fatalf("öppna: %d %v", c, m)
+	if b["sprak"] != "en" || b["namn"] == a["namn"] {
+		t.Errorf("torn B: %v (A heter %v)", b, a["namn"])
 	}
-	list := func() []any {
-		_, m := do(t, srv, vReq{path: "/ormtornet/oppna"})
-		l, _ := m["torn"].([]any)
-		return l
-	}
-	waitFor(t, "listan", func() bool { return len(list()) == 1 })
-	one := list()[0].(map[string]any)
-	if one["kod"] != codeA || one["nyckel"] != keyA || one["lediga"].(float64) < 1 || one["sprak"] != "sv" {
-		t.Errorf("i listan: %v", one)
-	}
-	if strings.Contains(fmt.Sprint(list()), codeB) {
-		t.Error("det privata tornet står i listan")
-	}
-	if c, _ := do(t, srv, vReq{path: "/ormtornet/oppna", origin: "-"}); c != 403 {
+	if c, _ := do(t, srv, vReq{path: "/ormtornet/torn", origin: "-"}); c != 403 {
 		t.Errorf("utan Origin: %d", c)
 	}
-	_, m = do(t, srv, vReq{path: "/ormtornet/mitt", host: hostKey(1)})
-	if m["oppet"] != true {
-		t.Errorf("mitt: %v", m)
+	// Kliv in går till ett torn som väntar på språket, också ett med spelledare.
+	if c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"en"}`}); c != 200 || m["kod"] != codeB {
+		t.Errorf("kliv in: %d %v", c, m)
 	}
-	// En vandring som har börjat står inte i listan.
+	// Ett torn som vandrar står kvar men går inte att gå in i, och står sist.
 	v.mu.Lock()
-	saved := v.towers[codeA].status
-	v.towers[codeA].status = json.RawMessage(`{"fas":"spel","lediga":5}`)
+	v.towers[codeA].status = json.RawMessage(`{"fas":"spel","runda":3,"lediga":5,"namn":"X"}`)
 	v.mu.Unlock()
-	if n := len(list()); n != 0 {
-		t.Errorf("under vandringen: %d", n)
+	l := list()
+	if len(l) != 2 || l[1]["kod"] != codeA || l[1]["oppen"] != false || l[1]["runda"].(float64) != 3 {
+		t.Errorf("under vandringen: %v", l)
 	}
-	v.mu.Lock()
-	v.towers[codeA].status = saved
-	v.mu.Unlock()
-	do(t, srv, vReq{method: "POST", path: "/ormtornet/oppet", host: hostKey(1), body: `{"oppet":false}`})
-	if n := len(list()); n != 0 {
-		t.Errorf("privat igen: %d", n)
+}
+
+// Namnen: inget torn får ett namn som ett annat har, så länge det finns.
+func TestVaktarePickName(t *testing.T) {
+	v := &vaktare{towers: map[string]*tower{}, naming: map[int]bool{}, nameCount: 3}
+	seen := map[int]bool{}
+	for i := range 3 {
+		n := v.pickName()
+		if seen[n] || n < 0 || n >= 3 {
+			t.Fatalf("namn %d: %d (%v)", i, n, seen)
+		}
+		seen[n] = true
+	}
+	if n := v.pickName(); n < 0 || n >= 3 {
+		t.Fatalf("när alla är tagna: %d", n)
 	}
 }
 
@@ -592,9 +596,9 @@ func TestVaktareWalkin(t *testing.T) {
 	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`}); c != 429 {
 		t.Errorf("för många från samma adress: %d", c)
 	}
-	// Kliv in-tornet har ingen spelledare och står inte i listan.
-	if strings.Contains(fmt.Sprint(do2(t, srv, "/ormtornet/oppna")), code) {
-		t.Error("kliv in-tornet står i listan över öppna torn")
+	// Kliv in-tornet står i salen, märkt som kliv in.
+	if l := fmt.Sprint(do2(t, srv, "/ormtornet/torn")); !strings.Contains(l, code) || !strings.Contains(l, "kliv_in:true") {
+		t.Errorf("salen: %s", l)
 	}
 }
 

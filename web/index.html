@@ -69,15 +69,25 @@
       <button id="enter" class="waiting" type="button" data-t="intro_ga_in"></button>
       <button id="enterTab" class="waiting" type="button" data-t="intro_flik" hidden></button>
       <p id="choiceNote"></p>
-      <!-- Kliv in i ett torn utan spelledare, och öppna torn i molnet i
-           lobbyn med lediga platser (docs/niva4.md). -->
-      <div id="introRow" hidden>
-        <button id="walkIn" type="button" data-t="intro_kliv_in"></button>
-        <button id="openTowers" type="button" hidden></button>
-      </div>
-      <div id="openList" hidden></div>
       <p id="listen"></p>
       <button id="introBok" type="button" data-t="intro_bok"></button>
+    </div>
+  </section>
+
+  <!-- Salen (docs/salen.md, web/salen.js): alla torn i molnet efter
+       introt, ett nytt torn och Kliv in. -->
+  <section id="salen" class="screen">
+    <div id="salenBox">
+      <h1 data-t="salen_rubrik"></h1>
+      <p class="salenText" data-t="salen_text"></p>
+      <div class="salenKnappar">
+        <button id="salenNytt" class="main" type="button" data-t="salen_nytt"></button>
+        <button id="salenKlivIn" type="button" data-t="intro_kliv_in"></button>
+      </div>
+      <p id="salenNote" role="status"></p>
+      <div id="salenLista"></div>
+      <p id="salenTom" data-t="salen_tom" hidden></p>
+      <button id="salenFlik" type="button" data-t="intro_flik"></button>
     </div>
   </section>
 
@@ -249,5 +259,6 @@
 <script src="kort.js"></script>
 <script src="bok.js"></script>
 <script src="app.js"></script>
+<script src="salen.js"></script>
 </body>
 </html>

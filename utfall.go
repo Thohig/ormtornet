@@ -42,6 +42,7 @@ type outcome struct {
 
 // towerStatus är tornets läge, för listan över öppna torn.
 type towerStatus struct {
+	Name       string `json:"namn,omitempty"` // tornets namn i salen
 	Phase      string `json:"fas"`
 	Humans     int    `json:"manniskor"`
 	AI         int    `json:"ai"`
@@ -103,6 +104,9 @@ func (g *Game) Status() towerStatus {
 		Difficulty: g.cfg.Difficulty, Lang: g.base.Lang, Round: g.round}
 	if at := g.startAt(); !at.IsZero() && g.phase == phaseLobby {
 		s.StartsIn = int(math.Ceil(time.Until(at).Seconds()))
+	}
+	if names := g.base.Tornnamn; g.cfg.TowerName >= 0 && len(names) > 0 {
+		s.Name = names[g.cfg.TowerName%len(names)]
 	}
 	if d := g.base.difficulty(g.cfg.Difficulty); d != nil {
 		s.DiffName = d.Namn

@@ -68,9 +68,9 @@ smalare skärm är sidan en kolumn. Under Bjud in står inte adressen (eller
 länken) utskriven: knapparna kopierar inbjudan och adressen, och Visa
 adressen visar den vid behov. Går det inte att kopiera visas den av sig
 själv. Under och efter vandringen krymper Bjud in till knapparna för
-adressen, så att resten kommer upp. I molnet står under Bjud in också
-valet Tornet är Privat eller Öppet: ett öppet torn står i listan Öppna
-torn i introt så länge det är i lobbyn och har plats (docs/niva4.md).
+adressen, så att resten kommer upp. Ett torn i molnet står alltid i
+**salen**, sidan som introt leder till på GitHub Pages, med sitt namn
+och sitt läge; det finns inga privata torn (docs/salen.md).
 Längst ner ligger Kommer någon inte in? och Läs om
 innehållet, hopfällda, och en liten knapp som stänger tornet. Har ingen
 människa kommit in en och en halv minut efter att sidan öppnades fälls

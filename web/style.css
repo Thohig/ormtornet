@@ -195,8 +195,7 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 /* Övergången: bilden sugs in mot porten, porten drar ihop sig, allt blir svart. */
 #intro.entering #introTitle, #intro.entering #rumor, #intro.entering #enter,
 #intro.quick #introTitle, #intro.quick #rumor, #intro.quick #enter,
-#intro.entering #enterTab, #intro.entering #choiceNote, #intro.quick #enterTab, #intro.quick #choiceNote,
-#intro.entering #introRow, #intro.entering #openList, #intro.quick #introRow, #intro.quick #openList {
+#intro.entering #enterTab, #intro.entering #choiceNote, #intro.quick #enterTab, #intro.quick #choiceNote {
   opacity: 0;
   transition: opacity 0.6s;
   animation: none;
@@ -254,36 +253,53 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
   text-align: center;
 }
 #choiceNote:empty { display: none; }
-/* Kliv in och Öppna torn: små knappar på en rad, och listan under. */
-#introRow { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
-#introRow[hidden], #openList[hidden] { display: none; }
-#walkIn, #openTowers {
+body.valet #introBok { display: none; }
+
+/* Salen (docs/salen.md): tornen i en kolumn, en rad per torn. */
+#salen { align-items: flex-start; justify-content: center; overflow-y: auto; }
+#salenBox {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(40em, 100% - 32px);
+  margin: 8vh auto 40px;
+}
+#salenBox h1 { margin: 0; color: var(--hi); font-weight: normal; letter-spacing: 0.4em; text-align: center; }
+#salenBox .salenText, #salenNote, #salenTom { margin: 0; text-align: center; font-size: 13px; line-height: 1.5; }
+#salenNote:empty { display: none; }
+#salenTom[hidden] { display: none; }
+.salenKnappar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.salenKnappar button, #salenFlik {
   background: none;
-  border: none;
+  border: 1px solid var(--dim);
   color: var(--fg);
   font: inherit;
-  font-size: 13px;
-  letter-spacing: 0.15em;
+  padding: 8px 16px;
+  letter-spacing: 0.1em;
   cursor: pointer;
-  opacity: 0.75;
 }
-#walkIn:hover, #walkIn:focus, #openTowers:hover, #openTowers:focus { color: var(--hi); opacity: 1; outline: none; }
-#openList { display: flex; flex-direction: column; gap: 4px; align-items: stretch; min-width: 16em; }
-#openList button {
+.salenKnappar button.main { color: var(--hi); border-color: var(--fg); }
+.salenKnappar button:hover:not(:disabled), .salenKnappar button:focus-visible, #salenFlik:hover { color: var(--hi); border-color: var(--hi); outline: none; }
+.salenKnappar button:disabled { opacity: 0.4; cursor: default; }
+#salenFlik { align-self: center; border: none; font-size: 12px; opacity: 0.6; }
+#salenLista { display: flex; flex-direction: column; gap: 6px; }
+.salenRad {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 14px;
   background: none;
   border: 1px solid var(--dim);
   color: var(--fg);
   font: inherit;
   font-size: 13px;
-  padding: 5px 12px;
+  padding: 8px 12px;
+  text-align: left;
   cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
 }
-#openList button:hover, #openList button:focus { color: var(--hi); border-color: var(--fg); outline: none; }
-#openList .tom { margin: 0; font-size: 12px; opacity: 0.7; text-align: center; }
-body.valet #introBok { display: none; }
+.salenRad .namn { color: var(--hi); }
+.salenRad .lage, .salenRad .vad { text-align: right; }
+.salenRad:hover:not(:disabled), .salenRad:focus-visible { border-color: var(--hi); outline: none; }
+.salenRad:disabled { opacity: 0.5; cursor: default; }
 
 @keyframes breathe {
   0%, 100% { opacity: 0.55; }

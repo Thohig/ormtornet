@@ -69,6 +69,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	}
 	v.starting++
 	v.walkStart++
+	nameNo := v.pickName()
 	code := randomKey()
 	for v.towers[code] != nil {
 		code = randomKey()
@@ -76,7 +77,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	v.mu.Unlock()
 
 	settings, _ := json.Marshal(walkinSettings(lang))
-	t, err := v.start(code, sha256.Sum256([]byte(randomKey()+randomKey())), settings, true)
+	t, err := v.start(code, sha256.Sum256([]byte(randomKey()+randomKey())), settings, true, nameNo)
 	var status []byte
 	if err == nil {
 		// Läget direkt, så att nästa kliv in kommer till samma torn.
@@ -86,6 +87,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	v.mu.Lock()
 	v.starting--
 	v.walkStart--
+	delete(v.naming, nameNo)
 	if err == nil {
 		v.towers[t.code] = t
 		var s towerStatus
@@ -114,7 +116,7 @@ func (v *vaktare) pickWalkin(lang string) *tower {
 	var best *tower
 	var bestStatus towerStatus
 	for _, t := range v.towers {
-		if !t.walkin || t.stopping || t.status == nil {
+		if t.stopping || t.status == nil {
 			continue
 		}
 		var s towerStatus

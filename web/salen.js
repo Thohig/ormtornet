@@ -1,0 +1,140 @@
+// Salen (docs/salen.md): sidan efter introt med alla torn som finns i
+// molnet just nu, knappen för ett nytt torn och Kliv in. Alla torn står
+// här; torn som väntar (lobbyn) eller är i slutet går att gå in i, och de
+// som vandrar syns med rundan. Listan kommer från tornväktaren
+// (GET /ormtornet/torn) och frågas om var femte sekund.
+const Salen = (() => {
+  const el = (id) => document.getElementById(id);
+  let towers = [];
+  let room = 1; // lediga platser för nya torn
+  let fetchedAt = 0;
+  let own = false; // spelledaren har redan ett torn
+  let failed = false;
+  let busy = false;
+  let pollTimer = null;
+  let tickTimer = null;
+  const rows = new Map(); // kod -> raden, så att en rad inte byggs om under fingret
+
+  function open(hasOwn) {
+    own = hasOwn;
+    show("salen");
+    el("salenNytt").textContent = t(own ? "salen_tillbaka" : "salen_nytt");
+    render();
+    ask();
+    clearInterval(pollTimer);
+    clearInterval(tickTimer);
+    pollTimer = setInterval(ask, 5000);
+    tickTimer = setInterval(render, 1000);
+    el("salenNytt").focus();
+  }
+
+  async function ask() {
+    const r = await window.Natet.molnet.salen();
+    failed = !r;
+    if (r) {
+      towers = r.torn || [];
+      room = r.plats;
+      fetchedAt = performance.now();
+    }
+    render();
+  }
+
+  // phaseText säger var tornet är: väntar (med nedräkningen), klassvalet,
+  // vandringen eller slutet.
+  function phaseText(tw) {
+    if (tw.fas === "lobby") {
+      const left = tw.start_om ? Math.ceil(tw.start_om - (performance.now() - fetchedAt) / 1000) : 0;
+      return left > 0 ? t("salen_borjar_om", { sek: left }) : t("salen_vantar");
+    }
+    if (tw.fas === "klassval") return t("salen_klassval");
+    if (tw.fas === "spel") return t("salen_vandrar", { runda: tw.runda || 1 });
+    return t("salen_slutet");
+  }
+
+  function crowdText(tw) {
+    if (!tw.oppen) return t("salen_vandrare", { antal: tw.manniskor + tw.ai });
+    return t("salen_platser", { antal: tw.manniskor, av: tw.manniskor + tw.lediga + tw.ai }) +
+      (tw.ai > 0 ? " · " + t("salen_ai", { antal: tw.ai }) : "");
+  }
+
+  function rowFor(tw) {
+    let row = rows.get(tw.kod);
+    if (!row) {
+      row = document.createElement("button");
+      row.type = "button";
+      row.className = "salenRad";
+      for (const c of ["namn", "lage", "vem", "vad"]) {
+        const s = document.createElement("span");
+        s.className = c;
+        row.append(s);
+      }
+      row.onclick = () => {
+        const now = towers.find((x) => x.kod === row.dataset.kod);
+        if (now && now.oppen) window.Natet.molnet.spela(now);
+      };
+      row.dataset.kod = tw.kod;
+      rows.set(tw.kod, row);
+    }
+    const set = (cls, text) => {
+      const s = row.querySelector("." + cls);
+      if (s.textContent !== text) s.textContent = text;
+    };
+    set("namn", tw.namn || "?");
+    set("lage", phaseText(tw));
+    set("vem", crowdText(tw));
+    set("vad", [tw.svarighet_namn, t(tw.sprak === "en" ? "salen_en" : "salen_sv")].filter(Boolean).join(" · "));
+    row.disabled = !tw.oppen;
+    return row;
+  }
+
+  function render() {
+    const list = el("salenLista");
+    const keep = new Set(towers.map((tw) => tw.kod));
+    for (const [kod, row] of rows) {
+      if (!keep.has(kod)) {
+        row.remove();
+        rows.delete(kod);
+      }
+    }
+    towers.forEach((tw, i) => {
+      const row = rowFor(tw);
+      if (list.children[i] !== row) list.insertBefore(row, list.children[i] || null);
+    });
+    el("salenTom").hidden = towers.length > 0 || failed;
+    el("salenNytt").disabled = busy || (!own && !(room > 0));
+    el("salenKlivIn").disabled = busy;
+    if (!busy) {
+      el("salenNote").textContent = failed ? t("salen_svarar_inte") : !own && !(room > 0) ? t("salen_fullt") : "";
+    }
+  }
+
+  function fail(e, full, other) {
+    busy = false;
+    render();
+    el("salenNote").textContent = t(e.message === "full" ? full : e.message === "for_manga" ? "intro_moln_for_manga" : other);
+  }
+
+  el("salenNytt").onclick = async () => {
+    if (busy) return;
+    busy = true;
+    render();
+    try {
+      window.Natet.molnet.vardsidan(await window.Natet.molnet.nytt());
+    } catch (e) {
+      fail(e, "salen_fullt", "intro_moln_fel");
+    }
+  };
+  el("salenKlivIn").onclick = async () => {
+    if (busy) return;
+    busy = true;
+    render();
+    try {
+      window.Natet.molnet.spela(await window.Natet.molnet.klivIn(UI.sprak));
+    } catch (e) {
+      fail(e, "intro_kliv_in_fullt", "intro_kliv_in_fel");
+    }
+  };
+  el("salenFlik").onclick = () => window.Natet.molnet.fliken();
+
+  return { open };
+})();

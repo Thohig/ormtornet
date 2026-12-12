@@ -238,6 +238,9 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
 2. **Öppna torn.** Flaggan på värdsidan, `GET /ormtornet/oppna` och
    listan i introt. Provas med molnprovet och flera webbläsare.
 
+   *Ersatt 2026-12-12 av salen (docs/salen.md, steg 2): alla torn står där,
+   och Privat/Öppet och listan i introt är borta.*
+
    *Byggt 2026-12-12.* `vaktare_oppna.go`, `initOpen` i
    `web/spelledare.html`, `renderOpen` i `web/app.js`. Avvikelser och fynd:
    - Spelledaren väljer **Tornet är Privat/Öppet** under Bjud in, bara i

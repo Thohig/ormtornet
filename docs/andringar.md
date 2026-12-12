@@ -32,6 +32,15 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Salen, steg 2: salen
+
+- På GitHub Pages leder introt nu till **salen**, med alla torn i molnet:
+  namnet, läget (väntar, vandrar, vid slutet), hur många som väntar,
+  svårigheten och språket. Där finns Starta ett nytt torn och Kliv in, och
+  ett klick på ett torn som väntar tar en in. Alla torn står i salen; valet
+  Privat eller Öppet och listan Öppna torn i introt är borta
+  (docs/salen.md).
+
 ### Salen, steg 1: majoriteten
 
 - **Redo är en röst.** Vandringen börjar genast när alla människor är

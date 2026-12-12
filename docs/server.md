@@ -265,7 +265,8 @@ Utan länk och utan torn i webbläsaren öppnar `natet.js` idag skalet efter
   om webbläsaren har en värdnyckel, `GET /ormtornet/mitt`.
 - Knappen i slutet av introt blir två: **Öppna tornet i molnet** och
   **Öppna tornet i min flik**. Har spelledaren redan ett torn i molnet
-  blir den första **Tillbaka till ditt torn**.
+  blir den första **Tillbaka till ditt torn**. (Sedan 2026-12-12 leder
+  den stora knappen till salen, docs/salen.md.)
 - Svarar servern inte, eller är den full, står bara Öppna tornet i min
   flik, med en rad om varför.
 - I molnet: `POST /ormtornet/nytt` med inställningarna från

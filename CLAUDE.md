@@ -49,6 +49,11 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   (`#torn=<kod>&nyckel=<nyckel>`) som spelarna öppnar för att ansluta till
   skalet över WebRTC (`web/natet.js`, `web/rtc/rtc.js` från
   `klient/src/rtc.ts`).
+- **salen**: skärmen på spelarsidan efter introt på GitHub Pages, med
+  alla torn i molnet, deras namn (`tornnamn` i `data/namn.json`) och läge,
+  knappen Starta ett nytt torn och Kliv in (`web/salen.js`,
+  `vaktare_salen.go`, `GET /ormtornet/torn`, docs/salen.md). Det finns
+  inga privata torn sedan 2026-12-12.
 - **spelarsidan**: sidan på `/` som spelarna öppnar, med vyerna introt,
   klassvalet, spelet och krönikan. Namnrutan togs bort 2026-11-22; tornet
   ger varje vandrare ett namn (`names.go`, `data/namn.json`). Spelet har faserna lobbyn,
