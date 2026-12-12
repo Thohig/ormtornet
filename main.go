@@ -58,7 +58,11 @@ func main() {
 		return
 	}
 	if *vaktareMode {
+		// Efter ett versionsbyte (vaktare_byte.go) gäller samma mapp som förut.
 		dir := *socketDir
+		if dir == "" {
+			dir = os.Getenv("ORMTORNET_VAKTARE_UTTAG")
+		}
 		if dir == "" {
 			dir = os.Getenv("RUNTIME_DIRECTORY")
 		}
@@ -83,6 +87,10 @@ func main() {
 		// Servern har ingen data/ och sparar inga inställningar; de kommer
 		// från spelledarens webbläsare och sparas där.
 		isHost = cloudHost
+		// Efter ett versionsbyte är tornväktarens ände av stdout stängd.
+		// Utan det här skulle tornet dö av SIGPIPE nästa gång det skriver
+		// något, till exempel när det stänger.
+		signal.Ignore(syscall.SIGPIPE)
 		*settingsPath = ""
 		*openPage, *awake = false, false
 		if !dataSet {

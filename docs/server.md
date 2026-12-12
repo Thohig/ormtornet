@@ -1,7 +1,7 @@
 # Tornet i molnet
 
 Status: förslag, skrivet 2026-12-12. Besluten togs samma dag: alla
-förslag under [Beslut](#beslut) gäller. Steg 1–2 är byggda.
+förslag under [Beslut](#beslut) gäller. Steg 1–3 är byggda.
 
 Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från
@@ -329,7 +329,7 @@ torn. Därför:
   och länken `/opt/ormtornet/aktuell` pekar på den senaste.
 - Utläggningen gör `systemctl reload ormtornet`, inte `restart`. Då skriver
   tornväktaren ner sina torn (kod, process, uttag, version, nyckelhashar,
-  start) i `/var/lib/ormtornet/vaktare.json` och byter sig själv mot den
+  start) i `vaktare.json` i uttagens mapp (`/run/ormtornet`) och byter sig själv mot den
   nya versionen med `exec`. Processen är densamma, tornen är fortfarande
   dess barn och ligger kvar i tjänsten, och den nya tornväktaren läser
   filen och tar över dem.
@@ -614,6 +614,42 @@ fungerar som förut efter vart och ett.
      `curl -X POST -H 'Origin: http://localhost:8000' -H 'X-Ormtornet-Vardnyckel: minvardnyckel1234567890' -d '{"ai":2}' http://127.0.0.1:8790/ormtornet/nytt`.
 3. **Versionsbytet.** `SIGHUP`, `vaktare.json`, `exec` och att ta över
    tornen. Tester som byter version mitt i en vandring.
+   *Byggt 2026-12-12* i `vaktare_byte.go`. Avvikelser och fynd:
+   - `vaktare.json` ligger i uttagens mapp (`RuntimeDirectory`, på servern
+     `/run/ormtornet`), inte i `/var/lib`. Mappen finns kvar vid `reload`
+     men töms vid `restart`, då tornen ändå stoppas. Filen tas bort så fort
+     den nya tornväktaren har läst den.
+   - Tornväktaren byts mot programmet den startades som, utan att följa
+     länkar (på servern `/opt/ormtornet/aktuell/ormtornet`). Tornen startas
+     däremot från filen länken pekar på, så att de kör vidare på sin
+     version när länken byts. På macOS gav `os.Executable` länken, så
+     tornväktaren följer den själv (hittat i provet för hand).
+   - Ett torn tas bara över om det är tornväktarens eget barn som lever
+     (`wait4` med `WNOHANG`) och svarar på `/intro` genom sitt uttag. Ett
+     eget torn som inte svarar stoppas. En process som inte är ett barn
+     rörs aldrig.
+   - Tornväktarens ände av tornens stdout stängs vid bytet. Ett torn som
+     skrev något efter det, till exempel när det stängde, dog av SIGPIPE.
+     Nu struntar tornet i SIGPIPE i molnläget (hittat av testerna). Raderna
+     från tornet efter bytet går förlorade; resultaten för nivå 4 får gå
+     genom uttaget i stället för stdout.
+   - Medan bytet pågår startas inga nya torn (`full`). Bytet väntar högst
+     15 sekunder på torn som håller på att starta.
+   - Gränserna per IP-adress börjar om efter ett byte.
+   - `/ormtornet/halsa` har `versioner`, de versioner tornen kör, så att
+     utläggningen vet vilka mappar den inte får ta bort.
+   - Går `exec` inte att göra fortsätter den gamla tornväktaren. Startar
+     den nya versionen men kraschar, startar systemd om tjänsten, och då
+     stoppas tornen. Utläggningen kontrollerar därför programmet innan
+     länken byts (steg 7).
+   - Provat: `vaktare_byte_test.go` kör tornväktaren som ett eget program,
+     byter version två gånger mitt i en vandring och ser att förbindelsen
+     bryts och går att ta upp igen, att det gamla tornet svarar med sin
+     version och stänger rent, att ett nytt torn får den nya versionen
+     och att SIGTERM stänger allt. Utan rättelsen för SIGPIPE misslyckas
+     testet. För hand med två byggen (`aaa` och `bbb`) bakom en länk som
+     byttes: samma process, det gamla tornet kör `aaa` och det nya `bbb`.
+     Inte provat på Linux.
 4. **Den tredje vägen i natet.js och värdsidan i molnet.** `ORMTORNET_MOLN`
    i `sida.go`, vägen `moln`, värdnyckeln, värdlänken, inställningarna
    tillbaka till `localStorage`, och texterna på båda språken.

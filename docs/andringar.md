@@ -25,6 +25,13 @@ Förberedelse för att tornet ska kunna köras på servern
   per IP-adress och för gissningar, och ett torn lever högst ett dygn.
   Ingen sida använder den än.
 
+### Tornet i molnet, steg 3
+
+- Tornväktaren byter till en ny version med SIGHUP (`systemctl reload`)
+  utan att stoppa tornen. De som spelar tappar anslutningen några sekunder
+  och kommer tillbaka, och vandringen fortsätter på den version den
+  började med. Nya torn får den nya versionen.
+
 ## 2026-11-26
 
 ### Ingen blir instängd

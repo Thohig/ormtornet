@@ -91,7 +91,8 @@ type tower struct {
 	sock      string
 	version   string
 	started   time.Time
-	cmd       *exec.Cmd
+	pid       int
+	wait      func() error // väntar tills tornet avslutas
 	transport *http.Transport
 	conns     int
 	done      chan struct{}
@@ -101,16 +102,17 @@ type tower struct {
 type vaktare struct {
 	cfg vaktareConfig
 
-	mu       sync.Mutex
-	towers   map[string]*tower   // på kod
-	byHost   map[[32]byte]*tower // på värdnyckelns hash
-	opening  map[[32]byte]bool   // värdnycklar vars torn startar just nu
-	starting int                 // torn som startar, räknas mot MaxTowers
-	newByIP  map[string][]time.Time
-	badByIP  map[string][]time.Time
-	connsIP  map[string]int
-	closed   bool
-	stopTick chan struct{}
+	mu        sync.Mutex
+	towers    map[string]*tower   // på kod
+	byHost    map[[32]byte]*tower // på värdnyckelns hash
+	opening   map[[32]byte]bool   // värdnycklar vars torn startar just nu
+	starting  int                 // torn som startar, räknas mot MaxTowers
+	newByIP   map[string][]time.Time
+	badByIP   map[string][]time.Time
+	connsIP   map[string]int
+	closed    bool
+	reloading bool // versionen byts; inga nya torn
+	stopTick  chan struct{}
 }
 
 func newVaktare(cfg vaktareConfig) (*vaktare, error) {
@@ -134,7 +136,13 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 		cfg.Link = "https://thohig.github.io/ormtornet/"
 	}
 	if cfg.Command == nil {
+		// Tornen startas från filen som länken pekar på just nu, så att de
+		// kör vidare på sin version när länken byts (på Linux följer
+		// os.Executable länken, på macOS inte alltid).
 		exe, err := os.Executable()
+		if err == nil {
+			exe, err = filepath.EvalSymlinks(exe)
+		}
 		if err != nil {
 			return nil, err
 		}
@@ -214,9 +222,18 @@ func (v *vaktare) health(w http.ResponseWriter) {
 	v.mu.Lock()
 	n := len(v.towers)
 	free := max(0, v.cfg.MaxTowers-n-v.starting)
+	versions := []string{}
+	for _, t := range v.towers {
+		if !slices.Contains(versions, t.version) {
+			versions = append(versions, t.version)
+		}
+	}
 	v.mu.Unlock()
+	slices.Sort(versions)
+	// versioner är de versioner som tornen kör, så att utläggningen vet
+	// vilka den inte får ta bort.
 	writeJSON(w, http.StatusOK, map[string]any{
-		"ok": true, "torn": n, "plats": free, "version": version, "protokoll": protocol,
+		"ok": true, "torn": n, "plats": free, "version": version, "protokoll": protocol, "versioner": versions,
 	})
 }
 
@@ -346,7 +363,7 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 		vError(w, http.StatusTooManyRequests, errTooMany)
 		return
 	}
-	if v.closed || len(v.towers)+v.starting >= v.cfg.MaxTowers {
+	if v.closed || v.reloading || len(v.towers)+v.starting >= v.cfg.MaxTowers {
 		v.mu.Unlock()
 		vError(w, http.StatusServiceUnavailable, errFull)
 		return
@@ -405,7 +422,8 @@ func (v *vaktare) start(code string, hash [32]byte, settings []byte) (*tower, er
 	if err := cmd.Start(); err != nil {
 		return nil, err
 	}
-	t.cmd = cmd
+	t.pid = cmd.Process.Pid
+	t.wait = cmd.Wait
 	if runtime.GOOS == "linux" {
 		// Tar minnet slut i tjänsten ska ett torn stoppas, inte tornväktaren.
 		os.WriteFile(fmt.Sprintf("/proc/%d/oom_score_adj", cmd.Process.Pid), []byte("500"), 0)
@@ -440,19 +458,24 @@ func (v *vaktare) start(code string, hash [32]byte, settings []byte) (*tower, er
 		os.Remove(t.sock)
 		return nil, errors.New("tornet blev aldrig redo")
 	}
-	t.transport = &http.Transport{
+	t.transport = socketTransport(t.sock)
+	return t, nil
+}
+
+// socketTransport når tornet genom dess uttag.
+func socketTransport(sock string) *http.Transport {
+	return &http.Transport{
 		DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
-			return (&net.Dialer{}).DialContext(ctx, "unix", t.sock)
+			return (&net.Dialer{}).DialContext(ctx, "unix", sock)
 		},
 		MaxIdleConnsPerHost: 4,
 		IdleConnTimeout:     30 * time.Second,
 	}
-	return t, nil
 }
 
 // watch väntar tills tornet avslutas och tar bort det.
 func (v *vaktare) watch(t *tower) {
-	err := t.cmd.Wait()
+	err := t.wait()
 	v.mu.Lock()
 	delete(v.towers, t.code)
 	if v.byHost[t.hostHash] == t {
@@ -591,11 +614,11 @@ func (v *vaktare) tick() {
 // stopTower ber tornet stänga, så att spelarna får beskedet, och tvingar
 // det om det inte hinner.
 func stopTower(t *tower) {
-	t.cmd.Process.Signal(syscall.SIGTERM)
+	syscall.Kill(t.pid, syscall.SIGTERM)
 	select {
 	case <-t.done:
 	case <-time.After(towerStopWait):
-		t.cmd.Process.Kill()
+		syscall.Kill(t.pid, syscall.SIGKILL)
 		<-t.done
 	}
 }
@@ -628,19 +651,33 @@ func runVaktare(addr string, cfg vaktareConfig) {
 	if err != nil {
 		log.Fatalf("tornväktaren: %v", err)
 	}
+	// Efter ett versionsbyte: tornen som redan körs, innan någon släpps in.
+	if n, err := v.adopt(); err != nil {
+		log.Printf("Kunde inte ta över tornen: %v", err)
+	} else if n > 0 {
+		log.Printf("Tornväktaren %s tog över %d torn.", version, n)
+	}
 	ln, err := listen(addr)
 	if err != nil {
 		log.Fatalf("kan inte lyssna på %s: %v", addr, err)
 	}
 	srv := &http.Server{Handler: v, ReadHeaderTimeout: 10 * time.Second}
 	sigs := make(chan os.Signal, 1)
-	signal.Notify(sigs, os.Interrupt, syscall.SIGTERM)
+	signal.Notify(sigs, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	go func() {
-		<-sigs
-		log.Print("Tornväktaren stänger alla torn ...")
-		srv.Close()
-		v.Close()
-		os.Exit(0)
+		for sig := range sigs {
+			if sig == syscall.SIGHUP {
+				// systemctl reload: byt version, tornen kör vidare.
+				if err := v.reload(); err != nil {
+					log.Printf("Versionen byttes inte: %v", err)
+				}
+				continue
+			}
+			log.Print("Tornväktaren stänger alla torn ...")
+			srv.Close()
+			v.Close()
+			os.Exit(0)
+		}
 	}()
 	log.Printf("Tornväktaren %s lyssnar på %s%s/ (högst %d torn, uttagen i %s).",
 		version, addr, vaktarePrefix, v.cfg.MaxTowers, v.cfg.SocketDir)

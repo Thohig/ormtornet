@@ -184,16 +184,16 @@ func TestVaktareTower(t *testing.T) {
 	}
 
 	// WebSocket genom tornväktaren: versionen kommer först.
-	ws := dialWS(t, srv, base+"/ws?nyckel="+nyckel, testOrigin)
+	ws := dialWS(t, srv.URL, base+"/ws?nyckel="+nyckel, testOrigin)
 	msg, err := ws.ReadMessage()
 	if err != nil || !strings.Contains(string(msg), `"t":"version"`) {
 		t.Fatalf("första meddelandet: %s %v", msg, err)
 	}
 	ws.Close()
-	if code := wsStatus(t, srv, base+"/ws", testOrigin); code != 404 {
+	if code := wsStatus(t, srv.URL, base+"/ws", testOrigin); code != 404 {
 		t.Fatalf("WebSocket utan spelarnyckel: %d", code)
 	}
-	if code := wsStatus(t, srv, base+"/ws?nyckel="+nyckel, "https://annan.example"); code != 403 {
+	if code := wsStatus(t, srv.URL, base+"/ws?nyckel="+nyckel, "https://annan.example"); code != 403 {
 		t.Fatalf("WebSocket från en annan webbplats: %d", code)
 	}
 
@@ -284,13 +284,13 @@ func TestVaktareConnLimits(t *testing.T) {
 	_, srv := testVaktare(t, vaktareConfig{ConnsPerIP: 2})
 	kod, nyckel := createTower(t, srv, hostKey(0), "")
 	path := "/ormtornet/" + kod + "/ws?nyckel=" + nyckel
-	a := dialWS(t, srv, path, testOrigin)
-	b := dialWS(t, srv, path, testOrigin)
-	if code := wsStatus(t, srv, path, testOrigin); code != 429 {
+	a := dialWS(t, srv.URL, path, testOrigin)
+	b := dialWS(t, srv.URL, path, testOrigin)
+	if code := wsStatus(t, srv.URL, path, testOrigin); code != 429 {
 		t.Fatalf("en tredje förbindelse: %d", code)
 	}
 	a.Close()
-	waitFor(t, "en förbindelse blir ledig", func() bool { return wsStatus(t, srv, path, testOrigin) == 101 })
+	waitFor(t, "en förbindelse blir ledig", func() bool { return wsStatus(t, srv.URL, path, testOrigin) == 101 })
 	b.Close()
 }
 
@@ -349,9 +349,9 @@ func TestValidKey(t *testing.T) {
 }
 
 // dialWS ansluter med WebSocket och läser svaret på uppgraderingen.
-func dialWS(t *testing.T, srv *httptest.Server, path, origin string) *wsConn {
+func dialWS(t *testing.T, base, path, origin string) *wsConn {
 	t.Helper()
-	conn, br, code := wsHandshake(t, srv, path, origin)
+	conn, br, code := wsHandshake(t, base, path, origin)
 	if code != 101 {
 		conn.Close()
 		t.Fatalf("WebSocket %s: %d", path, code)
@@ -360,16 +360,16 @@ func dialWS(t *testing.T, srv *httptest.Server, path, origin string) *wsConn {
 	return &wsConn{conn: conn, br: br}
 }
 
-func wsStatus(t *testing.T, srv *httptest.Server, path, origin string) int {
+func wsStatus(t *testing.T, base, path, origin string) int {
 	t.Helper()
-	conn, _, code := wsHandshake(t, srv, path, origin)
+	conn, _, code := wsHandshake(t, base, path, origin)
 	conn.Close()
 	return code
 }
 
-func wsHandshake(t *testing.T, srv *httptest.Server, path, origin string) (net.Conn, *bufio.Reader, int) {
+func wsHandshake(t *testing.T, base, path, origin string) (net.Conn, *bufio.Reader, int) {
 	t.Helper()
-	conn, err := net.DialTimeout("tcp", strings.TrimPrefix(srv.URL, "http://"), 2*time.Second)
+	conn, err := net.DialTimeout("tcp", strings.TrimPrefix(base, "http://"), 2*time.Second)
 	if err != nil {
 		t.Fatal(err)
 	}

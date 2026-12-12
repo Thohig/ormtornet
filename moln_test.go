@@ -24,7 +24,22 @@ import (
 // ORMTORNET_TESTFLAGGOR.
 func TestMain(m *testing.M) {
 	if os.Getenv("ORMTORNET_TESTTORN") == "1" {
-		os.Args = append([]string{os.Args[0]}, strings.Fields(os.Getenv("ORMTORNET_TESTFLAGGOR"))...)
+		// Flaggorna står i miljön första gången. En tornväktare som startar
+		// torn eller byter version med exec ger dem i stället som vanliga
+		// argument, så miljön töms för att inte gå vidare.
+		args := os.Args[1:]
+		if f, ok := os.LookupEnv("ORMTORNET_TESTFLAGGOR"); ok {
+			args = strings.Fields(f)
+			os.Unsetenv("ORMTORNET_TESTFLAGGOR")
+		}
+		// Versionen kan läsas från en fil, så att ett versionsbyte går att
+		// prova med samma testprogram.
+		if f := os.Getenv("ORMTORNET_TESTVERSION"); f != "" {
+			if b, err := os.ReadFile(f); err == nil {
+				version = strings.TrimSpace(string(b))
+			}
+		}
+		os.Args = append([]string{os.Args[0]}, args...)
 		main()
 		os.Exit(0)
 	}
