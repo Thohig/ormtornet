@@ -1449,7 +1449,9 @@ go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000 -torn-flag
 node verktyg/molnprov.mjs --torn 20 --ai 7 --vandringar 2
 ```
 
-Med `--robotar 8 --ai 0` spelar åtta robotar i varje torn. Robotarnas
+Med `--robotar 8 --ai 0` spelar åtta robotar i varje torn, och med
+`--klivin 8` kliver åtta robotar dessutom in med Kliv in. Till sist provas
+att tornväktaren har sparat repriserna och att annalerna svarar. Robotarnas
 loggar hamnar i en tillfällig mapp (eller `--loggar`), och till sist står
 antalet vandringar, misstänkta rader och en tabell över minnet. En robot
 kan också ansluta till ett torn i molnet för sig, med hela adressen i

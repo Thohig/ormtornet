@@ -352,5 +352,9 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
      den som blev kvar inte fick någon rad. Webbläsarprovet kördes inte.
 6. **Provspel.** Robotar i kliv in-torn och öppna torn samtidigt, och
    människor på olika nät, som steg 9 i server.md.
+   *Robotdelen gjord 2026-12-12*
+   ([provspel-2026-12-12.md](provspel-2026-12-12.md)): `--klivin` i
+   `verktyg/molnprov.mjs`, och tornväktaren hämtar utfallet innan ett
+   torn stängs. Kvar är provspelet med människor, i listan där.
 7. **Dagens torn** (om du vill ha det): fröet för dagen, knappen och
    listan.

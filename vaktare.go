@@ -623,6 +623,13 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 		return
 	}
 
+	// Spelledaren stänger tornet: hämta först det tornet har att berätta,
+	// så att en vandring som just tog slut inte går förlorad
+	// (vaktare_utfall.go).
+	if host && r.Method == http.MethodPost && pathpkg.Clean(path) == "/spelledare/stang" {
+		v.pollTower(t)
+	}
+
 	ws := headerHas(r.Header, "Upgrade", "websocket")
 	if ws {
 		v.mu.Lock()
@@ -693,7 +700,10 @@ func (v *vaktare) tick() {
 		v.mu.Unlock()
 		for _, t := range old {
 			log.Printf("Ett torn har levt i %s och stängs.", short(v.cfg.Lifetime))
-			go stopTower(t)
+			go func() {
+				v.pollTower(t)
+				stopTower(t)
+			}()
 		}
 	}
 }
@@ -727,7 +737,10 @@ func (v *vaktare) Close() {
 	v.mu.Unlock()
 	var wg sync.WaitGroup
 	for _, t := range all {
-		wg.Go(func() { stopTower(t) })
+		wg.Go(func() {
+			v.pollTower(t) // det sista tornet har att berätta
+			stopTower(t)
+		})
 	}
 	wg.Wait()
 }

@@ -5,7 +5,13 @@
 //
 //   node verktyg/molnprov.mjs [--moln http://127.0.0.1:8790/ormtornet]
 //     [--torn 20] [--ai 7] [--robotar 1] [--vandringar 1] [--minuter 20]
-//     [--origin http://localhost:8000] [--loggar mapp]
+//     [--klivin 0] [--origin http://localhost:8000] [--loggar mapp]
+//
+// Med --klivin N kliver N robotar dessutom in med Kliv in, var och en från
+// en egen adress och vartannat på engelska, medan spelledarnas torn
+// spelar (docs/niva4.md, steg 6). Till sist provas att tornväktaren har
+// sparat vandringarna, att en repris går att hämta och att annalerna
+// svarar.
 //
 // Tornväktaren ska köra på samma dator, med snabba vandringar:
 //
@@ -31,6 +37,7 @@ const opts = {
   minuter: 20,
   origin: "http://localhost:8000",
   loggar: "",
+  klivin: 0,
 };
 const args = process.argv.slice(2);
 for (let i = 0; i < args.length; i += 2) {
@@ -80,7 +87,7 @@ async function open(t) {
 function play(t) {
   const ws = server.replace(/^http/, "ws") + `/${t.kod}/ws?nyckel=${t.nyckel}`;
   t.robots = [];
-  for (let j = 0; j < opts.robotar; j++) {
+  for (let j = 0; j < (t.robotar ?? opts.robotar); j++) {
     const log = path.join(logDir, `torn${t.i}-${j}.log`);
     t.robots.push(new Promise((done) => {
       const p = spawn(process.execPath, [robotScript, ws, `R${t.i}.${j}`, String(opts.vandringar), log], {
@@ -129,29 +136,88 @@ async function sample() {
   maxVaktare = Math.max(maxVaktare, d.vaktaren.rss_kb || 0);
 }
 
+// Kliv in: robotarna som kommer utan spelledare. Var och en frågar
+// tornväktaren och spelar i tornet den får.
+const walkers = [];
+for (let i = 0; i < opts.klivin; i++) {
+  walkers.push({ i: "k" + i, ip: `10.98.${i >> 8}.${(i & 255) + 1}`, sprak: i % 2 ? "en" : "sv" });
+}
+async function walkIn(w) {
+  const r = await fetch(server + "/kliv-in", {
+    method: "POST",
+    headers: { Origin: opts.origin, "X-Forwarded-For": w.ip, "Content-Type": "application/json" },
+    body: JSON.stringify({ sprak: w.sprak }),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`kliv in ${w.i}: ${r.status} ${d.fel || ""}`);
+  w.kod = d.kod;
+  w.nyckel = d.nyckel;
+}
+
 const opened = await Promise.allSettled(towers.map(open));
 const failed = opened.filter((o) => o.status === "rejected").map((o) => o.reason.message);
 for (const f of failed) console.error("öppnades inte:", f);
 const live = towers.filter((t) => t.kod);
 console.log(`${live.length} av ${opts.torn} torn öppnade på ${((Date.now() - started) / 1000).toFixed(1)} s, loggar i ${logDir}`);
 live.forEach(play);
+// Kliv in en i taget med en liten paus, som människor som kommer efter
+// varandra, så att de hamnar i samma torn när det finns plats.
+const walked = [];
+for (const w of walkers) {
+  try {
+    await walkIn(w);
+    w.robotar = 1;
+    play(w);
+    walked.push(w);
+  } catch (e) {
+    console.error(e.message);
+  }
+  await new Promise((r) => setTimeout(r, 400));
+}
+if (walkers.length) {
+  const kinds = new Set(walked.map((w) => w.kod));
+  console.log(`${walked.length} av ${walkers.length} klev in, i ${kinds.size} torn`);
+}
 
 const timer = setInterval(sample, 2000);
 await sample();
 const deadline = new Promise((done) => setTimeout(() => done("tiden"), opts.minuter * 60000));
-const all = Promise.all(live.flatMap((t) => t.robots)).then(() => "klart");
+const all = Promise.all([...live, ...walked].flatMap((t) => t.robots)).then(() => "klart");
 const how = await Promise.race([all, deadline]);
 await sample();
 clearInterval(timer);
 await Promise.all(live.map(close));
 
+// Det tornväktaren sparar: utfallen, repriserna och annalerna. Den frågar
+// tornen var femte sekund, så vänta en stund på de sista.
+await new Promise((r) => setTimeout(r, 7000));
+const health = await fetch(server + "/halsa").then((r) => r.json()).catch(() => ({}));
+const annals = await fetch(server + "/annaler", { headers: { Origin: opts.origin } }).then((r) => r.json()).catch(() => null);
+let annalRows = 0;
+let sampleID = "";
+for (const l of (annals && annals.svarigheter) || []) {
+  annalRows += l.nagonsin.length;
+  if (!sampleID && l.nagonsin.length) sampleID = l.nagonsin[0].id;
+}
+let replayOK = "ingen att hämta";
+if (sampleID) {
+  const r = await fetch(server + "/repris/" + sampleID, { headers: { Origin: opts.origin } }).catch(() => null);
+  const d = r && r.ok ? await r.json().catch(() => null) : null;
+  replayOK = d && d.repris && d.id === sampleID ? "ja" : `nej (${r ? r.status : "inget svar"})`;
+}
+
 // Resultatet.
 let results = 0;
 let suspect = 0;
 let errors = 0;
+// Två robotar i samma torn skriver samma vandring; den räknas en gång.
+const journeys = new Set();
 for (const f of fs.readdirSync(logDir).filter((f) => f.endsWith(".log"))) {
   const text = fs.readFileSync(path.join(logDir, f), "utf8");
-  results += (text.match(/ RESULTAT /g) || []).length;
+  for (const m of text.matchAll(/ RESULTAT (.*)/g)) {
+    results++;
+    journeys.add(m[1].trim().split(/\s+/).sort().join(" "));
+  }
   suspect += (text.match(/ MISSTÄNKT /g) || []).length;
   errors += (text.match(/\] FEL /g) || []).length;
 }
@@ -160,8 +226,10 @@ const cpuTotal = rows.reduce((a, s) => a + s.cpu, 0);
 const means = rows.map((s) => s.sum / s.n);
 console.log("");
 console.log(`Slut: ${how === "klart" ? "alla robotar är klara" : "tiden tog slut"} efter ${((Date.now() - started) / 60000).toFixed(1)} min.`);
-console.log(`Vandringar klara: ${results}, misstänkta rader: ${suspect}, fel från tornet: ${errors}.`);
+console.log(`Vandringar klara: ${journeys.size} (${results} hos robotarna), misstänkta rader: ${suspect}, fel från tornet: ${errors}.`);
 console.log(`Torn samtidigt: ${maxTowers}, mätta: ${rows.length}.`);
+console.log(`Tornväktaren: ${health.vandringar ?? "?"} vandringar sedan start, ${health.repriser ?? "?"} repriser sparade.`);
+console.log(`Annalerna: ${annals ? annalRows + " rader någonsin" : "svarar inte"}; en repris därifrån går att hämta: ${replayOK}.`);
 console.log("");
 console.log("Per torn          MB");
 console.log(`  högsta RSS   ${pad(mb(Math.max(0, ...rows.map((s) => s.max))), 7)}`);

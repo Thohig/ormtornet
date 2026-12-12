@@ -453,36 +453,7 @@ func TestVaktareOutcome(t *testing.T) {
 			t.Errorf("%s utifrån: %d", p, c)
 		}
 	}
-	ws := dialWS(t, srv.URL, "/ormtornet/"+code+"/ws?nyckel="+key, testOrigin)
-	defer ws.Close()
-	ws.conn.SetDeadline(time.Now().Add(90 * time.Second))
-	go func() { // läs bort det tornet skickar
-		for {
-			if _, err := ws.ReadMessage(); err != nil {
-				return
-			}
-		}
-	}()
-	for _, m := range []string{`{"t":"join","name":"Alva"}`, `{"t":"ready"}`, `{"t":"klass","name":"legoknekt"}`} {
-		if err := ws.WriteText([]byte(m)); err != nil {
-			t.Fatal(err)
-		}
-		time.Sleep(200 * time.Millisecond)
-	}
-	v.mu.Lock()
-	tw := v.towers[code]
-	v.mu.Unlock()
-	// Vänta på slutet genom att fråga om läget, som inte hämtar utfallet.
-	for end := time.Now().Add(60 * time.Second); ; time.Sleep(300 * time.Millisecond) {
-		b, _ := askTower(tw, "/moln/lage")
-		var s towerStatus
-		if json.Unmarshal(b, &s) == nil && s.Phase == phaseEnd {
-			break
-		}
-		if time.Now().After(end) {
-			t.Fatalf("vandringen tog inte slut: %s", b)
-		}
-	}
+	tw := playToEnd(t, v, srv, code, key)
 	if n := v.finishedCount(); n != 0 {
 		t.Fatalf("hämtad innan tornväktaren frågade: %d", n)
 	}
@@ -626,4 +597,60 @@ func TestVaktareWalkin(t *testing.T) {
 func do2(t *testing.T, srv *httptest.Server, path string) map[string]any {
 	_, m := do(t, srv, vReq{path: path})
 	return m
+}
+
+// playToEnd spelar en vandring med en vandrare i tornet code tills den är
+// slut, utan att tornväktaren hämtar utfallet.
+func playToEnd(t *testing.T, v *vaktare, srv *httptest.Server, code, key string) *tower {
+	t.Helper()
+	ws := dialWS(t, srv.URL, "/ormtornet/"+code+"/ws?nyckel="+key, testOrigin)
+	t.Cleanup(func() { ws.Close() })
+	ws.conn.SetDeadline(time.Now().Add(90 * time.Second))
+	go func() { // läs bort det tornet skickar
+		for {
+			if _, err := ws.ReadMessage(); err != nil {
+				return
+			}
+		}
+	}()
+	for _, m := range []string{`{"t":"join","name":"Alva"}`, `{"t":"ready"}`, `{"t":"klass","name":"legoknekt"}`} {
+		if err := ws.WriteText([]byte(m)); err != nil {
+			t.Fatal(err)
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	v.mu.Lock()
+	tw := v.towers[code]
+	v.mu.Unlock()
+	// Vänta på slutet genom att fråga om läget, som inte hämtar utfallet.
+	for end := time.Now().Add(60 * time.Second); ; time.Sleep(300 * time.Millisecond) {
+		b, _ := askTower(tw, "/moln/lage")
+		var s towerStatus
+		if json.Unmarshal(b, &s) == nil && s.Phase == phaseEnd {
+			break
+		}
+		if time.Now().After(end) {
+			t.Fatalf("vandringen tog inte slut: %s", b)
+		}
+	}
+	return tw
+}
+
+// Spelledaren som stänger tornet direkt efter slutet: tornväktaren hämtar
+// utfallet först, så att vandringen inte går förlorad.
+func TestVaktareOutcomeOnClose(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{Poll: time.Hour, StateDir: t.TempDir(), TowerArgs: []string{"-sol", "2", "-turtid", "3s", "-min", "1"}})
+	code, key := createTower(t, srv, hostKey(1), `{"ai":0}`)
+	playToEnd(t, v, srv, code, key)
+	if n := v.finishedCount(); n != 0 {
+		t.Fatalf("hämtad för tidigt: %d", n)
+	}
+	c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/" + code + "/spelledare/stang", key: key, host: hostKey(1),
+		header: map[string]string{"X-Ormtornet": "spelledare"}})
+	if c != 200 && c != 204 {
+		t.Fatalf("stäng: %d", c)
+	}
+	if n := v.finishedCount(); n != 1 {
+		t.Fatalf("%d vandringar efter att tornet stängdes, vill ha 1", n)
+	}
 }

@@ -32,6 +32,15 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Nivå 4, steg 6: provspel med robotar
+
+- En vandring som just har tagit slut går inte längre förlorad när
+  spelledaren stänger tornet direkt efteråt: tornväktaren hämtar den
+  först. Det gäller också torn som stängs efter livslängden.
+- Molnprovet (`verktyg/molnprov.mjs`) kan låta robotar kliva in medan
+  spelledarnas torn spelar (`--klivin`), och provar till sist att
+  repriserna och annalerna har sparats.
+
 ### Nivå 4, steg 5: annalerna
 
 - **Tornets annaler** är en ny flik i Vandrarens bok på GitHub Pages: de
