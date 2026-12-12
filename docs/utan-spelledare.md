@@ -48,7 +48,7 @@ Förslaget är att ta bort spelledaren och värdsidan helt:
 | AI-spelare | Fyller upp till **fyra vandrare**, som i kliv in-tornen idag. Fler människor tar AI-spelarnas platser. |
 | Tornets storlek, solen och turtiden | Följer antalet vandrare, som idag. |
 | Frånvarande vandrare | AI:n tar över efter **2 rundor**, som i kliv in-tornen. |
-| Språk | Se nedan. |
+| Språk | Var och en har sitt eget. Se nedan. |
 | Fröet | Slumpas varje vandring. Samma igen och att skriva in ett frö försvinner. |
 | Starta nu | Försvinner. Majoriteten startar. |
 | Stäng tornet | Försvinner. Ett torn som ingen är i stänger av sig självt (autostoppet). |
@@ -56,19 +56,44 @@ Förslaget är att ta bort spelledaren och värdsidan helt:
 
 ## Språket
 
-Det går att ändra språket på tre ställen. Förslaget är A och B tillsammans.
+**Varje vandrare får sitt eget språk.** Tornet har inget språk längre;
+var och en ser allt på det språk hen har valt, också när två står i samma
+rum.
 
-- **A. När tornet startas.** Språkvalet i salen (In English / På svenska)
-  avgör språket för Starta ett nytt torn och Kliv in, som idag. Salen visar
-  varje torns språk.
-- **B. I lobbyn.** En knapp i lobbyn byter tornets
-  språk för alla. Det går bara i lobbyn och i slutet, inte under
-  vandringen, och loggen säger att språket byttes. Det räcker för en
-  grupp där någon inte läser svenska.
-- **C. För var och en.** Varje vandrare får tornets texter på sitt eget
-  språk. Det är det bästa för spelarna men den största ändringen, eftersom
-  tornet idag skriver alla texter på ett språk (`lang.go`). Den passar
-  bättre som ett eget steg senare.
+- **Var man väljer:** språkvalet i salen (In English / På svenska) är ens
+  språk, och det följer med in i tornet. Inne i tornet byter samma knapp,
+  i frågetecknet eller i boken, språket för en själv, när som helst, också
+  mitt i en vandring. Det sparas i webbläsaren som idag (`PageLang`).
+- **Salen** visar inte längre tornens språk, och Kliv in behöver inte
+  välja ett torn på ens språk. Alla torn är öppna för alla.
+- **Namnen:** tornets namn och vandrarnas namn visas på ens eget språk
+  (Kråktornet, Crow Tower), eftersom de ligger översatta i
+  `data/en/namn.json`. Två vänner med olika språk ser olika namn på samma
+  torn; salen kan visa båda, det andra svagare.
+- **Det som redan finns kvar:** översättningarna i `data/en/` räcker,
+  och testet som kräver att allt är översatt gäller som förut.
+
+Vad det betyder i koden:
+
+- **Tornet läser alla språk** när det startar, inte bara ett, och varje
+  vandrare har sitt språk (`Player.Lang`).
+- **Texterna skrivs för mottagaren.** Idag skrivs en text en gång och
+  skickas till alla (`logTo`, `logAll` och `logOthers` i `game.go`, och
+  omkring 200 ställen som använder dem). Det blir en text som skrivs per
+  mottagare, på hens språk. När en text väljs bland flera varianter
+  (`pick` i `data.go`) väljs samma nummer på båda språken, så att två i
+  samma rum hör samma sak.
+- **Det som byggs i slutet** (placeringen, titlarna, berättelsen,
+  guldböckerna, Din vandring och spelkorten) byggs per språk, och varje
+  vandrare får sitt.
+- **Det som sparas** (utfallet, annalerna och repriserna) sparas utan
+  språk, med id:n i stället för texter där det går, så att annalerna och
+  en delad repris visas på läsarens språk.
+- **Loggen som redan står** byts inte när man byter språk mitt i; det nya
+  språket gäller från nästa rad. Spelkorten, tecknen och boken byts direkt.
+
+Det här är det största steget i förslaget, eftersom det rör nästan alla
+filer som skriver texter. Det är byggt för två språk men fungerar för fler.
 
 ## Slutsidan
 
@@ -149,7 +174,9 @@ skrivs om; ordet "spelledare" försvinner ur spelets texter.
    Värdnyckeln, värdsidan i molnet och länkarna att bjuda in med tas bort.
 2. **Slutet.** En vandring till och Till salen i slutet, och Till
    värdsidan bort.
-3. **Språket i lobbyn** (B).
+3. **Varje vandrare sitt språk.** Tornet läser alla språk, texterna
+   skrivs per mottagare, slutet byggs per språk och det som sparas blir
+   utan språk. Språket i salen följer med, och knappen i tornet byter det.
 4. **Städningen.** Värdsidan, `host.go`, inställningarna, svårigheterna i
    annalerna och texterna tas bort ur koden och dokumenten.
 5. **Det lokala läget.** `go run .` startar en lokal tornväktare med
@@ -165,7 +192,7 @@ Varje steg provas med robotarna och webbläsarprovet och läggs ut för sig.
 | 1 | Ska det lokala läget tas bort? | Beslutat 2026-12-12: som ett sätt att spela, ja; för att utveckla finns det kvar, som en lokal tornväktare. |
 | 2 | Ska alla torn vara Normal, eller ska en annan svårighet vara den gemensamma? | Normal. |
 | 3 | Ska AI-spelare fylla upp till fyra, eller inte alls? | Fyra. Ensam i ett torn utan andra vandrare blir tomt, och tornet är byggt för att man ska mötas. |
-| 4 | Var ska språket kunna ändras? | A och B, och C senare om det behövs. |
+| 4 | Var ska språket kunna ändras? | Beslutat 2026-12-12: varje vandrare har sitt eget språk, valt i salen och bytt i tornet. |
 | 5 | Ska Kliv in och Starta ett nytt torn båda finnas? | Ja. Kliv in är för den som vill möta andra, ett nytt torn för den som vill spela med sina vänner. |
 | 6 | Ska Dagens torn, som nu är parkerat, följa samma regler när det öppnas igen? | Ja; det är redan ett kliv in-torn med Normal och fyra vandrare. |
 | 7 | Ska annalerna bli en lista, eller behålla svårigheterna för det som redan står där? | En lista framåt, och de gamla raderna ligger kvar i Någonsin. |
