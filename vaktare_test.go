@@ -734,6 +734,8 @@ func TestVaktareOutcomeOnClose(t *testing.T) {
 // Dagens torn är ett eget kliv in-torn med dagens frö: den som vill ha
 // dagens torn kommer inte till ett vanligt kliv in-torn, och tvärtom.
 func TestVaktareDailyWalkin(t *testing.T) {
+	defer func(o bool) { dailyOpen = o }(dailyOpen)
+	dailyOpen = true
 	v, srv := testVaktare(t, vaktareConfig{MaxWalkin: 3, WalkinPerMin: 10})
 	_, plain := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`})
 	c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv","dagens":true}`})

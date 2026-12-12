@@ -17,6 +17,12 @@ import (
 	"time"
 )
 
+// dailyOpen säger om Dagens torn går att välja. Det är parkerat sedan
+// 2026-12-12: salen visar inte knappen, Kliv in med dagens ger ett vanligt
+// kliv in-torn och annalerna har ingen lista för dagen. Koden ligger kvar;
+// sätt true för att öppna det igen.
+var dailyOpen = false
+
 // dayLayout är hur ett datum skrivs: 2026-12-12.
 const dayLayout = "2006-01-02"
 

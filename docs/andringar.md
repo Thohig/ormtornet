@@ -32,6 +32,14 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Dagens torn parkeras
+
+- Dagens torn är parkerat: salen visar inte knappen, och annalerna har
+  ingen lista för dagen. Koden ligger kvar bakom `dailyOpen` i
+  `dagens.go`, och `true` där öppnar det igen.
+- Tornväktaren säger i `GET /ormtornet/torn` om Dagens torn går att
+  välja, och ett Kliv in som ber om det får ett vanligt kliv in-torn.
+
 ### Trafiken
 
 - Tornväktaren skickar högst 100 kB i sekunden i svar till en adress, med

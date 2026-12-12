@@ -49,7 +49,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	}
 	v.walkByIP[ip] = append(v.walkByIP[ip], time.Now())
 	day := ""
-	if body.Daily {
+	if body.Daily && dailyOpen {
 		day = dayOf(time.Now())
 	}
 	if t := v.pickWalkin(lang, day); t != nil {

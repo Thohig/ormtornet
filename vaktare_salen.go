@@ -72,7 +72,7 @@ func (v *vaktare) hall(w http.ResponseWriter, r *http.Request) {
 		list = list[:maxHall]
 	}
 	w.Header().Set("Cache-Control", "max-age=2")
-	writeJSON(w, http.StatusOK, map[string]any{"torn": list, "plats": max(0, free)})
+	writeJSON(w, http.StatusOK, map[string]any{"torn": list, "plats": max(0, free), "dagens": dailyOpen})
 }
 
 // pickName väljer ett namn som inget annat torn har, eller ett som är

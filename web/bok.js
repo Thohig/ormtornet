@@ -238,7 +238,9 @@ window.Bok = (() => {
       return;
     }
     const val = el("div", "bok-annalval");
-    for (const vy of ["vecka", "nagonsin", "dagens"]) {
+    // Dagens torn kan vara parkerat; då saknas listan (dailyOpen i dagens.go).
+    if (annalVy === "dagens" && !annaler.dagens) annalVy = "vecka";
+    for (const vy of annaler.dagens ? ["vecka", "nagonsin", "dagens"] : ["vecka", "nagonsin"]) {
       const b = el("button", "bok-flik", t("bok_annaler_" + vy));
       b.type = "button";
       b.setAttribute("aria-pressed", vy === annalVy ? "true" : "false");

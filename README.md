@@ -20,8 +20,8 @@ något eller vara på samma wifi.
    Safari eller Firefox, på en dator, telefon eller surfplatta.
 2. Introt leder till **salen**, med alla torn som står öppna just nu, deras
    namn och läge. Där kliver man in i ett torn som väntar, startar ett
-   nytt, trycker **Kliv in** för att hamna i ett torn utan spelledare,
-   eller **Dagens torn** för samma torn som alla andra i dag. Knappen In
+   nytt eller trycker **Kliv in** för att hamna i ett torn utan
+   spelledare. (Dagens torn är parkerat, se nedan.) Knappen In
    English uppe till höger byter till engelska.
 3. Den som startar ett nytt torn blir dess spelledare och kommer till
    värdsidan. Där kopierar knapparna under Bjud in en inbjudan med länken,
@@ -514,7 +514,9 @@ ut mest guld från tornen i molnet, den här veckan och någonsin, för varje
 svårighet. Bara den som kom ut och spelade hela vandringen själv räknas,
 och ens egna rader märks du. Slutskärmen säger var man kom.
 
-**Dagens torn** är en knapp i salen bredvid Kliv in: ett kliv in-torn med
+**Dagens torn** är parkerat sedan 2026-12-12: knappen och listan i
+annalerna syns inte, men koden ligger kvar bakom `dailyOpen` i
+`dagens.go`. När det är öppet är det en knapp i salen bredvid Kliv in: ett kliv in-torn med
 dagens frö, räknat från datumet i Sverige och ett salt som bara servern
 känner, så att alla som går in samma dag möter samma torn men ingen kan
 räkna ut det i förväg. Fröet står inte i dagens repriser. Det har alltid Normal och fyra vandrare (människor

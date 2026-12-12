@@ -255,7 +255,10 @@ func (v *vaktare) annalsReply(w http.ResponseWriter, r *http.Request) {
 		id = ""
 	}
 	lists, daily, mine := v.annals.lists(time.Now(), lang, id)
-	reply := map[string]any{"svarigheter": lists, "dagens": daily, "veckan": weekStart(time.Now())}
+	reply := map[string]any{"svarigheter": lists, "veckan": weekStart(time.Now())}
+	if dailyOpen {
+		reply["dagens"] = daily
+	}
 	if id != "" {
 		if mine == nil {
 			mine = []annalMine{}

@@ -121,7 +121,9 @@ annaler**.
 
 ## Dagens torn (senare)
 
-*Byggt 2026-12-12, se steg 7 nedan.*
+*Byggt 2026-12-12, se steg 7 nedan. Parkerat samma dag: knappen och
+listan i annalerna syns inte så länge `dailyOpen` i `dagens.go` är
+`false`.*
 
 Fröet gör en sak möjlig som Kille inte har: **samma torn för alla under en
 dag**.

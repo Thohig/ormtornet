@@ -11,6 +11,7 @@ const Salen = (() => {
   let fetchedAt = 0;
   let own = false; // spelledaren har redan ett torn
   let failed = false;
+  let daily = false; // Dagens torn går att välja (dailyOpen i dagens.go)
   let busy = false;
   let pollTimer = null;
   let tickTimer = null;
@@ -35,6 +36,7 @@ const Salen = (() => {
     if (r) {
       towers = r.torn || [];
       room = r.plats;
+      daily = r.dagens === true;
       fetchedAt = performance.now();
     }
     render();
@@ -106,6 +108,8 @@ const Salen = (() => {
     el("salenNytt").disabled = busy || (!own && !(room > 0));
     el("salenKlivIn").disabled = busy;
     el("salenDagens").disabled = busy;
+    el("salenDagens").hidden = !daily;
+    el("salenDagensText").hidden = !daily;
     if (!busy) {
       el("salenNote").textContent = failed ? t("salen_svarar_inte") : !own && !(room > 0) ? t("salen_fullt") : "";
     }
