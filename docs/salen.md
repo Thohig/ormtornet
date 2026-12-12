@@ -92,7 +92,8 @@ still för att ingen ska komma iväg. Förslaget:
 - **Nytt torn i slutet** röstas på samma sätt.
 - Det gäller alla torn: i molnet och i programmet för Mac. Det enda
   läget, som allt annat i spelet.
-- AI-spelarna röstar inte; de är alltid redo men räknas inte.
+- **AI-spelarna har inga röster** (bestämt av dig 2026-12-12). Majoriteten
+  räknas bara bland människorna.
 
 ## Säkerhet och störningar
 
