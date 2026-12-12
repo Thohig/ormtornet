@@ -48,6 +48,7 @@ type towerState struct {
 	KlivIn  bool      `json:"klivin,omitempty"` // kliv in-torn (vaktare_klivin.go)
 	NamnNr  int       `json:"namn_nr"`          // tornets namn i salen (vaktare_salen.go)
 	IP      string    `json:"ip,omitempty"`     // adressen som skapade tornet (ipKey i vaktare.go)
+	Dagens  string    `json:"dagens,omitempty"` // datumet för dagens torn (dagens.go)
 }
 
 type vaktareState struct {
@@ -116,7 +117,7 @@ func (v *vaktare) writeState() (int, error) {
 		}
 		st.Torn = append(st.Torn, towerState{
 			Kod: t.code, Nyckel: t.playerKey, Vard: hex.EncodeToString(t.hostHash[:]),
-			Uttag: t.sock, Pid: t.pid, Version: t.version, Start: t.started, KlivIn: t.walkin, NamnNr: t.nameNo, IP: t.ip,
+			Uttag: t.sock, Pid: t.pid, Version: t.version, Start: t.started, KlivIn: t.walkin, NamnNr: t.nameNo, IP: t.ip, Dagens: t.daily,
 		})
 	}
 	v.mu.Unlock()
@@ -197,7 +198,7 @@ func (v *vaktare) adoptOne(ts towerState) *tower {
 	}
 	t := &tower{
 		code: ts.Kod, playerKey: ts.Nyckel, sock: ts.Uttag, version: ts.Version,
-		started: ts.Start, pid: ts.Pid, done: make(chan struct{}), walkin: ts.KlivIn, nameNo: ts.NamnNr, ip: ts.IP,
+		started: ts.Start, pid: ts.Pid, done: make(chan struct{}), walkin: ts.KlivIn, nameNo: ts.NamnNr, ip: ts.IP, daily: ts.Dagens,
 		transport: socketTransport(ts.Uttag),
 	}
 	copy(t.hostHash[:], hash)

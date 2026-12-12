@@ -749,4 +749,18 @@ func TestVaktareDailyWalkin(t *testing.T) {
 	if l := fmt.Sprint(do2(t, srv, "/ormtornet/torn")); !strings.Contains(l, "dagens:true") {
 		t.Errorf("salen: %s", l)
 	}
+	// Vid versionsbytet följer datumet med, så att tornet är dagens torn
+	// också för den nya tornväktaren (vaktare_byte.go).
+	if _, err := v.writeState(); err != nil {
+		t.Fatal(err)
+	}
+	defer v.cancelReload()
+	var st vaktareState
+	b, _ := os.ReadFile(v.statePath())
+	json.Unmarshal(b, &st)
+	for _, ts := range st.Torn {
+		if want := map[string]string{code: tw.daily}[ts.Kod]; ts.Dagens != want {
+			t.Errorf("torn %s i vaktare.json: dagens %q, ville ha %q", ts.Kod, ts.Dagens, want)
+		}
+	}
 }

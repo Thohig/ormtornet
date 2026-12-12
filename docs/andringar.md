@@ -32,6 +32,12 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Dagens torn efter ett versionsbyte
+
+- Ett Dagens torn var ett vanligt kliv in-torn efter ett versionsbyte på
+  servern, och Kliv in kunde skicka vem som helst dit. Nu följer datumet
+  med till den nya tornväktaren.
+
 ### Missbruk av servern, steg 1: gränserna per adress
 
 Första steget i [docs/missbruk.md](missbruk.md). Inget ändras för den som
