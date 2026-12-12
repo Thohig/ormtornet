@@ -1,0 +1,221 @@
+# Nivå 4: öppna torn, annalerna och delade repriser
+
+Status: **förslag 2026-12-12. Inget är byggt, och inget är beslutat.** Frågorna
+står under [Att besluta](#att-besluta), och stegen i den ordning de byggs
+står sist.
+
+Nivå 3 (tornet i molnet, [server.md](server.md)) är byggd och utlagd, och
+allt här bygger på den: samma tornväktare, samma torn i molnläge, samma
+sidor på GitHub Pages. Tornet i fliken och privata torn i molnet fungerar
+som idag.
+
+Målet: **den som inte har fått någon länk ska kunna vandra med andra inom
+en halv minut**, och en vandring ska kunna leva vidare efteråt, i en lista
+och som en repris man kan skicka till någon.
+
+## Det som finns och det som saknas
+
+| Finns redan | Saknas |
+|---|---|
+| Tornväktaren har en lista över alla torn, med gränser per IP-adress | En flagga för öppna torn och en lista över dem |
+| Tornet ger varje vandrare ett slumpat namn (`names.go`) | Inget; det behövs inga egna namn och inget att moderera |
+| Den som kommer under en vandring får en egen port (`fitTower`) | Ett torn utan spelledare som startar själv |
+| AI-spelare, och AI som tar över den som går | |
+| Reprisen och placeringen i slutet (`replay.go`, `results` i `game.go`) | Ett sätt att få dem från tornet till tornväktaren och spara dem |
+| Fröet: samma frö och samma drag ger samma vandring (`seed.go`) | Ett frö för dagen (se [Dagens torn](#dagens-torn-senare)) |
+| `StateDirectory=ormtornet` i tjänsten | Filerna där och gränserna för dem |
+
+## Översikt
+
+```
+Introt ──GET /ormtornet/oppna────────▶ tornväktaren: öppna torn i lobbyn
+  │
+  ├─ Kliv in ─POST /ormtornet/kliv-in──▶ väljer ett öppet torn med plats, eller öppnar ett
+  │                                      ◀── { kod, nyckel } → #torn=…&nyckel=…&moln=1
+  ├─ Öppna torn → klick → samma länk
+  └─ Annalerna ─GET /ormtornet/annaler─▶ de bästa vandringarna, med länk till reprisen
+
+Slutet ── Dela reprisen ──▶ …/ormtornet/repris.html#id=<id>
+                            └─GET /ormtornet/repris/<id>─▶ reprisen från tornväktarens mapp
+```
+
+## Öppna torn
+
+- **Värdsidan i molnet** får valet **Privat** (bara länken, som idag) eller
+  **Öppet** (syns i listan) under Bjud in. Torn i fliken kan inte vara
+  öppna: spelledarens flik håller tornet, och det stänger när fliken
+  stängs.
+- **Listan** i introt visar öppna torn **i lobbyn med lediga platser**:
+  hur många som väntar (till exempel 3/8), svårigheten och språket. Ett
+  klick öppnar länken och man kommer in som vanligt.
+- **Tornet berättar sitt läge** för tornväktaren (se
+  [Från tornet till tornväktaren](#från-tornet-till-tornväktaren)): fasen,
+  antalet människor och AI-spelare, svårigheten och språket.
+- **Ett torn slutar listas** när vandringen börjar, när det är fullt eller
+  när det stängs. Det listas igen i lobbyn efter slutet om det finns plats.
+- **Spelledaren** för ett öppet torn kan göra allt som idag, också stänga
+  det och ändra inställningarna.
+- **Pågående vandringar listas inte.** Ormtornet har inga åskådare, och
+  den som kommer mitt i en vandring hamnar efter de andra.
+
+## Kliv in: tornet utan spelledare
+
+En knapp i introt, **Kliv in**, för den som bara vill vandra:
+
+- Tornväktaren väljer ett **kliv in-torn** i lobbyn med plats, det som har
+  väntat längst, eller öppnar ett nytt.
+- Ett kliv in-torn har **ingen spelledare** och **fasta inställningar**:
+  Normal, språket från sidan, frånvarande vandrare efter 2 rundor.
+- **Det startar självt** när alla människor är redo, eller 30 sekunder
+  efter att den första kom (`-min` och en ny väntetid i molnläget).
+  **AI-spelare fyller upp** till fyra vandrare.
+- Efter slutet går det tillbaka till lobbyn och listas igen. Ingen som
+  vandrar kvar betyder att tornet stänger efter `-autostopp` som idag.
+- Ett kliv in-torn räknas mot gränsen på 20 torn, men tornväktaren håller
+  alltid **några platser för spelledare** (förslag: högst 8 kliv in-torn).
+
+## Annalerna
+
+En lista över de bästa vandringarna, i tornets egen ton: **Tornets
+annaler**.
+
+- **Vad som sparas** när en vandring i molnet är slut: tiden, fröet,
+  svårigheten, språket, antalet vandrare och rundor, och för varje
+  vandrare namnet tornet gav, klassen, guldet, hur det gick (ute, död,
+  förlorad), titeln (den girigaste …) och placeringen, och om AI:n spelade
+  en del. Inga IP-adresser, inga nycklar och ingen fri text.
+- **Listorna:** mest guld **den här veckan** och **någonsin**, per
+  svårighet. Bara människor som kom ut och spelade hela vandringen själva
+  räknas; AI-spelare och den som AI:n tog över står inte med.
+- **Var:** en ny flik i Vandrarens bok, och en rad på slutskärmen ("Din
+  vandring kom på plats 4 den här veckan").
+- **Du:** sidan sparar id:t för sina egna vandringar i webbläsaren, så att
+  ens egna rader märks **du** i annalerna. Ingen annan ser det.
+- **Bara molnet räknas.** Ett torn i fliken körs i spelledarens
+  webbläsare och kan ändras av den som vill; dess resultat skickas inte.
+- Annalerna säger ingenting om ormens namn. Att någon blev invigd kan stå,
+  som i berättelsen.
+
+## Delade repriser
+
+- Slutskärmen får knappen **Dela reprisen** bredvid Se vandringen igen. Den
+  kopierar en länk: `https://thohig.github.io/ormtornet/repris.html#id=<id>`.
+- **`repris.html`** är en ny liten sida på Pages som hämtar
+  `/ormtornet/repris/<id>` och visar den med `web/repris.js`, som på
+  slutskärmen, med placeringen under.
+- **Id:t** är 12 slumpade tecken, så att reprisen inte går att gissa.
+  Reprisen är öppen för den som har länken, som spelarnas länk idag.
+- **Varje vandring i molnet sparas**, inte bara de som delas. Annalerna
+  länkar till sina repriser.
+- **Hur länge:** 30 dagar, och längre för vandringar som står i annalerna
+  någonsin. Högst 200 MB; de äldsta tas bort först.
+- Bara reprisen och placeringen delas, inte krönikan, berättelsen eller
+  guldböckerna. De kan komma senare.
+
+## Dagens torn (senare)
+
+Fröet gör en sak möjlig som Kille inte har: **samma torn för alla under en
+dag**.
+
+- Ett frö per dag, från datumet. Den som väljer **Dagens torn** i introt
+  får ett kliv in-torn med dagens frö, fyra vandrare och Normal.
+- Samma frö ger bara samma torn med lika många vandrare och samma
+  svårighet, så antalet är fast: människorna som kommer, och AI-spelare upp
+  till fyra.
+- En egen lista i annalerna: **Dagens torn**, mest guld i dag.
+
+Förslaget är att bygga det som ett eget steg sist, när annalerna finns.
+
+## Från tornet till tornväktaren
+
+Idag säger tornet bara `redo` på stdout. Det räcker inte: tornväktarens ände
+av stdout stängs vid ett versionsbyte (server.md, steg 3), så det som
+tornet skriver efter bytet går förlorat.
+
+- **Tornväktaren frågar tornet** i stället, genom uttaget:
+  `GET /moln/lage` (fasen, antalet och inställningarna) och
+  `GET /moln/utfall` (vandringar som har tagit slut sedan förra frågan,
+  med placeringen och reprisen). Tornet håller dem tills de har hämtats.
+- Det tål ett versionsbyte: den nya tornväktaren tar över tornen och
+  frågar dem som förut.
+- **Vägarna under `/moln/`** skickas aldrig vidare utifrån; tornväktaren
+  svarar 404 på dem.
+- Tornväktaren frågar var femte sekund, och direkt efter att någon har
+  gått in eller ut ur ett torn. Det kostar nästan ingenting med 20 torn.
+
+## Filerna på servern
+
+I `StateDirectory` (`/var/lib/ormtornet`):
+
+- `utfall.jsonl`: en rad per vandring, utan reprisen.
+- `repriser/<id>.json.gz`: reprisen och placeringen.
+- Annalerna räknas fram ur `utfall.jsonl` när tornväktaren startar och
+  hålls sedan i minnet.
+
+Tornväktaren skriver bara dit; tornen har inte tillgång till mappen.
+`DynamicUser` behåller mappen mellan omstarter. Den tas med i
+utläggningsskriptets kontroll av att allt fungerar, men utläggningen rör
+den aldrig.
+
+## Gränser och missbruk
+
+- **Kliv in:** högst 8 kliv in-torn, och högst 10 kliv in per IP-adress
+  och minut.
+- **Listan och annalerna:** sparas i en sekund innan de räknas om;
+  `Cache-Control: max-age=2`.
+- **Repriserna:** högst 200 MB och 30 dagar, som ovan. En repris är högst
+  några tiotal kB.
+- **Inget att moderera:** inga egna namn och ingen fri text. Annalerna och
+  listan har bara det tornet själv har skrivit.
+- **Fusk:** bara torn i molnet räknas, och de körs på servern. Flaggorna
+  för att prova (`-sol`, `-turtid`, `-min`) går inte att sätta utifrån.
+
+## Gränssnittet
+
+- **Introt med valet** får under knapparna en rad med **Kliv in** och,
+  när det finns några, **Öppna torn (3)**, som visar listan.
+- **Annalerna** står i Vandrarens bok som en ny flik, och syns även när
+  molnet inte svarar: då står det att de inte går att nå just nu.
+- **Slutskärmen:** Dela reprisen, och raden om annalerna.
+- **Värdsidan i molnet:** Privat eller Öppet under Bjud in.
+
+Alla nya texter på svenska och engelska, som alltid.
+
+## Att besluta
+
+| # | Fråga | Förslag |
+|---|---|---|
+| 1 | Ska det finnas torn utan spelledare (Kliv in), eller bara öppna torn med en spelledare? | Båda. Kliv in är det som gör att man kan spela utan att känna någon. |
+| 2 | Hur länge väntar ett kliv in-torn innan det startar? | 30 sekunder efter den första, eller när alla är redo. |
+| 3 | Hur många vandrare har ett kliv in-torn? | Människorna som kommer och AI-spelare upp till fyra, högst åtta. |
+| 4 | Hur många av de 20 platserna får kliv in-torn ta? | Högst 8, så att det alltid finns plats för spelledare. |
+| 5 | Namnen i annalerna: tornets slumpade namn, eller ett eget namn man skriver? | Tornets namn. Inget att moderera, och "du" märks i ens egen webbläsare. |
+| 6 | Vilka räknas i annalerna? | Människor som kom ut och spelade hela vandringen själva. |
+| 7 | Ska alla vandringar i molnet sparas som repris, eller bara de som delas? | Alla, i 30 dagar. Annalerna behöver dem. |
+| 8 | Ska krönikan och berättelsen följa med reprisen? | Inte nu; bara reprisen och placeringen. |
+| 9 | Dagens torn nu eller senare? | Senare, som eget steg sist. |
+| 10 | Var står annalerna? | I Vandrarens bok och en rad på slutskärmen. |
+
+## Steg i den ordning de byggs
+
+Varje steg slutar med en commit, och sedan stannar jag så att du kan prova.
+Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
+`StateDirectory` skapas av tornväktaren själv.
+
+1. **Tornet berättar.** `/moln/lage` och `/moln/utfall` i tornet, och att
+   tornväktaren frågar och spärrar `/moln/` utifrån. Tester, också över ett
+   versionsbyte.
+2. **Öppna torn.** Flaggan på värdsidan, `GET /ormtornet/oppna` och
+   listan i introt. Provas med molnprovet och flera webbläsare.
+3. **Kliv in.** Tornet utan spelledare, starten efter väntetiden, AI som
+   fyller upp, `POST /ormtornet/kliv-in` och knappen i introt. Gränserna
+   för kliv in-torn.
+4. **Repriserna sparas och delas.** `utfall.jsonl`, `repriser/`,
+   `GET /ormtornet/repris/<id>`, `repris.html` och Dela reprisen, och
+   städningen efter 30 dagar och 200 MB.
+5. **Annalerna.** Listorna, fliken i Vandrarens bok, raden på slutskärmen
+   och märket du.
+6. **Provspel.** Robotar i kliv in-torn och öppna torn samtidigt, och
+   människor på olika nät, som steg 9 i server.md.
+7. **Dagens torn** (om du vill ha det): fröet för dagen, knappen och
+   listan.

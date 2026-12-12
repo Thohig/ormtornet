@@ -309,6 +309,9 @@ Skriv dit när ett steg är klart.
   (guldet hos den som blev kvar och ormens hög i berättelsen, den dödes
   guld, solen som sjunker fortare när hälften är ute eller döda och
   källarvalven nära där man föll).
+- [docs/niva4.md](docs/niva4.md): nivå 4 av servern, med öppna torn,
+  Kliv in (torn utan spelledare), annalerna och delade repriser, och
+  Dagens torn senare. Förslag; inget är beslutat. Fråga innan du bygger.
 - [docs/provspel-2026-12-12.md](docs/provspel-2026-12-12.md): tornet i
   molnet över internet med robotar och värdlänken i telefonens storlek,
   felet med den stängda värdsidan som frågade servern, och listan för

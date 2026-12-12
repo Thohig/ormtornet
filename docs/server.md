@@ -501,8 +501,8 @@ node verktyg/molnprov.mjs --moln http://127.0.0.1:8790/ormtornet --torn 20 --ai 
 
 ## Inför nivå 4
 
-Öppna torn, hall of fame och delade repriser kommer i ett eget förslag.
-Inget här gör dem svåra:
+Öppna torn, hall of fame och delade repriser står i ett eget förslag,
+[niva4.md](niva4.md). Inget här gör dem svåra:
 
 - Tornväktaren håller redan en lista över alla torn. Öppna torn blir en
   flagga när tornet skapas och en lista över torn i lobbyn med lediga
