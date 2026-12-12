@@ -6,12 +6,16 @@
 // har mött får märket Mött: tornet säger det i tillståndet (bok), och
 // webbläsaren sparar det i localStorage, från vandring till vandring. Boken
 // öppnas med B, knappen i styrningen och knappen i introt, och stängs med
-// B, Esc, ✕ eller ett klick utanför.
+// B, Esc, ✕ eller ett klick utanför. På GitHub Pages har boken också
+// fliken Annalerna, med de bästa vandringarna i molnet från tornväktaren
+// (docs/niva4.md, Annalerna), där ens egna rader märks du.
 "use strict";
 
 window.Bok = (() => {
   const $ = (id) => document.getElementById(id);
   const FLIKAR = ["grunder", "klasser", "foremal", "kombinationer", "varelser", "fallor", "handelser", "ormen"];
+  const molnet = () => window.Natet && window.Natet.molnet;
+  if (molnet()) FLIKAR.push("annaler");
   // Flikarna med kort, med slaget i tornets nycklar ("varelse:krypare").
   const SLAG = {
     foremal: "foremal", kombinationer: "kombination", varelser: "varelse",
@@ -21,6 +25,33 @@ window.Bok = (() => {
   let flik = "grunder";
   let innehall = null; // svaret från /bok
   let hamtar = null;
+
+  // Annalerna: svaret från tornväktaren, och om veckan eller allt visas.
+  let annaler = null;
+  let hamtarAnnaler = null;
+  let annalVy = "vecka";
+  // mina är de egna vandringarna i molnet, id och namn, i den här
+  // webbläsaren, så att de märks du i annalerna. Ingen annan ser det.
+  const MINA = "ormtornet-mina";
+  let mina = [];
+  try {
+    mina = JSON.parse(localStorage.getItem(MINA) || "[]");
+    if (!Array.isArray(mina)) mina = [];
+  } catch {}
+
+  // minVandring sparar att vandraren namn i vandringen id var man själv.
+  function minVandring(id, namn) {
+    if (!id || !namn || mina.some((m) => m.id === id && m.namn === namn)) return;
+    mina.push({ id, namn });
+    mina = mina.slice(-200);
+    try {
+      localStorage.setItem(MINA, JSON.stringify(mina));
+    } catch {}
+  }
+
+  function arMin(id, namn) {
+    return mina.some((m) => m.id === id && m.namn === namn);
+  }
 
   // mott är allt man har mött, i den här webbläsaren.
   const mott = new Set();
@@ -85,6 +116,7 @@ window.Bok = (() => {
       b.setAttribute("aria-selected", id === flik ? "true" : "false");
       b.addEventListener("click", () => {
         flik = id;
+        if (id === "annaler") hamtaAnnaler();
         rita();
       });
       rad.appendChild(b);
@@ -181,12 +213,83 @@ window.Bok = (() => {
     sida.appendChild(lek);
   }
 
+  // hamtaAnnaler frågar tornväktaren efter annalerna, varje gång fliken
+  // visas.
+  function hamtaAnnaler() {
+    if (hamtarAnnaler || !molnet()) return;
+    hamtarAnnaler = molnet()
+      .annaler(UI.sprak)
+      .then((v) => {
+        annaler = v || { fel: true };
+      })
+      .finally(() => {
+        hamtarAnnaler = null;
+        if (oppen() && flik === "annaler") rita();
+      });
+  }
+
+  // ritaAnnaler ritar annalerna: en lista per svårighet, den här veckan
+  // eller någonsin, med länken till reprisen.
+  function ritaAnnaler(sida) {
+    sida.appendChild(el("p", "bok-inledning", t("bok_annaler_inledning")));
+    if (!annaler || annaler.fel) {
+      sida.appendChild(el("p", "bok-inledning", t(annaler ? "bok_annaler_fel" : "bok_annaler_laddar")));
+      return;
+    }
+    const val = el("div", "bok-annalval");
+    for (const vy of ["vecka", "nagonsin"]) {
+      const b = el("button", "bok-flik", t("bok_annaler_" + vy));
+      b.type = "button";
+      b.setAttribute("aria-pressed", vy === annalVy ? "true" : "false");
+      b.addEventListener("click", () => {
+        annalVy = vy;
+        rita();
+      });
+      val.appendChild(b);
+    }
+    sida.appendChild(val);
+    const datum = (s) => {
+      const d = new Date(s);
+      return isNaN(d) ? "" : d.toLocaleDateString(UI.sprak === "en" ? "en-GB" : "sv-SE", { day: "numeric", month: "short" });
+    };
+    for (const l of annaler.svarigheter || []) {
+      const rader = l[annalVy] || [];
+      const avsnitt = el("section", "bok-avsnitt bok-annal");
+      avsnitt.appendChild(el("h3", "", l.namn));
+      if (!rader.length) {
+        avsnitt.appendChild(el("p", "bok-tom", t("bok_annaler_tom")));
+        sida.appendChild(avsnitt);
+        continue;
+      }
+      const ol = el("ol");
+      rader.forEach((r, i) => {
+        const li = el("li", arMin(r.id, r.namn) ? "min" : "");
+        li.appendChild(el("span", "plats", i + 1 + "."));
+        const namn = el("b", "", r.namn);
+        if (arMin(r.id, r.namn)) namn.appendChild(el("span", "du", " " + t("bok_annaler_du")));
+        li.append(namn, el("span", "guld", t("repris_guld", { guld: r.guld })));
+        const om = [r.klass_namn, r.titel, r.invigd ? t("bok_annaler_invigd") : "", r.torn, datum(r.tid)].filter(Boolean).join(" · ");
+        const rad = el("span", "om", om);
+        const a = el("a", "", t("bok_annaler_repris"));
+        a.href = "repris.html#id=" + encodeURIComponent(r.id) + (r.sprak === "en" ? "&sprak=en" : "");
+        a.target = "_blank";
+        a.rel = "noopener";
+        rad.append(" · ", a);
+        li.appendChild(rad);
+        ol.appendChild(li);
+      });
+      avsnitt.appendChild(ol);
+      sida.appendChild(avsnitt);
+    }
+  }
+
   function rita() {
     ritaFlikar();
     const sida = $("bokSida");
     sida.innerHTML = "";
     sida.dataset.flik = flik;
     if (flik === "klasser") ritaKlasser(sida);
+    else if (flik === "annaler") ritaAnnaler(sida);
     else if (SLAG[flik]) ritaLek(sida);
     else ritaGrunder(sida);
   }
@@ -199,6 +302,7 @@ window.Bok = (() => {
     }
     rita();
     hamta();
+    if (flik === "annaler") hamtaAnnaler();
     $("bokSida").focus({ preventScroll: true });
   }
 
@@ -234,6 +338,7 @@ window.Bok = (() => {
         e.preventDefault();
         const i = FLIKAR.indexOf(flik) + (e.key === "ArrowRight" ? 1 : -1);
         flik = FLIKAR[(i + FLIKAR.length) % FLIKAR.length];
+        if (flik === "annaler") hamtaAnnaler();
         rita();
       }
       e.stopImmediatePropagation();
@@ -246,5 +351,12 @@ window.Bok = (() => {
     }
   }, true);
 
-  return { open, close, toggle, oppen, merge };
+  // visaAnnaler öppnar boken på fliken Annalerna.
+  function visaAnnaler() {
+    if (!molnet()) return;
+    flik = "annaler";
+    open();
+  }
+
+  return { open, close, toggle, oppen, merge, minVandring, visaAnnaler };
 })();

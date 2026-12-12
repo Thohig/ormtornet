@@ -767,6 +767,7 @@ function renderChron() {
   $("chronHost").hidden = !end || !state.vard;
   $("chronReplay").hidden = !end || !state.repris;
   $("chronShare").hidden = !end || !state.repris || !state.repris_id;
+  annalLine(end ? state.repris_id : "");
   // Vandringens sista kort: ute, död eller kvar när solen gick ner. Det
   // vänds upp en gång, inte vid varje nytt läge.
   const last = $("chronCard");
@@ -999,6 +1000,48 @@ $("chronNext").addEventListener("click", () => send({ t: "ready" }));
 $("chronHost").addEventListener("click", goHost);
 $("chronReplay").addEventListener("click", () => Repris.open(state && state.repris));
 $("chronShare").addEventListener("click", () => shareReplay(state && state.repris_id));
+
+// annalLine visar på slutskärmen var vandringen kom i Tornets annaler
+// (docs/niva4.md, Annalerna), för ett torn i molnet. Vandringen märks som
+// ens egen i webbläsaren, så att raden står med du i boken. Tornväktaren
+// har den först när den har frågat tornet, inom några sekunder, så sidan
+// frågar några gånger.
+let annalFor = "";
+function annalLine(id) {
+  const el = $("chronAnnal");
+  const api = window.Natet && window.Natet.molnet;
+  if (!id || !api) {
+    el.hidden = true;
+    annalFor = "";
+    return;
+  }
+  if (annalFor === id) return;
+  annalFor = id;
+  el.hidden = true;
+  const me = myPlayer();
+  if (!me) return;
+  Bok.minVandring(id, me.name);
+  const tries = [3000, 6000, 12000];
+  const ask = async () => {
+    if (annalFor !== id) return;
+    const v = await api.annaler(UI.sprak, id);
+    const mine = v && (v.mina || []).find((m) => m.namn === me.name);
+    if (annalFor !== id) return;
+    if (!mine) {
+      // Inte där än, eller räknas inte (död, kvar eller AI:n tog över).
+      if (tries.length && (!v || !(v.mina || []).length)) setTimeout(ask, tries.shift());
+      return;
+    }
+    const ever = mine.nagonsin > 0 && mine.nagonsin <= 10;
+    el.textContent = t(ever ? "kronika_annal_nagonsin" : "kronika_annal_vecka", {
+      plats: ever ? mine.nagonsin : mine.vecka,
+      svarighet: mine.svarighet_namn,
+    });
+    el.hidden = !(ever || mine.vecka > 0);
+  };
+  setTimeout(ask, tries.shift());
+}
+$("chronAnnal").addEventListener("click", () => Bok.visaAnnaler());
 
 // shareReplay kopierar länken till reprisen i molnet, som sidan repris.html
 // på Pages visar (docs/niva4.md, Delade repriser). Går det inte att kopiera

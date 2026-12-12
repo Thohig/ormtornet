@@ -161,7 +161,9 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   med flikar (`web/bok.js`, `bok.go`, `GET /bok`, `bok_*` i
   `data/spelarsidan.json`, `bok` i `data/monster.json`,
   `data/fallor.json`, `data/handelser.json` och `data/ormen.json`). Den visar allt från början, och det man har mött får
-  märket **Mött** (`learn` i `bok.go`, sparat i webbläsaren). Den får
+  märket **Mött** (`learn` i `bok.go`, sparat i webbläsaren). På Pages
+  har den också fliken **Annalerna**, Tornets annaler från tornväktaren
+  (`vaktare_annaler.go`, docs/niva4.md). Den får
   aldrig visa namnen eller säga att ormens namn ska viskas
   ([docs/vandrarens-bok.md](docs/vandrarens-bok.md)).
 - **väskan**: föremålen under tecknen, med en plats för varje föremål man

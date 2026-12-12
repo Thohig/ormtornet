@@ -324,6 +324,32 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
      Webbläsarprovet kördes inte.
 5. **Annalerna.** Listorna, fliken i Vandrarens bok, raden på slutskärmen
    och märket du.
+   *Byggt 2026-12-12.* `vaktare_annaler.go`, `GET /ormtornet/annaler`,
+   fliken Annalerna i `web/bok.js`, `annalLine` i `web/app.js`.
+   Avvikelser och fynd:
+   - Listorna har de tio bästa, mest guld först och den som kom först vid
+     lika, för varje svårighet, den här veckan och någonsin. Veckan börjar
+     på måndagen klockan noll i Sverige.
+   - Raderna har namnet, guldet, klassen, titeln, "hörd av tornet" för
+     den som blev invigd, tornets namn, datumet och en länk till
+     reprisen. Klassen och svårigheten står på det språk sidan frågar på
+     (`?sprak=`); namnet, titeln och tornets namn på tornets språk.
+   - Med `?id=` ger svaret också platserna för vandrarna i den vandringen
+     (`mina`), också utanför de tio. Slutskärmen frågar några gånger de
+     första sekunderna, eftersom tornväktaren har vandringen först när
+     den har frågat tornet. Raden säger platsen någonsin när den är bland
+     de tio, annars platsen den här veckan, och ett klick öppnar fliken.
+     Den som inte räknas ser ingen rad.
+   - Du: slutskärmen sparar vandringens id och ens namn i webbläsaren
+     (`ormtornet-mina`, de 200 senaste), och boken märker de raderna.
+   - Repriserna för de tio bästa någonsin tas inte bort efter 30 dagar
+     och räknas inte mot de 200 MB.
+   - Fliken finns bara när sidan kommer från Pages och har molnet. När
+     tornväktaren inte svarar står det att annalerna inte går att nå.
+   - Provat i webbläsaren mot en lokal tornväktare med inlagda vandringar:
+     fliken på dator och telefon, veckan och någonsin, du, AI-spelaren
+     som inte står med, raden på slutskärmen, och en riktig vandring där
+     den som blev kvar inte fick någon rad. Webbläsarprovet kördes inte.
 6. **Provspel.** Robotar i kliv in-torn och öppna torn samtidigt, och
    människor på olika nät, som steg 9 i server.md.
 7. **Dagens torn** (om du vill ha det): fröet för dagen, knappen och

@@ -1425,6 +1425,8 @@ body.touch .card .num { display: none; }
   text-align: center;
 }
 #chronLead { color: var(--warn); text-align: center; margin: 0 0 6px; }
+#chronAnnal { display: block; margin: -8px auto 18px; background: none; border: none; color: var(--hi); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+#chronAnnal[hidden] { display: none; }
 #chronStatus, #chronWait { color: var(--fg); opacity: 0.75; text-align: center; margin: 0 0 18px; font-size: 13px; }
 #chronRounds { display: grid; gap: 10px; }
 .chronRound h3 {
@@ -1917,6 +1919,17 @@ body:not(.touch) #spelkort { width: 165px; }
 #bokSida .bok-inledning { max-width: 64ch; margin: 0 auto 14px; color: var(--dim); font-style: italic; }
 #bokSida .bok-lek { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; padding: 4px; }
 #bokSida .card { min-height: 0; cursor: default; }
+/* Annalerna i boken (docs/niva4.md). */
+#bokSida .bok-annalval { display: flex; gap: 8px; justify-content: center; margin: 0 auto 14px; }
+#bokSida .bok-annalval .bok-flik[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); text-shadow: none; }
+#bokSida .bok-annal ol { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+#bokSida .bok-annal li { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 0 8px; font-size: 13px; padding: 4px 6px; border-left: 2px solid transparent; }
+#bokSida .bok-annal li.min { border-left-color: var(--hi); }
+#bokSida .bok-annal .plats { color: var(--dim); }
+#bokSida .bok-annal .du { color: var(--hi); font-weight: normal; font-size: 11px; letter-spacing: 0.1em; }
+#bokSida .bok-annal .om { grid-column: 2 / 4; color: var(--dim); font-size: 12px; }
+#bokSida .bok-annal .om a { color: var(--fg); }
+#bokSida .bok-tom { color: var(--dim); font-size: 13px; }
 #bokSida .card:hover { transform: none; }
 #bokSida .card .kk-front { padding-bottom: 14px; }
 #introBok {

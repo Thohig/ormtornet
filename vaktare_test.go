@@ -505,7 +505,13 @@ func TestVaktareOutcome(t *testing.T) {
 	if !validReplayID(o.ID) {
 		t.Fatalf("id: %q", o.ID)
 	}
-	c, m := do(t, srv, vReq{path: "/ormtornet/repris/" + o.ID})
+	// Räknaren ökar innan reprisen är skriven, så vänta på den.
+	var c int
+	var m map[string]any
+	waitFor(t, "reprisen", func() bool {
+		c, m = do(t, srv, vReq{path: "/ormtornet/repris/" + o.ID})
+		return c == 200
+	})
 	if c != 200 || m["repris"] == nil || m["vandrare"] == nil || m["id"] != o.ID {
 		t.Errorf("reprisen: %d %v", c, m)
 	}

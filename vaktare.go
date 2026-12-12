@@ -136,6 +136,7 @@ type vaktare struct {
 	recent   []json.RawMessage     // de senaste vandringarna, nyast sist
 	onResult func(json.RawMessage) // tar emot varje vandring (vaktare_repris.go)
 	replays  *replayStore          // utfallen och repriserna, eller nil
+	annals   *annals               // de bästa vandringarna (vaktare_annaler.go), eller nil
 }
 
 func newVaktare(cfg vaktareConfig) (*vaktare, error) {
@@ -250,6 +251,8 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		v.hall(w, r)
 	case rest == "kliv-in" && r.Method == http.MethodPost:
 		v.walkIn(w, r)
+	case rest == "annaler" && r.Method == http.MethodGet:
+		v.annalsReply(w, r)
 	case strings.HasPrefix(rest, "repris/") && r.Method == http.MethodGet:
 		v.replay(w, r, strings.TrimPrefix(rest, "repris/"))
 	default:

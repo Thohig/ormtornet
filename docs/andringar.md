@@ -32,6 +32,17 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Nivå 4, steg 5: annalerna
+
+- **Tornets annaler** är en ny flik i Vandrarens bok på GitHub Pages: de
+  tio som bar ut mest guld från tornen i molnet, den här veckan och
+  någonsin, för varje svårighet, med en länk till reprisen. Bara den som
+  kom ut och spelade hela vandringen själv står där; AI-spelare och den
+  som AI:n tog över räknas inte.
+- Ens egna rader märks **du**, i den egna webbläsaren.
+- Slutskärmen säger var man kom, till exempel "Du kom på plats 4 den här
+  veckan i Tornets annaler, på Normal", och ett klick öppnar fliken.
+
 ### Nivå 4, steg 4: delade repriser
 
 - I ett torn i molnet har slutskärmen **Dela reprisen** bredvid Se

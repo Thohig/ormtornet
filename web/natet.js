@@ -121,6 +121,19 @@ window.Natet = (() => {
         if (!r.ok || !d.kod || !d.nyckel) throw new Error(d.fel || "fel");
         return d;
       },
+      // annaler ger tornets annaler på språket sprak (docs/niva4.md,
+      // Annalerna), med platserna i vandringen id om den ges, eller null om
+      // tornväktaren inte svarar.
+      async annaler(sprak, id) {
+        const q = new URLSearchParams({ sprak: sprak || "sv" });
+        if (id) q.set("id", id);
+        try {
+          const r = await window.fetch(server + "/annaler?" + q, { cache: id ? "no-store" : "default", signal: AbortSignal.timeout(5000) });
+          return r.ok ? await r.json() : null;
+        } catch {
+          return null;
+        }
+      },
       // spela går in i ett torn som spelare, med länken.
       spela(t) {
         location.hash = "torn=" + encodeURIComponent(t.kod) + "&nyckel=" + encodeURIComponent(t.nyckel) + "&moln=1";
@@ -286,6 +299,8 @@ window.Natet = (() => {
       href: (path) => path.split("#")[0] + "#" + hash,
       // lank är länken spelarna öppnar, till sidan där den här ligger.
       lank: () => new URL(".", location.href).href.split("#")[0] + "#" + hash,
+      // molnet: annalerna och det andra från tornväktaren också i ett torn.
+      molnet: cloudApi(),
       // vardlank är länken till värdsidan för en annan enhet, med
       // värdnyckeln, eller tom om webbläsaren inte har någon.
       vardlank: () => {

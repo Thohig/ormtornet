@@ -503,6 +503,11 @@ se reprisen och placeringen i 30 dagar, utan att spela
 ([docs/niva4.md](docs/niva4.md), Delade repriser). Tornväktaren sparar
 varje vandring i molnet, delad eller inte.
 
+**Tornets annaler** står i Vandrarens bok på GitHub Pages: de tio som bar
+ut mest guld från tornen i molnet, den här veckan och någonsin, för varje
+svårighet. Bara den som kom ut och spelade hela vandringen själv räknas,
+och ens egna rader märks du. Slutskärmen säger var man kom.
+
 Krönikan, händelserna runda för runda (`kronika_*` i `data/texter.json`),
 är det berättelsen och den största stunden byggs av. Den står inte längre
 på skärmen sedan 2026-11-24.
@@ -1246,6 +1251,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
   rundorna och de stora korten (bilderna i `web/kort.js`)
 - `berattelse.go` berättelsen om vandringen i krönikan i slutet
 - `guldbok.go` guldboken: hur var och en fick sitt guld, i slutet
+- `vaktare_annaler.go` Tornets annaler: listorna och `GET /ormtornet/annaler`
 - `vaktare_repris.go` tornväktarens repriser: `utfall.jsonl`,
   `repriser/<id>.json.gz`, städningen och `GET /ormtornet/repris/<id>`
 - `replay.go` reprisen: var alla stod runda för runda, i slutet

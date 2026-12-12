@@ -36,8 +36,9 @@ const (
 
 // replayStore är mappen med utfallen och repriserna.
 type replayStore struct {
-	dir string
-	mu  sync.Mutex // en skrivning och en städning i taget
+	dir  string
+	mu   sync.Mutex             // en skrivning och en städning i taget
+	keep func() map[string]bool // repriser som inte tas bort: de som står i annalerna
 }
 
 // openReplayStore öppnar mappen och skapar den som behövs.
@@ -110,7 +111,7 @@ func (s *replayStore) replayPath(id string) string {
 }
 
 // prune tar bort repriser som är för gamla, och de äldsta tills alla får
-// plats.
+// plats. De som står i annalerna får vara kvar.
 func (s *replayStore) prune(now time.Time) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -127,6 +128,10 @@ func (s *replayStore) pruneLocked(now time.Time) {
 		mod  time.Time
 		size int64
 	}
+	var keep map[string]bool
+	if s.keep != nil {
+		keep = s.keep()
+	}
 	var files []file
 	var total int64
 	for _, e := range entries {
@@ -138,6 +143,9 @@ func (s *replayStore) pruneLocked(now time.Time) {
 			continue
 		}
 		path := filepath.Join(s.dir, replayDir, e.Name())
+		if keep[strings.TrimSuffix(e.Name(), replaySuffix)] {
+			continue // står i annalerna; räknas inte heller mot gränsen
+		}
 		if now.Sub(info.ModTime()) > replayMaxAge {
 			os.Remove(path)
 			continue
@@ -199,16 +207,23 @@ func (v *vaktare) replay(w http.ResponseWriter, r *http.Request, id string) {
 
 // useReplayStore låter tornväktaren spara vandringarna i mappen dir.
 func (v *vaktare) useReplayStore(dir string) error {
-	s, err := openReplayStore(dir)
-	if err != nil {
+	// Annalerna först, så att städningen när mappen öppnas vet vilka
+	// repriser som står i dem.
+	a := newAnnals(dir)
+	s := &replayStore{dir: dir, keep: a.kept}
+	if err := os.MkdirAll(filepath.Join(dir, replayDir), 0o700); err != nil {
 		return err
 	}
+	s.prune(time.Now())
 	v.mu.Lock()
 	v.replays = s
+	v.annals = a
 	v.onResult = func(o json.RawMessage) {
 		if err := s.save(o); err != nil {
 			log.Printf("Kunde inte spara vandringen: %v", err)
+			return
 		}
+		a.add(o)
 	}
 	v.mu.Unlock()
 	// Städningen en gång om dagen också, när inga vandringar tar slut.
