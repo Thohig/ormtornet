@@ -32,6 +32,13 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Nivå 4, steg 2: öppna torn
+
+- I molnet kan spelledaren göra tornet **Öppet** under Bjud in på
+  värdsidan. Ett öppet torn står i listan **Öppna torn** i introt så länge
+  det är i lobbyn och har plats, med hur många som väntar, svårigheten och
+  språket, och ett klick tar en in (docs/niva4.md).
+
 ### Nivå 4, steg 1: tornet berättar
 
 - Ett torn i molnet berättar för tornväktaren om sitt läge och om varje

@@ -44,6 +44,7 @@ type towerStatus struct {
 	AI         int    `json:"ai"`
 	Free       int    `json:"lediga"`
 	Difficulty string `json:"svarighet"`
+	DiffName   string `json:"svarighet_namn"` // på tornets språk
 	Lang       string `json:"sprak"`
 	Round      int    `json:"runda"`
 }
@@ -94,6 +95,10 @@ func (g *Game) Status() towerStatus {
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	n, bots := g.vandrare(), g.botCount()
-	return towerStatus{Phase: g.phase, Humans: n - bots, AI: bots, Free: max(0, maxPlayers-n),
+	s := towerStatus{Phase: g.phase, Humans: n - bots, AI: bots, Free: max(0, maxPlayers-n),
 		Difficulty: g.cfg.Difficulty, Lang: g.base.Lang, Round: g.round}
+	if d := g.base.difficulty(g.cfg.Difficulty); d != nil {
+		s.DiffName = d.Namn
+	}
+	return s
 }

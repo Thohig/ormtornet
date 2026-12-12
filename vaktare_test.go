@@ -5,6 +5,7 @@ package main
 import (
 	"bufio"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -499,5 +500,61 @@ func TestVaktareOutcome(t *testing.T) {
 	}
 	if b, _ := askTower(tw, "/moln/utfall"); string(b) != "[]\n" {
 		t.Errorf("tornet har kvar: %q", b)
+	}
+}
+
+// Ett öppet torn står i listan så länge det är i lobbyn med lediga platser.
+// Bara spelledaren kan göra det öppet, och listan kräver sidans Origin.
+func TestVaktareOpen(t *testing.T) {
+	v, srv := testVaktare(t, vaktareConfig{})
+	codeA, keyA := createTower(t, srv, hostKey(1), "{}")
+	codeB, _ := createTower(t, srv, hostKey(2), "{}")
+	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/oppet", body: `{"oppet":true}`}); c != 400 {
+		t.Errorf("utan värdnyckel: %d", c)
+	}
+	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/oppet", host: hostKey(3), body: `{"oppet":true}`}); c != 404 {
+		t.Errorf("utan torn: %d", c)
+	}
+	if c, _ := do(t, srv, vReq{method: "POST", path: "/ormtornet/oppet", host: hostKey(1), body: `{}`}); c != 400 {
+		t.Errorf("utan oppet: %d", c)
+	}
+	c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/oppet", host: hostKey(1), body: `{"oppet":true}`})
+	if c != 200 || m["oppet"] != true || m["kod"] != codeA {
+		t.Fatalf("öppna: %d %v", c, m)
+	}
+	list := func() []any {
+		_, m := do(t, srv, vReq{path: "/ormtornet/oppna"})
+		l, _ := m["torn"].([]any)
+		return l
+	}
+	waitFor(t, "listan", func() bool { return len(list()) == 1 })
+	one := list()[0].(map[string]any)
+	if one["kod"] != codeA || one["nyckel"] != keyA || one["lediga"].(float64) < 1 || one["sprak"] != "sv" {
+		t.Errorf("i listan: %v", one)
+	}
+	if strings.Contains(fmt.Sprint(list()), codeB) {
+		t.Error("det privata tornet står i listan")
+	}
+	if c, _ := do(t, srv, vReq{path: "/ormtornet/oppna", origin: "-"}); c != 403 {
+		t.Errorf("utan Origin: %d", c)
+	}
+	_, m = do(t, srv, vReq{path: "/ormtornet/mitt", host: hostKey(1)})
+	if m["oppet"] != true {
+		t.Errorf("mitt: %v", m)
+	}
+	// En vandring som har börjat står inte i listan.
+	v.mu.Lock()
+	saved := v.towers[codeA].status
+	v.towers[codeA].status = json.RawMessage(`{"fas":"spel","lediga":5}`)
+	v.mu.Unlock()
+	if n := len(list()); n != 0 {
+		t.Errorf("under vandringen: %d", n)
+	}
+	v.mu.Lock()
+	v.towers[codeA].status = saved
+	v.mu.Unlock()
+	do(t, srv, vReq{method: "POST", path: "/ormtornet/oppet", host: hostKey(1), body: `{"oppet":false}`})
+	if n := len(list()); n != 0 {
+		t.Errorf("privat igen: %d", n)
 	}
 }

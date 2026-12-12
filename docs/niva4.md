@@ -2,7 +2,7 @@
 
 Status: **förslag 2026-12-12, besluten tagna samma dag** (se
 [Beslut](#beslut)): alla förslag gäller. Stegen i den ordning de byggs står
-sist, och varje byggt steg får en anteckning där. Steg 1 är byggt.
+sist, och varje byggt steg får en anteckning där. Steg 1–2 är byggda.
 
 Nivå 3 (tornet i molnet, [server.md](server.md)) är byggd och utlagd, och
 allt här bygger på den: samma tornväktare, samma torn i molnläge, samma
@@ -237,6 +237,27 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
 
 2. **Öppna torn.** Flaggan på värdsidan, `GET /ormtornet/oppna` och
    listan i introt. Provas med molnprovet och flera webbläsare.
+
+   *Byggt 2026-12-12.* `vaktare_oppna.go`, `initOpen` i
+   `web/spelledare.html`, `renderOpen` i `web/app.js`. Avvikelser och fynd:
+   - Spelledaren väljer **Tornet är Privat/Öppet** under Bjud in, bara i
+     molnet (`POST /ormtornet/oppet` med värdnyckeln). Tornväktaren håller
+     valet, `mitt` säger det, och det följer med över ett versionsbyte
+     (`oppet` i `vaktare.json`). Ett nytt torn är privat.
+   - `GET /ormtornet/oppna` ger högst 50 torn i lobbyn med lediga platser,
+     det som har väntat längst först, med koden och nyckeln (länken),
+     människorna, AI-spelarna, de lediga platserna, svårigheten och språket.
+     Svårighetens namn står på tornets språk, så ett engelskt torn visar
+     Hard också för den som läser på svenska.
+   - Introt med valet visar **Öppna torn (3)** när det finns några. Ett
+     klick visar listan, med en rad per torn ("1 av 8 väntar · 2 AI",
+     "Hard · engelska"), och ett klick på en rad öppnar länken. Listan
+     frågas om var femte sekund och byggs bara om när något har ändrats,
+     så att en rad inte försvinner under fingret.
+   - Provat i webbläsaren mot en lokal tornväktare: listan i introt, att
+     man kommer in i det engelska tornet och räknas i listan, valet på
+     värdsidan på tornets språk, och att Privat tar bort tornet ur listan.
+     Webbläsarprovet kördes inte (Playwright finns inte på datorn).
 3. **Kliv in.** Tornet utan spelledare, starten efter väntetiden, AI som
    fyller upp, `POST /ormtornet/kliv-in` och knappen i introt. Gränserna
    för kliv in-torn.

@@ -102,6 +102,7 @@ type tower struct {
 	wait      func() error // väntar tills tornet avslutas
 	transport *http.Transport
 	status    json.RawMessage // tornets läge, senast tornväktaren frågade (vaktare_utfall.go)
+	open      bool            // öppet torn: står i listan /ormtornet/oppna (vaktare_oppna.go)
 	conns     int
 	done      chan struct{}
 	stopping  bool
@@ -227,6 +228,10 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		v.create(w, r)
 	case rest == "mitt" && r.Method == http.MethodGet:
 		v.mine(w, r)
+	case rest == "oppet" && r.Method == http.MethodPost:
+		v.setOpen(w, r)
+	case rest == "oppna" && r.Method == http.MethodGet:
+		v.openList(w, r)
 	default:
 		code, path, _ := strings.Cut(rest, "/")
 		v.forward(w, r, code, "/"+path)
@@ -345,7 +350,7 @@ func (v *vaktare) linkFor(t *tower) string {
 }
 
 func (v *vaktare) towerReply(t *tower, exists bool) map[string]any {
-	return map[string]any{"kod": t.code, "nyckel": t.playerKey, "lank": v.linkFor(t), "finns": exists, "version": t.version}
+	return map[string]any{"kod": t.code, "nyckel": t.playerKey, "lank": v.linkFor(t), "finns": exists, "version": t.version, "oppet": t.open}
 }
 
 // create skapar ett torn åt värdnyckeln, eller ger det som redan är öppet.

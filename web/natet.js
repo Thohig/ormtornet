@@ -318,6 +318,20 @@ window.Natet = (() => {
           return null;
         }
       },
+      // oppna ger de öppna tornen i lobbyn med lediga platser.
+      async oppna() {
+        try {
+          const r = await get("/oppna");
+          return r.ok ? (await r.json()).torn || [] : [];
+        } catch {
+          return [];
+        }
+      },
+      // spela går in i ett torn som spelare, med länken.
+      spela(t) {
+        location.hash = "torn=" + encodeURIComponent(t.kod) + "&nyckel=" + encodeURIComponent(t.nyckel) + "&moln=1";
+        location.reload();
+      },
       // mitt ger spelledarens öppna torn, eller null.
       async mitt() {
         const k = hostKey(false);
@@ -487,6 +501,26 @@ window.Natet = (() => {
       vardlank: () => {
         const hk = hostKey();
         return hk ? new URL("spelledare.html", location.href).href.split("#")[0] + "#" + hash + "&vard=" + encodeURIComponent(hk) : "";
+      },
+      // vaktaren frågar tornväktaren om spelledarens torn: GET mitt, eller
+      // POST oppet med {oppet: true/false} (docs/niva4.md, Öppna torn).
+      // Svaret är tornet, eller null.
+      vaktaren: async (path, body) => {
+        const hk = hostKey();
+        if (!hk) return null;
+        const server = String(window.ORMTORNET_MOLN).replace(/\/+$/, "");
+        const init = { cache: "no-store", headers: { [HOST_HEADER]: hk } };
+        if (body) {
+          init.method = "POST";
+          init.headers["Content-Type"] = "application/json";
+          init.body = JSON.stringify(body);
+        }
+        try {
+          const r = await realFetch(server + "/" + path, init);
+          return r.ok ? await r.json() : null;
+        } catch {
+          return null;
+        }
       },
     };
   }

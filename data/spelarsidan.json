@@ -16,6 +16,12 @@
     "intro_moln_fullt": "Molnet är fullt just nu, så tornet öppnas i din flik.",
     "intro_moln_for_manga": "Många torn har öppnats i molnet från ditt nät den senaste timmen, så tornet öppnas i din flik.",
     "intro_moln_fel": "Tornet kunde inte öppnas i molnet. Öppna det i din flik i stället.",
+    "intro_oppna": "Öppna torn ({antal})",
+    "intro_oppna_inga": "Inga öppna torn väntar just nu.",
+    "intro_oppna_vantar": "{antal} av {av} väntar",
+    "intro_oppna_ai": "{antal} AI",
+    "intro_oppna_sv": "svenska",
+    "intro_oppna_en": "engelska",
 
     "_namn": "Skärmen när tornet inte släpper in en, som när det är fullt.",
     "namn_tillbaka": "Tillbaka",

@@ -2139,7 +2139,57 @@ const Intro = (() => {
     $("enter").textContent = t(cloud === "tillbaka" ? "intro_tillbaka" : can ? "intro_moln" : "intro_flik");
     $("enterTab").hidden = !can;
     $("choiceNote").textContent = cloudWhy ? t(cloudWhy) : cloud === "ja" ? t("intro_valet") : "";
+    renderOpen();
   }
+
+  // Öppna torn: knappen Öppna torn (3) när det finns några, och listan
+  // under den. Listan frågas om var femte sekund medan valet står kvar.
+  let openTowers = [];
+  let openShown = false;
+  let openTimer = null;
+  let openDrawn = ""; // listan som står, så att den inte byggs om i onödan
+  function renderOpen() {
+    const btn = $("openTowers");
+    const list = $("openList");
+    const any = choosing && cloud !== "nej" && openTowers.length > 0;
+    btn.hidden = !any && !openShown;
+    btn.textContent = t("intro_oppna", { antal: openTowers.length });
+    btn.setAttribute("aria-expanded", String(openShown));
+    list.hidden = !openShown;
+    const drawn = openShown ? UI.sprak + JSON.stringify(openTowers.map((o) => [o.kod, o.manniskor, o.ai, o.lediga])) : "";
+    if (drawn === openDrawn) return;
+    openDrawn = drawn;
+    if (!openShown) return;
+    list.replaceChildren();
+    if (!openTowers.length) {
+      const p = document.createElement("p");
+      p.className = "tom";
+      p.textContent = t("intro_oppna_inga");
+      list.append(p);
+      return;
+    }
+    for (const tw of openTowers) {
+      const b = document.createElement("button");
+      b.type = "button";
+      const who = document.createElement("span");
+      who.textContent = t("intro_oppna_vantar", { antal: tw.manniskor, av: tw.manniskor + tw.lediga + tw.ai }) +
+        (tw.ai > 0 ? " · " + t("intro_oppna_ai", { antal: tw.ai }) : "");
+      const what = document.createElement("span");
+      what.textContent = [tw.svarighet_namn, t(tw.sprak === "en" ? "intro_oppna_en" : "intro_oppna_sv")].filter(Boolean).join(" · ");
+      b.append(who, what);
+      b.onclick = () => window.Natet.molnet.spela(tw);
+      list.append(b);
+    }
+  }
+  async function askOpen() {
+    if (!choosing || cloud === "nej") return;
+    openTowers = await window.Natet.molnet.oppna();
+    renderOpen();
+  }
+  $("openTowers").onclick = () => {
+    openShown = !openShown;
+    renderOpen();
+  };
 
   // askCloud frågar tornväktaren om den svarar och har plats, och om
   // spelledaren redan har ett torn där. Det tar högst tre sekunder.
@@ -2155,6 +2205,9 @@ const Intro = (() => {
       cloudWhy = "intro_moln_fullt";
     } else cloud = "ja";
     renderChoice();
+    askOpen();
+    clearInterval(openTimer);
+    openTimer = setInterval(() => (choosing && !entering ? askOpen() : clearInterval(openTimer)), 5000);
   }
 
   function showRumor() {

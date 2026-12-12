@@ -14,6 +14,12 @@
     "intro_moln_fullt": "The cloud is full right now, so the tower opens in your tab.",
     "intro_moln_for_manga": "Many towers have been opened in the cloud from your network in the last hour, so the tower opens in your tab.",
     "intro_moln_fel": "The tower could not be opened in the cloud. Open it in your tab instead.",
+    "intro_oppna": "Open towers ({antal})",
+    "intro_oppna_inga": "No open towers are waiting right now.",
+    "intro_oppna_vantar": "{antal} of {av} waiting",
+    "intro_oppna_ai": "{antal} AI",
+    "intro_oppna_sv": "Swedish",
+    "intro_oppna_en": "English",
 
     "namn_tillbaka": "Back",
 

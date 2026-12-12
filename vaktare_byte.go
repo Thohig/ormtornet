@@ -47,6 +47,7 @@ type towerState struct {
 	Pid     int       `json:"pid"`
 	Version string    `json:"version"`
 	Start   time.Time `json:"start"`
+	Oppet   bool      `json:"oppet,omitempty"` // öppet torn (vaktare_oppna.go)
 }
 
 type vaktareState struct {
@@ -115,7 +116,7 @@ func (v *vaktare) writeState() (int, error) {
 		}
 		st.Torn = append(st.Torn, towerState{
 			Kod: t.code, Nyckel: t.playerKey, Vard: hex.EncodeToString(t.hostHash[:]),
-			Uttag: t.sock, Pid: t.pid, Version: t.version, Start: t.started,
+			Uttag: t.sock, Pid: t.pid, Version: t.version, Start: t.started, Oppet: t.open,
 		})
 	}
 	v.mu.Unlock()
@@ -194,7 +195,7 @@ func (v *vaktare) adoptOne(ts towerState) *tower {
 	}
 	t := &tower{
 		code: ts.Kod, playerKey: ts.Nyckel, sock: ts.Uttag, version: ts.Version,
-		started: ts.Start, pid: ts.Pid, done: make(chan struct{}),
+		started: ts.Start, pid: ts.Pid, done: make(chan struct{}), open: ts.Oppet,
 		transport: socketTransport(ts.Uttag),
 	}
 	copy(t.hostHash[:], hash)
