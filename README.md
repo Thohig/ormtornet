@@ -1366,6 +1366,13 @@ måste vara öppen så länge tornet ska vara det.
 Inställningarna sparas i webbläsaren. Läs om innehållet läser bara det
 inbyggda innehållet, eftersom det inte finns någon `data/` att läsa.
 
+Med miljövariabeln `ORMTORNET_MOLN` (till exempel
+`http://localhost:8790/ormtornet`) får sidorna också vägen till tornet i
+molnet ([docs/server.md](docs/server.md)): en länk med `&moln=1` går med
+vanlig `fetch` och WebSocket till tornväktaren i stället för WebRTC.
+Lokalt startas tornväktaren med
+`go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000`.
+
 Vid varje push till `main` bygger GitHub Action `Sida`
 (`.github/workflows/sida.yml`) samma sak och publicerar den på GitHub
 Pages, på `https://<namn>.github.io/ormtornet/`. Det kräver att repot är

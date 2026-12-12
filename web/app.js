@@ -489,6 +489,13 @@ function handle(msg) {
     case "sound":
       Sound.play(msg.s);
       break;
+    case "version":
+      // Sidan är nyare än tornet och de förstår inte varandra helt
+      // (docs/server.md, Protokollnumret).
+      if (window.ORMTORNET_PROTOKOLL && msg.protokoll !== window.ORMTORNET_PROTOKOLL) {
+        $("conn").textContent = t("natet_gammal_version");
+      }
+      break;
     case "stangt":
       towerClosed = true;
       $("conn").textContent = t("anslutning_stangt");
@@ -1908,7 +1915,7 @@ function renderHost() {
   el.textContent = "";
   if (!state.vard) return;
   const between = state.phase === "lobby" || state.phase === "slut";
-  if (!between && window.ORMTORNET_SIDA) {
+  if (!between && window.ORMTORNET_SIDA && !inCloud()) {
     el.textContent = t("topp_spelledare");
     return;
   }
@@ -1917,14 +1924,24 @@ function renderHost() {
   b.textContent = t(between ? "knapp_vardsidan" : "topp_spelledare");
   b.title = t(between ? "knapp_vardsidan_tips" : "knapp_vardsidan_ny_flik");
   b.setAttribute("aria-label", between ? b.textContent : b.title);
-  b.addEventListener("click", between ? goHost : () => window.open("spelledare.html", "ormtornet-vardsidan"));
+  b.addEventListener("click", between ? goHost : () => window.open(hostPage(), "ormtornet-vardsidan"));
   el.appendChild(b);
 }
 
 // goHost går till värdsidan i samma flik. Vandraren står kvar i lobbyn en
 // stund och tas tillbaka med Till spelet.
 function goHost() {
-  location.href = "spelledare.html";
+  location.href = hostPage();
+}
+
+// inCloud är sant när tornet ligger på servern (web/natet.js, docs/server.md).
+function inCloud() {
+  return !!(window.Natet && window.Natet.moln);
+}
+
+// hostPage är adressen till värdsidan, med länken till tornet i molnet.
+function hostPage() {
+  return window.Natet && window.Natet.href ? window.Natet.href("spelledare.html") : "spelledare.html";
 }
 
 // Vandrarna som prickar i sin färg i översta raden. Under vandringen är
@@ -2306,7 +2323,7 @@ const Intro = (() => {
     clearTimeout(timer);
     Rain.stop();
     if (toHostPage) {
-      location.href = "spelledare.html";
+      location.href = hostPage();
       return;
     }
     // Tornet ger namnet. Sidan skickar det namn tornet gav förra gången,

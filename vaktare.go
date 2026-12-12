@@ -63,7 +63,12 @@ const (
 	errStart    = "starta"    // tornet startade inte
 	errOpening  = "oppnas"    // samma värdnyckel öppnar redan ett torn
 	errNotFound = "saknas"    // värdnyckeln har inget torn
+	errClosed   = "stangt"    // tornet har stängt (svar 410)
 )
+
+// closedMemory är hur länge tornväktaren minns att ett torn har stängt, så
+// att en sida som står kvar får veta det i stället för att gissa vidare.
+const closedMemory = 24 * time.Hour
 
 // vaktareConfig är tornväktarens inställningar. Nollor ger förvalen i
 // newVaktare.
@@ -110,6 +115,7 @@ type vaktare struct {
 	newByIP   map[string][]time.Time
 	badByIP   map[string][]time.Time
 	connsIP   map[string]int
+	closedAt  map[string]time.Time // torn som har stängt, på kod
 	closed    bool
 	reloading bool // versionen byts; inga nya torn
 	stopTick  chan struct{}
@@ -160,7 +166,8 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	v := &vaktare{
 		cfg: cfg, towers: map[string]*tower{}, byHost: map[[32]byte]*tower{},
 		opening: map[[32]byte]bool{}, newByIP: map[string][]time.Time{},
-		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, stopTick: make(chan struct{}),
+		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, closedAt: map[string]time.Time{},
+		stopTick: make(chan struct{}),
 	}
 	go v.tick()
 	return v, nil
@@ -478,6 +485,7 @@ func (v *vaktare) watch(t *tower) {
 	err := t.wait()
 	v.mu.Lock()
 	delete(v.towers, t.code)
+	v.closedAt[t.code] = time.Now()
 	if v.byHost[t.hostHash] == t {
 		delete(v.byHost, t.hostHash)
 	}
@@ -535,7 +543,14 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 	if t != nil && (t.stopping || subtle.ConstantTimeCompare([]byte(key), []byte(t.playerKey)) != 1) {
 		t = nil
 	}
+	_, wasClosed := v.closedAt[code]
 	v.mu.Unlock()
+	if t == nil && wasClosed {
+		// Ett torn som har stängt räknas inte som en gissning: sidan som
+		// står kvar får veta det och slutar försöka.
+		vError(w, http.StatusGone, errClosed)
+		return
+	}
 	if t == nil {
 		v.countBad(ip)
 		vError(w, http.StatusNotFound, errUnknown)
@@ -597,6 +612,11 @@ func (v *vaktare) tick() {
 		}
 		var old []*tower
 		v.mu.Lock()
+		for code, at := range v.closedAt {
+			if time.Since(at) > closedMemory {
+				delete(v.closedAt, code)
+			}
+		}
 		for _, t := range v.towers {
 			if !t.stopping && time.Since(t.started) > v.cfg.Lifetime {
 				t.stopping = true

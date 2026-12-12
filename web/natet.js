@@ -9,6 +9,9 @@
 // - I spelledarens egen webbläsare går allt över en BroadcastChannel.
 // - Från länken med rumskoden (#torn=...&nyckel=...) går allt över WebRTC
 //   till spelledarens webbläsare, genom web/rtc/rtc.js.
+// - Från länken till ett torn i molnet (#torn=...&nyckel=...&moln=1) går allt
+//   med vanlig fetch och WebSocket till tornväktaren på servern
+//   (window.ORMTORNET_MOLN, docs/server.md).
 //
 // Meddelandena är desamma åt båda hållen. När sidorna kommer från tornets
 // program (main.go) gör skriptet ingenting. Från Pages sätter texter/*.js
@@ -23,6 +26,7 @@ window.Natet = (() => {
   const base = new URL(".", script).pathname;
   const link = new URLSearchParams(location.hash.slice(1));
   const remote = !!(link.get("torn") && link.get("nyckel"));
+  if (remote && link.get("moln") === "1" && window.ORMTORNET_MOLN) return cloud();
   if (!remote && typeof BroadcastChannel === "undefined") return null;
 
   const me = Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -269,5 +273,125 @@ window.Natet = (() => {
     }
   }
 
-  return { base, remote, towerSeen: () => towerSeen };
+  return { base, remote, moln: false, towerSeen: () => towerSeen, href: (path) => path };
+
+  // cloud är vägen till ett torn i molnet. Spelarnyckeln går med varje
+  // förfrågan, och värdnyckeln om webbläsaren har den, så att tornväktaren
+  // kan göra den här sidan till spelledarens (docs/server.md, Värdnyckeln).
+  function cloud() {
+    const HOST_KEY = "ormtornet-vardnyckel";
+    const code = link.get("torn");
+    const key = link.get("nyckel");
+    // Värdlänken: värdnyckeln sparas i webbläsaren och tas bort ur
+    // adressfältet, så att den inte följer med när adressen delas.
+    const given = link.get("vard");
+    if (given !== null) {
+      if (/^[A-Za-z0-9_-]{20,64}$/.test(given)) {
+        try {
+          localStorage.setItem(HOST_KEY, given);
+        } catch {}
+      }
+      link.delete("vard");
+      history.replaceState(history.state, "", location.pathname + location.search + "#" + link.toString());
+    }
+    const hash = "torn=" + encodeURIComponent(code) + "&nyckel=" + encodeURIComponent(key) + "&moln=1";
+    const tower = String(window.ORMTORNET_MOLN).replace(/\/+$/, "") + "/" + encodeURIComponent(code);
+    const realFetch = window.fetch.bind(window);
+    const RealWebSocket = window.WebSocket;
+    const hostKey = () => {
+      try {
+        return localStorage.getItem(HOST_KEY) || "";
+      } catch {
+        return "";
+      }
+    };
+    let gone = null; // varför tornet inte går att nå längre
+
+    function stop(why) {
+      gone = why;
+      status(why);
+    }
+
+    // check läser tornväktarens svar: 410 är ett torn som har stängt, 404
+    // med okant en länk som inte stämmer och 429 för många försök.
+    function check(r) {
+      if (r.status === 410) stop("natet_moln_stangt");
+      else if (r.status === 429) status("natet_moln_for_manga");
+      else if (r.status === 404) {
+        r.clone().json().then((d) => d && d.fel === "okant" && stop("natet_moln_okand"), () => {});
+      } else if (!gone) status(null);
+    }
+
+    window.fetch = function (input, init) {
+      if (!isTowerPath(input)) return realFetch(input, init);
+      init = Object.assign({}, init);
+      const headers = new Headers(init.headers || {});
+      headers.set("X-Ormtornet-Nyckel", key);
+      const hk = hostKey();
+      if (hk) headers.set("X-Ormtornet-Vardnyckel", hk);
+      init.headers = headers;
+      return realFetch(tower + input, init).then(
+        (r) => {
+          check(r);
+          return r;
+        },
+        (err) => {
+          if (!gone) status("natet_moln_svarar_inte");
+          throw err;
+        },
+      );
+    };
+
+    // En förbindelse som bryts kan vara servern som byter version, ett
+    // torn som har stängt eller ett nät som hackar: en fråga till tornet
+    // säger vilket. Spelarsidan försöker själv igen.
+    function probe() {
+      window.fetch("/intro", { cache: "no-store" }).catch(() => {});
+    }
+
+    // ClosedSocket är en förbindelse som aldrig öppnas, när tornet är borta.
+    class ClosedSocket {
+      constructor() {
+        this.readyState = 3;
+        this.onopen = this.onmessage = this.onclose = this.onerror = null;
+        setTimeout(() => this.onclose && this.onclose({}), 0);
+      }
+      send() {}
+      close() {}
+      addEventListener() {}
+      removeEventListener() {}
+    }
+
+    window.WebSocket = function (url, protocols) {
+      if (new URL(url, location.href).pathname !== "/ws") return new RealWebSocket(url, protocols);
+      if (gone) return new ClosedSocket();
+      const u = new URL(tower + "/ws");
+      u.protocol = u.protocol === "https:" ? "wss:" : "ws:";
+      u.searchParams.set("nyckel", key);
+      const hk = hostKey();
+      if (hk) u.searchParams.set("vard", hk);
+      const s = new RealWebSocket(u.href, protocols);
+      s.addEventListener("open", () => !gone && status(null));
+      s.addEventListener("close", () => !gone && probe());
+      return s;
+    };
+    Object.assign(window.WebSocket, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });
+
+    return {
+      base,
+      remote: true,
+      moln: true,
+      towerSeen: () => !gone,
+      // href ger en adress till en annan av tornets sidor, med länken.
+      href: (path) => path.split("#")[0] + "#" + hash,
+      // lank är länken spelarna öppnar, till sidan där den här ligger.
+      lank: () => new URL(".", location.href).href.split("#")[0] + "#" + hash,
+      // vardlank är länken till värdsidan för en annan enhet, med
+      // värdnyckeln, eller tom om webbläsaren inte har någon.
+      vardlank: () => {
+        const hk = hostKey();
+        return hk ? new URL("spelledare.html", location.href).href.split("#")[0] + "#" + hash + "&vard=" + encodeURIComponent(hk) : "";
+      },
+    };
+  }
 })();

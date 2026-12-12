@@ -1,7 +1,7 @@
 # Tornet i molnet
 
 Status: förslag, skrivet 2026-12-12. Besluten togs samma dag: alla
-förslag under [Beslut](#beslut) gäller. Steg 1–3 är byggda.
+förslag under [Beslut](#beslut) gäller. Steg 1–4 är byggda.
 
 Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från
@@ -653,6 +653,49 @@ fungerar som förut efter vart och ett.
 4. **Den tredje vägen i natet.js och värdsidan i molnet.** `ORMTORNET_MOLN`
    i `sida.go`, vägen `moln`, värdnyckeln, värdlänken, inställningarna
    tillbaka till `localStorage`, och texterna på båda språken.
+   *Byggt 2026-12-12.* `cloud()` i `web/natet.js`, `inCloud` på värdsidan
+   och i `web/app.js`, `cloudURL` i `sida.go`. Avvikelser och fynd:
+   - `sida.go` skriver också `window.ORMTORNET_PROTOKOLL`, och spelarsidan
+     visar `natet_gammal_version` på raden för anslutningen när tornets
+     protokoll skiljer sig från sidans. `ORMTORNET_MOLN` räknas bara med
+     `http` eller `https`.
+   - Tornväktaren svarar 410 (`stangt`) för ett torn som har stängt de
+     senaste 24 timmarna, och räknar det inte som en gissning. Utan det
+     skulle en sida som står kvar efter Stäng tornet försöka igen varannan
+     sekund, räknas som gissare och till slut stänga ute alla på samma
+     nät. När tornet är stängt eller länken inte stämmer slutar sidan
+     försöka och visar varför i raden längst ned.
+   - En förbindelse som bryts följs av en fråga till `/intro`, som säger om
+     tornet har stängt (410), om länken inte stämmer (404 `okant`), om det
+     är för många försök (429) eller om servern inte svarar.
+   - Länken under Bjud in byggs av värdsidan från sin egen adress, som i
+     skalet, i stället för att tas från tornväktaren (`-lank`). Annars
+     pekade den lokalt på GitHub Pages (hittat i provet i webbläsaren).
+     `-lank` gäller fortfarande `lank` i svaret från `nytt`.
+   - Texterna för raden längst ned finns i både spelarsidans och
+     värdsidans filer, eftersom värdsidan i molnet också använder
+     `natet.js` (hittat i provet i webbläsaren).
+   - Värdsidan i molnet: texterna om fliken, att sidan bara syns för dig,
+     Stäng tornet och Kommer någon inte in? är bytta, Gå in själv och
+     märket Värdsidan har länken med sig, och knappen Värdsidan på en
+     annan enhet kopierar värdlänken (eller visar den när det inte går att
+     kopiera). Märket öppnar värdsidan i en ny flik under vandringen, som
+     i programmet.
+   - Ett torn går ännu inte att skapa från sidan; det kommer med introt i
+     steg 5. Lokalt skapas det med `curl` eller från konsolen.
+   - `.claude/launch.json` har `ormtornet-vaktare`, tornväktaren på port
+     8790 för `http://localhost:8000`.
+   - Provat i webbläsaren mot en lokal tornväktare och sidan byggd med
+     `ORMTORNET_MOLN=http://localhost:8790/ormtornet verktyg/bygg-sida.sh`:
+     värdsidan i molnet med inställningarna från `nytt`, en ändrad
+     inställning som sparas i `localStorage`, Gå in själv till lobbyn med
+     märket Värdsidan, en spelare utan värdnyckel i en annan flik (introt
+     med rykten från tornet, lobbyn utan märket), Stäng tornet (spelaren
+     får beskedet, och efter omladdning raden om att tornet är stängt), en
+     okänd länk, värdlänken som sparar nyckeln och tar bort den ur
+     adressfältet, en server som är nere och skalet utan länk som förut.
+     Inte provat: en hel vandring i molnet, en telefon och
+     webbläsarprovet (Playwright saknas).
 5. **Introt med valet.** `texter/intro.js`, hälsan, `mitt`, de två
    knapparna och reserven när servern inte svarar. Webbläsarprovet går
    genom tornväktaren.

@@ -90,6 +90,22 @@
         "8095"
       ],
       "port": 8095
+    },
+    {
+      "name": "ormtornet-vaktare",
+      "runtimeExecutable": "go",
+      "runtimeArgs": [
+        "run",
+        ".",
+        "-vaktare",
+        "-addr",
+        "127.0.0.1:8790",
+        "-origins",
+        "http://localhost:8000",
+        "-torn-flaggor",
+        "-min 1 -turtid 15s"
+      ],
+      "port": 8790
     }
   ]
 }

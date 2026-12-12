@@ -17,6 +17,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -35,13 +36,20 @@ func writeSite(dir string, data *Data) error {
 	}
 	// Texterna på svenska. Byter tornet språk hämtar sidorna nya texter
 	// från tornet. ORMTORNET_SIDA säger åt web/natet.js att sidorna kommer
-	// från Pages och att tornet körs i webbläsaren.
+	// från Pages och att tornet körs i webbläsaren. ORMTORNET_PROTOKOLL är
+	// sidornas protokoll (version.go), och ORMTORNET_MOLN serverns adress
+	// för tornet i molnet, från miljön när sidan byggs (docs/server.md).
+	extra := fmt.Sprintf("window.ORMTORNET_PROTOKOLL = %d;\n", protocol)
+	if moln := cloudURL(); moln != "" {
+		b, _ := json.Marshal(moln)
+		extra += fmt.Sprintf("window.ORMTORNET_MOLN = %s;\n", b)
+	}
 	for page, texts := range map[string]map[string]string{"spelarsidan": data.Spelarsidan, "vardsidan": data.Vardsidan} {
 		b, err := json.Marshal(map[string]any{"sprak": data.Lang, "texter": texts})
 		if err != nil {
 			return err
 		}
-		js := fmt.Sprintf("window.UI = %s;\nwindow.ORMTORNET_SIDA = true;\n", b)
+		js := fmt.Sprintf("window.UI = %s;\nwindow.ORMTORNET_SIDA = true;\n%s", b, extra)
 		if err := writeFile(filepath.Join(dir, "texter", page+".js"), []byte(js)); err != nil {
 			return err
 		}
@@ -85,4 +93,16 @@ func writeFile(path string, b []byte) error {
 		return err
 	}
 	return os.WriteFile(path, b, 0o644)
+}
+
+// cloudURL är serverns adress för tornet i molnet, som
+// https://<namn>/ormtornet, från ORMTORNET_MOLN. Bara http och https
+// räknas; annars, eller utan den, har sidan ingen molnväg.
+func cloudURL() string {
+	raw := strings.TrimRight(strings.TrimSpace(os.Getenv("ORMTORNET_MOLN")), "/")
+	u, err := url.Parse(raw)
+	if raw == "" || err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+		return ""
+	}
+	return raw
 }

@@ -208,8 +208,15 @@ func TestVaktareTower(t *testing.T) {
 		defer v.mu.Unlock()
 		return len(v.towers) == 0
 	})
-	if code, _ = do(t, srv, vReq{path: base + "/intro", key: nyckel}); code != 404 {
-		t.Fatalf("efter stäng: %d", code)
+	// Ett stängt torn svarar 410 och räknas inte som en gissning.
+	if code, m = do(t, srv, vReq{path: base + "/intro", key: nyckel}); code != 410 || m["fel"] != errClosed {
+		t.Fatalf("efter stäng: %d %v", code, m)
+	}
+	v.mu.Lock()
+	bad := len(v.badByIP["127.0.0.1"])
+	v.mu.Unlock()
+	if bad != 3 {
+		t.Fatalf("gissningar: %d, vill ha 3 (utan spelarnyckel, okänd kod och WebSocket utan nyckel)", bad)
 	}
 	if entries, _ := os.ReadDir(v.cfg.SocketDir); len(entries) != 0 {
 		t.Fatalf("uttag ligger kvar: %v", entries)

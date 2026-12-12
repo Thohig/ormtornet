@@ -32,6 +32,16 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Tornet i molnet, steg 4
+
+- Spelarsidan och värdsidan kan nå ett torn i molnet, från en länk med
+  `&moln=1`. Värdsidan har då egna texter, och knappen Värdsidan på en
+  annan enhet ger en värdlänk, så att spelledaren kan fortsätta från
+  telefonen.
+- Den som har länken till ett torn som har stängt, eller en länk som inte
+  stämmer, får veta det i stället för att sidan letar vidare.
+- Ett torn i molnet går ännu inte att öppna från introt.
+
 ## 2026-11-26
 
 ### Ingen blir instängd

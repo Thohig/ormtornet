@@ -136,6 +136,7 @@
           <button class="btn" id="copyAddr" type="button" data-t="kopiera_adressen"></button>
           <button class="btn" id="showAddr" type="button" aria-expanded="false" aria-controls="addrBox" data-t="visa_adressen"></button>
           <a class="btn" id="joinSelf" href="./?spela" data-t="ga_in_sjalv"></a>
+          <button class="btn" id="otherDevice" type="button" data-t="annan_enhet" hidden></button>
         </div>
         <p id="copied"></p>
         </section>
@@ -229,8 +230,8 @@
         <!-- På GitHub Pages: spelarna kommer med länken över WebRTC. -->
         <ul id="helpPages" hidden>
           <li data-t="hjalp_sida_lanken"></li>
-          <li data-t="hjalp_sida_natet"></li>
-          <li data-t="hjalp_sida_fliken"></li>
+          <li data-t="hjalp_sida_natet" id="helpNet"></li>
+          <li data-t="hjalp_sida_fliken" id="helpTab"></li>
           <li data-t="hjalp_sida_tappar"></li>
         </ul>
         </details>
@@ -281,6 +282,33 @@ if (onPages) {
   $("helpPages").hidden = false;
   applyTexts();
 }
+
+// Tornet i molnet (docs/server.md): tornet ligger på servern, inte i den
+// här fliken. Värdsidan kommer från länken med moln=1 och värdnyckeln i
+// webbläsaren, och kan tas till en annan enhet med värdlänken.
+const inCloud = !!(window.Natet && window.Natet.moln);
+if (inCloud) {
+  document.body.classList.add("moln");
+  $("tabWarn").dataset.t = "sida_moln";
+  document.querySelector('[data-t="bara_din_dator"]').dataset.t = "bara_du_moln";
+  document.querySelector('[data-t="stang_not_sida"]').dataset.t = "stang_not_moln";
+  $("helpNet").dataset.t = "hjalp_moln_natet";
+  $("helpTab").dataset.t = "hjalp_moln_servern";
+  $("joinSelf").href = window.Natet.href("./?spela");
+  $("otherDevice").hidden = !window.Natet.vardlank();
+  applyTexts();
+}
+
+// Värdlänken kopieras, eller visas för att markeras om det inte går.
+$("otherDevice").onclick = async () => {
+  const link = window.Natet.vardlank();
+  try {
+    await navigator.clipboard.writeText(link);
+    $("copied").textContent = t("kopierad_vardlanken");
+  } catch {
+    prompt(t("annan_enhet_kopiera"), link);
+  }
+};
 
 function inviteText(v) {
   let s = t(onPages ? "inbjudan_sida" : "inbjudan", { adress: v.addrs.name });
@@ -423,6 +451,8 @@ function tag(p, phase) {
 }
 
 function render(v) {
+  // I molnet följer länken sidan spelledaren har öppnat, som i skalet.
+  if (inCloud) v.addrs.name = window.Natet.lank();
   $("addr").textContent = v.addrs.name;
   const ips = $("ips");
   ips.textContent = "";
@@ -626,6 +656,13 @@ $("settings").addEventListener("change", async () => {
     // Tornet kan ha justerat ett val, till exempel frånvaron till högst 10
     // rundor. Visa det genast, även om formuläret har fokus.
     if (data.settings) fillForm(data.settings);
+    // I molnet sparar tornet inga inställningar; de sparas här, så att
+    // nästa torn får dem, i molnet eller i fliken.
+    if (inCloud && r.ok && data.settings) {
+      try {
+        localStorage.setItem("ormtornet-installningar", JSON.stringify(data.settings));
+      } catch {}
+    }
   } catch {
     say(t("svarar_inte"), true);
   }
