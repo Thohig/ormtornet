@@ -287,6 +287,34 @@ body.valet #introBok { display: none; }
 .salenRad:hover:not(:disabled), .salenRad:focus-visible { border-color: var(--hi); outline: none; }
 .salenRad:disabled { opacity: 0.5; cursor: default; }
 
+/* Sidan repris.html: en delad vandring (docs/niva4.md, Delade repriser). */
+html:has(body.reprissida), body.reprissida { overflow-y: auto; }
+#rsBox {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(40em, 100% - 32px);
+  margin: 8vh auto 40px;
+  text-shadow: 0 0 3px var(--glow);
+}
+#rsBox h1 { margin: 0; color: var(--hi); font-weight: normal; letter-spacing: 0.3em; text-align: center; font-size: 20px; }
+#rsOm, #rsLage { margin: 0; text-align: center; font-size: 13px; line-height: 1.5; }
+#rsLage[hidden], #rsLista[hidden], #rsSe[hidden] { display: none; }
+#rsLista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+#rsLista li {
+  display: grid;
+  grid-template-columns: 2em 1fr auto;
+  gap: 2px 10px;
+  border: 1px solid var(--faint);
+  padding: 8px 12px;
+  font-size: 13px;
+}
+#rsLista .plats { color: var(--dim); }
+#rsLista .vad { text-align: right; }
+#rsLista i { grid-column: 2 / 4; color: var(--dim); font-style: normal; }
+#rsTill { align-self: center; color: var(--dim); font-size: 13px; padding: 8px 4px; }
+#rsTill:hover, #rsTill:focus-visible { color: var(--hi); outline: none; }
+
 @keyframes breathe {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }

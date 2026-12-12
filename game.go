@@ -473,6 +473,7 @@ type Game struct {
 
 	keepOutcomes bool       // tornet körs i molnet och berättar om vandringarna (utfall.go)
 	outcomes     []outcome  // vandringar som tornväktaren inte har hämtat än
+	replayID     string     // id för den senaste vandringens repris i molnet (utfall.go)
 	books        []goldBook // allas guldbok, när vandringen är slut (guldbok.go)
 
 	graceUsed bool // porten har redan väntat på de invigda
@@ -908,6 +909,7 @@ type stateMsg struct {
 	StoryPeople []storyPerson `json:"vandrarna,omitempty"`  // raden om var och en under berättelsen
 	GoldBooks   []goldBook    `json:"guldbok,omitempty"`    // hur var och en fick sitt guld, när vandringen är slut
 	Replay      *replayView   `json:"repris,omitempty"`     // allas vägar runda för runda, när vandringen är slut (replay.go)
+	ReplayID    string        `json:"repris_id,omitempty"`  // id för att dela reprisen, i molnet (vaktare_repris.go)
 }
 
 type logMsg struct {
@@ -1129,6 +1131,9 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		st.StoryPeople = g.storyPeople
 		st.GoldBooks = g.books
 		st.Replay = g.replayDone
+		if g.replayDone != nil {
+			st.ReplayID = g.replayID
+		}
 	}
 	return st
 }

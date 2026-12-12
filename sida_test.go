@@ -23,11 +23,20 @@ func TestWriteSiteVersions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	dir := t.TempDir()
-	if err := writeSite(dir, data); err != nil {
+	en, _, err := loadDataLang("data", langEn)
+	if err != nil {
 		t.Fatal(err)
 	}
-	for _, page := range []string{"index.html", "spelledare.html"} {
+	dir := t.TempDir()
+	if err := writeSite(dir, data, en); err != nil {
+		t.Fatal(err)
+	}
+	// Spelarsidans texter på engelska, för en delad repris från ett
+	// engelskt torn (web/repris-sida.js).
+	if b, err := os.ReadFile(filepath.Join(dir, "texter", "spelarsidan.en.js")); err != nil || !strings.Contains(string(b), `"sprak":"en"`) {
+		t.Errorf("texter/spelarsidan.en.js: %v %.80s", err, b)
+	}
+	for _, page := range []string{"index.html", "spelledare.html", "repris.html"} {
 		b, err := os.ReadFile(filepath.Join(dir, page))
 		if err != nil {
 			t.Fatal(err)

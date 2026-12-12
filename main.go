@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/exec"
 	"os/signal"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -39,7 +40,7 @@ func main() {
 	abandoned := flag.Duration("autostopp-max", 12*time.Hour, "stäng tornet när ingen har gjort något så här länge, även om flikar står öppna (0 = aldrig)")
 	simulate := flag.Int("simulera", 0, "spela så många vandringar med bara AI-spelare (-ai, förval 4) och skriv hur det gick, utan att öppna tornet")
 	check := flag.Bool("kontrollera", false, "kontrollera datafilerna och avsluta")
-	site := flag.String("sida", "", "skriv sidorna för GitHub Pages till mappen och avsluta (verktyg/bygg-sida.sh lägger till tornet)")
+	site := flag.String("sida", "", "skriv sidorna för GitHub Pages till mappen och avsluta (verktyg/bygg-sida.sh)")
 	lang := flag.String("sprak", defaultSettings.Sprak, "språket i spelet och på värdsidan: sv eller en (texter som inte är översatta visas på svenska)")
 	towerName := flag.Int("tornnamn", -1, "med -moln: tornets namn i salen, som plats i tornnamn i namn.json (tornväktaren väljer det)")
 	walkin := flag.Bool("kliv-in", false, "med -moln: ett kliv in-torn utan spelledare, som startar självt och fylls upp med AI-spelare (docs/niva4.md)")
@@ -48,6 +49,7 @@ func main() {
 	vaktareMode := flag.Bool("vaktare", false, "kör tornväktaren, som startar ett torn i molnläge per spelledare och skickar /ormtornet/<kod>/ dit (docs/server.md)")
 	origins := flag.String("origins", "https://thohig.github.io", "tornväktaren: webbplatserna som får använda tornen, med komma emellan")
 	socketDir := flag.String("uttag", "", "tornväktaren: mappen för tornens uttag (standard: RUNTIME_DIRECTORY från systemd, annars en tillfällig mapp)")
+	stateDir := flag.String("tillstand", "", "tornväktaren: mappen för utfallen och repriserna (standard: STATE_DIRECTORY från systemd, annars en tillfällig mapp)")
 	maxTowers := flag.Int("max-torn", 20, "tornväktaren: högst så många torn samtidigt")
 	lifetime := flag.Duration("livslangd", 24*time.Hour, "tornväktaren: ett torn stängs senast efter så lång tid")
 	link := flag.String("lank", "https://thohig.github.io/ormtornet/", "tornväktaren: sidan som spelarnas länk går till")
@@ -73,9 +75,18 @@ func main() {
 			}
 			dir = tmp
 		}
+		state := *stateDir
+		if state == "" {
+			state = os.Getenv("STATE_DIRECTORY")
+		}
+		if state == "" {
+			// Bredvid uttagen, inte i deras mapp, som ska vara tom när
+			// tornväktaren har stängt.
+			state = filepath.Clean(dir) + "-tillstand"
+		}
 		args := []string{"-autostopp", autostop.String(), "-autostopp-max", abandoned.String()}
 		runVaktare(*addr, vaktareConfig{
-			Origins: strings.Split(*origins, ","), SocketDir: dir, Link: *link,
+			Origins: strings.Split(*origins, ","), SocketDir: dir, StateDir: state, Link: *link,
 			MaxTowers: *maxTowers, Lifetime: *lifetime,
 			TowerArgs: append(args, strings.Fields(*towerFlags)...),
 		})
@@ -153,8 +164,12 @@ func main() {
 	}
 	if *site != "" {
 		sv, _, err := loadDataLang(*dataPath, langSv)
+		var en *Data
 		if err == nil {
-			err = writeSite(*site, sv)
+			en, _, err = loadDataLang(*dataPath, langEn)
+		}
+		if err == nil {
+			err = writeSite(*site, sv, en)
 		}
 		if err != nil {
 			log.Fatalf("sidorna: %v", err)

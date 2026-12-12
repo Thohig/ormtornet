@@ -4,9 +4,11 @@ Byggd 2026-11-25, idé 17 i [ideer.md](ideer.md). Allt är byggt.
 
 ## Vad den gör
 
-På slutskärmen finns knappen **Se vandringen igen** bredvid Visa kartan.
-Den öppnar ett lager över hela sidan med tornet som det blev, platt och
-vridet som minikartan, så att norr pekar snett uppåt höger. Reprisen
+På slutskärmen finns knappen **Se vandringen igen** bredvid Visa kartan
+(och i ett torn i molnet **Dela reprisen**, som ger en länk till reprisen
+på sidan `repris.html`, docs/niva4.md). Se vandringen igen öppnar ett
+lager över hela sidan med tornet som det blev, platt och vridet som
+minikartan, så att norr pekar snett uppåt höger. Reprisen
 spelar sig själv, en runda ungefär var 0,65 sekund:
 
 - Allas vägar växer fram runda för runda som linjer i var och ens färg.

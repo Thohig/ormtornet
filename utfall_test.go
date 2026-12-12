@@ -32,6 +32,10 @@ func TestOutcomeNoted(t *testing.T) {
 	if p := byName[a.player.Name]; !p.Human || p.AI {
 		t.Errorf("%s: %+v", a.player.Name, p)
 	}
+	// Id:t går att dela från slutskärmen.
+	if !validReplayID(o.ID) || o.ID != g.replayID {
+		t.Errorf("id: %q (tornet har %q)", o.ID, g.replayID)
+	}
 	if again := g.TakeOutcomes(); len(again) != 0 {
 		t.Errorf("hämtades två gånger: %d", len(again))
 	}
@@ -50,6 +54,9 @@ func TestOutcomeLimits(t *testing.T) {
 	g.endGame()
 	if n := len(g.TakeOutcomes()); n != 0 {
 		t.Fatalf("utan molnet: %d", n)
+	}
+	if g.replayID != "" {
+		t.Errorf("id utan molnet: %q", g.replayID)
 	}
 	g.keepOutcomes = true
 	for range maxOutcomes + 5 {

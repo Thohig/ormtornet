@@ -766,6 +766,7 @@ function renderChron() {
   next.disabled = !!(me && me.ready);
   $("chronHost").hidden = !end || !state.vard;
   $("chronReplay").hidden = !end || !state.repris;
+  $("chronShare").hidden = !end || !state.repris || !state.repris_id;
   // Vandringens sista kort: ute, död eller kvar när solen gick ner. Det
   // vänds upp en gång, inte vid varje nytt läge.
   const last = $("chronCard");
@@ -997,6 +998,27 @@ $("chronRestBtn").addEventListener("click", () => {
 $("chronNext").addEventListener("click", () => send({ t: "ready" }));
 $("chronHost").addEventListener("click", goHost);
 $("chronReplay").addEventListener("click", () => Repris.open(state && state.repris));
+$("chronShare").addEventListener("click", () => shareReplay(state && state.repris_id));
+
+// shareReplay kopierar länken till reprisen i molnet, som sidan repris.html
+// på Pages visar (docs/niva4.md, Delade repriser). Går det inte att kopiera
+// visas länken så att den kan kopieras för hand.
+async function shareReplay(id) {
+  if (!id) return;
+  const page = new URL("repris.html", location.origin + location.pathname);
+  page.search = "";
+  const link = page.href + "#id=" + encodeURIComponent(id) + (UI.sprak === "en" ? "&sprak=en" : "");
+  const btn = $("chronShare");
+  try {
+    await navigator.clipboard.writeText(link);
+  } catch {
+    window.prompt(t("dela_repris_kopiera_sjalv"), link);
+    return;
+  }
+  btn.textContent = t("dela_repris_kopierad");
+  clearTimeout(btn._timer);
+  btn._timer = setTimeout(() => (btn.textContent = t("dela_repris")), 2500);
+}
 $("chronMap").addEventListener("click", () => {
   chronMap = true;
   showPhase();

@@ -75,6 +75,7 @@ const closedMemory = 24 * time.Hour
 type vaktareConfig struct {
 	Origins       []string      // webbplatserna som får använda tornen
 	SocketDir     string        // mappen för tornens uttag
+	StateDir      string        // mappen för utfallen och repriserna (vaktare_repris.go); tom för att inte spara
 	Link          string        // sidan spelarna öppnar, t.ex. https://thohig.github.io/ormtornet/
 	MaxTowers     int           // torn samtidigt
 	NewPerIPHour  int           // nya torn per IP-adress och timme
@@ -133,7 +134,8 @@ type vaktare struct {
 	pollNow  chan struct{}         // fråga tornen nu (vaktare_utfall.go)
 	finished int                   // vandringar som har tagit slut sedan start
 	recent   []json.RawMessage     // de senaste vandringarna, nyast sist
-	onResult func(json.RawMessage) // tar emot varje vandring; sparas i steg 4
+	onResult func(json.RawMessage) // tar emot varje vandring (vaktare_repris.go)
+	replays  *replayStore          // utfallen och repriserna, eller nil
 }
 
 func newVaktare(cfg vaktareConfig) (*vaktare, error) {
@@ -192,6 +194,11 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	if d, _, err := loadDataLang("", langSv); err == nil {
 		v.nameCount = len(d.Tornnamn)
 	}
+	if cfg.StateDir != "" {
+		if err := v.useReplayStore(cfg.StateDir); err != nil {
+			return nil, err
+		}
+	}
 	go v.tick()
 	go v.poll()
 	return v, nil
@@ -243,6 +250,8 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		v.hall(w, r)
 	case rest == "kliv-in" && r.Method == http.MethodPost:
 		v.walkIn(w, r)
+	case strings.HasPrefix(rest, "repris/") && r.Method == http.MethodGet:
+		v.replay(w, r, strings.TrimPrefix(rest, "repris/"))
 	default:
 		code, path, _ := strings.Cut(rest, "/")
 		v.forward(w, r, code, "/"+path)
@@ -270,6 +279,9 @@ func (v *vaktare) health(w http.ResponseWriter, details bool) {
 	reply := map[string]any{
 		"ok": true, "torn": n, "plats": free, "version": version, "protokoll": protocol, "versioner": versions,
 		"vandringar": v.finishedCount(), // vandringar som har tagit slut sedan start (vaktare_utfall.go)
+	}
+	if v.replays != nil {
+		reply["repriser"] = v.replays.count()
 	}
 	// Detaljerna (minne och processortid) bara till den här datorn, för
 	// verktyg/molnprov.mjs.
@@ -751,8 +763,8 @@ func runVaktare(addr string, cfg vaktareConfig) {
 			os.Exit(0)
 		}
 	}()
-	log.Printf("Tornväktaren %s lyssnar på %s%s/ (högst %d torn, uttagen i %s).",
-		version, addr, vaktarePrefix, v.cfg.MaxTowers, v.cfg.SocketDir)
+	log.Printf("Tornväktaren %s lyssnar på %s%s/ (högst %d torn, uttagen i %s, repriserna i %s).",
+		version, addr, vaktarePrefix, v.cfg.MaxTowers, v.cfg.SocketDir, v.cfg.StateDir)
 	if err := srv.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		log.Fatal(err)
 	}

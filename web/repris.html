@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t="rs_sidtitel">Ormtornet</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="ikon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="icon" href="ikon.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="stylesheet" href="style.css">
+<!-- En delad repris från tornet i molnet (docs/niva4.md, Delade repriser).
+     Bara på GitHub Pages: sidan hämtar reprisen från tornväktaren. -->
+</head>
+<body class="reprissida">
+<main id="rsBox">
+  <h1 data-t="rs_rubrik"></h1>
+  <p id="rsOm"></p>
+  <p id="rsLage" role="status" data-t="rs_hamtar"></p>
+  <ol id="rsLista" hidden></ol>
+  <div class="salenKnappar">
+    <button type="button" id="rsSe" class="main" data-t="rs_se" hidden></button>
+    <a id="rsTill" href="./" data-t="rs_till_spelet"></a>
+  </div>
+</main>
+<script src="texter/spelarsidan.js"></script>
+<script src="texter.js"></script>
+<script src="map.js"></script>
+<script src="repris.js"></script>
+<script src="repris-sida.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@ package main
 // IP-adresser, nycklar eller fri text; namnen är de som tornet gav.
 
 import (
+	"crypto/rand"
 	"math"
 	"time"
 )
@@ -29,8 +30,12 @@ type outcomePerson struct {
 	Initiated bool   `json:"invigd,omitempty"`
 }
 
-// outcome är en vandring som har tagit slut, med reprisen.
+// outcome är en vandring som har tagit slut, med reprisen. ID är reprisens
+// id, som tornväktaren sparar den under och som Dela reprisen ger en länk
+// till (vaktare_repris.go).
 type outcome struct {
+	ID         string          `json:"id"`
+	Tower      string          `json:"torn,omitempty"` // tornets namn i salen
 	Time       time.Time       `json:"tid"`
 	Seed       uint64          `json:"fro"`
 	Difficulty string          `json:"svarighet"`
@@ -64,7 +69,8 @@ func (g *Game) noteOutcome(res []resultView) {
 	for _, sp := range g.storyPeople {
 		titles[sp.Name] = sp.Title
 	}
-	o := outcome{Time: time.Now().UTC(), Seed: g.seed, Difficulty: g.cfg.Difficulty, Lang: g.base.Lang,
+	g.replayID = newReplayID()
+	o := outcome{ID: g.replayID, Tower: g.towerName(), Time: time.Now().UTC(), Seed: g.seed, Difficulty: g.cfg.Difficulty, Lang: g.base.Lang,
 		Rounds: g.round, Replay: g.replayDone}
 	for _, r := range res {
 		op := outcomePerson{Name: r.Name, Slot: r.Slot, Gold: r.Treasure, Status: r.Status,
@@ -80,6 +86,15 @@ func (g *Game) noteOutcome(res []resultView) {
 	if len(g.outcomes) > maxOutcomes {
 		g.outcomes = g.outcomes[len(g.outcomes)-maxOutcomes:]
 	}
+}
+
+// towerName är tornets namn i salen på tornets språk, eller tomt utanför
+// molnet.
+func (g *Game) towerName() string {
+	if names := g.base.Tornnamn; g.cfg.TowerName >= 0 && len(names) > 0 {
+		return names[g.cfg.TowerName%len(names)]
+	}
+	return ""
 }
 
 // TakeOutcomes ger vandringarna som har tagit slut sedan förra gången, och
@@ -105,11 +120,40 @@ func (g *Game) Status() towerStatus {
 	if at := g.startAt(); !at.IsZero() && g.phase == phaseLobby {
 		s.StartsIn = int(math.Ceil(time.Until(at).Seconds()))
 	}
-	if names := g.base.Tornnamn; g.cfg.TowerName >= 0 && len(names) > 0 {
-		s.Name = names[g.cfg.TowerName%len(names)]
-	}
+	s.Name = g.towerName()
 	if d := g.base.difficulty(g.cfg.Difficulty); d != nil {
 		s.DiffName = d.Namn
 	}
 	return s
+}
+
+// replayAlphabet och replayIDLength gör reprisens id: 12 tecken, så att
+// reprisen inte går att gissa (docs/niva4.md, Delade repriser).
+const (
+	replayAlphabet = "abcdefghijklmnopqrstuvwxyz0123456789"
+	replayIDLength = 12
+)
+
+// newReplayID ger ett slumpat id för en repris.
+func newReplayID() string {
+	b := make([]byte, replayIDLength)
+	rand.Read(b)
+	for i := range b {
+		b[i] = replayAlphabet[int(b[i])%len(replayAlphabet)]
+	}
+	return string(b)
+}
+
+// validReplayID säger om id ser ut som ett id från newReplayID.
+func validReplayID(id string) bool {
+	if len(id) != replayIDLength {
+		return false
+	}
+	for i := 0; i < len(id); i++ {
+		c := id[i]
+		if (c < 'a' || c > 'z') && (c < '0' || c > '9') {
+			return false
+		}
+	}
+	return true
 }

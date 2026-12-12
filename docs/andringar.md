@@ -32,6 +32,16 @@ Förberedelse för att tornet ska kunna köras på servern
   och kommer tillbaka, och vandringen fortsätter på den version den
   började med. Nya torn får den nya versionen.
 
+### Nivå 4, steg 4: delade repriser
+
+- I ett torn i molnet har slutskärmen **Dela reprisen** bredvid Se
+  vandringen igen. Den kopierar en länk till en ny sida, `repris.html`,
+  där vem som helst med länken kan se reprisen och placeringen i 30 dagar.
+  Ett torn på engelska ger en länk med de engelska texterna.
+- Tornväktaren sparar varje vandring i molnet: en rad i `utfall.jsonl` och
+  reprisen i `repriser/`. Repriser äldre än 30 dagar tas bort, och de
+  äldsta när alla tar mer än 200 MB.
+
 ### Salen, steg 3: fliken tas bort
 
 - På GitHub Pages ligger alla torn i molnet. Tornet i spelledarens flik,

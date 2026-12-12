@@ -106,6 +106,22 @@
         "-min 1 -turtid 15s"
       ],
       "port": 8790
+    },
+    {
+      "name": "ormtornet-vaktare-kort",
+      "runtimeExecutable": "go",
+      "runtimeArgs": [
+        "run",
+        ".",
+        "-vaktare",
+        "-addr",
+        "127.0.0.1:8790",
+        "-origins",
+        "http://localhost:8000",
+        "-torn-flaggor",
+        "-min 1 -sol 3 -turtid 4s"
+      ],
+      "port": 8790
     }
   ]
 }

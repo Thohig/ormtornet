@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -444,7 +445,8 @@ func TestVaktareHealthDetails(t *testing.T) {
 // genom uttaget. Tornet håller den tills tornväktaren frågar, så den tål
 // ett versionsbyte; vägarna under /moln/ går inte att nå utifrån.
 func TestVaktareOutcome(t *testing.T) {
-	v, srv := testVaktare(t, vaktareConfig{Poll: time.Hour, TowerArgs: []string{"-sol", "2", "-turtid", "3s", "-min", "1"}})
+	state := t.TempDir()
+	v, srv := testVaktare(t, vaktareConfig{Poll: time.Hour, StateDir: state, TowerArgs: []string{"-sol", "2", "-turtid", "3s", "-min", "1"}})
 	code, key := createTower(t, srv, hostKey(1), `{"ai":0}`)
 	for _, p := range []string{"/moln/lage", "/moln/utfall", "/x/../moln/utfall", "/moln"} {
 		if c, _ := do(t, srv, vReq{path: "/ormtornet/" + code + p, key: key}); c != 404 {
@@ -498,6 +500,21 @@ func TestVaktareOutcome(t *testing.T) {
 	}
 	if b, _ := askTower(tw, "/moln/utfall"); string(b) != "[]\n" {
 		t.Errorf("tornet har kvar: %q", b)
+	}
+	// Reprisen är sparad och går att hämta med sitt id (vaktare_repris.go).
+	if !validReplayID(o.ID) {
+		t.Fatalf("id: %q", o.ID)
+	}
+	c, m := do(t, srv, vReq{path: "/ormtornet/repris/" + o.ID})
+	if c != 200 || m["repris"] == nil || m["vandrare"] == nil || m["id"] != o.ID {
+		t.Errorf("reprisen: %d %v", c, m)
+	}
+	if c, _ := do(t, srv, vReq{path: "/ormtornet/repris/aaaaaaaaaaaa"}); c != 404 {
+		t.Errorf("okänd repris: %d", c)
+	}
+	line, err := os.ReadFile(filepath.Join(state, outcomesFile))
+	if err != nil || !strings.Contains(string(line), o.ID) || strings.Contains(string(line), `"repris"`) {
+		t.Errorf("utfall.jsonl: %v %s", err, line)
 	}
 }
 

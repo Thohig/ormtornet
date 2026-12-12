@@ -23,7 +23,10 @@ import (
 	"time"
 )
 
-func writeSite(dir string, data *Data) error {
+// writeSite skriver sidorna med texterna i data. Språken i other får
+// spelarsidans texter bredvid, som texter/spelarsidan.<språk>.js, för
+// sidan repris.html (web/repris-sida.js).
+func writeSite(dir string, data *Data, other ...*Data) error {
 	sub, err := fs.Sub(webFS, "web")
 	if err != nil {
 		return err
@@ -60,6 +63,16 @@ func writeSite(dir string, data *Data) error {
 			js += intro
 		}
 		if err := writeFile(filepath.Join(dir, "texter", page+".js"), []byte(js)); err != nil {
+			return err
+		}
+	}
+	for _, d := range other {
+		b, err := json.Marshal(map[string]any{"sprak": d.Lang, "texter": d.Spelarsidan})
+		if err != nil {
+			return err
+		}
+		js := fmt.Sprintf("window.UI = %s;\n", b)
+		if err := writeFile(filepath.Join(dir, "texter", "spelarsidan."+d.Lang+".js"), []byte(js)); err != nil {
 			return err
 		}
 	}

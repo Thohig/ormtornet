@@ -145,7 +145,9 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   slutet, `berattelse.go`, docs/berattelsen.md), epilogen och bakom
   knappen Visa din vandring sin vandring. Knappen Se vandringen igen
   visar **reprisen**: allas vägar runda för runda på tornet som det blev
-  (`replay.go`, `web/repris.js`, docs/repris.md). Hela krönikan och
+  (`replay.go`, `web/repris.js`, docs/repris.md), och i molnet **Dela
+  reprisen**, en länk till `repris.html` på Pages som tornväktaren
+  lämnar ut i 30 dagar (`vaktare_repris.go`, docs/niva4.md). Hela krönikan och
   tornets dunk togs bort från slutskärmen 2026-11-24.
   Spelledaren har där också Till värdsidan bredvid Nytt torn.
 - **tangenterna vid dörrarna**: piltangenterna som står vid dörrarna i ens

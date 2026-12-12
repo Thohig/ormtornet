@@ -166,6 +166,7 @@ func TestPageTextKeysExist(t *testing.T) {
 	for file, texts := range map[string]map[string]string{
 		"web/index.html": sv.Spelarsidan, "web/app.js": sv.Spelarsidan,
 		"web/spelledare.html": sv.Vardsidan, "web/salen.js": sv.Spelarsidan,
+		"web/repris.html": sv.Spelarsidan, "web/repris-sida.js": sv.Spelarsidan,
 	} {
 		raw, err := os.ReadFile(file)
 		if err != nil {

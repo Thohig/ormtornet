@@ -294,6 +294,34 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
 4. **Repriserna sparas och delas.** `utfall.jsonl`, `repriser/`,
    `GET /ormtornet/repris/<id>`, `repris.html` och Dela reprisen, och
    städningen efter 30 dagar och 200 MB.
+   *Byggt 2026-12-12.* `vaktare_repris.go`, `web/repris.html`,
+   `web/repris-sida.js`, `repris_id` i tillståndet. Avvikelser och fynd:
+   - Tornet ger id:t (12 tecken, a–z och 0–9) när vandringen tar slut, så
+     att Dela reprisen fungerar direkt. Tornväktaren sparar reprisen när
+     den frågar nästa gång, inom fem sekunder; ett id som inte ser rätt ut
+     byts, och en repris skrivs aldrig över.
+   - Utfallet har nu också tornets namn i salen (`torn`), som sidan
+     visar överst med datumet och rundorna.
+   - Mappen är `-tillstand`, eller `STATE_DIRECTORY` från systemd
+     (`/var/lib/ormtornet`). Utan någon av dem används mappen för
+     uttagen med `-tillstand` på slutet, bredvid den.
+   - Reprisen skickas packad med gzip (`Cache-Control: public,
+     max-age=86400, immutable`), och bara till sidan, som allt utom
+     hälsan. Hälsan visar `repriser`, antalet sparade.
+   - Repriser som står i annalerna ska få leva längre än 30 dagar; det
+     kommer med annalerna i steg 5. `utfall.jsonl` städas inte; en rad
+     är runt en kB.
+   - Bygget lägger spelarsidans texter på engelska bredvid de svenska
+     (`texter/spelarsidan.en.js`). Länken från ett engelskt torn har
+     `&sprak=en`, och sidan laddar dem. Tornets namn och titlarna står på
+     tornets språk.
+   - Utläggningsskriptets kontroll tittar inte på mappen än.
+   - Fynd i provet: en ny länk i samma flik ändrar bara delen efter #,
+     så sidan visade den förra vandringen. Nu laddar den om sig.
+   - Provat i webbläsaren mot en lokal tornväktare: en vandring på tre
+     rundor, Dela reprisen, sidan med reprisen och placeringen på
+     svenska och engelska, en okänd länk och sidan på telefonen.
+     Webbläsarprovet kördes inte.
 5. **Annalerna.** Listorna, fliken i Vandrarens bok, raden på slutskärmen
    och märket du.
 6. **Provspel.** Robotar i kliv in-torn och öppna torn samtidigt, och
