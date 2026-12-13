@@ -458,6 +458,9 @@ Skriv dit när ett steg är klart.
   och dog, AI:n och blicken, loggen och spelkortet på telefonen, och
   städningen. Steg 1–8 är byggda (2026-12-13); steg 9, grenarna på
   GitHub och licensen, väntar på ägarens beslut.
+- [docs/kort-och-loggen.md](docs/kort-och-loggen.md): förslaget att en
+  text som står på ett spelkort bara står som en kortrad i loggen, med
+  genomgången av alla dubbletter. Inget är byggt; fråga innan.
 - [docs/lobbyn.md](docs/lobbyn.md): lobbyn som en egen skärm vid tornets
   fot, med tornet i skymningen, lyktorna, tornets namn, läget, Redo,
   välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).
