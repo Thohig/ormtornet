@@ -22,7 +22,11 @@ något eller vara på samma wifi.
    startats under dagen (Tower 1 på engelska). Där kliver man in i ett torn som väntar, startar ett
    nytt eller trycker **Kliv in** för att hamna i ett torn som Kliv in har
    öppnat. (Dagens torn är parkerat, se nedan.) Knappen In English uppe
-   till höger byter till engelska.
+   till höger byter till engelska. Tornet man senast gick in i står med
+   "du vandrade här", och medan det vandrar kan man markera det och trycka
+   **Gå tillbaka** för att komma in som samma vandrare igen. Tornet känner
+   igen en på namnet, som sidan kommer ihåg i tolv timmar, och stänger tio
+   minuter efter att den sista människan har gått.
 3. Den som startar ett nytt torn går in i det och spelar. Vänner som ska
    spela tillsammans går in i samma torn från salen, där det står med sitt
    namn.

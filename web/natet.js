@@ -22,6 +22,7 @@ window.Natet = (() => {
   // Mappen sidorna ligger i.
   const base = new URL(".", script).pathname;
   const link = new URLSearchParams(location.hash.slice(1));
+  const LAST_KEY = "ormtornet-senaste"; // tornet man senast gick in i (senaste)
   const remote = !!(link.get("torn") && link.get("nyckel"));
   if (remote && window.ORMTORNET_MOLN && link.get("moln") === "1") return cloud();
 
@@ -115,10 +116,24 @@ window.Natet = (() => {
           return null;
         }
       },
-      // spela går in i ett torn som spelare, med länken.
+      // spela går in i ett torn som spelare, med länken. Tornet sparas, så
+      // att salen kan låta en gå tillbaka in i det (senaste).
       spela(t) {
+        try {
+          localStorage.setItem(LAST_KEY, JSON.stringify({ kod: t.kod, tid: Date.now() }));
+        } catch {}
         location.hash = "torn=" + encodeURIComponent(t.kod) + "&nyckel=" + encodeURIComponent(t.nyckel) + "&moln=1";
         location.reload();
+      },
+      // senaste är koden för tornet man senast gick in i, i 12 timmar som
+      // namnet (NAME_MS i app.js), eller "". Tornet känner igen ens vandrare
+      // på namnet, så man kan gå tillbaka in i det mitt i en vandring.
+      senaste() {
+        try {
+          const v = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+          if (v && typeof v.kod === "string" && Date.now() - v.tid < 12 * 60 * 60 * 1000) return v.kod;
+        } catch {}
+        return "";
       },
       // nytt öppnar ett torn på språket sprak, som den som öppnar det går in
       // i. Ett fel kastas med tornväktarens kod.

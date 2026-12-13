@@ -3,7 +3,9 @@
 // (docs/utan-spelledare.md), Kliv in och Dagens torn
 // (samma torn för alla i dag, docs/niva4.md). Alla torn står
 // här; torn som väntar (lobbyn) eller är i slutet och har lediga platser
-// går att markera, och Kliv in går in i det markerade. De som vandrar syns
+// går att markera, och Kliv in går in i det markerade. Tornet man senast
+// gick in i går att markera också när det vandrar, och då heter knappen
+// Gå tillbaka. De som vandrar syns
 // med rundan. Listan kommer från tornväktaren
 // (GET /ormtornet/torn) och frågas om var femte sekund.
 const Salen = (() => {
@@ -54,8 +56,13 @@ const Salen = (() => {
     return t("salen_slutet");
   }
 
-  // free: tornet väntar eller är i slutet och har en ledig plats.
-  const free = (tw) => !!tw && tw.oppen && tw.lediga > 0;
+  // mine: tornet man senast gick in i, där ens vandrare kan stå kvar mitt i
+  // vandringen. Tornet känner igen den på namnet (Join i game.go).
+  const mine = (tw) => !!tw && tw.kod === window.Natet.molnet.senaste();
+  const back = (tw) => mine(tw) && !tw.oppen;
+  // free: tornet väntar eller är i slutet och har en ledig plats, eller är
+  // ens eget och vandrar, så att man kan gå tillbaka in i det.
+  const free = (tw) => !!tw && ((tw.oppen && tw.lediga > 0) || back(tw));
   const chosenTower = () => towers.find((x) => x.kod === chosen && free(x));
 
   function crowdText(tw) {
@@ -110,7 +117,7 @@ const Salen = (() => {
     }
     set("lage", phaseText(tw));
     set("vem", crowdText(tw));
-    set("vad", tw.dagens ? t("salen_dagens_rad") : "");
+    set("vad", [mine(tw) ? t("salen_ditt_rad") : "", tw.dagens ? t("salen_dagens_rad") : ""].filter(Boolean).join(" · "));
     row.disabled = !free(tw);
     const on = tw.kod === chosen && free(tw);
     row.classList.toggle("vald", on);
@@ -135,6 +142,9 @@ const Salen = (() => {
     el("salenTom").hidden = towers.length > 0 || failed;
     el("salenNytt").disabled = busy || !(room > 0);
     el("salenKlivIn").disabled = busy || !chosen;
+    // Ens eget torn som vandrar: Kliv in heter Gå tillbaka.
+    const label = t(back(chosenTower()) ? "salen_tillbaka" : "intro_kliv_in");
+    if (el("salenKlivIn").textContent !== label) el("salenKlivIn").textContent = label;
     el("salenDagens").disabled = busy;
     el("salenDagens").hidden = !daily;
     el("salenDagensText").hidden = !daily;

@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-13
 
+### Gå tillbaka in i tornet
+
+- Sidan kommer ihåg tornet man senast gick in i. I salen står det med "du
+  vandrade här", och medan det vandrar går det att markera. Knappen heter
+  då Gå tillbaka, och man kommer in som samma vandrare med samma guld och
+  karta, också om ingen människa är kvar. Tornet stänger tio minuter
+  efter att den sista människan har gått.
+
 ### Tillbaka till lobbyn
 
 - Knappen En vandring till heter Tillbaka till lobbyn. Den är en röst som

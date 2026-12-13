@@ -40,7 +40,9 @@ En rad per torn:
   står med för att salen ska kännas levande, men knappen är släckt.
 - Överst: **Kliv in** (in i första tornet som väntar, eller ett nytt utan
   spelledare; sedan 2026-12-13 in i det torn man har markerat i listan,
-  och släckt tills ett torn med lediga platser är markerat) och **Starta ett nytt torn** (man blir spelledare och kommer
+  och släckt tills ett torn med lediga platser är markerat; tornet man
+  senast gick in i går att markera också när det vandrar, och då heter
+  knappen Gå tillbaka, `senaste` i `web/natet.js`) och **Starta ett nytt torn** (man blir spelledare och kommer
   till värdsidan, som idag).
 - Listan frågas om var femte sekund, som listan över öppna torn nu.
 

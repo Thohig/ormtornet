@@ -21,6 +21,8 @@
     "salen_dagens": "Today's tower",
     "salen_dagens_text": "Today's tower is the same for everyone today: the same rooms, the same traps, the same chamber. Four wanderers, Normal, and a list of its own in the annals.",
     "salen_dagens_rad": "today's tower",
+    "salen_ditt_rad": "you wandered here",
+    "salen_tillbaka": "Go back",
     "salen_tom": "No towers stand in the mist right now. Raise the first.",
     "salen_fullt": "There is no room for more towers right now. Enter one that is waiting, or try again in a while.",
     "salen_svarar_inte": "The hall cannot be reached right now. The towers may still stand; try again in a while.",
