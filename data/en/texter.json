@@ -1154,7 +1154,7 @@
     ],
     "falla_sover": ["Something in the floor clicks under your foot, but nothing happens. The trap is asleep."],
     "kalla_full": ["A cold spring trickles here. You have no lives to gain from it, so you leave it be."],
-    "kalla_dricker": ["A cold spring trickles from the wall. You drink, and the water makes you whole again: {liv} lives back. Then it runs dry."],
+    "kalla_dricker": ["A cold spring trickles from the wall. You drink, and the water closes {liv} of your wounds. Then it runs dry."],
     "kronika_handelse_tillbaka": [
       "The gate whispered of whoever had gone out with the most gold."
     ],
