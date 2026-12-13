@@ -254,7 +254,8 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
 ## Ändringar
 
 [docs/andringar.md](docs/andringar.md) säger vad som är nytt, nyast först.
-Skriv dit när ett steg är klart.
+Skriv dit när ett steg är klart. När en månad är slut flyttas den till
+`docs/andringar/<år>-<månad>.md`.
 
 ## Planerat
 

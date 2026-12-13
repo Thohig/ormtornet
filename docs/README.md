@@ -9,7 +9,8 @@ senare ändringar står i [andringar.md](andringar.md).
 
 - [att-gora.md](att-gora.md): det som ska provas och justeras, det som
   återstår av förslagen och nya idéer. Inget där är bestämt.
-- [andringar.md](andringar.md): vad som är nytt, nyast först.
+- [andringar.md](andringar.md): vad som är nytt, nyast först, med
+  november 2026 i [andringar/2026-11.md](andringar/2026-11.md).
 - [ideer.md](ideer.md): idéer för framtida utbyggnad, spånade
   2026-11-25. Inget är bestämt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
@@ -89,18 +90,18 @@ listan för provspelet med människor),
 I [historik/](historik/) ligger förslagen om det som har tagits bort
 eller ersatts. De beskriver inte spelet som det är.
 
-- [spelledaren.md](historik/spelledaren.md) och
-  [vardsida-tva-kolumner.md](historik/vardsida-tva-kolumner.md):
+- [historik/spelledaren.md](historik/spelledaren.md) och
+  [historik/vardsida-tva-kolumner.md](historik/vardsida-tva-kolumner.md):
   värdsidan, borttagen 2026-12-13.
-- [foremal-och-hemligheten.md](historik/foremal-och-hemligheten.md),
-  [namnet-som-tavling.md](historik/namnet-som-tavling.md) och
-  [nya-klasser.md](historik/nya-klasser.md): viskningen, tävlingen om
+- [historik/foremal-och-hemligheten.md](historik/foremal-och-hemligheten.md),
+  [historik/namnet-som-tavling.md](historik/namnet-som-tavling.md) och
+  [historik/nya-klasser.md](historik/nya-klasser.md): viskningen, tävlingen om
   ormens namn och tre klasser, borttagna 2026-12-13.
-- [nytt-granssnitt.md](historik/nytt-granssnitt.md),
-  [frot-och-bredden.md](historik/frot-och-bredden.md),
-  [samlat-forslag.md](historik/samlat-forslag.md),
-  [kronikans-stycken.md](historik/kronikans-stycken.md),
-  [farre-kommandon.md](historik/farre-kommandon.md),
-  [kortare-logg.md](historik/kortare-logg.md) och
-  [kort-och-loggen.md](historik/kort-och-loggen.md): gränssnittet med
+- [historik/nytt-granssnitt.md](historik/nytt-granssnitt.md),
+  [historik/frot-och-bredden.md](historik/frot-och-bredden.md),
+  [historik/samlat-forslag.md](historik/samlat-forslag.md),
+  [historik/kronikans-stycken.md](historik/kronikans-stycken.md),
+  [historik/farre-kommandon.md](historik/farre-kommandon.md),
+  [historik/kortare-logg.md](historik/kortare-logg.md) och
+  [historik/kort-och-loggen.md](historik/kort-och-loggen.md): gränssnittet med
   loggen, som togs bort 2026-12-13.
