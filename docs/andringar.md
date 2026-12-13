@@ -6,6 +6,12 @@ spelar.
 
 ## 2026-12-13
 
+### Spelkortet Tornet förändras
+
+- När nivån byts får var och en ett spelkort, Tornet förändras, med
+  raden om nivåbytet och ekot. Ekot på nivå 1 kommer som kortet Ett eko.
+- Kortet kommer genast, som ett varsel, och står kvar i Din vandring.
+
 ### Brevet blev ett eko
 
 - Brevet är borttaget, både som fynd och som händelsen Brevet under

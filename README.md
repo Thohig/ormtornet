@@ -860,6 +860,9 @@ gradvis, i fyra nivåer som följer solen:
   som gick i tornet förut: på nivå 1 med den första ledtråden och sedan
   när nivån byts (`ekon` och `eko_intro` i `avslojande.json`,
   `dealEchoes` i `reveal.go`). Ekona tog över brevens texter 2026-12-13.
+  Ekot kommer också som ett spelkort, som står i Din vandring: Ett eko
+  på nivå 1, och Tornet förändras med raden om nivåbytet när nivån byts
+  (`kort_eko` och `kort_forandras`).
 - På nivå 4 får varje spelare nya förklaringar till de fällor och varelser
   hen har mött (gallret som rasade ner var tänderna, de roterande rummen tarmarna ...).
 - När spelet är slut säger epilogen rakt ut vad tornet var, och porten

@@ -66,6 +66,32 @@ func (g *Game) sendCard(p *Player, c gameCard) {
 	g.send(p.client, cardMsg{T: "kort", Round: g.round, Kort: c})
 }
 
+// journeyCard lägger ett kort som kom mellan rundorna (sendCard) i Din
+// vandring, i den runda som just har avgjorts.
+func (g *Game) journeyCard(p *Player, c gameCard) {
+	if p == nil || p.client == nil {
+		return
+	}
+	c.Rubrik = upperFirst(c.Rubrik)
+	if n := len(p.journal); n > 0 {
+		last := &p.journal[n-1]
+		switch {
+		case last.Round == g.round:
+			// Rundan har nu något att visa och slås inte ihop med fler.
+			last.quiet = false
+			last.Cards = append(last.Cards, c)
+			return
+		case last.quiet && last.To == g.round:
+			// Rundan bryts ut ur de tysta rundorna före den.
+			last.To--
+			if last.To == last.Round {
+				last.To = 0
+			}
+		}
+	}
+	p.journal = append(p.journal, journeyRound{Round: g.round, Tower: p.takenOver, Lines: []summaryLine{}, Cards: []gameCard{c}})
+}
+
 // bigMsg är ett stort kort mitt på kartan för alla som är kvar inne, som
 // uppvaknandet: en port som stängs eller solen som går ner.
 type bigMsg struct {

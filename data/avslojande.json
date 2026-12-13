@@ -195,6 +195,12 @@
     "kort_varsel": [
       "Något väntar"
     ],
+    "kort_forandras": [
+      "Tornet förändras"
+    ],
+    "kort_eko": [
+      "Ett eko"
+    ],
     "port_darrar": [
       "Porten i {horn} darrar. Den håller på att sluta sig."
     ],

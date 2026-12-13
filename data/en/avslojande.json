@@ -183,6 +183,12 @@
     "kort_varsel": [
       "Something waits"
     ],
+    "kort_forandras": [
+      "The tower changes"
+    ],
+    "kort_eko": [
+      "An echo"
+    ],
     "port_darrar": [
       "The gate to the {horn} trembles. It is closing."
     ],

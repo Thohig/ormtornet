@@ -161,6 +161,50 @@ func TestOmenCardComesAtOnce(t *testing.T) {
 	}
 }
 
+// Ekot ger ett spelkort som kommer genast och står i Din vandring: Ett eko
+// på nivå 1 och Tornet förändras, med raden om nivåbytet, när nivån byts.
+// Datorspelarna får inget.
+func TestLevelChangeCard(t *testing.T) {
+	g, a, b := startTwo(t)
+	p := a.player
+	b.player.bot = &botBrain{}
+	messagesOf[cardMsg](a, "kort")
+	messagesOf[cardMsg](b, "kort")
+	g.round = g.data.Avslojande.LedtradVarNRunda
+	g.updateLevel()
+	got := messagesOf[cardMsg](a, "kort")
+	if len(got) != 1 || got[0].Kort.Slag != "nivabyte" || got[0].Kort.Rubrik != g.data.Text("kort_eko") || !contains(g.data.Avslojande.Ekon["1"], got[0].Kort.Text) {
+		t.Fatalf("ekot på nivå 1: %+v", got)
+	}
+	g.round++
+	g.sun = g.sunMax / 2
+	g.updateLevel()
+	got = messagesOf[cardMsg](a, "kort")
+	if len(got) != 1 || got[0].Kort.Rubrik != g.data.Text("kort_forandras") {
+		t.Fatalf("nivåbytet: %+v", got)
+	}
+	var line, echo string
+	for _, l := range g.data.Avslojande.Nivabyte["2"] {
+		if strings.HasPrefix(got[0].Kort.Text, l+" ") {
+			line = l
+		}
+	}
+	for _, e := range g.data.Avslojande.Ekon["2"] {
+		if strings.HasSuffix(got[0].Kort.Text, " "+e) {
+			echo = e
+		}
+	}
+	if line == "" || echo == "" {
+		t.Fatalf("kortets text: %q", got[0].Kort.Text)
+	}
+	if n := len(p.journal); n < 2 || p.journal[n-1].Round != g.round || p.journal[n-1].Cards[0].Slag != "nivabyte" {
+		t.Fatalf("Din vandring: %+v", p.journal)
+	}
+	if got := messagesOf[cardMsg](b, "kort"); len(got) != 0 {
+		t.Fatalf("datorspelaren fick %+v", got)
+	}
+}
+
 // Den som faller ner i källarvalven får fällans kort och källarens, och
 // den som kommer upp får ett kort om det.
 func TestCellarCards(t *testing.T) {

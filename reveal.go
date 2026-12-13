@@ -33,7 +33,7 @@ func (g *Game) updateLevel() {
 	}
 	n := g.data.Avslojande.LedtradVarNRunda
 	if g.level == 1 && g.round == n {
-		g.dealEchoes()
+		g.dealEchoes(nil)
 	}
 	switch {
 	case g.round%n == 0:
@@ -58,8 +58,7 @@ func (g *Game) updateLevel() {
 
 func (g *Game) onLevelUp() {
 	g.soundAll("niva")
-	g.dealClues(g.data.Avslojande.Nivabyte, "nivabyte", "syn")
-	g.dealEchoes()
+	g.dealEchoes(g.dealClues(g.data.Avslojande.Nivabyte, "nivabyte", "syn"))
 	g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
 	if g.level == 2 {
 		g.breathForAll()
@@ -82,16 +81,18 @@ func (g *Game) onLevelUp() {
 // dealClues ger varje spelare i tornet en text för nivån. Alla drar ur
 // samma texter, var och en ur sin egen lek, så att ingen behöver de andra
 // för att förstå. När ens lek är slut blandas den om.
-func (g *Game) dealClues(pool map[string][]string, kind, class string) {
-	g.dealCluesTo(pool, kind, class, func(*Player) bool { return true })
+func (g *Game) dealClues(pool map[string][]string, kind, class string) map[*Player]string {
+	return g.dealCluesTo(pool, kind, class, func(*Player) bool { return true })
 }
 
-// dealCluesTo delar ut ledtrådar bara till dem som want godkänner.
-func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want func(*Player) bool) {
+// dealCluesTo delar ut ledtrådar bara till dem som want godkänner, och
+// ger texten var och en fick.
+func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want func(*Player) bool) map[*Player]string {
 	list := pool[strconv.Itoa(g.level)]
 	if len(list) == 0 {
-		return
+		return nil
 	}
+	got := map[*Player]string{}
 	for _, p := range g.players {
 		// Ledtrådarna går bara till människor; datorspelare behöver dem inte.
 		if p == nil || p.Status != statusIn || p.bot != nil || !want(p) {
@@ -115,14 +116,18 @@ func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want fu
 		i := free[g.rng.IntN(len(free))]
 		g.usedClues[key(i)] = true
 		g.logTo(p, list[i], class)
+		got[p] = list[i]
 	}
+	return got
 }
 
 // dealEchoes ger varje människa i tornet nivåns eko, en röst från någon som
 // var här förut. Det kommer en gång för varje nivå: nivå 1 med den första
 // ledtråden och de andra när nivån byts. Ekona tog över brevens texter
-// 2026-12-13.
-func (g *Game) dealEchoes() {
+// 2026-12-13. Var och en får ett spelkort med ekot, som också står i Din
+// vandring: Tornet förändras med raden om nivåbytet först (changed, det
+// var och en fick), och på nivå 1, när changed är nil, Ett eko.
+func (g *Game) dealEchoes(changed map[*Player]string) {
 	a := &g.data.Avslojande
 	if len(a.Ekon[strconv.Itoa(g.level)]) == 0 {
 		return
@@ -132,7 +137,15 @@ func (g *Game) dealEchoes() {
 			g.logTo(p, a.EkoIntro, "syn")
 		}
 	}
-	g.dealClues(a.Ekon, "eko", "rost")
+	echoes := g.dealClues(a.Ekon, "eko", "rost")
+	for p, echo := range echoes {
+		c := gameCard{Slag: "nivabyte", Bild: "andas", Rubrik: g.data.Text("kort_eko"), Text: echo}
+		if line := changed[p]; line != "" {
+			c.Rubrik, c.Text = g.data.Text("kort_forandras"), line+" "+echo
+		}
+		g.sendCard(p, c)
+		g.journeyCard(p, c)
+	}
 }
 
 // explainNow ger den nya förklaringen direkt när något händer på nivå 4.
