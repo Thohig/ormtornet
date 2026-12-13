@@ -327,12 +327,13 @@ type trail struct {
 }
 
 type Player struct {
-	ID      int
-	Name    string
-	Slot    int
-	Corner  int     // porten vandraren börjar vid; lottas när vandrarna inte ser varandra
-	classID string  // vald klass, tom om ingen
-	items   []*Item // föremål i väskan
+	ID          int
+	Name        string
+	Slot        int
+	Corner      int     // porten vandraren börjar vid; lottas när vandrarna inte ser varandra
+	classID     string  // vald klass, tom om ingen
+	classRandom bool    // tornet valde klassen åt vandraren, för inträdeskortet
+	items       []*Item // föremål i väskan
 
 	lastDone     time.Time // senast människan gjorde något eller kom in (rosterna.go)
 	safeDraw     bool      // nästa näve väcker inte ormen (klockslaget i tornhandelser.go)
@@ -1668,14 +1669,6 @@ func (g *Game) startGame() {
 		}
 	}
 	g.soundAll("start")
-	for _, p := range g.players {
-		if p != nil {
-			g.logTo(p, g.classLine(p), "syn")
-			// Synligheten bara första gången i webbläsaren; den står i boken.
-			key := g.visibilityKey(p)
-			g.send(p.client, logMsg{T: "log", Text: g.data.Text(key), C: "dim", Forsta: key})
-		}
-	}
 	g.revealPorts()
 	g.drawCorners()
 	// Kammaren efter portarna, så att platsen blir ganska rättvis, och
@@ -1688,10 +1681,10 @@ func (g *Game) startGame() {
 			g.noteRoom(p) // efter klassvalet: kartritaren ser in i grannrummen
 			p.forgetRoom()
 			g.describeLater(p, &g.rooms[p.Y][p.X], p.X, p.Y)
-			g.atTheGate(p)
-			g.atGate = true // portarna man hör står i blocket (tellRoom)
+			g.atGate = true // inget kort med ljud före inträdeskortet (tellRoom)
 			g.tellRoom(p)
 			g.atGate = false
+			g.entryCard(p)
 		}
 	}
 	g.replayStart()

@@ -199,7 +199,7 @@ func (g *Game) chooseClass(p *Player, id string) bool {
 		return false
 	}
 	if g.takenClasses(p)[id] != nil {
-		g.logTo(p, g.data.Text("klass_upptagen", "klass", cl.Kort), "varn")
+		g.noticeTo(p, g.data.Text("klass_upptagen", "klass", cl.Kort), "varn")
 		return false
 	}
 	p.classID = id
@@ -282,7 +282,7 @@ func (g *Game) ensureClasses() {
 			continue
 		}
 		if p.bot == nil {
-			g.logTo(p, g.data.Text("klass_slump"), "info")
+			p.classRandom = true // står på inträdeskortet
 		}
 		g.chooseClass(p, free[g.rng.IntN(len(free))])
 	}

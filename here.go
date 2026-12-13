@@ -162,11 +162,10 @@ func (g *Game) retellRoom(p *Player) {
 	g.send(p.client, msg)
 }
 
-// atTheGate gör början av vandringen till en del av det första rumsblocket:
-// vid vilken port vandraren kliver in står först i beskrivningen, och
-// portarna där de andra går in är det man hör. Solen står i solmätaren.
-func (g *Game) atTheGate(p *Player) {
-	p.told.desc = strings.TrimSpace(g.data.Text("start_port", "horn", g.data.Horn[p.Corner]) + " " + p.told.desc)
+// atTheGate är början av vandringen för inträdeskortet: vid vilken port
+// vandraren kliver in, och att man hör de andra gå in genom sina.
+func (g *Game) atTheGate(p *Player) string {
+	text := g.data.Text("start_port", "horn", g.data.Horn[p.Corner])
 	others := 0
 	for _, o := range g.players {
 		if o != nil && o != p {
@@ -175,10 +174,44 @@ func (g *Game) atTheGate(p *Player) {
 	}
 	switch {
 	case others == 1:
-		p.heard = append(p.heard, g.data.Text("start_hor_en"))
+		text += " " + g.data.Text("start_hor_en")
 	case others > 1:
-		p.heard = append(p.heard, g.data.Text("start_hor_flera"))
+		text += " " + g.data.Text("start_hor_flera")
 	}
+	return text
+}
+
+// entryMsg är inträdeskortet, ett stort kort när vandringen börjar
+// (docs/utan-loggen.md). Forsta är synligheten, som sidan lägger till på
+// kortet bara första gången i webbläsaren; den står i boken.
+type entryMsg struct {
+	T          string   `json:"t"`
+	Kort       gameCard `json:"kort"`
+	Forsta     string   `json:"forsta,omitempty"`
+	ForstaText string   `json:"forstaText,omitempty"`
+}
+
+// entryCard visar inträdeskortet: klassen (och att tornet valde den), porten
+// vandraren kliver in genom och portarna man hör de andra gå in genom. Det
+// står först i Din vandring, under Vandringen börjar.
+func (g *Game) entryCard(p *Player) {
+	parts := []string{}
+	if p.classRandom {
+		parts = append(parts, g.data.Text("klass_slump"))
+		p.classRandom = false
+	}
+	parts = append(parts, g.classLine(p), g.atTheGate(p))
+	c := gameCard{Slag: "intrade", Bild: "fackla", Rubrik: upperFirst(g.data.Text("kort_intrade")), Stor: true}
+	c.Text = strings.TrimSpace(strings.Join(parts, " "))
+	if cl := g.data.class(p.classID); cl != nil {
+		c.Bild = cl.ID
+	}
+	if p.client == nil {
+		return
+	}
+	p.journal = append(p.journal, journeyRound{Round: 0, Lines: []summaryLine{}, Cards: []gameCard{c}})
+	key := g.visibilityKey(p)
+	g.send(p.client, entryMsg{T: "intrade", Kort: c, Forsta: key, ForstaText: g.data.Text(key)})
 }
 
 // forgetRoom gör att nästa rumsblock börjar om, som när vandraren ställs vid

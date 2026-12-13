@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-13
 
+### Utan loggen: inträdeskortet
+
+- När vandringen börjar vänds **inträdeskortet** upp stort mitt på
+  kartan, med klassens bild: klassen man fick (och att tornet valde den),
+  porten man kliver in genom och att man hör de andra gå in genom sina,
+  och första gången i webbläsaren synligheten (docs/utan-loggen.md, steg
+  3, `entryCard` i `here.go`). Det står först i Din vandring, under
+  Vandringen börjar. Porten står inte längre först i rummets
+  beskrivning.
+- Att klassen redan är tagen är ett besked.
+
 ### Utan loggen: beskeden
 
 - Det som handlar om de andra eller om tornet och inte är ett spelkort

@@ -378,9 +378,9 @@ func TestAbsentWhenClassChoosingEnds(t *testing.T) {
 	}
 }
 
-// Klassvalet ger en enda rad i loggen när vandringen börjar: ens egen klass
-// och de andras (docs/kortare-logg.md). Synligheten är märkt att visas
-// bara första gången.
+// Klassvalet står på inträdeskortet när vandringen börjar: ens egen klass
+// och de andras, med klassens bild (docs/utan-loggen.md). Synligheten
+// följer med för att visas bara första gången.
 func TestClassLineWhenWalkStarts(t *testing.T) {
 	g, a, b := classGame(t)
 	g.Ready(a)
@@ -393,20 +393,19 @@ func TestClassLineWhenWalkStarts(t *testing.T) {
 	}
 	tjuv, ort := g.data.class("tjuv"), g.data.class("ortkvinna")
 	want := g.data.Text("klass_vald", "klass", tjuv.Kort, "andra", ort.Kort)
-	var lines, once int
-	for _, m := range messagesOf[logMsg](a, "log") {
-		if strings.Contains(m.Text, tjuv.Kort) {
-			lines++
-			if m.Text != want {
-				t.Errorf("raden är %q, inte %q", m.Text, want)
-			}
-		}
-		if m.Forsta != "" {
-			once++
-		}
+	cards := messagesOf[entryMsg](a, "intrade")
+	if len(cards) != 1 {
+		t.Fatalf("%d inträdeskort, inte 1", len(cards))
 	}
-	if lines != 1 || once != 1 {
-		t.Errorf("%d rader om klassen och %d som visas en gång, inte 1 och 1", lines, once)
+	c := cards[0]
+	if !strings.HasPrefix(c.Kort.Text, want) || c.Kort.Bild != "tjuv" || !c.Kort.Stor {
+		t.Errorf("inträdeskortet är %+v, väntade att det började med %q", c.Kort, want)
+	}
+	if c.Forsta == "" || c.ForstaText == "" {
+		t.Error("synligheten följde inte med inträdeskortet")
+	}
+	if j := a.player.journal; len(j) == 0 || j[0].Round != 0 || len(j[0].Cards) != 1 {
+		t.Errorf("inträdeskortet står inte först i Din vandring: %+v", j)
 	}
 }
 

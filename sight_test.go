@@ -278,10 +278,10 @@ func TestDrawnCorners(t *testing.T) {
 				t.Fatalf("%s står inte vid sin port: %d,%d", p.Name, p.X, p.Y)
 			}
 		}
-		// Porten står först i det första rumsblocket (atTheGate).
+		// Porten står på inträdeskortet (entryCard).
 		told := false
-		for _, r := range rooms(a) {
-			told = told || strings.Contains(r.Text, g.data.Horn[pa.Corner])
+		for _, e := range messagesOf[entryMsg](a, "intrade") {
+			told = told || strings.Contains(e.Kort.Text, g.data.Horn[pa.Corner])
 		}
 		if !told {
 			t.Fatal("Alva fick inte veta sin port")

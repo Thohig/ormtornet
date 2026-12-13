@@ -31,22 +31,49 @@ func TestRoomBlockAtStart(t *testing.T) {
 	rooms(a)
 	g.Ready(a)
 	g.Ready(b)
-	got := rooms(a)
+	var got []roomMsg
+	var entry []entryMsg
+	for {
+		var b []byte
+		select {
+		case b = <-a.send:
+		default:
+		}
+		if b == nil {
+			break
+		}
+		var head struct {
+			T string `json:"t"`
+		}
+		json.Unmarshal(b, &head)
+		switch head.T {
+		case "rum":
+			var m roomMsg
+			json.Unmarshal(b, &m)
+			got = append(got, m)
+		case "intrade":
+			var m entryMsg
+			json.Unmarshal(b, &m)
+			entry = append(entry, m)
+		}
+	}
 	if len(got) != 1 || got[0].Text == "" || got[0].Kvar {
 		t.Fatalf("vid starten väntades ett rumsblock med beskrivning, fick %+v", got)
 	}
-	// Början av vandringen står i blocket: porten först och den andra
-	// vandrarens port bland det man hör. Solen står bara i solmätaren
-	// (docs/kortare-logg.md).
+	// Början av vandringen står på inträdeskortet: porten och den andra
+	// vandrarens port. Solen står bara i solmätaren (docs/utan-loggen.md).
+	if len(entry) != 1 {
+		t.Fatalf("%d inträdeskort, inte 1", len(entry))
+	}
 	port := g.data.Text("start_port", "horn", g.data.Horn[a.player.Corner])
-	if !strings.HasPrefix(got[0].Text, port+" ") {
-		t.Errorf("beskrivningen började inte med porten: %q", got[0].Text)
+	if !strings.Contains(entry[0].Kort.Text, port+" "+g.data.Text("start_hor_en")) {
+		t.Errorf("inträdeskortet sa inte porten och den andras port: %q", entry[0].Kort.Text)
+	}
+	if strings.Contains(got[0].Text, port) {
+		t.Errorf("porten stod i rummet också: %q", got[0].Text)
 	}
 	if strings.Contains(got[0].Text+got[0].Har, strconv.Itoa(g.sun)+" ") {
 		t.Errorf("solen stod i blocket: %+v", got[0])
-	}
-	if got[0].Hor != g.data.Text("start_hor_en") {
-		t.Errorf("väntade att höra den andra porten, hörde %q", got[0].Hor)
 	}
 }
 

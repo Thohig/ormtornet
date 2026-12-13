@@ -588,6 +588,14 @@ function handle(msg) {
     case "storkort":
       showRoundCard({ round: state ? state.round : 0, kort: [msg.kort] });
       break;
+    case "intrade": {
+      // Inträdeskortet: klassen, porten och de andras portar, och första
+      // gången synligheten (entryCard i here.go).
+      const k = Object.assign({}, msg.kort);
+      if (msg.forsta && !seenOnce(msg.forsta)) k.text = (k.text + " " + msg.forstaText).trim();
+      showRoundCard({ round: state ? state.round : 0, kort: [k] });
+      break;
+    }
     case "sound":
       Sound.play(msg.s);
       break;
@@ -910,7 +918,8 @@ function journeyRound(r) {
   // Tysta rundor står ihop ("Runda 10–12"), och det står när tornet
   // styrde vandraren.
   const h = document.createElement("h3");
-  h.textContent = r.till ? t("vandring_rundor", { runda: r.runda, till: r.till }) : t("vandring_runda", { runda: r.runda });
+  // Runda 0 är inträdet (entryCard i here.go).
+  h.textContent = !r.runda ? t("logg_start") : r.till ? t("vandring_rundor", { runda: r.runda, till: r.till }) : t("vandring_runda", { runda: r.runda });
   if (r.tornet) {
     const s = document.createElement("span");
     s.className = "tower";

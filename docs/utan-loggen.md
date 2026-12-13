@@ -69,7 +69,7 @@ En genomgång av alla `logTo`, `logAll`, `logOthers`, `logOutside` och
 |---|---|---|
 | Klassen man fick | `classLine`, `game.go` | Inträdeskortet |
 | Synligheten första gången | `visibilityKey`, `game.go` | Inträdeskortet, första gången |
-| Klassen är redan tagen | `klass_upptagen`, `classes.go` | Text på klasskortet i klassvalet |
+| Klassen är redan tagen | `klass_upptagen`, `classes.go` | Besked (byggt så i stället för text på klasskortet) |
 | Tornet valde klass åt en | `klass_slump`, `classes.go` | Inträdeskortet |
 | Rösterna | `rosterna.go` | Lobbyn, som redan har raderna (`lobbyLine`) |
 | Nytt torn, och varför | `nytt_torn`, `toLobby` | Lobbyn |
