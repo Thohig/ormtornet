@@ -84,7 +84,15 @@ func (g *Game) cardLine(p *Player, c gameCard) {
 
 // cardLog lägger kortet bland rundans kort och kortraden i loggen, i
 // stället för att skriva texten i loggen också (docs/kort-och-loggen.md).
+//
+// Efter rundans sammanfattning, som när nivån byts och alla hör
+// andetagen, kommer kortet genast och står i Din vandring i rundan som
+// just avgjordes (resolving).
 func (g *Game) cardLog(p *Player, c gameCard) {
+	if !g.resolving {
+		g.nowCard(p, c)
+		return
+	}
 	g.addCard(p, c)
 	g.cardLine(p, c)
 }
@@ -115,14 +123,7 @@ func (g *Game) lineCard(p *Player, slag, bild, rubrik, text, class string, svag 
 	if bild == "" {
 		bild = slag
 	}
-	c := gameCard{Slag: slag, Bild: bild, Rubrik: rubrik, Text: text, Svag: svag}
-	// Efter rundans sammanfattning, som när nivån byts, kommer kortet
-	// genast och står i Din vandring i rundan som just avgjordes.
-	if !g.resolving {
-		g.nowCard(p, c)
-		return
-	}
-	g.cardLog(p, c)
+	g.cardLog(p, gameCard{Slag: slag, Bild: bild, Rubrik: rubrik, Text: text, Svag: svag})
 }
 
 // nowCard visar ett kort genast, utanför rundan, till exempel när tornet

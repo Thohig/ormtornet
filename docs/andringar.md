@@ -12,7 +12,8 @@ spelar.
   Pilgrimens dryck och förklaringarna på nivå 4 kom bara som en kortrad
   och föll bort ur Din vandring. Ett kort som kommer efter
   sammanfattningen visas nu genast och står i Din vandring
-  (`resolving` och `lineCard`).
+  (`resolving` och `cardLog`). Det gäller också andetagen som alla hör
+  när tornet når nivå 2.
 
 ### Loggen under vandringen
 

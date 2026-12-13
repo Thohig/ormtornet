@@ -621,7 +621,6 @@ func TestLineCards(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
 	room := putInRoom(g, p, 4, 4)
-	g.resolving = true // korten samlas som när rundan avgörs
 	room.HasExit, room.Exit, room.Shut = true, North, true
 	g.move(p, North, 0)
 	cards := g.roundCardsOf(p)
@@ -636,5 +635,27 @@ func TestLineCards(t *testing.T) {
 	cards = g.roundCardsOf(p)
 	if len(cards) != 1 || cards[0].Slag != "foremal" || cards[0].Bild != "skold" || !strings.Contains(cards[0].Text, "faller i bitar") {
 		t.Fatalf("skölden: %+v", cards)
+	}
+}
+
+// Ett kort som kommer efter rundans sammanfattning, som andetagen när
+// nivån byts, visas genast och står i Din vandring (cardLog).
+func TestCardAfterSummary(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	putInRoom(g, p, 1, 1)
+	g.resolving = false
+	messagesOf[cardMsg](a, "kort")
+	g.breathForAll()
+	if got := onlySlag(messagesOf[cardMsg](a, "kort"), "andetag"); len(got) != 1 {
+		t.Fatalf("kortet kom inte genast: %+v", got)
+	}
+	if len(p.roundCards) != 0 {
+		t.Fatalf("kortet hamnade bland rundans kort: %+v", p.roundCards)
+	}
+	v := g.journeyOf(p)
+	last := v.Rounds[len(v.Rounds)-1]
+	if len(last.Cards) != 1 || last.Cards[0].Slag != "andetag" {
+		t.Fatalf("Din vandring: %+v", last)
 	}
 }

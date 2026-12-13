@@ -116,6 +116,8 @@ func TestRoomsStayConsistent(t *testing.T) {
 }
 
 // startTwo startar ett spel med två spelare och returnerar dem.
+// startTwo ger ett torn med två vandrare inne. Korten samlas som när en
+// runda avgörs (resolving), så att proven kan läsa rundans kort.
 func startTwo(t *testing.T) (*Game, *Client, *Client) {
 	t.Helper()
 	g := testGame(t)
@@ -127,6 +129,7 @@ func startTwo(t *testing.T) (*Game, *Client, *Client) {
 	if g.phase != phasePlay {
 		t.Fatal("spelet startade inte")
 	}
+	g.resolving = true
 	return g, a, b
 }
 
