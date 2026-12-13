@@ -6,6 +6,18 @@ spelar.
 
 ## 2026-12-13
 
+### Vandringspanelen, steg 1: Nu och rummet i en panel
+
+- Panelen Nu och rumskortet är en panel, där rumskortet stod: nere till
+  vänster på kartan på datorn och under kartan på telefonen. Uppifrån och
+  ned står Nu, draget och svaret på ett drag som inte blev av, striden och
+  de andra i rummet (`#me`), rummet (`#rumskort`) och läget: sömnmätaren,
+  att man sitter fast eller är i källarvalven, kammaren, kistan och Dra
+  tillbaka (`#lage`) (`renderNow` och `updatePanel` i `web/app.js`).
+  Raden Nu under kartan är borta, så kartan blir högre på datorn. På
+  telefonen lämnar kartan plats för draget och rummets första rad
+  (`measureBars`) (docs/vandringspanelen.md).
+
 ### Hela vandringen i den egna boken
 
 - Knappen Visa din vandring under epilogen är borta. Ens egen bok i

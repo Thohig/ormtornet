@@ -87,6 +87,7 @@ const Rumskort = (() => {
     const inne = state && state.phase === "spel" && me && me.status === "inne";
     const cellar = inne && state.cellar > 0;
     b.hidden = !inne || (!cellar && !desc && !har && !hor);
+    updatePanel();
     if (b.hidden) return;
     b.innerHTML = "";
     b.classList.remove("open", "lang");
@@ -178,13 +179,25 @@ wideScreen.addEventListener("change", () => {
 });
 placeSide();
 
-// measureBars mäter översta raden, raden Nu och knapparna längst ned på
-// telefonen (--topp, --nu och --nere), så att kartan fyller höjden mellan
-// dem och Nu syns ovanför knapparna, också när striden gör den högre.
+// measureBars mäter översta raden, nuet överst i vandringspanelen och
+// knapparna längst ned på telefonen (--topp, --nu och --nere), så att
+// kartan fyller höjden mellan dem och draget och striden syns ovanför
+// knapparna, också när striden gör dem högre. Rummet och läget står under
+// och nås genom att rulla.
 function measureBars() {
   const root = document.documentElement.style;
   root.setProperty("--topp", $("top").offsetHeight + "px");
-  root.setProperty("--nu", $("nowBlock").offsetHeight + "px");
+  const panel = $("panel");
+  let nu = 0;
+  if (!panel.hidden && !wideScreen.matches) {
+    const p = panel.getBoundingClientRect();
+    // Draget och striden, och rummets första rad om det finns.
+    const rk = $("rumskort");
+    let bottom = $("me").hidden ? p.top + 24 : $("me").getBoundingClientRect().bottom;
+    if (!rk.hidden) bottom = rk.getBoundingClientRect().top + 30;
+    nu = Math.min(p.height, bottom - p.top + 8);
+  }
+  root.setProperty("--nu", nu + "px");
   const pad = $("pad");
   const fixed = pad.offsetHeight > 0 && getComputedStyle(pad).position === "fixed";
   root.setProperty("--nere", (fixed ? pad.offsetHeight : 0) + "px");
@@ -193,7 +206,7 @@ if (window.ResizeObserver) {
   const bars = new ResizeObserver(measureBars);
   bars.observe($("top"));
   bars.observe($("pad"));
-  bars.observe($("nowBlock"));
+  bars.observe($("panel"));
 }
 window.addEventListener("resize", measureBars);
 measureBars();
@@ -1257,55 +1270,84 @@ function keyOf(el) {
 // …). Det står i panelen Nu tills rundan eller draget byts.
 let nowAnswer = null;
 function renderNow(me) {
-  const box = $("me");
-  box.innerHTML = "";
-  const line = (text, cls) => {
+  // Nuet i vandringspanelen (docs/vandringspanelen.md): draget, svaret på
+  // ett drag som inte blev av, striden och de andra i rummet överst (#me),
+  // rummet på rumskortet under, och läget sist (#lage).
+  const top = $("me");
+  const low = $("lage");
+  top.innerHTML = "";
+  low.innerHTML = "";
+  const line = (box, text, cls) => {
     const d = document.createElement("div");
     d.textContent = text;
     if (cls) d.className = cls;
     box.appendChild(d);
   };
   if (!me) {
-    $("nowBlock").hidden = true;
+    updatePanel();
     return;
   }
-  if (me.status === "dod" && state.phase === "spel") line(t("nu_dod"), "cond");
+  const play = state.phase === "spel";
+  // Draget först: det är det man ska göra.
+  if (play && me.status === "inne" && me.ai) {
+    line(top, t("nu_tornet_styr"), "plan");
+  } else if (play && me.status === "inne") {
+    line(top, state.action ? t("nu_drag", { drag: actionWord(state.action) }) : t("nu_valj_ditt"), "plan");
+  } else if (play && me.status === "ute") {
+    line(top, me.treasure > 0 ? t("nu_ute", { guld: me.treasure }) : t("nu_ute_tom"), "plan");
+  }
+  if (nowAnswer && play && nowAnswer.round === state.round && nowAnswer.action === (state.action || "")) {
+    line(top, nowAnswer.text, "svar " + (nowAnswer.cls || ""));
+  } else {
+    nowAnswer = null;
+  }
+  if (me.status === "dod" && play) line(top, t("nu_dod"), "cond");
   // Hur striden ser ut, i ord: hur lätt du träffar och hur lätt motståndaren
   // träffar dig (fightOutlook i monster.go).
   const outlook = (varelse) => {
-    const s = state.strid;
-    if (!s) return;
+    const st = state.strid;
+    if (!st) return;
     const delar = [];
-    if (s.du) delar.push(t("nu_du_traffar_" + s.du));
-    delar.push(t((varelse ? "nu_den_traffar_" : "nu_hen_traffar_") + s.den));
-    line(delar.join(" · "), "dimline");
+    if (st.du) delar.push(t("nu_du_traffar_" + st.du));
+    delar.push(t((varelse ? "nu_den_traffar_" : "nu_hen_traffar_") + st.den));
+    line(top, delar.join(" · "), "dimline");
   };
-  // Tillbaka till krönikans skärm: för den som har dött, och för alla i
-  // slutet när de har gått till kartan.
-  if (wantsChron()) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chronBack";
-    b.textContent = t(state.phase === "slut" ? "kronika_visa" : "vandring_visa");
-    b.addEventListener("click", showChron);
-    box.appendChild(b);
-  }
   if (me.status === "inne") {
-    if (state.sleep >= 0 && state.sleepText) box.appendChild(sleepMeter(state.sleep, state.sleepText, state.vaknaKort));
-    if (state.stuck > 0) line(state.stuck === 1 ? t("nu_fast_en") : t("nu_fast", { n: state.stuck }), "cond");
-    if (state.cellar > 0) line(state.cellar === 1 ? t("nu_kallare_en") : t("nu_kallare", { n: state.cellar }), "cond");
     const foe = (state.monsters || []).find((m) => m.x === me.x && m.y === me.y);
-    const here = (state.rooms || []).find((r) => r.x === me.x && r.y === me.y);
-    if (!foe && state.cellar === 0 && here && here.k === "kammare" && state.phase === "spel") {
-      line(t("nu_kammare", { tryck: pressWord("knapp_sok", "S") }), "dimline");
+    if (foe && state.cellar === 0) {
+      line(top, t("nu_strid", { namn: foe.name }), "foe");
+      top.appendChild(meter("foehp", t("nu_dess_liv"), foe.hp, foe.maxHp));
+      outlook(true);
+      if (!touch) line(top, t("nu_strid_tangenter"), "dimline");
     }
-    if (!foe && state.cellar === 0 && here && here.kista && state.phase === "spel") {
-      line(t("nu_kista", { tryck: pressWord("knapp_sok", "S") }), "dimline");
+    const others = foe || state.cellar > 0 ? [] : foesHere();
+    if (others.length) {
+      const names = others.map((p) => p.name).join(" " + t("nu_och") + " ");
+      const f = currentFoe();
+      if (state.pvp === "ja") {
+        line(top, t("nu_strid", { namn: f.name }), "foe");
+        outlook(false);
+        if (!touch) line(top, t("nu_strid_tangenter"), "dimline");
+      } else {
+        line(top, t("nu_har_star", { namn: names }), "dimline");
+        if (state.pvp === "fredat") line(top, t("nu_fredad"), "dimline");
+      }
+    }
+    // Läget, under rummet.
+    if (state.sleep >= 0 && state.sleepText) low.appendChild(sleepMeter(state.sleep, state.sleepText, state.vaknaKort));
+    if (state.stuck > 0) line(low, state.stuck === 1 ? t("nu_fast_en") : t("nu_fast", { n: state.stuck }), "cond");
+    if (state.cellar > 0) line(low, state.cellar === 1 ? t("nu_kallare_en") : t("nu_kallare", { n: state.cellar }), "cond");
+    const here = (state.rooms || []).find((r) => r.x === me.x && r.y === me.y);
+    if (!foe && state.cellar === 0 && here && here.k === "kammare" && play) {
+      line(low, t("nu_kammare", { tryck: pressWord("knapp_sok", "S") }), "dimline");
+    }
+    if (!foe && state.cellar === 0 && here && here.kista && play) {
+      line(low, t("nu_kista", { tryck: pressWord("knapp_sok", "S") }), "dimline");
     }
     // Tornet drar tillbaka: den som ligger sist kan dra in den som gick ut
     // med mest (vandrarhandelser.go).
-    if (state.dra && state.phase === "spel") {
-      line(t("nu_dra", { namn: state.dra }), "cond");
+    if (state.dra && play) {
+      line(low, t("nu_dra", { namn: state.dra }), "cond");
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chronBack drabtn";
@@ -1317,42 +1359,31 @@ function renderNow(me) {
         b.appendChild(k);
       }
       b.addEventListener("click", () => send({ t: "act", a: "dra" }));
-      box.appendChild(b);
-    }
-    if (foe && state.cellar === 0) {
-      line(t("nu_strid", { namn: foe.name }), "foe");
-      box.appendChild(meter("foehp", t("nu_dess_liv"), foe.hp, foe.maxHp));
-      outlook(true);
-      if (!touch) line(t("nu_strid_tangenter"), "dimline");
-    }
-    const others = foe || state.cellar > 0 ? [] : foesHere();
-    if (others.length) {
-      const names = others.map((p) => p.name).join(" " + t("nu_och") + " ");
-      const f = currentFoe();
-      if (state.pvp === "ja") {
-        line(t("nu_strid", { namn: f.name }), "foe");
-        outlook(false);
-        if (!touch) line(t("nu_strid_tangenter"), "dimline");
-      } else {
-        line(t("nu_har_star", { namn: names }), "dimline");
-        if (state.pvp === "fredat") line(t("nu_fredad"), "dimline");
-      }
+      low.appendChild(b);
     }
   }
-  if (nowAnswer && state.phase === "spel" && nowAnswer.round === state.round && nowAnswer.action === (state.action || "")) {
-    line(nowAnswer.text, "svar " + (nowAnswer.cls || ""));
-  } else {
-    nowAnswer = null;
+  // Tillbaka till krönikans skärm: för den som har dött, och för alla i
+  // slutet när de har gått till kartan.
+  if (wantsChron()) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chronBack";
+    b.textContent = t(state.phase === "slut" ? "kronika_visa" : "vandring_visa");
+    b.addEventListener("click", showChron);
+    low.appendChild(b);
   }
-  if (state.phase === "spel" && me.status === "inne" && me.ai) {
-    line(t("nu_tornet_styr"), "plan");
-  } else if (state.phase === "spel" && me.status === "inne") {
-    line(state.action ? t("nu_drag", { drag: actionWord(state.action) }) : t("nu_valj_ditt"), "plan");
-  } else if (state.phase === "spel" && me.status === "ute") {
-    line(me.treasure > 0 ? t("nu_ute", { guld: me.treasure }) : t("nu_ute_tom"), "plan");
-  }
-  // Panelen Nu syns bara när den har något att säga.
-  $("nowBlock").hidden = box.childElementCount === 0;
+  updatePanel();
+}
+
+// updatePanel visar vandringspanelen när någon av dess delar har något
+// att säga: nuet, rumskortet eller läget.
+function updatePanel() {
+  const panel = $("panel");
+  const empty = !$("me").childElementCount && !$("lage").childElementCount && $("rumskort").hidden;
+  panel.hidden = empty;
+  $("me").hidden = !$("me").childElementCount;
+  $("lage").hidden = !$("lage").childElementCount;
+  measureBars();
 }
 
 // Spelkortet (docs/spelkort.md): rundans viktigaste kort vänds upp till
