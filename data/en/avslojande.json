@@ -143,6 +143,26 @@
       "benvaktare": "The creatures of white bones were built from its own ribs.",
       "ormen": "The serpent that slept in the chamber was a fold of the stomach. When it woke, it was the stomach that clenched."
     },
+    "eko_intro": "An echo reaches you from the walls, the voice of someone who walked here before you:",
+    "ekon": {
+      "1": [
+        "\"Day two. The walls are warm, though it is raining outside. Bertil says it is the sun that has lain on them. I do not believe him.\"",
+        "\"If you hear this: do not go towards the middle until you have heard the breathing. Listen first. There is a sound beneath everything else.\""
+      ],
+      "2": [
+        "\"The floor moves when I lie still. Up and down, slowly, as when you sleep beside someone.\"",
+        "\"I have counted. The sound comes every eighth breath, my breaths. It is not the wind.\""
+      ],
+      "3": [
+        "\"The vaults are too many and too alike. I have seen such before, in a whale that drifted ashore when I was small.\"",
+        "\"The stair has vertebrae. I have felt them. Do not go down it in the dark.\""
+      ],
+      "4": [
+        "\"The gate is not a gate. Get out before it closes. I have no time to say more.\"",
+        "\"I know now where we are. I know why it is warm. If you can hear this, it is already too late to be afraid. Run.\""
+      ]
+    },
+
     "forklaring_rubrik": "You remember what you have lived through, and now you understand it:",
 
     "epilog": [

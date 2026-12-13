@@ -162,8 +162,8 @@ func TestOmenCardComesAtOnce(t *testing.T) {
 }
 
 // Den som faller ner i källarvalven får fällans kort och källarens, och
-// den som kommer upp får ett kort om det. Ett brev ger ett kort med texten.
-func TestCellarAndLetterCards(t *testing.T) {
+// den som kommer upp får ett kort om det.
+func TestCellarCards(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
 	putInRoom(g, p, 4, 4)
@@ -178,12 +178,6 @@ func TestCellarAndLetterCards(t *testing.T) {
 	cards = g.roundCardsOf(p)
 	if len(cards) == 0 || cards[0].Slag != "kallare" || cards[0].Text == "" {
 		t.Fatalf("upp ur källaren: %+v", cards)
-	}
-	p.roundCards = nil
-	g.readLetter(p)
-	cards = g.roundCardsOf(p)
-	if len(cards) != 1 || cards[0].Slag != "brev" || cards[0].Text == "" {
-		t.Fatalf("brevet: %+v", cards)
 	}
 }
 

@@ -584,6 +584,40 @@ func TestRevealLevels(t *testing.T) {
 	}
 }
 
+// Ekot, rösten från någon som var här förut, kommer en gång för varje
+// nivå: nivå 1 med den första ledtråden och de andra när nivån byts.
+func TestEchoes(t *testing.T) {
+	g, a, _ := startTwo(t)
+	echo := func(lvl string) bool {
+		la := logs(a)
+		if !contains(la, g.data.Avslojande.EkoIntro) {
+			return false
+		}
+		for _, e := range g.data.Avslojande.Ekon[lvl] {
+			if contains(la, e) {
+				return true
+			}
+		}
+		return false
+	}
+	logs(a)
+	g.round = g.data.Avslojande.LedtradVarNRunda
+	g.updateLevel()
+	if g.level != 1 || !echo("1") {
+		t.Fatal("inget eko på nivå 1")
+	}
+	g.round++
+	g.updateLevel()
+	if echo("1") {
+		t.Fatal("ekot på nivå 1 kom två gånger")
+	}
+	g.sun = g.sunMax / 2
+	g.updateLevel()
+	if g.level != 2 || !echo("2") {
+		t.Fatalf("inget eko på nivå %d", g.level)
+	}
+}
+
 func TestRevealCluesAndExplanations(t *testing.T) {
 	g, a, b := startTwo(t)
 	a.player.Seen["fallgaller"] = true

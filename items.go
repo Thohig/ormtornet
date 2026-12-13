@@ -25,7 +25,6 @@ type ItemType struct {
 	Forbannad    bool     `json:"forbannad"` // ser värdefullt ut, men har en baksida
 	Varde        int      `json:"varde"`     // guld det är värt när man kommer ut
 	Forbannelse  []string `json:"forbannelse"`
-	Brev         bool     `json:"brev"`    // läses direkt och bärs inte
 	Kraft        int      `json:"kraft"`   // läggs till vandrarens Kraft så länge hen bär föremålet
 	Forsvar      int      `json:"forsvar"` // läggs till vandrarens Försvar
 	// Kombinationer (docs/kombinationer.md): ett föremål med av blir till
@@ -57,9 +56,8 @@ type ItemData struct {
 	MaxBara int `json:"max_bara"`
 	// DelVikt gånger vikten får den andra delen av en kombination när
 	// den som söker redan bär den ena (docs/kombinationer.md).
-	DelVikt int                 `json:"del_vikt"`
-	Lista   []ItemType          `json:"lista"`
-	Brev    map[string][]string `json:"brev"` // brev från tidigare vandrare, efter avslöjandets nivå
+	DelVikt int        `json:"del_vikt"`
+	Lista   []ItemType `json:"lista"`
 }
 
 // Item är ett föremål i en väska. uses är hur många gånger det verkar till,
@@ -144,10 +142,6 @@ func (g *Game) give(p *Player, id string) bool {
 	if t == nil {
 		return false
 	}
-	if t.Brev {
-		g.readLetter(p)
-		return true
-	}
 	if len(p.items) >= g.data.maxItems() && g.data.comboWith(id, p) == nil {
 		return false
 	}
@@ -193,10 +187,6 @@ func (g *Game) findItem(p *Player) {
 		// Pilgrimen känner att något är fel och låter det ligga.
 		room.items = append(room.items, id)
 		g.logTo(p, g.data.Text("pilgrim_forbannad", "foremal", t.found()), "info")
-		return
-	}
-	if t.Brev {
-		g.give(p, id)
 		return
 	}
 	if g.give(p, id) {
@@ -643,62 +633,6 @@ func (g *Game) flute(p *Player, i int) int {
 		return i
 	}
 	return g.rng.IntN(len(g.deck))
-}
-
-// readLetter: ett brev från en tidigare vandrare läses direkt. Texten följer
-// avslöjandets nivå och säger aldrig hemligheten rakt ut.
-func (g *Game) readLetter(p *Player) {
-	for l := g.level; l >= 1; l-- {
-		if list := g.data.Foremal.Brev[strconv.Itoa(l)]; len(list) > 0 {
-			g.logTo(p, g.data.Text("brev_hittar"), "syn")
-			text := pick(list)
-			g.logTo(p, text, "rost")
-			if tip := g.letterTip(p); tip != "" {
-				g.logTo(p, tip, "info")
-				text += " " + tip
-				// AI-spelaren följer brevet mot kammaren som ormens andetag.
-				if monster, x, y := g.letterTarget(p); !monster {
-					p.heardSerpent(x, y)
-				}
-			}
-			if t := g.data.itemType("brev"); t != nil {
-				g.addCard(p, gameCard{Slag: "brev", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Namn, Text: text})
-			}
-			p.stats.items++
-			return
-		}
-	}
-}
-
-// letterTip är det brevet pekar mot i just det här tornet: närmaste
-// varelse, och annars kammaren.
-func (g *Game) letterTip(p *Player) string {
-	monster, x, y := g.letterTarget(p)
-	switch {
-	case monster:
-		return g.data.Text("brev_tips_varelse", "horn", g.hornToward(p.X, p.Y, x, y))
-	case x == p.X && y == p.Y:
-		return ""
-	}
-	return g.data.Text("brev_tips_kammare", "horn", g.hornToward(p.X, p.Y, x, y))
-}
-
-// letterTarget är rummet brevet pekar mot: närmaste varelse (monster är
-// sant), och annars kammaren.
-func (g *Game) letterTarget(p *Player) (monster bool, x, y int) {
-	var near *Monster
-	best := 0
-	for _, m := range g.monsters {
-		d := abs(m.X-p.X) + abs(m.Y-p.Y)
-		if d > 0 && (near == nil || d < best) {
-			near, best = m, d
-		}
-	}
-	if near != nil {
-		return true, near.X, near.Y
-	}
-	x, y = g.chamber()
-	return false, x, y
 }
 
 // itemCard lägger föremålets spelkort: namnet och vad det gör, som inte

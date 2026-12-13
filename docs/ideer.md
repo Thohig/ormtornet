@@ -47,8 +47,8 @@ docs/utan-hemligheten.md), så idé 11, 19 och 20 är inaktuella.
     regler för näven: en som vaknar av ljud, en som vaknar av ljus, en som
     räknar guldet.
 11. ~~**Ormens gåta.**~~ Inaktuell: de invigda togs bort 2026-12-13.
-12. **Spår av tidigare vandringar.** Breven skrivs av förra kvällens
-    vandrare, med deras namn och vad de gjorde, så att tornet minns
+12. **Spår av tidigare vandringar.** Ekona (breven till 2026-12-13)
+    kommer från förra kvällens vandrare, med deras namn och vad de gjorde, så att tornet minns
     mellan vandringarna.
 
 ## Klasser och föremål

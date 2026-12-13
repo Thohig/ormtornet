@@ -154,6 +154,27 @@
       "benvaktare": "Väsendena av vita ben var byggda av dess egna revben.",
       "ormen": "Ormen som sov i kammaren var magens veck. När den vaknade var det magen som drog ihop sig."
     },
+    "_om_ekon": "Ekona: en röst från någon som var här förut, en gång för varje nivå. Nivå 1 hörs vid första ledtråden, de andra när nivån byts. eko_intro står före. De får aldrig säga hemligheten rakt ut.",
+    "eko_intro": "Ett eko når dig ur väggarna, en röst från någon som gick här före dig:",
+    "ekon": {
+      "1": [
+        "\"Dag två. Väggarna är varma, fast det regnar ute. Bertil säger att det är solen som har legat på dem. Jag tror honom inte.\"",
+        "\"Om du hör det här: gå inte mot mitten innan du har hört andetagen. Lyssna först. Det finns ett ljud under allt annat.\""
+      ],
+      "2": [
+        "\"Golvet rör sig när jag ligger still. Upp och ner, sakta, som när man sover bredvid någon.\"",
+        "\"Jag har räknat. Ljudet kommer var åttonde andetag, mina andetag. Det är inte vinden.\""
+      ],
+      "3": [
+        "\"Valven är för många och för lika. Jag har sett sådana förut, i en val som drev i land när jag var liten.\"",
+        "\"Trappan har kotor. Jag har känt på dem. Gå inte nerför den i mörker.\""
+      ],
+      "4": [
+        "\"Porten är inte en port. Kom ut innan den stänger. Jag hinner inte säga mer.\"",
+        "\"Jag vet nu var vi är. Jag vet varför det är varmt. Om du hör det här är det redan för sent att vara rädd. Spring.\""
+      ]
+    },
+
     "forklaring_rubrik": "Du minns det du har varit med om, och nu förstår du det:",
 
     "epilog": [

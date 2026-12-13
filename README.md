@@ -569,8 +569,7 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
   sin baksida vänds kortet en gång till och blir mörkt.
 - **Drycker** och **guld** du hittar när du söker, och drycken du
   dricker, ger var sitt kort. Siffrorna står på kortets rader.
-- **Källarvalven** ger ett kort när du faller ner och när du kommer upp,
-  och ett **brev** ett kort med brevets text.
+- **Källarvalven** ger ett kort när du faller ner och när du kommer upp.
 - **Varslen** kommer mellan
   rundorna och visas genast som ett eget kort (meddelandet `kort`). Står
   ett spelkort redan uppe läggs det nya i raden på datorn; annars
@@ -600,8 +599,7 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
 Från runda 4 kan något hända i tornet i slutet av en runda: guld rasar
 ur en spricka, ljus faller genom gluggarna så att mörkret inte biter, ett
 tak rasar, den döde vandrar eller en klocka slår. Klockan kan också
-stanna, en tung pung klirra, en glömd packning falla ur taket, ett brev
-glida in under en dörr, ett yngel krypa ut ur väggen eller ormen drömma.
+stanna, en tung pung klirra, en glömd packning falla ur taket, ett yngel krypa ut ur väggen eller ormen drömma.
 En kall källa kan porla fram nära den som har minst liv, fällorna kan
 somna en stund eller visa sina tecken bakom dörrarna, golvet bli varmt åt
 kammarens håll, en ny gång öppna sig mot kammaren eller en varelse dra
@@ -825,11 +823,6 @@ vandringen i delarna verkar vidare, med sina förbannelser
 | Benluren + den sövande flöjten | Ormens pipa | hör som benluren och drar om två gånger; sedan är det benluren igen |
 | Den svarta pärlan + kronan av rost | Kronan med pärlan | värd 100 i stället för 70, med båda förbannelserna |
 
-Ibland hittar man ett brev från någon som var i tornet förut. Det läses
-direkt och följer avslöjandets nivå. I marginalen pekar det mot något i
-just det här tornet: närmaste varelse och annars kammaren (`brev_tips_*` i `foremal.json`). Breven står under `brev` i
-`foremal.json`.
-
 Namn, texter, hur ofta de dyker upp och hur länge de håller står i
 `data/foremal.json`, och hur ofta man hittar ett när man söker under
 `sok` → `vikter` → `foremal` i `fallor.json`.
@@ -863,6 +856,10 @@ gradvis, i fyra nivåer som följer solen:
 - Var fjärde runda, och vid varje nytt steg, får varje spelare en
   ledtråd. Alla drar ur samma texter, var och en ur sin egen lek, så att
   var och en kan förstå hela bilden själv.
+- En gång på varje nivå hör varje spelare ett **eko**, en röst från någon
+  som gick i tornet förut: på nivå 1 med den första ledtråden och sedan
+  när nivån byts (`ekon` och `eko_intro` i `avslojande.json`,
+  `dealEchoes` i `reveal.go`). Ekona tog över brevens texter 2026-12-13.
 - På nivå 4 får varje spelare nya förklaringar till de fällor och varelser
   hen har mött (gallret som rasade ner var tänderna, de roterande rummen tarmarna ...).
 - När spelet är slut säger epilogen rakt ut vad tornet var, och porten
@@ -1002,7 +999,7 @@ Föremålen och klasserna visas med sina beskrivningar och behöver inget
 - `svarighet.json` förvalen för svårighet (se nedan)
 - `klasser.json` klasserna: namn, styrka (på klasskortet), svaghet, liv, drycker, siffror och texter, och figurens färg och storlek på kartan snett ovanifrån
 - `foremal.json` föremålen: tecken i väskan, namn, beskrivning, hur ofta, hur länge och texter
-- `avslojande.json` nivågränser, ledtrådar, texter vid nivåbyte, nya
+- `avslojande.json` nivågränser, ledtrådar, texter vid nivåbyte, ekona, nya
   förklaringar till fällorna, epilogen, varslen och hur tornet förändras. Rumsbeskrivningarna för varje
   nivå (`"1"` till `"4"`) ligger i `texter.json`.
 - `spelarsidan.json` spelarsidans egna texter: introt, klassvalet, styrningen, panelerna och knapparna, och Vandrarens bok (`bok_*`, med Grundernas avsnitt i ordningen under `bok_grunder`)

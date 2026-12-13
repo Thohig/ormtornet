@@ -6,6 +6,18 @@ spelar.
 
 ## 2026-12-13
 
+### Brevet blev ett eko
+
+- Brevet är borttaget, både som fynd och som händelsen Brevet under
+  dörren. Tornet har nu tjugotre händelser.
+- Brevens texter blev **ekon**: en gång på varje nivå hör var och en en
+  röst från någon som gick i tornet förut, på nivå 1 med den första
+  ledtråden och sedan när nivån byts. Ekot står i loggen, efter raden om
+  nivåbytet.
+- Pilen mot varelser behövs inte längre, eftersom varslen redan pekar ut
+  dem. Pilen mot kammaren försvann, och AI-spelarna har inte längre den
+  signalen att gå efter.
+
 ### Kliv in går in i det markerade tornet
 
 - Ett klick på ett torn i salen markerar det i stället för att gå in.

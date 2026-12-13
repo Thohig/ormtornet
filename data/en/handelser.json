@@ -79,20 +79,12 @@
       {
         "id": "packning",
         "rubrik": "The forgotten pack",
-        "bok": "An item or a letter ends up in a room no one has been in yet.",
+        "bok": "An item ends up in a room no one has been in yet.",
         "text": [
           "To the {horn} something heavy falls from a hole in the ceiling and lands with a thud."
         ],
         "har": [
           "A pack falls from the ceiling at your feet. Someone who walked here before you never came back for it."
-        ]
-      },
-      {
-        "id": "brev",
-        "rubrik": "The letter under the door",
-        "bok": "A wanderer gets a letter under the door. Only they notice it.",
-        "har": [
-          "A sheet of paper slides in under the door, as if someone on the other side pushed it through."
         ]
       },
       {

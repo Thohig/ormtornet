@@ -32,6 +32,9 @@ func (g *Game) updateLevel() {
 		return
 	}
 	n := g.data.Avslojande.LedtradVarNRunda
+	if g.level == 1 && g.round == n {
+		g.dealEchoes()
+	}
 	switch {
 	case g.round%n == 0:
 		// Från nivå 2 är varannan ledtråd ett varsel om ett rum i närheten.
@@ -56,6 +59,7 @@ func (g *Game) updateLevel() {
 func (g *Game) onLevelUp() {
 	g.soundAll("niva")
 	g.dealClues(g.data.Avslojande.Nivabyte, "nivabyte", "syn")
+	g.dealEchoes()
 	g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
 	if g.level == 2 {
 		g.breathForAll()
@@ -112,6 +116,23 @@ func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want fu
 		g.usedClues[key(i)] = true
 		g.logTo(p, list[i], class)
 	}
+}
+
+// dealEchoes ger varje människa i tornet nivåns eko, en röst från någon som
+// var här förut. Det kommer en gång för varje nivå: nivå 1 med den första
+// ledtråden och de andra när nivån byts. Ekona tog över brevens texter
+// 2026-12-13.
+func (g *Game) dealEchoes() {
+	a := &g.data.Avslojande
+	if len(a.Ekon[strconv.Itoa(g.level)]) == 0 {
+		return
+	}
+	for _, p := range g.players {
+		if p != nil && p.Status == statusIn && p.bot == nil {
+			g.logTo(p, a.EkoIntro, "syn")
+		}
+	}
+	g.dealClues(a.Ekon, "eko", "rost")
 }
 
 // explainNow ger den nya förklaringen direkt när något händer på nivå 4.

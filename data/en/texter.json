@@ -476,9 +476,6 @@
     "ber_handelse_packning": [
       "{nar}, a forgotten pack fell from the ceiling."
     ],
-    "ber_handelse_brev": [
-      "{nar}, a letter slid in under a door."
-    ],
     "ber_handelse_yngel": [
       "{nar}, something small and writhing crawled out of a wall."
     ],
@@ -1041,9 +1038,6 @@
     ],
     "kronika_handelse_packning": [
       "A forgotten pack fell from the ceiling in a room."
-    ],
-    "kronika_handelse_brev": [
-      "A letter slid in under a door."
     ],
     "kronika_handelse_yngel": [
       "Something small and writhing crawled out of a wall."

@@ -391,16 +391,6 @@ ${[[70, 56, 0], [78, 44, 1], [74, 74, 0], [84, 66, 1], [64, 40, 0]].map(([x, y, 
 <circle cx="50" cy="44" r="4" fill="${GULD}"/><path d="M50 34v4M43 37l3 3M57 37l-3 3" stroke="${GULD}" stroke-width="1.2" stroke-linecap="round"/>
 ${[[30, 14], [46, 20], [62, 12], [70, 24], [38, 26]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="${STEN}"/>`).join("")}`;
 
-  // Brevet under dörren: en dörr och ett vikt brev som sticker in under
-  // dörrkanten.
-  BILDER.brev_dorr = () => `${vagg()}
-<path d="M28 14h44v66H28z" fill="#6b4a24" stroke="${BLAECK}" stroke-width="1.6"/>
-<path d="M38 14v66M50 14v66M62 14v66" stroke="${BLAECK}" stroke-width="0.8" opacity="0.5"/>
-<circle cx="64" cy="48" r="2.4" fill="${JARN}"/>
-<path d="M14 80h72" stroke="${BLAECK}" stroke-width="2"/>
-<path d="M36 80l4 12h34l-6 -12z" fill="#f3ead6" stroke="${BLAECK}" stroke-width="1"/>
-<path d="M44 86h20M46 89h14" stroke="${BRUN}" stroke-width="0.8"/>`;
-
   // Yngel ur väggen: en spricka i muren och små slingrande ormar som
   // kryper ut ur den.
   BILDER.yngel_vagg = () => `${vagg()}
@@ -691,13 +681,6 @@ ${[0, 1, 2].map((i) => `<path d="M${f(25 - i * 3.4)} ${f(77 + i * 3.4)}l4 4" str
 <rect x="30" y="24" width="40" height="8" rx="2" fill="${BRUN}"/>
 <path d="M40 74q4 -12 10 -8t10 -10q4 -6 -2 -10" fill="none" stroke="#e8ffa0" stroke-width="6" stroke-linecap="round"/>
 <path d="M40 74q4 -12 10 -8t10 -10q4 -6 -2 -10" fill="none" stroke="#fffde0" stroke-width="2.4" stroke-linecap="round"/>`;
-
-  // Ett brev från en tidigare vandrare, med ett sigill.
-  BILDER.brev = () => `${ljus}
-<path d="M20 32h60v42H20z" fill="#efe6d0" stroke="${BRUN}" stroke-width="1.4"/>
-<path d="M20 32l30 24 30 -24" fill="none" stroke="${BRUN}" stroke-width="1.4"/>
-<path d="M20 74l22 -20M80 74l-22 -20" stroke="${STEN}" stroke-width="1"/>
-<circle cx="50" cy="56" r="6" fill="${ROD}"/><circle cx="50" cy="56" r="3" fill="none" stroke="#c0503a" stroke-width="1"/>`;
 
   // En liten flaska med en röd dryck.
   BILDER.dryck = () => `${ljus}

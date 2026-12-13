@@ -191,7 +191,7 @@ func (d *Data) validate() []string {
 	for _, it := range d.Foremal.Lista {
 		cardImageOK("foremal.json", "föremålet "+it.ID, cardImage(it.Bild, it.ID))
 		ids = append(ids, it.ID)
-		if it.Tecken == "" && !it.Brev {
+		if it.Tecken == "" {
 			bad("foremal.json", "föremålet %q saknar tecken (det står framför namnet i väskan)", it.ID)
 		}
 	}
@@ -334,7 +334,7 @@ func validateCombos(d *Data, bad func(file, format string, args ...any)) {
 			continue
 		}
 		for _, part := range it.Av {
-			if t := d.itemType(part); t == nil || t.Brev || len(t.Av) > 0 {
+			if t := d.itemType(part); t == nil || len(t.Av) > 0 {
 				bad("foremal.json", "föremålet %q fogas av %q, som inte är ett föremål man bär", it.ID, part)
 			}
 		}

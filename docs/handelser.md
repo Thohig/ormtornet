@@ -5,7 +5,11 @@ byggt.
 
 ## Breven
 
-Ett brev har en rad i marginalen som pekar mot något i just det här
+Brevet togs bort 2026-12-13. Dess texter blev ekon som hörs en gång på
+varje nivå (`ekon` i `avslojande.json`, `dealEchoes` i `reveal.go`), och
+händelsen Brevet under dörren försvann med det. Det som stod här förut:
+
+Ett brev hade en rad i marginalen som pekar mot något i just det här
 tornet (`letterTip` i `items.go`, `brev_tips_*` i `foremal.json`):
 åt vilket håll ristningen finns om vandraren inte har läst den, annars
 närmaste varelse, och annars kammaren. Brevet om att inte gå till mitten
@@ -41,8 +45,7 @@ den som står där får en egen text. Varje händelse står i krönikan
 | Klockslaget | `klockslag` | solen sjunker en handsbredd, och den som står i kammaren får en säker näve |
 | Klockan stannar | `klocka_stilla` | solen sjunker inte den rundan; aldrig när solen är full |
 | Det klirrar | `klirrar` | alla hör åt vilket håll den som bär mest står, men inte vem; den rike och de bredvid får egna texter |
-| Den glömda packningen | `packning` | ett föremål som inte är förbannat eller ett brev hamnar i ett rum ingen har varit i |
-| Brevet under dörren | `brev_dorr` | en vandrare som inte står i mörkret eller valven får ett brev; bara hen märker det |
+| Den glömda packningen | `packning` | ett föremål som inte är förbannat hamnar i ett rum ingen har varit i |
 | Yngel ur väggen | `yngel_vagg` | ett yngel kryper fram hos den som står ensam längst från portarna; bara hen märker det |
 | Ormen drömmer | `drom` | två kort läggs i ormens lek, sovkort eller vakna-kort; alla märker att ormen rör sig, och den i kammaren vet åt vilket håll |
 | Källan | `kalla` | en kall källa porlar fram högst två dörrar från den som har minst liv kvar; bara hen hör åt vilket håll, och den som går in först med liv att vinna får tillbaka två liv |

@@ -46,7 +46,7 @@ webbläsarprovet:
   Försöker man bli av med ormens blick genom att söka upp någon? Jagar
   någon den som har ett pris på sig? Hittar två vandrare samtidigt till
   kistan med två lås? Är golvet som vrider sig för slumpartat? Kommer
-  händelserna för sällan nu när de är tjugofyra på samma chans?
+  händelserna för sällan nu när de är tjugotre på samma chans?
 - Tornet drar tillbaka efter provspelet 2026-11-25
   ([provspel-2026-11-25-3.md](provspel-2026-11-25-3.md)): är tre rum in
   lagom (`rum_in`), och räcker en fjärdedel av guldet som följer med in
@@ -62,8 +62,8 @@ webbläsarprovet:
   i dem än förut?
 - Ormen som flyttar sig när den vaknar: märker man att den har flyttat,
   och går någon till den gamla kammaren för guldet?
-- Breven: läser man raden i marginalen, och går man åt det håll den
-  pekar?
+- Ekona (som ersatte breven 2026-12-13): märker man dem vid nivåbytet,
+  eller försvinner de bland raderna i loggen?
 - Ormens fria plats ([ormens-plats.md](ormens-plats.md)): hittar man
   kammaren med andetagen och sluttningen, eller går alla fortfarande mot
   mitten? Går någon mot det håll där någon tog en näve, för att slåss om

@@ -61,7 +61,7 @@ korten två i bredd.
 |---|---|
 | Grunder | målet, rundan, solen och portarna, rummen, striden, de andra vandrarna, skatten och ormen, ormens namn, föremålen, varslen, tornet förändras, slutet |
 | Klasser | alla klasskort med framsidan upp |
-| Föremål | de föremål som går att hitta, och brevet |
+| Föremål | de föremål som går att hitta |
 | Kombinationer | de hopfogade föremålen och vad de är fogade av |
 | Varelser | den korta beskrivningen, texten när den dyker upp och hur den är i ord |
 | Fällor | den korta beskrivningen, vad den gör och spåret efteråt |

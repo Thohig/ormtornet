@@ -188,13 +188,6 @@
         ]
       },
       {
-        "id": "brev",
-        "namn": "A letter",
-        "hittad": "a letter",
-        "kort": "the letter",
-        "beskrivning": "From someone who was here before."
-      },
-      {
         "id": "ormens_oga",
         "namn": "The serpent's eye",
         "hittad": "a green stone, glossy as an eye",
@@ -296,25 +289,7 @@
           "The pearl slides into the crown's empty setting with a click, as if it had been waiting there."
         ]
       }
-    ],
-    "brev": {
-      "1": [
-        "\"Day two. The walls are warm, though it is raining outside. Bertil says it is the sun that has lain on them. I do not believe him.\"",
-        "\"If you find this: do not go towards the middle until you have heard the breathing. Listen first. There is a sound beneath everything else.\""
-      ],
-      "2": [
-        "\"The floor moves when I lie still. Up and down, slowly, as when you sleep beside someone.\"",
-        "\"I have counted. The sound comes every eighth breath, my breaths. It is not the wind.\""
-      ],
-      "3": [
-        "\"The vaults are too many and too alike. I have seen such before, in a whale that drifted ashore when I was small.\"",
-        "\"The stair has vertebrae. I have felt them. Do not go down it in the dark.\""
-      ],
-      "4": [
-        "\"The gate is not a gate. Get out before it closes. I have no time to write more.\"",
-        "\"I know now where we are. I know why it is warm. If you are reading this, it is already too late to be afraid. Run.\""
-      ]
-    }
+    ]
   },
 
   "texter": {
@@ -367,15 +342,6 @@
     ],
     "foremal_av_sig_sjalv": [
       "{foremal} works of its own accord."
-    ],
-    "brev_tips_varelse": [
-      "At the very bottom, in a shaky hand: something waits to the {horn}. Do not go there unarmed."
-    ],
-    "brev_tips_kammare": [
-      "On the back an arrow, and one word: the breathing. The arrow points {horn}."
-    ],
-    "brev_hittar": [
-      "Under a stone lies a folded paper, damp and brittle. Someone has written in charcoal:"
     ],
     "pendel_pekar": [
       "The pendulum pulls towards the {horn}, where gold lies on the floor."

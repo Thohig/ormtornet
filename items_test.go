@@ -1,9 +1,6 @@
 package main
 
-import (
-	"strings"
-	"testing"
-)
+import "testing"
 
 func TestCarryThreeAndLeaveInRoom(t *testing.T) {
 	g, a, b := startTwo(t)
@@ -328,15 +325,10 @@ func TestPilgrimLeavesCursed(t *testing.T) {
 	}
 }
 
-func TestLetterAndDeathDrop(t *testing.T) {
+func TestDeathDrop(t *testing.T) {
 	g, a, b := startTwo(t)
 	p, o := a.player, b.player
 	putInRoom(g, p, 4, 3)
-	logs(a)
-	g.give(p, "brev")
-	if len(p.items) != 0 || len(logs(a)) < 2 {
-		t.Fatal("brevet lästes inte, eller lades i väskan")
-	}
 	// Den som dör tappar sina föremål i rummet, och nästa tar dem.
 	g.give(p, "rep")
 	g.give(p, "veke")
@@ -357,22 +349,5 @@ func TestMapMakerHasNoPotion(t *testing.T) {
 	_, p, _ := withClass(t, "kartritare")
 	if p.Potions != 1 {
 		t.Fatalf("kartritaren har %d drycker", p.Potions)
-	}
-}
-
-// Brevet pekar mot något i just det här tornet: ristningen om den inte är
-// läst, annars närmaste varelse, annars kammaren.
-func TestLetterTip(t *testing.T) {
-	g, a, _ := startTwo(t)
-	p := a.player
-	putInRoom(g, p, 1, 4)
-	cx, cy := g.chamber()
-	want := g.data.Text("brev_tips_kammare", "horn", g.hornToward(1, 4, cx, cy))
-	if got := g.letterTip(p); got != want {
-		t.Fatalf("utan ristning och varelse: %q", got)
-	}
-	g.monsters = append(g.monsters, &Monster{ID: 70, Type: g.data.Monster.Typer[0].ID, X: 1, Y: 1, HP: 2})
-	if got := g.letterTip(p); !strings.Contains(got, g.data.Horn[4]) || got == want {
-		t.Fatalf("med en varelse i norr: %q", got)
 	}
 }

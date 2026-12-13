@@ -15,7 +15,7 @@ import (
 var eventSounds = map[string]string{
 	"guld": "hitta", "ljus": "rost", "ras": "rasande_golv",
 	"doden": "monster", "klockslag": "klocka", "stannar": "klocka",
-	"klirrar": "skatt", "packning": "hitta", "brev": "hitta",
+	"klirrar": "skatt", "packning": "hitta",
 	"yngel": "monster", "drommer": "ormen_ror", "tillbaka": "ormen_ror",
 	"blick": "ormen_ror", "skottpeng": "skatt", "skata": "hitta",
 	"vagg": "rasande_golv", "kista": "skatt", "vrider": "rasande_golv",
@@ -68,8 +68,6 @@ func (g *Game) eventPossible(id string) bool {
 		return g.richest() != nil
 	case "packning":
 		return g.plainItem() != ""
-	case "brev":
-		return len(g.letterReaders()) > 0
 	case "yngel":
 		return g.loneWanderer() != nil
 	case "drommer":
@@ -176,14 +174,6 @@ func (g *Game) runTowerEvent(id string) bool {
 		}
 		x, y = g.quietSpot()
 		g.rooms[y][x].items = append(g.rooms[y][x].items, id)
-	case "brev":
-		r := g.letterReaders()
-		if len(r) == 0 {
-			return false
-		}
-		p := r[g.rng.IntN(len(r))]
-		x, y = p.X, p.Y
-		hit = map[*Player]bool{p: true}
 	case "yngel":
 		p := g.loneWanderer()
 		t := g.data.monsterType(e.Varelse)
@@ -440,8 +430,6 @@ func (g *Game) eventHere(p *Player, id string) {
 		g.pickUpGold(p)
 	case "packning":
 		g.pickUp(p)
-	case "brev":
-		g.readLetter(p)
 	case "yngel":
 		g.announceMonster(p)
 	}
@@ -476,28 +464,16 @@ func (g *Game) loneWanderer() *Player {
 	return best
 }
 
-// plainItem drar ett föremål som inte är förbannat och inte är ett brev,
+// plainItem drar ett föremål som inte är förbannat,
 // för packningen som någon glömde.
 func (g *Game) plainItem() string {
 	for range 20 {
 		id := g.data.randomItem(g.rng)
-		if t := g.data.itemType(id); t != nil && !t.Forbannad && !t.Brev {
+		if t := g.data.itemType(id); t != nil && !t.Forbannad {
 			return id
 		}
 	}
 	return ""
-}
-
-// letterReaders är de som kan få ett brev under dörren: inne, inte i
-// valven och inte i mörkret.
-func (g *Game) letterReaders() []*Player {
-	var r []*Player
-	for _, p := range g.inside() {
-		if p.Cellar == 0 && p.Dark == 0 && g.cornerIndex(p.X, p.Y) < 0 {
-			r = append(r, p)
-		}
-	}
-	return r
 }
 
 // quietSpot är ett vanligt rum där ingen står och ingen har varit: där

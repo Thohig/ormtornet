@@ -215,7 +215,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   `spillGold` i `guld.go`). **Andetagen** hörs genom väggen bredvid den
   och för alla från nivå 2, och alla hör åt vilket håll någon tar en
   näve.
-- **händelserna**: tornets tjugofyra slumpade händelser, var och en med ett
+- **händelserna**: tornets tjugotre slumpade händelser, var och en med ett
   eget spelkort (`tornhandelser.go`, `data/handelser.json`,
   docs/handelser.md). De sju **händelserna mellan vandrarna** står i
   `vandrarhandelser.go`, bland dem **Tornet drar tillbaka**: den som ligger
@@ -384,7 +384,8 @@ Skriv dit när ett steg är klart.
 - [docs/ormens-plats.md](docs/ormens-plats.md): kammaren på en fri men
   ganska rättvis plats, näven som hörs, andetagen och AI-spelarna som
   följer dem. Allt är byggt.
-- [docs/handelser.md](docs/handelser.md): breven som pekar mot något,
+- [docs/handelser.md](docs/handelser.md): breven som pekade mot något
+  (borttagna 2026-12-13; texterna blev ekon vid nivåbytet),
   kammaren nära mitten (sedan ersatt av den fria platsen i
   ormens-plats.md), ormen som flyttar sig när den vaknar och tornets
   tjugofyra slumpade händelser med var sitt spelkort (de nio sista
