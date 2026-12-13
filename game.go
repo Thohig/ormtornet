@@ -2122,7 +2122,10 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 		g.botBlocked(p, nx, ny)
 		return
 	}
-	isNew := !target.Walked // ett rum som någon bara har sett in i är fortfarande nytt
+	// Ett rum som någon bara har sett in i är fortfarande nytt. Porten man
+	// kom in genom är inte det: den beskrevs när vandringen började. Den
+	// märks inte som gången, så att de andra inte ser den på kartan.
+	isNew := !target.Walked && g.cornerIndex(nx, ny) != p.Corner
 	g.reveal(nx, ny)
 	target.Walked = true
 	p.X, p.Y = nx, ny

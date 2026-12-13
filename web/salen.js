@@ -59,10 +59,11 @@ const Salen = (() => {
   // mine: tornet man senast gick in i, där ens vandrare kan stå kvar mitt i
   // vandringen. Tornet känner igen den på namnet (Join i game.go).
   const mine = (tw) => !!tw && tw.kod === window.Natet.molnet.senaste();
-  const back = (tw) => mine(tw) && !tw.oppen;
+  const back = (tw) => mine(tw) && !(tw.oppen && tw.lediga > 0);
   // free: tornet väntar eller är i slutet och har en ledig plats, eller är
-  // ens eget och vandrar, så att man kan gå tillbaka in i det.
-  const free = (tw) => !!tw && ((tw.oppen && tw.lediga > 0) || back(tw));
+  // ens eget, så att man kan gå tillbaka in i det också när det vandrar
+  // eller alla platser är tagna.
+  const free = (tw) => !!tw && ((tw.oppen && tw.lediga > 0) || mine(tw));
   const chosenTower = () => towers.find((x) => x.kod === chosen && free(x));
 
   function crowdText(tw) {

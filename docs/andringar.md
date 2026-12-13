@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-13
 
+### Rättat efter provspelet
+
+- Den som går ut ur sin port och tillbaka känner igen den, i stället för
+  att få hela beskrivningen igen.
+- Rösten om fröet gäller en vandring; nästa gång i lobbyn börjar den om.
+- Det egna tornet går att markera i salen också när alla platser är
+  tagna (docs/provspel-2026-12-13-3.md).
+
 ### Gå tillbaka in i tornet
 
 - Sidan kommer ihåg tornet man senast gick in i. I salen står det med "du

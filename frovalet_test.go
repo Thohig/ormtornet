@@ -26,6 +26,12 @@ func TestSeedVote(t *testing.T) {
 		if g.seed != seed || !g.ownSeed {
 			t.Fatalf("vandringen fick fröet %d (eget %v)", g.seed, g.ownSeed)
 		}
+		// Rösten gäller en vandring: nästa lobby börjar utan den.
+		for _, p := range g.players {
+			if p != nil && p.seedVote != 0 {
+				t.Fatalf("%s röstar fortfarande på %d", p.Name, p.seedVote)
+			}
+		}
 		return g.rooms
 	}
 	r1, r2 := rooms(4711), rooms(4711)

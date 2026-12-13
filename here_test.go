@@ -375,3 +375,35 @@ func TestMonsterShortAfterFirstRound(t *testing.T) {
 		t.Fatalf("rundan efter väntades %q, fick %q", mt.KortIgen, v[3])
 	}
 }
+
+// Porten man kom in genom beskrevs när vandringen började. Den som går ut
+// ur den och tillbaka får bara raden om att hen känner igen rummet.
+func TestOwnGateIsKnown(t *testing.T) {
+	for try := 0; try < 20; try++ {
+		g, a, _ := startTwo(t)
+		p := a.player
+		gx, gy := p.X, p.Y
+		for d := Dir(0); d < 4; d++ {
+			g.move(p, d, 0)
+			if p.Status != statusIn || (p.X == gx && p.Y == gy) {
+				continue
+			}
+			if r := &g.rooms[p.Y][p.X]; r.Event != "" || g.monsterAt(p.X, p.Y) != nil {
+				break
+			}
+			g.tellRoom(p)
+			rooms(a)
+			g.move(p, d.Opp(), 0)
+			if p.X != gx || p.Y != gy {
+				break
+			}
+			g.tellRoom(p)
+			got := rooms(a)
+			if len(got) != 1 || got[0].Text != "" {
+				t.Fatalf("tillbaka i porten: %+v", got)
+			}
+			return
+		}
+	}
+	t.Skip("hittade ingen väg ut ur porten och tillbaka")
+}

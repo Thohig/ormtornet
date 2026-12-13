@@ -33,6 +33,13 @@ func (g *Game) seedWandering() {
 	}
 	// Ett frö från -fro räknas inte i annalerna (docs/missbruk.md, steg 5).
 	g.ownSeed, g.nextOwnSeed, g.votedNext = g.nextOwnSeed, false, false
+	// Rösten om fröet gäller en vandring; nästa gång i lobbyn börjar den om
+	// (frovalet.go). Rösten om AI-spelarna står kvar.
+	for _, p := range g.players {
+		if p != nil {
+			p.seedVote = 0
+		}
+	}
 	g.nextSeed = randomSeed()
 	if g.cfg.Daily != "" {
 		g.nextSeed = daySeed(g.cfg.Daily) // dagens torn: samma frö hela dagen (dagens.go)
