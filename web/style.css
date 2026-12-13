@@ -2016,7 +2016,29 @@ body:not(.touch) #spelkort { width: 165px; }
   margin: 6vh auto 40px;
   text-align: center;
 }
+#lobbyBild { width: min(100%, 30em); }
 #lobbyBild:empty { display: none; }
+.lobbyScen { display: block; width: 100%; height: auto; overflow: visible; }
+.lobbyScen .sol path { fill: #ff9a5a; opacity: 0.75; }
+.lobbyScen .sol .rand { fill: var(--bg); }
+.lobbyScen .horisont { fill: #7d6d4c; }
+.lobbyScen .torn > path, .lobbyScen .torn > rect { fill: #d8c391; }
+.lobbyScen .torn .port { fill: var(--bg); }
+.lobbyScen .krok { fill: none; stroke: #5a4f3a; stroke-width: 2; stroke-linecap: round; }
+.lobbyScen .lykta .lock { fill: #6b5c3e; }
+.lobbyScen .lykta .glas { fill: currentColor; opacity: 0.25; transition: opacity 0.6s; }
+.lobbyScen .lykta .sken { fill: currentColor; opacity: 0; transition: opacity 0.6s; filter: blur(4px); }
+.lobbyScen .lykta.tand .glas { opacity: 1; }
+.lobbyScen .lykta.tand .sken { opacity: 0.35; animation: fladdra 2.4s ease-in-out infinite alternate; }
+@keyframes fladdra {
+  0% { opacity: 0.28; }
+  40% { opacity: 0.4; }
+  70% { opacity: 0.3; }
+  100% { opacity: 0.38; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lobbyScen .lykta.tand .sken { animation: none; }
+}
 #lobbyNamn { margin: 0; color: var(--hi); font-weight: normal; letter-spacing: 0.3em; }
 #lobbyOm, #lobbyLage, #lobbyForra { margin: 0; font-size: 13px; line-height: 1.5; }
 #lobbyOm, #lobbyForra { opacity: 0.75; }

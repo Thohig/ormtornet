@@ -2043,6 +2043,7 @@ function lobbyLage(left) {
 // och visas först när den börjar.
 function renderLobby() {
   if (!state || state.phase !== "lobby") return;
+  lobbyScene();
   const om = state.lobby || {};
   $("lobbyNamn").textContent = om.torn || t("lobby_rubrik");
   const delar = [t("lobby_om", { storlek: state.size })];
@@ -2073,6 +2074,58 @@ function renderLobby() {
     b.appendChild(k);
   }
 }
+// lobbyScene ritar tornet i skymningen med en lykta för varje vandrare vid
+// dess fot, i vandrarens färg (docs/lobbyn.md). Lyktan är svag tills
+// vandraren är redo och tänds då; en AI-spelare har en mindre lykta. Tomma
+// krokar visar platserna upp till fyra. Bilden byggs en gång, och lyktorna
+// ritas om när någon kommer, går eller blir redo.
+const SVG_NS = "http://www.w3.org/2000/svg";
+function svgEl(name, attrs, parent) {
+  const e = document.createElementNS(SVG_NS, name);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+let lobbyLyktorNyckel = "";
+function lobbyScene() {
+  const box = $("lobbyBild");
+  let svg = box.querySelector("svg");
+  if (!svg) {
+    svg = svgEl("svg", { viewBox: "150 56 380 236", class: "lobbyScen" }, box);
+    const sol = svgEl("g", { class: "sol" }, svg);
+    svgEl("path", { d: "M250 240 A90 90 0 0 1 430 240 Z" }, sol);
+    for (const [y, h] of [[222, 5], [205, 3.5], [190, 2]]) svgEl("rect", { x: 240, y, width: 200, height: h, class: "rand" }, sol);
+    svgEl("rect", { x: 150, y: 240, width: 380, height: 2, class: "horisont" }, svg);
+    const torn = svgEl("g", { class: "torn" }, svg);
+    svgEl("path", { d: "M300 90 V62 H313 V74 H323 V62 H337 V74 H347 V62 H357 V74 H367 V62 H380 V90 Z" }, torn);
+    svgEl("rect", { x: 306, y: 88, width: 68, height: 152 }, torn);
+    svgEl("path", { d: "M328 240 V224 a12 12 0 0 1 24 0 V240 Z", class: "port" }, torn);
+    svgEl("g", { class: "lyktor" }, svg);
+  }
+  const folk = state.players.filter((p) => p.online || p.id === state.you);
+  const nyckel = folk.map((p) => [p.slot, p.ready ? 1 : 0, p.bot ? 1 : 0].join(":")).join(",");
+  if (nyckel === lobbyLyktorNyckel) return;
+  lobbyLyktorNyckel = nyckel;
+  const g = svg.querySelector(".lyktor");
+  g.innerHTML = "";
+  const n = Math.max(4, folk.length);
+  const steg = Math.min(56, 340 / n);
+  for (let i = 0; i < n; i++) {
+    const x = 340 + (i - (n - 1) / 2) * steg - 7;
+    const p = folk[i];
+    // Stången och kroken.
+    svgEl("path", { d: `M${x} 288 V248 h11`, class: "krok" }, g);
+    if (!p) continue;
+    const lykta = svgEl("g", { class: "lykta" + (p.ready ? " tand" : "") + (p.bot ? " dator" : ""), style: `color:${MapView.PLAYER_COLORS[p.slot]}` }, g);
+    const s = p.bot ? 1.35 : 1.7;
+    const lx = x + 11, ly = 249;
+    svgEl("circle", { cx: lx, cy: ly + 9 * s, r: 13 * s, class: "sken" }, lykta);
+    svgEl("path", { d: `M${lx - 4 * s} ${ly + 3 * s} h${8 * s} l-${1.5 * s} -${3 * s} h-${5 * s} Z`, class: "lock" }, lykta);
+    svgEl("rect", { x: lx - 3.5 * s, y: ly + 3 * s, width: 7 * s, height: 11 * s, rx: 1, class: "glas" }, lykta);
+    svgEl("rect", { x: lx - 4.5 * s, y: ly + 14 * s, width: 9 * s, height: 1.6 * s, class: "lock" }, lykta);
+  }
+}
+
 // lobbyLine skriver en rad under Redo i lobbyn: välkomsten och de som
 // kommer och går. De senaste åtta står kvar.
 function lobbyLine(text, cls) {

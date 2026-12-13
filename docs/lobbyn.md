@@ -107,4 +107,12 @@ Varje steg får en commit, och README (Vad en spelare ser), CLAUDE.md
    (välkomsten och de som kommer och går) står under Redo i stället för i
    loggen, de senaste åtta, och loggen börjar med Vandringen börjar.
    Lobbyn skrivs om när språket byts.
+3. **Lyktorna.** `lobbyScene` i `web/app.js` ritar tornet i skymningen
+   med samma form som i introt (krenelering, port och den låga solen) och
+   en lykta på en stång för varje vandrare, i hens färg. Lyktan är svag
+   tills vandraren är redo, och tänds då med ett sken som fladdrar (inte
+   med minskade rörelser). AI-spelarnas lyktor är mindre. Tomma krokar
+   visar platserna upp till fyra; med fler vandrare står fler lyktor,
+   tätare. Bilden byggs en gång, och lyktorna ritas om bara när någon
+   kommer, går eller blir redo.
 
