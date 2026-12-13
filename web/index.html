@@ -255,16 +255,18 @@
         </div>
         <!-- Vandringspanelen: nuet uppifrån och ned, draget och striden
              (#me, renderNow i app.js), rummet man står i (Rumskort i app.js)
-             och läget (#lage) (docs/vandringspanelen.md). -->
+             och läget (#lage), och under dem de tidigare rundorna
+             (docs/vandringspanelen.md). -->
         <section id="panel" hidden>
           <h2 data-t="panel_nu"></h2>
           <div id="me"></div>
           <div id="rumskort" aria-live="polite" hidden></div>
           <div id="lage"></div>
+          <!-- Tidigare rundor: Din vandring, den senaste rundan överst,
+               hopfälld bakom knappen (L) (toggleLog i app.js). -->
+          <button type="button" id="logToggle" aria-expanded="false"></button>
+          <div id="logJourney" hidden></div>
         </section>
-        <!-- Lådan under vandringen: Din vandring, runda för runda (L). -->
-        <div id="logJourney" hidden></div>
-        <button type="button" id="logToggle" class="keys" aria-expanded="false"></button>
       </aside>
     </div>
   </section>

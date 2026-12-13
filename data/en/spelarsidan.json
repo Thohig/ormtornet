@@ -127,7 +127,7 @@
     "hjalp_dra": "<b>T</b>pull back whoever went out",
     "hjalp_zoom": "<b>Z</b>change zoom: room (on a phone), near, middle, far, all",
     "hjalp_minikarta": "<b>K</b>show and hide the minimap",
-    "hjalp_logg": "<b>L</b>your journey",
+    "hjalp_logg": "<b>L</b>earlier rounds",
     "hjalp_redo": "<b>Enter</b>ready",
     "hjalp_visa": "<b>?</b>show and hide the controls",
     "hjalp_tips": "Hold the mouse over the signs at the top right to see what they mean.",
@@ -271,8 +271,8 @@
     "rs_till_spelet": "To the Serpent Tower",
 
     "logg_mer": "more ↓",
-    "logg_knapp": "Your journey",
-    "logg_stang": "Close",
+    "logg_knapp": "Earlier rounds",
+    "logg_stang": "Hide the rounds",
     "logg_start": "The wandering begins",
 
     "anslutning_bruten": "connection lost, trying again",

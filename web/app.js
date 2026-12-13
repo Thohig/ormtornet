@@ -211,10 +211,11 @@ if (window.ResizeObserver) {
 window.addEventListener("resize", measureBars);
 measureBars();
 
-// toggleLog öppnar och stänger lådan med Din vandring, rundans kort runda
-// för runda (knappen Din vandring, L, Esc). Den finns bara under
-// vandringen (docs/utan-loggen.md). På en bred skärm står den på kartan,
-// på telefonen över skärmen mellan översta raden och knapparna.
+// toggleLog fäller ut och ihop de tidigare rundorna i vandringspanelen,
+// Din vandring runda för runda (knappen Tidigare rundor, L, Esc). De finns
+// bara under vandringen (docs/vandringspanelen.md). På en bred skärm växer
+// panelen uppåt på kartan och rundorna rullar i den, på telefonen täcker
+// de skärmen mellan översta raden och knapparna.
 function toggleLog(open) {
   const was = document.body.classList.contains("loggenoppen");
   if (open === undefined) open = !was;
@@ -231,12 +232,25 @@ function toggleLog(open) {
   $("logJourney").hidden = !open;
   if (open && open !== was) {
     $("logJourney").innerHTML = "";
+    journeyFetched = state ? state.round : 0;
     send({ t: "vandring" });
   }
+  updatePanel();
 }
 
-// renderLogJourney fyller lådan med Din vandring, den senaste rundan
-// överst, när tornet har svarat.
+// journeyFetched är rundan då de tidigare rundorna hämtades senast. När en
+// ny runda börjar medan de är utfällda hämtas de igen, så att den runda
+// som just avgjordes står överst (refreshJourney). Tornet slår ihop tysta
+// rundor, så sidan hämtar hela vandringen och lägger inte till en i taget.
+let journeyFetched = 0;
+function refreshJourney() {
+  if (!state || !document.body.classList.contains("loggenoppen") || state.round === journeyFetched) return;
+  journeyFetched = state.round;
+  send({ t: "vandring" });
+}
+
+// renderLogJourney fyller de tidigare rundorna med Din vandring, den
+// senaste rundan överst, när tornet har svarat.
 function renderLogJourney(v) {
   const box = $("logJourney");
   if (box.hidden || !v) return;
@@ -254,7 +268,7 @@ function renderLogJourney(v) {
   box.scrollTop = 0;
 }
 $("logToggle").addEventListener("click", () => toggleLog());
-// Ett klick utanför lådan stänger den.
+// Ett klick utanför panelen fäller ihop rundorna.
 document.addEventListener("pointerdown", (e) => {
   if (document.body.classList.contains("loggenoppen") && !e.target.closest("#side")) toggleLog(false);
 });
@@ -1115,9 +1129,10 @@ function updateChooseStatus() {
 function renderSide() {
   renderReady();
   Rumskort.render();
-  // Knappen Din vandring finns bara under vandringen.
+  // Knappen Tidigare rundor finns bara under vandringen.
   $("logToggle").hidden = !state || state.phase !== "spel";
   if ($("logToggle").hidden && document.body.classList.contains("loggenoppen")) toggleLog(false);
+  refreshJourney();
   const me = myPlayer();
   // Rummen har inga namn för spelarna; här står bara om man är i
   // källarvalven eller i mörkret.
@@ -1379,7 +1394,7 @@ function renderNow(me) {
 // att säga: nuet, rumskortet eller läget.
 function updatePanel() {
   const panel = $("panel");
-  const empty = !$("me").childElementCount && !$("lage").childElementCount && $("rumskort").hidden;
+  const empty = !$("me").childElementCount && !$("lage").childElementCount && $("rumskort").hidden && $("logToggle").hidden;
   panel.hidden = empty;
   $("me").hidden = !$("me").childElementCount;
   $("lage").hidden = !$("lage").childElementCount;

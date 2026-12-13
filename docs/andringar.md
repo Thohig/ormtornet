@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-13
 
+### Vandringspanelen, steg 2: tidigare rundor i panelen
+
+- Lådan Din vandring är borta. Sist i vandringspanelen står knappen
+  Tidigare rundor (L), som fäller ut Din vandring under nuet, den senaste
+  rundan överst. På datorn växer panelen uppåt på kartan och rundorna
+  rullar under nuet; på telefonen täcker de skärmen som lådan gjorde.
+  När en ny runda börjar medan rundorna är utfällda hämtar sidan dem
+  igen (`refreshJourney` i `web/app.js`). Styrningen säger "L tidigare
+  rundor" (`hjalp_logg`, `logg_knapp`, `logg_stang`). Webbläsarprovet
+  fäller ut och ihop rundorna i båda webbläsarna.
+
 ### Vandringspanelen, steg 1: Nu och rummet i en panel
 
 - Panelen Nu och rumskortet är en panel, där rumskortet stod: nere till

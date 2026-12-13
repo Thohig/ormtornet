@@ -137,7 +137,7 @@
     "hjalp_dra": "<b>T</b>dra tillbaka den som gick ut",
     "hjalp_zoom": "<b>Z</b>byt zoom: rummet (på telefonen), nära, mellan, långt, allt",
     "hjalp_minikarta": "<b>K</b>visa och dölj minikartan",
-    "hjalp_logg": "<b>L</b>Din vandring",
+    "hjalp_logg": "<b>L</b>tidigare rundor",
     "hjalp_redo": "<b>Enter</b>redo",
     "hjalp_visa": "<b>?</b>visa och dölj styrningen",
     "hjalp_tips": "Håll musen över tecknen uppe till höger för att se vad de betyder.",
@@ -290,8 +290,8 @@
 
     "_logg": "Lådan Din vandring, rundans kort runda för runda.",
     "logg_mer": "mer ↓",
-    "logg_knapp": "Din vandring",
-    "logg_stang": "Stäng",
+    "logg_knapp": "Tidigare rundor",
+    "logg_stang": "Dölj rundorna",
     "logg_start": "Vandringen börjar",
 
     "_anslutning": "Förbindelsen, längst till höger i översta raden.",
