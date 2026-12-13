@@ -15,6 +15,9 @@ senare ändringar står i [andringar.md](andringar.md).
   2026-11-25. Inget är bestämt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
+- [vandringspanelen.md](vandringspanelen.md): förslaget att slå ihop
+  panelen Nu, rumskortet och Din vandring till en panel. Inget är
+  byggt.
 
 ## Tornen i molnet
 
