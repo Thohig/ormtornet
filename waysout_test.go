@@ -178,8 +178,8 @@ func TestNoWalkerSealedInDuringPlay(t *testing.T) {
 			if g.phase == phasePlay && g.round == round {
 				g.resolve()
 			}
-			if g.phase != phasePlay || len(g.shutDoors) > 0 {
-				continue // dörrar som tornet har slutit en stund öppnas igen
+			if g.phase != phasePlay {
+				continue
 			}
 			cx, cy := g.chamber()
 			for _, p := range g.players {

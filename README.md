@@ -582,18 +582,16 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
 
 ### Tornets händelser
 
-Från runda 4 kan något hända i tornet i slutet av en runda: tornet andas
-och en ny dörr öppnas, guld rasar ur en spricka, ljus faller genom
-gluggarna så att mörkret inte biter, ormen ömsar skinn, ett tak rasar,
-den döde vandrar eller en klocka slår. Klockan kan också stanna, ett drag
-släcka facklorna, en tung pung klirra, en glömd packning falla ur taket,
-ett brev glida in under en dörr, tornet sluta en dörr en stund, ett yngel
-krypa ut ur väggen, ormen drömma eller kryp fly från kammaren. Oftast får
-alla inne ett spelkort och vet åt vilket håll det hände; några märker
-bara den det händer. Händelserna och deras texter står i
+Från runda 4 kan något hända i tornet i slutet av en runda: guld rasar
+ur en spricka, ljus faller genom gluggarna så att mörkret inte biter, ett
+tak rasar, den döde vandrar eller en klocka slår. Klockan kan också
+stanna, en tung pung klirra, en glömd packning falla ur taket, ett brev
+glida in under en dörr, ett yngel krypa ut ur väggen eller ormen drömma.
+Oftast får alla inne ett spelkort och vet åt vilket håll det hände;
+några märker bara den det händer. Händelserna och deras texter står i
 `data/handelser.json` (se [docs/handelser.md](docs/handelser.md)).
 
-Åtta händelser låter vandrarna påverka varandra (`vandrarhandelser.go`).
+Sju händelser låter vandrarna påverka varandra (`vandrarhandelser.go`).
 Porten kan låta den som bär minst guld dra tillbaka den som gick ut med
 mest (T, eller knappen Dra tillbaka), med hälften av guldet kvar säkert
 ute. Den som dras in hamnar tre rum in längs vägen hen gick ut, och en
@@ -602,8 +600,7 @@ får också ormens blick, som väcker ormen lättare och går vidare till den
 man möter. Tornet kan sätta ett pris på den som bär mest,
 en skata kan flytta ett föremål från en vandrare till en annan, en vägg
 kan rasa mellan två grannar, en kista med två lås går bara upp när två
-står i rummet, spåren kan glöda så att alla ser var de andra går, och
-golvet kan vrida sig så att två vandrare byter plats.
+står i rummet, och golvet kan vrida sig så att två vandrare byter plats.
 
 ### Skattkammaren och ormen
 

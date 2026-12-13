@@ -1,23 +1,9 @@
 {
-  "_om": "Tornets slumpade händelser (tornhandelser.go, docs/handelser.md). Från runda fran_runda kan en händelse hända varje runda, med chansen chans. vikt är hur ofta just den händer och max hur många gånger per vandring. bild är spelkortets motiv (web/kort.js). text får alla som är inne i tornet, med {horn} åt det håll det hände; har får den som står där. Vad händelsen gör styrs av id:t: andas öppnar en ny dörr, guld lägger guld_min–guld_max guld i ett rum, ljus låter mörkret vara i rundor rundor, skinn lägger ormens skinn (ett förbannat föremål) i ett rum, ras stänger ett rum i rundor rundor och skickar den som står där ner i valven, doden låter en varelse resa sig där någon dog, och klockslag tar sol handsbredder av solen och gör nästa näve säker för den som står i kammaren. Händelserna mellan vandrarna står i vandrarhandelser.go: tillbaka låter den som bär minst dra tillbaka den som gick ut med mest, om solen har minst sol_minst handsbredder kvar; blick lägger ormens blick på någon i rundor rundor, där var näve väcker ormen med chansen vacker och blicken tar guld guld när den släpper; skottpeng sätter ett pris på den som bär mest i rundor rundor; kista lägger guld_min–guld_max guld i en kista med två lås; glod låter alla se var de andra går i rundor rundor.",
+  "_om": "Tornets slumpade händelser (tornhandelser.go, docs/handelser.md). Från runda fran_runda kan en händelse hända varje runda, med chansen chans. vikt är hur ofta just den händer och max hur många gånger per vandring. bild är spelkortets motiv (web/kort.js). text får alla som är inne i tornet, med {horn} åt det håll det hände; har får den som står där. Vad händelsen gör styrs av id:t: guld lägger guld_min–guld_max guld i ett rum, ljus låter mörkret vara i rundor rundor, ras stänger ett rum i rundor rundor och skickar den som står där ner i valven, doden låter en varelse resa sig där någon dog, och klockslag tar sol handsbredder av solen och gör nästa näve säker för den som står i kammaren. Händelserna mellan vandrarna står i vandrarhandelser.go: tillbaka låter den som bär minst dra tillbaka den som gick ut med mest, om solen har minst sol_minst handsbredder kvar; blick lägger ormens blick på någon i rundor rundor, där var näve väcker ormen med chansen vacker och blicken tar guld guld när den släpper; skottpeng sätter ett pris på den som bär mest i rundor rundor; kista lägger guld_min–guld_max guld i en kista med två lås.",
   "handelser": {
     "chans": 0.12,
     "fran_runda": 4,
     "lista": [
-      {
-        "id": "andas",
-        "vikt": 3,
-        "max": 3,
-        "bild": "andas",
-        "rubrik": "Tornet andas",
-        "bok": "En ny dörr öppnar sig mellan två rum som redan finns.",
-        "text": [
-          "Väggarna drar efter andan. Åt {horn} gnisslar sten mot sten, och där det var en vägg finns nu en öppning."
-        ],
-        "har": [
-          "Väggen bredvid dig glider undan med ett långt andetag. Där finns nu en öppning."
-        ]
-      },
       {
         "id": "guld",
         "vikt": 3,
@@ -44,20 +30,6 @@
         "rundor": 3,
         "text": [
           "Solen hittar en väg genom gluggarna. Ett blekt ljus faller genom hela tornet, och mörkret drar sig undan en stund."
-        ]
-      },
-      {
-        "id": "skinn",
-        "vikt": 2,
-        "max": 1,
-        "bild": "ormskinn",
-        "rubrik": "Ömsat skinn",
-        "bok": "Ormens ömsade skinn hamnar i ett rum som ingen har varit i än. Det är värt guld, men inte utan baksida.",
-        "text": [
-          "Åt {horn} rasslar något torrt och tunt. Ormen har ömsat skinn."
-        ],
-        "har": [
-          "Ett torrt, genomskinligt skinn glider ner längs väggen bredvid dig."
         ]
       },
       {
@@ -118,18 +90,6 @@
         ]
       },
       {
-        "id": "draget",
-        "vikt": 2,
-        "max": 1,
-        "bild": "draget",
-        "rubrik": "Draget",
-        "bok": "Den som inte bär något ljus hamnar i mörker en runda.",
-        "rundor": 1,
-        "text": [
-          "Ett kallt drag går genom tornet. Facklorna fladdrar och slocknar en efter en, och mörkret sluter sig."
-        ]
-      },
-      {
         "id": "klirrar",
         "vikt": 3,
         "max": 2,
@@ -172,21 +132,6 @@
         ]
       },
       {
-        "id": "sluter",
-        "vikt": 2,
-        "max": 2,
-        "bild": "sluter",
-        "rubrik": "Tornet sluter sig",
-        "bok": "En dörr mellan två rum stängs i tre rundor, men bara där det finns en annan väg mellan dem.",
-        "rundor": 3,
-        "text": [
-          "Åt {horn} gnisslar sten mot sten, och en öppning sluter sig."
-        ],
-        "har": [
-          "Dörren bredvid dig glider igen med ett tungt andetag. Den går inte att rubba."
-        ]
-      },
-      {
         "id": "yngel",
         "vikt": 2,
         "max": 2,
@@ -214,18 +159,6 @@
         ],
         "har_annars": [
           "Ormen rör sig oroligt i sömnen. Ögonlocken darrar, och slingorna drar ihop sig runt guldet."
-        ]
-      },
-      {
-        "id": "kryp",
-        "vikt": 2,
-        "max": 1,
-        "bild": "kryp",
-        "rubrik": "Kryp som flyr",
-        "bok": "De som står nära kammaren ser kryp komma från det hållet. Bara de märker det.",
-        "avstand": 3,
-        "har": [
-          "Ett hav av små svarta kryp väller in från {horn}, rusar förbi dina fötter och försvinner åt andra hållet. Något därborta skrämde dem."
         ]
       },
       {
@@ -313,18 +246,6 @@
         "guld_max": 60,
         "text": [
           "Åt {horn} slår ett tungt lock igen med en smäll. Det låter som en kista full av mynt, med två lås."
-        ]
-      },
-      {
-        "id": "glod",
-        "vikt": 2,
-        "max": 1,
-        "bild": "spar_glod",
-        "rubrik": "Spåren glöder",
-        "bok": "Under tre rundor lyser stegen på golvet: alla ser på kartan rummen där någon går.",
-        "rundor": 3,
-        "text": [
-          "Golvet börjar glöda svagt där någon har gått. Ett tag syns de andras steg genom hela tornet."
         ]
       },
       {

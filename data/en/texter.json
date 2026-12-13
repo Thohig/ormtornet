@@ -452,17 +452,11 @@
     "ber_port": [
       "{nar}, the gate in the {horn} closed."
     ],
-    "ber_handelse_andas": [
-      "{nar}, the tower breathed, and a new opening appeared between two rooms."
-    ],
     "ber_handelse_guld": [
       "{nar}, a wall cracked and let out gold."
     ],
     "ber_handelse_ljus": [
       "{nar}, light fell through the arrow slits, and the darkness withdrew."
-    ],
-    "ber_handelse_skinn": [
-      "{nar}, the serpent shed its skin, and the skin was left lying in the tower."
     ],
     "ber_handelse_ras": [
       "{nar}, the ceiling caved in in one of the rooms."
@@ -476,9 +470,6 @@
     "ber_handelse_stannar": [
       "{nar}, the bell at the top of the tower stopped, and the sun stood still."
     ],
-    "ber_handelse_draget": [
-      "{nar}, a cold draught put out the torches in the tower."
-    ],
     "ber_handelse_klirrar": [
       "{nar}, a purse jingled so loudly it was heard through the whole tower."
     ],
@@ -488,17 +479,11 @@
     "ber_handelse_brev": [
       "{nar}, a letter slid in under a door."
     ],
-    "ber_handelse_sluter": [
-      "{nar}, the tower closed an opening between two rooms."
-    ],
     "ber_handelse_yngel": [
       "{nar}, something small and writhing crawled out of a wall."
     ],
     "ber_handelse_drommer": [
       "{nar}, the serpent dreamed and turned over in its sleep."
-    ],
-    "ber_handelse_kryp": [
-      "{nar}, small vermin fled through the tower in a stream."
     ],
     "ber_handelse_tillbaka": [
       "{nar}, the gate whispered of whoever had gone out with the most gold."
@@ -517,9 +502,6 @@
     ],
     "ber_handelse_kista": [
       "{nar}, a chest with two locks appeared in the tower."
-    ],
-    "ber_handelse_glod": [
-      "{nar}, the tracks on the floor glowed, and everyone saw where the others went."
     ],
     "ber_handelse_vrider": [
       "{nar}, the floor turned, and two wanderers swapped places."
@@ -1031,17 +1013,11 @@
     "kronika_dod_guld": [
       "{guld} gold was left lying there."
     ],
-    "kronika_handelse_andas": [
-      "The tower breathed, and a new opening appeared between two rooms."
-    ],
     "kronika_handelse_guld": [
       "A wall cracked and let out gold."
     ],
     "kronika_handelse_ljus": [
       "Light fell through the slits, and the darkness drew back."
-    ],
-    "kronika_handelse_skinn": [
-      "The serpent shed its skin, and the skin was left lying in the tower."
     ],
     "kronika_handelse_ras": [
       "A ceiling caved in."
@@ -1055,9 +1031,6 @@
     "kronika_handelse_stannar": [
       "The bell at the top of the tower stopped, and the sun stood still for a while."
     ],
-    "kronika_handelse_draget": [
-      "A cold draught put out the torches in the tower."
-    ],
     "kronika_handelse_klirrar": [
       "A purse jingled so loudly it was heard through the whole tower."
     ],
@@ -1067,17 +1040,11 @@
     "kronika_handelse_brev": [
       "A letter slid in under a door."
     ],
-    "kronika_handelse_sluter": [
-      "The tower closed an opening between two rooms for a while."
-    ],
     "kronika_handelse_yngel": [
       "Something small and writhing crawled out of a wall."
     ],
     "kronika_handelse_drommer": [
       "The serpent dreamed and turned over in its sleep."
-    ],
-    "kronika_handelse_kryp": [
-      "Small vermin fled through the tower in a stream."
     ],
     "handelse_guld_tar": [
       "The coins from the crack lie on the floor. You take {antal} gold."
@@ -1196,9 +1163,6 @@
     ],
     "kronika_handelse_kista": [
       "A chest with two locks appeared in the tower."
-    ],
-    "kronika_handelse_glod": [
-      "The tracks on the floor glowed, and everyone saw where the others went."
     ],
     "kronika_handelse_vrider": [
       "The floor turned, and two wanderers swapped places."

@@ -419,22 +419,6 @@ func (g *Game) openChests(active []*Player) {
 	}
 }
 
-// ---- Spåren glöder ----
-
-// markGlow: medan spåren glöder lyser rummen där någon går.
-func (g *Game) markGlow(fx, fy, tx, ty int) {
-	if g.phase != phasePlay || g.round > g.glowUntil {
-		return
-	}
-	g.rooms[fy][fx].glowed = true
-	g.rooms[ty][tx].glowed = true
-}
-
-// glowRoom säger om rummet (x, y) syns för alla för att spåren glöder där.
-func (g *Game) glowRoom(x, y int) bool {
-	return g.phase == phasePlay && g.round <= g.glowUntil && g.rooms[y][x].glowed
-}
-
 // ---- Skatan, väggen och golvet ----
 
 // magpie väljer den skatan tar ett föremål från, föremålets plats i

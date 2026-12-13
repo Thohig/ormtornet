@@ -3,17 +3,6 @@
   "handelser": {
     "lista": [
       {
-        "id": "andas",
-        "rubrik": "The tower breathes",
-        "bok": "A new door opens between two rooms that are already there.",
-        "text": [
-          "The walls draw breath. To the {horn} stone grinds on stone, and where there was a wall there is now an opening."
-        ],
-        "har": [
-          "The wall beside you slides aside with a long breath. There is an opening there now."
-        ]
-      },
-      {
         "id": "guld",
         "rubrik": "Gold from the crack",
         "bok": "Gold pours out into a room no one has been in yet.",
@@ -30,17 +19,6 @@
         "bok": "For three rounds the darkness does not bite anyone.",
         "text": [
           "The sun finds a way through the slits. A pale light falls through the whole tower, and the darkness draws back for a while."
-        ]
-      },
-      {
-        "id": "skinn",
-        "rubrik": "A shed skin",
-        "bok": "The serpent's shed skin ends up in a room no one has been in yet. It is worth gold, but not without a catch.",
-        "text": [
-          "To the {horn} something dry and thin rustles. The serpent has shed its skin."
-        ],
-        "har": [
-          "A dry, translucent skin slides down the wall beside you."
         ]
       },
       {
@@ -85,14 +63,6 @@
         ]
       },
       {
-        "id": "draget",
-        "rubrik": "The draught",
-        "bok": "Whoever carries no light is left in darkness for a round.",
-        "text": [
-          "A cold draught moves through the tower. The torches flicker and go out one by one, and the darkness closes in."
-        ]
-      },
-      {
         "id": "klirrar",
         "rubrik": "A jingle",
         "bok": "Everyone hears in which direction the one carrying the most gold stands, but not who it is.",
@@ -126,17 +96,6 @@
         ]
       },
       {
-        "id": "sluter",
-        "rubrik": "The tower closes",
-        "bok": "A door between two rooms closes for three rounds, but only where there is another way between them.",
-        "text": [
-          "To the {horn} stone grinds on stone, and an opening closes."
-        ],
-        "har": [
-          "The door beside you slides shut with a heavy breath. It will not budge."
-        ]
-      },
-      {
         "id": "yngel",
         "rubrik": "Brood from the wall",
         "bok": "Something long and hissing crawls out of the wall next to whoever stands alone furthest from the gates. Only they notice it.",
@@ -156,14 +115,6 @@
         ],
         "har_annars": [
           "The serpent stirs restlessly in its sleep. Its eyelids twitch, and the coils tighten around the gold."
-        ]
-      },
-      {
-        "id": "kryp",
-        "rubrik": "Fleeing vermin",
-        "bok": "Those standing near the chamber see vermin coming from that direction. Only they notice it.",
-        "har": [
-          "A tide of small black vermin pours in from the {horn}, rushes past your feet and vanishes the other way. Something over there frightened them."
         ]
       },
       {
@@ -224,14 +175,6 @@
         "bok": "A chest with two locks appears in a room. It only opens when two stand in the room, and whoever prises it open (S) takes everything.",
         "text": [
           "To the {horn} a heavy lid slams shut. It sounds like a chest full of coins, with two locks."
-        ]
-      },
-      {
-        "id": "glod",
-        "rubrik": "The glowing tracks",
-        "bok": "For three rounds footsteps glow on the floor: everyone sees on the map the rooms where someone walks.",
-        "text": [
-          "The floor begins to glow faintly where someone has walked. For a while the others' steps show throughout the tower."
         ]
       },
       {

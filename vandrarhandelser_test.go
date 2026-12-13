@@ -194,28 +194,6 @@ func TestBetweenEvents(t *testing.T) {
 			t.Fatalf("kistan %d, Alva bär %d", r.chest, pa.Treasure)
 		}
 	})
-	t.Run("glod", func(t *testing.T) {
-		g, a, b := startTwo(t)
-		pa, pb := a.player, b.player
-		putInRoom(g, pb, 5, 5)
-		putInRoom(g, pa, 3, 3)
-		g.monsters = nil
-		if !g.runTowerEvent("glod") {
-			t.Fatal("händelsen hände inte")
-		}
-		g.round++
-		nr := g.reveal(5, 4)
-		nr.Kind = "rum"
-		g.rooms[5][5].Doors[North], nr.Doors[South] = true, true
-		g.move(pb, North, 0)
-		if !g.knowsRoom(pa, 5, 4) || !g.knowsRoom(pa, 5, 5) {
-			t.Fatal("Alva ser inte de glödande spåren")
-		}
-		g.round = g.glowUntil + 1
-		if g.knowsRoom(pa, 5, 4) {
-			t.Fatal("spåren glöder fortfarande")
-		}
-	})
 	t.Run("vrider", func(t *testing.T) {
 		g, a, b := startTwo(t)
 		pa, pb := a.player, b.player
@@ -238,7 +216,7 @@ func TestBetweenEvents(t *testing.T) {
 // drabbas eller för alla.
 func TestBetweenEventsData(t *testing.T) {
 	g := testGame(t)
-	for _, id := range []string{"tillbaka", "blick", "skottpeng", "skata", "vagg", "kista", "glod", "vrider"} {
+	for _, id := range []string{"tillbaka", "blick", "skottpeng", "skata", "vagg", "kista", "vrider"} {
 		e := g.data.towerEvent(id)
 		if e == nil {
 			t.Fatalf("%s saknas", id)

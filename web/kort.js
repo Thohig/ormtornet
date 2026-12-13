@@ -373,16 +373,6 @@ ${[[22, 40], [78, 44], [30, 20], [70, 18]].map(([x, y]) => `<circle cx="${x}" cy
 <path d="M20 14L50 40L84 70M50 40L20 60M50 40L72 12" stroke="#e6d8b8" stroke-width="0.6" opacity="0.7"/>
 <path d="M32 26l12 14M60 22l-6 14M30 52l14 -8" stroke="#e6d8b8" stroke-width="0.5" opacity="0.5"/>`;
 
-  // Draget: en fackla vars låga blåses åt sidan och blir till rök, och
-  // drag som går genom bilden.
-  BILDER.draget = () => `<rect x="4" y="4" width="92" height="92" rx="6" fill="#1a130c" opacity="0.6"/>
-<path d="M44 46l6 0 -2 40h-2z" fill="${BRUN}" stroke="${BLAECK}" stroke-width="1"/>
-<path d="M42 44h10l-1 5h-8z" fill="${JARN}"/>
-<path d="M48 42q8 -2 14 -8q-4 6 -12 9z" fill="#e8a83a" opacity="0.7"/>
-<path d="M50 40q10 -10 22 -10t18 -10" fill="none" stroke="${STEN}" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
-<path d="M50 34q12 -8 20 -4" fill="none" stroke="${STEN}" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
-${[22, 56, 72].map((y, i) => `<path d="M${8 + i * 4} ${y}q14 -5 26 0t26 0" fill="none" stroke="#e6d8b8" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>`).join("")}`;
-
   // Det klirrar: en tung pung som har spruckit, och mynt som studsar ut.
   BILDER.klirrar = () => `${golv(82)}
 <path d="M30 80q-6 -26 12 -34q-4 -6 4 -10h10q8 4 4 10q18 8 12 34z" fill="${BRUN}" stroke="${BLAECK}" stroke-width="1.4"/>
@@ -411,17 +401,6 @@ ${[[30, 14], [46, 20], [62, 12], [70, 24], [38, 26]].map(([x, y]) => `<circle cx
 <path d="M36 80l4 12h34l-6 -12z" fill="#f3ead6" stroke="${BLAECK}" stroke-width="1"/>
 <path d="M44 86h20M46 89h14" stroke="${BRUN}" stroke-width="0.8"/>`;
 
-  // Tornet sluter sig: två stenblock som glider ihop över en dörröppning,
-  // med pilar mot mitten.
-  BILDER.sluter = () => `${vagg()}
-<path d="M40 20h20v66H40z" fill="#1e1610" opacity="0.85"/>
-<path d="M18 20h28v66H18z" fill="${MORK_STEN}" stroke="${BLAECK}" stroke-width="1.2"/>
-<path d="M54 20h28v66H54z" fill="${MORK_STEN}" stroke="${BLAECK}" stroke-width="1.2"/>
-<path d="M18 42h28M18 64h28M54 42h28M54 64h28M32 20v22M68 42v22M32 64v22" stroke="${BLAECK}" stroke-width="0.8" opacity="0.6"/>
-<path d="M8 53h8M92 53h-8" stroke="${BRUN}" stroke-width="2" stroke-linecap="round"/>
-<path d="M16 53l-4 -3v6zM84 53l4 -3v6z" fill="${BRUN}"/>
-${[30, 46, 62, 78].map((y) => `<circle cx="50" cy="${y}" r="1.2" fill="${STEN}"/>`).join("")}`;
-
   // Yngel ur väggen: en spricka i muren och små slingrande ormar som
   // kryper ut ur den.
   BILDER.yngel_vagg = () => `${vagg()}
@@ -438,18 +417,6 @@ ${[38, 30, 22].map((r, i) => `<ellipse cx="50" cy="50" rx="${r + 6}" ry="${r * 0
 <ellipse cx="50" cy="50" rx="2.2" ry="7.5" fill="#1d2410"/>
 <path d="M33 50q17 -16 34 0q-17 -4 -34 0z" fill="#4f5e2f" stroke="#1d2410" stroke-width="1.2"/>
 <text x="76" y="26" font-size="9" fill="#c9a24f" font-family="serif">z</text><text x="83" y="18" font-size="7" fill="#c9a24f" font-family="serif">z</text>`;
-
-  // Kryp som flyr: en ström av små svarta kryp över ett golv, åt samma
-  // håll.
-  BILDER.kryp = () => {
-    let s = golv(70);
-    const pts = [[14, 30], [24, 38], [20, 50], [32, 44], [36, 58], [46, 50], [44, 66], [56, 60], [60, 74], [70, 66], [74, 80], [84, 74], [28, 62], [52, 38], [66, 52]];
-    pts.forEach(([x, y], i) => {
-      const a = 30 + (i % 3) * 6;
-      s += `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="3.4" ry="2" fill="${BLAECK}"/><path d="M-1 -2l-1 -2M1 -2l1 -2M-1 2l-1 2M1 2l1 2M3 0l2 -1M3 0l2 1" stroke="${BLAECK}" stroke-width="0.6"/></g>`;
-    });
-    return s + `<path d="M8 20q30 10 50 30t36 34" fill="none" stroke="${BRUN}" stroke-width="1" stroke-dasharray="2 4" opacity="0.6"/>`;
-  };
 
   // En liten vandrare i silhuett, med fötterna i (x, y) och höjden h, för
   // händelserna mellan vandrarna.
@@ -513,18 +480,6 @@ ${figur(22, 86, 26)}${figur(78, 86, 26)}`;
 <path d="M20 50h60M28 34v46M72 34v46" stroke="${JARN}" stroke-width="2.4"/>
 ${[38, 62].map((x) => `<path d="M${x - 4} 56q0 -6 4 -6t4 6" fill="none" stroke="${JARN}" stroke-width="1.8"/><rect x="${x - 5.5}" y="56" width="11" height="9" rx="1.6" fill="${JARN}" stroke="${BLAECK}" stroke-width="0.8"/><circle cx="${x}" cy="60" r="1.2" fill="${BLAECK}"/>`).join("")}
 <path d="M44 44l4 -6M56 44l-4 -6" stroke="${GULD}" stroke-width="1.2" opacity="0.8"/>`;
-
-  // Spåren glöder: ett mörkt golv med lysande fotspår som slingrar sig.
-  BILDER.spar_glod = () => {
-    let s = `<rect x="4" y="4" width="92" height="92" rx="6" fill="#1a130c" opacity="0.65"/>`;
-    const steps = [[20, 84], [28, 74], [30, 62], [40, 56], [44, 44], [54, 40], [58, 28], [68, 24], [74, 14]];
-    steps.forEach(([x, y], i) => {
-      const side = i % 2 ? 3 : -3;
-      s += `<ellipse cx="${x + side}" cy="${y}" rx="2.6" ry="4" fill="#f0c860" opacity="${0.35 + i * 0.07}" transform="rotate(30 ${x + side} ${y})"/>`;
-      s += `<ellipse cx="${x + side}" cy="${y}" rx="5" ry="6.4" fill="#f0c860" opacity="0.1" transform="rotate(30 ${x + side} ${y})"/>`;
-    });
-    return s;
-  };
 
   // Golvet vrider sig: en rund golvsten med två pilar som vrider sig runt
   // varandra, och en vandrare på var sida.

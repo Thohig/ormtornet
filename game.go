@@ -316,7 +316,6 @@ type Room struct {
 	omen     string     // det ett varsel har lovat: "falla:id", "varelse:id" eller "tomt"
 	Shut     bool       // porten har slutit sig (tornet förändras, nivå 4)
 	chest    int        // guldet i kistan med två lås, 0 om ingen kista står här
-	glowed   bool       // någon gick här medan spåren glödde
 }
 
 // trail är spåren efter den som senast lämnade ett rum.
@@ -485,15 +484,11 @@ type Game struct {
 	// vandringen (tornhandelser.go).
 	lightRounds int
 	eventCount  map[string]int
-	// shutDoors är dörrarna som tornet har slutit en stund.
-	shutDoors []shutDoor
 	// Händelserna mellan vandrarna (vandrarhandelser.go): vem som bär ormens
-	// blick och hur länge, vem det står ett pris på och hur länge, och
-	// rundan då spåren slutar glöda.
+	// blick och hur länge, och vem det står ett pris på och hur länge.
 	gazeOn, gazeRounds     int
 	gazeFrom               int // den som senast gav blicken vidare, 0 om ingen
 	bountyOn, bountyRounds int
-	glowUntil              int
 	// Reprisen (replay.go): vilka som är med, var de stod runda för runda
 	// och reprisen som alla får i slutet.
 	replayWho    []*Player
@@ -1248,9 +1243,6 @@ func (g *Game) knowsRoom(me *Player, x, y int) bool {
 	if !r.Walked {
 		return false // en annans port, eller ett rum som någon bara har sett in i
 	}
-	if g.glowRoom(x, y) {
-		return true // spåren glöder (vandrarhandelser.go)
-	}
 	return g.is(me, "kartritare") // kartritaren ser alla rum som någon har hittat
 }
 
@@ -1587,8 +1579,7 @@ func (g *Game) startGame() {
 	g.wakes = 0
 	g.lightRounds = 0
 	g.eventCount = map[string]int{}
-	g.shutDoors = nil
-	g.gazeOn, g.gazeRounds, g.gazeFrom, g.bountyOn, g.bountyRounds, g.glowUntil = 0, 0, 0, 0, 0, 0
+	g.gazeOn, g.gazeRounds, g.gazeFrom, g.bountyOn, g.bountyRounds = 0, 0, 0, 0, 0
 	g.clueDeals, g.omens = 0, nil
 	g.portClock, g.portNext = 0, -1
 	g.buildDeck()
@@ -2117,7 +2108,6 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	isNew := !target.Walked // ett rum som någon bara har sett in i är fortfarande nytt
 	g.reveal(nx, ny)
 	target.Walked = true
-	g.markGlow(p.X, p.Y, nx, ny)
 	p.X, p.Y = nx, ny
 	g.noteRoom(p)
 

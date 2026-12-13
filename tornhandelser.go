@@ -13,14 +13,12 @@ import (
 
 // eventSounds är ljudet för varje händelse, bland ljuden i web/audio.js.
 var eventSounds = map[string]string{
-	"andas": "ormen_ror", "guld": "hitta", "ljus": "rost", "skinn": "skinn",
-	"ras": "rasande_golv", "doden": "monster", "klockslag": "klocka",
-	"stannar": "klocka", "draget": "morker", "klirrar": "skatt",
-	"packning": "hitta", "brev": "hitta", "sluter": "ormen_ror",
-	"yngel": "monster", "drommer": "ormen_ror", "kryp": "monster",
-	"tillbaka": "ormen_ror", "blick": "ormen_ror", "skottpeng": "skatt",
-	"skata": "hitta", "vagg": "rasande_golv", "kista": "skatt",
-	"glod": "rost", "vrider": "rasande_golv",
+	"guld": "hitta", "ljus": "rost", "ras": "rasande_golv",
+	"doden": "monster", "klockslag": "klocka", "stannar": "klocka",
+	"klirrar": "skatt", "packning": "hitta", "brev": "hitta",
+	"yngel": "monster", "drommer": "ormen_ror", "tillbaka": "ormen_ror",
+	"blick": "ormen_ror", "skottpeng": "skatt", "skata": "hitta",
+	"vagg": "rasande_golv", "kista": "skatt", "vrider": "rasande_golv",
 }
 
 // towerEventTick slår för en händelse i slutet av rundan och räknar ner
@@ -36,7 +34,6 @@ func (g *Game) towerEventTick() {
 			}
 		}
 	}
-	g.reopenDoors()
 	g.betweenTick()
 	h := &g.data.Handelser
 	if len(h.Lista) == 0 || g.round < h.FranRunda || g.rng.Float64() >= h.Chans {
@@ -57,9 +54,6 @@ func (g *Game) towerEventTick() {
 // eventPossible säger om händelsen kan hända just nu.
 func (g *Game) eventPossible(id string) bool {
 	switch id {
-	case "andas":
-		_, _, _, ok := g.newDoorSpot()
-		return ok
 	case "doden":
 		_, _, ok := g.deathSpot()
 		return ok
@@ -68,23 +62,16 @@ func (g *Game) eventPossible(id string) bool {
 		return ok
 	case "stannar":
 		return g.sun > 0 && g.sun < g.sunMax
-	case "draget":
-		return g.lightRounds == 0
 	case "klirrar":
 		return g.richest() != nil
 	case "packning":
 		return g.plainItem() != ""
 	case "brev":
 		return len(g.letterReaders()) > 0
-	case "sluter":
-		_, ok := g.shutSpot()
-		return ok
 	case "yngel":
 		return g.loneWanderer() != nil
 	case "drommer":
 		return len(g.deck) > 0
-	case "kryp":
-		return len(g.crawlWitnesses()) > 0
 	case "tillbaka":
 		return g.pullCandidate() != nil && g.poorest() != nil
 	case "blick":
@@ -99,8 +86,6 @@ func (g *Game) eventPossible(id string) bool {
 	case "kista":
 		_, _, ok := g.chestSpot()
 		return ok && len(g.inside()) >= 2
-	case "glod":
-		return g.round > g.glowUntil && len(g.inside()) >= 2
 	case "vrider":
 		_, _, ok := g.swapPair()
 		return ok
@@ -126,14 +111,6 @@ func (g *Game) runTowerEvent(id string) bool {
 	vars := map[*Player][]string{}
 	var after func()
 	switch id {
-	case "andas":
-		ax, ay, d, ok := g.newDoorSpot()
-		if !ok {
-			return false
-		}
-		g.rooms[ay][ax].Doors[d] = true
-		g.rooms[ay+dirDY[d]][ax+dirDX[d]].Doors[d.Opp()] = true
-		x, y = ax, ay
 	case "guld":
 		x, y = g.quietSpot()
 		g.spillGold(x, y, e.GuldMin+g.rng.IntN(max(1, e.GuldMax-e.GuldMin+1)), "handelse_guld_tar")
@@ -144,9 +121,6 @@ func (g *Game) runTowerEvent(id string) bool {
 				p.Dark = 0
 			}
 		}
-	case "skinn":
-		x, y = g.quietSpot()
-		g.rooms[y][x].items = append(g.rooms[y][x].items, "skinn")
 	case "ras":
 		cx, cy, ok := g.caveSpot()
 		if !ok {
@@ -168,13 +142,6 @@ func (g *Game) runTowerEvent(id string) bool {
 		x, y = g.chamber()
 	case "stannar":
 		g.sun = min(g.sunMax, g.sun+max(1, e.Sol))
-	case "draget":
-		for _, p := range g.inside() {
-			if g.keepsLight(p) || g.useItem(p, "veke") {
-				continue
-			}
-			p.Dark = max(p.Dark, g.darkRounds(p, max(1, e.Rundor)))
-		}
 	case "klirrar":
 		p := g.richest()
 		if p == nil {
@@ -197,23 +164,6 @@ func (g *Game) runTowerEvent(id string) bool {
 		p := r[g.rng.IntN(len(r))]
 		x, y = p.X, p.Y
 		hit = map[*Player]bool{p: true}
-	case "sluter":
-		sd, ok := g.shutSpot()
-		if !ok {
-			return false
-		}
-		sd.rounds = max(1, e.Rundor)
-		nx, ny := sd.x+dirDX[sd.d], sd.y+dirDY[sd.d]
-		g.rooms[sd.y][sd.x].Doors[sd.d] = false
-		g.rooms[ny][nx].Doors[sd.d.Opp()] = false
-		g.shutDoors = append(g.shutDoors, sd)
-		x, y = sd.x, sd.y
-		hit = map[*Player]bool{}
-		for _, p := range g.inside() {
-			if p.Cellar == 0 && (p.X == sd.x && p.Y == sd.y || p.X == nx && p.Y == ny) {
-				hit[p] = true
-			}
-		}
 	case "yngel":
 		p := g.loneWanderer()
 		t := g.data.monsterType(e.Varelse)
@@ -233,16 +183,6 @@ func (g *Game) runTowerEvent(id string) bool {
 			}
 		}
 		x, y = g.chamber()
-	case "kryp":
-		w := g.crawlWitnesses()
-		if len(w) == 0 {
-			return false
-		}
-		x, y = g.chamber()
-		hit = map[*Player]bool{}
-		for _, p := range w {
-			hit[p] = true
-		}
 	case "tillbaka":
 		t, q := g.pullCandidate(), g.poorest()
 		if t == nil || q == nil {
@@ -302,13 +242,6 @@ func (g *Game) runTowerEvent(id string) bool {
 		}
 		x, y = cx, cy
 		g.rooms[y][x].chest = e.GuldMin + g.rng.IntN(max(1, e.GuldMax-e.GuldMin+1))
-	case "glod":
-		g.glowUntil = g.round + max(1, e.Rundor)
-		for yy := range g.size {
-			for xx := range g.size {
-				g.rooms[yy][xx].glowed = false
-			}
-		}
 	case "vrider":
 		a, b, ok := g.swapPair()
 		if !ok {
@@ -426,92 +359,13 @@ func (g *Game) eventHere(p *Player, id string) {
 		}
 	case "guld":
 		g.pickUpGold(p)
-	case "skinn", "packning":
+	case "packning":
 		g.pickUp(p)
 	case "brev":
 		g.readLetter(p)
 	case "yngel":
 		g.announceMonster(p)
 	}
-}
-
-// shutDoor är en dörr som tornet har slutit: från rummet (x, y) åt d, i
-// rounds rundor till.
-type shutDoor struct {
-	x, y   int
-	d      Dir
-	rounds int
-}
-
-// shutSpot är en dörr mellan två vanliga rum som någon har sett, där det
-// ändå finns en annan väg mellan rummen. Tornet stänger aldrig den enda
-// vägen någonstans.
-func (g *Game) shutSpot() (shutDoor, bool) {
-	var spots []shutDoor
-	for y := range g.size {
-		for x := range g.size {
-			r := &g.rooms[y][x]
-			if !r.Revealed || r.Kind != "rum" {
-				continue
-			}
-			for _, d := range []Dir{East, South} {
-				nx, ny := x+dirDX[d], y+dirDY[d]
-				if !g.inBounds(nx, ny) || !r.Doors[d] {
-					continue
-				}
-				if n := &g.rooms[ny][nx]; n.Revealed && n.Kind == "rum" && g.otherWay(x, y, d) {
-					spots = append(spots, shutDoor{x: x, y: y, d: d})
-				}
-			}
-		}
-	}
-	if len(spots) == 0 {
-		return shutDoor{}, false
-	}
-	return spots[g.rng.IntN(len(spots))], true
-}
-
-// otherWay säger om man kan gå från rummet (x, y) till grannen åt d genom
-// rum man har sett, utan dörren mellan dem.
-func (g *Game) otherWay(x, y int, d Dir) bool {
-	tx, ty := x+dirDX[d], y+dirDY[d]
-	type pos struct{ x, y int }
-	seen := map[pos]bool{{x, y}: true}
-	queue := []pos{{x, y}}
-	for len(queue) > 0 {
-		c := queue[0]
-		queue = queue[1:]
-		r := &g.rooms[c.y][c.x]
-		for dd := North; dd <= West; dd++ {
-			if c.x == x && c.y == y && dd == d || !r.Doors[dd] {
-				continue
-			}
-			n := pos{c.x + dirDX[dd], c.y + dirDY[dd]}
-			if !g.inBounds(n.x, n.y) || seen[n] || !g.rooms[n.y][n.x].Revealed || g.rooms[n.y][n.x].blocked > 0 {
-				continue
-			}
-			if n.x == tx && n.y == ty {
-				return true
-			}
-			seen[n] = true
-			queue = append(queue, n)
-		}
-	}
-	return false
-}
-
-// reopenDoors räknar ner de slutna dörrarna och öppnar dem igen.
-func (g *Game) reopenDoors() {
-	left := g.shutDoors[:0]
-	for _, sd := range g.shutDoors {
-		if sd.rounds--; sd.rounds > 0 {
-			left = append(left, sd)
-			continue
-		}
-		g.rooms[sd.y][sd.x].Doors[sd.d] = true
-		g.rooms[sd.y+dirDY[sd.d]][sd.x+dirDX[sd.d]].Doors[sd.d.Opp()] = true
-	}
-	g.shutDoors = left
 }
 
 // loneWanderer är den som står ensam längst in i tornet, långt från
@@ -568,7 +422,7 @@ func (g *Game) letterReaders() []*Player {
 }
 
 // quietSpot är ett vanligt rum där ingen står och ingen har varit: där
-// guldet eller skinnet hamnar, så att man måste gå dit.
+// guldet eller packningen hamnar, så att man måste gå dit.
 func (g *Game) quietSpot() (int, int) {
 	var spots [][2]int
 	for y := range g.size {
@@ -585,38 +439,6 @@ func (g *Game) quietSpot() (int, int) {
 	}
 	s := spots[g.rng.IntN(len(spots))]
 	return s[0], s[1]
-}
-
-// newDoorSpot är två grannrum som båda finns men saknar dörr mellan sig,
-// där tornet kan öppna en ny.
-func (g *Game) newDoorSpot() (int, int, Dir, bool) {
-	type spot struct {
-		x, y int
-		d    Dir
-	}
-	var spots []spot
-	for y := range g.size {
-		for x := range g.size {
-			r := &g.rooms[y][x]
-			if !r.Revealed || r.Kind != "rum" {
-				continue
-			}
-			for _, d := range []Dir{East, South} {
-				nx, ny := x+dirDX[d], y+dirDY[d]
-				if !g.inBounds(nx, ny) || r.Doors[d] {
-					continue
-				}
-				if n := &g.rooms[ny][nx]; n.Revealed && n.Kind == "rum" {
-					spots = append(spots, spot{x, y, d})
-				}
-			}
-		}
-	}
-	if len(spots) == 0 {
-		return 0, 0, 0, false
-	}
-	s := spots[g.rng.IntN(len(spots))]
-	return s.x, s.y, s.d, true
 }
 
 // caveSpot är ett vanligt rum som någon har gått igenom, där taket kan
@@ -653,24 +475,4 @@ func (g *Game) deathSpot() (int, int, bool) {
 	}
 	s := spots[g.rng.IntN(len(spots))]
 	return s[0], s[1], true
-}
-
-// crawlWitnesses är de som ser krypen fly från kammaren: inne, inte i
-// valven och inte i kammaren, och högst avstand rum från den.
-func (g *Game) crawlWitnesses() []*Player {
-	e := g.data.towerEvent("kryp")
-	if e == nil {
-		return nil
-	}
-	cx, cy := g.chamber()
-	var w []*Player
-	for _, p := range g.inside() {
-		if p.Cellar > 0 || g.isChamber(p.X, p.Y) {
-			continue
-		}
-		if abs(p.X-cx)+abs(p.Y-cy) <= max(1, e.Avstand) {
-			w = append(w, p)
-		}
-	}
-	return w
 }

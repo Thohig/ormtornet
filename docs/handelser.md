@@ -34,25 +34,25 @@ den som står där får en egen text. Varje händelse står i krönikan
 
 | Händelse | Bild | Vad som händer |
 | --- | --- | --- |
-| Tornet andas | `andas` | en ny dörr öppnas mellan två rum som finns |
 | Guld ur sprickan | `spricka` | 20–45 guld rasar ut i ett rum ingen har varit i |
 | Ljus genom gluggarna | `gluggar` | mörkret biter inte på någon i tre rundor |
-| Ömsat skinn | `ormskinn` | Ormens skinn, ett förbannat föremål värt 30 guld, hamnar i ett rum ingen har varit i; med det i väskan väcker var fjärde näve ormen |
 | Ett ras | `ras` | ett rum man har gått i går inte att gå in i på tre rundor; den som stod där tar en skada och faller ner i valven |
 | Den döde vandrar | `doden` | ett väsen av vita ben reser sig där någon har dött |
 | Klockslaget | `klockslag` | solen sjunker en handsbredd, och den som står i kammaren får en säker näve |
 | Klockan stannar | `klocka_stilla` | solen sjunker inte den rundan; aldrig när solen är full |
-| Draget | `draget` | alla som inte bär ljus får mörker en runda; inte medan ljuset faller genom gluggarna, och Lyktbäraren och veken klarar sig |
 | Det klirrar | `klirrar` | alla hör åt vilket håll den som bär mest står, men inte vem; den rike och de bredvid får egna texter |
 | Den glömda packningen | `packning` | ett föremål som inte är förbannat eller ett brev hamnar i ett rum ingen har varit i |
 | Brevet under dörren | `brev_dorr` | en vandrare som inte står i mörkret eller valven får ett brev; bara hen märker det |
-| Tornet sluter sig | `sluter` | en dörr mellan två rum stängs i tre rundor, men bara där det finns en annan väg mellan rummen |
 | Yngel ur väggen | `yngel_vagg` | ett yngel kryper fram hos den som står ensam längst från portarna; bara hen märker det |
 | Ormen drömmer | `drom` | två kort läggs i ormens lek, sovkort eller vakna-kort; alla märker att ormen rör sig, och den i kammaren vet åt vilket håll |
-| Kryp som flyr | `kryp` | de som står högst tre rum från kammaren ser kryp komma från det hållet; bara de märker det |
 
 Händelserna gynnar bara den som drabbas eller hinner dit först, så att
 tävlingen förblir var och ens.
+
+Tornet andas, Ömsat skinn, Draget, Tornet sluter sig, Kryp som flyr och
+Spåren glöder (mellan vandrarna) togs bort 2026-12-13, eftersom de
+påverkade spelet minst (lattare-handelser.md). Ormens skinn hittas nu
+som andra förbannade föremål.
 
 ### Händelserna mellan vandrarna
 
@@ -67,7 +67,6 @@ där vandrarna påverkar varandra (`vandrarhandelser.go`):
 | Skatan | `skata` | ett föremål som inte är förbannat flyger från en vandrare till en annan i ett annat rum; båda vet åt vilket håll den andre står |
 | Väggen faller | `vagg_faller` | väggen mellan två vandrare i grannrum rasar, och var och en ser den andres rum på kartan |
 | Kistan med två lås | `kista` | 30–60 guld i en kista i ett rum någon har gått i; den går bara upp när två står där, och den som bänder (S) tar allt |
-| Spåren glöder | `spar_glod` | i tre rundor ser alla på kartan rummen där någon går |
 | Golvet vrider sig | `vrider` | två vandrare i vanliga rum utan varelser byter plats |
 
 **Tornet drar tillbaka** är aldrig frivilligt för den som dras in, men
@@ -123,11 +122,8 @@ Kartritaren har därför ingen egen dryck längre, och Ormtjusaren har Kraft
   säkra hälften av guldet räknas i placeringen.
 
 - AI-spelarna går efter den glömda packningen, guldet ur sprickan, kistan
-  och klirret sedan 2026-12-13 (modigare-ai.md), men bryr sig inte om
-  krypen.
-- En sluten dörr syns inte på kartan som sluten; den är borta tills den
-  öppnas igen.
+  och klirret sedan 2026-12-13 (modigare-ai.md).
 - AI-spelarna minns ett rasat rum när de har gått in i väggen av det
-  (sedan 2026-12-13); de går inte efter löst guld eller skinnet.
+  (sedan 2026-12-13); de går inte efter löst guld.
 - Ett rasat rum syns inte på kartan; man märker det när man försöker gå
   in.
