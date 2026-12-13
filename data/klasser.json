@@ -18,7 +18,7 @@
       "liv": 0,
       "kraft": 3,
       "forsvar": 2,
-      "drycker": 0,
+      "drycker": 1,
       "varden": { "sok_guld": 0.5 }
     },
     {
@@ -34,7 +34,7 @@
       "liv": 0,
       "kraft": 2,
       "forsvar": 2,
-      "drycker": 0,
+      "drycker": 1,
       "varden": { "byte": 0.5, "kammar_guld": 1.25, "inga_drycker": 1, "foremal_i_stallet": 0.5, "dod_guld": 2 }
     },
     {
@@ -45,12 +45,12 @@
       "namn": "Örtkvinnan",
       "kort": "örtkvinnan",
       "beskrivning": "Kokar drycker av det som växer i diken. Vet vad som läker och vad som dödar.",
-      "styrka": "Börjar med en dryck, en dryck ger tre liv, och gift biter inte på henne.",
+      "styrka": "Börjar med två drycker, en dryck ger tre liv, och gift biter inte på henne.",
       "svaghet": "Tappar mycket mer skatt när ormen vaknar.",
       "liv": 0,
       "kraft": 0,
       "forsvar": 2,
-      "drycker": 1,
+      "drycker": 2,
       "varden": { "dryck_helar": 3, "extra_forlust": 0.5 }
     },
     {
@@ -66,7 +66,7 @@
       "liv": 0,
       "kraft": 0,
       "forsvar": 2,
-      "drycker": 0,
+      "drycker": 1,
       "varden": {}
     },
     {
@@ -82,7 +82,7 @@
       "liv": 0,
       "kraft": 2,
       "forsvar": 2,
-      "drycker": 0,
+      "drycker": 1,
       "varden": { "ormskada": 2, "sok_guld": 0.5 }
     },
     {
@@ -98,7 +98,7 @@
       "liv": 0,
       "kraft": 0,
       "forsvar": 3,
-      "drycker": 0,
+      "drycker": 1,
       "varden": {}
     }
   ],

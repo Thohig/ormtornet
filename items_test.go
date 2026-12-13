@@ -351,13 +351,12 @@ func TestLetterAndDeathDrop(t *testing.T) {
 	}
 }
 
-// Kartritaren har ingen egen dryck sedan kammaren slumpas nära mitten
-// (docs/handelser.md, balansen).
+// Kartritaren har ingen egen dryck utöver den alla börjar med sedan
+// 2026-12-13 (docs/smasakerna.md).
 func TestMapMakerHasNoPotion(t *testing.T) {
-	g, p, o := withClass(t, "kartritare")
-	o.classID = ""
-	if p.Potions != g.startPotions(o) {
-		t.Fatalf("kartritaren har %d drycker, utan klass %d", p.Potions, g.startPotions(o))
+	_, p, _ := withClass(t, "kartritare")
+	if p.Potions != 1 {
+		t.Fatalf("kartritaren har %d drycker", p.Potions)
 	}
 }
 

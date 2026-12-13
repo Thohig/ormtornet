@@ -6,6 +6,12 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### En dryck till och småsakerna
+
+- Alla börjar med en dryck, och Örtkvinnan med två (docs/smasakerna.md).
+  I simuleringen når 32 och 35 % kammaren med fyra och sex AI-spelare,
+  mot 26 och 28 % förut, och 19 och 17 % dör, mot 17 och 13 %.
+
 ### Provspelare som spelar mer som människor
 
 - Robotarna i `verktyg/provspelare.mjs` har lynnen: försiktig, girig,

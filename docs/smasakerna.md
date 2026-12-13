@@ -1,6 +1,7 @@
 # En dryck till och småsakerna
 
-Förslag 2026-12-13. Inget är byggt.
+Förslag 2026-12-13. Steg 1–8 byggs samma dag; se Stegen som byggdes
+sist.
 
 Det som återstod efter de lättare händelserna (lattare-handelser.md),
 provspelarna (manskliga-provspelare.md) och provspelet 2026-12-13, och
@@ -149,3 +150,23 @@ Det mäts i simuleringen.
 Varje steg får en commit, och README, boken, `docs/andringar.md` och
 att-gora.md skrivs om när det är byggt. Testerna, robotarna och
 webbläsarprovet körs efter stegen 3, 4 och 7.
+
+## Stegen som byggdes
+
+1. **En dryck till.** Simuleringen, 3000 vandringar på Normal:
+
+   | AI-spelare | Nådde kammaren | Dog | Klasserna vinner |
+   |---|---|---|---|
+   | 4 | 32 % (förut 26 %) | 19 % (förut 17 %) | 20–30 % (förut 22–28 %) |
+   | 6 | 35 % (förut 28 %) | 17 % (förut 13 %) | 14–19 % (förut 16–20 %) |
+
+   På Svår når 22 % kammaren och 34 % dör.
+
+   Tjuven går upp mest, från 27 till 30 %, och Örtkvinnan dör oftast
+   (27 %), som förut (24 %). Två andra varianter gav ingen jämnare
+   balans:
+   - Tjuven utan dryck: 24 % med fyra men 13 % med sex.
+   - Örtkvinnan med tre drycker: samma siffror som med två.
+
+   Därför står förslaget kvar.
+

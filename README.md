@@ -463,7 +463,7 @@ igen.
 |---|---|---|---|
 | Legoknekten | 3 / 2 | slår hårdast av alla | hittar hälften så mycket guld när hen söker |
 | Tjuven | 2 / 2 | en fjärdedel mer guld ur kammaren och dubbelt så mycket av den dödes guld (det extra kommer ur tornet), hittar oftare föremål, ingen märker när ormen rör sig vid hens näve, river hälften i strid mot vandrare | hittar aldrig drycker när hen söker |
-| Örtkvinnan | 0 / 2 | börjar med en dryck, en dryck ger tre liv, tål gift | tappar mycket mer skatt när ormen vaknar |
+| Örtkvinnan | 0 / 2 | börjar med två drycker, en dryck ger tre liv, tål gift | tappar mycket mer skatt när ormen vaknar |
 | Kartritaren | 0 / 2 | ser genom dörrarna in i rummen bredvid, ser alla rum som någon har hittat och var någon har dött (ett x i hörnet), hittar alltid en hemlig gång om det går | flyr hen ur en strid träffar slaget mot ryggen alltid |
 | Ormtjusaren | 2 / 2 | ser i kammaren hur många vakna-kort som är kvar, ormen skadar inte hen när den vaknar | hittar hälften så mycket guld när hen söker |
 | Pilgrimen | 0 / 3 | ledtrådar och varsel dubbelt så ofta, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
@@ -736,7 +736,8 @@ visar sedan för alla att något har hänt där.
 | Eko             | alla får veta var du är                             |
 
 Du har 7 liv på svårigheten Normal, och klassen kan ge fler (legoknekten
-har 8). Den som når noll liv dör.
+har 8). Den som når noll liv dör. Alla börjar med en dryck, och
+Örtkvinnan med två.
 
 Ett vanligt rum kan sökas igenom en gång (S). Man kan hitta skatt, en dryck,
 ett föremål, en hemlig gång till ett grannrum, eller utlösa en fälla. En

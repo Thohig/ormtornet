@@ -188,7 +188,7 @@ func TestKartritareFleeAlwaysHit(t *testing.T) {
 
 func TestOrtkvinna(t *testing.T) {
 	g, pa, _ := withClass(t, "ortkvinna")
-	if pa.Potions != 1 {
+	if pa.Potions != 2 {
 		t.Fatalf("%d drycker", pa.Potions)
 	}
 	putInRoom(g, pa, 4, 3)
