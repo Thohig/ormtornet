@@ -497,8 +497,10 @@ export class IsoKarta {
     const niva = this.niva();
     const slutet = niva === 4 && state.phase === "slut";
     const rum = state.rooms.filter((r) => !this.landar.has(r.x + "," + r.y));
-    const nyckel = this.storleken + "|" + (slutet ? 1 : 0) + "|" +
-      rum.map((r) => [r.x, r.y, r.d.map(Number).join(""), r.k, r.exit, r.stangd ? 1 : 0, (r.in || []).join("+")].join(",")).join(";");
+    const jag = state.players.find((p) => p.id === state.you);
+    const morker = (state.dark || 0) > 0 && jag && state.phase === "spel" ? jag.x + "," + jag.y : "";
+    const nyckel = this.storleken + "|" + (slutet ? 1 : 0) + "|" + morker + "|" +
+      rum.map((r) => [r.x, r.y, r.d.map(Number).join(""), r.k, r.exit, r.stangd ? 1 : 0, (r.in || []).join("+"), r.kista ? 1 : 0, r.rasat ? 1 : 0].join(",")).join(";");
     if (nyckel !== this.tornNyckel) {
       this.tornNyckel = nyckel;
       this.byggTorn({ ...state, rooms: rum }, slutet);
@@ -644,6 +646,16 @@ export class IsoKarta {
     };
     const kanter = new Map<string, { oppen: boolean; port: boolean; stangd: boolean; h: boolean; x: number; z: number }>();
 
+    // I mörkret syns inte rummets murar: man trevar sig fram, så kanterna
+    // runt det egna rummet ritas inte alls (docs/smasakerna.md).
+    const jag = state.players.find((p) => p.id === state.you);
+    const morker = new Set<string>();
+    if ((state.dark || 0) > 0 && jag && jag.x >= 0 && state.phase === "spel") {
+      morker.add("h" + jag.x + "," + jag.y);
+      morker.add("v" + (jag.x + 1) + "," + jag.y);
+      morker.add("h" + jag.x + "," + (jag.y + 1));
+      morker.add("v" + jag.x + "," + jag.y);
+    }
     const kant = (nyckel: string, h: boolean, x: number, z: number) => {
       let k = kanter.get(nyckel);
       if (!k) {
@@ -682,9 +694,13 @@ export class IsoKarta {
       });
       if (r.k === "kammare") this.byggKammare(r);
       (r.in || []).forEach((namn) => I.bygg(namn, inreda, r.x * S, r.y * S, S, r.x * 31 + r.y * 17 + 1));
-      // Facklorna sitter på murarna som vetter mot kameran, norra och västra.
-      fackla(r.x * S + S * 0.22, r.y * S + VT / 2, 0, 1);
-      fackla(r.x * S + VT / 2, r.y * S + S * 0.78, 1, 0);
+      // Kistan med två lås och ett ras syns på kartan (docs/smasakerna.md).
+      if (r.kista) I.bygg("kista", inreda, r.x * S, r.y * S, S, r.x * 13 + r.y * 7 + 3);
+      if (r.rasat) I.bygg("ras", inreda, r.x * S, r.y * S, S, r.x * 11 + r.y * 5 + 2);
+      // Facklorna sitter på murarna som vetter mot kameran, norra och västra,
+      // men inte i mörkret, där murarna inte syns.
+      if (!morker.has("h" + r.x + "," + r.y)) fackla(r.x * S + S * 0.22, r.y * S + VT / 2, 0, 1);
+      if (!morker.has("v" + r.x + "," + r.y)) fackla(r.x * S + VT / 2, r.y * S + S * 0.78, 1, 0);
     });
 
     const lada = (lista: THREE.BufferGeometry[], w: number, h: number, d: number, x: number, y: number, z: number) => {
@@ -704,6 +720,7 @@ export class IsoKarta {
       for (let i = 0; i < antal; i++) at(k, vaggar, a - VT / 2 + 0.35 + i * 0.9 + (len - 0.2 - antal * 0.9) / 2, VH + 0.11, 0.42, 0.22, VT);
     };
     kanter.forEach((k, nyckel) => {
+      if (morker.has(nyckel)) return;
       if (!k.oppen && !k.port) {
         stycke(k, 0, S);
         return;

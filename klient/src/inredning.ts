@@ -241,6 +241,26 @@ export function bygg(namn: string, lagg: Lagg, ox: number, oz: number, S: number
       });
       break;
     }
+    case "kista": {
+      // Kistan med två lås mitt i rummet: trä, järnband och två lås av
+      // mässing, så stor att den syns på långt håll.
+      const x = S / 2 + 0.4, z = S / 2 + 0.5;
+      v.lada("#8a5a32", 1.3, 0.62, 0.82, x, 0.31, z);
+      v.lada("#a06a3a", 1.36, 0.2, 0.88, x, 0.72, z);
+      [-0.42, 0, 0.42].forEach((dx) => v.lada("jarn", 0.08, 0.86, 0.92, x + dx, 0.42, z));
+      [-0.22, 0.22].forEach((dx) => v.lada("#e0b84a", 0.16, 0.18, 0.07, x + dx, 0.55, z + 0.45));
+      break;
+    }
+    case "ras": {
+      // Ett ras: en hög sten över hela golvet, och damm.
+      for (let i = 0; i < 26; i++) {
+        const a = v.slump() * Math.PI * 2, d = Math.sqrt(v.slump()) * S * 0.36;
+        const r = 0.18 + v.slump() * 0.26;
+        v.sten("#77706a", r, S / 2 + Math.cos(a) * d, r * 0.6 + (d < S * 0.15 ? 0.35 : 0), S / 2 + Math.sin(a) * d);
+      }
+      v.sten("#8a837a", 0.55, S / 2, 0.45, S / 2, 0.9);
+      break;
+    }
     case "stenhog": {
       const x = 0.95, z = S - 1.2;
       for (let i = 0; i < 7; i++) {

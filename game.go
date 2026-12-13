@@ -827,6 +827,7 @@ type roomView struct {
 	Shut  bool     `json:"stangd,omitempty"` // porten har slutit sig
 	Other bool     `json:"a,omitempty"`      // ett rum bara andra har hittat (kartritaren), för minikartan
 	Kista bool     `json:"kista,omitempty"`  // kistan med två lås står här
+	Rasat bool     `json:"rasat,omitempty"`  // rummet har rasat och går inte att gå in i
 }
 
 type resultView struct {
@@ -1079,6 +1080,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 			rv.Fell = len(r.fell) > 0 && g.is(me, "kartritare")
 			rv.Other = me.known != nil && !me.known[y][x] && g.phase != phaseEnd
 			rv.Kista = r.chest > 0 && g.phase == phasePlay
+			rv.Rasat = r.blocked > 0 && g.phase == phasePlay
 			if r.HasExit {
 				rv.Exit = int(r.Exit)
 				rv.Shut = r.Shut
@@ -2106,6 +2108,9 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	if target.blocked > 0 {
 		g.soundTo(p, "vagg")
 		g.logTo(p, g.data.Text("ras_stangt"), "dim")
+		// Den som har gått in i raset ser stenarna på kartan (docs/smasakerna.md).
+		g.reveal(nx, ny)
+		p.known[ny][nx] = true
 		g.botBlocked(p, nx, ny)
 		return
 	}

@@ -176,6 +176,7 @@ const Minikarta = (() => {
       const cls = ["mk-rum"];
       if (r.a) cls.push("mk-andras");
       if (r.k === "kammare") cls.push("mk-kammare");
+      if (r.rasat) cls.push("mk-rasat");
       el("polygon", { points: pts([[r.x + g, r.y + g], [r.x + 1 - g, r.y + g], [r.x + 1 - g, r.y + 1 - g], [r.x + g, r.y + 1 - g]]), class: cls.join(" ") }, svg);
     });
     // Dörrarna som streck från mitten ut över kanten, så att en dörr till
@@ -191,6 +192,11 @@ const Minikarta = (() => {
         const ex = mx + DX[d] * 0.62, ey = my + DY[d] * 0.62;
         line(mx + DX[d] * 0.3, my + DY[d] * 0.3, ex, ey, "mk-port" + (r.stangd ? " mk-stangd" : ""));
         line(ex - px * 0.22, ey - py * 0.22, ex + px * 0.22, ey + py * 0.22, "mk-port" + (r.stangd ? " mk-stangd" : ""));
+      }
+      if (r.kista) {
+        // Kistan med två lås: en liten fyrkant i rummet.
+        const s = 0.13;
+        el("polygon", { points: pts([[mx - s, my - s * 0.7], [mx + s, my - s * 0.7], [mx + s, my + s * 0.7], [mx - s, my + s * 0.7]]), class: "mk-kista" }, svg);
       }
       if (r.dod) {
         const s = 0.16;

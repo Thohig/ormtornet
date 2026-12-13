@@ -15,6 +15,8 @@ export interface Rum {
   stangd?: boolean; // porten har slutit sig
   a?: boolean; // ett rum bara andra har hittat (kartritaren), för minikartan
   in?: string[]; // inredningen, efter rumstypen (inredning.ts)
+  kista?: boolean; // kistan med två lås står här
+  rasat?: boolean; // rummet har rasat och går inte att gå in i
 }
 
 export interface Vandrare {

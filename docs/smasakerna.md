@@ -171,4 +171,9 @@ webbläsarprovet körs efter stegen 3, 4 och 7.
    Därför står förslaget kvar.
 2. **Solgränsen i rundor:** `sol_minst_rundor` (6) med `sunRoundsLeft`,
    och testet `TestPullNeedsRoundsOfSun`.
+3. **Kartan:** kistan och raset ritas i `klient/src/inredning.ts`. Tornet
+   skickar `rasat`, och den som går in i väggen av ett ras får rummet på
+   sin karta. I mörkret ritas varken murar eller facklor runt det egna
+   rummet. Minikartan har en prick för kistan och ett mörkt rum för
+   raset. Testet heter `TestCaveAndChestOnMap`.
 

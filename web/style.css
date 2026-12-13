@@ -737,6 +737,8 @@ body.touch .isotangenter span.over-kort { opacity: 0.35; }
 #minikarta .mk-port { stroke: var(--hi); stroke-width: 2; }
 #minikarta .mk-port.mk-stangd { stroke: var(--warn); stroke-opacity: 0.7; }
 #minikarta .mk-dod { stroke: var(--warn); stroke-width: 1.3; }
+#minikarta .mk-rum.mk-rasat { fill: rgba(40, 36, 32, 0.85); stroke-dasharray: 1 2; }
+#minikarta .mk-kista { fill: var(--hi); stroke: #000; stroke-width: 0.8; }
 #minikarta .mk-du { fill: var(--hi); stroke: #000; stroke-width: 1; }
 #minikarta .mk-vy { fill: rgba(255, 231, 176, 0.05); stroke: var(--dim); stroke-width: 1; stroke-dasharray: 3 3; }
 #minikarta .mk-n { fill: var(--chalk); font: 10px Menlo, Monaco, monospace; opacity: 0.8; }

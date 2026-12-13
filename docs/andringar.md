@@ -14,6 +14,10 @@ eller leder tornet.
 - Tornet drar bara tillbaka den som gick ut när solen räcker minst sex
   rundor till. Förut räknades det i handsbredder, så när solen sjönk
   fortare kunde den som drogs in ha bara fyra rundor.
+- Kartan visar kistan med två lås och ett rasat rum, som en hög sten,
+  också på minikartan. Den som går in i väggen av ett ras ser rummet. I
+  mörkret ritas inga murar runt ens rum, så att man ser att man kan
+  pröva alla håll.
 
 ### Provspelare som spelar mer som människor
 
