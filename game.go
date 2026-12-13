@@ -968,6 +968,41 @@ func (g *Game) answerTo(p *Player, text, class string) {
 	}
 }
 
+// noticeMsg är ett besked: något om de andra eller om tornet som inte är
+// ett spelkort, som att någon lämnade. Spelarsidan visar det en stund
+// överst, och i lobbyn som en rad under Redo (docs/utan-loggen.md). Kvar
+// står tills nästa besked; ett tomt besked tar bort det.
+type noticeMsg struct {
+	T    string `json:"t"`
+	Text string `json:"text"`
+	C    string `json:"c,omitempty"`
+	Kvar bool   `json:"kvar,omitempty"`
+}
+
+func (g *Game) noticeTo(p *Player, text, class string) {
+	if p != nil {
+		g.send(p.client, noticeMsg{T: "besked", Text: text, C: class})
+	}
+}
+
+func (g *Game) noticeOthers(except *Player, text, class string) {
+	for _, p := range g.players {
+		if p != nil && p != except {
+			g.noticeTo(p, text, class)
+		}
+	}
+}
+
+// noticeStay är ett besked till alla som står kvar, som att tornet snart
+// stängs. Tom text tar bort det.
+func (g *Game) noticeStay(text, class string) {
+	for _, p := range g.players {
+		if p != nil {
+			g.send(p.client, noticeMsg{T: "besked", Text: text, C: class, Kvar: true})
+		}
+	}
+}
+
 // answerNext svarar på draget när rundan avgörs, i panelen Nu under nästa
 // runda (docs/utan-loggen.md).
 func (g *Game) answerNext(p *Player, text, class string) {
@@ -1304,9 +1339,9 @@ func (g *Game) Join(c *Client, rawName string) {
 			p.client, c.player = c, p
 			g.checkAwait()
 			g.broadcastState()
-			g.logTo(p, g.data.Text("tillbaka"), "syn")
+			g.noticeTo(p, g.data.Text("tillbaka"), "syn")
 			g.retellRoom(p)
-			g.logOthers(p, g.data.Text("atervander", "namn", p.Name), "info")
+			g.noticeOthers(p, g.data.Text("atervander", "namn", p.Name), "info")
 			return
 		}
 	}
@@ -1354,9 +1389,9 @@ func (g *Game) Join(c *Client, rawName string) {
 		p.Status = statusNew
 		g.broadcastState()
 		g.soundAll("ansluter")
-		g.logTo(p, g.data.Text("namn_givet", "namn", name), "rost")
-		g.logTo(p, g.data.Text("sen_ankomst", "namn", name), "syn")
-		g.logOthers(p, g.data.Text("ansluter", "namn", name, "horn", g.data.Horn[slot]), "info")
+		g.noticeTo(p, g.data.Text("namn_givet", "namn", name), "rost")
+		g.noticeTo(p, g.data.Text("sen_ankomst", "namn", name), "syn")
+		g.noticeOthers(p, g.data.Text("ansluter", "namn", name, "horn", g.data.Horn[slot]), "info")
 		g.recount()
 		return
 	}
@@ -1364,12 +1399,12 @@ func (g *Game) Join(c *Client, rawName string) {
 
 	g.broadcastState()
 	g.soundAll("ansluter")
-	g.logTo(p, g.data.Text("namn_givet", "namn", name), "rost")
-	g.logTo(p, g.data.Text("valkommen", "namn", name, "horn", horn), "syn")
+	g.noticeTo(p, g.data.Text("namn_givet", "namn", name), "rost")
+	g.noticeTo(p, g.data.Text("valkommen", "namn", name, "horn", horn), "syn")
 	// Portrummet beskrivs först när vandringen börjar (atTheGate i here.go).
 	// AI-vandrarna och hur man blir redo står inte i loggen: prickarna och
 	// texten om Enter på kartan visar det (docs/kortare-logg.md).
-	g.logOthers(p, g.data.Text("ansluter", "namn", name, "horn", horn), "info")
+	g.noticeOthers(p, g.data.Text("ansluter", "namn", name, "horn", horn), "info")
 	g.walkinJoined()
 	g.recount()
 }
@@ -1385,7 +1420,7 @@ func (g *Game) Leave(c *Client) {
 	if g.phase == phasePlay {
 		p.awayRound = g.round
 	}
-	g.logOthers(p, g.data.Text("lamnar", "namn", p.Name), "dim")
+	g.noticeOthers(p, g.data.Text("lamnar", "namn", p.Name), "dim")
 	g.checkAwait()
 	if g.phase == phaseChoose {
 		// Under klassvalet behåller man sin plats, som under vandringen, så
@@ -1517,14 +1552,6 @@ func (g *Game) toLobby(why string) {
 	g.voteStop()
 	g.setPhase(phaseLobby)
 	g.level = 1 // tornet i lobbyn har inte börjat avslöja något
-	if why != "" {
-		// Före raderna om AI-spelare som kommer eller går.
-		for _, p := range g.players {
-			if p != nil && p.client != nil {
-				g.logTo(p, g.data.Text(why), "syn")
-			}
-		}
-	}
 	g.dropAbsent()
 	g.syncBots(true) // de som lämnade, eller ett nytt antal AI-spelare
 	g.resetClasses()
@@ -1538,7 +1565,12 @@ func (g *Game) toLobby(why string) {
 	// Spelarsidan börjar en ny logg med den här raden (docs/kortare-logg.md),
 	// när den vet att lobbyn har börjat: tillståndet först.
 	g.broadcastState()
-	g.logAll(g.data.Text("nytt_torn"), "syn")
+	// Raderna står i lobbyn, som sidan visar när den vet att lobbyn har
+	// börjat (docs/utan-loggen.md).
+	if why != "" {
+		g.noticeOthers(nil, g.data.Text(why), "syn")
+	}
+	g.noticeOthers(nil, g.data.Text("nytt_torn"), "syn")
 }
 
 // newTower bygger ett nytt torn och ställer alla vid sina portar.
@@ -1895,15 +1927,14 @@ func (g *Game) resolve() {
 		g.endGame()
 	case g.sun <= 0 && !g.graceUsed && g.anyGracedInside():
 		text := g.data.Text("solnedgang")
-		g.logOutside(text, "varn")
-		g.bigCardInside(gameCard{Slag: "sol", Bild: "sol", Rubrik: g.data.Text("kort_sol"), Text: text})
+		g.bigCardAll(gameCard{Slag: "sol", Bild: "sol", Rubrik: g.data.Text("kort_sol"), Text: text})
 		g.soundAll("solnedgang")
 		g.portGrace()
 		g.round++
 		g.startRound()
 	case g.sun <= 0:
 		if !g.graceUsed {
-			g.logAll(g.data.Text("solnedgang"), "varn")
+			g.noticeOthers(nil, g.data.Text("solnedgang"), "varn")
 			g.soundAll("solnedgang")
 		}
 		g.endGame()
@@ -1974,8 +2005,7 @@ func (g *Game) sunWarning(before int) {
 		g.soundAll("solvarning")
 		// Också när solen hoppar ända ner till en runda kommer det stora
 		// kortet (docs/fler-spelkort.md).
-		g.logOutside(text, "varn")
-		g.bigCardInside(gameCard{Slag: "sol", Bild: "sol", Rubrik: g.data.Text("kort_sol"), Text: text})
+		g.bigCardAll(gameCard{Slag: "sol", Bild: "sol", Rubrik: g.data.Text("kort_sol"), Text: text})
 	}
 }
 

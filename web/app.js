@@ -567,6 +567,12 @@ function handle(msg) {
       // Det man hör hörs också, dämpat och från rätt håll (web/audio.js).
       if (msg.kort) Sound.heard(msg.kort.slag, msg.kort.mot);
       break;
+    case "besked":
+      // Något om de andra eller om tornet: en rad i lobbyn, annars en stund
+      // överst på sidan (docs/utan-loggen.md).
+      if (!state || state.phase === "lobby") lobbyLine(msg.text, msg.c);
+      else Besked.show(msg.text, msg.c, msg.kvar);
+      break;
     case "rum":
       Log.room(msg);
       break;
@@ -2303,6 +2309,53 @@ function lobbyScene() {
     svgEl("rect", { x: lx - 4.5 * s, y: ly + 14 * s, width: 9 * s, height: 1.6 * s, class: "lock" }, lykta);
   }
 }
+
+// Besked: något om de andra eller om tornet som inte är ett spelkort, som
+// att någon lämnade eller att tornet snart stängs. Det står en stund
+// överst på sidan och tonar bort; ett besked som ska stå kvar (kvar) står
+// tills nästa, och ett tomt tar bort det (noticeMsg i game.go).
+const Besked = (() => {
+  const BESKED_MS = 5000;
+  const queue = [];
+  let timer = 0;
+  let stay = null;
+  function paint(item) {
+    const box = $("besked");
+    box.className = item.cls || "";
+    Log.paint(box, item.text);
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add("syns"));
+  }
+  function next() {
+    timer = 0;
+    const item = queue.shift();
+    if (item) {
+      paint(item);
+      timer = setTimeout(next, BESKED_MS);
+    } else if (stay) {
+      paint(stay);
+    } else {
+      $("besked").classList.remove("syns");
+      timer = setTimeout(() => {
+        timer = 0;
+        if (!queue.length && !stay) $("besked").hidden = true;
+      }, 400);
+    }
+  }
+  function show(text, cls, kvar) {
+    if (kvar) {
+      stay = text ? { text, cls } : null;
+      if (!timer) next();
+      return;
+    }
+    if (!text) return;
+    queue.push({ text, cls });
+    if (queue.length > 4) queue.shift();
+    if (!timer) next();
+    else if (stay && !queue.length) next();
+  }
+  return { show };
+})();
 
 // lobbyLine skriver en rad under Redo i lobbyn: välkomsten och de som
 // kommer och går. De senaste åtta står kvar.

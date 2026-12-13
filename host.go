@@ -39,7 +39,7 @@ func (g *Game) Close() {
 	if g.timer != nil {
 		g.timer.Stop()
 	}
-	g.logAll(g.data.Text("stanger"), "syn")
+	g.noticeStay(g.data.Text("stanger"), "syn")
 	for _, p := range g.players {
 		if p != nil {
 			g.send(p.client, map[string]string{"t": "stangt"})

@@ -126,7 +126,7 @@ func (g *Game) voteCount(ready, active int) {
 	}
 	for _, p := range g.players {
 		if p != nil && p.client != nil {
-			g.logTo(p, g.data.Text(key, "sek", strconv.Itoa(int(voteWait.Seconds()))), "info")
+			g.noticeTo(p, g.data.Text(key, "sek", strconv.Itoa(int(voteWait.Seconds()))), "info")
 		}
 	}
 	var t *time.Timer

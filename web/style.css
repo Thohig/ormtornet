@@ -2098,3 +2098,28 @@ body.touch #lobbyRedo .key { display: none; }
   #lobbyNamn { font-size: 24px; letter-spacing: 0.12em; }
   #lobbyBild { width: min(100%, 22em); }
 }
+
+/* Beskeden: något om de andra eller om tornet, en stund överst på sidan
+   (Besked i app.js, docs/utan-loggen.md). */
+#besked {
+  position: fixed;
+  top: calc(var(--topp, 44px) + 10px);
+  left: 50%;
+  transform: translate(-50%, -6px);
+  max-width: min(90vw, 520px);
+  padding: 6px 14px;
+  background: rgba(10, 8, 5, 0.88);
+  border: 1px solid var(--faint);
+  border-radius: 4px;
+  color: var(--fg);
+  font-size: 13px;
+  text-align: center;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s, transform 0.35s;
+}
+#besked.syns { opacity: 1; transform: translate(-50%, 0); }
+#besked.varn { color: var(--warn); border-color: var(--warn); }
+#besked.dim { color: var(--dim); }
+#besked.info { color: var(--info); }

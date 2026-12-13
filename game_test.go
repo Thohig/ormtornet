@@ -550,18 +550,40 @@ func TestDeadPlayerIsNotWaitedFor(t *testing.T) {
 	}
 }
 
-// logs plockar ut loggtexterna en klient har fått.
+// logs plockar ut texterna en klient har fått: raderna, beskeden och
+// texten på spelkorten (docs/utan-loggen.md).
 func logs(c *Client) []string {
 	var out []string
 	for {
 		select {
 		case b := <-c.send:
-			var m logMsg
-			if json.Unmarshal(b, &m) == nil && m.T == "log" {
+			var m struct {
+				T    string    `json:"t"`
+				Text string    `json:"text"`
+				Kort *gameCard `json:"kort"`
+			}
+			if json.Unmarshal(b, &m) != nil {
+				continue
+			}
+			switch m.T {
+			case "log", "besked":
 				out = append(out, m.Text)
 				// En kortrad har texten på kortet (cardLine i spelkort.go).
 				if m.Kort != nil && m.Kort.Text != "" {
 					out = append(out, m.Kort.Text)
+				}
+			case "kort", "storkort":
+				if m.Kort != nil && m.Kort.Text != "" {
+					out = append(out, m.Kort.Text)
+				}
+			case "runda":
+				var r struct {
+					Kort []gameCard `json:"kort"`
+				}
+				if json.Unmarshal(b, &r) == nil {
+					for _, k := range r.Kort {
+						out = append(out, k.Text)
+					}
 				}
 			}
 		default:

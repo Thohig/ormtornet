@@ -71,9 +71,12 @@ func (g *Game) ShouldClose(empty, abandoned time.Duration) bool {
 	case left <= closeWarning:
 		if g.closeAt.IsZero() {
 			g.closeAt = now.Add(left)
-			g.logAll(g.data.Text(warning), "varn")
+			g.noticeStay(g.data.Text(warning), "varn")
 		}
 	default:
+		if !g.closeAt.IsZero() {
+			g.noticeStay("", "") // någon gjorde något: beskedet tas bort
+		}
 		g.closeAt = time.Time{}
 	}
 	return false

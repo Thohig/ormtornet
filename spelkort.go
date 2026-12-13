@@ -233,12 +233,15 @@ func (g *Game) bigCardInside(c gameCard) {
 	}
 }
 
-// logOutside skriver en rad till alla som inte är kvar i tornet: de som
-// inte får det stora kortet (bigCardInside).
-func (g *Game) logOutside(text, class string) {
+// bigCardAll visar kortet stort för alla, också de som är ute eller döda;
+// i Din vandring står det bara för dem som är kvar inne (bigCardInside).
+func (g *Game) bigCardAll(c gameCard) {
+	g.bigCardInside(c)
+	c.Rubrik = upperFirst(c.Rubrik)
+	c.Stor = true
 	for _, p := range g.players {
 		if p != nil && p.Status != statusIn {
-			g.logTo(p, text, class)
+			g.send(p.client, bigMsg{T: "storkort", Kort: c})
 		}
 	}
 }

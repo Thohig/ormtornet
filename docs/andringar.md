@@ -6,6 +6,19 @@ spelar.
 
 ## 2026-12-13
 
+### Utan loggen: beskeden
+
+- Det som handlar om de andra eller om tornet och inte är ett spelkort
+  är ett besked som står en stund överst på sidan och tonar bort
+  (docs/utan-loggen.md, steg 2): någon ansluter, lämnar eller kommer
+  tillbaka, tornet tar någons steg eller lämnar tillbaka dem, rösterna i
+  slutet och att man själv är tillbaka. Att tornet snart stängs, eller
+  stängs, står kvar tills någon gör något. I lobbyn står beskeden som
+  förut, som rader under Redo (`noticeMsg` i `game.go`, `Besked` i
+  `web/app.js`).
+- Solen som snart går ner och solnedgången med tornets nåd är det stora
+  kortet också för den som är ute eller död (`bigCardAll`).
+
 ### Utan loggen: raderna blir kort
 
 - Det som stod som en rad under vandringen står nu på kortet det hör till
