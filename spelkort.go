@@ -66,6 +66,19 @@ func (g *Game) sendCard(p *Player, c gameCard) {
 	g.send(p.client, cardMsg{T: "kort", Round: g.round, Kort: c})
 }
 
+// cardLine skickar kortraden till loggen: ett minikort och kortets rubrik,
+// i stället för texten som står på kortet. Ett klick på raden visar kortet
+// stort. Så står texten bara på ett ställe, och lådan med hela loggen och
+// telefonen, som inte hinner visa alla kort, tappar ändå inget
+// (docs/kort-och-loggen.md).
+func (g *Game) cardLine(p *Player, c gameCard) {
+	if p == nil || p.client == nil {
+		return
+	}
+	c.Rubrik = upperFirst(c.Rubrik)
+	g.send(p.client, logMsg{T: "log", Text: c.Rubrik, C: "kortlinje", Kort: &c})
+}
+
 // journeyCard lägger ett kort som kom mellan rundorna (sendCard) i Din
 // vandring, i den runda som just har avgjorts.
 func (g *Game) journeyCard(p *Player, c gameCard) {

@@ -113,8 +113,12 @@ func (g *Game) dealOmensTo(who func(*Player) bool) {
 			avstand = v.Avstand[i]
 		}
 		text := strings.NewReplacer("{avstand}", avstand, "{riktning}", g.data.Horn[hornIndex(x-p.X, y-p.Y)]).Replace(pick(list))
-		g.logTo(p, text, "info")
-		g.sendCard(p, gameCard{Slag: "varsel", Bild: "varsel", Rubrik: g.data.Text("kort_varsel"), Text: text})
+		// Varslet står på kortet och i Din vandring, och kortraden i loggen
+		// (docs/kort-och-loggen.md).
+		c := gameCard{Slag: "varsel", Bild: "varsel", Rubrik: g.data.Text("kort_varsel"), Text: text}
+		g.sendCard(p, c)
+		g.journeyCard(p, c)
+		g.cardLine(p, c)
 		g.omens = append(g.omens, omenNote{X: x, Y: y, What: r.omen, To: p.Name, Round: g.round})
 		if p.bot != nil {
 			if p.bot.omens == nil {

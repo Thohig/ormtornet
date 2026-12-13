@@ -58,7 +58,7 @@ func (g *Game) updateLevel() {
 
 func (g *Game) onLevelUp() {
 	g.soundAll("niva")
-	g.dealEchoes(g.dealClues(g.data.Avslojande.Nivabyte, "nivabyte", "syn"))
+	g.dealEchoes(g.pickClues(g.data.Avslojande.Nivabyte, "nivabyte", everyone))
 	g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
 	if g.level == 2 {
 		g.breathForAll()
@@ -88,6 +88,19 @@ func (g *Game) dealClues(pool map[string][]string, kind, class string) map[*Play
 // dealCluesTo delar ut ledtrådar bara till dem som want godkänner, och
 // ger texten var och en fick.
 func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want func(*Player) bool) map[*Player]string {
+	got := g.pickClues(pool, kind, want)
+	for p, text := range got {
+		g.logTo(p, text, class)
+	}
+	return got
+}
+
+// everyone godkänner alla, för pickClues.
+func everyone(*Player) bool { return true }
+
+// pickClues drar en text ur nivåns lek för var och en som want godkänner,
+// utan att skriva den i loggen.
+func (g *Game) pickClues(pool map[string][]string, kind string, want func(*Player) bool) map[*Player]string {
 	list := pool[strconv.Itoa(g.level)]
 	if len(list) == 0 {
 		return nil
@@ -115,7 +128,6 @@ func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want fu
 		}
 		i := free[g.rng.IntN(len(free))]
 		g.usedClues[key(i)] = true
-		g.logTo(p, list[i], class)
 		got[p] = list[i]
 	}
 	return got
@@ -129,15 +141,18 @@ func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want fu
 // var och en fick), och på nivå 1, när changed är nil, Ett eko.
 func (g *Game) dealEchoes(changed map[*Player]string) {
 	a := &g.data.Avslojande
-	if len(a.Ekon[strconv.Itoa(g.level)]) == 0 {
-		return
+	var echoes map[*Player]string
+	if len(a.Ekon[strconv.Itoa(g.level)]) > 0 {
+		echoes = g.pickClues(a.Ekon, "eko", everyone)
 	}
-	for _, p := range g.players {
-		if p != nil && p.Status == statusIn && p.bot == nil {
-			g.logTo(p, a.EkoIntro, "syn")
+	// Utan eko står raden om nivåbytet i loggen som förut.
+	for p, line := range changed {
+		if echoes[p] == "" {
+			g.logTo(p, line, "syn")
 		}
 	}
-	echoes := g.dealClues(a.Ekon, "eko", "rost")
+	// Ekot och raden om nivåbytet står på kortet, och i loggen står
+	// kortraden (docs/kort-och-loggen.md).
 	for p, echo := range echoes {
 		c := gameCard{Slag: "nivabyte", Bild: "andas", Rubrik: g.data.Text("kort_eko"), Text: echo}
 		if line := changed[p]; line != "" {
@@ -145,6 +160,7 @@ func (g *Game) dealEchoes(changed map[*Player]string) {
 		}
 		g.sendCard(p, c)
 		g.journeyCard(p, c)
+		g.cardLine(p, c)
 	}
 }
 

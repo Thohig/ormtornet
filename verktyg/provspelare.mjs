@@ -379,11 +379,13 @@ function choose() {
 // tag tar emot ett meddelande från tornet.
 function tag(msg) {
   if (msg.t === "log" || msg.t === "error") {
-    const fel = kontrollera(msg.text, sprak);
-    sett.add(msg.text);
+    // En kortrad har sin text på kortet (docs/kort-och-loggen.md).
+    const text = msg.kort ? `▣ ${msg.kort.rubrik}: ${msg.kort.text || ""}` : msg.text;
+    const fel = kontrollera(msg.kort ? msg.kort.text || "" : msg.text, sprak);
+    sett.add(msg.kort ? msg.kort.text : msg.text);
     const flag = fel.length ? `  <<< MISSTÄNKT [${fel.join(", ")}]` : "";
-    w(`${msg.t === "error" ? "FEL " : ""}r${st ? st.round : "?"} ${msg.text}${flag}`);
-    if (msg.t === "log" && msg.c !== "dim") lyssna(msg.text);
+    w(`${msg.t === "error" ? "FEL " : ""}r${st ? st.round : "?"} ${text}${flag}`);
+    if (msg.t === "log" && msg.c !== "dim") lyssna(msg.kort ? msg.kort.text : msg.text);
     // Tornet släppte inte in den: vandringen hann börja mellan salen och
     // anslutningen. Då går den tillbaka till salen och letar igen.
     if (msg.t === "error" && !st && lokal && sen > 0 && senForsok < 5) {

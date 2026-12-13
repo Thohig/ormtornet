@@ -998,6 +998,10 @@ body.loggenoppen #log .round:first-child { min-height: 0; }
 #log .info { color: var(--info); }
 #log .syn { color: var(--hi); }
 #log .rubrik { color: var(--hi); letter-spacing: 0.08em; }
+/* Kortraden: minikortet och kortets rubrik i stället för texten, som står
+   på kortet (docs/kort-och-loggen.md). Minikortet står i tecknets ställe. */
+#log .kortlinje { color: var(--hi); letter-spacing: 0.04em; }
+#log .kortlinje::before { display: none; }
 /* Rummet överst i rundan (here.go), som löpande text utan ruta: namnet i
    versaler, beskrivningen och det man ser i ett stycke, och det man hör
    sist. */

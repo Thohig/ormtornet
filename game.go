@@ -914,6 +914,9 @@ type logMsg struct {
 	// Forsta är en nyckel för en rad som bara visas första gången i
 	// webbläsaren, som synligheten (docs/kortare-logg.md).
 	Forsta string `json:"forsta,omitempty"`
+	// Kort gör raden till en kortrad: ett minikort och kortets rubrik i
+	// stället för texten, som står på kortet (cardLine i spelkort.go).
+	Kort *gameCard `json:"kort,omitempty"`
 }
 
 type soundMsg struct {

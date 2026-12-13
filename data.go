@@ -631,7 +631,6 @@ type Reveal struct {
 	Ledtradar        map[string][]string `json:"ledtradar"`
 	Forklaringar     map[string]string   `json:"forklaringar"`
 	ForklaringRubrik string              `json:"forklaring_rubrik"`
-	EkoIntro         string              `json:"eko_intro"` // före ekot, rösten från någon som var här förut
 	Ekon             map[string][]string `json:"ekon"`
 	Epilog           []string            `json:"epilog"`
 	EpilogUte        []string            `json:"epilog_ute"`

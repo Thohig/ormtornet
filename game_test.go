@@ -556,6 +556,10 @@ func logs(c *Client) []string {
 			var m logMsg
 			if json.Unmarshal(b, &m) == nil && m.T == "log" {
 				out = append(out, m.Text)
+				// En kortrad har texten på kortet (cardLine i spelkort.go).
+				if m.Kort != nil && m.Kort.Text != "" {
+					out = append(out, m.Kort.Text)
+				}
 			}
 		default:
 			return out
@@ -588,14 +592,14 @@ func TestRevealLevels(t *testing.T) {
 // nivå: nivå 1 med den första ledtråden och de andra när nivån byts.
 func TestEchoes(t *testing.T) {
 	g, a, _ := startTwo(t)
+	// Ekot står på kortet, och kortraden i loggen har kortets text
+	// (logs).
 	echo := func(lvl string) bool {
-		la := logs(a)
-		if !contains(la, g.data.Avslojande.EkoIntro) {
-			return false
-		}
-		for _, e := range g.data.Avslojande.Ekon[lvl] {
-			if contains(la, e) {
-				return true
+		for _, l := range logs(a) {
+			for _, e := range g.data.Avslojande.Ekon[lvl] {
+				if strings.Contains(l, e) {
+					return true
+				}
 			}
 		}
 		return false

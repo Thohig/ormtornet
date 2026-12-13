@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-13
 
+### Kortraden i loggen: ekot och varslet
+
+- Ekot och varslet står bara på sitt spelkort. I loggen står en kortrad
+  med ett minikort och kortets rubrik, och ett klick visar kortet stort
+  (docs/kort-och-loggen.md, steg 1).
+- Raden "Ett eko når dig ur väggarna …" är borttagen; rubriken Ett eko
+  säger det.
+- Varslet står nu också i Din vandring.
+
 ### Visa allas vandring
 
 - Knappen Se vandringen igen i slutet heter Visa allas vandring, eftersom

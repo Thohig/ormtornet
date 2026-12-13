@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"regexp"
 	"slices"
 	"strings"
@@ -155,9 +156,39 @@ func TestOmenCardComesAtOnce(t *testing.T) {
 	g.level = 2
 	messagesOf[cardMsg](a, "kort")
 	g.dealOmens()
-	got := messagesOf[cardMsg](a, "kort")
+	msgs := drain(a)
+	var got []cardMsg
+	var lines []logMsg
+	for _, b := range msgs {
+		var c cardMsg
+		if json.Unmarshal(b, &c) == nil && c.T == "kort" {
+			got = append(got, c)
+		}
+		var l logMsg
+		if json.Unmarshal(b, &l) == nil && l.T == "log" {
+			lines = append(lines, l)
+		}
+	}
 	if len(got) != 1 || got[0].Kort.Slag != "varsel" || got[0].Kort.Text == "" || got[0].Round != g.round {
 		t.Fatalf("varslet: %+v", got)
+	}
+	// I loggen står bara kortraden, med kortet, och inte texten en gång
+	// till (docs/kort-och-loggen.md).
+	if len(lines) != 1 || lines[0].C != "kortlinje" || lines[0].Kort == nil || lines[0].Kort.Text != got[0].Kort.Text || lines[0].Text != got[0].Kort.Rubrik {
+		t.Fatalf("loggen: %+v", lines)
+	}
+}
+
+// drain tar alla meddelanden som väntar hos c.
+func drain(c *Client) [][]byte {
+	var out [][]byte
+	for {
+		select {
+		case b := <-c.send:
+			out = append(out, b)
+		default:
+			return out
+		}
 	}
 }
 

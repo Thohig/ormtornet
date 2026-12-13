@@ -90,7 +90,7 @@ const Log = (() => {
   // som står i bild, så att rummet man står i inte hamnar under "tidigare"
   // innan rundan har hänt. Det gäller också när förra rundan inte gav
   // någon rad, som när man stod kvar i ett tomt rum (docs/smasakerna.md).
-  function push(text, cls, svar) {
+  function push(text, cls, svar, kort) {
     if (!text) return;
     let key = keyNow();
     if (svar && /^r\d+$/.test(key)) {
@@ -98,7 +98,7 @@ const Log = (() => {
       const prev = queue.length ? queue[queue.length - 1].key : top && top.dataset.key;
       if (prev === "start" || /^r\d+$/.test(prev || "")) key = prev;
     }
-    queue.push({ text, cls, key });
+    queue.push({ text, cls, key, kort });
     if (!busy) next();
   }
 
@@ -282,6 +282,19 @@ const Log = (() => {
     // Rader från en runda som redan är förbi kommer ikapp fort, så att
     // loggen inte hamnar efter. Den aktuella rundan kommer i lugn takt.
     const behind = queue.some((q) => q.key !== item.key);
+    if (item.kort) {
+      // Kortraden: ett minikort och rubriken. Texten står på kortet, som
+      // ett klick visar stort (docs/kort-och-loggen.md).
+      const k = item.kort;
+      keep(() => {
+        line.textContent = item.text;
+        line.prepend(Kort.mini(k.bild, { rubrik: k.rubrik, text: k.text, svag: k.svag, fallen: k.fallen, forbannad: k.forbannad }));
+      });
+      line.classList.add("appear");
+      follow();
+      setTimeout(next, behind ? CATCH_UP : LINE_GAP);
+      return;
+    }
     if (!first || behind) {
       // Hela raden på en gång, med en mjuk övergång.
       keep(() => paint(line, item.text));
@@ -499,7 +512,7 @@ function handle(msg) {
         lobbyLine(msg.text, msg.c);
         break;
       }
-      Log.push(msg.text, msg.c, msg.svar);
+      Log.push(msg.text, msg.c, msg.svar, msg.kort);
       break;
     case "rum":
       Log.room(msg);

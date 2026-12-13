@@ -151,6 +151,19 @@
         "-turtid 90s"
       ],
       "port": 8093
+    },
+    {
+      "name": "ormtornet-kortsol",
+      "runtimeExecutable": "go",
+      "runtimeArgs": [
+        "run",
+        ".",
+        "-addr",
+        "127.0.0.1:8096",
+        "-torn-flaggor",
+        "-sol 6 -turtid 4s -min 1"
+      ],
+      "port": 8096
     }
   ]
 }
