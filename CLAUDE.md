@@ -474,6 +474,10 @@ Skriv dit när ett steg är klart.
   man hör (andetagen, näven, skriket och ljuden genom väggarna) blir
   spelkort med kortrader i loggen, med pilen åt det håll de kommer
   ifrån och ljud man hör på riktigt. Allt är byggt (2026-12-13).
+- [docs/fler-spelkort.md](docs/fler-spelkort.md): det som händer en
+  vandrare men bara står som en rad i loggen (giftet, föremålen som
+  verkar, porten som är stängd med mera), med förslag på kort. Inget är
+  byggt; fråga innan.
 - [docs/lobbyn.md](docs/lobbyn.md): lobbyn som en egen skärm vid tornets
   fot, med tornet i skymningen, lyktorna, tornets namn, läget, Redo,
   välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).
