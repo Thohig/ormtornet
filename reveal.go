@@ -6,7 +6,10 @@ package main
 // ormens namn togs bort 2026-12-13 (docs/utan-hemligheten.md); det som är
 // kvar är tornet som vaknar.
 
-import "strconv"
+import (
+	"strconv"
+	"strings"
+)
 
 // levelFor räknar ut nivån för ett visst solvärde.
 func (g *Game) levelFor(sun int) int {
@@ -90,7 +93,7 @@ func (g *Game) dealClues(pool map[string][]string, kind, class string) map[*Play
 func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want func(*Player) bool) map[*Player]string {
 	got := g.pickClues(pool, kind, want)
 	for p, text := range got {
-		g.logTo(p, text, class)
+		g.lineCard(p, "ledtrad", "eko", g.data.Text("kort_ledtrad"), text, class, false)
 	}
 	return got
 }
@@ -148,7 +151,7 @@ func (g *Game) dealEchoes(changed map[*Player]string) {
 	// Utan eko står raden om nivåbytet i loggen som förut.
 	for p, line := range changed {
 		if echoes[p] == "" {
-			g.logTo(p, line, "syn")
+			g.nowCard(p, gameCard{Slag: "nivabyte", Bild: "andas", Rubrik: g.data.Text("kort_forandras"), Text: line})
 		}
 	}
 	// Ekot och raden om nivåbytet står på kortet, och i loggen står
@@ -170,7 +173,7 @@ func (g *Game) explainNow(p *Player, id string) {
 		return
 	}
 	if text := g.data.Avslojande.Forklaringar[id]; text != "" {
-		g.logTo(p, text, "syn")
+		g.lineCard(p, "nivabyte", "andas", g.data.Text("kort_forklaring"), text, "syn", false)
 	}
 }
 
@@ -186,10 +189,7 @@ func (g *Game) explainAll(p *Player) {
 		return
 	}
 	g.rng.Shuffle(len(lines), func(i, j int) { lines[i], lines[j] = lines[j], lines[i] })
-	g.logTo(p, g.data.Avslojande.ForklaringRubrik, "dim")
-	for _, l := range lines {
-		g.logTo(p, l, "syn")
-	}
+	g.lineCard(p, "nivabyte", "andas", g.data.Text("kort_forklaring"), g.data.Avslojande.ForklaringRubrik+" "+strings.Join(lines, " "), "syn", false)
 }
 
 // epilogue säger hemligheten rakt ut när spelet är slut.

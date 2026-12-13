@@ -1924,7 +1924,7 @@ func (g *Game) sunStep() int {
 	if !g.sunFaster {
 		g.sunFaster = true
 		for _, p := range g.inside() {
-			g.logTo(p, g.data.Text("sol_fortare"), "varn")
+			g.lineCard(p, "sol", "sol", g.data.Text("kort_sol"), g.data.Text("sol_fortare"), "varn", false)
 		}
 	}
 	return min(r.SolFortareSteg, g.sun-3)
@@ -1954,12 +1954,10 @@ func (g *Game) sunWarning(before int) {
 	if key != "" {
 		text := g.data.Text(key, "sol", strconv.Itoa(g.sun))
 		g.soundAll("solvarning")
-		if key == "sol_snart" {
-			g.logOutside(text, "varn")
-			g.bigCardInside(gameCard{Slag: "sol", Bild: "sol", Rubrik: g.data.Text("kort_sol"), Text: text})
-		} else {
-			g.logAll(text, "varn")
-		}
+		// Också när solen hoppar ända ner till en runda kommer det stora
+		// kortet (docs/fler-spelkort.md).
+		g.logOutside(text, "varn")
+		g.bigCardInside(gameCard{Slag: "sol", Bild: "sol", Rubrik: g.data.Text("kort_sol"), Text: text})
 	}
 }
 
@@ -2037,7 +2035,7 @@ func (g *Game) playTurn(p *Player) {
 	case p.Status != statusIn:
 	default:
 		if p.Stuck > 0 {
-			g.logTo(p, g.data.Text("fast"), "dim")
+			g.lineCard(p, "falla", "fallgaller", g.data.Text("kort_fast"), g.data.Text("fast"), "dim", true)
 		} else {
 			g.move(p, dirCodes[a], 0)
 		}
@@ -2063,7 +2061,7 @@ func (g *Game) playTurn(p *Player) {
 	if wasDark && p.Dark > 0 {
 		p.Dark--
 		if p.Dark == 0 {
-			g.logTo(p, g.data.Text("morker_slut"), "info")
+			g.lineCard(p, "morker", "fackla", g.data.Text("kort_morker_slut"), g.data.Text("morker_slut"), "info", true)
 		}
 	}
 	if p.Status == statusIn {
@@ -2108,7 +2106,11 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 		}
 		g.endCard(p, gameCard{Slag: "ut", Bild: "ut", Rubrik: g.data.Text("kort_ut"), Text: text, Stor: true})
 		g.soundTo(p, "ut")
-		g.logOthers(p, g.data.Text("andra_ut", "namn", p.Name), "info")
+		for _, o := range g.players {
+			if o != nil && o != p {
+				g.lineCard(o, "ut", "ut", p.Name, g.data.Text("andra_ut", "namn", p.Name), "info", true)
+			}
+		}
 		g.hear(p.X, p.Y, "ljud_port", "", "dim", p)
 		return
 	}
@@ -2149,7 +2151,7 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 			ev := target.Event
 			target.Event = ""
 			if g.trapsAsleep() {
-				g.logTo(p, g.data.Text("falla_sover"), "dim")
+				g.lineCard(p, "falla", "fallor_somnar", g.data.Text("kort_somnar_falla"), g.data.Text("falla_sover"), "dim", true)
 			} else {
 				g.trigger(p, g.data.trap(ev), depth)
 			}

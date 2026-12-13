@@ -341,11 +341,12 @@ func (g *Game) meetIfNew(p *Player) {
 	if len(foes) == 0 {
 		return
 	}
-	for _, o := range foes {
-		g.logTo(p, g.packHint(p, o), "info")
-	}
+	peace := ""
 	if g.pvpStatus(p) == pvpPeace {
-		g.logTo(p, g.data.Text("pvp_fredat"), "dim")
+		peace = " " + g.data.Text("pvp_fredat")
+	}
+	for _, o := range foes {
+		g.lineCard(p, "vandrare", "", o.Name, g.packHint(p, o)+peace, "info", false)
 	}
 }
 

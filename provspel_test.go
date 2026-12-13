@@ -102,12 +102,17 @@ func TestSunWarningOneRound(t *testing.T) {
 	g.sunWarning(4)
 	found := false
 	for len(a.send) > 0 {
+		raw := <-a.send
 		var m logMsg
-		if json.Unmarshal(<-a.send, &m) == nil && m.T == "log" {
+		if json.Unmarshal(raw, &m) == nil && m.T == "log" {
 			if strings.Contains(m.Text, "1 rundor") {
 				t.Fatalf("varningen säger %q", m.Text)
 			}
-			found = found || strings.Contains(m.Text, "En runda kvar")
+			found = found || strings.Contains(m.Text, "En runda kvar") || m.Kort != nil && strings.Contains(m.Kort.Text, "En runda kvar")
+		}
+		var b bigMsg
+		if json.Unmarshal(raw, &b) == nil && b.T == "storkort" {
+			found = found || strings.Contains(b.Kort.Text, "En runda kvar")
 		}
 	}
 	if !found {
@@ -263,6 +268,9 @@ func TestFreeAttackCalmWhenNotAttacking(t *testing.T) {
 			var msg logMsg
 			if json.Unmarshal(<-a.send, &msg) != nil || msg.T != "log" {
 				continue
+			}
+			if msg.Kort != nil {
+				msg.Text = msg.Kort.Text // texten står på kortet
 			}
 			if strings.Contains(msg.Text, "försöker") {
 				t.Fatalf("fritt drag: %q", msg.Text)

@@ -300,7 +300,8 @@ func (g *Game) fightTick(m *Monster, p *Player) {
 		m.lastFight = g.round
 	}
 	if e := g.data.Monster.Traff.TrottEfter; e > 0 && m.fightRounds == e+1 {
-		g.logTo(p, g.data.Text("strid_trott"), "info")
+		t := g.data.monsterType(m.Type)
+		g.lineCard(p, "varelse", cardImage(t.Bild, t.ID), g.fightName(m, p), g.data.Text("strid_trott"), "info", false)
 	}
 }
 
@@ -396,7 +397,7 @@ func (g *Game) monsterCard(p *Player, t *MonsterType, rubrik, text string, falle
 func (g *Game) freeAttack(p *Player, m *Monster, key string, mod int, always bool) {
 	t := g.data.monsterType(m.Type)
 	if !g.roll(g.lynne(m, p)) {
-		g.logTo(p, g.data.MonsterText(key+"_lugn", g.monsterVars(m, p)...), "dim")
+		g.lineCard(p, "varelse", cardImage(t.Bild, t.ID), g.fightName(m, p), g.data.MonsterText(key+"_lugn", g.monsterVars(m, p)...), "dim", true)
 		return
 	}
 	m.did = actAttack

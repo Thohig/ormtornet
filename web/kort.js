@@ -757,6 +757,17 @@ ${[0, 1, 2, 3].map((i) => { const w = 76 - i * 16, x = 50 - w / 2, y = 18 + i * 
 <path d="M24 94V44a26 26 0 0 1 52 0v50" fill="none" stroke="${MORK_STEN}" stroke-width="3"/>
 <circle cx="50" cy="62" r="4" fill="#2a2018"/><path d="M45 88l2 -20h6l2 20z" fill="#2a2018"/>`;
 
+  // Tornet tar ens steg (ai): en vandrare som en docka i trådar som går
+  // upp i mörkret.
+  BILDER.ai = () => `<rect x="4" y="4" width="92" height="92" rx="6" fill="#2a2018" opacity="0.25"/>
+${golv(88)}
+<path d="M20 8q30 10 60 0" fill="none" stroke="${MORK_STEN}" stroke-width="3" stroke-linecap="round"/>
+${[[34, 46], [66, 46], [44, 78], [56, 78], [50, 30]].map(([x, y]) => `<path d="M${x} ${y}L${x < 50 ? 30 : x > 50 ? 70 : 50} 10" stroke="#c8bba0" stroke-width="0.9" opacity="0.9"/>`).join("")}
+<circle cx="50" cy="34" r="6" fill="${BRUN}" stroke="${BLAECK}" stroke-width="1.2"/>
+<path d="M44 42h12l2 22h-16z" fill="${BRUN}" stroke="${BLAECK}" stroke-width="1.2"/>
+<path d="M44 44l-10 2M56 44l10 2" stroke="${BLAECK}" stroke-width="3" stroke-linecap="round"/>
+<path d="M46 64l-2 14M54 64l2 14" stroke="${BLAECK}" stroke-width="3" stroke-linecap="round"/>`;
+
   // Döden: en släckt fackla med rök.
   BILDER.dod = () => `<rect x="4" y="4" width="92" height="92" rx="6" fill="#1a130c" opacity="0.85"/>
 <path d="M44 40h12l-3 8h-6z" fill="${JARN}"/>

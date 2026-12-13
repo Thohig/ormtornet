@@ -657,7 +657,8 @@ func TestRevealCluesAndExplanations(t *testing.T) {
 		t.Fatalf("båda ska få en ledtråd: %q och %q", ca, cb)
 	}
 	expl := g.data.Avslojande.Forklaringar["fallgaller"]
-	if !contains(la, expl) || contains(lb, expl) {
+	// Förklaringarna står på ett kort, med rubriken först.
+	if !containsPart(la, expl) || containsPart(lb, expl) {
 		t.Fatal("bara den som mött fallgallret ska få dess förklaring")
 	}
 	// Beskrivningarna följer nivån.

@@ -118,6 +118,27 @@ func (g *Game) lineCard(p *Player, slag, bild, rubrik, text, class string, svag 
 	g.cardLog(p, gameCard{Slag: slag, Bild: bild, Rubrik: rubrik, Text: text, Svag: svag})
 }
 
+// nowCard visar ett kort genast, utanför rundan, till exempel när tornet
+// tar över en vandrare: stort som spelkortet, i Din vandring och som
+// kortrad i loggen.
+func (g *Game) nowCard(p *Player, c gameCard) {
+	if c.Bild == "" {
+		c.Bild = c.Slag
+	}
+	g.sendCard(p, c)
+	g.journeyCard(p, c)
+	g.cardLine(p, c)
+}
+
+// classCard är ett kort med klassens bild och namn.
+func (g *Game) classCard(p *Player, text string) {
+	if cl := g.classOf(p); cl != nil {
+		g.lineCard(p, "klass", cl.ID, cl.Namn, text, "info", false)
+		return
+	}
+	g.logTo(p, text, "info")
+}
+
 // dirMot är väderstrecket för en riktning, för Mot.
 func dirMot(d Dir) string {
 	return [...]string{"n", "o", "s", "v"}[d]
@@ -233,7 +254,7 @@ var cardImages = []string{
 	"drom", "tillbaka", "blick", "skottpeng", "skata", "vagg_faller", "kista", "vrider",
 	"kalla", "fallor_somnar", "fallor_visar", "varm_vag", "gang", "undan",
 	"kallare", "varsel",
-	"andetag", "nave", "skrik", "ljud",
+	"andetag", "nave", "skrik", "ljud", "ai",
 	"ut", "dod", "sol", "port",
 	"legoknekt", "tjuv", "ortkvinna", "kartritare", "ormtjusare", "pilgrim",
 }

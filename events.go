@@ -101,7 +101,7 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 		g.damage(p, t.Skada, true)
 	case "dimma":
 		if g.is(p, "ortkvinna") {
-			g.logTo(p, g.data.Text("klass_ortkvinna_gift"), "info")
+			g.classCard(p, g.data.Text("klass_ortkvinna_gift"))
 		} else {
 			p.Poison = max(p.Poison, t.Rundor)
 		}
@@ -128,7 +128,7 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 		g.chronicle("kronika_klocka", "namn", p.Name)
 	case "morker":
 		if g.lightRounds > 0 {
-			g.logTo(p, g.data.Text("ljus_morker"), "info")
+			g.lineCard(p, "morker", "gluggar", g.data.Text("kort_morker_slut"), g.data.Text("ljus_morker"), "info", true)
 		} else if !g.keepsLight(p) && !g.useItem(p, "veke") {
 			p.Dark = max(p.Dark, g.darkRounds(p, t.Rundor))
 		}
@@ -210,7 +210,11 @@ func (g *Game) leaveCellar(p *Player) {
 	g.noticeTrail(p)
 	g.pickUp(p)
 	g.hornListen(p)
-	g.logOthers(p, g.data.Text("kallare_ut_andra", "namn", p.Name, "region", g.data.region(p.X, p.Y, g.size)), "info")
+	for _, o := range g.players {
+		if o != nil && o != p {
+			g.lineCard(o, "kallare", "kallare", p.Name, g.data.Text("kallare_ut_andra", "namn", p.Name, "region", g.data.region(p.X, p.Y, g.size)), "info", true)
+		}
+	}
 	g.announceMonster(p)
 }
 

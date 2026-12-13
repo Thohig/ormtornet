@@ -6,6 +6,19 @@ spelar.
 
 ## 2026-12-13
 
+### Fler spelkort: det som är bra att veta
+
+- Också det som är bra att veta blir spelkort (docs/fler-spelkort.md,
+  steg 2): solen som sjunker fortare, och det stora kortet när solen hoppar
+  ända ner till en runda, mörkret som lättar och ljuset som tar det,
+  Örtkvinnan och Tjuven med klassens bild, kniven som minns, spegelns syn
+  på ett kort, en fälla som sover, att man sitter fast, varelsen som
+  låter en vara och striden som blir lättare, vinken när man möter någon,
+  att en annan kom ut eller upp ur valven, ledtrådarna, nivåbytet utan eko
+  och förklaringarna på nivå 4.
+- När tornet tar ens steg, och när man får dem tillbaka, kommer kortet
+  Tornet tar dina steg genast, med en ny bild: en vandrare i trådar.
+
 ### Fler spelkort: det som ändrar guld, liv och plats
 
 - Det som förut bara stod som en rad blir ett spelkort med kortraden i

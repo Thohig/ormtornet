@@ -908,6 +908,27 @@
     "kort_golvet": [
       "Golvet rycker till"
     ],
+    "kort_ledtrad": [
+      "Något du märker"
+    ],
+    "kort_forklaring": [
+      "Du förstår"
+    ],
+    "kort_fast": [
+      "Fast"
+    ],
+    "kort_morker_slut": [
+      "Mörkret lättar"
+    ],
+    "kort_ai": [
+      "Tornet tar dina steg"
+    ],
+    "kort_ai_tillbaka": [
+      "Dina steg igen"
+    ],
+    "kort_somnar_falla": [
+      "Fällan sover"
+    ],
     "kort_ljud": [
       "Ljud genom väggarna"
     ],

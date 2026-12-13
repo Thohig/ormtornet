@@ -28,7 +28,7 @@ func (g *Game) takeOver(p *Player) {
 		g.logOthers(p, fill(pick(g.data.AI.TarOver), "namn", p.Name), "info")
 	}
 	if p.client != nil {
-		g.logTo(p, g.data.Text("stilla_tar_over"), "syn")
+		g.nowCard(p, gameCard{Slag: "ai", Rubrik: g.data.Text("kort_ai"), Text: g.data.Text("stilla_tar_over")})
 	}
 	g.scheduleBot(p)
 }
@@ -76,7 +76,7 @@ func (g *Game) reclaim(p *Player) {
 	p.bot = nil
 	p.takenOver = false
 	p.still = 0
-	g.logTo(p, g.data.Text("stilla_tillbaka"), "syn")
+	g.nowCard(p, gameCard{Slag: "ai", Rubrik: g.data.Text("kort_ai_tillbaka"), Text: g.data.Text("stilla_tillbaka")})
 	if len(g.data.AI.Tillbaka) > 0 {
 		g.logOthers(p, fill(pick(g.data.AI.Tillbaka), "namn", p.Name), "info")
 	}
@@ -91,7 +91,7 @@ func (g *Game) handBack(p *Player, c *Client) {
 	p.client, c.player = c, p
 	g.checkAwait()
 	g.broadcastState()
-	g.logTo(p, g.data.Text("tillbaka"), "syn")
+	g.nowCard(p, gameCard{Slag: "ai", Rubrik: g.data.Text("kort_ai_tillbaka"), Text: g.data.Text("tillbaka")})
 	g.retellRoom(p)
 	if len(g.data.AI.Tillbaka) > 0 {
 		g.logOthers(p, fill(pick(g.data.AI.Tillbaka), "namn", p.Name), "info")

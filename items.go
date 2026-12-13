@@ -583,39 +583,44 @@ func (g *Game) mirror(p *Player) {
 	if p.has(id) == nil || p.Dark > 0 {
 		return
 	}
+	// Allt spegeln visar står på ett kort med spegelns bild.
+	var parts []string
 	shown := 0
 	for _, d := range g.rng.Perm(4) {
 		if shown == n {
-			return
+			break
 		}
 		x, y, ok := g.neighbor(p, Dir(d))
 		if !ok || p.known[y][x] {
 			continue
 		}
 		if shown == 0 {
-			g.useItem(p, id, "riktning", g.data.Riktningar[d])
+			g.useItemWith(p, id, func(text string) { parts = append(parts, text) }, func(text string) { parts = append(parts, text) }, "riktning", g.data.Riktningar[d])
 		} else if t := g.data.itemType(id); t != nil {
 			if text := pick(t.Verkar); text != "" {
-				g.logTo(p, fill(text, "riktning", g.data.Riktningar[d]), "info")
+				parts = append(parts, fill(text, "riktning", g.data.Riktningar[d]))
 			}
 		}
 		shown++
 		r := g.reveal(x, y)
 		p.known[y][x] = true
-		g.logTo(p, g.data.Text("spegel_ser", "rum", g.roomShort(r)), "info")
+		parts = append(parts, g.data.Text("spegel_ser", "rum", g.roomShort(r)))
 		if r.Event != "" {
 			if trap := g.data.trap(r.Event); trap != nil {
-				g.logTo(p, g.data.Text("spegel_falla", "falla", trap.Kort), "varn")
+				parts = append(parts, g.data.Text("spegel_falla", "falla", trap.Kort))
 			}
 		}
 		if mm := g.monsterAt(x, y); mm != nil {
-			g.logTo(p, g.data.Text("spegel_varelse", "varelse", g.data.monsterType(mm.Type).Kort), "varn")
+			parts = append(parts, g.data.Text("spegel_varelse", "varelse", g.data.monsterType(mm.Type).Kort))
 		}
 		for _, o := range g.players {
 			if o != nil && o != p && o.Status == statusIn && o.Cellar == 0 && o.X == x && o.Y == y {
-				g.logTo(p, g.data.Text("spegel_vandrare", "namn", o.Name), "info")
+				parts = append(parts, g.data.Text("spegel_vandrare", "namn", o.Name))
 			}
 		}
+	}
+	if len(parts) > 0 {
+		g.itemLine(p, id, strings.Join(parts, " "))
 	}
 }
 
@@ -624,9 +629,9 @@ func (g *Game) mirror(p *Player) {
 func (g *Game) keepsLight(p *Player) bool {
 	switch {
 	case p.has("ljusspegel") != nil:
-		g.logTo(p, g.data.Text("ljusspegel_morker"), "info")
+		g.itemLine(p, "ljusspegel", g.data.Text("ljusspegel_morker"))
 	case p.has("glodmask") != nil:
-		g.logTo(p, g.data.Text("glodmask_morker"), "info")
+		g.itemLine(p, "glodmask", g.data.Text("glodmask_morker"))
 	default:
 		return false
 	}
@@ -665,6 +670,15 @@ func (g *Game) itemCard(p *Player, t *ItemType, lead string) {
 		text = lead + " " + text
 	}
 	g.cardLog(p, gameCard{Slag: "foremal", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Namn, Text: text})
+}
+
+// itemLine är ett kort med föremålets bild och namn och text.
+func (g *Game) itemLine(p *Player, id, text string) {
+	if t := g.data.itemType(id); t != nil {
+		g.lineCard(p, "foremal", cardImage(t.Bild, t.ID), t.Namn, text, "info", false)
+		return
+	}
+	g.logTo(p, text, "info")
 }
 
 // curse: ett förbannat föremål visar sin baksida första gången den verkar.
@@ -796,7 +810,7 @@ func (g *Game) knifeRemembers(p *Player) {
 		g.turnItem(p, it, t)
 		return
 	}
-	g.logTo(p, g.data.Text("kniv_minns_mer", "kraft", strconv.Itoa(it.kills)), "info")
+	g.itemLine(p, it.ID, g.data.Text("kniv_minns_mer", "kraft", strconv.Itoa(it.kills)))
 }
 
 // knifeScent är det kniven som minns lägger till varelsernas lynne.

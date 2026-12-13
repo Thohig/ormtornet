@@ -230,7 +230,7 @@ func (g *Game) take(p *Player) {
 	other := pick(c.Andra)
 	if g.is(p, "tjuv") {
 		if other != "" {
-			g.logTo(p, g.data.Text("klass_tjuv_tyst"), "dim")
+			g.classCard(p, g.data.Text("klass_tjuv_tyst"))
 		}
 		return
 	}

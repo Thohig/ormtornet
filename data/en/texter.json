@@ -855,6 +855,27 @@
     "kort_golvet": [
       "The floor jerks"
     ],
+    "kort_ledtrad": [
+      "Something you notice"
+    ],
+    "kort_forklaring": [
+      "You understand"
+    ],
+    "kort_fast": [
+      "Stuck"
+    ],
+    "kort_morker_slut": [
+      "The darkness lifts"
+    ],
+    "kort_ai": [
+      "The tower takes your steps"
+    ],
+    "kort_ai_tillbaka": [
+      "Your steps again"
+    ],
+    "kort_somnar_falla": [
+      "The trap sleeps"
+    ],
     "kort_ljud": [
       "Sounds through the walls"
     ],
