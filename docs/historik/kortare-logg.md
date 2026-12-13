@@ -1,5 +1,9 @@
 # En kortare logg
 
+> **Historik.** Loggen togs bort 2026-12-13, samma dag som det här
+> byggdes ([../utan-loggen.md](../utan-loggen.md)). Resten av dokumentet
+> beskriver förslaget som det var.
+
 Förslag 2026-12-13, efter att användaren bad om förslag för att minska
 mängden information i loggen. Alla åtta valdes.
 

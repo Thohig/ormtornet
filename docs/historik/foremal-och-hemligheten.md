@@ -1,5 +1,12 @@
 # Föremål och hemligheten
 
+> **Historik.** Föremålen finns kvar
+> ([../passiva-foremal.md](../passiva-foremal.md)), men viskningen och
+> hemligheten togs bort 2026-12-13
+> ([../utan-hemligheten.md](../utan-hemligheten.md)), och README har
+> inget avsnitt om att viska. Resten av dokumentet beskriver förslaget
+> som det var.
+
 Status: byggt 2026-11-18, i den här ordningen. README beskriver hur allt
 fungerar under "Föremål" och "Att viska hemligheten" (spoilervarning).
 

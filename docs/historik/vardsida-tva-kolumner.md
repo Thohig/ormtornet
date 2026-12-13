@@ -1,5 +1,9 @@
 # Värdsidan i två kolumner (förslag)
 
+> **Historik.** Värdsidan togs bort 2026-12-13
+> ([../utan-spelledare.md](../utan-spelledare.md)). Resten av dokumentet
+> beskriver förslaget som det var.
+
 Förslag 2026-11-22. Byggt samma dag, som det står här. Raden stod redan
 fast överst, varningen om tornets flik står kvar över raden, och
 förklaringarna till inställningarna står under valen i två kolumner.

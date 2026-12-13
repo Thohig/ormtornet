@@ -1,5 +1,9 @@
 # Förslag: Spelledaren
 
+> **Historik.** Spelledaren och värdsidan togs bort 2026-12-13
+> ([../utan-spelledare.md](../utan-spelledare.md)). Resten av dokumentet
+> beskriver förslaget som det var.
+
 Status: förslaget skrevs 2026-11-18. Det mesta av del 1–3 byggdes, se
 läget nedan. Spelledarläget med översikten och ingreppen (del 2–3) togs
 bort 2026-11-22. Resten av dokumentet är det ursprungliga förslaget.

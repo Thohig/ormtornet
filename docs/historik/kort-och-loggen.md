@@ -1,5 +1,9 @@
 # Korten och loggen
 
+> **Historik.** Loggen togs bort 2026-12-13, samma dag som det här
+> byggdes ([../utan-loggen.md](../utan-loggen.md)). Kortraderna finns
+> inte längre. Resten av dokumentet beskriver förslaget som det var.
+
 Förslag 2026-12-13. Allt är byggt; steg 5 provspelades med robotarna (inga misstänkta texter på svenska eller engelska) och webbläsarprovet (inga fynd); inledningen till ekot togs bort redan i steg 1, eftersom rubriken Ett eko säger det.
 
 En text som står på ett spelkort behöver inte stå i loggen också. Ett

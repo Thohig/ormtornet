@@ -1,5 +1,10 @@
 # Nytt gränssnitt på dator och mobil (förslag)
 
+> **Historik.** Loggen, rumsblocket i den och raden Nu som den beskrivs
+> här ersattes 2026-12-13 av rumskortet, spelkorten och panelen Nu
+> ([../utan-loggen.md](../utan-loggen.md)). Resten av dokumentet
+> beskriver förslaget som det var.
+
 Förslag 2026-11-22. Steg 1–5 är byggda. Samma dag fick kartan hela
 bredden på en bred skärm, och loggen flyttade från högerkolumnen in på
 kartan ([frot-och-bredden.md](frot-och-bredden.md)); det som står här om

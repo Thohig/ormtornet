@@ -1,5 +1,9 @@
 # Samlat förslag: stycken i krönikan och färre kommandon
 
+> **Historik.** Stycket i krönikan blev rumskortet 2026-12-13
+> ([../utan-loggen.md](../utan-loggen.md)); kommandona finns i stort
+> sett kvar. Resten av dokumentet beskriver förslaget som det var.
+
 Förslag 2026-11-22. Byggt samma dag, steg för steg. Tornet väljer
 motståndare efter den som anföll, annars den som kom först in i tornet,
 eftersom skatten är hemlig. Det här samlar

@@ -1,5 +1,10 @@
 # Ormens namn som en tävling
 
+> **Historik.** Tävlingen om ormens namn togs bort 2026-12-13
+> ([../utan-hemligheten.md](../utan-hemligheten.md)). Avslöjandet finns
+> kvar och är alltid på. Resten av dokumentet beskriver förslaget som
+> det var.
+
 Status: förslaget skrevs 2026-11-23 och är byggt i fyra steg samma dag.
 Avsnittet Stegen säger hur, och Att prova vad som behöver provas i spel.
 

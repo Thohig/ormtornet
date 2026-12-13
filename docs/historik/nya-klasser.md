@@ -1,5 +1,10 @@
 # Tre nya klasser
 
+> **Historik.** De tre klasserna togs bort 2026-12-13, och klasserna är
+> sex ([../utan-hemligheten.md](../utan-hemligheten.md)). Tjuven fick
+> Gravplundrarens guld. Resten av dokumentet beskriver förslaget som det
+> var.
+
 Idé 13 i [../ideer.md](../ideer.md), byggd 2026-11-25: Gravplundraren,
 Lyssnaren och Ormens präst. Klasserna är elva, och ingen klass finns två
 gånger i samma torn.

@@ -1,5 +1,12 @@
 # Samlat förslag: fröet, hela bredden och värdsidan under vandringen
 
+> **Historik.** Loggen på kartan togs bort 2026-12-13
+> ([../utan-loggen.md](../utan-loggen.md)), och värdsidan och avsnittet
+> om fröet och märket samma dag
+> ([../utan-spelledare.md](../utan-spelledare.md)). Kartan över hela
+> bredden finns kvar. Resten av dokumentet beskriver förslaget som det
+> var.
+
 Förslag 2026-11-22, byggt samma dag i steg 1–6 och publicerat på Pages.
 Det som inte är provat står i [../att-gora.md](../att-gora.md). En avvikelse: loggen
 står **nere** till vänster på kartan, med den senaste rundan nederst, och

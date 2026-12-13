@@ -1,5 +1,11 @@
 # Färre kommandon (förslag)
 
+> **Historik.** Ett av förslagen bakom loggens tid. Kommandona finns i
+> stort sett kvar, men README beskriver styrningen som den är nu, och
+> det om loggen gäller inte sedan 2026-12-13
+> ([../utan-loggen.md](../utan-loggen.md)). Resten av dokumentet
+> beskriver förslaget som det var.
+
 Förslag 2026-11-22. Byggt samma dag, med svaren i
 [samlat-forslag.md](samlat-forslag.md). Tornet väljer motståndare efter
 den som anföll, annars den som kom först in i tornet, eftersom skatten
