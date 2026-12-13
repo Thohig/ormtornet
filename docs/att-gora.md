@@ -307,16 +307,10 @@ Sett 2026-11-21 men inte ändrat:
   2026-12-13 (kortare-logg.md).
 Sett 2026-11-22 men inte ändrat:
 
-- Har förra rundan ingenting i loggen (man stod kvar i ett tomt rum)
-  börjar en stöt i muren ändå en ny runda, och står där före rumsblocket
-  när rundan sedan händer. Sedan 2026-11-24 ger ett känt, tomt rum som man
-  går in i raden "Du känner igen rummet", så det händer bara när man stod
-  kvar.
-- Lådan med loggen börjar med den senaste rundan över hela höjden, så den
-  ser tom ut under den första rundan.
-- Spelkortet täcker rummet på telefonen en stund efter varje runda.
-  Tangenterna vid dörrarna ligger sedan 2026-11-24 över korten och går
-  att trycka på, men rummet syns inte.
+- ~~Har förra rundan ingenting i loggen börjar en stöt i muren ändå en ny
+  runda, lådan med loggen ser tom ut under den första rundan, och
+  spelkortet täcker rummet på telefonen.~~ Rättat 2026-12-13
+  (smasakerna.md, steg 7).
 - Värdsidans avsnitt Inför nästa vandring är låst under vandringen, utom
   Fröet.
 - Pages lokalt: spelledarens Gå in själv fastnade en gång på introt när

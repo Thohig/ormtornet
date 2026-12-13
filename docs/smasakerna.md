@@ -190,4 +190,11 @@ webbläsarprovet körs efter stegen 3, 4 och 7.
    Den jagade den med ett pris 43 gånger, och 19 av dem blev anfall.
    Siffrorna i stort är desamma som efter steg 1, eftersom händelserna är
    ovanliga.
+7. **Loggen och telefonen:** en stöt i muren läggs i rundan som står i
+   bild också när förra rundan inte gav någon rad (`push` i
+   `web/app.js`). I lådan fyller den senaste rundan inte längre hela
+   höjden, så lådan ser inte tom ut under första rundan. På telefonen
+   står spelkortet nere till höger ovanför knapparna för zoomen, och
+   mindre, så att rummet i mitten syns. Provat i webbläsaren i telefonens
+   storlek, med en strid i rummet.
 

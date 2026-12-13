@@ -27,6 +27,8 @@ eller leder tornet.
 - AI-spelarna med ormens blick söker upp den vandrare de senast såg för
   att bli av med den, och de stridslystna jagar och anfaller den som har
   ett pris på sig.
+- På telefonen står spelkortet nere till höger, så att rummet syns, och
+  lådan med loggen ser inte längre tom ut under första rundan.
 
 ### Provspelare som spelar mer som människor
 

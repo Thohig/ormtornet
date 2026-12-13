@@ -86,16 +86,17 @@ const Log = (() => {
     line.prepend(Kort.mini(c.bild, c));
   }
 
-  // Svaret på ett drag som inte blev av (svar, som en vägg) läggs i förra
-  // rundan när den står i bild, så att rummet man står i inte hamnar under
-  // "tidigare" innan rundan har hänt.
+  // Svaret på ett drag som inte blev av (svar, som en vägg) läggs i rundan
+  // som står i bild, så att rummet man står i inte hamnar under "tidigare"
+  // innan rundan har hänt. Det gäller också när förra rundan inte gav
+  // någon rad, som när man stod kvar i ett tomt rum (docs/smasakerna.md).
   function push(text, cls, svar) {
     if (!text) return;
     let key = keyNow();
-    if (svar) {
+    if (svar && /^r\d+$/.test(key)) {
       const top = box().firstElementChild;
       const prev = queue.length ? queue[queue.length - 1].key : top && top.dataset.key;
-      if (prev === (state.round === 1 ? "start" : "r" + (state.round - 1))) key = prev;
+      if (prev === "start" || /^r\d+$/.test(prev || "")) key = prev;
     }
     queue.push({ text, cls, key });
     if (!busy) next();
