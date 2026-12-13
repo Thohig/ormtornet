@@ -195,7 +195,10 @@ function measureBars() {
     const rk = $("rumskort");
     let bottom = $("me").hidden ? p.top + 24 : $("me").getBoundingClientRect().bottom;
     if (!rk.hidden) bottom = rk.getBoundingClientRect().top + 30;
-    nu = Math.min(p.height, bottom - p.top + 8);
+    // Motståndarkortet står ovanför panelen och ska synas helt.
+    const foe = $("motstand");
+    const start = foe.hidden ? p.top : foe.getBoundingClientRect().top;
+    nu = Math.min(p.bottom - start, bottom - start + 8);
   }
   root.setProperty("--nu", nu + "px");
   const pad = $("pad");
@@ -207,6 +210,7 @@ if (window.ResizeObserver) {
   bars.observe($("top"));
   bars.observe($("pad"));
   bars.observe($("panel"));
+  bars.observe($("motstand"));
 }
 window.addEventListener("resize", measureBars);
 measureBars();
@@ -1298,6 +1302,101 @@ function keyOf(el) {
   return el.dataset.slot || (el.querySelector(".glyph") || el).textContent;
 }
 
+// upperFirst ger texten med stor första bokstav.
+function upperFirst(s) {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+// renderFoeCard visar den man slåss mot som ett kort ovanför
+// vandringspanelen (docs/nya-kortsorter.md): bilden, den korta
+// beskrivningen eller namnet, livet som prickar och utsikterna, med
+// märket trött när striden har blivit lång. Ett klick visar kortet stort.
+// Kortet vänds bara upp när striden börjar eller motståndaren byts; när
+// striden är slut glider det undan.
+let foeKey = "";
+let foeTimer = 0;
+function foeCardData(f) {
+  const st = state.strid || {};
+  const delar = [];
+  if (st.du) delar.push(t("nu_du_traffar_" + st.du));
+  if (st.den) delar.push(t((f.varelse ? "nu_den_traffar_" : "nu_hen_traffar_") + st.den));
+  const c = { bild: f.bild, rubrik: f.rubrik, text: delar.join(" · ") };
+  if (f.varelse && f.maxLiv) {
+    c.liv = f.liv;
+    c.maxLiv = f.maxLiv;
+  }
+  if (st.trott) {
+    c.hornet = t("strid_trott");
+    c.text += (c.text ? ". " : "") + t("strid_trott_text");
+  }
+  return c;
+}
+// livEl ger livet som prickar, en för varje liv och tomma för det som är
+// förlorat, för ett kort med liv och maxLiv.
+function livEl(c) {
+  const d = document.createElement("div");
+  d.className = "ok-liv";
+  d.setAttribute("aria-label", t("nu_dess_liv") + " " + c.liv + "/" + c.maxLiv);
+  for (let i = 0; i < c.maxLiv; i++) {
+    const p = document.createElement("i");
+    if (i >= c.liv) p.className = "tom";
+    d.appendChild(p);
+  }
+  return d;
+}
+function renderFoeCard(f) {
+  const el = $("motstand");
+  clearTimeout(foeTimer);
+  if (!f) {
+    foeKey = "";
+    if (!el.hidden && !el.classList.contains("leaving")) {
+      el.classList.add("leaving");
+      foeTimer = setTimeout(() => {
+        el.hidden = true;
+        el.classList.remove("leaving");
+        measureBars();
+      }, 450);
+    }
+    return;
+  }
+  const c = foeCardData(f);
+  const key = f.bild + "|" + f.rubrik;
+  if (key !== foeKey || el.hidden) {
+    foeKey = key;
+    buildCard(el, c);
+    el.classList.remove("leaving");
+  } else {
+    // Samma strid: byt livet och utsikterna utan att vända kortet igen.
+    const front = el.querySelector(".ok-front");
+    const old = front.querySelector(".ok-liv");
+    if (old && c.maxLiv) old.replaceWith(livEl(c));
+    const text = front.querySelector(".ok-text");
+    if (text) text.textContent = c.text;
+    let h = front.querySelector(".ok-hornet");
+    if (c.hornet && !h) {
+      h = document.createElement("span");
+      h.className = "ok-hornet";
+      front.appendChild(h);
+    }
+    if (h) {
+      if (c.hornet) h.textContent = c.hornet;
+      else h.remove();
+    }
+  }
+  el.dataset.kort = JSON.stringify(c);
+  el.setAttribute("aria-label", c.rubrik + ". " + c.text);
+}
+$("motstand").addEventListener("click", () => {
+  try {
+    showCardPopup(JSON.parse($("motstand").dataset.kort));
+  } catch {}
+});
+$("motstand").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  $("motstand").click();
+});
+
 // Panelen Nu: det som gäller just nu, som draget, striden och vad som väntar.
 // nowAnswer är svaret på ett drag som inte blev av (en vägg, ingen dryck
 // …). Det står i panelen Nu tills rundan eller draget byts.
@@ -1317,6 +1416,7 @@ function renderNow(me) {
     box.appendChild(d);
   };
   if (!me) {
+    renderFoeCard(null);
     updatePanel();
     return;
   }
@@ -1335,22 +1435,13 @@ function renderNow(me) {
     nowAnswer = null;
   }
   if (me.status === "dod" && play) line(top, t("nu_dod"), "cond");
-  // Hur striden ser ut, i ord: hur lätt du träffar och hur lätt motståndaren
-  // träffar dig (fightOutlook i monster.go).
-  const outlook = (varelse) => {
-    const st = state.strid;
-    if (!st) return;
-    const delar = [];
-    if (st.du) delar.push(t("nu_du_traffar_" + st.du));
-    delar.push(t((varelse ? "nu_den_traffar_" : "nu_hen_traffar_") + st.den));
-    line(top, delar.join(" · "), "dimline");
-  };
+  let foeCard = null;
   if (me.status === "inne") {
     const foe = (state.monsters || []).find((m) => m.x === me.x && m.y === me.y);
     if (foe && state.cellar === 0) {
-      line(top, t("nu_strid", { namn: foe.name }), "foe");
-      top.appendChild(meter("foehp", t("nu_dess_liv"), foe.hp, foe.maxHp));
-      outlook(true);
+      // Varelsen står på motståndarkortet ovanför panelen; Nu säger bara
+      // hur man slåss.
+      foeCard = { bild: foe.typ, rubrik: upperFirst(foe.name), liv: foe.hp, maxLiv: foe.maxHp, varelse: true };
       if (!touch) line(top, t("nu_strid_tangenter"), "dimline");
     }
     const others = foe || state.cellar > 0 ? [] : foesHere();
@@ -1358,8 +1449,7 @@ function renderNow(me) {
       const names = others.map((p) => p.name).join(" " + t("nu_och") + " ");
       const f = currentFoe();
       if (state.pvp === "ja") {
-        line(top, t("nu_strid", { namn: f.name }), "foe");
-        outlook(false);
+        foeCard = { bild: f.klassId || "vandrare", rubrik: f.name, varelse: false };
         if (!touch) line(top, t("nu_strid_tangenter"), "dimline");
       } else {
         line(top, t("nu_har_star", { namn: names }), "dimline");
@@ -1405,6 +1495,7 @@ function renderNow(me) {
     b.addEventListener("click", showChron);
     low.appendChild(b);
   }
+  renderFoeCard(play ? foeCard : null);
   updatePanel();
 }
 
@@ -1695,6 +1786,7 @@ function buildCard(el, c, extra) {
     sg.textContent = c.sigill;
     front.appendChild(sg);
   }
+  if (c.maxLiv) front.appendChild(livEl(c));
   if (c.hornet) {
     const h = document.createElement("span");
     h.className = "ok-hornet";

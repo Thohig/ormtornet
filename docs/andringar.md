@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-13
 
+### Nya kortsorter, steg 2: motståndarkortet
+
+- Den man slåss mot står som ett kort ovanför vandringspanelen: den
+  korta beskrivningen och varelsens bild, livet som prickar och
+  utsikterna, eller vandrarens namn och klass (`renderFoeCard` i
+  `web/app.js`, `#motstand`). När striden har blivit lång får kortet
+  märket trött (`strid_trott`, och `trott` i `fightView` i `monster.go`).
+  Kortet vänds upp när striden börjar och glider undan när den är slut;
+  ett klick visar det stort. Nu säger bara hur man slåss. På telefonen
+  ligger kortet på tvären ovanför Nu, och kartan lämnar plats för det.
+
 ### Nya kortsorter, steg 1: föremålskorten
 
 - Väskan är tre små kort med föremålets bild i stället för tecken och

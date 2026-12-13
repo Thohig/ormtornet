@@ -90,6 +90,9 @@ func (g *Game) forsvar(p *Player) int {
 type fightView struct {
 	Du  string `json:"du,omitempty"`
 	Den string `json:"den"`
+	// Trott: striden mot varelsen har pågått så länge att båda träffar
+	// lättare (weary), för märket på motståndarkortet.
+	Trott bool `json:"trott,omitempty"`
 }
 
 // fightOutlook är hur striden i vandrarens rum ser ut, mot varelsen eller
@@ -104,7 +107,7 @@ func (g *Game) fightOutlook(p *Player) *fightView {
 			return nil
 		}
 		w := g.weary(m, true)
-		return &fightView{Du: hitWord(g.hitChance(g.kraft(p), t.Forsvar, w)), Den: hitWord(g.hitChance(t.Kraft, g.forsvar(p), w))}
+		return &fightView{Du: hitWord(g.hitChance(g.kraft(p), t.Forsvar, w)), Den: hitWord(g.hitChance(t.Kraft, g.forsvar(p), w)), Trott: w > 0}
 	}
 	if g.pvpStatus(p) != pvpYes {
 		return nil

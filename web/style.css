@@ -2006,3 +2006,37 @@ body.touch #lobbyRedo .key { display: none; }
   #rumskort.lang .roommore { display: inline-block; }
   #rumskort.open .roommore { display: none; }
 }
+
+/* Motståndarkortet ovanför vandringspanelen (renderFoeCard i app.js,
+   docs/nya-kortsorter.md): bilden, livet som prickar och utsikterna. På
+   en smal skärm ligger det på tvären, med bilden till vänster. */
+#motstand {
+  position: relative;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: 150px;
+  perspective: 800px;
+  cursor: pointer;
+  pointer-events: auto;
+  text-shadow: none;
+  transition: opacity 0.4s;
+}
+#motstand .ok-bild { width: 100px; height: 86px; }
+#motstand .ok-text { text-align: center; }
+#motstand:focus-visible { outline: 1px solid var(--hi); outline-offset: 3px; border-radius: 10px; }
+.okort .ok-liv { display: flex; gap: 4px; justify-content: center; margin: 3px 0 4px; }
+.okort .ok-liv i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #6a1a08; background: #a8321a; }
+.okort .ok-liv i.tom { background: transparent; }
+body:not(.logpakartan) #motstand { width: min(100%, 320px); margin: 0 0 8px; }
+body:not(.logpakartan) #motstand .ok-front {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  column-gap: 10px;
+  align-items: center;
+  padding: 7px 10px;
+}
+body:not(.logpakartan) #motstand .ok-bild { grid-row: 1 / span 3; width: 64px; height: 56px; margin: 0; }
+body:not(.logpakartan) #motstand .ok-namn { text-align: left; padding-bottom: 2px; }
+body:not(.logpakartan) #motstand .ok-liv { justify-content: flex-start; margin: 3px 0 2px; }
+body:not(.logpakartan) #motstand .ok-text { text-align: left; }
+body.loggenoppen #motstand { display: none; }
