@@ -67,8 +67,6 @@ då med chansen 0,3 (`ta_vid_somn` [0.3, 0, 0]). Den går oftare därifrån
 - `ga_hem_vid_liv` gäller fullt bara när väskan har något i sig; utan
   guld är gränsen ett liv lägre, och den som vet var kammaren är och
   har den nära fortsätter dit.
-- På vägen undviker den skadade rum med en känd varelse, om det finns en
-  annan väg (`explore` räknar dem i dag bara som återvändsgränder).
 - Ett mått i simuleringen: **Nådde kammaren** (andel vandrare med minst
   en näve), och **Gick hem utan skatt**.
 
