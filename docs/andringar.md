@@ -13,6 +13,8 @@ eller leder tornet.
   och fortsätter om de har hört ormen nära (docs/modigare-ai.md).
 - I kammaren tar plundraren en näve när ormen sover djupt, den som bär
   lite chansar mer, och den som bär ormens blick mindre.
+- AI-spelarna går efter guldet ur sprickan, packningen, kistan och
+  klirret från den som bär mest, och går runt rasade rum.
 
 ### Sex klasser
 

@@ -165,3 +165,14 @@ och byggdes inte.
    per vandring i stället för 0,5. Att söka upp någon för att bli av med
    blicken byggdes inte: AI:n ser de andra bara i samma rum.
    *Byggt 2026-12-13.*
+3. Guldet man hör: AI:n går efter guldet ur sprickan, den glömda
+   packningen och kistan med två lås (med `guldlust`), och efter klirret
+   från den som bär mest (med `stridslust`, dubbelt när det står ett pris
+   på hen). Som med den dödes guld vet den bara tornets del, om den inte
+   stod högst två rum bort, och letar i tio rundor. Den minns rasade rum
+   den har gått in i väggen av och går runt dem (`ai_lockelse.go`).
+   Händelserna är sällsynta, så det märks lite: guld per vandrare 35,7 i
+   stället för 35,4, och vandrare som dödar varandra 3 % av dödsfallen i
+   stället för 2 %. Det lösa guldet där kammaren låg och skinnet går AI:n
+   inte efter: ingen hör var det ligger.
+   *Byggt 2026-12-13.*

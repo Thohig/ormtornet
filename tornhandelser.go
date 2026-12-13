@@ -360,6 +360,8 @@ func (g *Game) runTowerEvent(id string) bool {
 		}
 		if here {
 			g.eventHere(p, id)
+		} else if x >= 0 {
+			g.botHears(p, id, x, y)
 		}
 		g.soundTo(p, eventSounds[id])
 		g.logTo(p, text, "varn")

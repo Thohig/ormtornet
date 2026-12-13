@@ -18,6 +18,11 @@ type botBrain struct {
 	// senast flyttade.
 	hint    [2]int
 	hasHint bool
+	// lures är det AI:n har hört och kan gå efter, och blocked de rasade
+	// rum den har gått in i väggen av, med rundan då raset är slut
+	// (ai_lockelse.go).
+	lures   []botLure
+	blocked map[pos]int
 }
 
 // heardSerpent: datorspelaren har hört ormen i rummet (x, y).
@@ -205,6 +210,65 @@ func explore(rng *rand.Rand, st *stateMsg, start pos) *botMap {
 	return bm
 }
 
+// dropBlocked tar bort vägarna genom rasade rum som AI:n vet om: rummen och
+// allt den bara når genom dem räknas om utan dem.
+func (bm *botMap) dropBlocked(blocked map[pos]int, round int) {
+	skip := false
+	for q, until := range blocked {
+		if round < until {
+			if _, ok := bm.dist[q]; ok {
+				skip = true
+			}
+		}
+	}
+	if !skip {
+		return
+	}
+	start := pos{-1, -1}
+	for q, d := range bm.dist {
+		if d == 0 {
+			start = q
+		}
+	}
+	dist := map[pos]int{start: 0}
+	first := map[pos]Dir{}
+	queue := []pos{start}
+	for len(queue) > 0 {
+		cur := queue[0]
+		queue = queue[1:]
+		r, known := bm.rooms[cur]
+		if !known {
+			continue
+		}
+		if _, foe := bm.monsters[cur]; foe && cur != start {
+			continue
+		}
+		for d := North; d <= West; d++ {
+			n := pos{cur.x + dirDX[d], cur.y + dirDY[d]}
+			if !r.D[d] {
+				continue
+			}
+			if _, done := dist[n]; done {
+				continue
+			}
+			if until, ok := blocked[n]; ok && round < until {
+				continue
+			}
+			if _, reach := bm.dist[n]; !reach {
+				continue
+			}
+			dist[n] = dist[cur] + 1
+			if cur == start {
+				first[n] = d
+			} else {
+				first[n] = first[cur]
+			}
+			queue = append(queue, n)
+		}
+	}
+	bm.dist, bm.first = dist, first
+}
+
 // toExit ger första steget och antalet rundor ut ur tornet, eller -1.
 func (bm *botMap) toExit(start pos) (Dir, int) {
 	best, step := -1, Dir(0)
@@ -262,6 +326,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	pers := p.bot.pers
 	here := pos{p.X, p.Y}
 	bm := explore(g.rng, &st, here)
+	bm.dropBlocked(p.bot.blocked, g.round)
 	room, known := bm.rooms[here]
 	exitDir, exitDist := bm.toExit(here)
 
@@ -366,6 +431,11 @@ func (g *Game) botDecide(p *Player) (string, int) {
 
 	// Guldet där någon dog, om skriket lät som mynt.
 	if d, ok := g.botTowardGold(p, bm, &st, pers, plenty, 0); ok {
+		return dirLetter[d], 0
+	}
+
+	// Det AI:n har hört: guld, en packning, en kista eller den rike.
+	if d, ok := g.botTowardLure(p, bm, &st, plenty); ok {
 		return dirLetter[d], 0
 	}
 

@@ -1107,7 +1107,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `items.go` också timglasets runda när solen har gått ner (`portGrace`)
 - `omens.go` varslen
 - `change.go` tornet som förändras: fällvikterna och portarna som sluter sig
-- `ai.go` datorstyrda vandrare
+- `ai.go` datorstyrda vandrare, och `ai_lockelse.go` det de hör och går efter
 - `data.go` läser in datafilerna
 - `validate.go` kontrollerar datafilerna när tornet startar
 - `simulate.go` simulerar vandringar med bara AI-spelare (`-simulera`)

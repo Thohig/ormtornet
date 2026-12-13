@@ -160,3 +160,40 @@ func TestBotTakeChance(t *testing.T) {
 		t.Fatalf("utanför kammaren: %v", c)
 	}
 }
+
+// En AI-spelare som hör guld rasa ur en spricka nära går dit, och en som
+// har gått in i väggen av ett rasat rum tar en annan väg (steg 3).
+func TestBotFollowsLures(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	p.bot = &botBrain{pers: &Personality{Guldlust: 1, SkattMal: 90}}
+	x, y := g.center(), g.center()
+	r := putInRoom(g, p, x, y)
+	r.Doors = [4]bool{true, true, false, false} // norr och öster
+	r.Searched = true
+	east := &g.rooms[y][x+1]
+	g.reveal(x+1, y)
+	p.known[y][x+1] = true
+	east.Doors[West] = true
+	g.botHears(p, "guld", x+1, y)
+	if l := p.bot.lures[0]; l.x != x+1 || l.y != y {
+		t.Fatalf("hörde inte rummet bredvid: %+v", l)
+	}
+	st := g.stateFor(p)
+	bm := explore(g.rng, &st, pos{x, y})
+	if d, ok := g.botTowardLure(p, bm, &st, true); !ok || d != East {
+		t.Fatalf("gick %v %v, ville ha öster", d, ok)
+	}
+	far := len(p.bot.lures)
+	g.botHears(p, "guld", 0, 0)
+	if l := p.bot.lures[far]; l.x != -1 || l.region == "" {
+		t.Fatalf("visste rummet långt bort: %+v", l)
+	}
+	east.blocked = 3
+	g.botBlocked(p, x+1, y)
+	bm = explore(g.rng, &st, pos{x, y})
+	bm.dropBlocked(p.bot.blocked, g.round)
+	if _, ok := bm.dist[pos{x + 1, y}]; ok {
+		t.Fatal("vägen går genom det rasade rummet")
+	}
+}

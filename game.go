@@ -2111,6 +2111,7 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	if target.blocked > 0 {
 		g.soundTo(p, "vagg")
 		g.logTo(p, g.data.Text("ras_stangt"), "dim")
+		g.botBlocked(p, nx, ny)
 		return
 	}
 	isNew := !target.Walked // ett rum som någon bara har sett in i är fortfarande nytt

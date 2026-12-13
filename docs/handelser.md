@@ -122,11 +122,12 @@ Kartritaren har därför ingen egen dryck längre, och Ormtjusaren har Kraft
 - Den som dras tillbaka och dör står som död på slutskärmen, fast den
   säkra hälften av guldet räknas i placeringen.
 
-- AI-spelarna känner inte till de nya händelserna: de går inte efter den
-  glömda packningen och bryr sig inte om klirret eller krypen.
+- AI-spelarna går efter den glömda packningen, guldet ur sprickan, kistan
+  och klirret sedan 2026-12-13 (modigare-ai.md), men bryr sig inte om
+  krypen.
 - En sluten dörr syns inte på kartan som sluten; den är borta tills den
   öppnas igen.
-- AI-spelarna känner inte till rasade rum och kan försöka gå in i ett
-  några rundor; de går inte heller efter löst guld eller skinnet.
+- AI-spelarna minns ett rasat rum när de har gått in i väggen av det
+  (sedan 2026-12-13); de går inte efter löst guld eller skinnet.
 - Ett rasat rum syns inte på kartan; man märker det när man försöker gå
   in.
