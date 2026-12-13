@@ -32,3 +32,36 @@ func TestReplay(t *testing.T) {
 		t.Fatalf("vandrarna: %+v", v.People)
 	}
 }
+
+// Kammaren som flyttar: reprisen har var kammaren låg från början och var
+// den låg efter att ormen vaknade, med rundan (docs/repris.md).
+func TestReplayChamberMoves(t *testing.T) {
+	g, a, b := startTwo(t)
+	ox, oy := g.chamber()
+	g.reveal(ox, oy)
+	step(g, a, b, actWait, actWait)
+	step(g, a, b, actWait, actWait)
+	g.wakeSerpent() // i runda 3, som skrivs ner som rundor[3]
+	step(g, a, b, actWait, actWait)
+	nx, ny := g.chamber()
+	g.endGame()
+	v := g.stateFor(a.player).Replay
+	if v == nil {
+		t.Fatal("ingen repris")
+	}
+	if len(v.Wakes) != 1 || v.Wakes[0] != 3 {
+		t.Fatalf("uppvaknandet: %v", v.Wakes)
+	}
+	want := []replayChamber{{X: ox, Y: oy, From: 0}}
+	if nx != ox || ny != oy {
+		want = append(want, replayChamber{X: nx, Y: ny, From: 3})
+	}
+	if len(v.Chambers) != len(want) {
+		t.Fatalf("kamrarna: %+v, väntade %+v", v.Chambers, want)
+	}
+	for i := range want {
+		if v.Chambers[i] != want[i] {
+			t.Fatalf("kamrarna: %+v, väntade %+v", v.Chambers, want)
+		}
+	}
+}

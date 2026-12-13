@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-13
 
+### Kammaren som flyttar i reprisen
+
+- Reprisen visar kammaren där den låg i varje runda. När ormen vaknar och
+  kammaren flyttar står det "Runda N · ormen vaknar", den gamla kammaren
+  blinkar till och har sedan en svag gulaktig kant (docs/repris.md). Förut
+  syntes bara den sista kammaren, så det såg ut som om den som tog skatt
+  före uppvaknandet aldrig hade varit där. Repriser som redan är delade
+  ser ut som förut.
+
 ### Tornen heter Torn 1, Torn 2 …
 
 - Tornen i salen har inte längre namn som Kråktornet, som sa att tornet

@@ -24,8 +24,11 @@ spelar sig själv, en runda ungefär var 0,65 sekund:
 - Ett klick utanför, ✕ eller Escape stänger reprisen.
 
 Rummen är alla som någon har sett, med dörrarna, portarna och kammaren
-där den låg när vandringen tog slut. Inget i reprisen säger något om
-ormens namn.
+där den låg i den runda som visas. Har ormen vaknat och kammaren flyttat
+har rummet där den låg förut en svag gulaktig kant, och den runda ormen
+vaknar blinkar den gamla kammaren till och rundan står som "Runda 17 ·
+ormen vaknar" (sedan 2026-12-13, se Kammaren som flyttar nedan). Inget i
+reprisen säger något om ormens namn.
 
 ## Hur den är byggd
 
@@ -46,10 +49,18 @@ ormens namn.
 - Syns vägarna tydligt med åtta vandrare, och går det att följa en?
 - Fungerar den på telefonen, där lagret är smalt?
 
-## Förslag: kammaren som flyttar (2026-12-13)
+## Kammaren som flyttar (2026-12-13)
 
-*Inte byggt. Ett förslag efter reprisen `nugd7s8sdzra` (Torn 1,
-2026-12-13, frö 665566305).*
+*Byggt 2026-12-13, med kanten och "ormen vaknar" i rundan. Ett förslag
+efter reprisen `nugd7s8sdzra` (Torn 1, 2026-12-13, frö 665566305).*
+Byggt som förslaget säger: `replayChamber`, `replayWake` (anropas i
+`wakeSerpent` efter `moveChamber`) och listorna `kammare` och `vaknar`
+i `replay.go`; `rp-gammal` och `rp-blink` i `web/repris.js` och
+`web/style.css`; `repris_vaknar` på båda språken; testet
+`TestReplayChamberMoves`. `vaknar` skrivs också när kammaren inte kunde
+flytta. Ritningen provades med en påhittad repris i webbläsaren, och
+webbläsarprovet gick igenom. Repriser från före 2026-12-13 ritas som
+förut.
 
 ### Problemet
 

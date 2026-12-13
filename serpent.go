@@ -325,6 +325,7 @@ func (g *Game) wakeSerpent() {
 	g.buildDeck()
 	g.logAll(pick(o.SomnarOm), "dim")
 	g.moveChamber()
+	g.replayWake()
 	for _, p := range g.players {
 		if p == nil {
 			continue

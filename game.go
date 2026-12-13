@@ -497,6 +497,8 @@ type Game struct {
 	replayWho    []*Player
 	replayFrames [][]replayStep
 	replayDone   *replayView
+	replayRooms  []replayChamber // var kammaren har legat, och från vilken runda (replay.go)
+	replayWakes  []int           // rundorna då ormen vaknade (replay.go)
 
 	clueDeals int // ledtrådar som har delats ut, för att varannan ska bli ett varsel
 	omens     []omenNote

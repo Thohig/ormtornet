@@ -32,6 +32,15 @@ type replayRoom struct {
 	Fell bool    `json:"dod,omitempty"`
 }
 
+// replayChamber är var kammaren låg från rundan From i reprisen (samma
+// räkning som Frames). Den första är där den låg när vandringen började,
+// och en ny kommer varje gång ormen vaknar och kammaren flyttar.
+type replayChamber struct {
+	X    int `json:"x"`
+	Y    int `json:"y"`
+	From int `json:"fran"`
+}
+
 // replayView är reprisen som skickas i slutet. Rundor[0] är var alla stod
 // när vandringen började, och Rundor[n] var de stod efter runda n; den
 // sista är efter att solen gick ner eller den siste kom ut.
@@ -40,6 +49,11 @@ type replayView struct {
 	Rooms  []replayRoom   `json:"rum"`
 	People []replayPerson `json:"vandrare"`
 	Frames [][]replayStep `json:"rundor"`
+	// Var kammaren låg runda för runda, och rundorna då ormen vaknade
+	// (docs/repris.md, Kammaren som flyttar). Äldre repriser har dem inte;
+	// då ritas kammaren från K.
+	Chambers []replayChamber `json:"kammare,omitempty"`
+	Wakes    []int           `json:"vaknar,omitempty"`
 }
 
 // replayStart börjar en ny repris med dem som är med i vandringen.
@@ -47,6 +61,9 @@ func (g *Game) replayStart() {
 	g.replayWho = nil
 	g.replayFrames = nil
 	g.replayDone = nil
+	x, y := g.chamber()
+	g.replayRooms = []replayChamber{{X: x, Y: y}}
+	g.replayWakes = nil
 	for _, p := range g.players {
 		if p != nil && p.Status == statusIn {
 			g.replayWho = append(g.replayWho, p)
@@ -74,7 +91,7 @@ func (g *Game) replayEnd() {
 		return
 	}
 	g.replayNote()
-	v := &replayView{Size: g.size, Frames: g.replayFrames}
+	v := &replayView{Size: g.size, Frames: g.replayFrames, Chambers: g.replayRooms, Wakes: g.replayWakes}
 	for _, p := range g.replayWho {
 		v.People = append(v.People, replayPerson{Name: p.Name, Slot: p.Slot})
 	}
@@ -92,4 +109,18 @@ func (g *Game) replayEnd() {
 		}
 	}
 	g.replayDone = v
+}
+
+// replayWake skriver ner att ormen vaknade i den runda som pågår, och var
+// kammaren ligger efter det, om den flyttade.
+func (g *Game) replayWake() {
+	if len(g.replayWho) == 0 {
+		return
+	}
+	at := len(g.replayFrames) // rundan som skrivs ner härnäst
+	g.replayWakes = append(g.replayWakes, at)
+	x, y := g.chamber()
+	if n := len(g.replayRooms); n > 0 && (g.replayRooms[n-1].X != x || g.replayRooms[n-1].Y != y) {
+		g.replayRooms = append(g.replayRooms, replayChamber{X: x, Y: y, From: at})
+	}
 }

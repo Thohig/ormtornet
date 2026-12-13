@@ -1782,6 +1782,10 @@ body:not(.touch) #spelkort { width: 165px; }
 #repris .rp-vandrare b { font-weight: normal; }
 #repris .rp-rum { fill: rgba(169, 166, 157, 0.16); stroke: var(--dim); stroke-width: 1; }
 #repris .rp-kammare { fill: rgba(255, 204, 102, 0.3); stroke: var(--hi); }
+#repris .rp-gammal { stroke: rgba(255, 204, 102, 0.7); stroke-width: 1.6; }
+#repris .rp-blink { animation: rp-blink 0.65s ease-out; }
+@keyframes rp-blink { from { fill: rgba(255, 204, 102, 0.55); } to { fill: rgba(169, 166, 157, 0.16); } }
+@media (prefers-reduced-motion: reduce) { #repris .rp-blink { animation: none; } }
 #repris line { stroke-linecap: round; }
 #repris .rp-dorr { stroke: var(--dim); stroke-width: 1.5; }
 #repris .rp-port { stroke: var(--fg); stroke-width: 2; }

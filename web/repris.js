@@ -138,7 +138,8 @@ const Repris = (() => {
     at = Math.max(0, Math.min(i, data.rundor.length - 1));
     slider.value = String(at);
     const last = data.rundor.length - 1;
-    label.textContent = at === 0 ? t("repris_fore") : at === last ? t("repris_slut") : t("repris_runda", { runda: at });
+    const round = at === 0 ? t("repris_fore") : at === last ? t("repris_slut") : t("repris_runda", { runda: at });
+    label.textContent = (data.vaknar || []).includes(at) ? t("repris_vaknar", { runda: round }) : round;
     texts();
     draw();
     drawLegend();
@@ -175,9 +176,23 @@ const Repris = (() => {
       return l;
     };
 
+    // Kammaren där den låg i rundan at, och de rum där den har legat
+    // förut med en svag kant. Rundan ormen vaknar blinkar den gamla till.
+    // Äldre repriser har ingen lista; då är kammaren där den slutade (k).
     const g = 0.12;
+    const key = (x, y) => x + "," + y;
+    const kind = {};
+    const list = (data.kammare || []).filter((c) => c.fran <= at);
+    if (list.length) {
+      const woke = (data.vaknar || []).includes(at);
+      list.forEach((c, i) => {
+        const cls = i === list.length - 1 ? "rp-kammare" : "rp-gammal";
+        kind[key(c.x, c.y)] = cls + (woke && i === list.length - 2 && list[list.length - 1].fran === at ? " rp-blink" : "");
+      });
+    }
     data.rum.forEach((r) => {
-      el("polygon", { points: pts([[r.x + g, r.y + g], [r.x + 1 - g, r.y + g], [r.x + 1 - g, r.y + 1 - g], [r.x + g, r.y + 1 - g]]), class: "rp-rum" + (r.k === "kammare" ? " rp-kammare" : "") }, svg);
+      const cls = list.length ? kind[key(r.x, r.y)] : r.k === "kammare" ? "rp-kammare" : "";
+      el("polygon", { points: pts([[r.x + g, r.y + g], [r.x + 1 - g, r.y + g], [r.x + 1 - g, r.y + 1 - g], [r.x + g, r.y + 1 - g]]), class: "rp-rum" + (cls ? " " + cls : "") }, svg);
     });
     data.rum.forEach((r) => {
       const mx = r.x + 0.5, my = r.y + 0.5;
