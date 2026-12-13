@@ -143,7 +143,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   för runda** bakom en knapp (`guldbok.go`, docs/guldboken.md). Sedan
   **berättelsen** (inträdet, höjdpunkterna med var sitt spelkort och
   slutet, `berattelse.go`, docs/berattelsen.md), epilogen och bakom
-  knappen Visa din vandring sin vandring. Knappen Se vandringen igen
+  knappen Visa din vandring sin vandring. Knappen Visa allas vandring
   visar **reprisen**: allas vägar runda för runda på tornet som det blev
   (`replay.go`, `web/repris.js`, docs/repris.md), och i molnet **Dela
   reprisen**, en länk till `repris.html` på Pages som tornväktaren

@@ -254,7 +254,7 @@
     "kronika_annal_dagens": "Du kom på plats {plats} i Dagens torn i dag, i Tornets annaler.",
 
     "_repris": "Reprisen på slutskärmen (web/repris.js, docs/repris.md).",
-    "repris_knapp": "Se vandringen igen",
+    "repris_knapp": "Visa allas vandring",
     "repris_rubrik": "Vandringen igen",
     "repris_stang": "Stäng",
     "repris_spela": "Spela",

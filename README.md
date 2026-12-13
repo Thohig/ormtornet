@@ -425,7 +425,7 @@ vandringen. Vilka händelser som räknas och hur mycket de väger står under
 `spelkort.berattelse` i `data/texter.json`, texterna under `ber_*` och
 guldböckernas under `gb_*`.
 
-Knappen **Se vandringen igen** visar **reprisen** (`replay.go`,
+Knappen **Visa allas vandring** visar **reprisen** (`replay.go`,
 `web/repris.js`, [docs/repris.md](docs/repris.md)): tornet som det blev,
 platt som minikartan, där allas vägar växer fram runda för runda i var och
 ens färg, med guldet var och en bar under kartan. Den spelar sig själv och

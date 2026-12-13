@@ -6,6 +6,11 @@ spelar.
 
 ## 2026-12-13
 
+### Visa allas vandring
+
+- Knappen Se vandringen igen i slutet heter Visa allas vandring, eftersom
+  reprisen visar allas vägar och inte bara ens egen.
+
 ### Rösten om AI-vandrarna i lobbyn
 
 - Lobbyn har − och + för AI-vandrarna. Människorna röstar, som de röstar
