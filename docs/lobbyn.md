@@ -1,0 +1,93 @@
+# Lobbyn vid tornets fot
+
+Förslag 2026-12-13. Inget är byggt.
+
+## I dag
+
+Lobbyn är spelskärmen. Man står i ett rum i tornet, med kartan, tecknen
+(liv, skatt, Kraft, Försvar), minikartan, zoomen och loggen, fast
+vandringen inte har börjat och man ännu inte har någon klass. Texten
+säger "du står i skymningen vid tornets fot", men bilden visar att man
+redan är inne. Det som betyder något i lobbyn är annat:
+
+- vilka som är här, vem som är en människa och vem som är redo,
+- hur länge det dröjer innan vandringen börjar,
+- knappen Redo.
+
+Det står i dag i en tunn rad överst ("väntar på fler som är redo ·
+tornet 9 × 9"), och resten av skärmen är ett tomt rum.
+
+## Förslaget
+
+En egen vy, **lobbyn**, mellan salen och klassvalet. Den ser ut som
+introt och salen, inte som spelet: tornet i skymningen, och vandrarna
+som väntar vid dess fot. Kartan visas först när vandringen börjar.
+
+### Det man ser
+
+- **Tornet** överst, i samma stil som introt (stormens moln, den låga
+  solen), med tornets namn från salen, som "Det sjunde tornet", och
+  under det storleken och svårigheten: "9 × 9 rum · Normal · solen räcker
+  ungefär 50 rundor".
+- **Lyktorna** vid tornets fot: en lykta för varje vandrare, i hens
+  färg, med namnet under. Lyktan är svag tills vandraren är redo, och
+  tänds då. En AI-spelare har en mindre lykta och märket (dator). En
+  tom plats är en mörk krok, så att man ser hur många som ryms.
+- **Raden om läget** under lyktorna, med samma ord som i dag: "2 av 3
+  är redo", "vandringen börjar om 12 s".
+- **Knappen Redo** stor i mitten, med Enter. När man är redo står det
+  Redo på den och den går inte att trycka på, som i dag.
+- **Välkomsten** under knappen, som i dag står i loggen: "Tornet kallar
+  dig Hilda. Hilda, du står i skymningen vid tornets fot …". De som
+  kommer och går står som korta rader under den, som "En ny lykta tänds
+  vid en av portarna. Det är Nanna." Loggen börjar sedan med Vandringen
+  börjar.
+- **Längst ner**: Vandrarens bok (B), språkvalet och Till salen.
+
+### Det man inte ser
+
+Kartan, minikartan, zoomen, tecknen, väskan, solmätaren och panelen Nu.
+Inget av det betyder något innan man har valt klass.
+
+### På telefonen
+
+En kolumn: tornets namn, lyktorna i en rad (två rader med fler än fyra),
+läget, Redo, välkomsten och knapparna längst ner. Inget att rulla med
+fyra vandrare.
+
+### En vandring till
+
+Efter slutet kommer man tillbaka till samma lobby när en majoritet har
+röstat på En vandring till. Under knappen Redo står då en rad om förra
+vandringen: "Förra vandringen: Nanna kom ut med 42 guld." Placeringen
+och guldboken står kvar i krönikan.
+
+## Stegen
+
+1. **Vyn.** En ny skärm `lobbyscreen` i `web/index.html` med tornet,
+   lyktorna, läget, Redo och knapparna. `show("lobbyscreen")` i lobbyn i
+   stället för spelskärmen. Texterna i `data/spelarsidan.json` på båda
+   språken. Kartan ritas först i klassvalet.
+2. **Tornets namn och välkomsten.** Tornet skickar sitt namn och sin
+   svårighet i läget (`tornnamn` finns redan i tornet, `TowerName`).
+   Välkomsten och raderna om dem som kommer står i lobbyn i stället för
+   i loggen.
+3. **Lyktorna.** Bilden av tornet och lyktorna ritas i SVG, som
+   spelkorten i `web/kort.js`, med en lykta som tänds när någon är redo
+   och en som slocknar när någon går.
+4. **En vandring till och telefonen.** Raden om förra vandringen, och
+   telefonens kolumn. Webbläsarprovet tar sin bild av lobbyn på båda
+   skärmarna, och robotarna provas efter det.
+
+Varje steg får en commit, och README (Vad en spelare ser), CLAUDE.md
+(spelarsidans vyer) och `docs/andringar.md` skrivs om när det är byggt.
+
+## Att bestämma
+
+| Fråga | Förslag |
+|---|---|
+| En egen vy, eller lobbyn kvar på spelskärmen men utan kartan? | En egen vy |
+| Lyktor vid tornets fot, eller en lista med namn? | Lyktor |
+| Visa AI-spelarna i lobbyn? | Ja, med en mindre lykta och (dator) |
+| Raden om förra vandringen i En vandring till? | Ja, en rad |
+| Ska man kunna läsa om klasserna i lobbyn? | Nej, de vänds upp i klassvalet, och boken finns |
