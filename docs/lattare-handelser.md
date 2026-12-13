@@ -1,8 +1,8 @@
 # Händelser som gör spelet lite lättare
 
-Förslag 2026-12-13. Inget är byggt. Användaren bad om förslag på att ta
-bort de kort som påverkar minst och ersätta dem med kort eller mekaniker
-som gör spelet lite lättare.
+Förslag 2026-12-13, byggt samma dag (se Stegen och Mätningen).
+Användaren bad om förslag på att ta bort de kort som påverkar minst och
+ersätta dem med kort eller mekaniker som gör spelet lite lättare.
 
 ## Varför
 
@@ -87,6 +87,9 @@ Siffrorna i tabellen (vikterna, livet ur källan, rundorna) står i
 
 ## Steg
 
+Alla fyra stegen är byggda 2026-12-13. Koden för de nya händelserna står
+i `lattare.go`, och testerna i `lattare_test.go`.
+
 1. Ta bort de sex händelserna: data på båda språken, koden i
    `tornhandelser.go` och `vandrarhandelser.go`, bilderna i
    `web/kort.js`, boken och testerna.
@@ -94,3 +97,45 @@ Siffrorna i tabellen (vikterna, livet ur källan, rundorna) står i
 3. Den varma vägen, Gången mot kammaren och Varelsen drar sig undan,
    och AI-spelarna som går mot källan och den varma vägen.
 4. Simuleringen och balansen.
+
+## Mätningen
+
+Simuleringen med 3000 vandringar (frö 1), före och efter de tre första
+stegen:
+
+| | Nådde kammaren | Dog | Ormen vaknade | Kom ut med skatt |
+| --- | --- | --- | --- | --- |
+| 4 AI-spelare, Normal, före | 25 % | 16 % | 0,6 | 65 % |
+| 4 AI-spelare, Normal, efter | 26 % | 17 % | 0,7 | 65 % |
+| 6 AI-spelare, Normal, före | 27 % | 13 % | 0,8 | 71 % |
+| 6 AI-spelare, Normal, efter | 28 % | 13 % | 0,9 | 71 % |
+| 4 AI-spelare, Svår, före | 14 % | 30 % | 0,3 | 51 % |
+| 4 AI-spelare, Svår, efter | 15 % | 30 % | 0,4 | 52 % |
+
+Klasserna vinner 22–28 % med 4 AI-spelare och 16–20 % med 6, som förut,
+så ingen balans behövde ändras.
+
+Händelserna flyttar lite, för de är bara 4–5 per vandring av 24 sorter.
+I 1000 vandringar porlade källan 389 gånger och dracks 315 gånger,
+fällorna somnade 248 gånger och gången öppnade sig 187 gånger. Den varma
+vägen (55), fällorna som visar sig (43) och varelsen som drar sig undan
+(19) är sällsynta, eftersom de bara kan hända i ett visst läge: före nivå
+2, med en dold fälla bakom någons dörr och efter tre rundors strid.
+AI-spelarna har också mindre nytta av tecknen och värmen än en människa.
+
+Dubbla vikter för de sex nya gav 27 % (4 AI-spelare) och 28 % (6), och
+chansen 0,18 per runda i stället för 0,12 gav 26 % och 27 %. Siffrorna
+står därför kvar som i förslaget.
+
+De andra mekanikerna flyttar mer. De är inte byggda, bara mätta med
+samma frön på Normal:
+
+| Mekanik | Nådde kammaren (4 / 6) | Dog (4 / 6) | Ormen vaknade (4 / 6) |
+| --- | --- | --- | --- |
+| Utan (i dag) | 26 % / 28 % | 17 % / 13 % | 0,7 / 0,9 |
+| Fällorna tar ett liv mindre första gången | 29 % / 31 % | 16 % / 14 % | 0,8 / 1,1 |
+| Inga varelser närmast porten | 29 % / 31 % | 16 % / 13 % | 0,7 / 1,0 |
+| Alla börjar med en dryck till | 32 % / 35 % | 19 % / 17 % | 0,8 / 1,2 |
+
+Drycken tar flest till kammaren men gör att fler dör, eftersom AI:n då
+går längre in. De två första gör det lättare utan att fler dör.

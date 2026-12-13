@@ -425,6 +425,8 @@ Skriv dit när ett steg är klart.
   kammaren, chansar och går efter guldet de hör, i fyra steg, och
   mätningen som visade att vägen till kammaren, inte modet, stoppar dem.
   Allt är byggt (2026-12-13).
-- [docs/lattare-handelser.md](docs/lattare-handelser.md): förslag på att
-  byta sex händelser som påverkar minst mot sex som gör vägen till
-  kammaren lite lättare. Inget är byggt; fråga innan.
+- [docs/lattare-handelser.md](docs/lattare-handelser.md): sex händelser
+  som påverkade minst bytta mot sex som gör vägen till kammaren lite
+  lättare (`lattare.go`), och mätningen. Allt är byggt (2026-12-13); de
+  andra mekanikerna (fällorna, varelserna vid porten, en dryck till) är
+  bara mätta, så fråga innan.

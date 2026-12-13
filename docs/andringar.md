@@ -6,6 +6,27 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### Lättare händelser
+
+- Sex händelser som påverkade spelet minst är borta: Tornet andas,
+  Tornet sluter sig, Ömsat skinn, Draget, Kryp som flyr och Spåren
+  glöder (docs/lattare-handelser.md). Ormens skinn hittas nu som andra
+  förbannade föremål.
+- Sex nya händelser gör vägen till kammaren lite lättare:
+  - **Källan** porlar fram nära den som har minst liv, och den som går
+    in först får tillbaka två liv. Bara den skadade hör åt vilket håll.
+  - **Fällorna somnar**: i tre rundor slår inga fällor till.
+  - **Fällorna visar sig**: fällorna bakom allas dörrar får sina tecken.
+  - **Den varma vägen**: före nivå 2 känner alla åt vilket håll
+    kammaren ligger.
+  - **Gången mot kammaren**: en vägg glider undan åt kammaren där någon
+    står.
+  - **Varelsen drar sig undan** efter tre rundors strid.
+- AI-spelarna går till källan före vägen hem, runt fällorna som har
+  visat sig och åt det håll det varma golvet pekar.
+- I simuleringen når 1–2 procentenheter fler kammaren, och ormen vaknar
+  något oftare. Lika många dör, och klasserna är lika jämna.
+
 ### Modigare AI-spelare
 
 - Simuleringen visar hur många som nådde kammaren (tog minst en näve).
