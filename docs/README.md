@@ -1,0 +1,106 @@
+# Dokumenten
+
+Förslagen, besluten och provspelen bakom Ormtornet. README i roten
+beskriver spelet som det är; här står varför det blev så. Ett dokument
+som säger "Allt är byggt" beskriver förslaget som det byggdes, och
+senare ändringar står i [andringar.md](andringar.md).
+
+## Arbetet
+
+- [att-gora.md](att-gora.md): det som ska provas och justeras, det som
+  återstår av förslagen och nya idéer. Inget där är bestämt.
+- [andringar.md](andringar.md): vad som är nytt, nyast först.
+- [ideer.md](ideer.md): idéer för framtida utbyggnad, spånade
+  2026-11-25. Inget är bestämt.
+- [blender.md](blender.md): förslaget att modellera figurerna i Blender.
+  Inget är byggt; det vilar.
+
+## Tornen i molnet
+
+- [server.md](server.md): tornet i molnet (nivå 3), med tornväktaren,
+  WebSocket och utläggningen. Besluten är tagna.
+- [niva4.md](niva4.md): öppna torn, Kliv in, annalerna, delade repriser
+  och Dagens torn.
+- [salen.md](salen.md): salen, med alla torn i molnet och knappen för
+  ett nytt.
+- [utan-spelledare.md](utan-spelledare.md): tornen utan spelledare och
+  värdsida, samma inställningar överallt, rösterna och det lokala läget.
+- [missbruk.md](missbruk.md): hur servern kan missbrukas och skydden i
+  fem steg.
+- [github-pages.md](github-pages.md): sidorna på GitHub Pages och hur de
+  byggs.
+- [gemensam-server.md](gemensam-server.md): servern som tre spel delar.
+  Likadan i alla tre repona; ändra här och kopiera till de andra.
+
+## Spelet
+
+Alla är byggda. Avsnitten Att prova säger vad som behöver provas i spel.
+
+- Grunden: [fler-spelare.md](fler-spelare.md) (klasser, tornets storlek
+  och upp till 8 spelare), [synlighet.md](synlighet.md) (vandrarna ser
+  bara varandra när de möts), [engelska.md](engelska.md) (engelska som
+  språk; nya texter ska in på båda), [individuell-tavling.md](individuell-tavling.md)
+  (inget belönar samarbete), [slumpade-namn.md](slumpade-namn.md)
+  (tornet ger namnen).
+- Kartan och skärmen: [isometrisk.md](isometrisk.md) (kartan snett
+  ovanifrån i `klient/`; bygg om `web/iso/iso.js` efter en ändring),
+  [mobilvyn.md](mobilvyn.md), [minikartan.md](minikartan.md),
+  [lobbyn.md](lobbyn.md), [utan-loggen.md](utan-loggen.md) (rumskortet,
+  inträdeskortet och beskeden i stället för loggen).
+- Spelkorten: [spelkort.md](spelkort.md), [ormkorten.md](ormkorten.md),
+  [fler-spelkort.md](fler-spelkort.md), [ljuden-som-kort.md](ljuden-som-kort.md).
+- Striden och balansen: [bara-anfall.md](bara-anfall.md),
+  [balans-2026-11-22.md](balans-2026-11-22.md),
+  [modigare-ai.md](modigare-ai.md).
+- Föremålen: [passiva-foremal.md](passiva-foremal.md),
+  [kombinationer.md](kombinationer.md), [tva-sidor.md](tva-sidor.md).
+- Ormen och tornet: [ormens-plats.md](ormens-plats.md),
+  [handelser.md](handelser.md), [lattare-handelser.md](lattare-handelser.md),
+  [den-dodes-guld.md](den-dodes-guld.md), [avslojandet.md](avslojandet.md)
+  (varslen och tornet som förändras),
+  [utan-hemligheten.md](utan-hemligheten.md) (sex klasser, utan ormens
+  namn).
+- Slutet: [berattelsen.md](berattelsen.md), [guldboken.md](guldboken.md),
+  [repris.md](repris.md), [vandrarens-bok.md](vandrarens-bok.md).
+- Småsakerna och proven: [smasakerna.md](smasakerna.md) (steg 9 väntar
+  på ägarens beslut), [manskliga-provspelare.md](manskliga-provspelare.md).
+
+## Provspelen
+
+I [provspel/](provspel/), ett för varje provspel med vad som hittades
+och vad som byggdes efter det:
+[2026-11-21](provspel/provspel-2026-11-21.md),
+[2026-11-22](provspel/provspel-2026-11-22.md),
+[2026-11-24](provspel/provspel-2026-11-24.md),
+[2026-11-25](provspel/provspel-2026-11-25.md),
+[2026-11-25 (2)](provspel/provspel-2026-11-25-2.md),
+[2026-11-25 (3)](provspel/provspel-2026-11-25-3.md),
+[2026-11-26](provspel/provspel-2026-11-26.md),
+[2026-12-12](provspel/provspel-2026-12-12.md) (tornet i molnet och
+listan för provspelet med människor),
+[2026-12-13](provspel/provspel-2026-12-13.md),
+[2026-12-13 (2)](provspel/provspel-2026-12-13-2.md),
+[2026-12-13 (3)](provspel/provspel-2026-12-13-3.md),
+[2026-12-13 (4)](provspel/provspel-2026-12-13-4.md),
+[2026-12-13 (5)](provspel/provspel-2026-12-13-5.md).
+
+## Historik
+
+I [historik/](historik/) ligger förslagen om det som har tagits bort
+eller ersatts. De beskriver inte spelet som det är.
+
+- [spelledaren.md](historik/spelledaren.md) och
+  [vardsida-tva-kolumner.md](historik/vardsida-tva-kolumner.md):
+  värdsidan, borttagen 2026-12-13.
+- [foremal-och-hemligheten.md](historik/foremal-och-hemligheten.md),
+  [namnet-som-tavling.md](historik/namnet-som-tavling.md) och
+  [nya-klasser.md](historik/nya-klasser.md): viskningen, tävlingen om
+  ormens namn och tre klasser, borttagna 2026-12-13.
+- [nytt-granssnitt.md](historik/nytt-granssnitt.md),
+  [frot-och-bredden.md](historik/frot-och-bredden.md),
+  [samlat-forslag.md](historik/samlat-forslag.md),
+  [kronikans-stycken.md](historik/kronikans-stycken.md),
+  [farre-kommandon.md](historik/farre-kommandon.md),
+  [kortare-logg.md](historik/kortare-logg.md) och
+  [kort-och-loggen.md](historik/kort-och-loggen.md): gränssnittet med
+  loggen, som togs bort 2026-12-13.
