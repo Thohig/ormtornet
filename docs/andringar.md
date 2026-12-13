@@ -6,6 +6,19 @@ spelar.
 
 ## 2026-12-13
 
+### Loggen under vandringen
+
+- Under vandringen står bara rundan som pågår i loggen: rummet, som följer
+  med tills man går in i ett nytt, och en kortrad för varje kort. De
+  förra rundorna och strecket "tidigare" är borta (docs/fler-spelkort.md,
+  steg 4).
+- Lådan (Loggen, L) visar under vandringen Din vandring, rundans kort
+  runda för runda med den senaste överst, som sidan hämtar när lådan
+  öppnas (`vandring` i `chronicle.go`). I lobbyn och slutet är den loggen
+  som förut.
+- Svaret på ett drag som inte blev av, som en vägg eller ingen dryck,
+  står i panelen Nu tills man väljer ett annat drag eller rundan byts.
+
 ### Fler spelkort: söket och väskan
 
 - Ett sök som inte gav något, en gång som inte leder någonstans, ett

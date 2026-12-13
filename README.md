@@ -209,16 +209,17 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      Varje runda har en rubrik. På en bred skärm står loggen som text
      utan ruta nere till vänster på kartan, med en mörk skugga runt
      bokstäverna och en svag toning, så att kartan syns mellan raderna och
-     går att klicka genom texten. Den senaste rundan står nederst, den
-     förra svagt ovanför, och de äldre syns inte. Kartan ställer sig i den
+     går att klicka genom texten. Under vandringen står bara rundan som
+     pågår: rummet och en kortrad för varje kort, och svaret på ett drag
+     som inte blev av, som en vägg, står i panelen Nu. Kartan ställer sig i den
      del som loggen inte täcker, och på en bred skärm (minst 760 punkter)
      håller den också spelkortets plats till höger fri, så att kortet inte
      ligger över ens egen figur. Tecknen uppe till höger har en mörk
      botten, så att facklorna inte syns igenom. Knappen Loggen under texten, eller L,
-     öppnar hela loggen i en låda på kartan; den stängs med L, Esc eller ett
-     klick utanför. I lådan, och på en smal skärm, står den senaste rundan
-     överst och fyller hela loggens höjd, och de äldre rundorna ligger
-     under strecket "tidigare ↓" och syns bara när man rullar ner. Inom en runda står raderna i den ordning de hände. Den första
+     öppnar en låda på kartan; den stängs med L, Esc eller ett klick
+     utanför. Under vandringen står Din vandring i lådan, rundans kort
+     runda för runda med den senaste överst, och i lobbyn och slutet
+     loggen (docs/fler-spelkort.md). Inom en runda står raderna i den ordning de hände. Den första
      raden i en runda skrivs fram tecken för tecken, resten kommer en hel
      rad i taget. Har man rullat ner för att läsa ligger texten kvar där,
      och "↑ nya rader" tar en tillbaka upp. Ligger loggen efter

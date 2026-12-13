@@ -1,6 +1,6 @@
 # Fler spelkort, och loggen
 
-Förslag 2026-12-13. Steg 1–3 är byggda.
+Förslag 2026-12-13. Steg 1–4 är byggda.
 
 En subagent gick igenom alla ställen där spelet skriver en rad i loggen
 och letade efter det som händer en vandrare utan att bli ett spelkort.

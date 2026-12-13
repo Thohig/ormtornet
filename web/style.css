@@ -568,6 +568,12 @@ body.loggenoppen #mapbox > #side {
   text-shadow: none;
 }
 body.loggenoppen #mapbox > #side #logwrap { flex: 1 1 auto; }
+/* Lådan under vandringen: Din vandring, den senaste rundan överst. */
+#logwrap[hidden], #logJourney[hidden] { display: none !important; }
+#logJourney { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 10px; }
+#logJourney .chronRound h3 { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+#logJourney .chronRound .room, #logJourney .chronRound .hear { font-size: 13px; }
+#me .svar { color: var(--fg); font-style: italic; }
 body.loggenoppen #mapbox::before { display: none; }
 body:not(.logpakartan) .widelog { display: none !important; }
 /* Pekskärm med loggen på kartan (surfplattan, telefonen på bredden):
@@ -1163,6 +1169,16 @@ body.touch #side { overflow-y: auto; }
     background: var(--bg);
   }
   body.loggenoppen #log { height: 100%; overflow-y: auto; }
+  body.loggenoppen #logJourney {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--topp, 64px);
+    bottom: var(--nere, 0px);
+    z-index: 7;
+    padding: 40px 12px 12px;
+    background: var(--bg);
+  }
   body.loggenoppen #logToggle {
     position: fixed;
     top: calc(var(--topp, 64px) + 6px);
@@ -1813,8 +1829,8 @@ body:not(.touch) #spelkort { width: 165px; }
 #kortvisningKort .ok-text { font-size: 11.5px; }
 /* Krönikan: rundans kort stora nog att se, med rubriken under, och
    ormkorten ihopslagna med namn och antal. */
-#chron .kortlek { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 10px; }
-#chron .kortlek figure {
+#chron .kortlek, #logJourney .kortlek { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 10px; }
+#chron .kortlek figure, #logJourney .kortlek figure {
   margin: 0;
   width: 104px;
   padding: 6px 6px 7px;
@@ -1831,8 +1847,8 @@ body:not(.touch) #spelkort { width: 165px; }
   cursor: pointer;
   transition: transform 0.15s;
 }
-#chron .kortlek figure:hover { transform: translateY(-2px); }
-#chron .kortlek .minikort { width: 88px; height: 76px; margin: 0; border: 0; background: none; }
+#chron .kortlek figure:hover, #logJourney .kortlek figure:hover { transform: translateY(-2px); }
+#chron .kortlek .minikort, #logJourney .kortlek .minikort { width: 88px; height: 76px; margin: 0; border: 0; background: none; }
 #chron .kortlek figcaption {
   font-size: 9.5px;
   line-height: 1.25;

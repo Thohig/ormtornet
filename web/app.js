@@ -92,6 +92,13 @@ const Log = (() => {
   // någon rad, som när man stod kvar i ett tomt rum (docs/smasakerna.md).
   function push(text, cls, svar, kort) {
     if (!text) return;
+    // Under vandringen står svaret på ett drag i panelen Nu en stund, inte
+    // i loggen (docs/fler-spelkort.md).
+    if (svar && state && state.phase === "spel" && !kort) {
+      nowAnswer = { text, cls, round: state.round, action: state.action || "" };
+      renderNow(myPlayer());
+      return;
+    }
     let key = keyNow();
     if (svar && /^r\d+$/.test(key)) {
       const top = box().firstElementChild;
@@ -183,6 +190,19 @@ const Log = (() => {
     // En ny vandring börjar en ny logg; den förra finns i krönikan
     // (docs/kortare-logg.md).
     if (key === "lobby" && first) keep(() => (box().innerHTML = ""));
+    // Under vandringen står bara rundan som pågår: rummet och rundans kort.
+    // De förra rundorna finns i lådan, som Din vandring
+    // (docs/fler-spelkort.md). Rummet följer med tills ett nytt block
+    // kommer, så att det man står i alltid syns.
+    let carried = null;
+    if (key === "start" || /^r\d+$/.test(key)) {
+      const old = first && first.querySelector(".lines > .roomblock");
+      if (old) {
+        carried = old;
+        carried.classList.add("kvar");
+      }
+      keep(() => (box().innerHTML = ""));
+    }
     const g = document.createElement("section");
     g.className = "round";
     g.dataset.key = key;
@@ -191,6 +211,7 @@ const Log = (() => {
     const lines = document.createElement("div");
     lines.className = "lines";
     g.append(head, lines);
+    if (carried) lines.append(carried);
     label(g);
     keep(() => box().prepend(g));
     trim();
@@ -412,6 +433,34 @@ function toggleLog(open) {
   k.textContent = "L";
   b.append(k);
   if (open !== was) $("log").scrollTop = 0;
+  // Under vandringen visar lådan Din vandring, rundans kort runda för
+  // runda, i stället för loggen med text (docs/fler-spelkort.md).
+  const journey = open && state && state.phase === "spel";
+  $("logJourney").hidden = !journey;
+  $("logwrap").hidden = journey;
+  if (journey && open !== was) {
+    $("logJourney").innerHTML = "";
+    send({ t: "vandring" });
+  }
+}
+
+// renderLogJourney fyller lådan med Din vandring, den senaste rundan
+// överst, när tornet har svarat.
+function renderLogJourney(v) {
+  const box = $("logJourney");
+  if (box.hidden || !v) return;
+  box.innerHTML = "";
+  if (!v.rundor.length) {
+    const p = document.createElement("p");
+    p.className = "dimline";
+    p.textContent = t("vandring_tom");
+    box.appendChild(p);
+  }
+  v.rundor
+    .slice()
+    .reverse()
+    .forEach((r) => box.appendChild(journeyRound(r)));
+  box.scrollTop = 0;
 }
 $("logToggle").addEventListener("click", () => toggleLog());
 // Ett klick utanför lådan stänger den.
@@ -518,6 +567,9 @@ function handle(msg) {
       break;
     case "rum":
       Log.room(msg);
+      break;
+    case "vandring":
+      renderLogJourney(msg.vandring);
       break;
     case "runda":
       showRoundCard(msg, true);
@@ -836,68 +888,73 @@ function renderChron() {
     p.textContent = t("vandring_tom");
     box.appendChild(p);
   }
-  v.rundor.forEach((r) => {
-    const d = document.createElement("div");
-    d.className = "chronRound";
-    // Tysta rundor står ihop ("Runda 10–12"), och det står när tornet
-    // styrde vandraren.
-    const h = document.createElement("h3");
-    h.textContent = r.till ? t("vandring_rundor", { runda: r.runda, till: r.till }) : t("vandring_runda", { runda: r.runda });
-    if (r.tornet) {
-      const s = document.createElement("span");
-      s.className = "tower";
-      s.textContent = " · " + t("vandring_tornet");
-      h.appendChild(s);
-    }
-    d.appendChild(h);
-    // Rundans spelkort, stora nog att se, med rubriken under. Ett klick
-    // visar kortet stort med sin text.
-    if (r.kort && r.kort.length) {
-      const row = document.createElement("div");
-      row.className = "kortlek";
-      r.kort.forEach((c) => {
-        // Ett litet spelkort: pergament, bilden och rubriken. Hela kortet
-        // går att klicka på.
-        const f = document.createElement("figure");
-        const cap = document.createElement("figcaption");
-        cap.textContent = c.rubrik;
-        const m = Kort.mini(c.bild, c);
-        f.append(m, cap);
-        f.addEventListener("click", (e) => {
-          if (e.target !== m && !m.contains(e.target)) m.click();
-        });
-        row.appendChild(f);
-      });
-      d.appendChild(row);
-    }
-    // Rummet som i loggen: beskrivningen och det man såg, och det man
-    // hörde under.
-    if (r.rum || r.har) {
-      const p = document.createElement("div");
-      p.className = "room";
-      p.textContent = [r.rum, r.har].filter(Boolean).join(" ");
-      d.appendChild(p);
-    }
-    if (r.hor) {
-      const el = document.createElement("div");
-      el.className = "hear";
-      el.textContent = r.hor;
-      d.appendChild(el);
-    }
-    (r.rader || []).forEach((l) => {
-      const p = document.createElement("div");
-      p.textContent = l.text;
-      // Ormkortet står redan bland rundans minikort, om det kom som spelkort.
-      if (l.ormkort && !(r.kort || []).some((c) => c.bild === l.ormkort)) p.prepend(miniCard(l.ormkort));
-      if (l.c) p.className = l.c;
-      d.appendChild(p);
-    });
-    box.appendChild(d);
-  });
+  v.rundor.forEach((r) => box.appendChild(journeyRound(r)));
   $("chronStats").textContent = end ? "" : v.siffror;
   if (!end && v.kort && v.kort.length) $("chronStats").appendChild(cardRow(v.kort));
   $("chronWait").textContent = end ? t(touch ? "slut_nytt_torn_tryck" : "slut_nytt_torn") : t("vandring_vantar");
 }
+// journeyRound bygger en runda i Din vandring: rubriken, rundans kort,
+// rummet och rundans rader. Den används i krönikan och i lådan under
+// vandringen (docs/fler-spelkort.md).
+function journeyRound(r) {
+  const d = document.createElement("div");
+  d.className = "chronRound";
+  // Tysta rundor står ihop ("Runda 10–12"), och det står när tornet
+  // styrde vandraren.
+  const h = document.createElement("h3");
+  h.textContent = r.till ? t("vandring_rundor", { runda: r.runda, till: r.till }) : t("vandring_runda", { runda: r.runda });
+  if (r.tornet) {
+    const s = document.createElement("span");
+    s.className = "tower";
+    s.textContent = " · " + t("vandring_tornet");
+    h.appendChild(s);
+  }
+  d.appendChild(h);
+  // Rundans spelkort, stora nog att se, med rubriken under. Ett klick
+  // visar kortet stort med sin text.
+  if (r.kort && r.kort.length) {
+    const row = document.createElement("div");
+    row.className = "kortlek";
+    r.kort.forEach((c) => {
+      // Ett litet spelkort: pergament, bilden och rubriken. Hela kortet
+      // går att klicka på.
+      const f = document.createElement("figure");
+      const cap = document.createElement("figcaption");
+      cap.textContent = c.rubrik;
+      const m = Kort.mini(c.bild, c);
+      f.append(m, cap);
+      f.addEventListener("click", (e) => {
+        if (e.target !== m && !m.contains(e.target)) m.click();
+      });
+      row.appendChild(f);
+    });
+    d.appendChild(row);
+  }
+  // Rummet som i loggen: beskrivningen och det man såg, och det man
+  // hörde under.
+  if (r.rum || r.har) {
+    const p = document.createElement("div");
+    p.className = "room";
+    p.textContent = [r.rum, r.har].filter(Boolean).join(" ");
+    d.appendChild(p);
+  }
+  if (r.hor) {
+    const el = document.createElement("div");
+    el.className = "hear";
+    el.textContent = r.hor;
+    d.appendChild(el);
+  }
+  (r.rader || []).forEach((l) => {
+    const p = document.createElement("div");
+    p.textContent = l.text;
+    // Ormkortet står redan bland rundans minikort, om det kom som spelkort.
+    if (l.ormkort && !(r.kort || []).some((c) => c.bild === l.ormkort)) p.prepend(miniCard(l.ormkort));
+    if (l.c) p.className = l.c;
+    d.appendChild(p);
+  });
+  return d;
+}
+
 // renderStory lägger berättelsen om vandringen (berattelse.go): inträdet,
 // höjdpunkterna och slutet som stycken, med ett spelkort bredvid de
 // stycken som har ett. Korten vänds upp ett i taget, en gång, inte vid
@@ -1382,6 +1439,9 @@ function keyOf(el) {
 }
 
 // Panelen Nu: det som gäller just nu, som draget, striden och vad som väntar.
+// nowAnswer är svaret på ett drag som inte blev av (en vägg, ingen dryck
+// …). Det står i panelen Nu tills rundan eller draget byts.
+let nowAnswer = null;
 function renderNow(me) {
   const box = $("me");
   box.innerHTML = "";
@@ -1463,6 +1523,11 @@ function renderNow(me) {
         if (state.pvp === "fredat") line(t("nu_fredad"), "dimline");
       }
     }
+  }
+  if (nowAnswer && state.phase === "spel" && nowAnswer.round === state.round && nowAnswer.action === (state.action || "")) {
+    line(nowAnswer.text, "svar " + (nowAnswer.cls || ""));
+  } else {
+    nowAnswer = null;
   }
   if (state.phase === "spel" && me.status === "inne" && me.ai) {
     line(t("nu_tornet_styr"), "plan");

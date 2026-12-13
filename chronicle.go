@@ -179,6 +179,22 @@ type journeyRound struct {
 // berättar inget om de andra utom hur många som är kvar, så att den döda
 // inte kan avslöja något för de levande. När vandringen är slut får alla
 // sin vandring, bredvid hela krönikan.
+// journeyMsg är Din vandring för lådan under vandringen, som sidan ber om
+// när lådan öppnas (docs/fler-spelkort.md): loggen visar bara rundan som
+// pågår, och lådan rundans kort runda för runda.
+type journeyMsg struct {
+	T        string       `json:"t"`
+	Vandring *journeyView `json:"vandring"`
+}
+
+// SendJourney skickar Din vandring till den som ber om den.
+func (g *Game) SendJourney(c *Client) {
+	if c == nil || c.player == nil || g.phase == phaseLobby {
+		return
+	}
+	g.send(c, journeyMsg{T: "vandring", Vandring: g.journeyOf(c.player)})
+}
+
 type journeyView struct {
 	Rounds []journeyRound `json:"rundor"`
 	Death  string         `json:"dod,omitempty"`

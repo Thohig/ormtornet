@@ -2247,6 +2247,8 @@ func (g *Game) serve(conn msgConn) {
 			g.VoteAI(c, m.M)
 		case "fro":
 			g.VoteSeed(c, m.M)
+		case "vandring":
+			g.SendJourney(c)
 		case "klass":
 			g.ChooseClass(c, m.Name)
 		}
