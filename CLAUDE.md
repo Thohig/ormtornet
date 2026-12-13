@@ -226,6 +226,11 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 - **placeringen**: allas plats 1 till N i slutet, och **vinken**: det man
   får veta om hur mycket den man möter bär, och om det är mer eller mindre
   än man själv bär (`results` i `game.go`, `packHint` i `pvp.go`).
+- **regelversionen**: `version` under `regler` i `data/fallor.json`,
+  som räknas upp för hand vid en väsentlig regelförändring, med dagen i
+  `versioner`. Annalerna märker rekord från en äldre version **äldre
+  regler** och döljer dem efter `aldre_regler_dagar` dagar
+  (`regelversion.go`, docs/niva4.md, Annalerna).
 - **den individuella tävlingen**: inget i spelet belönar samarbete sedan
   2026-11-24 (docs/individuell-tavling.md). Föreslå inte samarbete utan
   att användaren ber om det.

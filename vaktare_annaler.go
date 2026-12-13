@@ -7,6 +7,10 @@ package main
 // minnet (vaktare_repris.go sparar utfallen). GET /ormtornet/annaler ger
 // listorna; med ?id=<id> också platserna för vandrarna i den vandringen,
 // för raden på slutskärmen.
+//
+// Ett rekord från en äldre version av reglerna (regelversion.go) märks
+// "äldre regler" och döljs aldre_regler_dagar dagar efter att reglerna
+// ändrades. Utfallet står kvar i utfall.jsonl; bara listorna glömmer det.
 
 import (
 	"bufio"
@@ -35,6 +39,7 @@ type annalEntry struct {
 	Lang       string    `json:"sprak"`
 	Difficulty string    `json:"-"`
 	Daily      string    `json:"-"` // datumet, för dagens torn (dagens.go)
+	Rules      int       `json:"-"` // reglernas version
 }
 
 // annalRow är en rad i en lista, med klassens namn på det språk som
@@ -44,6 +49,7 @@ type annalRow struct {
 	annalEntry
 	ClassName string `json:"klass_namn,omitempty"`
 	DiffName  string `json:"svarighet_namn,omitempty"`
+	Older     bool   `json:"aldre_regler,omitempty"` // gjord med äldre regler än tornens
 }
 
 // annalList är annalernas lista: alla torn har samma svårighet sedan
@@ -52,6 +58,8 @@ type annalList struct {
 	Week  []annalRow `json:"vecka"`
 	Ever  []annalRow `json:"nagonsin"`
 	Count int        `json:"antal"` // alla som räknas, någonsin
+	// OlderDays är hur många dagar ett rekord från äldre regler står kvar.
+	OlderDays int `json:"aldre_regler_dagar,omitempty"`
 }
 
 // annalMine är en vandrares plats, för raden på slutskärmen. 0 är ingen
@@ -105,12 +113,18 @@ func (a *annals) add(raw []byte) {
 	}
 	a.mu.Lock()
 	defer a.mu.Unlock()
+	rules := o.Rules
+	if rules == 0 {
+		if d := a.data[langSv]; d != nil {
+			rules = ruleVersionAt(d.Regler, o.Time)
+		}
+	}
 	for _, p := range o.People {
 		if !p.Human || p.AI || p.Status != statusOut {
 			continue
 		}
 		a.entries = append(a.entries, annalEntry{ID: o.ID, Time: o.Time, Name: p.Name, Class: p.Class, Gold: p.Gold,
-			Title: p.Title, Tower: o.Tower, Lang: o.Lang, Difficulty: o.Difficulty, Daily: o.Daily})
+			Title: p.Title, Tower: o.Tower, Lang: o.Lang, Difficulty: o.Difficulty, Daily: o.Daily, Rules: rules})
 	}
 }
 
@@ -133,9 +147,29 @@ func better(a, b annalEntry) int {
 	return a.Time.Compare(b.Time)
 }
 
-// ranked ger vandrarna i ordning, alla och den här veckan.
-func (a *annals) ranked(since time.Time) (ever, week []annalEntry) {
+// older säger om e gjordes med äldre regler än de som gäller nu.
+func (a *annals) older(e annalEntry) bool {
+	d := a.data[langSv]
+	return d != nil && e.Rules > 0 && e.Rules < d.Regler.Version
+}
+
+// hidden säger om e är från äldre regler som ersattes för mer än
+// aldre_regler_dagar sedan, så att annalerna inte längre visar det.
+func (a *annals) hidden(e annalEntry, now time.Time) bool {
+	if !a.older(e) {
+		return false
+	}
+	r := a.data[langSv].Regler
+	replaced := ruleReplaced(r, e.Rules)
+	return !replaced.IsZero() && !now.Before(replaced.AddDate(0, 0, r.AldreDagar))
+}
+
+// ranked ger vandrarna i ordning vid tiden now, alla och den här veckan.
+func (a *annals) ranked(now, since time.Time) (ever, week []annalEntry) {
 	for _, e := range a.entries {
+		if a.hidden(e, now) {
+			continue
+		}
 		ever = append(ever, e)
 		if !e.Time.Before(since) {
 			week = append(week, e)
@@ -146,11 +180,11 @@ func (a *annals) ranked(since time.Time) (ever, week []annalEntry) {
 	return ever, week
 }
 
-// daily ger dagens torn för datumet day i ordning.
-func (a *annals) daily(day string) []annalEntry {
+// daily ger dagens torn för datumet day i ordning vid tiden now.
+func (a *annals) daily(now time.Time, day string) []annalEntry {
 	var list []annalEntry
 	for _, e := range a.entries {
-		if e.Daily == day {
+		if e.Daily == day && !a.hidden(e, now) {
 			list = append(list, e)
 		}
 	}
@@ -172,10 +206,10 @@ func (a *annals) lists(now time.Time, lang, id string) (annalList, annalDaily, [
 	since := weekStart(now)
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	today := a.daily(day)
+	today := a.daily(now, day)
 	dl := annalDaily{Day: day, Rows: a.rows(d, today), Count: len(today)}
-	ever, week := a.ranked(since)
-	out := annalList{Week: a.rows(d, week), Ever: a.rows(d, ever), Count: len(ever)}
+	ever, week := a.ranked(now, since)
+	out := annalList{Week: a.rows(d, week), Ever: a.rows(d, ever), Count: len(ever), OlderDays: d.Regler.AldreDagar}
 	var mine []annalMine
 	if id != "" {
 		for _, e := range ever {
@@ -196,7 +230,7 @@ func (a *annals) lists(now time.Time, lang, id string) (annalList, annalDaily, [
 func (a *annals) rows(d *Data, list []annalEntry) []annalRow {
 	out := []annalRow{}
 	for _, e := range list[:min(annalTop, len(list))] {
-		r := annalRow{annalEntry: e}
+		r := annalRow{annalEntry: e, Older: a.older(e)}
 		if c := d.class(e.Class); c != nil {
 			r.ClassName = c.Namn
 		}
@@ -211,8 +245,14 @@ func (a *annals) rows(d *Data, list []annalEntry) []annalRow {
 }
 
 // kept säger om reprisen id står i någon lista över de bästa någonsin. De
-// reprisen sparas längre än 30 dagar (vaktare_repris.go).
+// reprisen sparas längre än 30 dagar (vaktare_repris.go). Ett rekord som
+// annalerna har dolt håller inte längre kvar sin repris.
 func (a *annals) kept() map[string]bool {
+	return a.keptAt(time.Now())
+}
+
+// keptAt är kept vid tiden now.
+func (a *annals) keptAt(now time.Time) map[string]bool {
 	keep := map[string]bool{}
 	d := a.data[langSv]
 	if d == nil {
@@ -220,12 +260,12 @@ func (a *annals) kept() map[string]bool {
 	}
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	ever, _ := a.ranked(time.Time{})
+	ever, _ := a.ranked(now, time.Time{})
 	for _, e := range ever[:min(annalTop, len(ever))] {
 		keep[e.ID] = true
 	}
 	// Dagens torn i dag, så att reprisen finns kvar när listan visas.
-	today := a.daily(dayOf(time.Now()))
+	today := a.daily(now, dayOf(now))
 	for _, e := range today[:min(annalTop, len(today))] {
 		keep[e.ID] = true
 	}

@@ -350,6 +350,8 @@
     "bok_annaler_tom": "No one yet.",
     "bok_annaler_du": "you",
     "bok_annaler_repris": "the replay",
+    "bok_annaler_aldre": "older rules",
+    "bok_annaler_aldre_text": "Rows marked older rules were made before the tower's rules last changed. They stay for {dagar} days after the change and then leave the annals.",
     "bok_kombinationer_inledning": "Two items that belong together join by themselves when you carry both. Here is which.",
     "bok_handelser_inledning": "What may happen in the tower by itself.",
     "bok_ormen_inledning": "Each handful in the chamber draws a card from the serpent's deck. The cards that let it sleep are removed, so the risk grows with every handful. Here are all the cards in the deck.",

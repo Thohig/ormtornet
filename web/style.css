@@ -1896,6 +1896,8 @@ body:not(.touch) #spelkort { width: 165px; }
 #bokSida .bok-annal .du { color: var(--hi); font-weight: normal; font-size: 11px; letter-spacing: 0.1em; }
 #bokSida .bok-annal .om { grid-column: 2 / 4; color: var(--dim); font-size: 12px; }
 #bokSida .bok-annal .om a { color: var(--fg); }
+#bokSida .bok-annal .om .aldre { font-style: italic; }
+#bokSida .bok-annal .bok-aldre { margin: 8px 6px 0; font-size: 12px; }
 #bokSida .bok-tom { color: var(--dim); font-size: 13px; }
 #bokSida .card:hover { transform: none; }
 #bokSida .card .kk-front { padding-bottom: 14px; }

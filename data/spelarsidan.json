@@ -371,6 +371,8 @@
     "bok_annaler_tom": "Ingen än.",
     "bok_annaler_du": "du",
     "bok_annaler_repris": "reprisen",
+    "bok_annaler_aldre": "äldre regler",
+    "bok_annaler_aldre_text": "Rader märkta äldre regler gjordes innan tornets regler ändrades senast. De står kvar i {dagar} dagar efter ändringen och försvinner sedan ur annalerna.",
     "bok_kombinationer_inledning": "Två föremål som hör ihop fogas ihop av sig själva när du bär båda. Här står vilka.",
     "bok_handelser_inledning": "Det som kan hända i tornet av sig självt.",
     "bok_ormen_inledning": "Varje näve i kammaren drar ett kort ur ormens lek. Korten som låter den sova tas bort, så risken växer för varje näve. Här står alla korten i leken.",

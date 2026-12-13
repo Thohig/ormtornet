@@ -9,7 +9,13 @@
     "trygg_vid_porten": true,
     "sol_fortare_andel": 0.5,
     "sol_fortare_steg": 2,
-    "kallare_upp_inom": 3
+    "kallare_upp_inom": 3,
+    "version": 2,
+    "versioner": [
+      { "nr": 1, "fran": "2026-12-12" },
+      { "nr": 2, "fran": "2026-12-13" }
+    ],
+    "aldre_regler_dagar": 30
   },
 
   "fallor": [

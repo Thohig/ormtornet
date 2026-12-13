@@ -69,9 +69,24 @@ type Rules struct {
 	// rum från där hen föll, helst bredvid ett rum hen har varit i, så att
 	// hen inte går vilse (provspelet 2026-11-26). 0 är var som helst.
 	KallareUppInom int `json:"kallare_upp_inom"`
+	// Version är reglernas version, som räknas upp för hand när reglerna
+	// ändras väsentligt, inte vid varje commit. Annalerna märker rekord
+	// från en äldre version och döljer dem AldreDagar dagar efter att
+	// nästa version kom (vaktare_annaler.go, docs/niva4.md, Annalerna).
+	// Versioner säger när varje version började, i ordning.
+	Version    int           `json:"version"`
+	Versioner  []RuleVersion `json:"versioner"`
+	AldreDagar int           `json:"aldre_regler_dagar"`
 	// Sol gångrar den automatiska solens rundor. Den sätts av svårigheten
 	// (svarighet.json), och 0 är detsamma som 1.
 	Sol float64 `json:"-"`
+}
+
+// RuleVersion är en version av reglerna och dagen den började gälla, i
+// Sverige (ÅÅÅÅ-MM-DD).
+type RuleVersion struct {
+	Nr   int    `json:"nr"`
+	Fran string `json:"fran"`
 }
 
 type Search struct {
@@ -369,6 +384,9 @@ func loadDataLang(dir, lang string) (*Data, string, error) {
 	}
 	if d.Regler.Liv <= 0 {
 		d.Regler.Liv = 6
+	}
+	if err := checkRuleVersions(d.Regler); err != nil {
+		return nil, "", fmt.Errorf("fallor.json: %w", err)
 	}
 	if len(d.Avslojande.Granser) != 3 {
 		return nil, "", fmt.Errorf("avslojande.json: granser ska ha tre värden")

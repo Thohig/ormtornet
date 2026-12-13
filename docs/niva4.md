@@ -98,6 +98,17 @@ annaler**.
   vandring kom på plats 4 den här veckan").
 - **Du:** sidan sparar id:t för sina egna vandringar i webbläsaren, så att
   ens egna rader märks **du** i annalerna. Ingen annan ser det.
+- **Äldre regler** (2026-12-13): reglerna har en **regelversion**,
+  `version` under `regler` i `data/fallor.json`, som räknas upp för hand
+  när reglerna ändras väsentligt (inte vid varje commit), med dagen den
+  nya versionen började i `versioner`. Varje utfall bär sin version
+  (`regler` i `utfall.jsonl`); ett äldre utfall utan version får den som
+  gällde dagen det spelades. Ett rekord från en äldre version märks
+  **äldre regler** i raden, med en förklaring under listan, och döljs
+  `aldre_regler_dagar` dagar (30) efter att nästa version kom. Utfallet
+  står kvar i `utfall.jsonl`; bara annalerna glömmer det, och dess repris
+  hålls inte längre kvar utöver de vanliga 30 dagarna
+  (`regelversion.go`, `vaktare_annaler.go`).
 - **Bara molnet räknas.** Ett torn i fliken körs i spelledarens
   webbläsare och kan ändras av den som vill; dess resultat skickas inte.
 - Annalerna säger ingenting om ormens namn. Att någon blev invigd kan stå,

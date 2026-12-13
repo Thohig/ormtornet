@@ -6,6 +6,20 @@ spelar.
 
 ## 2026-12-13
 
+### Äldre regler i annalerna
+
+- Reglerna har en **regelversion** (`version` under `regler` i
+  `data/fallor.json`), som räknas upp för hand när reglerna ändras
+  väsentligt. Version 2 började i dag med de sex klasserna och tornet
+  utan ormens namn.
+- Ett rekord i Tornets annaler som gjordes med äldre regler märks
+  **äldre regler** (**older rules**), och en rad under listan förklarar
+  märket.
+- 30 dagar efter att reglerna ändrades försvinner de gamla rekorden ur
+  annalerna. De tas inte bort från tornväktarens utfall, bara ur listorna.
+- Rekorden som redan finns fick versionen som gällde dagen de gjordes:
+  de från före i dag är märkta och försvinner 12 januari 2027.
+
 ### Spelkortet Tornet förändras
 
 - När nivån byts får var och en ett spelkort, Tornet förändras, med

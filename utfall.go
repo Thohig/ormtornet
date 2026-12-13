@@ -44,6 +44,7 @@ type outcome struct {
 	Difficulty string          `json:"svarighet"`
 	Lang       string          `json:"sprak"`
 	Rounds     int             `json:"rundor"`
+	Rules      int             `json:"regler,omitempty"` // reglernas version (regelversion.go); saknas i utfall före 2026-12-13
 	People     []outcomePerson `json:"vandrare"`
 	Replay     *replayView     `json:"repris,omitempty"`
 }
@@ -75,7 +76,7 @@ func (g *Game) noteOutcome(res []resultView) {
 	}
 	g.replayID = newReplayID()
 	o := outcome{ID: g.replayID, Tower: g.towerName(), Daily: g.cfg.Daily, Time: time.Now().UTC(), Seed: g.seed, Difficulty: g.cfg.Difficulty, Lang: g.base.Lang,
-		Rounds: g.round, Replay: g.replayDone, OwnSeed: g.ownSeed}
+		Rounds: g.round, Replay: g.replayDone, OwnSeed: g.ownSeed, Rules: g.base.Regler.Version}
 	if g.cfg.Daily != "" {
 		o.Seed = 0 // dagens frö ska inte gå att läsa ut ur reprisen (dagens.go)
 	}

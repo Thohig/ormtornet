@@ -260,6 +260,9 @@ window.Bok = (() => {
           .filter(Boolean)
           .join(" · ");
         const rad = el("span", "om", om);
+        // En vandring med äldre regler än tornens är märkt, och förklaras
+        // under listan (aldre_regler i vaktare_annaler.go).
+        if (r.aldre_regler) rad.append(" · ", el("span", "aldre", t("bok_annaler_aldre")));
         const a = el("a", "", t("bok_annaler_repris"));
         a.href = "repris.html#id=" + encodeURIComponent(r.id) + (UI.sprak === "en" ? "&sprak=en" : "");
         a.target = "_blank";
@@ -269,6 +272,10 @@ window.Bok = (() => {
         ol.appendChild(li);
       });
       avsnitt.appendChild(ol);
+      if (rader.some((r) => r.aldre_regler)) {
+        const dagar = (annaler.lista && annaler.lista.aldre_regler_dagar) || 30;
+        avsnitt.appendChild(el("p", "bok-tom bok-aldre", t("bok_annaler_aldre_text", { dagar })));
+      }
       sida.appendChild(avsnitt);
     }
   }

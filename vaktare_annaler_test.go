@@ -63,8 +63,83 @@ func TestAnnalsCount(t *testing.T) {
 	if len(mine) != 2 || mine[0].Name != "Alva" || mine[0].Week != 1 || mine[0].Ever != 2 || mine[1].Ever != 3 {
 		t.Errorf("mina: %+v", mine)
 	}
-	if keep := a.kept(); !keep[id1] || !keep[id2] || len(keep) != 3 {
+	if keep := a.keptAt(now); !keep[id1] || !keep[id2] || len(keep) != 3 {
 		t.Errorf("sparas: %v", keep)
+	}
+}
+
+// Ett rekord från äldre regler märks och står kvar i aldre_regler_dagar
+// dagar efter att reglerna ändrades; sedan döljs det, och reprisen hålls
+// inte längre kvar. Ett utfall utan version får versionen som gällde då.
+func TestAnnalsOlderRules(t *testing.T) {
+	loc, err := time.LoadLocation("Europe/Stockholm")
+	if err != nil {
+		t.Skip("ingen tidszon:", err)
+	}
+	a := newAnnals(t.TempDir())
+	r := a.data[langSv].Regler
+	if r.Version < 2 {
+		t.Skip("bara en version av reglerna")
+	}
+	last := r.Versioner[len(r.Versioner)-1]
+	prev := r.Versioner[len(r.Versioner)-2]
+	changed := ruleStart(last)
+	oldID, newID := newReplayID(), newReplayID()
+	// Det gamla utfallet bär ingen version, men gjordes före ändringen.
+	a.add(annalOutcome(t, oldID, changed.Add(-time.Hour), "normal",
+		outcomePerson{Name: "Gamla", Gold: 90, Status: statusOut, Human: true}))
+	b, _ := json.Marshal(outcome{ID: newID, Time: changed.Add(time.Hour), Difficulty: "normal", Lang: langSv, Rules: last.Nr,
+		People: []outcomePerson{{Name: "Nya", Gold: 40, Status: statusOut, Human: true}}})
+	a.add(b)
+	if got := a.entries[0].Rules; got != prev.Nr {
+		t.Fatalf("det gamla utfallet fick version %d, inte %d", got, prev.Nr)
+	}
+
+	soon := changed.AddDate(0, 0, r.AldreDagar).Add(-time.Minute)
+	n, _, _ := a.lists(soon, langSv, "")
+	if len(n.Ever) != 2 || n.Ever[0].Name != "Gamla" || !n.Ever[0].Older || n.Ever[1].Older || n.OlderDays != r.AldreDagar {
+		t.Errorf("före gränsen: %+v", n)
+	}
+	if keep := a.keptAt(soon); !keep[oldID] {
+		t.Errorf("reprisen för det gamla rekordet släpptes för tidigt")
+	}
+
+	later := changed.AddDate(0, 0, r.AldreDagar)
+	if later.In(loc).Hour() != 0 {
+		t.Errorf("gränsen är inte vid midnatt: %v", later.In(loc))
+	}
+	n, _, _ = a.lists(later, langSv, "")
+	if len(n.Ever) != 1 || n.Ever[0].Name != "Nya" || n.Count != 1 {
+		t.Errorf("efter gränsen: %+v", n)
+	}
+	if keep := a.keptAt(later); keep[oldID] || !keep[newID] {
+		t.Errorf("sparas efter gränsen: %v", keep)
+	}
+}
+
+// Versionerna ska stå i ordning, och den gällande ska vara den sista.
+func TestRuleVersions(t *testing.T) {
+	ok := Rules{Version: 2, AldreDagar: 30, Versioner: []RuleVersion{{1, "2026-12-12"}, {2, "2026-12-13"}}}
+	if err := checkRuleVersions(ok); err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range []Rules{
+		{Version: 2, AldreDagar: 30},
+		{Version: 1, AldreDagar: 30, Versioner: ok.Versioner},
+		{Version: 2, AldreDagar: 30, Versioner: []RuleVersion{{1, "2026-12-13"}, {2, "2026-12-12"}}},
+		{Version: 2, AldreDagar: 30, Versioner: []RuleVersion{{1, "2026-12-12"}, {2, "13 december"}}},
+		{Version: 2, Versioner: ok.Versioner},
+	} {
+		if checkRuleVersions(bad) == nil {
+			t.Errorf("godtogs: %+v", bad)
+		}
+	}
+	at := func(s string) int {
+		tm, _ := time.Parse(time.RFC3339, s)
+		return ruleVersionAt(ok, tm)
+	}
+	if at("2026-11-01T12:00:00Z") != 1 || at("2026-12-12T22:59:00Z") != 1 || at("2026-12-12T23:00:00Z") != 2 {
+		t.Errorf("fel version vid tiden")
 	}
 }
 
