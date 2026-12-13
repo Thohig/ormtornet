@@ -421,3 +421,6 @@ Skriv dit när ett steg är klart.
 - [docs/utan-hemligheten.md](docs/utan-hemligheten.md): tornet utan
   tävlingen om ormens namn, viskningen och de invigda, och sex klasser i
   stället för elva. Se Stegen för vad som är byggt.
+- [docs/modigare-ai.md](docs/modigare-ai.md): förslag på AI-spelare som
+  når kammaren, chansar och går efter guldet de hör, i fyra steg, med
+  mätningen av vad de gör i dag. Inget är byggt; fråga innan.
