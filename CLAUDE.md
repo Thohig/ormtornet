@@ -491,3 +491,8 @@ Skriv dit när ett steg är klart.
 - [docs/utan-loggen.md](docs/utan-loggen.md): spelet utan logg, med
   rumskortet, inträdeskortet, beskeden och resten som spelkort eller i
   panelen Nu. Se Steg för vad som är byggt.
+- [docs/blender.md](docs/blender.md): förslaget att modellera varelserna,
+  ormens huvud, vandrarna och inredningen i Blender och exportera dem
+  som glTF till `web/iso/modeller/`, med rörelserna och den målade ytan
+  kvar i koden, och vad Blender-verktygen kan göra. Inget är byggt;
+  fråga innan.
