@@ -3,7 +3,10 @@
 Status: samlat 2026-11-18, kompletterat efter provspelen 2026-11-21 och
 2026-11-22 (se [provspel-2026-11-21.md](provspel-2026-11-21.md) och
 [provspel-2026-11-22.md](provspel-2026-11-22.md)) och städat 2026-11-24, då
-minikartan och berättelsen om vandringen kom till.
+minikartan och berättelsen om vandringen kom till. Städat igen
+2026-12-13: det som gällde spelledaren, värdsidan, viskningen, ormens
+namn och de fem klasser som togs bort är struket (git-historiken har
+det).
 Spelet är sedan 2026-11-24 en renodlat individuell tävling
 ([individuell-tavling.md](individuell-tavling.md)). Inget här är bestämt. Användaren väljer vad som
 byggs, och förslag tas fram innan något byggs.
@@ -78,10 +81,6 @@ webbläsarprovet:
 - Guldboken ([guldboken.md](guldboken.md)): väljer man en vandrare på
   slutskärmen, läses berättelsen om guldet bra när den blir lång, och
   räcker raderna Runda för runda?
-- De nya klasserna (2026-11-25, [nya-klasser.md](nya-klasser.md)): går
-  Gravplundraren mot skriken, har Lyssnaren nytta av att höra längre, och
-  är en näve per besök för hårt för Ormens präst? Går elva klasskort att
-  läsa på 30 sekunder?
 - Föremålen med två sidor (2026-11-25, [tva-sidor.md](tva-sidor.md)):
   märker man när ett föremål vänder, och går man ut tidigare för att
   hinna före? Är ynglet ur ägget för hårt?
@@ -107,24 +106,12 @@ En riktig kväll behövs för att se:
 - Örtkvinnan (2026-11-19): hon tappar nu all sin skatt om ormen vaknar
   medan hon är i kammaren (85 % på Lätt). Är det för hårt? Sänk i så fall
   `extra_forlust` i `data/klasser.json` till cirka 0,35.
-- Viskningen: gissar någon rätt, och känns fördelen lagom? Sedan
-  2026-11-25 räcker namnet ensamt, och Vandrarens bok säger att namnet
-  finns men inte att det ska viskas: listar någon ut det?
-- Ormens namn som en tävling (2026-11-23,
-  [namnet-som-tavling.md](namnet-som-tavling.md)): hittar vandrarna
-  ristningen i tid (`ristning_chans`), får de som undviker strid
-  varelsens del, förstår de att huvudet är först och svansen sist, och
-  blir det för dyrt att viska fel nu när ormen blir oroligare? Hinner
-  någon bli invigd före nivå 4?
 - Inga namn (2026-11-22): går det att prata om rum, fällor och varelser
   utan namn, eller hittar spelarna på egna? Läser de korta beskrivningarna
   (`kort` i `data/`) bra i striden, som "Det bleka mångbenta träffar
   dig"? Alla är skrivna utan att provas.
 - AI:n tar över den som står still (2026-11-22): är två rundor lagom, och
   märker spelaren att hen fick tillbaka vandraren med sitt drag?
-- Spelledaren i samma flik (2026-11-22): hittar spelledaren tillbaka till
-  värdsidan och spelet? Provat lokalt och i skalet, men inte på en riktig
-  kväll.
 - Kartan (2026-11-19): är Mellan på datorn och Nära på telefonen bra
   förval? Går det att zooma med två fingrar på en riktig telefon (bara
   provat med hjul, tangenter och knappar)? Hittar man M och knapparna
@@ -160,9 +147,9 @@ En riktig kväll behövs för att se:
 - Klasskorten (2026-11-22): går det att läsa pergamentet på en telefon,
   och tar vändningen i klassvalet för lång tid av de 30 sekunderna? Ett
   kort som någon annan tar är bara sett med ett påhittat läge.
-- Färre inställningar (2026-11-22): strid är alltid på från första rundan
-  och klasserna alltid med. Blir striden för tidig, och saknar någon att
-  kunna spela utan klasser?
+- Samma inställningar i alla torn (2026-11-22 och 2026-12-13): strid är
+  alltid på från första rundan och klasserna alltid med. Blir striden för
+  tidig, och saknar någon att kunna spela utan klasser?
 - Striderna i krönikan (2026-11-22): blir krönikan för lång när många
   slåss, och är raden med siffror för lång på en telefon?
 - Rumsblocket i loggen (2026-11-22): förstår spelarna vad figurerna på
@@ -182,9 +169,6 @@ En riktig kväll behövs för att se:
 - Zoomen som glider (2026-11-22): är ett hack på hjulet lagom stort
   (talet 300 i `web/app.js`), och känns nypningen på en riktig pekskärm
   naturlig?
-- Märket under vandringen (2026-11-22): öppnar spelledare värdsidan i en
-  ny flik, och tar Till spelet där tillbaka till spelets flik i Safari och
-  Chrome? Inte provat med ett riktigt klick.
 - Föremålen som verkar av sig själva (2026-11-22,
   [passiva-foremal.md](passiva-foremal.md)): märker man när rökpulvret,
   spegelskärvan, kastkniven och timglaset verkar? Liknar spegelskärvan
@@ -233,8 +217,6 @@ En riktig kväll behövs för att se:
     och träffar man dem med fingret?
   - Ett steg mot en vägg avvisas direkt. Märks det, eller tror man att
     tryckningen inte gick fram?
-  - Viska har en fast, osynlig plats bland knapparna tills den behövs.
-    Undrar någon över luckan?
   - Tjuven tog 173 guld på fem nävar i en vandring. Är hen för stark i
     kammaren?
 
@@ -311,10 +293,6 @@ Sett 2026-11-22 men inte ändrat:
   runda, lådan med loggen ser tom ut under den första rundan, och
   spelkortet täcker rummet på telefonen.~~ Rättat 2026-12-13
   (smasakerna.md, steg 7).
-- Värdsidans avsnitt Inför nästa vandring är låst under vandringen, utom
-  Fröet.
-- Pages lokalt: spelledarens Gå in själv fastnade en gång på introt när
-  den lokala filservern tappade filer. Prova på riktiga Pages.
 
 Sett efter provspelet 2026-11-22, med förslag men inte ändrat:
 
@@ -366,14 +344,6 @@ Sett 2026-11-24 men inte ändrat:
   spelet ska ha en licens.
 
 ## Kvar från förslagen
-
-Från [spelledaren.md](spelledaren.md):
-
-- Fler enskilda inställningar: chans för fällor, varelser och dörrar, liv,
-  ormkort, nivågränser och personlighet för varje AI-spelare.
-- Namngivna förval och paus mellan rundor.
-- Statistik över flera kvällar och redigering av datafilerna i webbläsaren.
-- En färdigbyggd app som går att dela utan Go.
 
 Från [foremal-och-hemligheten.md](foremal-och-hemligheten.md):
 
@@ -506,11 +476,9 @@ Andra föremål som föreslogs när kritan ersattes av benluren
   - **Webbläsarprovet i CI:** det kräver Chromium vid varje push och tar
     ett par minuter.
   - **Spara en vandring och spela upp den igen:** fröet och dragen avgör
-    allt, så värdsidan kunde spara dem i en fil som `-spela-om fil`
+    allt, så tornväktaren kunde spara dem i en fil som `-spela-om fil`
     spelar upp. Då går ett fel från en kväll med människor att återskapa
     exakt.
-  - **En vanlig spelare i provet:** båda webbläsarna står på tornets
-    dator och spelar som spelledaren; en spelare utan märket provas inte.
 
 ## Valt bort
 
