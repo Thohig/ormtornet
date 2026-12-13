@@ -6,6 +6,12 @@ spelar.
 
 ## 2026-12-13
 
+### Till salen fastnade i introt
+
+- Till salen i lobbyn och i slutet visade introts torn och sedan
+  ingenting. Sidan gick direkt vidare till salen innan salens skript
+  hade laddats. Nu väntar den på det, och man kommer till salen.
+
 ### Kammaren som flyttar i reprisen
 
 - Reprisen visar kammaren där den låg i varje runda. När ormen vaknar och

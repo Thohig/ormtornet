@@ -2633,8 +2633,11 @@ const Intro = (() => {
     clearTimeout(timer);
     Rain.stop();
     if (choosing) {
-      // Till salen med alla torn (web/salen.js).
-      Salen.open();
+      // Till salen med alla torn (web/salen.js). Från Till salen kommer
+      // man hit innan salen.js, som står efter app.js, har laddats.
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => Salen.open(), { once: true });
+      } else Salen.open();
       return;
     }
     // Tornet ger namnet. Sidan skickar det namn tornet gav förra gången,
