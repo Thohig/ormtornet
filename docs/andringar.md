@@ -6,6 +6,18 @@ spelar.
 
 ## 2026-12-13
 
+### Utan loggen: rumskortet
+
+- Rummet man står i står på **rumskortet**, en mörk skiva där loggen
+  stod: nere till vänster på kartan på datorn och under kartan på
+  telefonen (docs/utan-loggen.md, steg 4, `Rumskort` i `web/app.js`). Det
+  har beskrivningen när rummet är nytt och det man ser, eller att man
+  känner igen rummet. Står man kvar och något ändras står allt man ser
+  nu, och ändringen en stund under. I källarvalven säger det
+  Källarvalven, och i mörkret att man inte ser rummet, också ett rum man
+  känner (`darkRoom` i `here.go`). På telefonen visar det två rader och
+  "mer".
+
 ### Utan loggen: inträdeskortet
 
 - När vandringen börjar vänds **inträdeskortet** upp stort mitt på

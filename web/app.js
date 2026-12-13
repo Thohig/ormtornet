@@ -376,6 +376,96 @@ const Log = (() => {
 })();
 Log.init();
 
+// Rumskortet (docs/utan-loggen.md): rummet man står i, som text utan bild
+// och rubrik, där loggen stod. Beskrivningen när rummet är nytt och det man
+// ser, eller "Du känner igen rummet" och den korta beskrivningen (here.go).
+// Står man kvar och något ändras står allt man ser nu, och ändringen under
+// en stund. I källarvalven och i mörkret säger kortet det. På telefonen
+// visar det två rader, och "mer" resten.
+const Rumskort = (() => {
+  let desc = "";
+  let har = "";
+  let change = "";
+  let hor = "";
+  let changeTimer = 0;
+  function box() {
+    return $("rumskort");
+  }
+  function render() {
+    const b = box();
+    const me = myPlayer();
+    const inne = state && state.phase === "spel" && me && me.status === "inne";
+    const cellar = inne && state.cellar > 0;
+    b.hidden = !inne || (!cellar && !desc && !har && !hor);
+    if (b.hidden) return;
+    b.innerHTML = "";
+    b.classList.remove("open", "lang");
+    const text = document.createElement("div");
+    text.className = "roomtext";
+    if (cellar) {
+      text.textContent = t("rum_kallarvalven") + ".";
+    } else {
+      if (desc) text.append(desc);
+      if (har) {
+        const h = document.createElement("span");
+        h.className = "roomhere";
+        Log.paint(h, har);
+        if (desc) text.append(" ");
+        text.append(h);
+      }
+    }
+    b.appendChild(text);
+    if (!cellar && desc) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "roommore";
+      more.textContent = t("logg_mer");
+      more.addEventListener("click", () => b.classList.add("open"));
+      b.appendChild(more);
+    }
+    if (!cellar && change) {
+      const c = document.createElement("div");
+      c.className = "roomchange";
+      Log.paint(c, change);
+      b.appendChild(c);
+    }
+    if (!cellar && hor) {
+      const h = document.createElement("div");
+      h.className = "roomhear";
+      Log.paint(h, hor);
+      b.appendChild(h);
+    }
+    if (desc && text.scrollHeight > text.clientHeight + 1) b.classList.add("lang");
+  }
+  function show(msg) {
+    if (msg.kvar) {
+      // Samma rum: allt man ser nu, och det som ändrades en stund.
+      har = msg.nu || har;
+      change = msg.har || "";
+      clearTimeout(changeTimer);
+      changeTimer = setTimeout(() => {
+        change = "";
+        render();
+      }, 12000);
+    } else {
+      desc = msg.text || "";
+      har = msg.har || "";
+      change = "";
+    }
+    hor = msg.hor || "";
+    box().classList.toggle("mork", !!msg.mork);
+    box().classList.remove("appear");
+    void box().offsetWidth;
+    box().classList.add("appear");
+    render();
+  }
+  function clear() {
+    desc = har = change = hor = "";
+    render();
+  }
+  return { show, clear, render };
+})();
+
 // placeSide: på en bred skärm står loggen (och knapparna på en pekskärm)
 // på kartan, som text utan ruta, och kartan får hela bredden. På en smal
 // skärm står de under kartan som förut.
@@ -519,6 +609,7 @@ function handle(msg) {
       // En ny vandring börjar i lobbyn: en ny logg och nya rader i lobbyn.
       if (state && state.phase !== "lobby" && msg.phase === "lobby") {
         Log.clear();
+        Rumskort.clear();
         $("lobbyRader").innerHTML = "";
       }
       // Styrningen hör till vandringen och ska inte ligga över slutkortet.
@@ -574,7 +665,7 @@ function handle(msg) {
       else Besked.show(msg.text, msg.c, msg.kvar);
       break;
     case "rum":
-      Log.room(msg);
+      Rumskort.show(msg);
       break;
     case "vandring":
       renderLogJourney(msg.vandring);
@@ -1308,6 +1399,7 @@ function updateChooseStatus() {
 
 function renderSide() {
   renderReady();
+  Rumskort.render();
   const me = myPlayer();
   // Rummen har inga namn för spelarna; här står bara om man är i
   // källarvalven eller i mörkret.

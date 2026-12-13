@@ -21,6 +21,12 @@ type roomMsg struct {
 	Har  string `json:"har,omitempty"`  // det som finns i rummet
 	Kvar bool   `json:"kvar,omitempty"` // vandraren står kvar och något har ändrats
 	Hor  string `json:"hor,omitempty"`  // det vandraren hörde under rundan
+	// Nu är allt man ser i rummet just nu, när man står kvar (Kvar) och Har
+	// bara säger det som har ändrats. Rumskortet visar det
+	// (docs/utan-loggen.md).
+	Nu string `json:"nu,omitempty"`
+	// Mork: vandraren ser inget, i mörkret. Rumskortet säger det.
+	Mork bool `json:"mork,omitempty"`
 }
 
 // told är vad en vandrare senast fick veta om sitt rum.
@@ -126,6 +132,7 @@ func (g *Game) tellRoom(p *Player) {
 		}
 		slices.Sort(gone)
 		msg.Har = strings.TrimSpace(strings.Join(append(gone, g.sayHere(added)), " "))
+		msg.Nu = g.sayHere(cur)
 	}
 	p.told = told{ok: true, x: p.X, y: p.Y, parts: now}
 	if msg.Text == "" && msg.Har == "" && msg.Hor == "" {
@@ -133,6 +140,13 @@ func (g *Game) tellRoom(p *Player) {
 	}
 	g.send(p.client, msg)
 	p.roundRoom = &msg
+}
+
+// darkRoom säger på rumskortet att vandraren inte ser något, när hen går
+// in i ett rum i mörkret. Nästa block, när mörkret lättar, börjar om.
+func (g *Game) darkRoom(p *Player) {
+	g.send(p.client, roomMsg{T: "rum", Har: g.data.Text("morker_nytt"), Mork: true})
+	p.told = told{}
 }
 
 // heardCard lägger rundans ljud genom väggarna på ett kort, med kortraden

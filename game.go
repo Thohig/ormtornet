@@ -2178,11 +2178,14 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	target.Walked = true
 	p.X, p.Y = nx, ny
 	g.noteRoom(p)
+	if !isNew && p.Dark > 0 {
+		g.darkRoom(p) // också ett känt rum är mörkt
+	}
 
 	if isNew {
 		g.newRoomSound(p)
 		if p.Dark > 0 {
-			g.logTo(p, g.data.Text("morker_nytt"), "dim")
+			g.darkRoom(p)
 		} else {
 			g.describeLater(p, target, nx, ny)
 			g.mirror(p)
