@@ -17,36 +17,31 @@ utveckla (`dev.go`). README beskriver spelet, flaggorna och filerna.
 - Undvik långa rader med upprepade tecken i kod och utdata. Bygg ramar och
   mätare med fast bredd i kod.
 - Att tornet är ormen får aldrig sägas rakt ut i spelet förrän i slutet;
-  avslöjandet låter spelarna förstå det själva. Tävlingen om ormens namn,
-  viskningen och de invigda togs bort 2026-12-13
-  (docs/utan-hemligheten.md).
+  avslöjandet låter spelarna förstå det själva.
 
 ## Ord
 
 Så här skiljer vi på sakerna när användaren ger instruktioner:
 
-- **spelledaren** och **värdsidan** togs bort 2026-12-13
-  (docs/utan-spelledare.md): ingen leder tornet, alla torn har samma
-  inställningar (Normal, AI-spelare upp till fyra vandrare eller så många
-  som människorna i lobbyn röstar på, `klivin.go`),
-  den som startar ett torn går in i det och spelar, och salen är den enda
-  vyn. Spelarna ser inte ordet spelledare.
+- **tornen**: ingen leder ett torn (docs/utan-spelledare.md). Alla torn
+  har samma inställningar (Normal, AI-spelare upp till fyra vandrare
+  eller så många som människorna i lobbyn röstar på, `klivin.go`), den
+  som startar ett torn går in i det och spelar, och salen är den enda
+  vyn.
 - **länken**: adressen med kod och nyckel
   (`#torn=<kod>&nyckel=<nyckel>&moln=1`) som salen öppnar för att ansluta
-  till ett torn i molnet (`web/natet.js`). Ingen bjuder in med den sedan
-  2026-12-13; alla kommer in via salen. Skalet, tornet i
-  spelledarens flik med WebAssembly och WebRTC, togs bort 2026-12-12.
+  till ett torn i molnet (`web/natet.js`). Ingen bjuder in med den; alla
+  kommer in via salen.
 - **salen**: skärmen på spelarsidan efter introt på GitHub Pages, med
   alla torn i molnet, deras namn (Torn 1, Torn 2 … i den ordning de
   startas under dagen, `tornnamn` i `data/namn.json`, `vaktare_nummer.go`) och läge,
   knappen Starta ett nytt torn, Kliv in och **Dagens torn**, samma torn
   för alla under en dag (`dagens.go`, parkerat sedan 2026-12-12 bakom
   `dailyOpen`) (`web/salen.js`,
-  `vaktare_salen.go`, `GET /ormtornet/torn`, docs/salen.md). Det finns
-  inga privata torn sedan 2026-12-12.
+  `vaktare_salen.go`, `GET /ormtornet/torn`, docs/salen.md). Alla torn
+  är öppna.
 - **spelarsidan**: sidan på `/` som spelarna öppnar, med vyerna introt,
-  klassvalet, spelet och krönikan. Namnrutan togs bort 2026-11-22; tornet
-  ger varje vandrare ett namn (`names.go`, `data/namn.json`). Spelet har faserna lobbyn,
+  klassvalet, spelet och krönikan. Tornet ger varje vandrare ett namn (`names.go`, `data/namn.json`). Spelet har faserna lobbyn,
   klassvalet, vandringen och slutet (`lobby`, `klassval`, `spel`, `slut`). README beskriver under "Vad en spelare ser"
   vad en spelare möter. **Lobbyn** är en egen skärm vid tornets fot, med
   tornet, en **lykta** för varje vandrare som tänds när hen är redo,
@@ -58,7 +53,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
     slutet), tiden och knappen Redo (Tillbaka till lobbyn i slutet),
   - **tecknen**: statusen uppe till höger på kartan (klass, liv, skatt,
-    drycker, tillstånd, ormens blick ⊙ och det klingande guldet ¤, förut skottpengen) och föremålen
+    drycker, tillstånd, ormens blick ⊙ och det klingande guldet ¤) och föremålen
     under dem, med förklaringar,
   - **frågetecknet**: styrningen, som ligger bakom ? på kartan,
   - **spelkortet**: rundans kort, som vänds upp till höger på kartan
@@ -79,7 +74,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   - **sömnmätaren**: hur djupt ormen sover, i panelen Nu i skattkammaren,
   - **panelen Nu**: draget, striden och vad som väntar, som en rad under
     kartan (`#nowBlock`), med kistan med två lås och knappen Dra
-    tillbaka när de finns. Den syns bara när den har något att säga. Panelen Vandrare togs bort 2026-11-22,
+    tillbaka när de finns. Den syns bara när den har något att säga,
   - **rumskortet**: rummet man står i, som text på en mörk skiva utan
     bild och namn, på en bred skärm nere till vänster **på kartan**
     (`placeSide` och `Rumskort` i `web/app.js`) och på telefonen under
@@ -104,9 +99,10 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     i `web/app.js`); i lobbyn som rader under Redo,
   - **lådan**: Din vandring under vandringen, rundans kort runda för
     runda (knappen Din vandring, L).
-    **Loggen** togs bort 2026-12-13 (docs/utan-loggen.md): allt står på
-    spelkorten, rumskortet, i panelen Nu eller i ett besked. Föreslå inte
-    att något ska stå "i loggen". Teckenförklaringen togs bort 2026-11-22.
+
+  Det finns ingen logg (docs/utan-loggen.md): allt står på spelkorten,
+  rumskortet, i panelen Nu eller i ett besked. Föreslå inte att något
+  ska stå "i loggen".
 - **namnen**: rum, fällor och varelser har inga namn för spelarna, bara
   beskrivningar. `namn` i `data/` syns aldrig för spelarna; där en text
   behöver nämna något står den **korta beskrivningen** (`kort`, och
@@ -123,8 +119,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   vandringens frö (`frovalet.go`). Den som provar kan också välja det med
   `-fro`. En vandring med ett valt frö räknas inte i annalerna.
 - **språket**: varje vandrares eget språk, svenska eller engelska
-  (`c.lang` i `game.go`). Tornet har inget språk sedan 2026-12-13: det
-  läser båda och har varje text som skiljer sig som en **markör** med
+  (`c.lang` i `game.go`). Tornet har inget eget språk: det läser båda och har varje text som skiljer sig som en **markör** med
   båda språken, och `g.send` väljer mottagarens (`tvasprak.go`,
   `lang.go`). Översättningarna ligger i `data/en/` med bara texter.
   Introt och salen har **språkvalet**, knappen In English / På svenska,
@@ -155,9 +150,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   visar **reprisen**: allas vägar runda för runda på tornet som det blev
   (`replay.go`, `web/repris.js`, docs/repris.md), och i molnet **Dela
   reprisen**, en länk till `repris.html` på Pages som tornväktaren
-  lämnar ut i 30 dagar (`vaktare_repris.go`, docs/niva4.md). Hela krönikan och
-  tornets dunk togs bort från slutskärmen 2026-11-24.
-  I slutet står Tillbaka till lobbyn, en röst som Redo i lobbyn, och Till
+  lämnar ut i 30 dagar (`vaktare_repris.go`, docs/niva4.md). I slutet står Tillbaka till lobbyn, en röst som Redo i lobbyn, och Till
   salen (`toHall` i `web/app.js`).
 - **tangenterna vid dörrarna**: piltangenterna som står vid dörrarna i ens
   rum på kartan snett ovanifrån (`ritaTangenter` i `klient/src/karta.ts`).
@@ -169,7 +162,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   med flikar (`web/bok.js`, `bok.go`, `GET /bok`, `bok_*` i
   `data/spelarsidan.json`, `bok` i `data/monster.json`,
   `data/fallor.json`, `data/handelser.json` och `data/ormen.json`). Den visar allt från början, likadant för
-  alla, utan märken för det man har mött (borttaget 2026-12-13). Den finns
+  alla, utan märken för det man har mött. Den finns
   i salen, i lobbyn och under vandringen; i salen läser den
   `texter/bok.<språk>.json` från sidbygget (`writeSite` i `sida.go`). På Pages
   har den också fliken **Annalerna**, Tornets annaler från tornväktaren
@@ -185,28 +178,22 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   står klassen bland tecknen som ett litet klasskort; ett klick visar det
   stort (`showClassCard`).
 - **klasser**: det vandrarna väljer i klassvalet (`classes.go`,
-  `data/klasser.json`), till exempel Kartritaren. Sex sedan 2026-12-13
-  (docs/utan-hemligheten.md): Legoknekten, Tjuven, Örtkvinnan,
+  `data/klasser.json`). De är sex (docs/utan-hemligheten.md): Legoknekten, Tjuven, Örtkvinnan,
   Kartritaren, Ormtjusaren och Pilgrimen. Var och en tas en gång tills
   alla är tagna.
 - **föremål**: det vandrarna hittar och bär, högst tre (`items.go`,
-  `data/foremal.json`). Alla verkar av sig själva sedan 2026-11-22; inget
-  används med 1–3. Några är förbannade. Två som hör ihop **fogas ihop**
+  `data/foremal.json`). Alla verkar av sig själva; inget används med
+  en tangent. Några är förbannade. Två som hör ihop **fogas ihop**
   till ett nytt, en **kombination** (`av` i `foremal.json`,
   docs/kombinationer.md). Några har **två sidor** och **vänder** efter en
   nivå eller några rundor (`vander_niva` och `vander_rundor`,
   docs/tva-sidor.md).
-- **viska**, **invigd** och **ormens namn**: tävlingen om ormens namn i
-  tre delar, som viskades med V, togs bort 2026-12-13
-  (docs/utan-hemligheten.md). Orden finns bara i historiken.
 - **varsel**: en ledtråd om ett rum som ingen har varit i, där innehållet
   bestäms när varslet ges (`omens.go`, `varsel` i `avslojande.json`).
 - **tornet förändras**: att fällorna ändras från nivå 3 och portarna
   sluter sig på nivå 4 (`change.go`, `forandring` i `avslojande.json`).
 - **avslöjandet**: att tornet visar vad det är i fyra nivåer som följer
-  solen (`reveal.go`, `data/avslojande.json`). Det är alltid på; det går
-  inte att stänga av sedan 2026-11-23.
-
+  solen (`reveal.go`, `data/avslojande.json`). Det är alltid på.
 - **striden**: det enda stridsvalet är anfall (A). **Kraft** är hur lätt
   man träffar och **Försvar** hur svår man är att träffa (klasser,
   varelser och föremål); varelsens **lynne** är chansen att den anfaller
@@ -214,8 +201,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   (`monster.go`, `traff` i `data/monster.json`, docs/bara-anfall.md).
   En **lång strid** blir lättare åt båda hållen efter fyra rundor mot
   samma varelse (`fightTick` och `weary`, `trott_efter` och
-  `trott_per_runda`, sedan 2026-11-25).
-  Parera och undanmanöver togs bort 2026-11-24.
+  `trott_per_runda`).
 - **kammaren**: ligger nästan var som helst, men ingen har den mycket
   närmare än de andra (`plats` i `data/ormen.json`, `chamberSpots` i
   `game.go`, docs/ormens-plats.md), och flyttar när ormen vaknar; den
@@ -239,9 +225,31 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   `versioner`. Annalerna märker rekord från en äldre version **äldre
   regler** och döljer dem efter `aldre_regler_dagar` dagar
   (`regelversion.go`, docs/niva4.md, Annalerna).
-- **den individuella tävlingen**: inget i spelet belönar samarbete sedan
-  2026-11-24 (docs/individuell-tavling.md). Föreslå inte samarbete utan
-  att användaren ber om det.
+- **den individuella tävlingen**: inget i spelet belönar samarbete
+  (docs/individuell-tavling.md). Föreslå inte samarbete utan att
+  användaren ber om det.
+
+### Borttaget
+
+Det här finns inte längre. Spelarna ser inte orden, och ingenting ska
+byggas tillbaka utan att användaren ber om det. Förslagen ligger i
+`docs/historik/`.
+
+- **spelledaren** och **värdsidan**, 2026-12-13 (docs/utan-spelledare.md).
+- **loggen**, 2026-12-13 (docs/utan-loggen.md), och teckenförklaringen
+  och panelen Vandrare, 2026-11-22.
+- **viska**, **invigd** och **ormens namn**: tävlingen om ormens namn,
+  och klasserna Lyktbäraren, Spårfinnaren, Lyssnaren, Gravplundraren och
+  Ormens präst, 2026-12-13 (docs/utan-hemligheten.md).
+- **skalet**, tornet i spelledarens flik med WebAssembly och WebRTC, och
+  de privata tornen, 2026-12-12 (docs/server.md, docs/salen.md).
+- **märket Mött** i boken, 2026-12-13.
+- Hela krönikan och tornets dunk på slutskärmen, och Parera och
+  undanmanöver i striden, 2026-11-24.
+- **namnrutan**, 2026-11-22 (docs/slumpade-namn.md), och tangenterna
+  1–3 för föremålen (docs/passiva-foremal.md).
+- Att stänga av avslöjandet, 2026-11-23. **Skottpengen** heter det
+  klingande guldet.
 
 ## Ändringar
 
