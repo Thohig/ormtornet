@@ -72,8 +72,8 @@ func TestLoadBilingual(t *testing.T) {
 			t.Errorf("klassen %s: %q", c.ID, c.Namn)
 		}
 	}
-	if render(d.Tornnamn[0], langEn) != en.Tornnamn[0] {
-		t.Errorf("tornnamnet: %q", d.Tornnamn[0])
+	if render(d.Tornnamn, langEn) != en.Tornnamn {
+		t.Errorf("tornnamnet: %q", d.Tornnamn)
 	}
 	// Siffrorna är de svenska filernas.
 	if d.Regler.Liv != sv.Regler.Liv {

@@ -47,7 +47,7 @@ func main() {
 	simulate := flag.Int("simulera", 0, "spela så många vandringar med bara AI-spelare (-ai, förval 4) och skriv hur det gick, utan att öppna tornet")
 	check := flag.Bool("kontrollera", false, "kontrollera datafilerna och avsluta")
 	site := flag.String("sida", "", "skriv sidorna för GitHub Pages till mappen och avsluta (verktyg/bygg-sida.sh)")
-	towerName := flag.Int("tornnamn", -1, "med -moln: tornets namn i salen, som plats i tornnamn i namn.json (tornväktaren väljer det)")
+	towerName := flag.Int("tornnamn", -1, "med -moln: tornets nummer under dagen, för namnet i salen (tornväktaren räknar)")
 	daily := flag.String("dagens", "", "med -moln: dagens torn för datumet (ÅÅÅÅ-MM-DD), med dagens frö i varje vandring (dagens.go)")
 	cloud := flag.Bool("moln", false, "kör ett torn åt tornväktaren (docs/server.md): inställningarna som JSON på stdin, raden redo på stdout")
 	showVersion := flag.Bool("version", false, "skriv tornets version och avsluta")

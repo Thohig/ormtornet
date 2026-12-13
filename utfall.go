@@ -9,6 +9,8 @@ package main
 import (
 	"crypto/rand"
 	"math"
+	"strconv"
+	"strings"
 	"time"
 )
 
@@ -92,11 +94,11 @@ func (g *Game) noteOutcome(res []resultView) {
 	}
 }
 
-// towerName är tornets namn i salen på tornets språk, eller tomt utanför
-// molnet.
+// towerName är tornets namn i salen, Torn 1, Torn 2 …, med båda språken,
+// eller tomt utanför molnet (vaktare_nummer.go).
 func (g *Game) towerName() string {
-	if names := g.base.Tornnamn; g.cfg.TowerName >= 0 && len(names) > 0 {
-		return names[g.cfg.TowerName%len(names)]
+	if g.cfg.TowerName > 0 && g.base.Tornnamn != "" {
+		return strings.ReplaceAll(g.base.Tornnamn, "{nr}", strconv.Itoa(g.cfg.TowerName))
 	}
 	return ""
 }

@@ -7,7 +7,6 @@ package main
 
 import (
 	"encoding/json"
-	"math/rand/v2"
 	"net/http"
 	"slices"
 	"time"
@@ -76,33 +75,4 @@ func (v *vaktare) hall(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Cache-Control", "max-age=2")
 	writeJSON(w, http.StatusOK, map[string]any{"torn": list, "plats": max(0, free), "dagens": dailyOpen})
-}
-
-// pickName väljer ett namn som inget annat torn har, eller ett som är
-// minst använt när alla är tagna. v.mu är låst.
-func (v *vaktare) pickName() int {
-	if v.nameCount <= 0 {
-		return -1
-	}
-	used := make([]int, v.nameCount)
-	for _, t := range v.towers {
-		if t.nameNo >= 0 && t.nameNo < v.nameCount {
-			used[t.nameNo]++
-		}
-	}
-	for n := range v.naming {
-		if n >= 0 && n < v.nameCount {
-			used[n]++
-		}
-	}
-	least := slices.Min(used)
-	var choices []int
-	for i, n := range used {
-		if n == least {
-			choices = append(choices, i)
-		}
-	}
-	n := choices[rand.IntN(len(choices))]
-	v.naming[n] = true
-	return n
 }

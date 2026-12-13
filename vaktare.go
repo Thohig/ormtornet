@@ -108,7 +108,7 @@ type tower struct {
 	status    json.RawMessage // tornets läge, senast tornväktaren frågade (vaktare_utfall.go)
 	walkin    bool            // öppnat av Kliv in, som fyller det med andra (vaktare_klivin.go)
 	daily     string          // datumet för dagens torn, tomt för andra (dagens.go)
-	nameNo    int             // tornets namn i salen (vaktare_salen.go)
+	nameNo    int             // tornets nummer under dagen, för namnet i salen (vaktare_nummer.go)
 	conns     int
 	done      chan struct{}
 	stopping  bool
@@ -124,8 +124,7 @@ type vaktare struct {
 	newByIP   map[string][]time.Time
 	walkByIP  map[string][]time.Time   // kliv in per IP-adress (vaktare_klivin.go)
 	walkOpen  map[string]chan struct{} // kliv in-torn som startar, per dag (dagens torn)
-	nameCount int                      // hur många namn tornen kan få (vaktare_salen.go)
-	naming    map[int]bool             // namn på torn som startar
+	count     towerCount               // tornens nummer under dagen (vaktare_nummer.go)
 	badByIP   map[string][]time.Time
 	connsIP   map[string]int
 	daySalt   string               // saltet för dagens frö (dagens.go)
@@ -199,13 +198,11 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	}
 	v := &vaktare{
 		cfg: cfg, towers: map[string]*tower{},
-		startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, walkOpen: map[string]chan struct{}{}, naming: map[int]bool{},
+		startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, walkOpen: map[string]chan struct{}{},
 		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, reqByIP: map[string]*bucket{}, wsByIP: map[string]*bucket{}, bytesByIP: map[string]*bucket{}, closedAt: map[string]time.Time{},
 		stopTick: make(chan struct{}), pollNow: make(chan struct{}, 1),
 	}
-	if d, _, err := loadDataLang("", langSv); err == nil {
-		v.nameCount = len(d.Tornnamn)
-	}
+	v.loadTowerCount()
 	salt, err := loadDaySalt(cfg.StateDir)
 	if err != nil {
 		return nil, err
@@ -510,7 +507,6 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	if v.startIP[ip]--; v.startIP[ip] <= 0 {
 		delete(v.startIP, ip)
 	}
-	delete(v.naming, nameNo)
 	if err == nil {
 		v.towers[t.code] = t
 		log.Printf("Ett torn öppnades (%d av %d).", len(v.towers), v.cfg.MaxTowers)

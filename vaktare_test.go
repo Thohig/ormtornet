@@ -587,19 +587,35 @@ func TestVaktareHall(t *testing.T) {
 	}
 }
 
-// Namnen: inget torn får ett namn som ett annat har, så länge det finns.
+// Numren: tornen räknas från 1 under dagen, räkningen överlever en omstart
+// och börjar om en ny dag (vaktare_nummer.go).
 func TestVaktarePickName(t *testing.T) {
-	v := &vaktare{towers: map[string]*tower{}, naming: map[int]bool{}, nameCount: 3}
-	seen := map[int]bool{}
-	for i := range 3 {
-		n := v.pickName()
-		if seen[n] || n < 0 || n >= 3 {
-			t.Fatalf("namn %d: %d (%v)", i, n, seen)
+	dir := t.TempDir()
+	v := &vaktare{cfg: vaktareConfig{StateDir: dir}}
+	for want := 1; want <= 3; want++ {
+		if n := v.pickName(); n != want {
+			t.Fatalf("torn %d fick nummer %d", want, n)
 		}
-		seen[n] = true
 	}
-	if n := v.pickName(); n < 0 || n >= 3 {
-		t.Fatalf("när alla är tagna: %d", n)
+	v2 := &vaktare{cfg: vaktareConfig{StateDir: dir}}
+	v2.loadTowerCount()
+	if n := v2.pickName(); n != 4 {
+		t.Fatalf("efter en omstart: %d", n)
+	}
+	v2.count.Dag = "2000-01-01"
+	if n := v2.pickName(); n != 1 {
+		t.Fatalf("en ny dag: %d", n)
+	}
+	d, err := loadBilingual("data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := NewGame(d, Config{SunMax: 10, TurnTime: time.Hour, MinPlayers: 1, TowerName: 12})
+	if s := g.towerName(); render(s, langSv) != "Torn 12" || render(s, langEn) != "Tower 12" {
+		t.Errorf("namnet: %q", s)
+	}
+	if g := NewGame(d, Config{SunMax: 10, TurnTime: time.Hour, MinPlayers: 1, TowerName: -1}); g.towerName() != "" {
+		t.Error("ett torn utanför molnet fick ett namn")
 	}
 }
 

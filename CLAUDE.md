@@ -36,7 +36,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   2026-12-13; alla kommer in via salen. Skalet, tornet i
   spelledarens flik med WebAssembly och WebRTC, togs bort 2026-12-12.
 - **salen**: skärmen på spelarsidan efter introt på GitHub Pages, med
-  alla torn i molnet, deras namn (`tornnamn` i `data/namn.json`) och läge,
+  alla torn i molnet, deras namn (Torn 1, Torn 2 … i den ordning de
+  startas under dagen, `tornnamn` i `data/namn.json`, `vaktare_nummer.go`) och läge,
   knappen Starta ett nytt torn, Kliv in och **Dagens torn**, samma torn
   för alla under en dag (`dagens.go`, parkerat sedan 2026-12-12 bakom
   `dailyOpen`) (`web/salen.js`,

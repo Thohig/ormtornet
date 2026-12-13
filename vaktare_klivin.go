@@ -104,7 +104,6 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 
 	v.mu.Lock()
 	v.starting--
-	delete(v.naming, nameNo)
 	if err == nil {
 		v.towers[t.code] = t
 		var s towerStatus

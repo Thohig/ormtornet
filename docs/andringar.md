@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-13
 
+### Tornen heter Torn 1, Torn 2 …
+
+- Tornen i salen har inte längre namn som Kråktornet, som sa att tornet
+  var något annat än det är. De heter Torn 1, Torn 2 … (Tower 1 … på
+  engelska) i den ordning de startas under dagen, och räkningen börjar om
+  varje dag i Sverige (`tornnamn` i `data/namn.json`,
+  `vaktare_nummer.go`). Annalerna och repriserna som redan finns har kvar
+  de gamla namnen.
+
 ### Lobbyn vid tornets fot
 
 - Lobbyn är en egen skärm och inte längre ett rum i tornet: vandrarna som

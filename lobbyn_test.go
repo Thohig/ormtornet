@@ -13,7 +13,7 @@ func TestLobbyViewOwnLanguage(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	g := NewGame(d, Config{SunMax: 10, TurnTime: time.Hour, MinPlayers: 2, TowerName: 0})
+	g := NewGame(d, Config{SunMax: 10, TurnTime: time.Hour, MinPlayers: 2, TowerName: 7})
 	a, b := testClient(), testClient()
 	b.lang = langEn
 	g.Join(a, "")
@@ -28,10 +28,10 @@ func TestLobbyViewOwnLanguage(t *testing.T) {
 		return s
 	}
 	sv, en := last(a), last(b)
-	if !strings.Contains(sv, `"torn":"Kråktornet"`) || !strings.Contains(sv, `"svarighet":"Normal"`) || !strings.Contains(sv, `"solRundor":`) {
+	if !strings.Contains(sv, `"torn":"Torn 7"`) || !strings.Contains(sv, `"svarighet":"Normal"`) || !strings.Contains(sv, `"solRundor":`) {
 		t.Errorf("på svenska: %.300s", sv[strings.Index(sv, `"lobby"`):])
 	}
-	if !strings.Contains(en, `"torn":"Crow Tower"`) {
+	if !strings.Contains(en, `"torn":"Tower 7"`) {
 		t.Errorf("på engelska: %.300s", en[strings.Index(en, `"lobby"`):])
 	}
 	g.Ready(a)

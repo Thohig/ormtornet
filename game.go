@@ -61,7 +61,7 @@ type Config struct {
 	Seed         uint64        // frö för första vandringen, 0 för ett slumpat
 	Walkin       bool          // kliv in-torn utan spelledare (klivin.go)
 	Daily        string        // dagens torn: datumet, och dagens frö i varje vandring (dagens.go)
-	TowerName    int           // tornets namn i salen: platsen i tornnamn i namn.json, -1 för inget (utfall.go)
+	TowerName    int           // tornets nummer under dagen, för namnet i salen (tornnamn i namn.json); 0 eller mindre för inget (utfall.go)
 	IdleClose    time.Duration // i molnet: stäng i lobbyn och slutet när ingen människa har gjort något så länge, 0 = aldrig (activity.go)
 }
 

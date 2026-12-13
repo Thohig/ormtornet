@@ -175,6 +175,11 @@ Tagna 2026-12-12: förslagen i tabellen gäller som de står.
    - Namnen: 24 på svenska och engelska. Tornväktaren ger varje torn ett
      namn som inget annat torn har just nu (flaggan `-tornnamn`, och
      `namn_nr` i `vaktare.json`), och tornet visar det på sitt språk.
+     *Ändrat 2026-12-13:* namn som Kråktornet sa att tornet var något
+     annat än det är. Tornen heter nu Torn 1, Torn 2 … (Tower 1 …) i den
+     ordning de startas under dagen i Sverige. Tornväktaren räknar och
+     sparar räkningen i `tornnummer.json` i StateDir, så att den överlever
+     en omstart (`vaktare_nummer.go`); flaggan `-tornnamn` är numret.
    - Kliv in går nu till vilket torn som helst som väntar på språket och
      har plats, också ett med spelledare, och startar bara ett kliv in-torn
      när inget sådant finns. Kliv in-tornen står i salen som alla andra.

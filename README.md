@@ -18,7 +18,8 @@ något eller vara på samma wifi.
 1. Alla öppnar <https://thohig.github.io/ormtornet/> i Chrome, Edge,
    Safari eller Firefox, på en dator, telefon eller surfplatta.
 2. Introt leder till **salen**, med alla torn som står öppna just nu, deras
-   namn och läge. Där kliver man in i ett torn som väntar, startar ett
+   namn och läge. Tornen heter Torn 1, Torn 2 … i den ordning de har
+   startats under dagen (Tower 1 på engelska). Där kliver man in i ett torn som väntar, startar ett
    nytt eller trycker **Kliv in** för att hamna i ett torn som Kliv in har
    öppnat. (Dagens torn är parkerat, se nedan.) Knappen In English uppe
    till höger byter till engelska.
