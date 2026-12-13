@@ -1239,7 +1239,8 @@ I simuleringen får AI-spelarna klasserna i tur och ordning i stället för
 efter sin personlighet, så att varje klass spelas lika ofta och lika ofta
 av varje personlighet. Tabellen Personligheterna visar hur det gick för
 den djärva, den försiktiga och plundraren, med andelen som vann (hade
-mest skatt av dem som kom ut) och guld per vandrare. Tabellen Klasserna
+mest skatt av dem som kom ut), guld per vandrare och andelen som nådde
+kammaren (tog minst en näve). Tabellen Klasserna
 har längst till höger en kolumn per personlighet med andelen som kom ut
 med skatt, och två tabeller till visar guld per vandrare och andelen som
 vann för varje klass och personlighet. Med `-ai 6` spelar varje

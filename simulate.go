@@ -204,6 +204,7 @@ type simTally struct {
 	walkers, rich, poor, dead, lost int
 	gold                            int // skatt hos dem som kom ut
 	kills, traps, wins              int
+	chamber                         int // har tagit minst en näve
 }
 
 func (t *simTally) add(w simWalker) {
@@ -213,6 +214,9 @@ func (t *simTally) add(w simWalker) {
 	}
 	t.kills += w.kills
 	t.traps += w.traps
+	if w.takes > 0 {
+		t.chamber++
+	}
 	switch w.status {
 	case statusOut:
 		if w.treasure > 0 {
@@ -289,6 +293,7 @@ func writeSimSummary(out io.Writer, results []simResult) {
 		{"Dog", percent(all.dead, all.walkers)},
 		{"Blev kvar i mörkret", percent(all.lost, all.walkers)},
 		{"Skatt hos dem med skatt", average(all.gold, all.rich)},
+		{"Nådde kammaren", percent(all.chamber, all.walkers)},
 		{"Nävar ur kammaren", average(takes, all.walkers)},
 		{"Fällda varelser", average(all.kills, all.walkers)},
 		{"Fällor som slog till", average(all.traps, all.walkers)},
@@ -409,7 +414,7 @@ func writeSimSummary(out io.Writer, results []simResult) {
 }
 
 func writeSimHeader(out io.Writer, extra []string) {
-	fmt.Fprintf(out, "  %-14s %8s %10s %6s %6s %8s %6s %8s", "", "vandrare", "med skatt", "dog", "skatt", "varelser", "vann", "guld/v")
+	fmt.Fprintf(out, "  %-14s %8s %10s %6s %6s %8s %6s %8s %9s", "", "vandrare", "med skatt", "dog", "skatt", "varelser", "vann", "guld/v", "kammaren")
 	for _, e := range extra {
 		fmt.Fprintf(out, " %10s", e)
 	}
@@ -417,9 +422,10 @@ func writeSimHeader(out io.Writer, extra []string) {
 }
 
 func writeSimRow(out io.Writer, name string, t *simTally, extra []string) {
-	fmt.Fprintf(out, "  %-14s %8d %10s %6s %6s %8s %6s %8s", name, t.walkers,
+	fmt.Fprintf(out, "  %-14s %8d %10s %6s %6s %8s %6s %8s %9s", name, t.walkers,
 		percent(t.rich, t.walkers), percent(t.dead, t.walkers),
-		average(t.gold, t.rich), average(t.kills, t.walkers), percent(t.wins, t.walkers), average(t.gold, t.walkers))
+		average(t.gold, t.rich), average(t.kills, t.walkers), percent(t.wins, t.walkers), average(t.gold, t.walkers),
+		percent(t.chamber, t.walkers))
 	for _, e := range extra {
 		fmt.Fprintf(out, " %10s", e)
 	}
