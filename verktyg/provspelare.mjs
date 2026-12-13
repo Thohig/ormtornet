@@ -46,6 +46,11 @@
 // ibland Till salen och kliver in i ett nytt torn (TILL SALEN).
 // ORMTORNET_SEN=<sekunder> låter den vänta och sedan gå in i ett öppet torn
 // i salen där det redan finns människor, eller kliva in om inget finns.
+//
+// Efter varje vandring skriver roboten en rad SÅG med det den mötte:
+// spelkortens bilder, tillstånden, föremålen, om den nådde kammaren och hur
+// vandringen slutade. verktyg/provsammanfattning.mjs räknar ihop raderna
+// och säger vad som aldrig syntes.
 import fs from "node:fs";
 import { kontrollera, texterI } from "./textkontroll.mjs";
 
@@ -163,6 +168,28 @@ function lyssna(text) {
 }
 let sprak = sprakFran;
 const sett = new Set();
+
+// sag är det roboten har mött under vandringen, för raden SÅG.
+const nySag = () => ({ kort: new Set(), tillstand: new Set(), foremal: new Set(), kammaren: false, vaknade: false });
+let sag = nySag();
+function noteraKort(k) { if (k && k.bild) sag.kort.add(k.bild); }
+function noteraLage() {
+  const m = me();
+  if (!m || st.phase !== "spel") return;
+  const t = sag.tillstand;
+  if (st.poison > 0) t.add("gift");
+  if (st.dark > 0) t.add("morker");
+  if (st.stuck > 0) t.add("fast");
+  if (st.cellar > 0) t.add("kallare");
+  if (st.blick > 0) t.add("blick");
+  if (st.skottpeng > 0) t.add("skottpeng");
+  if (st.strid) t.add("strid");
+  if (st.dra) t.add("kan_dra");
+  if (m.ai) t.add("ai_tog_over");
+  for (const f of st.foremal || []) sag.foremal.add(f.id);
+  const r = room(m.x, m.y);
+  if (r && r.k === "kammare" && m.status === "inne") sag.kammaren = true;
+}
 
 // misstankt kontrollerar texterna i ett meddelande från tornet och skriver
 // varje trasig text en gång.
@@ -360,6 +387,9 @@ function tag(msg) {
     if (tillbakaVantar) { tillbakaVantar = false; w(`TILLBAKA r${msg.round} i fasen ${msg.phase}`); }
   }
   if (msg.t === "rum") lyssna(msg.hor);
+  if (msg.t === "kort" || msg.t === "storkort") noteraKort(msg.kort);
+  if (msg.t === "runda") for (const k of msg.kort || []) noteraKort(k);
+  if (msg.t === "vaknar") sag.vaknade = true;
   misstankt(msg);
   if (msg.t !== "state") return;
   st = msg;
@@ -375,7 +405,7 @@ function tag(msg) {
   if (st.phase === "lobby" && readySent !== "lobby" + played && (humans >= Number(process.env.ORMTORNET_ANTAL || 1) || vantat)) {
     readySent = "lobby" + played;
     takes = 0; classSent = false; lastRound = -1; hort = null;
-    stillaTill = -1; togsOver = false; planera();
+    stillaTill = -1; togsOver = false; planera(); sag = nySag();
     setTimeout(() => send({ t: "ready" }), manniska ? 1000 + Math.random() * 5000 : 300);
   }
   if (st.phase === "klassval" && !classSent && st.erbjudande) {
@@ -411,7 +441,7 @@ function tag(msg) {
       }
     }
   }
-  if (st.phase === "spel") spelade = true;
+  if (st.phase === "spel") { spelade = true; noteraLage(); }
   if (st.phase === "slut" && !readySent.startsWith("slut") && !spelade) {
     // Kom in i slutet av någon annans vandring: rösta på en till.
     readySent = "slut" + played;
@@ -424,6 +454,12 @@ function tag(msg) {
     const res = (st.results || []).map((r) => `${r.name}:${r.treasure}:${r.status}`).join(" ");
     w(`RESULTAT ${res}`);
     w(`LYNNE ${lynne}`);
+    const jag = (st.results || []).find((r) => r.name === name);
+    w(`SÅG ${JSON.stringify({
+      lynne, kort: [...sag.kort], tillstand: [...sag.tillstand], foremal: [...sag.foremal],
+      kammaren: sag.kammaren, vaknade: sag.vaknade, utfall: jag ? jag.status : "?", guld: jag ? jag.treasure : 0,
+    })}`);
+    sag = nySag();
     // Berättelsen om vandringen, stycke för stycke, att läsa efteråt.
     for (const b of st.berattelse || []) w(`BERÄTTELSE ${b.text}`);
     for (const v of st.vandrarna || []) w(`BERÄTTELSE ${v.namn}${v.titel ? ", " + v.titel : ""}. ${v.text}`);

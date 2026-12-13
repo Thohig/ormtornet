@@ -1114,6 +1114,8 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `simulate.go` simulerar vandringar med bara AI-spelare (`-simulera`)
 - `verktyg/provspelare.mjs` en robot som provspelar som människa över
   websocketen och samlar alla texter (se Provspela med robotar)
+- `verktyg/provsammanfattning.mjs` räknar ihop vad provspelarna såg och
+  säger vad som aldrig syntes
 - `verktyg/textkontroll.mjs` reglerna som märker trasiga texter, och
   `verktyg/textkontroll.prov.mjs` som provar dem
 - `verktyg/webbprov.mjs` webbläsarprovet: en kort vandring på en dator och
@@ -1303,6 +1305,18 @@ kliver in i ett nytt torn (`TILL SALEN`). Med `ORMTORNET_SEN=<sekunder>`
 väntar roboten och går sedan in i ett öppet torn i salen där det redan
 finns människor, eller kliver in om det inte kommer något inom en minut
 (`SEN`). En robot som inte har fler i lobbyn blir redo efter 20 sekunder.
+
+Efter varje vandring skriver roboten en rad `SÅG` med spelkorten den
+fick, tillstånden, föremålen, om den nådde kammaren och hur det slutade.
+Räkna ihop dem efteråt:
+
+```bash
+node verktyg/provsammanfattning.mjs provlogg.txt
+```
+
+Sammanfattningen säger hur ofta robotarna nådde kammaren, vad de gjorde
+som människor och vilka händelser, föremål och spelkort som aldrig
+syntes, alltså vad provet inte har provat.
 Kräver Node 22 eller senare. Provspelet 2026-11-21
 beskrivs i [docs/provspel-2026-11-21.md](docs/provspel-2026-11-21.md).
 
