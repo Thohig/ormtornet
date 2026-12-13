@@ -616,19 +616,8 @@ type Reveal struct {
 	EpilogUte        []string            `json:"epilog_ute"`
 	EpilogForlorad   []string            `json:"epilog_forlorad"`
 	EpilogDod        []string            `json:"epilog_dod"`
-	EpilogInvigd     []string            `json:"epilog_invigd"`   // till den som viskade hemligheten
-	Svar             []string            `json:"svar"`            // viskningar som visar att man vet hemligheten
-	ViskaFranNiva    int                 `json:"viska_fran_niva"` // första nivån då man kan viska
-	Invigd           Initiate            `json:"invigd"`
-	RistningChans    float64             `json:"ristning_chans"` // chansen att ristningen hamnar i ett nytt rum som passar
-
-	// Med invigningen "ormens namn" (se secret.go).
-	Namn       [][]string          `json:"namn"`        // namnen, tre delar vardera
-	Platser    [][]string          `json:"platser"`     // var i namnet delen står: vid huvudet, i buken, i svansen
-	Delar      map[string][]string `json:"delar"`       // texterna när en del delas ut, per nivå
-	EpilogNamn []string            `json:"epilog_namn"` // epilogen säger namnet
-	Varsel     Omens               `json:"varsel"`      // varslen om rum som ingen har varit i
-	Forandring Change              `json:"forandring"`  // hur tornet förändras med nivåerna
+	Varsel           Omens               `json:"varsel"`     // varslen om rum som ingen har varit i
+	Forandring       Change              `json:"forandring"` // hur tornet förändras med nivåerna
 }
 
 // Change är hur tornet förändras med avslöjandets nivåer (se change.go).
@@ -643,15 +632,6 @@ type Omens struct {
 	Varelser map[string][]string `json:"varelser"` // per varelse
 	Tomt     []string            `json:"tomt"`     // ett rum utan något
 	Avstand  []string            `json:"avstand"`  // två och tre rum bort
-}
-
-// Initiate är fördelarna och svagheten för den som har viskat hemligheten.
-type Initiate struct {
-	Guld       float64 `json:"guld"`        // andel extra guld när den invigde kommer ut
-	ForstGuld  float64 `json:"forst_guld"`  // andel extra guld till, för den som blev invigd först
-	Falla      float64 `json:"falla"`       // chansen att känna igen en fälla och kliva förbi
-	ExtraLynne int     `json:"extra_lynne"` // procentenheter som varelserna anfaller oftare
-	Vacker     float64 `json:"vacker"`      // chansen att en näve drar ett vakna-kort
 }
 
 func (d *Data) roomType(id string) *RoomType {

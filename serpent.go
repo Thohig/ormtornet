@@ -153,15 +153,6 @@ func (g *Game) take(p *Player) {
 	}
 	i := g.rng.IntN(len(g.deck))
 	i = g.flute(p, i)
-	// Ormen känner den som vet: ibland drar den invigde ett vakna-kort.
-	if p.initiated && g.rng.Float64() < g.data.Avslojande.Invigd.Vacker {
-		for j, id := range g.deck {
-			if c := g.data.card(id); c != nil && c.Vaknar {
-				i = j
-				break
-			}
-		}
-	}
 	// Ormens skinn: ormen känner lukten, och ibland väcker näven den.
 	if p.has("skinn") != nil && g.curse(p, "skinn") && g.rng.Float64() < 0.25 {
 		for j, id := range g.deck {
@@ -181,8 +172,8 @@ func (g *Game) take(p *Player) {
 			}
 		}
 	}
-	// Den invigde som har viskat till ormen: nästa näve väcker den inte,
-	// om leken har något sovkort kvar. Leken är densamma för de andra.
+	// Klockslaget (tornhandelser.go): nästa näve väcker inte ormen, om leken
+	// har något sovkort kvar. Leken är densamma för de andra.
 	if p.safeDraw {
 		p.safeDraw = false
 		if c := g.data.card(g.deck[i]); c != nil && c.Vaknar {
@@ -223,7 +214,6 @@ func (g *Game) take(p *Player) {
 		g.chronicle("kronika_kammaren", "namn", p.Name)
 	}
 	p.stats.draws = append(p.stats.draws, c.ID)
-	g.learnPart(p, srcChamber) // ormen väser ett ord i sömnen
 	if c.Vaknar {
 		g.chronicle("kronika_vaknade", "namn", p.Name)
 		g.logTo(p, pick(c.Texter), "varn")

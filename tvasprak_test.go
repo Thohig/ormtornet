@@ -128,9 +128,3 @@ func TestEachWandererOwnLanguage(t *testing.T) {
 		t.Errorf("namnet %q känns inte igen", p.Name)
 	}
 }
-
-func TestWhisperAnswersInEveryLanguage(t *testing.T) {
-	if !whisperMatches("I know the Dog", []string{bi("hund", "dog")}) || !whisperMatches("en hund", []string{bi("hund", "dog")}) {
-		t.Error("svaret känns inte igen på båda språken")
-	}
-}

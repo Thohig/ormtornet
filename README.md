@@ -161,14 +161,13 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      Uppe till höger står statusen
      som tecken: klassen som ett litet klasskort (ett klick visar det
      stort), liv, skatt, drycker,
-     tillstånd som fast, gift och mörker, kompassen, dunket, viskningen och
-     `⁂` med de tecken i väggarna som vandraren har hittat, och under dem
+     tillstånd som fast, gift och mörker och kompassen, och under dem
      väskan med föremålen och de tomma platserna. Håll musen över ett tecken, eller tryck på
      det på en pekskärm, så står det vad det betyder. Styrningen ligger
      bakom **?** (eller tangenten `?` eller `H`) och visas en gång första
      vandringen, tills den tar slut. **Vandrarens bok** (B, raden B i
      styrningen, Boken i översta raden på telefonen eller knappen i
-     introts hörn) säger hur spelet går till, med ormens namn, varslen och
+     introts hörn) säger hur spelet går till, med varslen och
      tornet som förändras, och visar alla klasser, föremål, kombinationer,
      varelser, fällor, händelser och ormens kort. Det man har mött är
      märkt Mött, sparat i webbläsaren
@@ -177,7 +176,7 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      [docs/vandrarens-bok.md](docs/vandrarens-bok.md)).
      Panelen Nu visar det valda draget, striden, ormen i
      kammaren (och att S tar skatt), hur länge man sitter fast och vad som
-     väntar, och viskningen skrivs i en egen ruta där. Den som har gått ut
+     väntar. Den som har gått ut
      ser där hur mycket guld hen bar ut medan de andra är kvar.
      Ingen text på spelskärmen är dämpad; bara det som inte går att
      använda, som frånkopplade vandrare och tagna kort, är utgråat.
@@ -243,7 +242,6 @@ varje vägg, och en vägg utan dörr ger en stöt i muren.
 | K          | visa och dölj minikartan (på en bred skärm) |
 | L          | hela loggen (på en bred skärm)    |
 | Enter      | redo / spela igen                 |
-| V          | viska till tornet (från nivå 2)   |
 
 ### På en telefon eller surfplatta
 
@@ -255,7 +253,7 @@ En iPhone, iPad eller Android-telefon kan vara med. Öppna samma adress i
 Safari eller Chrome. På en pekskärm visas knappar i stället
 för tangenterna, och bara de som gäller just nu: utanför strid pilarna,
 `·` (vänta), Sök och Drick; i strid pilarna (att gå är att fly), Vänta
-(håll garden), Anfall, Sök och Drick; Viska när det går att viska; och i lobbyn och
+(håll garden), Anfall, Sök och Drick; och i lobbyn och
 slutet bara Redo (som Enter, och En vandring till när vandringen är slut).
 Styrningen bakom ? visar på samma sätt bara de tangenter som gäller. På kartan snett ovanifrån går det också att
 trycka på pilarna vid dörrarna (och klicka på dem med musen). På en smal
@@ -525,7 +523,7 @@ förklaringar står de som "(dator)".
   tar de en omväg på högst två steg till ett rum de vet var det ligger.
 - Det finns tre personligheter som turas om: en djärv, en försiktig och
   en plundrare.
-- Ledtrådarna om tornets hemlighet går bara till människor.
+- Ledtrådarna om vad tornet är går bara till människor.
 
 Namn, personligheter och betänketid ligger i `data/ai.json`.
 
@@ -547,8 +545,8 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
 
 - **Fällorna** har var sin bild: gallret, golvet som ger efter, golvet som
   vrider sig, pilarna, dimman, ormgropen, skinnet, klockan, vindpusten
-  och ekot. Klev du förbi en fälla, med amuletten, som Spårfinnaren eller
-  som invigd, får du samma kort nedtonat.
+  och ekot. Klev du förbi en fälla, med amuletten eller som
+  Spårfinnaren, får du samma kort nedtonat.
 - **Varelserna** har var sin bild. Kortet kommer när varelsen dyker upp,
   med samma text som i loggen, och i varje stridsrunda med hur rundan
   gick. Fäller du den är bilden överkorsad. I mörkret syns varelsen inte,
@@ -562,7 +560,7 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
   dricker, ger var sitt kort. Siffrorna står på kortets rader.
 - **Källarvalven** ger ett kort när du faller ner och när du kommer upp,
   och ett **brev** ett kort med brevets text.
-- **Varslen**, **namnets delar** och att du blir **invigd** kommer mellan
+- **Varslen** kommer mellan
   rundorna och visas genast som ett eget kort (meddelandet `kort`). Står
   ett spelkort redan uppe läggs det nya i raden på datorn; annars
   väntar det tills det första har gått undan.
@@ -696,8 +694,8 @@ lönar sig att lära sig varelserna:
 - **gå** är att fly: varelsen kanske slår mot din rygg innan du är ute.
 
 Står du still utan att välja något hålls ingen garden. Besegrar du en
-varelse får du dess guld. Den invigde och den som bär Myntet med hål gör
-varelserna mer lynniga.
+varelse får du dess guld. Den som bär Myntet med hål gör varelserna mer
+lynniga.
 
 Varelserna vandrar också av sig själva. I början av varje runda kan en
 varelse gå genom en öppen dörr till ett grannrum, ibland ut i delar av
@@ -776,7 +774,7 @@ inte med till nästa torn. Krönikan berättar vem som hittade vad.
 | Spegelskärva | i ett nytt rum visar den ett rum bakom en dörr som du inte har sett: fällan, varelsen och vandrarna där (tre gånger) |
 | Kastkniv | dyker en varelse upp i ditt rum tar den en skada innan striden börjar (en gång) |
 | Benluren | när du kommer in i ett rum hör du om en varelse står i ett grannrum, och åt vilket håll; ljud som andra bara hör från grannrummen hör du också två rum bort, med väderstreck |
-| Timglas av ben | när solen går ner väntar porten en runda till på dig, som på de invigda (en gång) |
+| Timglas av ben | när solen går ner väntar porten en runda till på dig (en gång) |
 
 Förbannade föremål ser värdefulla ut och är värda guld när man kommer ut,
 men man märker baksidan först när man bär dem:
@@ -814,8 +812,7 @@ vandringen i delarna verkar vidare, med sina förbannelser
 
 Ibland hittar man ett brev från någon som var i tornet förut. Det läses
 direkt och följer avslöjandets nivå. I marginalen pekar det mot något i
-just det här tornet: ristningen om du inte har läst den, annars närmaste
-varelse och annars kammaren (`brev_tips_*` i `foremal.json`). Breven står under `brev` i
+just det här tornet: närmaste varelse och annars kammaren (`brev_tips_*` i `foremal.json`). Breven står under `brev` i
 `foremal.json`.
 
 Namn, texter, hur ofta de dyker upp och hur länge de håller står i
@@ -853,70 +850,13 @@ gradvis, i fyra nivåer som följer solen:
   var och en kan förstå hela bilden själv.
 - På nivå 4 får varje spelare nya förklaringar till de fällor och varelser
   hen har mött (gallret som rasade ner var tänderna, de roterande rummen tarmarna ...).
-- När spelet är slut säger tornet hemligheten rakt ut, och porten stängs.
+- När spelet är slut säger epilogen rakt ut vad tornet var, och porten
+  stängs.
 
-### Att viska hemligheten
-
-Från nivå 2 kan en människa viska till tornet med V (eller knappen Viska),
-en gång per nivå. Viskningen skrivs i en egen ruta och syns bara för
-servern. Rätt viskning gör vandraren **invigd**. Tornet
-svarar bara "Det vet att du vet", och de andra hör att det blev tyst
-någonstans. Rätt viskning innehåller ormens namn.
-Varje vandring lottar ett namn i tre delar ur
-`namn` i `avslojande.json`, till exempel Karumeth (Ka, ru, meth). Delarna
-finns på tre ställen i tornet, och var och en hittar dem själv. Vilken
-del som finns var lottas varje vandring:
-
-- **Ristningen.** Tecken i väggen i ett rum en bit in i tornet, minst en
-  tredjedel av bredden från varje port. Den hamnar i ett av rummen som
-  byggs när någon ser in i dem eller går dit (`ristning_chans` per rum som
-  passar), så att den alltid går att nå. Den som står i rummet efter
-  rundan läser den. Finns ingen ristning när nivå 3 kommer hamnar den i
-  ett känt rum långt från portarna. Från nivå 3 får den som inte har läst
-  den veta åt vilket håll den finns, och Spårfinnaren redan från nivå 2.
-- **Varelsen.** Den som träffar en varelse ser ett tecken under fjällen.
-- **Kammaren.** Den som tar en näve hör ormen väsa delen i sömnen.
-
-Ingen får veta vad någon annan har hittat. På nivå 4 får den som har
-hittat något veta att det är tornet självt som heter så.
-
-Texten säger inte vilken i ordningen delen är, bara var på en orm den
-sitter: vid huvudet, i buken eller i svansen (`platser`, med några
-olika ord för varje). Huvudet är först, buken i mitten och svansen sist,
-men det får man lista ut själv. Delarna står i loggen och i tecknen,
-i den ordning man hittade dem (`RU · ·`), så att tecknen inte avslöjar
-ordningen; förklaringen till tecknet säger det. Viskningen ska innehålla namnet,
-ihop eller i delar, och mer behövs inte: "Karumeth" räcker, liksom
-"tornet är Karumeth". Att namnet ska viskas är tornets hemlighet, och
-varken Vandrarens bok eller tornet säger det. Svaren under `svar`
-("tornet är ormen") räcker inte när det finns ett namn. Har viskningen
-rätt delar i fel ordning säger tornet det (`viskning_ordning`), men
-försöket är förbrukat, så att ingen kan pröva sig igenom ordningarna. En
-fel viskning gör ormen oroligare: ett vakna-kort till i leken, som när
-vandrare slåss (`viskning_fel`). Saknar
-`avslojande.json` namn räcker svaren ensamma.
-
-Till ormens namn hör också två saker:
-
-- **Byte vid dödande.** Den som dödar en annan vandrare hittar de delar av
-  namnet som offret hade och dödaren saknade, med var på ormen de sitter.
-- **Den förste invigde.** Den som blir invigd först i vandringen får en
-  fjärdedel mer guld till när hen kommer ut (`invigd.forst_guld`), och
-  krönikan säger att ingen hann före. Tornets nåd, som tog bort vakna-kort
-  när alla var invigda, togs bort 2026-11-23: spelet är en tävling.
-
-Den invigde:
-
-- hör dunket och vet åt vilket håll kammaren ligger,
-- känner igen hälften av fällorna och kliver förbi,
-- kan en gång viska i kammaren och lugna ormen, så att hens nästa näve inte väcker den (leken är densamma för de andra),
-- får en fjärdedel mer guld när hen kommer ut,
-- och när solen går ner väntar porten en runda till för de invigda.
-
-Men varelserna anfaller den invigde oftare, och en näve ur kammaren väcker
-ormen lättare. Siffrorna står under `invigd` i `avslojande.json`.
-Krönikan nämner den som förstod, den som var först, bytena och de invigda som kom ut,
-och epilogen säger namnet.
+Tornet hade förut en hemlighet att tävla om: ormens namn i tre delar, som
+man hittade i tornet och viskade med V för att bli invigd. Den togs bort
+2026-12-13 ([docs/utan-hemligheten.md](docs/utan-hemligheten.md)); kvar
+är tornet som vaknar.
 
 ### Varslen
 
@@ -975,7 +915,7 @@ Ett bortglömt torn stänger av sig självt:
 - senast när ingen har gjort något på 12 timmar, även om flikar står öppna,
   och
 - i lobbyn och slutet när ingen människa har gjort ett drag, tryckt Redo,
-  valt klass eller viskat på 30 minuter, även om förbindelser står öppna.
+  valt klass på 30 minuter, även om förbindelser står öppna.
 
 En minut innan får alla som är anslutna en varning. Tiderna ändras med
 `-autostopp`, `-autostopp-max` och `-autostopp-lobby`, och `0` stänger av
@@ -1032,7 +972,7 @@ Varelser, fällor, händelser och ormkort har ett fält `bok`: vad de gör
 eller hur de är, i ord, för Vandrarens bok (`data/monster.json`,
 `data/fallor.json`, `data/handelser.json` och `data/ormen.json`). Tornet
 vägrar starta om någon saknar det. Texten får inte nämna namnen eller
-tornets hemlighet och inga chanser i siffror. Siffror som skada och
+säga rakt ut vad tornet är, och inga chanser i siffror. Siffror som skada och
 rundor är skrivna i texten, så de ska ändras där när de ändras i fälten.
 Föremålen och klasserna visas med sina beskrivningar och behöver inget
 `bok`. Se [docs/vandrarens-bok.md](docs/vandrarens-bok.md).
@@ -1048,8 +988,7 @@ Föremålen och klasserna visas med sina beskrivningar och behöver inget
 - `klasser.json` klasserna: namn, styrka (på klasskortet), svaghet, liv, drycker, siffror och texter, och figurens färg och storlek på kartan snett ovanifrån
 - `foremal.json` föremålen: tecken i väskan, namn, beskrivning, hur ofta, hur länge och texter
 - `avslojande.json` nivågränser, ledtrådar, texter vid nivåbyte, nya
-  förklaringar till fällorna, epilogen, svaren, ormens namn och texterna
-  för delarna, den förste invigdes guld, varslen och hur tornet förändras. Rumsbeskrivningarna för varje
+  förklaringar till fällorna, epilogen, varslen och hur tornet förändras. Rumsbeskrivningarna för varje
   nivå (`"1"` till `"4"`) ligger i `texter.json`.
 - `spelarsidan.json` spelarsidans egna texter: introt, klassvalet, styrningen, panelerna och knapparna, och Vandrarens bok (`bok_*`, med Grundernas avsnitt i ordningen under `bok_grunder`)
 - `en/` översättningarna till engelska (se Språk nedan)
@@ -1104,7 +1043,6 @@ laddar. Sedan byts den mot titeln på tornets språk:
 
 Titeln är `sidans_titel` i `data/spelarsidan.json`.
 
-En viskning till tornet räknas på båda språken.
 
 ### Svårighet
 
@@ -1170,8 +1108,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `items.go` föremålen
 - `bok.go` Vandrarens bok: det vandraren har mött (`learn`) och bokens
   innehåll på `GET /bok`
-- `secret.go` viskningen, den invigde, ormens namn och den förste invigde
-- `namndelar.go` var namnets delar finns: ristningen, varelsen och kammaren
+- `items.go` också timglasets runda när solen har gått ner (`portGrace`)
 - `omens.go` varslen
 - `change.go` tornet som förändras: fällvikterna och portarna som sluter sig
 - `ai.go` datorstyrda vandrare

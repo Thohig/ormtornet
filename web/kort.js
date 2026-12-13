@@ -715,23 +715,6 @@ ${[0, 1, 2, 3].map((i) => { const w = 76 - i * 16, x = 50 - w / 2, y = 18 + i * 
 <circle cx="50" cy="50" r="10" fill="#6a7a4a"/><circle cx="50" cy="50" r="4.5" fill="${BLAECK}"/>
 <circle cx="47" cy="47" r="1.8" fill="#fff"/>`;
 
-  // En del av namnet: tre tecken ristade i sten, och ett som syns.
-  BILDER.namndel = () => `${vagg()}
-<rect x="16" y="30" width="68" height="40" rx="4" fill="${STEN}" opacity="0.5" stroke="${MORK_STEN}" stroke-width="1.4"/>
-<path d="M26 38v24M26 44l8 -6M26 52l8 6" fill="none" stroke="${GULD}" stroke-width="2.6" stroke-linecap="round"/>
-<path d="M46 38l8 24M54 38l-8 24M44 50h12" fill="none" stroke="${MORK_STEN}" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-<path d="M68 38q-6 12 0 24M72 38q6 12 0 24" fill="none" stroke="${MORK_STEN}" stroke-width="2" stroke-linecap="round" opacity="0.6"/>`;
-
-  // Tornet lyssnar: en viskning som går in i en slinga.
-  BILDER.invigd = () => {
-    const pts = serpentSpiral(62, 52, 2.2, 2, 3.4);
-    const d = "M" + pts.map(([x, y]) => f(x) + " " + f(y)).join("L");
-    return `${vagg()}
-<path d="${d}" fill="none" stroke="#5a3a6a" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
-<path d="M14 40q6 -6 12 0q-6 8 -12 0z" fill="${BRUN}"/>
-<path d="M28 38q6 2 10 0M28 44q8 2 12 0M28 50q6 2 10 0" fill="none" stroke="${BRUN}" stroke-width="1.4" stroke-linecap="round"/>`;
-  };
-
   // ---- Tornets stora kort och slutet ----
 
   // Ute: porten med kvällsljuset utanför och någon som går ut.

@@ -75,7 +75,7 @@ func TestDeadGoldTakenOnEntering(t *testing.T) {
 // Skriket: den som står bredvid hör det åt ett håll, de andra i vilken del
 // av tornet, och mynten hörs när den döda bar guld.
 func TestDeathScreamSaysWhere(t *testing.T) {
-	g, cs := nameGame(t, 3)
+	g, cs := gameOf(t, 3)
 	if g.phase != phasePlay {
 		t.Fatalf("fas %s", g.phase)
 	}
@@ -245,4 +245,21 @@ func TestMutualKillLeavesMonsterGold(t *testing.T) {
 	if g.monsterAt(4, 4) != nil {
 		t.Fatal("varelsen står kvar")
 	}
+}
+
+// gameOf startar en vandring med n människor.
+func gameOf(t *testing.T, n int) (*Game, []*Client) {
+	t.Helper()
+	g := testGame(t)
+	g.cfg.MinPlayers = 1
+	var cs []*Client
+	for i := range n {
+		c := testClient()
+		g.Join(c, string(rune('A'+i))+"lva")
+		cs = append(cs, c)
+	}
+	if !g.ForceStart() {
+		t.Fatal("vandringen startade inte")
+	}
+	return g, cs
 }

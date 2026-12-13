@@ -476,7 +476,6 @@ html:has(body.reprissida), body.reprissida { overflow-y: auto; }
 #me div { margin: 0; }
 #me .meter, #me .somn { margin: 0; }
 #me .plan, #me .plan:first-child { margin: 0 0 0 auto; padding: 0; border: 0; }
-#nowBlock #whisper { flex: 1 1 100%; margin: 2px 0 0; }
 
 /* Loggen på kartan (en bred skärm): placeSide i app.js flyttar #side in
    på kartan. Texten står utan ruta, nere till vänster, med en mörk skugga
@@ -1230,17 +1229,6 @@ body.touch #side { overflow-y: auto; }
 /* Föremålen i väskan. */
 .item { color: var(--fg); }
 
-/* Viskningen till tornet. */
-#whisper { margin: 8px 0; }
-#whisperText {
-  width: 100%;
-  background: none;
-  border: none;
-  border-bottom: 1px solid var(--dim);
-  color: var(--hi);
-  font: inherit;
-  outline: none;
-}
 #me .rost { color: #e3b8f0; }
 
 /* Klassvalet: ett spelkort för varje klass. */

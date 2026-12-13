@@ -126,16 +126,6 @@ func (g *Game) chronicleLines() []chronLine {
 	for _, e := range g.chron {
 		lines = append(lines, chronLine{Text: g.data.Text("kronika_rad", "runda", strconv.Itoa(e.round), "text", e.text)})
 	}
-	// De invigda som kom ut lyfts fram, bredvid den som vann på guld.
-	var knew []string
-	for _, p := range g.players {
-		if p != nil && p.initiated && p.Status == statusOut {
-			knew = append(knew, p.Name)
-		}
-	}
-	if len(knew) > 0 {
-		lines = append(lines, chronLine{Text: g.data.Text("kronika_invigda_ute", "namn", strings.Join(knew, ", ")), Class: "rost"})
-	}
 	for _, p := range g.players {
 		if p != nil && p.Status != statusNew {
 			lines = append(lines, chronLine{Text: g.statsLine(p), Class: "dim", Kort: g.cardTags(p)})

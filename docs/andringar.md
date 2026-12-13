@@ -6,6 +6,15 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### Utan tornets hemlighet
+
+- Tävlingen om ormens namn är borta: inga delar av namnet i tornet, ingen
+  viskning med V och inga invigda. Boken, berättelsen, guldboken och
+  annalerna säger inget om det längre.
+- Tornet som vaknar står kvar: avslöjandet som följer solen, varslen,
+  tornet som förändras och epilogen.
+- Timglaset ger fortfarande en runda till när solen har gått ner.
+
 ### En kortare logg
 
 - Lobbyn säger inte längre vem som är redo, att man väntar vid porten,

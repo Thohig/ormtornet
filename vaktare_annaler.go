@@ -33,7 +33,6 @@ type annalEntry struct {
 	Title      string    `json:"titel,omitempty"`
 	Tower      string    `json:"torn,omitempty"`
 	Lang       string    `json:"sprak"`
-	Initiated  bool      `json:"invigd,omitempty"`
 	Difficulty string    `json:"-"`
 	Daily      string    `json:"-"` // datumet, för dagens torn (dagens.go)
 }
@@ -111,7 +110,7 @@ func (a *annals) add(raw []byte) {
 			continue
 		}
 		a.entries = append(a.entries, annalEntry{ID: o.ID, Time: o.Time, Name: p.Name, Class: p.Class, Gold: p.Gold,
-			Title: p.Title, Tower: o.Tower, Lang: o.Lang, Initiated: p.Initiated, Difficulty: o.Difficulty, Daily: o.Daily})
+			Title: p.Title, Tower: o.Tower, Lang: o.Lang, Difficulty: o.Difficulty, Daily: o.Daily})
 	}
 }
 

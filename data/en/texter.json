@@ -422,12 +422,6 @@
     "ber_dod_guld": [
       "{guld} gold was left lying on the floor there."
     ],
-    "ber_invigd": [
-      "{nar}, {namn} whispered something to the tower, and the tower heard."
-    ],
-    "ber_invigd_forst": [
-      "{nar}, {namn} whispered something to the tower, and the tower heard. No one had got there first."
-    ],
     "ber_kammaren": [
       "{nar}, {namn} reached the treasure chamber, first of them all.",
       "{nar}, {namn} stood first of all in the treasure chamber, among the gold and the sleeping serpent."
@@ -454,9 +448,6 @@
     ],
     "ber_guld_kvar": [
       "{nar}, {namn} picked up the gold {dod} had carried, {guld} gold."
-    ],
-    "ber_namndel": [
-      "{nar}, {namn} took the signs from {offer}'s hand."
     ],
     "ber_port": [
       "{nar}, the gate in the {horn} closed."
@@ -723,12 +714,6 @@
     "gb_foremal": [
       "At the gate the items in their bag were worth {guld} gold."
     ],
-    "gb_invigd": [
-      "The serpent's name gave {guld} gold more."
-    ],
-    "gb_invigd_forst": [
-      "The serpent's name gave {guld} gold more, extra for being the first initiate."
-    ],
     "gb_guld_ute": [
       "{namn} picked up that gold and carried it out."
     ],
@@ -782,12 +767,6 @@
     ],
     "gb_rad_foremal": [
       "The items in the bag became gold at the gate."
-    ],
-    "gb_rad_invigd": [
-      "The serpent's name gave more gold at the gate."
-    ],
-    "gb_rad_invigd_forst": [
-      "The serpent's name gave more gold at the gate, extra for the first initiate."
     ],
     "ber_tornet_vann": [
       "The tower won"

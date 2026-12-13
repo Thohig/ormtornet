@@ -566,9 +566,8 @@ function actionWord(a) {
 
 // padModes säger vilka lägen som gäller just nu, för knapparna och
 // styrningen bakom ?: fri utanför strid, strid när en varelse eller en
-// vandrare man kan slåss mot står i rummet, redo i lobbyn och slutet, viska
-// när det går att viska och annat när man inte kan göra något drag (död,
-// ute eller i källaren).
+// vandrare man kan slåss mot står i rummet, redo i lobbyn och slutet, och
+// annat när man inte kan göra något drag (död, ute eller i källaren).
 function padModes(me) {
   const modes = new Set();
   if (!state || !me) return modes;
@@ -584,7 +583,6 @@ function padModes(me) {
   const monster = (state.monsters || []).some((m) => m.x === me.x && m.y === me.y);
   const foes = state.pvp === "ja" ? foesHere() : [];
   modes.add(monster || foes.length ? "strid" : "fri");
-  if (state.kanViska) modes.add("viska");
   if (state.dra) modes.add("dra");
   return modes;
 }
@@ -1275,11 +1273,6 @@ function renderHud(me) {
   if (state.kompass) icon("✧", "", state.kompass, "");
   if (state.pendel) icon("♁", "", state.pendel, "");
   if (state.oga) icon("◉", "", state.oga, "");
-  if (state.hjartslag) icon("♡", "", state.hjartslag, "");
-  if (state.invigd) icon("❝", "", t("tecken_invigd"), "rost");
-  if (state.kanViska) icon("V", "", t("tecken_viska", { tryck: pressWord("knapp_viska", "V") }), "rost");
-  // Delarna av ormens namn som vandraren har fått, med prickar för resten.
-  if (state.namndelar) icon("⁂", state.namndelar.map((p) => p || "·").join(" "), t("tecken_namndelar"), "rost");
   renderPad(me);
 
   // Väskan: en plats för varje föremål man kan bära, med föremålets tecken
@@ -1353,7 +1346,7 @@ function renderNow(me) {
     box.appendChild(d);
   };
   if (!me) {
-    $("nowBlock").hidden = $("whisper").hidden;
+    $("nowBlock").hidden = true;
     return;
   }
   if (me.status === "dod" && state.phase === "spel") line(t("nu_dod"), "cond");
@@ -1433,7 +1426,7 @@ function renderNow(me) {
     line(me.treasure > 0 ? t("nu_ute", { guld: me.treasure }) : t("nu_ute_tom"), "plan");
   }
   // Panelen Nu syns bara när den har något att säga.
-  $("nowBlock").hidden = box.childElementCount === 0 && $("whisper").hidden;
+  $("nowBlock").hidden = box.childElementCount === 0;
 }
 
 // Spelkortet (docs/spelkort.md): rundans viktigaste kort vänds upp till
@@ -1451,7 +1444,7 @@ function renderNow(me) {
 // Ett kort som kommer medan ett annat står uppe väntar i kön: ett
 // spelkort på de stora korten, och ett stort kort på ett annat stort. Ett
 // stort kort väntar inte på spelkortet. Ett ensamt kort mellan rundorna
-// (ett varsel, viskningen) läggs i raden om spelkortet står uppe.
+// (ett varsel) läggs i raden om spelkortet står uppe.
 const CARD_MS = 8000;
 const CARD_MORE_MS = 4000; // för varje kort till i raden
 const ROW = 2;
@@ -2668,32 +2661,7 @@ const KEYS = {
 };
 document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.target && e.target.id === "whisperText") return; // viskningen skrivs i sin egen ruta
   if (pressKey(e.key)) e.preventDefault();
-});
-
-// Viskningen: en egen ruta under panelen, så att bokstäverna inte blir drag.
-function openWhisper() {
-  const f = $("whisper");
-  f.hidden = false;
-  $("whisperText").value = "";
-  $("whisperText").focus();
-}
-function closeWhisper() {
-  $("whisper").hidden = true;
-  $("whisperText").blur();
-}
-$("whisper").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const text = $("whisperText").value.trim();
-  if (text) send({ t: "viska", name: text });
-  closeWhisper();
-});
-$("whisperText").addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    e.preventDefault();
-    closeWhisper();
-  }
 });
 
 // pressKey gör det en tangent gör. Pekknapparna använder samma väg och
@@ -2740,10 +2708,6 @@ function pressKey(key) {
       return true;
     }
     return false;
-  }
-  if ((key === "v" || key === "V") && state && state.kanViska) {
-    openWhisper();
-    return true;
   }
   if ((key === "t" || key === "T") && state && state.dra && state.phase === "spel") {
     send({ t: "act", a: "dra" });

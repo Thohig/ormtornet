@@ -26,7 +26,7 @@
 //
 // Kräver Node 22 eller senare (inbyggd WebSocket). Den spelar enkelt: slåss
 // mot varelser, går mot kammaren, tar skatt högst två gånger, söker ibland,
-// använder föremål och viskar, och går ut mot närmaste kända port.
+// använder föremål och går ut mot närmaste kända port.
 import fs from "node:fs";
 import { kontrollera, texterI } from "./textkontroll.mjs";
 
@@ -59,7 +59,7 @@ const ws = new WebSocket(dit.url, {
   },
 });
 let st = null, lastRound = -1, readySent = "", classSent = false, played = 0;
-let takes = 0, whispered = false, lastPhase = "";
+let takes = 0, lastPhase = "";
 let sprak = "sv";
 const sett = new Set();
 
@@ -109,11 +109,6 @@ function choose() {
   const r = room(m.x, m.y);
   const foe = (st.monsters || []).find((x) => x.x === m.x && x.y === m.y);
   if (foe && !st.cellar) return { a: ["anfall", "anfall", "anfall", "vanta"][Math.floor(Math.random() * 4)] };
-  if (st.kanViska && !whispered && Math.random() < 0.3) {
-    whispered = true;
-    const parts = st.namndelar || [];
-    send({ t: "viska", name: parts.join("") || "orm" });
-  }
   if (st.hp <= 2 && st.potions > 0) return { a: "drick" };
   const others = st.players.filter((p) => p.id !== st.you && p.status === "inne" && !p.hidden && p.x === m.x && p.y === m.y);
   if (others.length && st.pvp === "ja" && Math.random() < 0.3) return { a: "anfall", m: -others[0].id };
@@ -163,7 +158,7 @@ ws.onmessage = (ev) => {
   const humans = (st.players || []).filter((p) => p.online && !p.bot).length;
   if (st.phase === "lobby" && readySent !== "lobby" + played && humans >= Number(process.env.ORMTORNET_ANTAL || 1)) {
     readySent = "lobby" + played;
-    takes = 0; whispered = false; classSent = false; lastRound = -1;
+    takes = 0; classSent = false; lastRound = -1;
     setTimeout(() => send({ t: "ready" }), 300);
   }
   if (st.phase === "klassval" && !classSent && st.erbjudande) {

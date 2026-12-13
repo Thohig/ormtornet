@@ -663,13 +663,9 @@ func (g *Game) readLetter(p *Player) {
 	}
 }
 
-// letterTip är det brevet pekar mot i just det här tornet: ristningen, om
-// den finns och vandraren inte har läst den, annars närmaste varelse, och
-// annars kammaren.
+// letterTip är det brevet pekar mot i just det här tornet: närmaste
+// varelse, och annars kammaren.
 func (g *Game) letterTip(p *Player) string {
-	if g.carving.set && g.usesName() && !p.parts[g.partAt[srcCarving]] && (p.X != g.carving.x || p.Y != g.carving.y) {
-		return g.data.Text("brev_tips_ristning", "horn", g.hornToward(p.X, p.Y, g.carving.x, g.carving.y))
-	}
 	var near *Monster
 	best := 0
 	for _, m := range g.monsters {
@@ -845,4 +841,36 @@ func (g *Game) knifeScent(p *Player) int {
 // glowing: glödmasken som har vänt lyser genom väskan.
 func (g *Game) glowing(p *Player) bool {
 	return p.turnedItem("glodmask")
+}
+
+// portGrace: när solen går ner håller porten sig öppen en runda till för
+// den som bär timglaset. De andra är förlorade. Sant om vandringen ska
+// fortsätta en runda.
+func (g *Game) portGrace() bool {
+	if g.graceUsed || !g.anyGracedInside() {
+		return false
+	}
+	g.graceUsed = true
+	for _, p := range g.players {
+		if p == nil || p.Status != statusIn {
+			continue
+		}
+		if g.useItem(p, "timglas") {
+			continue // timglaset säger själv att solen står kvar för en
+		}
+		p.Status = statusLost
+		g.chronicle("kronika_forlorad", "namn", p.Name)
+		g.logTo(p, g.data.Text("forlorad_du"), "varn")
+	}
+	return true
+}
+
+// anyGracedInside är sant när någon som är kvar inne bär timglaset.
+func (g *Game) anyGracedInside() bool {
+	for _, p := range g.players {
+		if p != nil && p.Status == statusIn && p.has("timglas") != nil {
+			return true
+		}
+	}
+	return false
 }

@@ -335,15 +335,10 @@ type Player struct {
 	items   []*Item // föremål i väskan
 
 	lastDone     time.Time // senast människan gjorde något eller kom in (rosterna.go)
-	initiated    bool      // vandraren har viskat tornets hemlighet
-	guessLevel   int       // nivån då vandraren senast viskade
-	parts        [3]bool   // delarna av ormens namn som vandraren har fått
-	partsFound   []int     // delarna i den ordning vandraren hittade dem
-	calmed       bool      // den invigde har lugnat ormen under vandringen
 	priestCalm   bool      // ormens präst har lugnat ormen en gång under vandringen
+	safeDraw     bool      // nästa näve väcker inte ormen (klockslaget i tornhandelser.go)
 	tookVisit    bool      // har tagit en näve sedan hen kom in i kammaren
 	breathAt     [2]int    // rummet där vandraren senast hörde andetagen genom väggen, x+1 och y+1
-	safeDraw     bool      // den invigdes nästa näve väcker inte ormen
 	X, Y         int
 	client       *Client
 	Ready        bool
@@ -481,7 +476,7 @@ type Game struct {
 	replayID     string     // id för den senaste vandringens repris i molnet (utfall.go)
 	books        []goldBook // allas guldbok, när vandringen är slut (guldbok.go)
 
-	graceUsed bool // porten har redan väntat på de invigda
+	graceUsed bool // porten har redan väntat på den som bär timglaset
 	sunFaster bool // solen sjunker fortare, eftersom många är ute eller döda (sunStep)
 	// chamberX och chamberY är kammarens rum; chamberMoved att ormen har
 	// flyttat den, så att rummet har de dörrar det redan hade.
@@ -507,14 +502,10 @@ type Game struct {
 	replayFrames [][]replayStep
 	replayDone   *replayView
 
-	serpentName    []string // ormens namn i tre delar, med invigningen "ormens namn"
-	partAt         [3]int   // vilken del av namnet som finns i ristningen, hos varelsen och i kammaren
-	carving        carving  // rummet med ristningen
-	firstInitiated int      // id för den som blev invigd först i vandringen, 0 om ingen
-	clueDeals      int      // ledtrådar som har delats ut, för att varannan ska bli ett varsel
-	omens          []omenNote
-	portClock      int // rundor sedan nivå 4 eller sedan en port stängdes
-	portNext       int // porten som ska stängas, eller -1
+	clueDeals int // ledtrådar som har delats ut, för att varannan ska bli ett varsel
+	omens     []omenNote
+	portClock int // rundor sedan nivå 4 eller sedan en port stängdes
+	portNext  int // porten som ska stängas, eller -1
 }
 
 func NewGame(d *Data, cfg Config) *Game {
@@ -617,7 +608,6 @@ func (g *Game) build(x, y int, spawn bool) *Room {
 		undecided = append(undecided[:i], undecided[i+1:]...)
 	}
 	g.keepWayOut(x, y)
-	g.placeCarving(x, y)
 	// Händelse: en varelse, en fälla eller ingenting. Har ett varsel redan
 	// sagt vad som väntar blir det så.
 	if r.omen != "" {
@@ -896,10 +886,6 @@ type stateMsg struct {
 	Compass     string        `json:"kompass,omitempty"`
 	Pendulum    string        `json:"pendel,omitempty"`
 	Eye         string        `json:"oga,omitempty"`
-	Heart       string        `json:"hjartslag,omitempty"`
-	Initiated   bool          `json:"invigd,omitempty"`
-	CanWhisper  bool          `json:"kanViska,omitempty"`
-	NameParts   []string      `json:"namndelar,omitempty"` // delarna av ormens namn, tomma där vandraren inte vet
 	Blick       int           `json:"blick,omitempty"`     // rundor kvar med ormens blick (vandrarhandelser.go)
 	Skottpeng   int           `json:"skottpeng,omitempty"` // rundor kvar med ett pris på en själv
 	Dra         string        `json:"dra,omitempty"`       // den man kan dra tillbaka in i tornet
@@ -1046,10 +1032,6 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		st.Compass = g.compass(me)
 		st.Pendulum = g.pendulum(me)
 		st.Eye = g.eye(me)
-		st.Heart = g.heartbeat(me)
-		st.Initiated = me.initiated
-		st.CanWhisper = g.canWhisper(me)
-		st.NameParts = g.namePartsFor(me)
 		g.eventState(me, &st)
 	}
 	if at := g.startAt(); !at.IsZero() {
@@ -1235,9 +1217,7 @@ func (g *Game) placeAtCorner(p *Player) {
 	p.Potions, p.Stuck, p.Cellar, p.Poison, p.Dark = 0, 0, 0, 0, 0
 	p.known = newGrid[bool](g.size)
 	p.items = nil
-	p.initiated, p.guessLevel, p.calmed, p.safeDraw = false, 0, false, false
-	p.priestCalm, p.tookVisit = false, false
-	p.parts, p.partsFound = [3]bool{}, nil
+	p.priestCalm, p.tookVisit, p.safeDraw = false, false, false
 	p.banked, p.pulled, p.pullOffer, p.pullTarget = 0, false, 0, 0
 	p.forgetRoom()
 	g.revealPorts()
@@ -1613,7 +1593,6 @@ func (g *Game) startGame() {
 	g.eventCount = map[string]int{}
 	g.shutDoors = nil
 	g.gazeOn, g.gazeRounds, g.gazeFrom, g.bountyOn, g.bountyRounds, g.glowUntil = 0, 0, 0, 0, 0, 0
-	g.firstInitiated = 0
 	g.clueDeals, g.omens = 0, nil
 	g.portClock, g.portNext = 0, -1
 	g.buildDeck()
@@ -1621,7 +1600,6 @@ func (g *Game) startGame() {
 	g.graceUsed = false
 	g.sunFaster = false
 	g.usedClues = map[string]bool{}
-	g.pickSerpentName()
 	g.resetChronicle()
 	g.slain = map[int]int{}
 	for _, p := range g.players {
@@ -1869,7 +1847,6 @@ func (g *Game) resolve() {
 	for _, p := range g.players {
 		if p != nil {
 			g.meetIfNew(p)
-			g.readCarving(p)
 		}
 	}
 	g.breathThroughWall()
@@ -2109,21 +2086,6 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 			g.goldNote(p, "foremal", gold)
 			g.logTo(p, g.data.Text("foremal_guld", "antal", strconv.Itoa(gold)), "syn")
 		}
-		if p.initiated && p.Treasure > 0 {
-			share := g.data.Avslojande.Invigd.Guld
-			if p.ID == g.firstInitiated {
-				share += g.data.Avslojande.Invigd.ForstGuld
-			}
-			if bonus := int(float64(p.Treasure) * share); bonus > 0 {
-				p.Treasure += bonus
-				if p.ID == g.firstInitiated {
-					g.goldNote(p, "invigd_forst", bonus)
-				} else {
-					g.goldNote(p, "invigd", bonus)
-				}
-				g.logTo(p, g.data.Text("invigd_guld", "antal", strconv.Itoa(bonus)), "rost")
-			}
-		}
 		if p.banked > 0 {
 			p.Treasure += p.banked // det som redan var säkert ute (Tornet drar tillbaka)
 			g.goldNote(p, "ute_igen", p.banked)
@@ -2186,12 +2148,6 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 				g.learn(p, "falla", t.ID)
 				text := g.data.Text("klass_sparfinnare_falla", "falla", t.Kort)
 				g.logTo(p, text, "info")
-				g.trapCard(p, t, text, true)
-			case t != nil && p.initiated && g.rng.Float64() < g.data.Avslojande.Invigd.Falla:
-				// Den invigde känner igen fällan för vad den är.
-				target.Mark = t.Tecken
-				text := g.data.Text("invigd_falla", "falla", t.Kort)
-				g.logTo(p, text, "rost")
 				g.trapCard(p, t, text, true)
 			default:
 				g.trigger(p, g.data.trap(ev), depth)
@@ -2259,7 +2215,7 @@ func (g *Game) serve(conn msgConn) {
 		g.mu.Lock()
 		g.seen() // en spelare gör något, eller säger att sidan syns (puls)
 		switch m.T {
-		case "act", "ready", "klass", "viska":
+		case "act", "ready", "klass":
 			// En puls eller en ny förbindelse räknas inte (activity.go,
 			// rosterna.go).
 			g.lastDone = time.Now()
@@ -2285,9 +2241,6 @@ func (g *Game) serve(conn msgConn) {
 			g.Ready(c)
 		case "klass":
 			g.ChooseClass(c, m.Name)
-		case "viska":
-			g.Whisper(c, m.Name)
-			g.broadcastState() // invigd, nåden och om det går att viska igen syns direkt
 		}
 		g.mu.Unlock()
 	}

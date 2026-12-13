@@ -18,16 +18,15 @@ const maxOutcomes = 20
 
 // outcomePerson är en vandrare i utfallet.
 type outcomePerson struct {
-	Name      string `json:"namn"`
-	Slot      int    `json:"slot"`
-	Class     string `json:"klass,omitempty"`
-	Gold      int    `json:"guld"`
-	Status    string `json:"status"`
-	Title     string `json:"titel,omitempty"`
-	Place     int    `json:"plats"`
-	Human     bool   `json:"manniska"`
-	AI        bool   `json:"ai,omitempty"` // AI:n spelade en del av vandringen
-	Initiated bool   `json:"invigd,omitempty"`
+	Name   string `json:"namn"`
+	Slot   int    `json:"slot"`
+	Class  string `json:"klass,omitempty"`
+	Gold   int    `json:"guld"`
+	Status string `json:"status"`
+	Title  string `json:"titel,omitempty"`
+	Place  int    `json:"plats"`
+	Human  bool   `json:"manniska"`
+	AI     bool   `json:"ai,omitempty"` // AI:n spelade en del av vandringen
 }
 
 // outcome är en vandring som har tagit slut, med reprisen. ID är reprisens
@@ -84,7 +83,6 @@ func (g *Game) noteOutcome(res []resultView) {
 		if p := g.playerByName(r.Name); p != nil {
 			op.Class = g.classID(p)
 			op.Human = p.bot == nil
-			op.Initiated = p.initiated
 		}
 		o.People = append(o.People, op)
 	}

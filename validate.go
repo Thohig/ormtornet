@@ -271,39 +271,6 @@ func (d *Data) validate() []string {
 		}
 	}
 	a := &d.Avslojande
-	if len(a.Namn) == 0 {
-		bad("avslojande.json", "namn: inga namn")
-	}
-	for i, n := range a.Namn {
-		if len(n) != 3 {
-			bad("avslojande.json", "namn %d: ska ha tre delar, har %d", i+1, len(n))
-		}
-		for _, part := range n {
-			if part == "" || strings.Trim(strings.ToLower(part), "abcdefghijklmnopqrstuvwxyz") != "" {
-				bad("avslojande.json", "namn %d: delen %q ska ha bara bokstäver a–z", i+1, part)
-			}
-		}
-	}
-	if len(a.Platser) != 3 {
-		bad("avslojande.json", "platser: ska ha tre listor")
-	}
-	for i, l := range a.Platser {
-		if len(l) == 0 {
-			bad("avslojande.json", "platser %d: inga texter", i+1)
-		}
-	}
-	for _, src := range partSources {
-		if len(a.Delar[src]) == 0 {
-			bad("avslojande.json", "delar: %s saknar texter", src)
-		}
-		for _, s := range a.Delar[src] {
-			if !strings.Contains(s, "{del}") || !strings.Contains(s, "{plats}") {
-				bad("avslojande.json", "delar %s: %q saknar {del} eller {plats}", src, s)
-			}
-		}
-	}
-	chance("avslojande.json", "ristning_chans", a.RistningChans)
-	chance("avslojande.json", "invigd.forst_guld", a.Invigd.ForstGuld)
 	for _, t := range d.Fallor {
 		if len(a.Varsel.Fallor[t.ID]) == 0 {
 			bad("avslojande.json", "varsel: fällan %q saknar text", t.ID)
@@ -329,9 +296,6 @@ func (d *Data) validate() []string {
 	}
 	if len(a.Varsel.Tomt) == 0 || len(a.Varsel.Avstand) != 2 {
 		bad("avslojande.json", "varsel: tomt ska ha texter och avstand två ord")
-	}
-	if len(a.EpilogNamn) == 0 {
-		bad("avslojande.json", "epilog_namn: inga texter")
 	}
 	levels := unique("svarighet.json", "förvalet", ids)
 	if d.Svarighet.Standard != "" && !levels[d.Svarighet.Standard] {

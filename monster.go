@@ -212,7 +212,7 @@ func (g *Game) removeMonster(m *Monster) {
 }
 
 // lynne är chansen i procent att varelsen anfaller p en runda då p inte
-// anfaller. Den invigde och den som bär Myntet med hål gör den mer lynnig,
+// anfaller. Den som bär Myntet med hål gör den mer lynnig,
 // och fjällmanteln lugnar den.
 func (g *Game) lynne(m *Monster, p *Player) int {
 	t := g.data.monsterType(m.Type)
@@ -220,9 +220,6 @@ func (g *Game) lynne(m *Monster, p *Player) int {
 		return 50
 	}
 	l := t.Lynne
-	if p.initiated {
-		l += g.data.Avslojande.Invigd.ExtraLynne
-	}
 	if p.has("mynt_hal") != nil {
 		g.curse(p, "mynt_hal")
 		l += 25
@@ -360,7 +357,6 @@ func (g *Game) duel(p *Player, m *Monster) {
 		g.damage(p, t.Skada, false)
 	}
 	if playerHits {
-		g.learnPart(p, srcCreature) // under fjällen där vapnet träffade
 		m.hit = true
 		m.HP -= g.data.Monster.Spelarskada
 		if m.HP <= 0 {

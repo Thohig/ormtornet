@@ -16,9 +16,10 @@ utveckla (`dev.go`). README beskriver spelet, flaggorna och filerna.
   och ska kunna ändras utan att röra koden.
 - Undvik långa rader med upprepade tecken i kod och utdata. Bygg ramar och
   mätare med fast bredd i kod.
-- Tornets hemlighet får aldrig sägas rakt ut i spelet förrän i slutet.
-  Sedan 2026-11-25 är det viktigaste i den att ormens namn ska viskas;
-  att namnet finns och var delarna hittas får sägas.
+- Att tornet är ormen får aldrig sägas rakt ut i spelet förrän i slutet;
+  avslöjandet låter spelarna förstå det själva. Tävlingen om ormens namn,
+  viskningen och de invigda togs bort 2026-12-13
+  (docs/utan-hemligheten.md).
 
 ## Ord
 
@@ -159,7 +160,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   märket **Mött** (`learn` i `bok.go`, sparat i webbläsaren). På Pages
   har den också fliken **Annalerna**, Tornets annaler från tornväktaren
   (`vaktare_annaler.go`, docs/niva4.md). Den får
-  aldrig visa namnen eller säga att ormens namn ska viskas
+  aldrig visa namnen eller säga rakt ut vad tornet är
   ([docs/vandrarens-bok.md](docs/vandrarens-bok.md)).
 - **väskan**: föremålen under tecknen, med en plats för varje föremål man
   kan bära (`tecken` i `data/foremal.json`).
@@ -179,22 +180,14 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   docs/kombinationer.md). Några har **två sidor** och **vänder** efter en
   nivå eller några rundor (`vander_niva` och `vander_rundor`,
   docs/tva-sidor.md).
-- **viska** och **invigd**: den som vet tornets hemlighet kan viska den
-  med V och blir då invigd (`secret.go`, `svar` och `invigd` i
-  `data/avslojande.json`).
-- **invigningen**: det som gör någon invigd, **ormens namn**. Varje
-  vandring har ett namn i tre **delar** som var och en hittar själv: i
-  **ristningen** i ett rum, hos en varelse och i kammaren
-  (`namndelar.go`). Det räcker att viska namnet (sedan 2026-11-25).
-  Texten säger var på ormen delen sitter (huvudet,
-  buken, svansen), inte vilken i ordningen den är; till
-  det hör **byte vid dödande** och **den förste invigde**, som får mer guld
-  (`secret.go`). Tornets nåd togs bort 2026-11-23.
+- **viska**, **invigd** och **ormens namn**: tävlingen om ormens namn i
+  tre delar, som viskades med V, togs bort 2026-12-13
+  (docs/utan-hemligheten.md). Orden finns bara i historiken.
 - **varsel**: en ledtråd om ett rum som ingen har varit i, där innehållet
   bestäms när varslet ges (`omens.go`, `varsel` i `avslojande.json`).
 - **tornet förändras**: att fällorna ändras från nivå 3 och portarna
   sluter sig på nivå 4 (`change.go`, `forandring` i `avslojande.json`).
-- **avslöjandet**: att tornet visar sin hemlighet i fyra nivåer som följer
+- **avslöjandet**: att tornet visar vad det är i fyra nivåer som följer
   solen (`reveal.go`, `data/avslojande.json`). Det är alltid på; det går
   inte att stänga av sedan 2026-11-23.
 
@@ -263,14 +256,14 @@ Skriv dit när ett steg är klart.
 - [docs/fler-spelare.md](docs/fler-spelare.md): klasser, tornets storlek
   och upp till 8 spelare. Allt är byggt.
 - [docs/foremal-och-hemligheten.md](docs/foremal-och-hemligheten.md):
-  föremålen och viskningen till tornet. Allt är byggt; avsnittet Inte
-  byggt säger vad som återstår.
+  föremålen och viskningen till tornet. Viskningen togs bort 2026-12-13.
 - [docs/engelska.md](docs/engelska.md): engelska som språk. Allt är
   byggt. Nya texter ska in på båda språken (`data/` och
   `data/en/`); ett test kräver att allt är översatt.
 - [docs/avslojandet.md](docs/avslojandet.md): invigningen med ormens namn,
-  byte vid dödande, tornets nåd (borttagen 2026-11-23), varslen och tornet som förändras. Allt är
-  byggt.
+  byte vid dödande, tornets nåd (borttagen 2026-11-23), varslen och tornet
+  som förändras. Invigningen och namnet togs bort 2026-12-13; varslen och
+  tornet som förändras finns kvar.
 - [docs/synlighet.md](docs/synlighet.md): att vandrarna bara ser varandra
   när de möts, och bara sin egen karta. Allt är byggt, och egen karta är
   sedan 2026-11-21 det enda läget.
@@ -369,9 +362,8 @@ Skriv dit när ett steg är klart.
   höjden, en tunnare logg, tecknen på en rad och tryck på dörrarna i
   stället för pilknapparna, och nivån Rummet närmast. Allt är byggt.
 - [docs/namnet-som-tavling.md](docs/namnet-som-tavling.md): ormens namn
-  som en tävling, där var och en hittar namnet själv i tornet, och
-  avslöjandet som alltid är på. Allt är byggt; avsnittet Att prova säger
-  vad som behöver provas i spel.
+  som en tävling. Togs bort 2026-12-13 (utan-hemligheten.md); avslöjandet
+  som alltid är på finns kvar.
 - [docs/bara-anfall.md](docs/bara-anfall.md): striden med anfall som
   enda val, Kraft, Försvar och varelsernas lynne, föremålen som gör en
   starkare och balansen efter simuleringen. Allt är byggt.
@@ -424,3 +416,6 @@ Skriv dit när ett steg är klart.
 - [docs/kortare-logg.md](docs/kortare-logg.md): en kortare logg, utan det
   som prickarna, tecknen, solmätaren och slutskärmen redan visar, och en
   ny logg för varje vandring. Allt är byggt.
+- [docs/utan-hemligheten.md](docs/utan-hemligheten.md): tornet utan
+  tävlingen om ormens namn, viskningen och de invigda, och sex klasser i
+  stället för elva. Se Stegen för vad som är byggt.

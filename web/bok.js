@@ -279,7 +279,7 @@ window.Bok = (() => {
         const nar = annalVy === "dagens" ? "" : datum(r.tid);
         // En gammal vandring på en annan svårighet än tornens, som alla har
         // samma sedan 2026-12-13, är märkt med svårigheten.
-        const om = [r.klass_namn, r.titel, r.invigd ? t("bok_annaler_invigd") : "", r.torn, r.svarighet_namn, nar]
+        const om = [r.klass_namn, r.titel, r.torn, r.svarighet_namn, nar]
           .filter(Boolean)
           .join(" · ");
         const rad = el("span", "om", om);

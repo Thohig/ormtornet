@@ -1,71 +1,6 @@
 {
   "_om": "Engelsk översättning av avslojande.json. Bara texter; siffrorna står i den svenska filen.",
   "avslojande": {
-    "_om_svar": "Används bara när namn saknas. Viskningar på engelska som visar att vandraren vet hemligheten. Fler varianter än på svenska, eftersom engelskan har fler sätt att säga det. Undvik för korta svar som \"in the serpent\", som också stämmer med \"in the serpent's lair\". En apostrof blir ett mellanrum, så skriv både serpent's och serpents. Sist står de svenska svaren, så att en viskning på svenska också räknas.",
-    "svar": [
-      "the tower is the serpent",
-      "the serpent is the tower",
-      "the tower is a serpent",
-      "the tower is the snake",
-      "the snake is the tower",
-      "the tower is a snake",
-      "the tower is the serpent's body",
-      "the tower is the serpents body",
-      "the tower is the body of the serpent",
-      "the tower is the snake's body",
-      "the tower is the snakes body",
-      "we are inside the serpent",
-      "we are in the serpent",
-      "we are inside the snake",
-      "we are in the snake",
-      "inside the serpent",
-      "inside the snake",
-      "inside a serpent",
-      "inside a snake",
-      "within the serpent",
-      "within the snake",
-      "in the serpent's belly",
-      "in the serpents belly",
-      "in the snake's belly",
-      "in the snakes belly",
-      "in the belly of the serpent",
-      "in the belly of the snake",
-      "in the serpent's stomach",
-      "in the serpents stomach",
-      "in the stomach of the serpent",
-      "in the snake's stomach",
-      "in the snakes stomach",
-      "in the stomach of the snake",
-      "tornet är ormen",
-      "ormen är tornet",
-      "tornet är en orm",
-      "tornet är ormens kropp",
-      "vi är inne i ormen",
-      "vi är i ormen",
-      "inne i ormen",
-      "inuti ormen",
-      "i ormens mage",
-      "i ormens buk"
-    ],
-
-    "platser": [["at the head", "where the head is", "nearest the jaws"], ["in the belly", "in the middle of the body", "where the heart beats"], ["in the tail", "where the tail ends", "at the very tip of the tail"]],
-    "delar": {
-      "ristning": [
-        "Someone has carved a serpent into the wall, almost worn away, and a sign {plats}: {del}.",
-        "Deep in the mortar, as if cut with fingernails, a serpent coils. Only one sign can be read, {plats}: {del}.",
-        "A notch in the stone becomes a serpent as you follow it with your finger. Someone has cut a sign {plats}: {del}."
-      ],
-      "varelse": [
-        "Where you struck, a few scales come loose, and beneath them a mark is burned into the skin: a serpent, with the sign {del} {plats}.",
-        "Under what you knocked away is a brand like a coiled serpent. A sign stands {plats}: {del}.",
-        "The creature bears a mark where its skin was torn, a serpent in thin lines. The sign {del} sits {plats}."
-      ],
-      "kammare": [
-        "Beneath the gold something hisses in its sleep. A word in three breaths, and you hear one of them clearly: {del}. It belongs {plats}.",
-        "As you pull your hand from the pile, the dark beneath you mutters a name. One part you hear clearly, {del}, and you know it belongs {plats}.",
-        "The breaths beneath the gold form a word. You catch a part of it, {del}, and feel that it belongs {plats}."
-      ]
-    },
     "varsel": {
       "fallor": {
         "fallgaller": [
@@ -125,7 +60,6 @@
         "three rooms away"
       ]
     },
-    "epilog_namn": ["Its name was {namn}."],
 
     "nivabyte": {
       "2": [
@@ -222,91 +156,12 @@
     ],
     "epilog_dod": [
       "It has already begun to digest you."
-    ],
-    "epilog_invigd": [
-      "You knew. You whispered it to the walls, and the serpent heard you. It let you go all the same, this time."
     ]
   },
 
   "texter": {
     "kort_varsel": [
       "Something waits"
-    ],
-    "kort_namndel": [
-      "Three signs"
-    ],
-    "kort_invigd": [
-      "The tower listens"
-    ],
-    "invigd": [
-      "The tower falls silent. The thudding in the walls stops for a moment, as if something is listening. It knows that you know."
-    ],
-    "invigd_andra": [
-      "Somewhere in the tower, all goes silent for a moment."
-    ],
-    "invigd_forst": [
-      "No one has whispered before you. The tower remembers who came first, and the gate will be generous to you."
-    ],
-    "viskning_fel": [
-      "You whisper to the wall. Nothing answers, but deep below you something turns in its sleep, restless."
-    ],
-    "viskning_ordning": [
-      "The walls flinch at the signs, but they are in the wrong order. The tower falls silent and will not listen for a while."
-    ],
-    "viskning_tidigt": [
-      "The tower is still silent. There is nothing to whisper to yet."
-    ],
-    "viskning_vanta": [
-      "You have already whispered. Wait until the tower changes again."
-    ],
-    "viskning_redan": [
-      "The tower has already heard you."
-    ],
-    "hjartslag": [
-      "The thudding comes from the {horn}."
-    ],
-    "hjartslag_har": [
-      "The thudding comes from straight below."
-    ],
-    "porten_vantar": [
-      "The sun has gone down, but the gate is waiting. It is waiting for you. You have one more round."
-    ],
-    "invigd_falla": [
-      "You know this one: {falla}. You know what the walls want, and you step past."
-    ],
-    "invigd_lugnar": [
-      "You lay your hand against the wall and whisper. The breathing slows, but only for you: the next handful you take will not wake the serpent."
-    ],
-    "invigd_lugnat": [
-      "You have already calmed the serpent once. It will not listen a second time."
-    ],
-    "invigd_guld": [
-      "The gate lets you out, and there is more in your bag than you remember. {antal} more gold."
-    ],
-    "kronika_invigd": [
-      "{namn} whispered something to the tower, and the tower heard."
-    ],
-    "kronika_invigd_forst": [
-      "{namn} whispered something to the tower, and the tower heard. No one had been quicker."
-    ],
-    "namndel_byte": [
-      "In {offer}'s hand lies a stone with carved signs: {delar}."
-    ],
-    "namndel_plats": [
-      "({plats})"
-    ],
-    "ristning_riktning": [
-      "Somewhere to the {horn}, someone has carved signs into a wall. You do not know how you know.",
-      "Your fingertips itch, as after touching carved stone. The signs are to the {horn}."
-    ],
-    "namn_tornet": [
-      "The signs you have found belong to one and the same name. It is the tower itself that bears it."
-    ],
-    "kronika_namndel": [
-      "{namn} took the signs from {offer}'s hand."
-    ],
-    "kronika_invigda_ute": [
-      "Those who knew and got out: {namn}."
     ],
     "port_darrar": [
       "The gate to the {horn} trembles. It is closing."

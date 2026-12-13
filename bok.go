@@ -7,8 +7,8 @@ import (
 // Vandrarens bok (docs/vandrarens-bok.md): det spelarsidan behöver för
 // bokens flikar, på tornets språk. Grundernas texter står bland sidans egna
 // texter (bok_* i data/spelarsidan.json); här står det som kommer ur
-// innehållet i data/. Inga namn på rum, fällor eller varelser och inget om
-// tornets hemlighet.
+// innehållet i data/. Inga namn på rum, fällor eller varelser, och inget
+// som säger rakt ut vad tornet är.
 //
 // Boken fylls i med det vandraren har mött. Tornet säger det i
 // tillståndet (bok, som "varelse:krypare"), och spelarsidan sparar det i

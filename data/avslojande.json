@@ -3,11 +3,6 @@
     "_om": "Nivå 1 gäller tills solen har sjunkit under första gränsen, nivå 2 under andra och så vidare. Gränserna är andelar av solens startvärde.",
     "granser": [0.7, 0.4, 0.15],
     "ledtrad_var_n_runda": 4,
-
-    "_om_svar": "Används bara när namn saknas: stämmer en viskning med något av svaren, som hela ord, blir vandraren invigd. Med namn räcker namnet (se _om_namn). Man kan viska en gång per nivå, från viska_fran_niva.",
-    "viska_fran_niva": 2,
-    "_om_invigd": "Fördelarna och svagheten för den invigde: extra guld när hen kommer ut (och forst_guld till för den som blev invigd först), chansen att kliva förbi en fälla, hur många procentenheter oftare varelserna anfaller (extra_lynne) och chansen att en näve väcker ormen.",
-    "invigd": { "guld": 0.25, "forst_guld": 0.25, "falla": 0.5, "extra_lynne": 15, "vacker": 0.15 },
     "_om_forandring": "Med inställningen Tornet förändras: från nivå 3 får fällorna under fallvikter nya vikter i nya rum (den högsta nivån som inte är över avslöjandets gäller), och på nivå 4 stängs portarna en i taget, var port_stangs_var:e runda, med en varning rundan innan. Den sista porten stängs aldrig.",
     "forandring": {
       "fallvikter": {
@@ -15,57 +10,6 @@
         "4": { "rasande_golv": 5, "roterande": 5, "ormgrop": 5, "skinn": 5 }
       },
       "port_stangs_var": 3
-    },
-    "svar": [
-      "tornet är ormen",
-      "ormen är tornet",
-      "tornet är en orm",
-      "tornet är ormens kropp",
-      "vi är inne i ormen",
-      "vi är i ormen",
-      "inne i ormen",
-      "inuti ormen",
-      "i ormens mage",
-      "i ormens buk"
-    ],
-
-    "_om_namn": "Ett av namnen lottas för varje vandring. Varje namn har tre delar med bara bokstäver a–z. Delarna finns på tre ställen i tornet, och vilken del som finns var lottas: ristad i ett rum (ristning, chansen per nytt rum en bit in i tornet är ristning_chans; finns ingen ristning på nivå 3 hamnar den i ett känt rum), hos en varelse man träffar (varelse) och i kammaren när man tar en näve (kammare). Texterna står under delar: {del} är delen och {plats} var den står i namnet, sagt som en plats på ormen ur platser (huvudet först, buken i mitten, svansen sist). Viskningen ska innehålla namnet; mer behövs inte. Det är tornets hemlighet, och varken boken eller tornet säger det. Rätt delar i fel ordning ger viskning_ordning, och en fel viskning gör ormen oroligare (ett vakna-kort till).",
-    "namn": [
-      ["Ka", "ru", "meth"],
-      ["Ys", "ge", "rah"],
-      ["Mor", "va", "ul"],
-      ["Tha", "le", "mun"],
-      ["Ves", "sor", "ak"],
-      ["Ul", "dra", "xis"],
-      ["Ne", "ko", "bah"],
-      ["Sa", "ra", "voth"],
-      ["Ish", "ta", "mel"],
-      ["Go", "rum", "ba"],
-      ["Az", "ze", "rel"],
-      ["Om", "bra", "thul"],
-      ["Ve", "li", "sha"],
-      ["Kur", "a", "gon"],
-      ["Zu", "le", "rath"],
-      ["Ha", "ma", "rok"]
-    ],
-    "ristning_chans": 0.3,
-    "platser": [["vid huvudet", "där huvudet är", "närmast käftarna"], ["i buken", "mitt i kroppen", "där hjärtat slår"], ["i svansen", "där svansen tar slut", "längst ut i svansspetsen"]],
-    "delar": {
-      "ristning": [
-        "Någon har ristat en orm i väggen, nästan utnött, och ett tecken {plats}: {del}.",
-        "Djupt i murbruket, som skuret med naglar, slingrar sig en orm. Bara ett tecken går att läsa, {plats}: {del}.",
-        "En skåra i stenen blir en orm när du följer den med fingret. Någon har skurit ett tecken {plats}: {del}."
-      ],
-      "varelse": [
-        "Där du träffade lossnar några fjäll, och under dem syns ett märke inbränt i huden: en orm, med tecknet {del} {plats}.",
-        "Under det du slog bort syns ett brännmärke som en hoprullad orm. Ett tecken står {plats}: {del}.",
-        "Varelsen bär ett märke där huden revs upp, en orm i tunna linjer. Tecknet {del} sitter {plats}."
-      ],
-      "kammare": [
-        "Under guldet väser något i sömnen. Ett ord i tre andetag, och du hör ett av dem tydligt: {del}. Det hör hemma {plats}.",
-        "När du drar handen ur högen mumlar mörket under dig ett namn. En del hör du tydligt, {del}, och du vet att den hör hemma {plats}.",
-        "Andetagen under guldet bildar ett ord. Du fångar en del av det, {del}, och känner att den hör hemma {plats}."
-      ]
     },
     "_om_varsel": "Varslen: från nivå 2 är varannan ledtråd ett varsel om ett rum som ingen har varit i, två eller tre steg bort. Rummets innehåll bestäms när varslet ges. Varje fälla och varelse har en text, tomt gäller ett rum utan något. {avstand} är ett av orden under avstand och {riktning} ett väderstreck.",
     "varsel": {
@@ -127,7 +71,6 @@
         "tre rum bort"
       ]
     },
-    "epilog_namn": ["Det hette {namn}."],
 
     "nivabyte": {
       "2": [
@@ -224,91 +167,12 @@
     ],
     "epilog_dod": [
       "Den har redan börjat smälta dig."
-    ],
-    "epilog_invigd": [
-      "Du visste. Du viskade det till väggarna, och ormen hörde dig. Den lät dig gå ändå, den här gången."
     ]
   },
 
   "texter": {
     "kort_varsel": [
       "Något väntar"
-    ],
-    "kort_namndel": [
-      "Tre tecken"
-    ],
-    "kort_invigd": [
-      "Tornet lyssnar"
-    ],
-    "invigd": [
-      "Tornet blir tyst. Dunket i väggarna stannar ett ögonblick, som om något lyssnar. Det vet att du vet."
-    ],
-    "invigd_andra": [
-      "Någonstans i tornet blir det alldeles tyst ett ögonblick."
-    ],
-    "invigd_forst": [
-      "Ingen har viskat före dig. Tornet minns den som kom först, och porten kommer att vara frikostig mot dig."
-    ],
-    "viskning_fel": [
-      "Du viskar mot väggen. Ingenting svarar, men djupt under dig vänder sig något i sömnen, oroligt."
-    ],
-    "viskning_ordning": [
-      "Väggarna rycker till vid tecknen, men de står i fel ordning. Tornet tystnar och lyssnar inte mer på ett tag."
-    ],
-    "viskning_tidigt": [
-      "Tornet är tyst än. Det finns inget att viska till."
-    ],
-    "viskning_vanta": [
-      "Du har redan viskat. Vänta tills tornet förändras igen."
-    ],
-    "viskning_redan": [
-      "Tornet har redan hört dig."
-    ],
-    "hjartslag": [
-      "Dunket kommer från {horn}."
-    ],
-    "hjartslag_har": [
-      "Dunket kommer rakt underifrån."
-    ],
-    "porten_vantar": [
-      "Solen har gått ner, men porten väntar. Den väntar på dig. Du har en runda till."
-    ],
-    "invigd_falla": [
-      "Du känner igen det här: {falla}. Du vet vad väggarna vill, och kliver förbi."
-    ],
-    "invigd_lugnar": [
-      "Du lägger handen mot väggen och viskar. Andetagen blir långsammare, men bara för dig: nästa näve du tar väcker inte ormen."
-    ],
-    "invigd_lugnat": [
-      "Du har redan lugnat ormen en gång. Den lyssnar inte en gång till."
-    ],
-    "invigd_guld": [
-      "Porten släpper ut dig, och i väskan ligger mer än du minns. {antal} guld till."
-    ],
-    "kronika_invigd": [
-      "{namn} viskade något till tornet, och tornet hörde."
-    ],
-    "kronika_invigd_forst": [
-      "{namn} viskade något till tornet, och tornet hörde. Ingen hade hunnit före."
-    ],
-    "namndel_byte": [
-      "I {offer}s hand ligger en sten med ristade tecken: {delar}."
-    ],
-    "namndel_plats": [
-      "({plats})"
-    ],
-    "ristning_riktning": [
-      "Någonstans åt {horn} har någon ristat tecken i en vägg. Du vet inte hur du vet det.",
-      "Det kliar i fingertopparna, som efter att ha rört vid ristad sten. Tecknen finns åt {horn}."
-    ],
-    "namn_tornet": [
-      "Tecknen du har hittat hör till ett och samma namn. Det är tornet självt som heter så."
-    ],
-    "kronika_namndel": [
-      "{namn} tog tecknen ur {offer}s hand."
-    ],
-    "kronika_invigda_ute": [
-      "De som visste och kom ut: {namn}."
     ],
     "port_darrar": [
       "Porten i {horn} darrar. Den håller på att sluta sig."

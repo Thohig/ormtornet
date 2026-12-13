@@ -2,13 +2,11 @@ package main
 
 // Avslöjandet. Tornet visar gradvis vad det är, i fyra nivåer som följer
 // solen. Alla texter ligger i data/avslojande.json och i rumsbeskrivningarna
-// i data/texter.json. Spelarna får olika ledtrådar, så att de måste prata med
-// varandra för att förstå hela bilden.
+// i data/texter.json. Spelarna får olika ledtrådar. Tornets hemlighet med
+// ormens namn togs bort 2026-12-13 (docs/utan-hemligheten.md); det som är
+// kvar är tornet som vaknar.
 
-import (
-	"strconv"
-	"strings"
-)
+import "strconv"
 
 // levelFor räknar ut nivån för ett visst solvärde.
 func (g *Game) levelFor(sun int) int {
@@ -53,7 +51,6 @@ func (g *Game) onLevelUp() {
 	g.soundAll("niva")
 	g.dealClues(g.data.Avslojande.Nivabyte, "nivabyte", "syn")
 	g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
-	g.partsOnLevelUp()
 	if g.level == 2 {
 		g.breathForAll()
 	}
@@ -152,15 +149,9 @@ func (g *Game) epilogue() {
 		p.epilog = append(p.epilog, chronLine{Text: text, Class: class})
 	}
 	all(pick(a.Epilog), "syn")
-	if g.usesName() && len(a.EpilogNamn) > 0 {
-		all(strings.ReplaceAll(pick(a.EpilogNamn), "{namn}", g.serpentNameText()), "syn")
-	}
 	for _, p := range g.players {
 		if p == nil {
 			continue
-		}
-		if p.initiated {
-			to(p, pick(a.EpilogInvigd), "rost")
 		}
 		switch p.Status {
 		case statusOut:

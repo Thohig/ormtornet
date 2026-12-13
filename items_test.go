@@ -376,10 +376,4 @@ func TestLetterTip(t *testing.T) {
 	if got := g.letterTip(p); !strings.Contains(got, g.data.Horn[4]) || got == want {
 		t.Fatalf("med en varelse i norr: %q", got)
 	}
-	if g.usesName() {
-		g.carving = carving{x: 7, y: 4, set: true}
-		if got := g.letterTip(p); !strings.Contains(got, g.data.Horn[7]) {
-			t.Fatalf("med ristningen i öster: %q", got)
-		}
-	}
 }
