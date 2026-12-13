@@ -4,7 +4,7 @@ Status: **förslag 2026-12-12, besluten tagna samma dag** (se
 [Beslut](#beslut)): alla förslag gäller. Stegen i den ordning de byggs står
 sist, och varje byggt steg får en anteckning där. **Alla sju stegen är
 byggda och utlagda 2026-12-12**; kvar är provspelet med människor (steg 6,
-listan i [provspel-2026-12-12.md](provspel-2026-12-12.md)).
+listan i [provspel/provspel-2026-12-12.md](provspel/provspel-2026-12-12.md)).
 
 Samma dag ersatte salen ([salen.md](salen.md)) några av förslagen nedan:
 introt leder till salen, där alla torn står och Kliv in och Dagens torn
@@ -375,7 +375,7 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
 6. **Provspel.** Robotar i kliv in-torn och öppna torn samtidigt, och
    människor på olika nät, som steg 9 i server.md.
    *Robotdelen gjord 2026-12-12*
-   ([provspel-2026-12-12.md](provspel-2026-12-12.md)): `--klivin` i
+   ([provspel/provspel-2026-12-12.md](provspel/provspel-2026-12-12.md)): `--klivin` i
    `verktyg/molnprov.mjs`, och tornväktaren hämtar utfallet innan ett
    torn stängs. Kvar är provspelet med människor, i listan där.
 7. **Dagens torn** (om du vill ha det): fröet för dagen, knappen och

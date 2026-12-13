@@ -3,7 +3,7 @@
 Status: förslag, skrivet 2026-12-12. Besluten togs samma dag: alla
 förslag under [Beslut](#beslut) gäller. Steg 1–8 är byggda, och i steg 9
 återstår provspelet med människor
-([provspel-2026-12-12.md](provspel-2026-12-12.md)).
+([provspel/provspel-2026-12-12.md](provspel/provspel-2026-12-12.md)).
 
 Målet är nivå 3 i serverplanen: tornet körs på servern i stället för i
 spelledarens flik. Då kan spelledaren stänga datorn och spela från
@@ -856,4 +856,4 @@ fungerar som förut efter vart och ett.
    robotar över internet och värdlänken i telefonens storlek, och ett fel
    är rättat (en stängd värdsida frågade servern varje sekund). Provet med
    människor på olika nät och riktiga telefoner återstår; listan står i
-   [provspel-2026-12-12.md](provspel-2026-12-12.md).
+   [provspel/provspel-2026-12-12.md](provspel/provspel-2026-12-12.md).

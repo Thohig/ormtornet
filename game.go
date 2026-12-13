@@ -1384,7 +1384,7 @@ func (g *Game) Join(c *Client, rawName string) {
 	g.noticeTo(p, g.data.Text("valkommen", "namn", name, "horn", horn), "syn")
 	// Portrummet beskrivs först när vandringen börjar (atTheGate i here.go).
 	// AI-vandrarna och hur man blir redo står inte i loggen: prickarna och
-	// texten om Enter på kartan visar det (docs/kortare-logg.md).
+	// texten om Enter på kartan visar det (docs/historik/kortare-logg.md).
 	g.noticeOthers(p, g.data.Text("ansluter", "namn", name, "horn", horn), "info")
 	g.walkinJoined()
 	g.recount()
@@ -1543,7 +1543,7 @@ func (g *Game) toLobby(why string) {
 	}
 	g.towerForNext()
 	g.sun = g.sunMax
-	// Spelarsidan börjar en ny logg med den här raden (docs/kortare-logg.md),
+	// Spelarsidan börjar en ny logg med den här raden (docs/historik/kortare-logg.md),
 	// när den vet att lobbyn har börjat: tillståndet först.
 	g.broadcastState()
 	// Raderna står i lobbyn, som sidan visar när den vet att lobbyn har
@@ -1963,7 +1963,7 @@ func (g *Game) sunRoundsLeft() int {
 }
 
 // sunWarning varnar när solen har tre rundor kvar. Resten visar
-// solmätaren (docs/kortare-logg.md). Klockfällan kan få solen att hoppa
+// solmätaren (docs/historik/kortare-logg.md). Klockfällan kan få solen att hoppa
 // över gränsen, därför jämförs före och efter.
 func (g *Game) sunWarning(before int) {
 	key := ""
@@ -2006,7 +2006,7 @@ func (g *Game) endGame() {
 	res := g.results()
 	// Vinnaren, de som blev kvar, epilogen och hur man vandrar igen står på
 	// slutskärmen, inte i loggen. Där får var och en bara sin placering
-	// (docs/kortare-logg.md).
+	// (docs/historik/kortare-logg.md).
 	g.epilogue()
 	g.goldEpilogue()
 	g.buildStory()

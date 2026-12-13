@@ -1,6 +1,6 @@
 # Fler spelkort, och loggen
 
-Förslag 2026-12-13. Allt är byggt; provspelet står i provspel-2026-12-13-4.md.
+Förslag 2026-12-13. Allt är byggt; provspelet står i provspel/provspel-2026-12-13-4.md.
 
 En subagent gick igenom alla ställen där spelet skriver en rad i loggen
 och letade efter det som händer en vandrare utan att bli ett spelkort.

@@ -209,7 +209,7 @@ func (g *Game) chooseClass(p *Player, id string) bool {
 
 // classLine är raden i loggen när vandringen börjar: ens egen klass och de
 // andras, på en rad. Det klassen gör står på klasskortet
-// (docs/kortare-logg.md).
+// (docs/historik/kortare-logg.md).
 func (g *Game) classLine(p *Player) string {
 	cl := g.data.class(p.classID)
 	if cl == nil {

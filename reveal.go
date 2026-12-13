@@ -155,7 +155,7 @@ func (g *Game) dealEchoes(changed map[*Player]string) {
 		}
 	}
 	// Ekot och raden om nivåbytet står på kortet, och i loggen står
-	// kortraden (docs/kort-och-loggen.md).
+	// kortraden (docs/historik/kort-och-loggen.md).
 	for p, echo := range echoes {
 		c := gameCard{Slag: "nivabyte", Bild: "andas", Rubrik: g.data.Text("kort_eko"), Text: echo}
 		if line := changed[p]; line != "" {
@@ -196,7 +196,7 @@ func (g *Game) epilogue() {
 	g.level = 4
 	a := &g.data.Avslojande
 	// Epilogen står på krönikans skärm (epilog i tillståndet), inte i
-	// loggen (docs/kortare-logg.md).
+	// loggen (docs/historik/kortare-logg.md).
 	all := func(text, class string) {
 		g.epilog = append(g.epilog, chronLine{Text: text, Class: class})
 	}

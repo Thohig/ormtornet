@@ -1,8 +1,8 @@
 # Att göra och idéer
 
 Status: samlat 2026-11-18, kompletterat efter provspelen 2026-11-21 och
-2026-11-22 (se [provspel-2026-11-21.md](provspel-2026-11-21.md) och
-[provspel-2026-11-22.md](provspel-2026-11-22.md)) och städat 2026-11-24, då
+2026-11-22 (se [provspel/provspel-2026-11-21.md](provspel/provspel-2026-11-21.md) och
+[provspel/provspel-2026-11-22.md](provspel/provspel-2026-11-22.md)) och städat 2026-11-24, då
 minikartan och berättelsen om vandringen kom till. Städat igen
 2026-12-13: det som gällde spelledaren, värdsidan, viskningen, ormens
 namn och de fem klasser som togs bort är struket (git-historiken har
@@ -48,11 +48,11 @@ webbläsarprovet:
   kistan med två lås? Är golvet som vrider sig för slumpartat? Kommer
   händelserna för sällan nu när de är tjugotre på samma chans?
 - Tornet drar tillbaka efter provspelet 2026-11-25
-  ([provspel-2026-11-25-3.md](provspel-2026-11-25-3.md)): är tre rum in
+  ([provspel/provspel-2026-11-25-3.md](provspel/provspel-2026-11-25-3.md)): är tre rum in
   lagom (`rum_in`), och räcker en fjärdedel av guldet som följer med in
   (`andel`) för att någon ska vilja dra och ta ormens blick?
 - Efter provspelet 2026-11-26
-  ([provspel-2026-11-26.md](provspel-2026-11-26.md)): märker de som är
+  ([provspel/provspel-2026-11-26.md](provspel/provspel-2026-11-26.md)): märker de som är
   kvar inne att solen sjunker fortare när hälften är ute eller döda, och
   känns det orättvist? Blir fler kvar i tornet? Väntar de döda lagom
   länge nu? Hittar man ut efter källarvalven?
@@ -156,11 +156,11 @@ En riktig kväll behövs för att se:
   kartan är utan teckenförklaringen, när bara texten säger vad som finns
   i rummet? Blir rumsbeskrivningarna för långa på en telefon, och hittar
   man "mer ↓"?
-- Det nya gränssnittet (2026-11-22, [nytt-granssnitt.md](nytt-granssnitt.md)):
+- Det nya gränssnittet (2026-11-22, [historik/nytt-granssnitt.md](historik/nytt-granssnitt.md)):
   läser man raden Nu under kartan mitt i en strid? På telefon: skymmer den
   fasta översta raden och knapparna längst ner något, och fungerar det att
   loggen rullar med sidan? Bara provat i en emulerad telefon.
-- Loggen på kartan (2026-11-22, [frot-och-bredden.md](frot-och-bredden.md)):
+- Loggen på kartan (2026-11-22, [historik/frot-och-bredden.md](historik/frot-och-bredden.md)):
   går texten att läsa över ljusa golv och facklor, räcker den förra
   rundan svagt ovanför, och hittar man Loggen och L? På en riktig
   surfplatta och en telefon på bredden: får knapparna plats under loggen,
@@ -177,7 +177,7 @@ En riktig kväll behövs för att se:
   grannrummen i rumsblocket, och är ljuden två rum bort till hjälp eller
   bara brus?
 - Stycken och färre kommandon (2026-11-22,
-  [samlat-forslag.md](samlat-forslag.md)): går det att förstå rummen när
+  [historik/samlat-forslag.md](historik/samlat-forslag.md)): går det att förstå rummen när
   de bara beskrivs, och känner man igen spåren efter fällorna? Hörs
   ljuden, eller försvinner de sist i stycket? Saknar någon att välja
   motståndare själv, eller att se vart man gick på kortet? Hittar man Z
@@ -286,7 +286,7 @@ Sett 2026-11-21 men inte ändrat:
 
 - ~~"Solen har vandrat halva vägen" kan sägas vid 19 handsbredder kvar
   när klockan har skyndat på solen.~~ Raden finns inte längre sedan
-  2026-12-13 (kortare-logg.md).
+  2026-12-13 (historik/kortare-logg.md).
 Sett 2026-11-22 men inte ändrat:
 
 - ~~Har förra rundan ingenting i loggen börjar en stöt i muren ändå en ny
@@ -345,7 +345,7 @@ Sett 2026-11-24 men inte ändrat:
 
 ## Kvar från förslagen
 
-Från [foremal-och-hemligheten.md](foremal-och-hemligheten.md):
+Från [historik/foremal-och-hemligheten.md](historik/foremal-och-hemligheten.md):
 
 - Släppa ett föremål med flit, eller byta föremål med en annan vandrare.
 
@@ -436,7 +436,7 @@ Chanskort vid sökning (förslag 2026-11-22):
   (solen backar en handsbredd, sällsynt), det lösa fjället (ormen sover
   djupare), spåren (åt vilket håll närmaste vandrare gick) och varslet.
   (Ristningen finns sedan 2026-11-23 som en av namnets tre källor, se
-  [namnet-som-tavling.md](namnet-som-tavling.md).)
+  [historik/namnet-som-tavling.md](historik/namnet-som-tavling.md).)
 - Nya kort som stjälper: den lösa stenen (ett vakna-kort i leken), boet
   (en varelse kryper fram), falluckan (ner i källarvalven) och det kalla
   guldet (40 guld, men ormen blir oroligare och alla hör det).

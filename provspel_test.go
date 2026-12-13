@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// Testerna här kommer från provspelet 2026-11-22 (docs/provspel-2026-11-22.md).
+// Testerna här kommer från provspelet 2026-11-22 (docs/provspel/provspel-2026-11-22.md).
 
 // Den som gick ut tomhänt står före de döda och förlorade i resultatet.
 func TestResultsEmptyHandedBeforeDead(t *testing.T) {

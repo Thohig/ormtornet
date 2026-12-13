@@ -348,7 +348,7 @@ func (g *Game) duel(p *Player, m *Monster) {
 	}
 	// Rundans kort har hur det gick, och loggen kortraden. Fäller vandraren
 	// varelsen har kortet i stället att den föll, och då står hur det gick
-	// i loggen (docs/kort-och-loggen.md).
+	// i loggen (docs/historik/kort-och-loggen.md).
 	card := gameCard{Slag: "varelse", Bild: cardImage(t.Bild, t.ID), Rubrik: g.fightName(m, p), Text: result}
 	if monsterHits {
 		p.hurt("varelse", t.Kort)

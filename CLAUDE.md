@@ -259,7 +259,7 @@ Skriv dit när ett steg är klart.
   alla torn, rösterna, slutsidan, det lokala läget bara för utveckling och
   varje vandrare sitt språk. Besluten står i tabellen Att bestämma, och
   Stegen säger vad som är byggt.
-- [docs/spelledaren.md](docs/spelledaren.md): värdsidan, som togs bort
+- [docs/historik/spelledaren.md](docs/historik/spelledaren.md): värdsidan, som togs bort
   2026-12-13 (utan-spelledare.md). Står kvar som historik.
 - [docs/github-pages.md](docs/github-pages.md): att spela från en länk på
   GitHub Pages. Sidorna publiceras vid varje push till `main`. Tornet i
@@ -276,7 +276,7 @@ Skriv dit när ett steg är klart.
   efter ägarens klartecken.
 - [docs/fler-spelare.md](docs/fler-spelare.md): klasser, tornets storlek
   och upp till 8 spelare. Allt är byggt.
-- [docs/foremal-och-hemligheten.md](docs/foremal-och-hemligheten.md):
+- [docs/historik/foremal-och-hemligheten.md](docs/historik/foremal-och-hemligheten.md):
   föremålen och viskningen till tornet. Viskningen togs bort 2026-12-13.
 - [docs/engelska.md](docs/engelska.md): engelska som språk. Allt är
   byggt. Nya texter ska in på båda språken (`data/` och
@@ -288,7 +288,7 @@ Skriv dit när ett steg är klart.
 - [docs/synlighet.md](docs/synlighet.md): att vandrarna bara ser varandra
   när de möts, och bara sin egen karta. Allt är byggt, och egen karta är
   sedan 2026-11-21 det enda läget.
-- [docs/provspel-2026-11-21.md](docs/provspel-2026-11-21.md): provspelet
+- [docs/provspel/provspel-2026-11-21.md](docs/provspel/provspel-2026-11-21.md): provspelet
   2026-11-21, vad som hittades och byggdes, och vad som inte är provat.
   Robotarna som provspelar finns i `verktyg/provspelare.mjs` (README,
   Provspela med robotar), med reglerna för trasiga texter i
@@ -296,25 +296,25 @@ Skriv dit när ett steg är klart.
   spelar en kort vandring på dator och telefon i Chromium (README,
   Webbläsarprovet). Kör båda efter en ändring i texterna eller på
   spelarsidan.
-- [docs/provspel-2026-11-22.md](docs/provspel-2026-11-22.md): provspelet
+- [docs/provspel/provspel-2026-11-22.md](docs/provspel/provspel-2026-11-22.md): provspelet
   2026-11-22, felen som rättades och åtta saker att fråga om (mörkret som
   visar dörrarna, Kartritaren, AI:n och kammaren med flera).
-- [docs/provspel-2026-11-24.md](docs/provspel-2026-11-24.md): provspelet
+- [docs/provspel/provspel-2026-11-24.md](docs/provspel/provspel-2026-11-24.md): provspelet
   2026-11-24 med robotarna, webbläsarprovet och två egna vandringar, och
   de åtta felen och förbättringarna som byggdes efter det.
-- [docs/provspel-2026-11-25.md](docs/provspel-2026-11-25.md): provspelet
+- [docs/provspel/provspel-2026-11-25.md](docs/provspel/provspel-2026-11-25.md): provspelet
   2026-11-25 med robotarna, webbläsarprovet och simuleringen, de fyra
   felen som rättades och de sju förslagen, som byggdes samma dag.
-- [docs/provspel-2026-11-25-2.md](docs/provspel-2026-11-25-2.md): det
+- [docs/provspel/provspel-2026-11-25-2.md](docs/provspel/provspel-2026-11-25-2.md): det
   andra provspelet 2026-11-25, efter kombinationerna, föremålen med två
   sidor och de nya klasserna: tre fel som rättades och sex förslag, av
   vilka fem byggdes samma dag och ett ströks.
-- [docs/provspel-2026-11-25-3.md](docs/provspel-2026-11-25-3.md): det
+- [docs/provspel/provspel-2026-11-25-3.md](docs/provspel/provspel-2026-11-25-3.md): det
   tredje provspelet 2026-11-25, efter händelserna mellan vandrarna: sex
   fel som rättades och fem förslag, av vilka fyra byggdes samma dag
   (Tornet drar tillbaka med udd, långa strider som blir lättare, blicken
   som släpper och "chest" på engelska).
-- [docs/provspel-2026-11-26.md](docs/provspel-2026-11-26.md): provspelet
+- [docs/provspel/provspel-2026-11-26.md](docs/provspel/provspel-2026-11-26.md): provspelet
   2026-11-26 med robotarna, webbläsarprovet och 1 200 vandringar med
   AI-spelare: sex fel som rättades (guldboken för den som blev kvar,
   klassen i andra person, gravplundraren, spegelskärvan, källarvalven och
@@ -335,7 +335,7 @@ Skriv dit när ett steg är klart.
   (fylla alla torn, IPv6, störa andras torn, takten, annalerna) och
   förslag i fem steg. Alla fem stegen är byggda och utlagda 2026-12-12,
   också `CPUQuota` i tjänstefilen.
-- [docs/provspel-2026-12-12.md](docs/provspel-2026-12-12.md): tornet i
+- [docs/provspel/provspel-2026-12-12.md](docs/provspel/provspel-2026-12-12.md): tornet i
   molnet över internet med robotar och värdlänken i telefonens storlek,
   felet med den stängda värdsidan som frågade servern, robotarna i
   salen med Kliv in, repriserna och annalerna, utfallet som kunde gå
@@ -351,21 +351,21 @@ Skriv dit när ett steg är klart.
   ändring i `klient/src/`. Avsnittet Stegen säger vad som är byggt, och
   Spelbrädet hur kartan fick sten, facklor, inredning, miniatyrer och
   brickor 2026-11-22.
-- [docs/nytt-granssnitt.md](docs/nytt-granssnitt.md): det nya
+- [docs/historik/nytt-granssnitt.md](docs/historik/nytt-granssnitt.md): det nya
   gränssnittet på dator och telefon 2026-11-22: lobbyn utan listan över
   vandrare, rumsblocket i loggen i stället för teckenförklaringen, bara
   den senaste rundan i bild, raden Nu under kartan och en kolumn på
   telefonen. Allt är byggt.
 - [docs/passiva-foremal.md](docs/passiva-foremal.md): alla föremål verkar
   av sig själva och 1–3 är borta. Allt är byggt.
-- [docs/samlat-forslag.md](docs/samlat-forslag.md): rummet som ett
+- [docs/historik/samlat-forslag.md](docs/historik/samlat-forslag.md): rummet som ett
   stycke i krönikan (det du ser och hör) och färre kommandon (S tar skatt,
   knapparna följer läget, tornet väljer motståndare, Z för kartan). Allt
   är byggt; detaljerna står i kronikans-stycken.md och
   farre-kommandon.md.
-- [docs/vardsida-tva-kolumner.md](docs/vardsida-tva-kolumner.md):
+- [docs/historik/vardsida-tva-kolumner.md](docs/historik/vardsida-tva-kolumner.md):
   värdsidan i två kolumner, borttagen med värdsidan 2026-12-13.
-- [docs/frot-och-bredden.md](docs/frot-och-bredden.md): spelskärmen över
+- [docs/historik/frot-och-bredden.md](docs/historik/frot-och-bredden.md): spelskärmen över
   hela bredden med loggen på kartan och lådan med hela loggen. Avsnittet
   Fröet och märket försvann med värdsidan 2026-12-13.
 - [docs/spelkort.md](docs/spelkort.md): spelkort för alla situationer,
@@ -382,7 +382,7 @@ Skriv dit när ett steg är klart.
 - [docs/mobilvyn.md](docs/mobilvyn.md): telefonen med kartan över hela
   höjden, en tunnare logg, tecknen på en rad och tryck på dörrarna i
   stället för pilknapparna, och nivån Rummet närmast. Allt är byggt.
-- [docs/namnet-som-tavling.md](docs/namnet-som-tavling.md): ormens namn
+- [docs/historik/namnet-som-tavling.md](docs/historik/namnet-som-tavling.md): ormens namn
   som en tävling. Togs bort 2026-12-13 (utan-hemligheten.md); avslöjandet
   som alltid är på finns kvar.
 - [docs/bara-anfall.md](docs/bara-anfall.md): striden med anfall som
@@ -430,12 +430,12 @@ Skriv dit när ett steg är klart.
 - [docs/tva-sidor.md](docs/tva-sidor.md): föremål med två sidor som
   vänder (idé 14). Allt är byggt; avsnittet Att prova säger vad som
   behöver provas i spel.
-- [docs/nya-klasser.md](docs/nya-klasser.md): Gravplundraren,
+- [docs/historik/nya-klasser.md](docs/historik/nya-klasser.md): Gravplundraren,
   Lyssnaren och Ormens präst (idé 13). Togs bort 2026-12-13 med två
   andra klasser (utan-hemligheten.md); Tjuven fick Gravplundrarens guld.
 - [docs/slumpade-namn.md](docs/slumpade-namn.md): tornet ger namnen och
   namnrutan är borta. Steg 1–2 är byggda; Nytt namn i lobbyn valdes bort.
-- [docs/kortare-logg.md](docs/kortare-logg.md): en kortare logg, utan det
+- [docs/historik/kortare-logg.md](docs/historik/kortare-logg.md): en kortare logg, utan det
   som prickarna, tecknen, solmätaren och slutskärmen redan visar, och en
   ny logg för varje vandring. Allt är byggt.
 - [docs/utan-hemligheten.md](docs/utan-hemligheten.md): tornet utan
@@ -454,16 +454,16 @@ Skriv dit när ett steg är klart.
   provspelarna med lynnen, en människas takt, felsteg, frånvaro,
   språkbyte och raden SÅG, och `verktyg/provsammanfattning.mjs`. Allt är
   byggt (2026-12-13); provspelet står i
-  [docs/provspel-2026-12-13.md](docs/provspel-2026-12-13.md).
-- [docs/provspel-2026-12-13-2.md](docs/provspel-2026-12-13-2.md): det
+  [docs/provspel/provspel-2026-12-13.md](docs/provspel/provspel-2026-12-13.md).
+- [docs/provspel/provspel-2026-12-13-2.md](docs/provspel/provspel-2026-12-13-2.md): det
   andra provspelet 2026-12-13, efter lobbyn, tornens nummer och kammaren
   som flyttar i reprisen: inga fel i spelet, och brus i
   provsammanfattningen som rättades.
-- [docs/provspel-2026-12-13-3.md](docs/provspel-2026-12-13-3.md): det
+- [docs/provspel/provspel-2026-12-13-3.md](docs/provspel/provspel-2026-12-13-3.md): det
   tredje provspelet 2026-12-13, efter korten i loggen och rösterna i
   lobbyn: tre fel som rättades (porten som var ny igen, fröets röst som
   följde med och Gå tillbaka i ett fullt torn).
-- [docs/provspel-2026-12-13-4.md](docs/provspel-2026-12-13-4.md): det
+- [docs/provspel/provspel-2026-12-13-4.md](docs/provspel/provspel-2026-12-13-4.md): det
   fjärde provspelet 2026-12-13, efter fler spelkort och den nya loggen:
   ett fel som rättades (korten vid nivåbytet som föll bort ur Din
   vandring).
@@ -473,7 +473,7 @@ Skriv dit när ett steg är klart.
   och dog, AI:n och blicken, loggen och spelkortet på telefonen, och
   städningen. Steg 1–8 är byggda (2026-12-13); steg 9, grenarna på
   GitHub och licensen, väntar på ägarens beslut.
-- [docs/kort-och-loggen.md](docs/kort-och-loggen.md): förslaget att en
+- [docs/historik/kort-och-loggen.md](docs/historik/kort-och-loggen.md): förslaget att en
   text som står på ett spelkort bara står som en kortrad i loggen, med
   genomgången av alla dubbletter. Allt är byggt (2026-12-13).
 - [docs/ljuden-som-kort.md](docs/ljuden-som-kort.md): förslaget att det
@@ -491,7 +491,7 @@ Skriv dit när ett steg är klart.
 - [docs/utan-loggen.md](docs/utan-loggen.md): spelet utan logg, med
   rumskortet, inträdeskortet, beskeden och resten som spelkort eller i
   panelen Nu. Allt är byggt (2026-12-13); provspelet står i
-  [docs/provspel-2026-12-13-5.md](docs/provspel-2026-12-13-5.md).
+  [docs/provspel/provspel-2026-12-13-5.md](docs/provspel/provspel-2026-12-13-5.md).
 - [docs/blender.md](docs/blender.md): förslaget att modellera varelserna,
   ormens huvud, vandrarna och inredningen i Blender och exportera dem
   som glTF till `web/iso/modeller/`, med rörelserna och den målade ytan

@@ -10,7 +10,7 @@ eller som en egen rad i loggen (`sounds.go`, `benlur.go`, `serpent.go`,
 som hände den rundan: andetagen bakom väggen säger var kammaren är, näven
 säger att någon tar guld och åt vilket håll, och skriket säger var det
 ligger guld efter en död. Allt annat som är viktigt har redan ett spelkort
-och en kortrad i loggen (docs/kort-och-loggen.md).
+och en kortrad i loggen (docs/historik/kort-och-loggen.md).
 
 ## Förslaget
 

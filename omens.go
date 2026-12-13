@@ -114,7 +114,7 @@ func (g *Game) dealOmensTo(who func(*Player) bool) {
 		}
 		text := strings.NewReplacer("{avstand}", avstand, "{riktning}", g.data.Horn[hornIndex(x-p.X, y-p.Y)]).Replace(pick(list))
 		// Varslet står på kortet och i Din vandring, och kortraden i loggen
-		// (docs/kort-och-loggen.md).
+		// (docs/historik/kort-och-loggen.md).
 		c := gameCard{Slag: "varsel", Bild: "varsel", Rubrik: g.data.Text("kort_varsel"), Text: text}
 		g.sendCard(p, c)
 		g.journeyCard(p, c)

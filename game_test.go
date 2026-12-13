@@ -702,7 +702,7 @@ func TestRevealCluesAndExplanations(t *testing.T) {
 }
 
 // Epilogen står på krönikans skärm och inte i loggen
-// (docs/kortare-logg.md).
+// (docs/historik/kortare-logg.md).
 func TestEpilogue(t *testing.T) {
 	g, a, _ := startTwo(t)
 	logs(a)

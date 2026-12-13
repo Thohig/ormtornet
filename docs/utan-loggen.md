@@ -155,7 +155,7 @@ Alla sex stegen är byggda 2026-12-13, med en commit för varje.
 6. **Proven**: robotarna skriver korten (`▣`), rumskortet (`▢`),
    beskeden (`»`) och svaren (`…`), och webbläsarprovet letar efter
    rumskortet och minikorten på spelkortet. Provspelet står i
-   provspel-2026-12-13-5.md.
+   provspel/provspel-2026-12-13-5.md.
 
 ## Kvar att prova med människor
 

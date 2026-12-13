@@ -6,7 +6,7 @@ individuella tävlingen (docs/individuell-tavling.md), och ingen säger
 tornets hemlighet rakt ut. Idé 17, reprisen, är byggd (docs/repris.md),
 idé 15, kombinationerna (docs/kombinationer.md), idé 14, föremålen
 med två sidor (docs/tva-sidor.md), och idé 13, de nya klasserna
-(docs/nya-klasser.md). Städat 2026-12-13: spelledaren, värdsidan och
+(docs/historik/nya-klasser.md). Städat 2026-12-13: spelledaren, värdsidan och
 de invigda finns inte längre (docs/utan-spelledare.md,
 docs/utan-hemligheten.md), så idé 11, 19 och 20 är inaktuella.
 
@@ -53,7 +53,7 @@ docs/utan-hemligheten.md), så idé 11, 19 och 20 är inaktuella.
 
 ## Klasser och föremål
 
-13. ~~**Nya klasser.**~~ Byggda 2026-11-25 (docs/nya-klasser.md) och
+13. ~~**Nya klasser.**~~ Byggda 2026-11-25 (docs/historik/nya-klasser.md) och
     borttagna igen 2026-12-13 (docs/utan-hemligheten.md).
 14. ~~**Föremål med två sidor.**~~ Byggda 2026-11-25 (docs/tva-sidor.md).
 15. ~~**Kombinationer.**~~ Byggda 2026-11-25 (docs/kombinationer.md).

@@ -1,7 +1,7 @@
 # Provspelare som spelar mer som människor
 
 Förslag 2026-12-13. Allt är byggt samma dag; provspelet står i
-docs/provspel-2026-12-13.md.
+docs/provspel/provspel-2026-12-13.md.
 
 ## Varför
 

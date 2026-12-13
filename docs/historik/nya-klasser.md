@@ -1,6 +1,6 @@
 # Tre nya klasser
 
-Idé 13 i [ideer.md](ideer.md), byggd 2026-11-25: Gravplundraren,
+Idé 13 i [../ideer.md](../ideer.md), byggd 2026-11-25: Gravplundraren,
 Lyssnaren och Ormens präst. Klasserna är elva, och ingen klass finns två
 gånger i samma torn.
 

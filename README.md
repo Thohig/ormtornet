@@ -1354,7 +1354,7 @@ Sammanfattningen säger hur ofta robotarna nådde kammaren, vad de gjorde
 som människor och vilka händelser, föremål och spelkort som aldrig
 syntes, alltså vad provet inte har provat.
 Kräver Node 22 eller senare. Provspelet 2026-11-21
-beskrivs i [docs/provspel-2026-11-21.md](docs/provspel-2026-11-21.md).
+beskrivs i [docs/provspel/provspel-2026-11-21.md](docs/provspel/provspel-2026-11-21.md).
 
 ### Molnprovet
 

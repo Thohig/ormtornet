@@ -6,7 +6,7 @@ den som anföll, annars den som kom först in i tornet, eftersom skatten
 är hemlig.
 
 Sedan 2026-11-24 finns inte Parera och Undan, och i strid står Vänta,
-Anfall, Sök och Drick ([bara-anfall.md](bara-anfall.md)).
+Anfall, Sök och Drick ([../bara-anfall.md](../bara-anfall.md)).
 
 ## Läget i dag
 

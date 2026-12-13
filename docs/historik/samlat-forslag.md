@@ -8,7 +8,7 @@ eftersom skatten är hemlig. Det här samlar
 fråga och en ordning att bygga i. Detaljerna står i de två dokumenten.
 
 Sedan 2026-11-24 finns inte Parera och Undan, och i strid står Vänta,
-Anfall, Sök och Drick ([bara-anfall.md](bara-anfall.md)).
+Anfall, Sök och Drick ([../bara-anfall.md](../bara-anfall.md)).
 
 ## Målet
 

@@ -11,7 +11,7 @@ spelar.
 - Robotarna skriver korten (`▣`), rumskortet (`▢`), beskeden (`»`) och
   svaren i panelen Nu (`…`), och webbläsarprovet letar efter rumskortet
   och minikorten på spelkortet (docs/utan-loggen.md, steg 6). Provspelet
-  står i docs/provspel-2026-12-13-5.md: inga fel.
+  står i docs/provspel/provspel-2026-12-13-5.md: inga fel.
 
 ### Utan loggen: loggen är borta
 
@@ -198,7 +198,7 @@ spelar.
   att få hela beskrivningen igen.
 - Rösten om fröet gäller en vandring; nästa gång i lobbyn börjar den om.
 - Det egna tornet går att markera i salen också när alla platser är
-  tagna (docs/provspel-2026-12-13-3.md).
+  tagna (docs/provspel/provspel-2026-12-13-3.md).
 
 ### Gå tillbaka in i tornet
 
@@ -228,7 +228,7 @@ spelar.
 
 - Ett föremål man hittar, tar upp eller fogar ihop har ett kort som först
   säger hur man fick det (under en lös sten, två som fogades ihop) och
-  sedan vad det gör. I loggen står kortraden (docs/kort-och-loggen.md,
+  sedan vad det gör. I loggen står kortraden (docs/historik/kort-och-loggen.md,
   steg 4).
 
 ### Kortraden för rundans kort
@@ -237,7 +237,7 @@ spelar.
   drycken, källan, källarvalven, döden, ute, förbannelsen, föremålet som
   vänder, näven, striden mellan vandrare, tornets händelser, ormens blick,
   Tornet drar tillbaka och kistan står bara på sitt kort. I loggen står
-  kortraden (docs/kort-och-loggen.md, steg 3).
+  kortraden (docs/historik/kort-och-loggen.md, steg 3).
 - Fäller man varelsen står hur rundan gick i loggen, eftersom kortet då
   visar att den föll. Den som är kvar när solen går ner får raden i loggen
   som förut, eftersom kortet bara står i Din vandring.
@@ -247,14 +247,14 @@ spelar.
 - Porten som stängs, solen som nästan är nere, solen som går ner med
   timglaset, timglaset och uppvaknandet står nu i Din vandring och som
   kortrad i loggen, i stället för texten en gång till
-  (docs/kort-och-loggen.md, steg 2). De som är ute eller döda och inte får
+  (docs/historik/kort-och-loggen.md, steg 2). De som är ute eller döda och inte får
   kortet får raden som förut.
 
 ### Kortraden i loggen: ekot och varslet
 
 - Ekot och varslet står bara på sitt spelkort. I loggen står en kortrad
   med ett minikort och kortets rubrik, och ett klick visar kortet stort
-  (docs/kort-och-loggen.md, steg 1).
+  (docs/historik/kort-och-loggen.md, steg 1).
 - Raden "Ett eko når dig ur väggarna …" är borttagen; rubriken Ett eko
   säger det.
 - Varslet står nu också i Din vandring.
@@ -394,7 +394,7 @@ spelar.
 - `verktyg/provsammanfattning.mjs` räknar ihop vad robotarna såg och
   säger vilka händelser, föremål och spelkort som aldrig syntes.
 - Provspelet med 60 vandringar hittade inga trasiga texter
-  (docs/provspel-2026-12-13.md). Inget i spelet är ändrat.
+  (docs/provspel/provspel-2026-12-13.md). Inget i spelet är ändrat.
 
 ### Lättare händelser
 
@@ -721,7 +721,7 @@ spelar som vanligt:
 - En sida för ett torn som har stängt frågar inte längre servern varje
   sekund.
 - Provspelet över internet med robotar är gjort; provet med människor
-  står i docs/provspel-2026-12-12.md.
+  står i docs/provspel/provspel-2026-12-12.md.
 
 ### Tornet i molnet, steg 8
 
@@ -781,7 +781,7 @@ gång på 2 000 vandringar:
 
 ### Berättelsen, solen och källarvalven
 
-Provspelets fyra förslag (docs/provspel-2026-11-26.md):
+Provspelets fyra förslag (docs/provspel/provspel-2026-11-26.md):
 
 - Den som var kvar när solen gick ner får guldet nämnt i berättelsen och
   på sin rad, och står som "förlorad med 193 guld" i placeringen.
@@ -836,7 +836,7 @@ Provspelets fyra förslag (docs/provspel-2026-11-26.md):
 - Den som är död eller ute hör inte samma ljud två gånger samma runda.
 - Berättelsen säger hur många portar som slöt sig efter den sista porten,
   inte efter den första.
-- docs/provspel-2026-11-25-3.md har fem förslag, bland dem att Tornet
+- docs/provspel/provspel-2026-11-25-3.md har fem förslag, bland dem att Tornet
   drar tillbaka inte kostar den som dras in något och att striderna mot
   gestalten i fjällrustning kan bli mycket långa.
 
@@ -936,7 +936,7 @@ Provspelets fyra förslag (docs/provspel-2026-11-26.md):
   kunde det stå "Åt {horn} …" när händelsen skedde rakt ovanför.
 - Ormens präst får alltid en ny näve när hen kommer in i kammaren igen,
   också efter att kammaren har flyttat.
-- Se [provspel-2026-11-25-2.md](provspel-2026-11-25-2.md), med sex
+- Se [provspel/provspel-2026-11-25-2.md](provspel/provspel-2026-11-25-2.md), med sex
   förslag.
 
 ### Mörkret har tangenter vid väggarna
@@ -1030,7 +1030,7 @@ Provspelets fyra förslag (docs/provspel-2026-11-26.md):
 - Översta raden visade "runda 2 8 s", som lätt läses som 28 sekunder.
   Nu står det "runda 2 · 8 s".
 - Textkontrollen märker två tal i rad före ett ord.
-- Provspelet står i docs/provspel-2026-11-25.md.
+- Provspelet står i docs/provspel/provspel-2026-11-25.md.
 
 ### Reprisen
 
@@ -1356,7 +1356,7 @@ Provspelets fyra förslag (docs/provspel-2026-11-26.md):
   `web/map.js`). På en skärm smalare än 760 punkter är det som förut.
 - Fjällrustningen mot Kartritaren är prövad i simuleringen och lämnad som
   den är; se `docs/att-gora.md`.
-- Provspelet står i [provspel-2026-11-24.md](provspel-2026-11-24.md).
+- Provspelet står i [provspel/provspel-2026-11-24.md](provspel/provspel-2026-11-24.md).
 
 ## 2026-11-23
 
@@ -1548,7 +1548,7 @@ Provspelets fyra förslag (docs/provspel-2026-11-26.md):
 ### Provspelet 2026-11-22
 
 Rättat efter en timmes provspel (se
-[provspel-2026-11-22.md](provspel-2026-11-22.md)):
+[provspel/provspel-2026-11-22.md](provspel/provspel-2026-11-22.md)):
 
 - Spelkortet: ett litet kort från en äldre runda, som Tre tecken eller ett
   varsel, visas inte längre efter en nyare rundas kort.
@@ -2141,7 +2141,7 @@ Efter en simulering av sex strategier i 1000 vandringar (se
 
 ### Provspelet dokumenterat
 
-- [provspel-2026-11-21.md](provspel-2026-11-21.md) beskriver provspelet:
+- [provspel/provspel-2026-11-21.md](provspel/provspel-2026-11-21.md) beskriver provspelet:
   hur det gick till, de 16 punkterna, vad som byggdes och vad som inte är
   provat. Småsakerna som inte ändrades står i
   [att-gora.md](att-gora.md).
@@ -2940,7 +2940,7 @@ Efter en simulering av sex strategier i 1000 vandringar (se
 - Tornet väntar när ingen människa är ansluten. Förut gick rundorna så fort
   AI:n hann välja, så ett nätavbrott kunde kosta halva vandringen.
 - Tab heter "byt mål" i styrningen, så att raden får plats.
-- README, `docs/fler-spelare.md` och `docs/spelledaren.md` beskriver det
+- README, `docs/fler-spelare.md` och `docs/historik/spelledaren.md` beskriver det
   nya. Introts första 15 sekunder ligger under "Prova med människor" i
   `docs/att-gora.md`.
 - Tornet kraschade om en vandrare kom tillbaka just när AI:n hade tagit

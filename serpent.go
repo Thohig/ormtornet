@@ -342,7 +342,7 @@ func (g *Game) wakeSerpent() {
 }
 
 // wakeLine lägger uppvaknandet i Din vandring och kortraden i loggen, så
-// att texten bara står på kortet (docs/kort-och-loggen.md).
+// att texten bara står på kortet (docs/historik/kort-och-loggen.md).
 func (g *Game) wakeLine(p *Player, name, text string) {
 	c := gameCard{Slag: "vaknar", Bild: "vaknar", Rubrik: name, Text: text}
 	g.journeyCard(p, c)

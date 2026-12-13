@@ -665,7 +665,7 @@ func (g *Game) flute(p *Player, i int) int {
 
 // itemCard lägger föremålets spelkort, med namnet och vad det gör, och
 // kortraden i loggen. lead är hur vandraren fick det (under en sten, två
-// som fogades ihop) och står först på kortet (docs/kort-och-loggen.md).
+// som fogades ihop) och står först på kortet (docs/historik/kort-och-loggen.md).
 func (g *Game) itemCard(p *Player, t *ItemType, lead string) {
 	text := t.Beskrivning
 	if lead != "" {
@@ -849,7 +849,7 @@ func (g *Game) portGrace() bool {
 		// Timglaset säger själv att solen står kvar för en, och bäraren
 		// får ett stort kort, som solkortet (docs/smasakerna.md). Texten
 		// står på kortet och i Din vandring, och kortraden i loggen
-		// (docs/kort-och-loggen.md).
+		// (docs/historik/kort-och-loggen.md).
 		if g.useItemSay(p, "timglas", func(text string) {
 			c := gameCard{Slag: "foremal", Bild: "timglas", Rubrik: g.data.Text("kort_timglas"), Text: text, Stor: true}
 			g.sendCard(p, c)

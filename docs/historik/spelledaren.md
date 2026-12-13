@@ -21,7 +21,7 @@ Byggt (README beskriver hur det fungerar):
   spelarsidan, som visar märket spelledare och knappen Värdsidan i lobbyn
   och slutet. Adressen under Bjud in visas bara med Visa adressen.
 - `Ormtornet.app` via `./skapa-app.sh`. Den bygger från repot och kräver Go.
-- Värdsidan på GitHub Pages (2026-11-21, [github-pages.md](github-pages.md)):
+- Värdsidan på GitHub Pages (2026-11-21, [../github-pages.md](../github-pages.md)):
   den visas i tornets flik, skalet, och har under Bjud in en länk i
   stället för adressen på samma wifi (QR-koden togs bort 2026-11-22), en varning om att hålla
   fliken öppen och egna råd under Kommer någon inte in?.

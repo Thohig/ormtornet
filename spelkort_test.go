@@ -530,7 +530,7 @@ func TestCellarComesUpNear(t *testing.T) {
 
 // Ett stort kort, som porten som stängs, står i Din vandring. Kommer det
 // medan rundan avgörs slås det ihop med rundan och blir inte en runda till
-// (docs/kort-och-loggen.md).
+// (docs/historik/kort-och-loggen.md).
 func TestBigCardLineAndJourney(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player

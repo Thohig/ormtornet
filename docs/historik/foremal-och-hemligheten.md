@@ -20,7 +20,7 @@ fungerar under "Föremål" och "Att viska hemligheten" (spoilervarning).
   `fallor.json`), och den som dör tappar sina.
 - Föremålen följer inte med till nästa torn.
 - Alla föremål verkar av sig själva sedan 2026-11-22; inget används med
-  1–3 längre (se [passiva-foremal.md](passiva-foremal.md)).
+  1–3 längre (se [../passiva-foremal.md](../passiva-foremal.md)).
 - Förbannade föremål visar sin baksida första gången den verkar.
 - "Kartan som ljuger" i förslaget blev Kronan av rost, eftersom falska rum
   inte går att göra på ett enkelt sätt.
@@ -40,7 +40,7 @@ fungerar under "Föremål" och "Att viska hemligheten" (spoilervarning).
 - AI-spelarna viskar aldrig.
 
 Hemligheten har sedan byggts ut med ormens namn, byte vid dödande, tornets
-nåd, varslen och tornet som förändras; se [avslojandet.md](avslojandet.md).
+nåd, varslen och tornet som förändras; se [../avslojandet.md](../avslojandet.md).
 
 ## Inte byggt
 
