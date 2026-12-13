@@ -1865,7 +1865,7 @@ func (g *Game) resolve() {
 		g.endGame()
 	case g.sun <= 0 && !g.graceUsed && g.anyGracedInside():
 		text := g.data.Text("solnedgang")
-		g.logAll(text, "varn")
+		g.logOutside(text, "varn")
 		g.bigCardInside(gameCard{Slag: "sol", Bild: "sol", Rubrik: g.data.Text("kort_sol"), Text: text})
 		g.soundAll("solnedgang")
 		g.portGrace()
@@ -1941,10 +1941,12 @@ func (g *Game) sunWarning(before int) {
 	}
 	if key != "" {
 		text := g.data.Text(key, "sol", strconv.Itoa(g.sun))
-		g.logAll(text, "varn")
 		g.soundAll("solvarning")
 		if key == "sol_snart" {
+			g.logOutside(text, "varn")
 			g.bigCardInside(gameCard{Slag: "sol", Bild: "sol", Rubrik: g.data.Text("kort_sol"), Text: text})
+		} else {
+			g.logAll(text, "varn")
 		}
 	}
 }

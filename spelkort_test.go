@@ -524,3 +524,40 @@ func TestCellarComesUpNear(t *testing.T) {
 		}
 	}
 }
+
+// Ett stort kort, som porten som stängs, står i Din vandring och som
+// kortrad i loggen. Kommer det medan rundan avgörs slås det ihop med
+// rundan och blir inte en runda till (docs/kort-och-loggen.md).
+func TestBigCardLineAndJourney(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	drain(a)
+	c := gameCard{Slag: "port", Bild: "port", Rubrik: "Porten", Text: "En port stängs."}
+	g.bigCardInside(c)
+	var line *logMsg
+	for _, b := range drain(a) {
+		var l logMsg
+		if json.Unmarshal(b, &l) == nil && l.T == "log" {
+			if l.Kort == nil || l.C != "kortlinje" {
+				t.Fatalf("en rad utan kort: %+v", l)
+			}
+			line = &l
+		}
+	}
+	if line == nil || line.Kort.Text != c.Text {
+		t.Fatalf("kortraden: %+v", line)
+	}
+	g.addJourney(p, nil, nil, false, false)
+	n := 0
+	for _, jr := range p.journal {
+		if jr.Round == g.round {
+			n++
+			if len(jr.Cards) != 1 || jr.Cards[0].Text != c.Text {
+				t.Fatalf("rundan i Din vandring: %+v", jr)
+			}
+		}
+	}
+	if n != 1 {
+		t.Fatalf("rundan står %d gånger i Din vandring", n)
+	}
+}

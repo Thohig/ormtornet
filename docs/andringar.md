@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-13
 
+### De stora korten i Din vandring
+
+- Porten som stängs, solen som nästan är nere, solen som går ner med
+  timglaset, timglaset och uppvaknandet står nu i Din vandring och som
+  kortrad i loggen, i stället för texten en gång till
+  (docs/kort-och-loggen.md, steg 2). De som är ute eller döda och inte får
+  kortet får raden som förut.
+
 ### Kortraden i loggen: ekot och varslet
 
 - Ekot och varslet står bara på sitt spelkort. I loggen står en kortrad

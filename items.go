@@ -233,6 +233,12 @@ func (g *Game) pickUp(p *Player) {
 // useItem förbrukar en användning av föremålet id, om vandraren har det, och
 // berättar vad som händer. Föremål som verkar hela vandringen förbrukas inte.
 func (g *Game) useItem(p *Player, id string, vars ...string) bool {
+	return g.useItemSay(p, id, func(text string) { g.logTo(p, text, "info") }, vars...)
+}
+
+// useItemSay är useItem, men det föremålet säger när det verkar går till
+// say i stället för till loggen, till exempel till ett spelkort.
+func (g *Game) useItemSay(p *Player, id string, say func(string), vars ...string) bool {
 	it := p.has(id)
 	if it == nil {
 		return false
@@ -240,7 +246,7 @@ func (g *Game) useItem(p *Player, id string, vars ...string) bool {
 	t := g.data.itemType(id)
 	if t != nil {
 		if text := pick(t.Verkar); text != "" {
-			g.logTo(p, fill(text, vars...), "info")
+			say(fill(text, vars...))
 		}
 	}
 	// Bara föremålets egna användningar räknas ner, inte de delar som
@@ -804,14 +810,16 @@ func (g *Game) portGrace() bool {
 		if p == nil || p.Status != statusIn {
 			continue
 		}
-		if g.useItem(p, "timglas") {
-			// Timglaset säger själv att solen står kvar för en, och bäraren
-			// får ett stort kort, som solkortet (docs/smasakerna.md).
-			text := ""
-			if t := g.data.itemType("timglas"); t != nil {
-				text = pick(t.Verkar)
-			}
-			g.sendCard(p, gameCard{Slag: "foremal", Bild: "timglas", Rubrik: g.data.Text("kort_timglas"), Text: text, Stor: true})
+		// Timglaset säger själv att solen står kvar för en, och bäraren
+		// får ett stort kort, som solkortet (docs/smasakerna.md). Texten
+		// står på kortet och i Din vandring, och kortraden i loggen
+		// (docs/kort-och-loggen.md).
+		if g.useItemSay(p, "timglas", func(text string) {
+			c := gameCard{Slag: "foremal", Bild: "timglas", Rubrik: g.data.Text("kort_timglas"), Text: text, Stor: true}
+			g.sendCard(p, c)
+			g.journeyCard(p, c)
+			g.cardLine(p, c)
+		}) {
 			continue
 		}
 		p.Status = statusLost

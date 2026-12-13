@@ -289,7 +289,7 @@ func (g *Game) wakeSerpent() {
 			inside = append(inside, p)
 		} else {
 			text := pick(o.VaknarAndra)
-			g.logTo(p, text, "varn")
+			g.wakeLine(p, name, text)
 			msgs[p] = wakeMsg{T: "vaknar", Namn: name, Text: text}
 		}
 	}
@@ -300,7 +300,7 @@ func (g *Game) wakeSerpent() {
 		g.goldNote(p, "ormen", -lost)
 		dmg := max(0, o.Skada-int(g.classVal(p, "ormskada", 0)))
 		text := fill(pick(o.KastasUt), "forlust", strconv.Itoa(lost), "skada", strconv.Itoa(dmg))
-		g.logTo(p, text, "varn")
+		g.wakeLine(p, name, text)
 		msgs[p] = wakeMsg{T: "vaknar", Namn: name, Text: text, Inne: true, Forlust: lost, Skada: dmg}
 		p.hurt("ormen", "")
 		g.damage(p, dmg, true)
@@ -333,6 +333,14 @@ func (g *Game) wakeSerpent() {
 		}
 		g.send(p.client, m)
 	}
+}
+
+// wakeLine lägger uppvaknandet i Din vandring och kortraden i loggen, så
+// att texten bara står på kortet (docs/kort-och-loggen.md).
+func (g *Game) wakeLine(p *Player, name, text string) {
+	c := gameCard{Slag: "vaknar", Bild: "vaknar", Rubrik: name, Text: text}
+	g.journeyCard(p, c)
+	g.cardLine(p, c)
 }
 
 // moveChamber: när ormen har vaknat kryper den till en ny kammare, med

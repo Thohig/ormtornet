@@ -285,6 +285,14 @@ func (g *Game) hurtBy(p *Player) string {
 // stuck: vandraren satt fast när rundan började, så att en tyst runda säger
 // "Du satt fast" och inte att vandraren stod kvar.
 func (g *Game) addJourney(p *Player, lines []summaryLine, room *roomMsg, tower, stuck bool, cards ...gameCard) {
+	// Ett kort som kom medan rundan avgjordes, som uppvaknandet, har redan
+	// lagt rundan i Din vandring (journeyCard). Den slås ihop med den här.
+	var early []gameCard
+	if n := len(p.journal); n > 0 && p.journal[n-1].Round == g.round && !p.journal[n-1].quiet {
+		early = p.journal[n-1].Cards
+		p.journal = p.journal[:n-1]
+	}
+	cards = append(slices.Clone(cards), early...)
 	quiet := room == nil && len(cards) == 0
 	for _, l := range lines {
 		if !l.journey || l.why != "" || l.Text != g.data.Text("sam_inget") {

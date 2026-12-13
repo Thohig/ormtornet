@@ -57,7 +57,6 @@ func (g *Game) closePorts() {
 		g.reveal(c.x, c.y).Shut = true
 		horn := g.data.Horn[g.portNext]
 		text := g.data.Text("port_stangs", "horn", horn)
-		g.tellInside(text, "varn")
 		g.bigCardInside(gameCard{Slag: "port", Bild: "port", Rubrik: g.data.Text("kort_port"), Text: text})
 		g.soundAll("niva")
 		g.chronicle("kronika_port", "horn", horn)

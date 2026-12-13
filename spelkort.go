@@ -119,6 +119,20 @@ func (g *Game) bigCardInside(c gameCard) {
 	for _, p := range g.players {
 		if p != nil && p.Status == statusIn {
 			g.send(p.client, bigMsg{T: "storkort", Kort: c})
+			// Kortet står i Din vandring, och kortraden i loggen
+			// (docs/kort-och-loggen.md).
+			g.journeyCard(p, c)
+			g.cardLine(p, c)
+		}
+	}
+}
+
+// logOutside skriver en rad till alla som inte är kvar i tornet: de som
+// inte får det stora kortet (bigCardInside).
+func (g *Game) logOutside(text, class string) {
+	for _, p := range g.players {
+		if p != nil && p.Status != statusIn {
+			g.logTo(p, text, class)
 		}
 	}
 }

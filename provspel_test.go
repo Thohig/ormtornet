@@ -129,8 +129,15 @@ func TestShortSunWarningsInOrder(t *testing.T) {
 		g.sunWarning(before)
 		for len(a.send) > 0 {
 			var m logMsg
-			if json.Unmarshal(<-a.send, &m) == nil && m.T == "log" && strings.Contains(m.Text, "Solen") {
-				got = append(got, m.Text)
+			if json.Unmarshal(<-a.send, &m) == nil && m.T == "log" {
+				// Inne i tornet är varningen en kortrad med texten på kortet.
+				text := m.Text
+				if m.Kort != nil {
+					text = m.Kort.Text
+				}
+				if strings.Contains(text, "Solen") {
+					got = append(got, text)
+				}
 			}
 		}
 	}

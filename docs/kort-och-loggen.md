@@ -1,6 +1,6 @@
 # Korten och loggen
 
-Förslag 2026-12-13. Steg 1 är byggt.
+Förslag 2026-12-13. Steg 1–2 är byggda.
 
 En text som står på ett spelkort behöver inte stå i loggen också. Ett
 exempel är ekot vid nivåbytet: kortet Tornet förändras har raden om
