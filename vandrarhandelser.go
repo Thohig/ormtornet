@@ -480,36 +480,66 @@ func (g *Game) magpieAny() bool {
 	return false
 }
 
-// wallPair är två vandrare i grannrum utan dörr emellan, där väggen kan
-// falla, och riktningen från den förste till den andre.
-func (g *Game) wallPair() (*Player, *Player, Dir, bool) {
+// wallPair är en vandrare a vars vägg kan rasa åt en annan vandrare b
+// högst wallReach rum bort: d är riktningen från a, och next är sant när b
+// står i rummet bakom väggen. Båda måste stå i vanliga rum utan dörr
+// emellan; rummet bakom väggen är också ett vanligt rum.
+func (g *Game) wallPair() (a, b *Player, d Dir, next bool, ok bool) {
 	type pair struct {
 		a, b *Player
 		d    Dir
 	}
 	var pairs []pair
 	in := g.inside()
-	for i, a := range in {
-		for _, b := range in[i+1:] {
-			if a.Cellar > 0 || b.Cellar > 0 {
+	for _, p := range in {
+		for _, q := range in {
+			if p == q || p.Cellar > 0 || q.Cellar > 0 || g.rooms[p.Y][p.X].Kind != "rum" {
 				continue
 			}
-			for d := North; d <= West; d++ {
-				if a.X+dirDX[d] != b.X || a.Y+dirDY[d] != b.Y {
+			dx, dy := q.X-p.X, q.Y-p.Y
+			if dist := abs(dx) + abs(dy); dist == 0 || dist > wallReach {
+				continue
+			}
+			// Väggen åt det håll där den andra är längst bort, och åt det
+			// andra hållet om den inte kan rasa.
+			for _, d := range wallDirs(dx, dy) {
+				nx, ny := p.X+dirDX[d], p.Y+dirDY[d]
+				if !g.inBounds(nx, ny) || g.rooms[p.Y][p.X].Doors[d] || g.rooms[ny][nx].Kind != "rum" {
 					continue
 				}
-				ra, rb := &g.rooms[a.Y][a.X], &g.rooms[b.Y][b.X]
-				if !ra.Doors[d] && ra.Kind == "rum" && rb.Kind == "rum" {
-					pairs = append(pairs, pair{a, b, d})
-				}
+				pairs = append(pairs, pair{p, q, d})
+				break
 			}
 		}
 	}
 	if len(pairs) == 0 {
-		return nil, nil, 0, false
+		return nil, nil, 0, false, false
 	}
-	p := pairs[g.rng.IntN(len(pairs))]
-	return p.a, p.b, p.d, true
+	pp := pairs[g.rng.IntN(len(pairs))]
+	return pp.a, pp.b, pp.d, pp.a.X+dirDX[pp.d] == pp.b.X && pp.a.Y+dirDY[pp.d] == pp.b.Y, true
+}
+
+// wallReach är hur många rum bort den andra vandraren kan stå när väggen
+// rasar (Väggen faller).
+const wallReach = 3
+
+// wallDirs är riktningarna mot (dx, dy), den längsta först.
+func wallDirs(dx, dy int) []Dir {
+	var xs, ys []Dir
+	if dx > 0 {
+		xs = []Dir{East}
+	} else if dx < 0 {
+		xs = []Dir{West}
+	}
+	if dy > 0 {
+		ys = []Dir{South}
+	} else if dy < 0 {
+		ys = []Dir{North}
+	}
+	if abs(dy) > abs(dx) {
+		return append(ys, xs...)
+	}
+	return append(xs, ys...)
 }
 
 // swapPair är två vandrare i olika vanliga rum, utan varelser, som golvet

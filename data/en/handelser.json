@@ -153,12 +153,15 @@
       {
         "id": "vagg",
         "rubrik": "The wall falls",
-        "bok": "The wall between two wanderers in neighbouring rooms collapses, leaving an opening. Both know someone is on the other side.",
+        "bok": "A wall collapses towards another wanderer at most three rooms away, leaving an opening. Both know which way the other one is.",
         "text": [
           "To the {horn} a wall collapses with a roar."
         ],
         "har": [
           "The wall to the {riktning} collapses in a cloud of dust. Through the opening you glimpse someone in the next room."
+        ],
+        "har_annars": [
+          "The wall to the {riktning} collapses in a cloud of dust. Through the opening you hear someone moving further off to the {mot}."
         ]
       },
       {

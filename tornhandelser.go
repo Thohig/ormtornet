@@ -81,7 +81,7 @@ func (g *Game) eventPossible(id string) bool {
 	case "skata":
 		return g.magpieAny()
 	case "vagg":
-		_, _, _, ok := g.wallPair()
+		_, _, _, _, ok := g.wallPair()
 		return ok
 	case "kista":
 		_, _, ok := g.chestSpot()
@@ -233,18 +233,27 @@ func (g *Game) runTowerEvent(id string) bool {
 		vars[r] = []string{"foremal", name, "horn", g.hornToward(r.X, r.Y, v.X, v.Y)}
 		after = func() { g.catchItem(r, it) }
 	case "vagg":
-		a, b, d, ok := g.wallPair()
+		a, b, d, next, ok := g.wallPair()
 		if !ok {
 			return false
 		}
+		nx, ny := a.X+dirDX[d], a.Y+dirDY[d]
 		g.rooms[a.Y][a.X].Doors[d] = true
-		g.rooms[b.Y][b.X].Doors[d.Opp()] = true
-		a.known[b.Y][b.X] = true
-		b.known[a.Y][a.X] = true
+		g.rooms[ny][nx].Doors[d.Opp()] = true
+		a.known[ny][nx] = true
 		x, y = a.X, a.Y
-		hit = map[*Player]bool{a: true, b: true}
-		vars[a] = []string{"riktning", g.data.Riktningar[d]}
-		vars[b] = []string{"riktning", g.data.Riktningar[d.Opp()]}
+		hit = map[*Player]bool{a: true}
+		vars[a] = []string{"riktning", g.data.Riktningar[d], "mot", g.hornToward(a.X, a.Y, b.X, b.Y)}
+		if next {
+			// Den andra står bakom väggen: båda skymtar varandra.
+			b.known[a.Y][a.X] = true
+			hit[b] = true
+			vars[b] = []string{"riktning", g.data.Riktningar[d.Opp()]}
+		} else {
+			// Den andra står längre bort och hör väggen rasa; den vars vägg
+			// rasade hör någon röra sig åt det hållet (har_annars).
+			alt[a] = true
+		}
 	case "kista":
 		cx, cy, ok := g.chestSpot()
 		if !ok {

@@ -239,7 +239,9 @@ func (g *Game) openPassage(s passage) {
 func (g *Game) wearyMonster(rounds int) (*Monster, int, int, bool) {
 	var ms []*Monster
 	for _, m := range g.monsters {
-		if m.lastFight == g.round && m.fightRounds >= rounds && g.playerIn(m.X, m.Y) {
+		// Striden pågår: någon stred mot den den här rundan eller förra,
+		// och står kvar i rummet.
+		if m.lastFight >= g.round-1 && m.fightRounds >= rounds && g.playerIn(m.X, m.Y) {
 			ms = append(ms, m)
 		}
 	}

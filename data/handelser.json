@@ -49,7 +49,7 @@
       },
       {
         "id": "doden",
-        "vikt": 2,
+        "vikt": 3,
         "max": 2,
         "bild": "doden",
         "rubrik": "Den döde vandrar",
@@ -152,7 +152,7 @@
       },
       {
         "id": "tillbaka",
-        "vikt": 2,
+        "vikt": 3,
         "max": 1,
         "bild": "tillbaka",
         "rubrik": "Tornet drar tillbaka",
@@ -212,16 +212,19 @@
       },
       {
         "id": "vagg",
-        "vikt": 2,
+        "vikt": 4,
         "max": 2,
         "bild": "vagg_faller",
         "rubrik": "Väggen faller",
-        "bok": "Väggen mellan två vandrare i grannrum rasar, och där finns nu en öppning. Båda vet att någon står på andra sidan.",
+        "bok": "En vägg rasar åt en annan vandrare som står högst tre rum bort, och där finns nu en öppning. Båda vet åt vilket håll den andra står.",
         "text": [
           "Åt {horn} rasar en vägg med ett dån."
         ],
         "har": [
           "Väggen åt {riktning} rasar i ett moln av damm. Genom öppningen skymtar du någon i rummet bredvid."
+        ],
+        "har_annars": [
+          "Väggen åt {riktning} rasar i ett moln av damm. Genom öppningen hör du någon röra sig längre bort åt {mot}."
         ]
       },
       {
@@ -239,7 +242,7 @@
       },
       {
         "id": "vrider",
-        "vikt": 1,
+        "vikt": 2,
         "max": 1,
         "bild": "vrider",
         "rubrik": "Golvet vrider sig",
@@ -278,7 +281,7 @@
       },
       {
         "id": "visar",
-        "vikt": 2,
+        "vikt": 4,
         "max": 2,
         "bild": "fallor_visar",
         "rubrik": "Fällorna visar sig",
@@ -289,7 +292,7 @@
       },
       {
         "id": "varm",
-        "vikt": 2,
+        "vikt": 3,
         "max": 1,
         "bild": "varm_vag",
         "rubrik": "Den varma vägen",
@@ -314,7 +317,7 @@
       },
       {
         "id": "undan",
-        "vikt": 2,
+        "vikt": 4,
         "max": 2,
         "bild": "undan",
         "rubrik": "Varelsen drar sig undan",

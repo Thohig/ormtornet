@@ -6,6 +6,20 @@ spelar.
 
 ## 2026-12-13
 
+### De sällsynta händelserna
+
+- Väggen faller kunde nästan aldrig hända, eftersom två vandrare måste
+  stå vägg i vägg. Nu rasar väggen åt en annan vandrare som står högst tre
+  rum bort; står hen längre bort än rummet bredvid hör den vars vägg
+  rasade någon röra sig åt det hållet. Den kom 0–2 gånger på 400
+  vandringar och kommer nu ungefär var femtonde.
+- Varelsen drar sig undan gäller en strid som har pågått i tre rundor,
+  också om ingen stred just den rundan.
+- Vikterna är högre för de händelser som sällan är möjliga: Väggen faller,
+  Varelsen drar sig undan och Fällorna visar sig 4, Den döde vandrar, Den
+  varma vägen och Tornet drar tillbaka 3, och Golvet vrider sig 2. Alla
+  händelser kommer nu minst var sextonde vandring med fyra vandrare.
+
 ### Rättat efter provspelet
 
 - Den som går ut ur sin port och tillbaka känner igen den, i stället för
