@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-13
 
+### Det man hör blir spelkort
+
+- Andetagen bakom väggen, andetagen för alla vid nivå 2, näven ur
+  guldhögen och skriket när någon dör är spelkort med egna bilder. I
+  loggen står kortraden i stället för texten (docs/ljuden-som-kort.md,
+  steg 1). Den som är ute eller död hör dem som förut, som en rad.
+- Den som blir kvar när en annan vandrare bär timglaset får sitt sista
+  kort direkt, och det står överst i Din vandring.
+
 ### De sällsynta händelserna
 
 - Väggen faller kunde nästan aldrig hända, eftersom två vandrare måste

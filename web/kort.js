@@ -318,6 +318,38 @@ ${[34, 50, 66].map((y, i) => `<path d="M44 ${y}q6 -${4 + i} 12 0" fill="none" st
 <path d="M34 50l-8 0M66 50l8 0" stroke="${BRUN}" stroke-width="2" stroke-linecap="round"/>
 <path d="M26 50l4 -3v6zM74 50l-4 -3v6z" fill="${BRUN}"/>`;
 
+  // ---- Det man hör (docs/ljuden-som-kort.md) ----
+
+  // Något andas bakom väggen: en stenvägg med en varm glöd mitt i, och
+  // ånga som pressas ut ur fogarna.
+  BILDER.andetag = () => `<rect x="6" y="6" width="88" height="88" rx="6" fill="#2a2018" opacity="0.35"/>
+<ellipse cx="50" cy="52" rx="30" ry="26" fill="#c8642a" opacity="0.28"/>
+<ellipse cx="50" cy="52" rx="16" ry="14" fill="#e8a83a" opacity="0.3"/>
+${[10, 26, 42, 58, 74].map((y, r) => [r % 2 ? 6 : 18, r % 2 ? 34 : 46, r % 2 ? 62 : 74].map((x) => `<rect x="${x}" y="${y}" width="${Math.min(26, 94 - x)}" height="13" rx="2" fill="${MORK_STEN}" opacity="0.75" stroke="${BLAECK}" stroke-width="0.8"/>`).join("")).join("")}
+${[[34, 38], [62, 54], [44, 70], [58, 24]].map(([x, y], i) => `<path d="M${x} ${y}q${4 + i} -5 ${8 + i} 0q${4} 5 ${9} 0" fill="none" stroke="#efe2c4" stroke-width="1.6" opacity="0.8"/>`).join("")}`;
+
+  // Någon tar en näve: en hand som sträcker sig ner ur mörkret mot en
+  // guldhög.
+  BILDER.nave = () => `<rect x="4" y="4" width="92" height="92" rx="6" fill="#2a2018" opacity="0.5"/>
+<path d="M14 88q36 -30 72 0z" fill="${GULD}" stroke="${BRUN}" stroke-width="1.2"/>
+${[[30, 80], [44, 74], [58, 76], [70, 82], [50, 84], [38, 86]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="1.8" fill="#f0c860" stroke="${BRUN}" stroke-width="0.6"/>`).join("")}
+<path d="M44 6v34q-8 4 -8 14q0 8 6 10l14 2q8 -2 8 -10v-14q0 -6 -4 -6v-30z" fill="#b89a74" stroke="${BLAECK}" stroke-width="1.3"/>
+<path d="M42 56l-6 8M48 60l-3 9M55 61l0 9M61 58l3 8" stroke="${BLAECK}" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="50" cy="68" rx="3.5" ry="1.6" fill="${GULD}"/>`;
+
+  // Ett skrik: en dörröppning i mörkret, och mynt som rullar ut.
+  BILDER.skrik = () => `${vagg()}
+<path d="M32 86v-50q18 -22 36 0v50z" fill="#140e08" stroke="${BLAECK}" stroke-width="1.6"/>
+${[[24, 30], [76, 30], [18, 46], [82, 46]].map(([x, y]) => `<path d="M${x} ${y}l${x < 50 ? -6 : 6} -4M${x} ${y + 6}l${x < 50 ? -8 : 8} 0" stroke="${ROD}" stroke-width="2" stroke-linecap="round" opacity="0.8"/>`).join("")}
+${[[44, 88], [56, 90], [66, 86], [74, 90]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3.6" ry="1.8" fill="${GULD}" stroke="${BRUN}" stroke-width="0.6"/>`).join("")}
+<path d="M70 86l6 4" stroke="${BRUN}" stroke-width="0.8" stroke-dasharray="2 2"/>`;
+
+  // Ljud genom väggarna: en vägg, och ljudvågor som går genom den.
+  BILDER.ljud = () => `${vagg()}
+<rect x="44" y="10" width="12" height="80" rx="2" fill="${MORK_STEN}" opacity="0.85" stroke="${BLAECK}" stroke-width="1"/>
+${[10, 18, 26].map((r, i) => `<path d="M${36 - i * 2} ${50 - r}q-${r * 0.7} ${r} 0 ${r * 2}" fill="none" stroke="${BRUN}" stroke-width="2" opacity="${(0.9 - i * 0.25).toFixed(2)}"/>`).join("")}
+${[10, 18, 26].map((r, i) => `<path d="M${64 + i * 2} ${50 - r}q${r * 0.7} ${r} 0 ${r * 2}" fill="none" stroke="${BRUN}" stroke-width="2" opacity="${(0.6 - i * 0.18).toFixed(2)}"/>`).join("")}`;
+
   // Guld ur sprickan: en vägg med en spricka, och mynt som rasar ut.
   BILDER.spricka = () => `${vagg()}
 <path d="M50 10l-6 18 8 10 -10 16 6 12 -4 16" fill="none" stroke="${BLAECK}" stroke-width="2.6" stroke-linejoin="round"/>

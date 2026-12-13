@@ -818,7 +818,10 @@ func (g *Game) portGrace() bool {
 		}
 		p.Status = statusLost
 		g.chronicle("kronika_forlorad", "namn", p.Name)
-		g.logTo(p, g.data.Text("forlorad_du"), "varn")
+		// Vandringen går vidare för den som bär timglaset, så den som blev
+		// kvar får sitt sista kort nu, med kortraden i loggen, som den som
+		// dör (endCard).
+		g.endCard(p, gameCard{Slag: "forlorad", Bild: "sol", Rubrik: g.data.Text("kort_forlorad"), Text: g.data.Text("forlorad_du"), Stor: true})
 	}
 	return true
 }

@@ -45,8 +45,10 @@ func TestTakeShowsCard(t *testing.T) {
 	if c := got[0].Kort[0]; c.Slag != "ormen" || c.Bild != "sover" || c.Rubrik != "Ormen sover" || c.Text == "" {
 		t.Fatalf("kortet: %+v", c)
 	}
+	// Bo får inte ormkortet, men hör näven och får kortet för den
+	// (docs/ljuden-som-kort.md).
 	for _, s := range summaries(b) {
-		if len(s.Kort) != 0 {
+		if len(s.Kort) != 1 || s.Kort[0].Slag != "nave" {
 			t.Fatalf("Bo fick kort: %+v", s.Kort)
 		}
 	}

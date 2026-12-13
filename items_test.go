@@ -264,6 +264,13 @@ func TestHourglassGraceOnlyForBearer(t *testing.T) {
 	if o.Status != statusLost {
 		t.Fatalf("den andra: %s", o.Status)
 	}
+	// Den som blev kvar får sitt sista kort nu, med kortraden i loggen.
+	if o.lastCard == nil || o.lastCard.Slag != "forlorad" {
+		t.Fatalf("den andra fick inget sista kort: %+v", o.lastCard)
+	}
+	if cards := g.roundCardsOf(o); len(cards) == 0 || cards[0].Slag != "forlorad" {
+		t.Fatalf("kortet står inte bland rundans kort: %+v", cards)
+	}
 }
 
 func TestFluteRedraws(t *testing.T) {

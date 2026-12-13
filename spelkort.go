@@ -86,6 +86,17 @@ func (g *Game) cardLog(p *Player, c gameCard) {
 	g.cardLine(p, c)
 }
 
+// soundCard är ett kort för något vandraren hör (docs/ljuden-som-kort.md):
+// den som är inne får det bland rundans kort och kortraden i loggen, och
+// den som är ute eller död, som också hör tornet, får texten som en rad.
+func (g *Game) soundCard(p *Player, slag, rubrik, text, class string) {
+	if p.Status != statusIn {
+		g.logTo(p, text, class)
+		return
+	}
+	g.cardLog(p, gameCard{Slag: slag, Bild: slag, Rubrik: g.data.Text(rubrik), Text: text})
+}
+
 // journeyCard lägger ett kort som kom mellan rundorna (sendCard) i Din
 // vandring, i den runda som just har avgjorts.
 func (g *Game) journeyCard(p *Player, c gameCard) {
@@ -150,12 +161,13 @@ func (g *Game) logOutside(text, class string) {
 func (g *Game) endCard(p *Player, c gameCard) {
 	c.Rubrik = upperFirst(c.Rubrik)
 	p.lastCard = &c
-	if p.Status == statusOut || p.Status == statusDead {
+	if p.Status == statusOut || p.Status == statusDead || (p.Status == statusLost && g.phase == phasePlay) {
 		g.cardLog(p, c)
 		return
 	}
-	// Den som är kvar när solen går ner får kortet bara i Din vandring,
-	// så texten står i loggen.
+	// Den som är kvar när vandringen tar slut får kortet bara i Din
+	// vandring, så texten står i loggen. Blir hen kvar medan någon annan
+	// vandrar vidare med timglaset kommer kortet som för den som dör.
 	g.logTo(p, c.Text, "varn")
 }
 
@@ -189,6 +201,7 @@ var cardImages = []string{
 	"drom", "tillbaka", "blick", "skottpeng", "skata", "vagg_faller", "kista", "vrider",
 	"kalla", "fallor_somnar", "fallor_visar", "varm_vag", "gang", "undan",
 	"kallare", "varsel",
+	"andetag", "nave", "skrik", "ljud",
 	"ut", "dod", "sol", "port",
 	"legoknekt", "tjuv", "ortkvinna", "kartritare", "ormtjusare", "pilgrim",
 }

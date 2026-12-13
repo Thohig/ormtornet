@@ -58,7 +58,7 @@ func (g *Game) announceDeath(p *Player) {
 		if coins {
 			text += " " + g.data.Text("dod_mynt")
 		}
-		g.logTo(o, text, "varn")
+		g.soundCard(o, "skrik", "kort_skrik", text, "varn")
 		if o.Status == statusIn {
 			o.deaths = append(o.deaths, heard)
 		}

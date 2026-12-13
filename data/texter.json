@@ -373,7 +373,7 @@
   ],
   "spelkort": {
     "_om": "Spelkorten (docs/spelkort.md): ordningen säger vilket kort som vänds upp när flera saker händer samma runda. Det första i listan är viktigast; resten blir minikort.",
-    "ordning": ["dod", "ut", "ormen", "varelse", "vandrare", "falla", "handelse", "forbannelse", "foremal", "guld", "kallare", "varsel", "nivabyte", "dryck"],
+    "ordning": ["dod", "skrik", "ut", "ormen", "andetag", "nave", "varelse", "vandrare", "falla", "handelse", "forbannelse", "foremal", "guld", "kallare", "varsel", "nivabyte", "dryck", "ljud"],
     "berattelse": {
       "_om": "Berättelsen i slutet (berattelse.go, docs/berattelsen.md): krönikans händelser (nycklar) som blir höjdpunkter, med ett spelkort var. Varje händelse väger sitt slags vikt, och forst mer om den är den första av sitt slag; vinnare är hur mycket mer en händelse om den som vann väger. De tyngsta tas med, högst per_slag av varje slag och antal i allt, i den ordning de hände. Varje nyckel berättas med texten ber_ och nyckeln utan kronika_. flera är en text med {antal} när slaget hände flera gånger. Att gå ut och bli kvar står i slutet och inte här.",
       "antal": 7,
@@ -868,6 +868,21 @@
     ],
     "kort_forlorad": [
       "Solen gick ner"
+    ],
+    "kort_andetag": [
+      "Något andas bakom väggen"
+    ],
+    "kort_andetag_alla": [
+      "Andetagen"
+    ],
+    "kort_nave": [
+      "Någon tar en näve"
+    ],
+    "kort_skrik": [
+      "Ett skrik"
+    ],
+    "kort_ljud": [
+      "Ljud genom väggarna"
     ],
     "kort_port": [
       "En port stängs"
