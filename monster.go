@@ -279,7 +279,7 @@ func (g *Game) announceMonster(p *Player) {
 		if len(t.DykerUpp) > 0 {
 			text = t.DykerUpp[m.ID%len(t.DykerUpp)]
 		}
-		g.monsterCard(p, t, t.Kort, text, false)
+		g.monsterCard(p, t, t.Kort, text, false, false)
 	}
 	// Varelsen beskrivs i rumsblocket i slutet av rundan (here.go), med sin
 	// egen text och utan utrop.
@@ -331,23 +331,28 @@ func (g *Game) duel(p *Player, m *Monster) {
 	w := g.weary(m, false)
 	playerHits := g.roll(g.hitChance(g.kraft(p), t.Forsvar, w))
 	monsterHits := g.roll(g.hitChance(t.Kraft, g.forsvar(p), w))
-	var result string // hur rundan gick, för spelkortet
+	var result, class string // hur rundan gick, för spelkortet
 	switch {
 	case playerHits && monsterHits:
 		g.soundTo(p, "hugg")
-		result = g.data.MonsterText("bada_traffar", g.monsterVars(m, p, "skada", strconv.Itoa(t.Skada))...)
-		g.logTo(p, result, "varn")
+		result, class = g.data.MonsterText("bada_traffar", g.monsterVars(m, p, "skada", strconv.Itoa(t.Skada))...), "varn"
 	case playerHits:
 		g.soundTo(p, "hugg")
-		result = g.data.MonsterText("du_traffar", g.monsterVars(m, p)...)
-		g.logTo(p, result, "syn")
+		result, class = g.data.MonsterText("du_traffar", g.monsterVars(m, p)...), "syn"
 	case monsterHits:
-		result = g.data.MonsterText("monster_traffar", g.monsterVars(m, p, "skada", strconv.Itoa(t.Skada))...)
-		g.logTo(p, result, "varn")
+		result, class = g.data.MonsterText("monster_traffar", g.monsterVars(m, p, "skada", strconv.Itoa(t.Skada))...), "varn"
 	default:
 		g.soundTo(p, "parera")
-		result = g.data.MonsterText("inget", g.monsterVars(m, p)...)
-		g.logTo(p, result, "dim")
+		result, class = g.data.MonsterText("inget", g.monsterVars(m, p)...), "dim"
+	}
+	// Rundans kort har hur det gick, och loggen kortraden. Fäller vandraren
+	// varelsen har kortet i stället att den föll, och då står hur det gick
+	// i loggen (docs/kort-och-loggen.md).
+	card := gameCard{Slag: "varelse", Bild: cardImage(t.Bild, t.ID), Rubrik: g.fightName(m, p), Text: result}
+	if playerHits && m.HP-g.data.Monster.Spelarskada <= 0 {
+		g.logTo(p, result, class)
+	} else {
+		g.cardLine(p, card)
 	}
 	if monsterHits {
 		p.hurt("varelse", t.Kort)
@@ -362,7 +367,7 @@ func (g *Game) duel(p *Player, m *Monster) {
 			return
 		}
 	}
-	g.monsterCard(p, t, g.fightName(m, p), result, false)
+	g.addCard(p, card)
 }
 
 // fightName är varelsens korta beskrivning i striden, som i texterna:
@@ -373,9 +378,14 @@ func (g *Game) fightName(m *Monster, p *Player) string {
 }
 
 // monsterCard lägger varelsens spelkort, med den korta beskrivningen som
-// rubrik. fallen är en varelse som vandraren fällde.
-func (g *Game) monsterCard(p *Player, t *MonsterType, rubrik, text string, fallen bool) {
-	g.addCard(p, gameCard{Slag: "varelse", Bild: cardImage(t.Bild, t.ID), Rubrik: rubrik, Text: text, Fallen: fallen})
+// rubrik. fallen är en varelse som vandraren fällde. line skriver också
+// kortraden i loggen, där texten annars skulle stå (docs/kort-och-loggen.md).
+func (g *Game) monsterCard(p *Player, t *MonsterType, rubrik, text string, fallen, line bool) {
+	c := gameCard{Slag: "varelse", Bild: cardImage(t.Bild, t.ID), Rubrik: rubrik, Text: text, Fallen: fallen}
+	g.addCard(p, c)
+	if line {
+		g.cardLine(p, c)
+	}
 }
 
 // freeAttack: spelaren gör något annat än att anfalla, och varelsen
@@ -393,8 +403,7 @@ func (g *Game) freeAttack(p *Player, m *Monster, key string, mod int, always boo
 	if !always && !g.roll(g.hitChance(t.Kraft, g.forsvar(p), mod+g.weary(m, false))) {
 		g.soundTo(p, "parera")
 		text := g.data.MonsterText(key+"_miss", g.monsterVars(m, p)...)
-		g.logTo(p, text, "dim")
-		g.monsterCard(p, t, g.fightName(m, p), text, false)
+		g.monsterCard(p, t, g.fightName(m, p), text, false, true)
 		return
 	}
 	if always {
@@ -405,8 +414,7 @@ func (g *Game) freeAttack(p *Player, m *Monster, key string, mod int, always boo
 		g.logTo(p, g.data.Text(key), "varn")
 	}
 	text := g.data.MonsterText(key+"_traff", g.monsterVars(m, p, "skada", strconv.Itoa(t.Skada))...)
-	g.logTo(p, text, "varn")
-	g.monsterCard(p, t, g.fightName(m, p), text, false)
+	g.monsterCard(p, t, g.fightName(m, p), text, false, true)
 	p.hurt("varelse", t.Kort)
 	g.shieldWear(p)
 	g.damage(p, t.Skada, false)
@@ -434,8 +442,7 @@ func (g *Game) defeat(p *Player, m *Monster) {
 	g.chronicle("kronika_varelse", "namn", p.Name, "varelse", t.Kort, "bild", cardImage(t.Bild, t.ID))
 	g.soundTo(p, "monster_dor")
 	dor := pick(t.Dor)
-	g.logTo(p, dor, "")
-	g.monsterCard(p, t, t.KortBestamd, dor, true)
+	g.monsterCard(p, t, t.KortBestamd, dor, true, true)
 	g.logTo(p, g.data.MonsterText("seger", g.monsterVars(m, p,
 		"guld", strconv.Itoa(t.Guld), "skatt", strconv.Itoa(p.Treasure))...), "syn")
 }

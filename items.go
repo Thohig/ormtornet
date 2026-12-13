@@ -660,10 +660,7 @@ func (g *Game) curse(p *Player, id string) bool {
 		it.cursed[id] = true
 		if t := g.data.itemType(id); t != nil {
 			text := pick(t.Forbannelse)
-			if text != "" {
-				g.logTo(p, text, "varn")
-			}
-			g.addCard(p, gameCard{Slag: "forbannelse", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Namn, Text: text, Forbannad: true})
+			g.cardLog(p, gameCard{Slag: "forbannelse", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Namn, Text: text, Forbannad: true})
 		}
 	}
 	return true
@@ -718,10 +715,7 @@ func (g *Game) ageItems(p *Player) {
 func (g *Game) turnItem(p *Player, it *Item, t *ItemType) {
 	it.turned = true
 	text := pick(t.Vander)
-	if text != "" {
-		g.logTo(p, text, "varn")
-	}
-	g.addCard(p, gameCard{Slag: "forbannelse", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Namn, Text: text, Forbannad: true})
+	g.cardLog(p, gameCard{Slag: "forbannelse", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Namn, Text: text, Forbannad: true})
 	if it.ID == "agg" {
 		// Ägget kläcks: ett yngel kryper fram i rummet, och ägget är borta.
 		g.dropItem(p, it)

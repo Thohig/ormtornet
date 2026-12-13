@@ -116,8 +116,7 @@ func (g *Game) pickUpGold(p *Player) {
 		if extra > 0 {
 			text += " " + g.data.Text("klass_tjuv_dod_guld", "antal", strconv.Itoa(extra))
 		}
-		g.logTo(p, text, "syn")
-		g.addCard(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.Text("kort_guld_kvar"), Text: text})
+		g.cardLog(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.Text("kort_guld_kvar"), Text: text})
 		g.chronicle("kronika_guld_kvar", "namn", p.Name, "dod", l.name, "guld", n)
 		if dead := g.playerByID(l.by); dead != nil {
 			dead.goldTakenBy = append(dead.goldTakenBy, p.ID)
@@ -137,8 +136,7 @@ func (g *Game) pickUpGold(p *Player) {
 		g.goldNote(p, kind, r.loose)
 		g.soundTo(p, "skatt")
 		text := g.data.Text(r.looseKey, "antal", n)
-		g.logTo(p, text, "syn")
-		g.addCard(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.Text("kort_guld_lost"), Text: text})
+		g.cardLog(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.Text("kort_guld_lost"), Text: text})
 		g.chronicle("kronika_guld_lost", "namn", p.Name, "guld", n)
 		r.loose, r.looseKey = 0, ""
 	}

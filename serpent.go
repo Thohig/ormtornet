@@ -225,9 +225,8 @@ func (g *Game) take(p *Player) {
 	p.stats.takeGold += n
 	g.soundTo(p, "skatt")
 	text := fill(pick(c.Texter), "antal", strconv.Itoa(n))
-	g.logTo(p, text, "syn")
 	// Guldet och vad vandraren bär står längst ner på spelkortet.
-	g.addCard(p, gameCard{Slag: "ormen", Bild: c.ID, Rubrik: c.Namn, Text: text})
+	g.cardLog(p, gameCard{Slag: "ormen", Bild: c.ID, Rubrik: c.Namn, Text: text})
 	other := pick(c.Andra)
 	if g.is(p, "tjuv") {
 		if other != "" {

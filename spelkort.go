@@ -79,6 +79,13 @@ func (g *Game) cardLine(p *Player, c gameCard) {
 	g.send(p.client, logMsg{T: "log", Text: c.Rubrik, C: "kortlinje", Kort: &c})
 }
 
+// cardLog lägger kortet bland rundans kort och kortraden i loggen, i
+// stället för att skriva texten i loggen också (docs/kort-och-loggen.md).
+func (g *Game) cardLog(p *Player, c gameCard) {
+	g.addCard(p, c)
+	g.cardLine(p, c)
+}
+
 // journeyCard lägger ett kort som kom mellan rundorna (sendCard) i Din
 // vandring, i den runda som just har avgjorts.
 func (g *Game) journeyCard(p *Player, c gameCard) {
@@ -144,8 +151,12 @@ func (g *Game) endCard(p *Player, c gameCard) {
 	c.Rubrik = upperFirst(c.Rubrik)
 	p.lastCard = &c
 	if p.Status == statusOut || p.Status == statusDead {
-		g.addCard(p, c)
+		g.cardLog(p, c)
+		return
 	}
+	// Den som är kvar när solen går ner får kortet bara i Din vandring,
+	// så texten står i loggen.
+	g.logTo(p, c.Text, "varn")
 }
 
 // roundCardsOf ger rundans kort i ordningen ur data, det viktigaste först.

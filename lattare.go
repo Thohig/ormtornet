@@ -95,10 +95,11 @@ func (g *Game) drinkSpring(p *Player) {
 	p.HP = min(g.maxHP(p), p.HP+r.spring)
 	r.spring = 0
 	text := g.data.Text("kalla_dricker", "liv", strconv.Itoa(p.HP-before))
-	g.logTo(p, text, "syn")
 	g.soundTo(p, "drick")
 	if e := g.data.towerEvent("kalla"); e != nil {
-		g.addCard(p, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
+		g.cardLog(p, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
+	} else {
+		g.logTo(p, text, "syn")
 	}
 	g.chronicle("kronika_kalla", "namn", p.Name)
 }

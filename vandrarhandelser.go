@@ -110,9 +110,8 @@ func (g *Game) gazeCard(p *Player, text string) {
 	if e == nil {
 		return
 	}
-	g.logTo(p, text, "varn")
 	g.soundTo(p, "ormen_ror")
-	g.addCard(p, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
+	g.cardLog(p, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
 }
 
 // giveGaze lägger ormens blick på p i rounds rundor. Bar någon annan den
@@ -259,9 +258,8 @@ func (g *Game) pullBack(p *Player) {
 	if share > 0 {
 		text += " " + g.data.Text("handelse_tillbaka_andel_du", "namn", p.Name, "guld", strconv.Itoa(share))
 	}
-	g.logTo(t, text, "varn")
 	g.soundTo(t, "ormen_ror")
-	g.addCard(t, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text, Stor: true})
+	g.cardLog(t, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text, Stor: true})
 
 	g.giveGaze(p, g.gazeLength())
 	drog := g.data.Text("handelse_tillbaka_drog", "namn", t.Name, "rundor", strconv.Itoa(g.gazeRounds))
@@ -276,8 +274,7 @@ func (g *Game) pullBack(p *Player) {
 			continue
 		}
 		heard := g.data.Text("handelse_tillbaka_hors", "horn", g.hornToward(o.X, o.Y, gx, gy))
-		g.logTo(o, heard, "varn")
-		g.addCard(o, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: heard})
+		g.cardLog(o, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: heard})
 	}
 }
 
@@ -405,9 +402,8 @@ func (g *Game) openChests(active []*Player) {
 		g.goldNote(w, "kista", gold)
 		e := g.data.towerEvent("kista")
 		text := g.data.Text("handelse_kista_du", "guld", strconv.Itoa(gold))
-		g.logTo(w, text, "syn")
 		g.soundTo(w, "skatt")
-		g.addCard(w, gameCard{Slag: "guld", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
+		g.cardLog(w, gameCard{Slag: "guld", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
 		g.chronicle("kronika_kista", "namn", w.Name, "guld", strconv.Itoa(gold))
 		for _, o := range here {
 			if o != w {

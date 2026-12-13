@@ -367,8 +367,7 @@ func (g *Game) runTowerEvent(id string) bool {
 			g.botHears(p, id, x, y)
 		}
 		g.soundTo(p, eventSounds[id])
-		g.logTo(p, text, "varn")
-		g.addCard(p, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
+		g.cardLog(p, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
 	}
 	if after != nil {
 		after()

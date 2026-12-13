@@ -37,7 +37,6 @@ func (g *Game) kill(p *Player) {
 	p.Stuck, p.Cellar, p.Poison, p.Dark = 0, 0, 0, 0
 	p.Action = ""
 	text := g.data.Text("dod")
-	g.logTo(p, text, "varn")
 	g.endCard(p, gameCard{Slag: "dod", Bild: "dod", Rubrik: g.data.Text("kort_dod"), Text: text, Stor: true})
 	g.announceDeath(p)
 	g.dropGold(p)
@@ -65,7 +64,6 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 
 	// Fällan har inget namn för spelarna: texten säger vad som händer.
 	text := pick(t.Texter)
-	g.logTo(p, text, "varn")
 	g.trapCard(p, t, text, false)
 	general := ""
 	if other := pick(t.Andra); other != "" {
@@ -141,8 +139,15 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 
 // trapCard lägger fällans spelkort, med den korta beskrivningen som
 // rubrik. svag är en fälla vandraren klev förbi.
+// En fälla som slog till står som kortrad i loggen; amuletten som tog den
+// har redan sagt det i loggen.
 func (g *Game) trapCard(p *Player, t *Trap, text string, svag bool) {
-	g.addCard(p, gameCard{Slag: "falla", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Kort, Text: text, Svag: svag})
+	c := gameCard{Slag: "falla", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Kort, Text: text, Svag: svag}
+	if svag {
+		g.addCard(p, c)
+		return
+	}
+	g.cardLog(p, c)
 }
 
 // besideKnown är sant när ett rum bredvid (x, y) finns på p:s egen karta.
@@ -195,8 +200,7 @@ func (g *Game) leaveCellar(p *Player) {
 	g.noteRoom(p)
 	g.newRoomSound(p)
 	text := g.data.Text("kallare_ut", "rum", g.roomShort(room))
-	g.logTo(p, text, "info")
-	g.addCard(p, gameCard{Slag: "kallare", Bild: "kallare", Rubrik: g.data.Text("kort_kallare_upp"), Text: text})
+	g.cardLog(p, gameCard{Slag: "kallare", Bild: "kallare", Rubrik: g.data.Text("kort_kallare_upp"), Text: text})
 	g.describeLater(p, room, p.X, p.Y)
 	g.noticeTrail(p)
 	g.pickUp(p)
@@ -226,8 +230,7 @@ func (g *Game) search(p *Player) {
 		g.goldNote(p, "sok", n, "rum", g.roomShort(room))
 		g.soundTo(p, "skatt")
 		text := g.data.SearchText("skatt", "antal", strconv.Itoa(n), "skatt", strconv.Itoa(p.Treasure))
-		g.logTo(p, text, "syn")
-		g.addCard(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.Text("kort_guld"), Text: text})
+		g.cardLog(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.Text("kort_guld"), Text: text})
 	case "dryck":
 		if g.classVal(p, "inga_drycker", 0) > 0 {
 			g.soundTo(p, "inget")
@@ -237,8 +240,7 @@ func (g *Game) search(p *Player) {
 		p.Potions++
 		g.soundTo(p, "hitta")
 		text := g.data.SearchText("dryck")
-		g.logTo(p, text, "syn")
-		g.addCard(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_dryck_hittad"), Text: text})
+		g.cardLog(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_dryck_hittad"), Text: text})
 	case "gang":
 		if d, ok := g.secretPassage(p.X, p.Y); ok {
 			g.soundAll("gang")
@@ -300,8 +302,7 @@ func (g *Game) drink(p *Player) {
 	p.HP = min(g.maxHP(p), p.HP+int(g.classVal(p, "dryck_helar", float64(g.data.Regler.DryckHelar))))
 	g.soundTo(p, "drick")
 	text := g.data.Text("drick", "liv", strconv.Itoa(p.HP))
-	g.logTo(p, text, "info")
-	g.addCard(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_drack"), Text: text})
+	g.cardLog(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_drack"), Text: text})
 	g.hear(p.X, p.Y, "ljud_drick", "", "dim", p)
 	if p.Poison > 0 {
 		p.Poison = 0

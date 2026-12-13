@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-13
 
+### Kortraden för rundans kort
+
+- Fällorna, striderna, varelsen som faller, det fria slaget, guldet,
+  drycken, källan, källarvalven, döden, ute, förbannelsen, föremålet som
+  vänder, näven, striden mellan vandrare, tornets händelser, ormens blick,
+  Tornet drar tillbaka och kistan står bara på sitt kort. I loggen står
+  kortraden (docs/kort-och-loggen.md, steg 3).
+- Fäller man varelsen står hur rundan gick i loggen, eftersom kortet då
+  visar att den föll. Den som är kvar när solen går ner får raden i loggen
+  som förut, eftersom kortet bara står i Din vandring.
+
 ### De stora korten i Din vandring
 
 - Porten som stängs, solen som nästan är nere, solen som går ner med

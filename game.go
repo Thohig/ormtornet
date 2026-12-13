@@ -1968,7 +1968,6 @@ func (g *Game) endGame() {
 			p.Status = statusLost
 			g.chronicle("kronika_forlorad", "namn", p.Name)
 			text := g.data.Text("forlorad_du")
-			g.logTo(p, text, "varn")
 			g.endCard(p, gameCard{Slag: "forlorad", Bild: "sol", Rubrik: g.data.Text("kort_forlorad"), Text: text, Stor: true})
 		}
 	}
@@ -2089,10 +2088,8 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 		var text string
 		if p.Treasure > 0 {
 			text = g.data.Text("ut_med_skatt", "skatt", strconv.Itoa(p.Treasure))
-			g.logTo(p, text, "syn")
 		} else {
 			text = g.data.Text("ut_utan_skatt")
-			g.logTo(p, text, "info")
 		}
 		g.endCard(p, gameCard{Slag: "ut", Bild: "ut", Rubrik: g.data.Text("kort_ut"), Text: text, Stor: true})
 		g.soundTo(p, "ut")

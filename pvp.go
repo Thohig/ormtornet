@@ -253,8 +253,7 @@ func (g *Game) hit(a, b *Player, gold int, bakhall bool) {
 	default:
 		aText = g.data.Text("pvp_traff_tom", "namn", b.Name)
 	}
-	g.logTo(a, aText, "syn")
-	g.addCard(a, gameCard{Slag: "vandrare", Bild: "vandrare", Rubrik: b.Name, Text: aText})
+	g.cardLog(a, gameCard{Slag: "vandrare", Bild: "vandrare", Rubrik: b.Name, Text: aText})
 	if killing {
 		g.knifeRemembers(a)
 		bText = g.data.Text("pvp_dodad", "namn", a.Name)
@@ -263,8 +262,7 @@ func (g *Game) hit(a, b *Player, gold int, bakhall bool) {
 	} else {
 		bText = g.data.Text("pvp_traffad", "namn", a.Name)
 	}
-	g.logTo(b, bText, "varn")
-	g.addCard(b, gameCard{Slag: "vandrare", Bild: "vandrare", Rubrik: a.Name, Text: bText})
+	g.cardLog(b, gameCard{Slag: "vandrare", Bild: "vandrare", Rubrik: a.Name, Text: bText})
 	if !killing {
 		g.chronicleHit(a, b, gold, bakhall)
 	}
