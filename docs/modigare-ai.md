@@ -1,7 +1,7 @@
 # Modigare AI-spelare
 
-Förslag 2026-12-13. Inget är byggt. Användaren bad om ett förslag efter
-frågan om vilken del av spelet som borde utvecklas härnäst.
+Förslag 2026-12-13, byggt samma dag (Stegen). Användaren bad om ett
+förslag efter frågan om vilken del av spelet som borde utvecklas härnäst.
 
 ## Varför
 
@@ -185,3 +185,26 @@ och byggdes inte.
    varelse. Ändringen står kvar, så att AI:n vet lika mycket som en
    människa.
    *Byggt 2026-12-13.*
+
+## Efter alla fyra stegen
+
+Nådde kammaren 26 % (förut 23 %) på Normal med fyra AI-spelare, 14 % på
+Svår. Ormen vaknade 0,6 gånger per vandring med fyra och 0,9 med sex.
+Klasserna vinner fortfarande lika ofta:
+
+| Klass | 4, Normal | 6, Normal | 4, Svår |
+| --- | --- | --- | --- |
+| Legoknekten | 28 % | 16 % | 27 % |
+| Tjuven | 27 % | 16 % | 24 % |
+| Ormtjusaren | 25 % | 15 % | 24 % |
+| Pilgrimen | 24 % | 17 % | 28 % |
+| Kartritaren | 24 % | 19 % | 20 % |
+| Örtkvinnan | 23 % | 18 % | 24 % |
+
+Med fyra 6000 vandringar, med sex 6000 och på Svår 3000. Balansen från
+2026-12-13 (utan-hemligheten.md) behövde inte ändras.
+
+Det som återstår är frågan i Vad mätningarna visade: om fler ska nå
+kammaren måste vägen dit bli lättare för alla, och det prövas bäst med
+människor.
+
