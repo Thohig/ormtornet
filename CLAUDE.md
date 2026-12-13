@@ -490,3 +490,8 @@ Skriv dit när ett steg är klart.
   loggen helt, med rumskortet, inträdeskortet, beskeden i översta raden
   och resten som spelkort eller i panelen Nu. Inget är byggt; fråga
   innan.
+- [docs/blender.md](docs/blender.md): förslaget att modellera varelserna,
+  ormens huvud, vandrarna och inredningen i Blender och exportera dem
+  som glTF till `web/iso/modeller/`, med rörelserna och den målade ytan
+  kvar i koden, och vad Blender-verktygen kan göra. Inget är byggt;
+  fråga innan.
