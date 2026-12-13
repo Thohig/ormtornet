@@ -308,7 +308,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 
 	// Gå ut i tid, när väskan är full nog eller när livet tryter.
 	mustLeave := exitDist >= 0 && st.Sun <= exitDist+pers.Marginal
-	hurt := st.HP <= g.botLifeLimit(pers.GaHemVidLiv, st.MaxHP)
+	hurt := g.botHurt(p, &st, bm)
 	// Ägget kläcks efter några rundor: gå ut med det innan dess.
 	if left := g.eggRoundsLeft(p); left >= 0 && exitDist >= 0 && left <= exitDist+1 {
 		mustLeave = true
@@ -407,6 +407,48 @@ func (g *Game) botDecide(p *Player) (string, int) {
 		}
 	}
 	return actWait, 0
+}
+
+// botHurt säger om datorspelaren är så skadad att den bör gå hem. Den som
+// inte har tagit någon näve än och bär lite är gränsen ett liv lägre, och
+// har den kammaren nära och tål ormens bett fortsätter den dit också vid
+// gränsen (docs/modigare-ai.md, steg 1).
+func (g *Game) botHurt(p *Player, st *stateMsg, bm *botMap) bool {
+	limit := g.botLifeLimit(p.bot.pers.GaHemVidLiv, st.MaxHP)
+	if p.stats.takes > 0 || p.Treasure >= p.bot.pers.SkattMal/2 {
+		return st.HP <= limit
+	}
+	if st.HP <= limit-1 {
+		return true
+	}
+	if st.HP > limit {
+		return false
+	}
+	return !(g.botChamberNear(p, bm) && st.HP > g.data.Ormen.Skada)
+}
+
+// botChamberNear säger om kammaren ligger högst botNearChamber rum bort:
+// på kartan, eller där datorspelaren har hört ormen.
+func (g *Game) botChamberNear(p *Player, bm *botMap) bool {
+	if d, ok := bm.chamberDist(); ok {
+		return d <= botNearChamber
+	}
+	return p.bot.hasHint && abs(p.bot.hint[0]-p.X)+abs(p.bot.hint[1]-p.Y) <= botNearChamber
+}
+
+// botNearChamber är hur många rum bort kammaren får ligga för att en skadad
+// datorspelare utan guld ska fortsätta dit.
+const botNearChamber = 3
+
+// chamberDist är vägen till kammaren i rum, om den är känd.
+func (bm *botMap) chamberDist() (int, bool) {
+	for _, q := range places(bm.rooms) {
+		if bm.rooms[q].K == "kammare" {
+			d, ok := bm.dist[q]
+			return d, ok
+		}
+	}
+	return 0, false
 }
 
 // botLifeLimit räknar om en livsgräns ur ai.json, som gäller för liven i

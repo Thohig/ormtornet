@@ -102,3 +102,32 @@ func TestBotKnowsEggAndEye(t *testing.T) {
 		}
 	}
 }
+
+// Med tomma händer går AI-spelaren hem ett liv senare, och vid gränsen
+// fortsätter den om den har hört ormen nära (docs/modigare-ai.md, steg 1).
+func TestBotHurtWithEmptyHands(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	p.bot = &botBrain{pers: &g.data.AI.Personligheter[1]} // den försiktiga, som går hem vid 3 liv
+	st := g.stateFor(p)
+	limit := g.botLifeLimit(p.bot.pers.GaHemVidLiv, st.MaxHP)
+	bm := explore(g.rng, &st, pos{p.X, p.Y})
+	st.HP = limit
+	p.Treasure = 0
+	if !g.botHurt(p, &st, bm) {
+		t.Fatal("fortsätter vid gränsen fast kammaren är okänd")
+	}
+	p.bot.hint, p.bot.hasHint = [2]int{p.X + 1, p.Y + 1}, true
+	if g.botHurt(p, &st, bm) {
+		t.Fatal("vände hem fast ormen hörs två rum bort")
+	}
+	st.HP = limit - 1
+	if !g.botHurt(p, &st, bm) {
+		t.Fatal("fortsätter under gränsen")
+	}
+	st.HP = limit
+	p.Treasure = p.bot.pers.SkattMal
+	if !g.botHurt(p, &st, bm) {
+		t.Fatal("med guld i väskan går den inte hem vid gränsen")
+	}
+}

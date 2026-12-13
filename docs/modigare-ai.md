@@ -120,6 +120,40 @@ Om klasserna glider isär justeras de igen.
 | En fjärde personlighet, den giriga, som går rakt mot kammaren? | Nej, först justeras de tre som finns. |
 | Ska fler AI-spelare dö? | Ja, lite. Den dödes guld är ett av spelets bästa kort, och i dag dör 17 %. |
 
+## Vad mätningarna visade i steg 1
+
+Måttet **Nådde kammaren** (andel AI-vandrare med minst en näve) var 23 %
+på Normal med fyra AI-spelare. Steg 1 som det föreslogs gav 25 %. För att
+se varför provades fler varianter (3000 vandringar var):
+
+| Variant | Nådde kammaren | Dog |
+| --- | --- | --- |
+| Som förut | 24 % | 17 % |
+| Steg 1, tomma händer | 25 % | 16 % |
+| Hem först vid 1 liv | 25 % | 27 % |
+| Dricker ett liv tidigare | 24 % | 15 % |
+| Flyr när två slag kan döda | 26 % | 8 % |
+| Vet var kammaren är från början | 27 % | 16 % |
+| Vet det och flyr | 27 % | 8 % |
+
+Inte ens en AI-spelare som vet var kammaren ligger från första rundan
+når den oftare. Det som stoppar dem är vägen dit: kammaren ligger i snitt
+åtta rum bort, dörrarna och återvändsgränderna syns först när man går in,
+och liven går åt på vägen, mest i fällorna i okända rum (2,5 per
+vandrare, ofta 2 liv var) och i långa strider. En tredjedel kommer in i
+kammaren, i snitt runt runda 18, och en tredjedel av dem går därifrån
+utan en näve (steg 2).
+
+Målet på hälften går alltså inte att nå med AI:n ensam. Det skulle kräva
+att tornet ändras för alla, till exempel färre fällor på vägen in eller
+kammaren närmare, och det är en fråga om spelets balans, inte om AI:n.
+Att fly oftare halverar dödsfallen men tar bort mycket av den dödes guld
+och byggdes inte.
+
 ## Stegen
 
-Inget är byggt.
+1. Inte hem med tomma händer: den som inte har tagit en näve och bär
+   mindre än halva `skatt_mal` går hem ett liv senare, och vid gränsen
+   fortsätter den om kammaren eller ormens andetag är högst tre rum bort
+   (`botHurt` i `ai.go`). Måttet Nådde kammaren i simuleringen.
+   *Byggt 2026-12-13.*

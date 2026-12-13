@@ -6,6 +6,12 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### Modigare AI-spelare
+
+- Simuleringen visar hur många som nådde kammaren (tog minst en näve).
+- AI-spelare som inte har tagit någon näve än vänder hem ett liv senare,
+  och fortsätter om de har hört ormen nära (docs/modigare-ai.md).
+
 ### Sex klasser
 
 - Klasserna är sex: Legoknekten, Tjuven, Örtkvinnan, Kartritaren,
