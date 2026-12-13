@@ -1041,12 +1041,6 @@
     "forlorad_du": [
       "Mörkret sluter sig om dig. Du är kvar i tornet, och tornet släpper dig inte."
     ],
-    "forlorad": [
-      "{namn} hann inte ut. {namn} är förlorad."
-    ],
-    "vinnare": [
-      "{namn} vinner med {skatt} guld."
-    ],
     "spar": [
       "Färska fotspår i dammet leder åt {riktning}.",
       "Någon har gått här nyss. Spåren leder åt {riktning}."
@@ -1079,9 +1073,6 @@
     ],
     "synlighet_kartritare": [
       "Tornet är stort och mörkt. Du ser de andra vandrarna bara när ni står i samma rum, men din karta fylls i med varje rum som någon hittar. Det du vet behöver du inte dela med någon."
-    ],
-    "ingen_vinnare": [
-      "Ingen kom ut med någon skatt. Tornet vann."
     ],
     "kronika_rubrik": [
       "Krönikan över vandringen"
@@ -1403,13 +1394,7 @@
       "{namn} dog. Ingen vet riktigt av vad."
     ],
     "nytt_torn": [
-      "Ett nytt torn reser sig ur dimman. Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när alla är redo, eller tio sekunder efter att fler än hälften är det, och ni är minst {min}."
-    ],
-    "nytt_torn_kliv_in": [
-      "Ett nytt torn reser sig ur dimman. Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när alla är redo, eller tio sekunder efter att fler än hälften är det."
-    ],
-    "spela_igen": [
-      "Tryck Enter för en vandring till (på en pekskärm: En vandring till), eller gå till salen."
+      "Ett nytt torn reser sig ur dimman."
     ],
     "spel_pagar": [
       "Vandringen har redan börjat. Vänta tills solen har gått ner."

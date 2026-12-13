@@ -81,6 +81,9 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     rubrikerna Före vandringen (lobbyn), Vandringen börjar (klassvalet och
     det första rumsblocket) och Runda 1, 2 … Bara den
     senaste rundan står i bild; de äldre ligger under strecket "tidigare".
+    En vandring till börjar en ny logg, och det som står på andra
+    ställen (redo, solen, vinnaren, epilogen) står inte i loggen
+    (docs/kortare-logg.md).
     Det första rumsblocket har porten man kliver in genom och
     portarna man hör de andra gå in genom (`atTheGate` i `here.go`), och
     står sist under Vandringen börjar.
@@ -418,3 +421,6 @@ Skriv dit när ett steg är klart.
   säger vad som behöver provas i spel.
 - [docs/slumpade-namn.md](docs/slumpade-namn.md): tornet ger namnen och
   namnrutan är borta. Steg 1–2 är byggda; Nytt namn i lobbyn valdes bort.
+- [docs/kortare-logg.md](docs/kortare-logg.md): en kortare logg, utan det
+  som prickarna, tecknen, solmätaren och slutskärmen redan visar, och en
+  ny logg för varje vandring. Allt är byggt.

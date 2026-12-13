@@ -6,6 +6,21 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### En kortare logg
+
+- Lobbyn säger inte längre vem som är redo, att man väntar vid porten,
+  hur man blir redo, när AI-vandrare kommer och går eller vilken
+  svårighet tornet har. Prickarna och texten på kartan visar det.
+- Klassvalet ger en rad när vandringen börjar: "Du är legoknekten. Med
+  dig går kartritaren, örtkvinnan och tjuven."
+- Texten om att tornet är stort och mörkt visas bara första gången i
+  webbläsaren.
+- Solen säger bara till när tre rundor återstår; resten visar
+  solmätaren.
+- Vinnaren, epilogen och hur man vandrar igen står på slutskärmen, inte i
+  loggen. Där står bara ens placering.
+- En vandring till börjar en ny logg.
+
 ### Introt bara en gång
 
 - Introt visas inte längre en andra gång när man går in i ett torn från

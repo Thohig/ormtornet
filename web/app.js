@@ -179,6 +179,9 @@ const Log = (() => {
   function group(key) {
     const first = box().firstElementChild;
     if (first && first.dataset.key === key) return first;
+    // En ny vandring börjar en ny logg; den förra finns i krönikan
+    // (docs/kortare-logg.md).
+    if (key === "lobby" && first) keep(() => (box().innerHTML = ""));
     const g = document.createElement("section");
     g.className = "round";
     g.dataset.key = key;

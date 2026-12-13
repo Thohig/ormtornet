@@ -215,11 +215,11 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      och läser hur hen fick sitt guld, berättelsen om vandringen, epilogen
      och den egna vandringen runda för runda bakom en knapp. Tornets dunk
      tystnar där. Visa kartan går
-     till kartan med resultatrutan och loggen, där epilogen också står, och
-     Visa krönikan i panelen Nu går tillbaka.
+     till kartan med resultatrutan och loggen, där bara ens placering står,
+     och Visa krönikan i panelen Nu går tillbaka.
      Enter eller En vandring till är en röst: tornet går tillbaka till
      lobbyn med ett nytt torn när alla vill, eller tio sekunder efter att
-     fler än hälften vill. Därefter kommer ett nytt klassval. Till salen
+     fler än hälften vill, och loggen börjar om. Därefter kommer ett nytt klassval. Till salen
      lämnar tornet.
 
 Under spelet kan spelaren också se "tornet är stängt" när tornet stänger och "förbindelsen bröts,

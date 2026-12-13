@@ -143,14 +143,12 @@ func (g *Game) explainAll(p *Player) {
 func (g *Game) epilogue() {
 	g.level = 4
 	a := &g.data.Avslojande
-	// Epilogen skrivs i loggen och sparas, så att den också står på
-	// krönikans skärm (epilog i tillståndet).
+	// Epilogen står på krönikans skärm (epilog i tillståndet), inte i
+	// loggen (docs/kortare-logg.md).
 	all := func(text, class string) {
-		g.logAll(text, class)
 		g.epilog = append(g.epilog, chronLine{Text: text, Class: class})
 	}
 	to := func(p *Player, text, class string) {
-		g.logTo(p, text, class)
 		p.epilog = append(p.epilog, chronLine{Text: text, Class: class})
 	}
 	all(pick(a.Epilog), "syn")

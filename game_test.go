@@ -620,16 +620,24 @@ func TestRevealCluesAndExplanations(t *testing.T) {
 	}
 }
 
+// Epilogen står på krönikans skärm och inte i loggen
+// (docs/kortare-logg.md).
 func TestEpilogue(t *testing.T) {
 	g, a, _ := startTwo(t)
 	logs(a)
 	g.endGame()
-	l := logs(a)
-	if !contains(l, g.data.Avslojande.Epilog[0]) {
+	var epi []string
+	for _, c := range append(g.epilog, a.player.epilog...) {
+		epi = append(epi, c.Text)
+	}
+	if !contains(epi, g.data.Avslojande.Epilog[0]) {
 		t.Fatal("epilogen saknas")
 	}
-	if !contains(l, g.data.Avslojande.EpilogForlorad[0]) {
+	if !contains(epi, g.data.Avslojande.EpilogForlorad[0]) {
 		t.Fatal("den som är kvar inne ska få veta var den är")
+	}
+	if l := logs(a); contains(l, g.data.Avslojande.Epilog[0]) {
+		t.Fatal("epilogen står i loggen")
 	}
 }
 

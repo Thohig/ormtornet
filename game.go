@@ -1536,16 +1536,10 @@ func (g *Game) toLobby(why string) {
 	}
 	g.towerForNext()
 	g.sun = g.sunMax
-	for _, p := range g.players {
-		if p != nil && p.client != nil {
-			if g.cfg.Walkin {
-				g.logTo(p, g.data.Text("nytt_torn_kliv_in"), "syn")
-			} else {
-				g.logTo(p, g.data.Text("nytt_torn", "min", strconv.Itoa(g.cfg.MinPlayers)), "syn")
-			}
-		}
-	}
+	// Spelarsidan börjar en ny logg med den här raden (docs/kortare-logg.md),
+	// när den vet att lobbyn har börjat: tillståndet först.
 	g.broadcastState()
+	g.logAll(g.data.Text("nytt_torn"), "syn")
 }
 
 // newTower bygger ett nytt torn och ställer alla vid sina portar.
@@ -2004,24 +1998,13 @@ func (g *Game) endGame() {
 			text := g.data.Text("forlorad_du")
 			g.logTo(p, text, "varn")
 			g.endCard(p, gameCard{Slag: "forlorad", Bild: "sol", Rubrik: g.data.Text("kort_forlorad"), Text: text, Stor: true})
-			g.logOthers(p, g.data.Text("forlorad", "namn", p.Name), "varn")
 		}
 	}
 	g.replayEnd()
 	res := g.results()
-	if len(res) > 0 && res[0].Winner {
-		var names []string
-		for _, r := range res {
-			if r.Winner {
-				names = append(names, r.Name)
-			}
-		}
-		g.logAll(g.data.Text("vinnare", "namn", strings.Join(names, " och "),
-			"skatt", strconv.Itoa(res[0].Treasure)), "syn")
-	} else {
-		g.logAll(g.data.Text("ingen_vinnare"), "varn")
-	}
-	// Var och en får veta sin placering.
+	// Vinnaren, de som blev kvar, epilogen och hur man vandrar igen står på
+	// slutskärmen, inte i loggen. Där får var och en bara sin placering
+	// (docs/kortare-logg.md).
 	for _, r := range res {
 		if p := g.playerByName(r.Name); p != nil && r.Place > 0 {
 			g.logTo(p, g.data.Text("plats_du", "plats", strconv.Itoa(r.Place), "antal", strconv.Itoa(len(res))), "info")
@@ -2031,7 +2014,6 @@ func (g *Game) endGame() {
 	g.goldEpilogue()
 	g.buildStory()
 	g.noteOutcome(res)
-	g.logAll(g.data.Text("spela_igen"), "dim")
 	g.soundAll("slut")
 	g.broadcastState()
 }

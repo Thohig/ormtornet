@@ -986,12 +986,6 @@
     "forlorad_du": [
       "The darkness closes around you. You are still in the tower, and the tower will not let you go."
     ],
-    "forlorad": [
-      "{namn} did not get out in time. {namn} is lost."
-    ],
-    "vinnare": [
-      "{namn} wins with {skatt} gold."
-    ],
     "spar": [
       "Fresh footprints in the dust lead to the {riktning}.",
       "Someone has passed here just now. The tracks lead to the {riktning}."
@@ -1024,9 +1018,6 @@
     ],
     "synlighet_kartritare": [
       "The tower is large and dark. You see the other wanderers only when you stand in the same room, but your map fills in with every room that anyone finds. What you know, you need not share with anyone."
-    ],
-    "ingen_vinnare": [
-      "No one came out with any treasure. The tower won."
     ],
     "kronika_rubrik": [
       "Chronicle of the Wandering"
@@ -1348,13 +1339,7 @@
       "{namn} died. No one quite knows of what."
     ],
     "nytt_torn": [
-      "A new tower rises out of the mist. Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, or ten seconds after more than half are, and enough have come (at least {min})."
-    ],
-    "nytt_torn_kliv_in": [
-      "A new tower rises out of the mist. Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, or ten seconds after more than half are."
-    ],
-    "spela_igen": [
-      "Press Enter for one more wandering (on a touch screen: One more wandering), or go to the hall."
+      "A new tower rises out of the mist."
     ],
     "spel_pagar": [
       "The wandering has already begun. Wait until the sun has gone down."

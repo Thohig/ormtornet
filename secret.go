@@ -284,7 +284,6 @@ func (g *Game) portGrace() bool {
 		p.Status = statusLost
 		g.chronicle("kronika_forlorad", "namn", p.Name)
 		g.logTo(p, g.data.Text("forlorad_du"), "varn")
-		g.logOthers(p, g.data.Text("forlorad", "namn", p.Name), "varn")
 	}
 	return true
 }

@@ -46,4 +46,15 @@ annanstans på skärmen.
    rumsblocket ("Solen står 8 handsbredder över horisonten") försvann.
    "Tornet känner att det blir tomt. Solen sjunker fortare nu." står kvar,
    eftersom solmätaren inte säger varför.
-4. Förslag 7–8: slutet och en ny logg för varje vandring.
+4. Förslag 7–8: slutet och en ny logg för varje vandring. *Byggt
+   2026-12-13.* I loggen står solnedgången, "Mörkret sluter sig om dig"
+   för den som blev kvar och ens placering. Vinnaren, de andra som blev
+   kvar, epilogen och "Tryck Enter för en vandring till" står bara på
+   slutskärmen. Det nya tornet skickar tillståndet före raden "Ett nytt
+   torn reser sig ur dimman", och spelarsidan tömmer loggen när en grupp
+   för lobbyn börjar efter en annan grupp (`group` i `web/app.js`).
+
+## Efteråt
+
+Robotarna fick 60 rader i stället för 105 för två vandringar. Den som
+har spelat förut ser inte heller texten om synligheten.

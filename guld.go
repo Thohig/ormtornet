@@ -181,7 +181,6 @@ func (g *Game) goldEpilogue() {
 				key = "guld_kvar_inte_ute"
 			}
 			text := g.data.Text(key, "namn", o.Name)
-			g.logTo(p, text, "dim")
 			p.epilog = append(p.epilog, chronLine{Text: text, Class: "dim"})
 		}
 	}
