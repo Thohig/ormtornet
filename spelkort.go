@@ -48,7 +48,28 @@ func (g *Game) addCard(p *Player, c gameCard) {
 		return // ingen skärm att visa kortet på
 	}
 	c.Rubrik = upperFirst(c.Rubrik)
+	c.Text = p.withPreface(c.Text)
 	p.roundCards = append(p.roundCards, c)
+}
+
+// prefaceCard lägger text som ska stå först på vandrarens nästa kort, för
+// det som händer just före kortet: slaget som fäller varelsen, sökets
+// fälla, näven som väcker ormen (docs/utan-loggen.md). Det som inte har
+// fått något kort när rundan är slut glöms.
+func (g *Game) prefaceCard(p *Player, text string) {
+	if p != nil && text != "" {
+		p.preface = strings.TrimSpace(p.preface + " " + text)
+	}
+}
+
+// withPreface sätter det som väntar (prefaceCard) före text.
+func (p *Player) withPreface(text string) string {
+	if p.preface == "" {
+		return text
+	}
+	text = strings.TrimSpace(p.preface + " " + text)
+	p.preface = ""
+	return text
 }
 
 // cardMsg är ett spelkort som kommer mellan rundorna, till exempel ett
@@ -133,6 +154,7 @@ func (g *Game) nowCard(p *Player, c gameCard) {
 	if c.Bild == "" {
 		c.Bild = c.Slag
 	}
+	c.Text = p.withPreface(c.Text)
 	g.sendCard(p, c)
 	g.journeyCard(p, c)
 	g.cardLine(p, c)

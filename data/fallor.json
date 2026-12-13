@@ -236,9 +236,6 @@
   },
 
   "texter": {
-    "skada": [
-      "Du förlorar {skada} liv. Du har {liv} kvar."
-    ],
     "kort_dryck_hittad": [
       "En röd dryck"
     ],
@@ -294,10 +291,6 @@
     ],
     "fast": [
       "Du sitter fast och kommer inte vidare."
-    ],
-    "kallare": [
-      "Du trevar dig fram genom källarvalven. De är trånga och väggarna är mjuka.",
-      "Källarvalven slingrar sig åt alla håll. Du letar efter en väg upp."
     ],
     "kallare_ut": [
       "Du hittar en trappa och kliver upp ur källarvalven. Du är i {rum}."

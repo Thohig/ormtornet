@@ -397,6 +397,7 @@ type Player struct {
 	// Din vandring (summary.go). Töms före varje runda.
 	roundHurtKind, roundHurtWhat, roundKill string
 	roundCards                              []gameCard   // spelkorten för rundan (spelkort.go)
+	preface                                 string       // text först på nästa kort (prefaceCard i spelkort.go)
 	lastCard                                *gameCard    // vandringens sista kort: ute, död eller kvar när solen gick ner
 	goldTakenBy                             []int        // vandrarna som tog upp guldet den döda vandraren bar
 	deaths                                  []heardDeath // dödsskrik vandraren har hört (guld.go)
@@ -920,6 +921,10 @@ type logMsg struct {
 	// Spelarsidan lägger det i rundan som står i bild i stället för att
 	// börja en ny, så att rummet man står i inte försvinner ur bild.
 	Svar bool `json:"svar,omitempty"`
+	// Nasta: svaret gäller nästa runda, för det som händer när rundan
+	// avgörs (en vägg, att man tvekade). Panelen Nu visar det tills man
+	// väljer ett drag (docs/utan-loggen.md).
+	Nasta bool `json:"nasta,omitempty"`
 	// Forsta är en nyckel för en rad som bara visas första gången i
 	// webbläsaren, som synligheten (docs/kortare-logg.md).
 	Forsta string `json:"forsta,omitempty"`
@@ -960,6 +965,14 @@ func (g *Game) logTo(p *Player, text, class string) {
 func (g *Game) answerTo(p *Player, text, class string) {
 	if p != nil && text != "" {
 		g.send(p.client, logMsg{T: "log", Text: text, C: class, Svar: true})
+	}
+}
+
+// answerNext svarar på draget när rundan avgörs, i panelen Nu under nästa
+// runda (docs/utan-loggen.md).
+func (g *Game) answerNext(p *Player, text, class string) {
+	if p != nil && text != "" {
+		g.send(p.client, logMsg{T: "log", Text: text, C: class, Svar: true, Nasta: true})
 	}
 }
 
@@ -2011,9 +2024,8 @@ func (g *Game) playTurn(p *Player) {
 		p.Cellar--
 		if p.Cellar == 0 {
 			g.leaveCellar(p)
-		} else {
-			g.logTo(p, g.data.Text("kallare"), "dim")
 		}
+		// Att man är kvar i källarvalven står i panelen Nu (state.cellar).
 		return
 	}
 	wasStuck, wasPoisoned, wasDark := p.Stuck > 0, p.Poison > 0, p.Dark > 0
@@ -2021,7 +2033,7 @@ func (g *Game) playTurn(p *Player) {
 	if a == "" {
 		a = actWait
 		if p.client != nil {
-			g.logTo(p, g.data.Text("tvekade"), "dim")
+			g.answerNext(p, g.data.Text("tvekade"), "dim")
 		}
 	}
 	switch {
@@ -2091,7 +2103,7 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 		if gold := g.itemGold(p); gold > 0 {
 			p.Treasure += gold
 			g.goldNote(p, "foremal", gold)
-			g.logTo(p, g.data.Text("foremal_guld", "antal", strconv.Itoa(gold)), "syn")
+			g.prefaceCard(p, g.data.Text("foremal_guld", "antal", strconv.Itoa(gold))) // på kortet Ute
 		}
 		if p.banked > 0 {
 			p.Treasure += p.banked // det som redan var säkert ute (Tornet drar tillbaka)
@@ -2121,7 +2133,7 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	}
 	if !room.Doors[d] {
 		g.soundTo(p, "vagg")
-		g.logTo(p, g.data.Text("vagg", "riktning", g.data.Riktningar[d]), "dim")
+		g.answerNext(p, g.data.Text("vagg", "riktning", g.data.Riktningar[d]), "dim")
 		return
 	}
 	nx, ny := p.X+dirDX[d], p.Y+dirDY[d]

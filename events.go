@@ -22,9 +22,6 @@ func (g *Game) damage(p *Player, n int, announce bool) {
 	p.HP = max(0, p.HP-n)
 	p.hit = true
 	g.soundTo(p, "skada")
-	if announce && p.HP > 0 {
-		g.logTo(p, g.data.Text("skada", "skada", strconv.Itoa(n), "liv", strconv.Itoa(p.HP)), "varn")
-	}
 	if p.HP == 0 {
 		g.kill(p)
 	}
@@ -37,6 +34,10 @@ func (g *Game) kill(p *Player) {
 	p.Stuck, p.Cellar, p.Poison, p.Dark = 0, 0, 0, 0
 	p.Action = ""
 	text := g.data.Text("dod")
+	if p.Treasure > 0 && g.inBounds(p.X, p.Y) {
+		// Guldet blir kvar där hen föll (dropGold), och det står på kortet.
+		text += " " + g.data.Text("guld_kvar_du", "guld", strconv.Itoa(p.Treasure))
+	}
 	g.endCard(p, gameCard{Slag: "dod", Bild: "dod", Rubrik: g.data.Text("kort_dod"), Text: text, Stor: true})
 	g.announceDeath(p)
 	g.dropGold(p)
@@ -261,7 +262,7 @@ func (g *Game) search(p *Player) {
 	case "foremal":
 		g.findItem(p)
 	case "falla":
-		g.logTo(p, g.data.SearchText("falla"), "varn")
+		g.prefaceCard(p, g.data.SearchText("falla"))
 		g.trigger(p, g.data.randomTrap(g.rng), 0)
 	default:
 		// Kartritaren hittar alltid en hemlig gång om det går att göra en.
@@ -311,10 +312,10 @@ func (g *Game) drink(p *Player) {
 	p.HP = min(g.maxHP(p), p.HP+int(g.classVal(p, "dryck_helar", float64(g.data.Regler.DryckHelar))))
 	g.soundTo(p, "drick")
 	text := g.data.Text("drick", "liv", strconv.Itoa(p.HP))
-	g.cardLog(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_drack"), Text: text})
-	g.hear(p.X, p.Y, "ljud_drick", "", "dim", p)
 	if p.Poison > 0 {
 		p.Poison = 0
-		g.logTo(p, g.data.Text("drick_gift"), "info")
+		text += " " + g.data.Text("drick_gift")
 	}
+	g.cardLog(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_drack"), Text: text})
+	g.hear(p.X, p.Y, "ljud_drick", "", "dim", p)
 }

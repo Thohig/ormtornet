@@ -57,6 +57,7 @@ func (g *Game) snapshot() map[*Player]before {
 		}
 		p.roundHurtKind, p.roundHurtWhat, p.roundKill = "", "", ""
 		p.roundCards = nil
+		p.preface = ""
 	}
 	return m
 }

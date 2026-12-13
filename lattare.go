@@ -88,7 +88,7 @@ func (g *Game) drinkSpring(p *Player) {
 		return
 	}
 	if p.HP >= g.maxHP(p) {
-		g.logTo(p, g.data.Text("kalla_full"), "dim")
+		g.answerNext(p, g.data.Text("kalla_full"), "dim")
 		return
 	}
 	before := p.HP
@@ -99,7 +99,7 @@ func (g *Game) drinkSpring(p *Player) {
 	if e := g.data.towerEvent("kalla"); e != nil {
 		g.cardLog(p, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
 	} else {
-		g.logTo(p, text, "syn")
+		g.lineCard(p, "handelse", "kalla", "", text, "syn", false)
 	}
 	g.chronicle("kronika_kalla", "namn", p.Name)
 }

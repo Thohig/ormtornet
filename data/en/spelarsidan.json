@@ -209,6 +209,8 @@
     "nu_kammare": "{tryck} to take treasure",
     "nu_fast_en": "You are stuck for one more round",
     "nu_fast": "You are stuck for {n} more rounds",
+    "nu_kallare_en": "You grope through the cellar vaults for one more round",
+    "nu_kallare": "You grope through the cellar vaults for {n} more rounds",
     "matare_liv": "Lives",
 
     "drag_norrut": "go north",

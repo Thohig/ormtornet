@@ -6,6 +6,22 @@ spelar.
 
 ## 2026-12-13
 
+### Utan loggen: raderna blir kort
+
+- Det som stod som en rad under vandringen står nu på kortet det hör till
+  (docs/utan-loggen.md, steg 1): segern och guldet efter en varelse och
+  slaget som fällde den på varelsens kort, giftet som drycken tar på
+  dryckens kort, kastkniven och träffen på ett kort, sökets fälla på
+  fällans kort, föremålens guld vid porten på kortet Ute, guldet som blir
+  kvar där man föll på dödens kort, näven som väcker ormen på
+  uppvaknandet och duellen, garden och bakhållet mellan vandrare på
+  kortet för slaget. Raden om skadan är borta; kortet och livet bland
+  tecknen säger det.
+- Väggen när draget avgörs, att man tvekade, att den man ville slå har
+  gått och den fulla källan står i panelen Nu under nästa runda, tills
+  man väljer ett drag. Att man är kvar i källarvalven står där så länge
+  man är kvar.
+
 ### Korten vid nivåbytet
 
 - Nivån byts efter rundans sammanfattning, så korten för ledtrådarna,

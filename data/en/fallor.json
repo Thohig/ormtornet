@@ -169,9 +169,6 @@
   },
 
   "texter": {
-    "skada": [
-      "You lose {skada} of your lives. You have {liv} left."
-    ],
     "kort_dryck_hittad": [
       "A red potion"
     ],
@@ -227,10 +224,6 @@
     ],
     "fast": [
       "You are stuck and cannot go on."
-    ],
-    "kallare": [
-      "You grope your way through the cellar vaults. They are cramped and the walls are soft.",
-      "The cellar vaults wind in every direction. You search for a way up."
     ],
     "kallare_ut": [
       "You find a stair and climb up out of the cellar vaults. You are in {rum}."

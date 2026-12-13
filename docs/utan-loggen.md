@@ -1,6 +1,6 @@
 # Utan loggen
 
-Förslag 2026-12-13. Inget är byggt; frågorna står under Att bestämma.
+Förslag 2026-12-13. Förslagen under Att bestämma gäller; Steg säger vad som är byggt.
 
 Efter fler-spelkort.md står nästan bara två saker i loggen under
 vandringen: **rumsblocket** och **kortraderna**. Kortraderna säger samma

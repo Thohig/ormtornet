@@ -224,6 +224,8 @@
     "nu_kammare": "{tryck} för att ta skatt",
     "nu_fast_en": "Du sitter fast en runda till",
     "nu_fast": "Du sitter fast {n} rundor till",
+    "nu_kallare_en": "Du letar dig fram i källarvalven en runda till",
+    "nu_kallare": "Du letar dig fram i källarvalven {n} rundor till",
     "matare_liv": "Liv",
 
     "_drag": "Dragen i panelen Nu.",

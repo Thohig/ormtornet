@@ -645,8 +645,10 @@ func (g *Game) knife(p *Player, m *Monster) {
 		return
 	}
 	mt := g.data.monsterType(m.Type)
-	g.useItem(p, "kastkniv", "varelse", mt.KortBestamd)
-	g.logTo(p, g.data.Text("kniv_traff", "varelse", mt.KortBestamd), "syn")
+	// Kniven och träffen på samma kort (docs/utan-loggen.md).
+	var said, ended string
+	g.useItemWith(p, "kastkniv", func(text string) { said = text }, func(text string) { ended = text }, "varelse", mt.KortBestamd)
+	g.itemLine(p, "kastkniv", strings.TrimSpace(said+" "+g.data.Text("kniv_traff", "varelse", mt.KortBestamd)+" "+ended))
 	m.HP -= g.data.Monster.Spelarskada
 	if m.HP <= 0 {
 		g.defeat(p, m)

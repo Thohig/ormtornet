@@ -198,7 +198,8 @@ func (g *Game) take(p *Player) {
 	p.stats.draws = append(p.stats.draws, c.ID)
 	if c.Vaknar {
 		g.chronicle("kronika_vaknade", "namn", p.Name)
-		g.logTo(p, pick(c.Texter), "varn")
+		// Näven står först på uppvaknandet (docs/utan-loggen.md).
+		g.prefaceCard(p, pick(c.Texter))
 		p.Seen["ormen"] = true
 		g.wakeSerpent()
 		g.explainNow(p, "ormen")
@@ -299,7 +300,7 @@ func (g *Game) wakeSerpent() {
 		p.Treasure -= lost
 		g.goldNote(p, "ormen", -lost)
 		dmg := max(0, o.Skada-int(g.classVal(p, "ormskada", 0)))
-		text := fill(pick(o.KastasUt), "forlust", strconv.Itoa(lost), "skada", strconv.Itoa(dmg))
+		text := p.withPreface(fill(pick(o.KastasUt), "forlust", strconv.Itoa(lost), "skada", strconv.Itoa(dmg)))
 		g.wakeLine(p, name, text)
 		msgs[p] = wakeMsg{T: "vaknar", Namn: name, Text: text, Inne: true, Forlust: lost, Skada: dmg}
 		p.hurt("ormen", "")

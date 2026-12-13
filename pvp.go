@@ -114,7 +114,7 @@ func (g *Game) resolveFights(active []*Player) {
 		foe := g.playerByID(p.target)
 		if foe == nil || foe.Status != statusIn || foe.X != p.X || foe.Y != p.Y || g.pvpStatus(p) != pvpYes {
 			done[p] = true
-			g.logTo(p, g.data.Text("pvp_borta"), "dim")
+			g.answerNext(p, g.data.Text("pvp_borta"), "dim")
 			continue
 		}
 		fought = true
@@ -137,8 +137,9 @@ func (g *Game) resolveFights(active []*Player) {
 func (g *Game) exchange(a, b *Player) {
 	aHits := !g.is(a, "pilgrim") && g.roll(g.hitChance(g.kraft(a), g.forsvar(b), 0))
 	bHits := !g.is(b, "pilgrim") && g.roll(g.hitChance(g.kraft(b), g.forsvar(a), 0))
-	g.logTo(a, g.data.Text("pvp_duell", "namn", b.Name), "")
-	g.logTo(b, g.data.Text("pvp_duell", "namn", a.Name), "")
+	// Duellen står först på kortet för slaget (docs/utan-loggen.md).
+	g.prefaceCard(a, g.data.Text("pvp_duell", "namn", b.Name))
+	g.prefaceCard(b, g.data.Text("pvp_duell", "namn", a.Name))
 	g.fightNoise(a, b)
 	if !aHits && !bHits {
 		g.soundTo(a, "parera")
@@ -187,11 +188,11 @@ func (g *Game) ambush(a, b *Player) {
 		return
 	}
 	if guard {
-		g.logTo(a, g.data.Text("pvp_garden_traff", "namn", b.Name), "")
-		g.logTo(b, g.data.Text("pvp_garden_traffad", "namn", a.Name), "varn")
+		g.prefaceCard(a, g.data.Text("pvp_garden_traff", "namn", b.Name))
+		g.prefaceCard(b, g.data.Text("pvp_garden_traffad", "namn", a.Name))
 	} else {
-		g.logTo(a, g.data.Text("pvp_oberedd", "namn", b.Name), "")
-		g.logTo(b, g.data.Text("pvp_bakhall", "namn", a.Name), "varn")
+		g.prefaceCard(a, g.data.Text("pvp_oberedd", "namn", b.Name))
+		g.prefaceCard(b, g.data.Text("pvp_bakhall", "namn", a.Name))
 	}
 	g.hit(a, b, g.loot(a, b), true)
 }

@@ -77,7 +77,6 @@ func (g *Game) dropGold(p *Player) {
 	}
 	r := &g.rooms[p.Y][p.X]
 	r.gold = append(r.gold, leftGold{by: p.ID, name: p.Name, gold: p.Treasure})
-	g.logTo(p, g.data.Text("guld_kvar_du", "guld", strconv.Itoa(p.Treasure)), "dim")
 	lost := p.Treasure
 	p.Treasure = 0
 	g.goldNote(p, "tappade", -lost)

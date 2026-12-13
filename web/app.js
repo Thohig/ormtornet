@@ -90,12 +90,14 @@ const Log = (() => {
   // som står i bild, så att rummet man står i inte hamnar under "tidigare"
   // innan rundan har hänt. Det gäller också när förra rundan inte gav
   // någon rad, som när man stod kvar i ett tomt rum (docs/smasakerna.md).
-  function push(text, cls, svar, kort) {
+  function push(text, cls, svar, kort, nasta) {
     if (!text) return;
     // Under vandringen står svaret på ett drag i panelen Nu en stund, inte
-    // i loggen (docs/fler-spelkort.md).
+    // i loggen (docs/fler-spelkort.md). Ett svar från rundan som avgörs
+    // (nasta: väggen, att man tvekade) står där under nästa runda, tills
+    // man väljer ett drag (docs/utan-loggen.md).
     if (svar && state && state.phase === "spel" && !kort) {
-      nowAnswer = { text, cls, round: state.round, action: state.action || "" };
+      nowAnswer = { text, cls, round: state.round + (nasta ? 1 : 0), action: nasta ? "" : state.action || "" };
       renderNow(myPlayer());
       return;
     }
@@ -561,7 +563,7 @@ function handle(msg) {
         lobbyLine(msg.text, msg.c);
         break;
       }
-      Log.push(msg.text, msg.c, msg.svar, msg.kort);
+      Log.push(msg.text, msg.c, msg.svar, msg.kort, msg.nasta);
       // Det man hör hörs också, dämpat och från rätt håll (web/audio.js).
       if (msg.kort) Sound.heard(msg.kort.slag, msg.kort.mot);
       break;
@@ -1479,6 +1481,7 @@ function renderNow(me) {
   if (me.status === "inne") {
     if (state.sleep >= 0 && state.sleepText) box.appendChild(sleepMeter(state.sleep, state.sleepText, state.vaknaKort));
     if (state.stuck > 0) line(state.stuck === 1 ? t("nu_fast_en") : t("nu_fast", { n: state.stuck }), "cond");
+    if (state.cellar > 0) line(state.cellar === 1 ? t("nu_kallare_en") : t("nu_kallare", { n: state.cellar }), "cond");
     const foe = (state.monsters || []).find((m) => m.x === me.x && m.y === me.y);
     const here = (state.rooms || []).find((r) => r.x === me.x && r.y === me.y);
     if (!foe && state.cellar === 0 && here && here.k === "kammare" && state.phase === "spel") {
