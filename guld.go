@@ -43,7 +43,7 @@ func (g *Game) announceDeath(p *Player) {
 			continue
 		}
 		heard := heardDeath{x: -1, y: -1, region: region, coins: coins, name: p.Name, round: g.round}
-		var text string
+		var text, mot string
 		dir, hears := g.hearsFrom(o, p.X, p.Y)
 		switch {
 		case o.Status == statusIn && o.Cellar == 0 && o.X == p.X && o.Y == p.Y:
@@ -52,13 +52,14 @@ func (g *Game) announceDeath(p *Player) {
 		case hears:
 			text = g.data.Text("ljud_dod", "namn", p.Name, "riktning", dir)
 			heard.x, heard.y = p.X, p.Y
+			mot = hornMot(o.X, o.Y, p.X, p.Y)
 		default:
 			text = g.data.Text("dod_andra_region", "namn", p.Name, "region", region)
 		}
 		if coins {
 			text += " " + g.data.Text("dod_mynt")
 		}
-		g.soundCard(o, "skrik", "kort_skrik", text, "varn")
+		g.soundCard(o, "skrik", "kort_skrik", text, "varn", mot)
 		if o.Status == statusIn {
 			o.deaths = append(o.deaths, heard)
 		}

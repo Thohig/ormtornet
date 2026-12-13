@@ -575,7 +575,7 @@ func TestSoundCards(t *testing.T) {
 	drain(a)
 	g.kill(pb)
 	cards := g.roundCardsOf(pa)
-	if len(cards) != 1 || cards[0].Slag != "skrik" || cards[0].Bild != "skrik" || !strings.Contains(cards[0].Text, pb.Name) {
+	if len(cards) != 1 || cards[0].Slag != "skrik" || cards[0].Bild != "skrik" || !strings.Contains(cards[0].Text, pb.Name) || cards[0].Mot != "o" {
 		t.Fatalf("skriket: %+v", cards)
 	}
 	lines := 0
@@ -597,7 +597,7 @@ func TestSoundCards(t *testing.T) {
 	cx, cy := g.chamber()
 	putInRoom(g, pa, cx, cy-1)
 	g.breathThroughWall()
-	if cards := g.roundCardsOf(pa); len(cards) != 1 || cards[0].Slag != "andetag" {
+	if cards := g.roundCardsOf(pa); len(cards) != 1 || cards[0].Slag != "andetag" || cards[0].Mot != "s" {
 		t.Fatalf("andetagen: %+v", cards)
 	}
 }

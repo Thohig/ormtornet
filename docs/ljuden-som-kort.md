@@ -1,6 +1,6 @@
 # Ljuden som spelkort
 
-Förslag 2026-12-13. Steg 1–2 är byggda.
+Förslag 2026-12-13. Steg 1–3 är byggda. Kortet Ljud genom väggarna har ingen pil, eftersom ljuden på det kan komma från flera håll.
 
 ## Varför
 

@@ -325,7 +325,7 @@ ${[34, 50, 66].map((y, i) => `<path d="M44 ${y}q6 -${4 + i} 12 0" fill="none" st
   BILDER.andetag = () => `<rect x="6" y="6" width="88" height="88" rx="6" fill="#2a2018" opacity="0.35"/>
 <ellipse cx="50" cy="52" rx="30" ry="26" fill="#c8642a" opacity="0.28"/>
 <ellipse cx="50" cy="52" rx="16" ry="14" fill="#e8a83a" opacity="0.3"/>
-${[10, 26, 42, 58, 74].map((y, r) => [r % 2 ? 6 : 18, r % 2 ? 34 : 46, r % 2 ? 62 : 74].map((x) => `<rect x="${x}" y="${y}" width="${Math.min(26, 94 - x)}" height="13" rx="2" fill="${MORK_STEN}" opacity="0.75" stroke="${BLAECK}" stroke-width="0.8"/>`).join("")).join("")}
+${[10, 26, 42, 58, 74].map((y, r) => [r % 2 ? 6 : 18, r % 2 ? 34 : 46, r % 2 ? 62 : 74].map((x) => `<rect x="${x}" y="${y}" width="${Math.min(26, 94 - x)}" height="13" rx="2" fill="${MORK_STEN}" opacity="0.5" stroke="${BLAECK}" stroke-width="0.8"/>`).join("")).join("")}
 ${[[34, 38], [62, 54], [44, 70], [58, 24]].map(([x, y], i) => `<path d="M${x} ${y}q${4 + i} -5 ${8 + i} 0q${4} 5 ${9} 0" fill="none" stroke="#efe2c4" stroke-width="1.6" opacity="0.8"/>`).join("")}`;
 
   // Någon tar en näve: en hand som sträcker sig ner ur mörkret mot en

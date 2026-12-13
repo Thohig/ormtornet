@@ -33,6 +33,9 @@ type gameCard struct {
 	// Forbannad: ett föremål som visar sin baksida. Kortet vänds en gång
 	// till och blir mörkt.
 	Forbannad bool `json:"forbannad,omitempty"`
+	// Mot: väderstrecket det man hör kommer ifrån (n, no, o, so, s, sv, v,
+	// nv), som en pil i kortets hörn (docs/ljuden-som-kort.md).
+	Mot string `json:"mot,omitempty"`
 	// Fallen: en varelse som vandraren fällde. Bilden är överkorsad.
 	Fallen bool `json:"fallen,omitempty"`
 	// Stor: kortet vänds upp stort mitt på kartan, som uppvaknandet.
@@ -89,12 +92,24 @@ func (g *Game) cardLog(p *Player, c gameCard) {
 // soundCard är ett kort för något vandraren hör (docs/ljuden-som-kort.md):
 // den som är inne får det bland rundans kort och kortraden i loggen, och
 // den som är ute eller död, som också hör tornet, får texten som en rad.
-func (g *Game) soundCard(p *Player, slag, rubrik, text, class string) {
+// mot är väderstrecket, eller "" när det inte finns något.
+func (g *Game) soundCard(p *Player, slag, rubrik, text, class, mot string) {
 	if p.Status != statusIn {
 		g.logTo(p, text, class)
 		return
 	}
-	g.cardLog(p, gameCard{Slag: slag, Bild: slag, Rubrik: g.data.Text(rubrik), Text: text})
+	g.cardLog(p, gameCard{Slag: slag, Bild: slag, Rubrik: g.data.Text(rubrik), Text: text, Mot: mot})
+}
+
+// dirMot är väderstrecket för en riktning, för Mot.
+func dirMot(d Dir) string {
+	return [...]string{"n", "o", "s", "v"}[d]
+}
+
+// hornMot är väderstrecket från (fx, fy) mot (tx, ty), för Mot, i samma
+// ordning som hornToward.
+func hornMot(fx, fy, tx, ty int) string {
+	return map[[2]int]string{{-1, -1}: "nv", {1, -1}: "no", {-1, 1}: "sv", {1, 1}: "so", {0, -1}: "n", {0, 1}: "s", {-1, 0}: "v", {1, 0}: "o"}[[2]int{sign(tx - fx), sign(ty - fy)}]
 }
 
 // journeyCard lägger ett kort som kom mellan rundorna (sendCard) i Din

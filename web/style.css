@@ -1628,6 +1628,9 @@ body:not(.touch) #spelkort { width: 165px; }
 }
 .okort .ok-bild { flex: 0 0 auto; margin: 4px auto 2px; width: 120px; height: 104px; }
 .okort .ok-bild svg { width: 100%; height: 100%; display: block; }
+/* Riktningen det man hör kommer ifrån, i bildens hörn. */
+.ok-bild { position: relative; }
+.ok-mot { position: absolute; top: 2px; right: 2px; width: 1.6em; height: 1.6em; line-height: 1.6em; text-align: center; border-radius: 50%; background: #f1e4c6; border: 1px solid #8a6a3a; color: #2a1e12; font-size: 13px; font-weight: bold; }
 .okort .ok-text { font-size: 10.5px; line-height: 1.35; flex: 1 1 auto; overflow: hidden; }
 /* Det stora kortet mitt på kartan, med mörker runt omkring: uppvaknandet,
    som skakar till när det har vänts, att komma ut, en port som stängs och

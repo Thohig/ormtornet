@@ -248,18 +248,19 @@ func (g *Game) heardTaking(p *Player, other string) {
 		if o == nil || o == p || o.Status != statusIn {
 			continue
 		}
-		var text string
+		var text, mot string
 		switch {
 		case o.Cellar == 0 && o.X == p.X && o.Y == p.Y:
 			text = g.data.Text("nave_ser", "namn", p.Name)
 		default:
 			text = g.data.Text("nave_hors", "horn", g.hornToward(o.X, o.Y, p.X, p.Y))
+			mot = hornMot(o.X, o.Y, p.X, p.Y)
 		}
 		if other != "" {
 			text = other + " " + text
 		}
 		o.heardSerpent(p.X, p.Y)
-		g.soundCard(o, "nave", "kort_nave", text, "info")
+		g.soundCard(o, "nave", "kort_nave", text, "info", mot)
 	}
 }
 
@@ -407,7 +408,7 @@ func (g *Game) breathThroughWall() {
 		}
 		p.breathAt = here
 		p.heardSerpent(cx, cy)
-		g.soundCard(p, "andetag", "kort_andetag", g.data.Text("andetag_vagg", "riktning", g.data.Riktningar[d]), "info")
+		g.soundCard(p, "andetag", "kort_andetag", g.data.Text("andetag_vagg", "riktning", g.data.Riktningar[d]), "info", dirMot(d))
 	}
 }
 
@@ -420,6 +421,6 @@ func (g *Game) breathForAll() {
 			continue
 		}
 		p.heardSerpent(cx, cy)
-		g.soundCard(p, "andetag", "kort_andetag_alla", g.data.Text("andetag_alla", "horn", g.hornToward(p.X, p.Y, cx, cy)), "info")
+		g.soundCard(p, "andetag", "kort_andetag_alla", g.data.Text("andetag_alla", "horn", g.hornToward(p.X, p.Y, cx, cy)), "info", hornMot(p.X, p.Y, cx, cy))
 	}
 }

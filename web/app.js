@@ -1717,6 +1717,16 @@ function buildCard(el, c, extra) {
   art.className = "ok-bild";
   art.innerHTML = Kort.bild(c.bild, c);
   front.append(name, art);
+  // Riktningen det man hör kommer ifrån, som en pil vriden som kartan,
+  // där norr pekar snett uppåt höger (docs/ljuden-som-kort.md).
+  const PIL = { n: "↗", no: "→", o: "↘", so: "↓", s: "↙", sv: "←", v: "↖", nv: "↑" };
+  if (PIL[c.mot]) {
+    const pil = document.createElement("div");
+    pil.className = "ok-mot";
+    pil.textContent = PIL[c.mot];
+    pil.title = t("kort_mot_" + c.mot);
+    art.appendChild(pil);
+  }
   if (c.text) {
     const text = document.createElement("div");
     text.className = "ok-text";

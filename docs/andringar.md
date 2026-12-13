@@ -6,6 +6,12 @@ spelar.
 
 ## 2026-12-13
 
+### Riktningen på ljudkorten
+
+- Andetagen, näven och skriket har en pil i bildens hörn åt det håll de
+  kommer ifrån, vriden som kartan, där norr pekar snett uppåt höger
+  (docs/ljuden-som-kort.md, steg 3).
+
 ### Ljud genom väggarna
 
 - Rundans småljud (strid, fälla, varelse, någon som dricker eller går
