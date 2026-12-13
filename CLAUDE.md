@@ -56,7 +56,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 - **spelskärmen**: vyn spelet på spelarsidan. Delarna heter:
   - **översta raden**: solmätaren, **prickarna** (vandrarna i sin färg,
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
-    slutet), tiden och knappen Redo (En vandring till i slutet),
+    slutet), tiden och knappen Redo (Tillbaka till lobbyn i slutet),
   - **tecknen**: statusen uppe till höger på kartan (klass, liv, skatt,
     drycker, tillstånd, ormens blick ⊙ och skottpengen ¤) och föremålen
     under dem, med förklaringar,
@@ -87,7 +87,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     rubrikerna Vandringen börjar (klassvalet och det första
     rumsblocket) och Runda 1, 2 … Bara den
     senaste rundan står i bild; de äldre ligger under strecket "tidigare".
-    En vandring till börjar en ny logg, och det som står på andra
+    Tillbaka till lobbyn börjar en ny logg, och det som står på andra
     ställen (redo, solen, vinnaren, epilogen) står inte i loggen
     (docs/kortare-logg.md).
     Det första rumsblocket har porten man kliver in genom och
@@ -151,7 +151,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   reprisen**, en länk till `repris.html` på Pages som tornväktaren
   lämnar ut i 30 dagar (`vaktare_repris.go`, docs/niva4.md). Hela krönikan och
   tornets dunk togs bort från slutskärmen 2026-11-24.
-  I slutet står En vandring till, en röst som Redo i lobbyn, och Till
+  I slutet står Tillbaka till lobbyn, en röst som Redo i lobbyn, och Till
   salen (`toHall` i `web/app.js`).
 - **tangenterna vid dörrarna**: piltangenterna som står vid dörrarna i ens
   rum på kartan snett ovanifrån (`ritaTangenter` i `klient/src/karta.ts`).

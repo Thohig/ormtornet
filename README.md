@@ -106,7 +106,7 @@ solen inte hinner gå ner medan AI:n spelar ensam.
    8 s". AI-spelarna har inga röster, och den som inte har gjort något
    på två minuter räknas inte när majoriteten räknas, men behövs för att
    vandringen ska börja genast. En människa ensam är en majoritet. Samma
-   sak gäller En vandring till i slutet (docs/salen.md, docs/missbruk.md,
+   sak gäller Tillbaka till lobbyn i slutet (docs/salen.md, docs/missbruk.md,
    docs/utan-spelledare.md).
 
 ### Vad en spelare ser
@@ -128,7 +128,7 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      salen, storleken, svårigheten och ungefär hur många rundor solen
      räcker, vandrarnas namn, läget ("2 av 3 är redo", "vandringen börjar
      om 12 s") och en stor Redo (Enter). Under Redo står välkomsten och
-     de som kommer och går, och efter En vandring till vem som vann förra
+     de som kommer och går, och efter Tillbaka till lobbyn vem som vann förra
      vandringen. Längst ner Vandrarens bok, språkvalet och Till salen.
      Kartan, tecknen och loggen visas först när vandringen börjar,
    - **klassvalet**: en egen skärm med ett kort för varje klass, i samma
@@ -143,7 +143,7 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      till vänster (se nedan). En prick är fylld när vandraren har valt drag
      (i lobbyn när den är redo), ✕ är död och ◌ ute; håll musen över den,
      eller tryck, för namn, klass och läge. I lobbyn och slutet står namnet
-     bredvid pricken, och knappen Redo (En vandring till i slutet) står till
+     bredvid pricken, och knappen Redo (Tillbaka till lobbyn i slutet) står till
      höger i översta raden. Panelen Nu syns bara när den har något att
      säga. Loggen är grupperad under Vandringen
      börjar och Runda 1, 2 …; det som hände i lobbyn står i lobbyn. Det första rumsblocket säger vid vilken port
@@ -234,10 +234,10 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
    - **slutet**: en egen skärm med placeringen, där man väljer en vandrare
      och läser hur hen fick sitt guld, berättelsen om vandringen, epilogen
      och den egna vandringen runda för runda bakom en knapp. Tornets dunk
-     tystnar där. Visa kartan går
-     till kartan med resultatrutan och loggen, där bara ens placering står,
-     och Visa krönikan i panelen Nu går tillbaka.
-     Enter eller En vandring till är en röst: tornet går tillbaka till
+     tystnar där. Visa allas vandring
+     visar allas vägar på tornet; Visa kartan finns bara när det inte finns
+     någon repris.
+     Enter eller Tillbaka till lobbyn är en röst: tornet går tillbaka till
      lobbyn med ett nytt torn när alla vill, eller tio sekunder efter att
      fler än hälften vill, och loggen börjar om. Därefter kommer ett nytt klassval. Till salen
      lämnar tornet.
@@ -275,7 +275,7 @@ Safari eller Chrome. På en pekskärm visas knappar i stället
 för tangenterna, och bara de som gäller just nu: utanför strid pilarna,
 `·` (vänta), Sök och Drick; i strid pilarna (att gå är att fly), Vänta
 (håll garden), Anfall, Sök och Drick; och i lobbyn och
-slutet bara Redo (som Enter, och En vandring till när vandringen är slut).
+slutet bara Redo (som Enter, och Tillbaka till lobbyn när vandringen är slut).
 Styrningen bakom ? visar på samma sätt bara de tangenter som gäller. På kartan snett ovanifrån går det också att
 trycka på pilarna vid dörrarna (och klicka på dem med musen). På en smal
 skärm står allt i en kolumn: översta raden fast högst upp med tecknen på
@@ -476,7 +476,7 @@ till för varje kort utöver åtta). Den
 som inte har valt får då ett slumpat ledigt kort. Klassen står i listan
 över vandrare. AI-spelarna väljer efter sin
 personlighet, men först när alla människor har valt, så att människorna
-får de klasser de vill ha. Klassen gäller en vandring: efter En vandring till väljer alla
+får de klasser de vill ha. Klassen gäller en vandring: efter Tillbaka till lobbyn väljer alla
 igen.
 
 | Klass | Kraft / Försvar | Styrka | Svaghet |

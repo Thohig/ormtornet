@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-13
 
+### Tillbaka till lobbyn
+
+- Knappen En vandring till heter Tillbaka till lobbyn. Den är en röst som
+  förut: när fler än hälften vill går alla till lobbyn tillsammans, och där
+  röstar de om AI-vandrarna och fröet. Raden under knapparna säger det,
+  också på telefonen.
+- Visa kartan står inte längre i slutet, eftersom Visa allas vandring
+  visar allas vägar. Den som har dött under vandringen har den kvar.
+
 ### Rösten om fröet
 
 - I lobbyn kan var och en skriva in ett frö och rösta på det. När fler än

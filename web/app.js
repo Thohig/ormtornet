@@ -801,6 +801,10 @@ function renderChron() {
   const next = $("chronNext");
   const me = myPlayer();
   next.hidden = !end;
+  // I slutet visar Visa allas vandring kartan med allas vägar, så Visa
+  // kartan behövs bara för den som har dött under vandringen, eller när
+  // det inte finns någon repris.
+  $("chronMap").hidden = end && !!state.repris;
   next.textContent = me && me.ready ? t("nu_vantar") : t("knapp_nytt_torn");
   next.disabled = !!(me && me.ready);
   // Till salen: ut ur tornet, för att välja ett annat eller sluta
@@ -890,7 +894,7 @@ function renderChron() {
   });
   $("chronStats").textContent = end ? "" : v.siffror;
   if (!end && v.kort && v.kort.length) $("chronStats").appendChild(cardRow(v.kort));
-  $("chronWait").textContent = end ? (touch ? "" : t("slut_nytt_torn")) : t("vandring_vantar");
+  $("chronWait").textContent = end ? t(touch ? "slut_nytt_torn_tryck" : "slut_nytt_torn") : t("vandring_vantar");
 }
 // renderStory lägger berättelsen om vandringen (berattelse.go): inträdet,
 // höjdpunkterna och slutet som stycken, med ett spelkort bredvid de
@@ -2307,7 +2311,7 @@ function updateTimer() {
     return;
   }
   if (state.phase === "slut") {
-    // Rösterna för en vandring till (rosterna.go): hur många av dem som är
+    // Rösterna för att gå tillbaka till lobbyn (rosterna.go): hur många av dem som är
     // kvar som vill.
     const humans = state.players.filter((p) => p.online && !p.bot);
     const ready = humans.filter((p) => p.ready).length;

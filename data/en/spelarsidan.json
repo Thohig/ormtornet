@@ -60,7 +60,7 @@
     "topp_vantar_redo": "waiting for more to be ready",
     "topp_borjar_om": "the wandering begins in {sek} s",
     "topp_redo": "{redo} of {av} ready",
-    "topp_vill_igen": "{redo} of {av} want one more wandering",
+    "topp_vill_igen": "{redo} of {av} want to go back to the lobby",
     "topp_nytt_om": "next wandering in {sek} s",
     "topp_klassval": "choosing",
     "topp_slut": "the wandering is over",
@@ -163,7 +163,8 @@
     "guldbok_rundor_visa": "Round by round",
     "guldbok_rundor_dolj": "Hide the rounds",
     "slut_ai": "~ AI played part of the way",
-    "slut_nytt_torn": "Enter: one more wandering",
+    "slut_nytt_torn_tryck": "When more than half want to go back to the lobby, you all go there together and vote on the next wandering.",
+    "slut_nytt_torn": "Enter: back to the lobby. When more than half want to, you all go there together and vote on the next wandering.",
 
     "panel_nu": "Now",
 
@@ -230,7 +231,7 @@
     "knapp_anfall": "Attack",
     "knapp_redo": "Ready",
     "knapp_redo_klar": "Ready ✓",
-    "knapp_nytt_torn": "One more wandering",
+    "knapp_nytt_torn": "Back to the lobby",
     "kronika_till_salen": "To the hall",
     "kronika_annal_vecka": "You came in at place {plats} this week in the tower's annals.",
     "kronika_annal_nagonsin": "You stand at place {plats} ever in the tower's annals.",

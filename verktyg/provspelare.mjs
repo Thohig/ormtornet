@@ -463,7 +463,7 @@ function tag(msg) {
   if (st.phase === "slut" && !readySent.startsWith("slut") && !spelade) {
     // Kom in i slutet av någon annans vandring: rösta på en till.
     readySent = "slut" + played;
-    w("SEN väntar i slutet på En vandring till");
+    w("SEN väntar i slutet på Tillbaka till lobbyn");
     setTimeout(() => send({ t: "ready" }), 1500);
   }
   if (st.phase === "slut" && !readySent.startsWith("slut")) {
