@@ -130,6 +130,11 @@ func (g *Game) nowCard(p *Player, c gameCard) {
 	g.cardLine(p, c)
 }
 
+// searchCard är ett svagt kort för ett sök som inte gav något.
+func (g *Game) searchCard(p *Player, text string) {
+	g.lineCard(p, "sok", "fackla", g.data.Text("kort_sok"), text, "dim", true)
+}
+
 // classCard är ett kort med klassens bild och namn.
 func (g *Game) classCard(p *Player, text string) {
 	if cl := g.classOf(p); cl != nil {

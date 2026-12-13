@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-13
 
+### Fler spelkort: söket och väskan
+
+- Ett sök som inte gav något, en gång som inte leder någonstans, ett
+  föremål som blir liggande för att väskan är full och ett förbannat
+  föremål som Pilgrimen låter ligga blir svaga spelkort
+  (docs/fler-spelkort.md, steg 3). Väggen, tvekan, källarvalven, mörkret
+  i ett nytt rum och den fulla källan står kvar som rader.
+
 ### Fler spelkort: det som är bra att veta
 
 - Också det som är bra att veta blir spelkort (docs/fler-spelkort.md,

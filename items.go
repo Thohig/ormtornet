@@ -162,7 +162,7 @@ func (g *Game) catchItem(p *Player, it *Item) {
 	}
 	if len(p.items) >= g.data.maxItems() && g.data.comboWith(it.ID, p) == nil {
 		g.rooms[p.Y][p.X].items = append(g.rooms[p.Y][p.X].items, it.ID)
-		g.logTo(p, g.data.Text("foremal_ligger_full", "foremal", t.found()), "dim")
+		g.itemLeft(p, t, g.data.Text("foremal_ligger_full", "foremal", t.found()))
 		return
 	}
 	p.items = append(p.items, it)
@@ -179,7 +179,7 @@ func (g *Game) findItem(p *Player) {
 	t := g.data.itemType(id)
 	if t == nil {
 		g.soundTo(p, "inget")
-		g.logTo(p, g.data.SearchText("inget"), "dim")
+		g.searchCard(p, g.data.SearchText("inget"))
 		return
 	}
 	g.soundTo(p, "hitta")
@@ -187,7 +187,7 @@ func (g *Game) findItem(p *Player) {
 	if t.Forbannad && g.is(p, "pilgrim") {
 		// Pilgrimen känner att något är fel och låter det ligga.
 		room.items = append(room.items, id)
-		g.logTo(p, g.data.Text("pilgrim_forbannad", "foremal", t.found()), "info")
+		g.itemLeft(p, t, g.data.Text("pilgrim_forbannad", "foremal", t.found()))
 		return
 	}
 	if g.give(p, id) {
@@ -196,7 +196,7 @@ func (g *Game) findItem(p *Player) {
 		return
 	}
 	room.items = append(room.items, id)
-	g.logTo(p, g.data.Text("foremal_full", "foremal", t.found(), "max", strconv.Itoa(g.data.maxItems())), "info")
+	g.itemLeft(p, t, g.data.Text("foremal_full", "foremal", t.found(), "max", strconv.Itoa(g.data.maxItems())))
 }
 
 // pickUp: den som kommer in i ett rum där något ligger tar det, om det får
@@ -215,7 +215,7 @@ func (g *Game) pickUp(p *Player) {
 		}
 		if t.Forbannad && g.is(p, "pilgrim") {
 			left = append(left, id)
-			g.logTo(p, g.data.Text("pilgrim_forbannad", "foremal", t.found()), "dim")
+			g.itemLeft(p, t, g.data.Text("pilgrim_forbannad", "foremal", t.found()))
 			continue
 		}
 		if g.give(p, id) {
@@ -223,7 +223,7 @@ func (g *Game) pickUp(p *Player) {
 			g.combine(p)
 		} else {
 			left = append(left, id)
-			g.logTo(p, g.data.Text("foremal_ligger_full", "foremal", t.found()), "dim")
+			g.itemLeft(p, t, g.data.Text("foremal_ligger_full", "foremal", t.found()))
 		}
 	}
 	room.items = left
@@ -670,6 +670,12 @@ func (g *Game) itemCard(p *Player, t *ItemType, lead string) {
 		text = lead + " " + text
 	}
 	g.cardLog(p, gameCard{Slag: "foremal", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Namn, Text: text})
+}
+
+// itemLeft är ett svagt kort för ett föremål man inte tar: väskan är full,
+// eller Pilgrimen låter det ligga.
+func (g *Game) itemLeft(p *Player, t *ItemType, text string) {
+	g.lineCard(p, "foremal", cardImage(t.Bild, t.ID), t.Namn, text, "dim", true)
 }
 
 // itemLine är ett kort med föremålets bild och namn och text.

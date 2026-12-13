@@ -243,7 +243,7 @@ func (g *Game) search(p *Player) {
 	case "dryck":
 		if g.classVal(p, "inga_drycker", 0) > 0 {
 			g.soundTo(p, "inget")
-			g.logTo(p, g.data.SearchText("inget"), "dim")
+			g.searchCard(p, g.data.SearchText("inget"))
 			return
 		}
 		p.Potions++
@@ -256,7 +256,7 @@ func (g *Game) search(p *Player) {
 			g.lineCard(p, "gang", "gang", g.data.Text("kort_gang"), g.data.SearchText("gang", "riktning", g.data.Riktningar[d]), "syn", false)
 		} else {
 			g.soundTo(p, "inget")
-			g.logTo(p, g.data.SearchText("gang_ingen"), "dim")
+			g.searchCard(p, g.data.SearchText("gang_ingen"))
 		}
 	case "foremal":
 		g.findItem(p)
@@ -273,7 +273,7 @@ func (g *Game) search(p *Player) {
 			}
 		}
 		g.soundTo(p, "inget")
-		g.logTo(p, g.data.SearchText("inget"), "dim")
+		g.searchCard(p, g.data.SearchText("inget"))
 	}
 }
 
