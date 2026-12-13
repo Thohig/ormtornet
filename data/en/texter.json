@@ -822,6 +822,9 @@
     "kort_sol": [
       "The sun is setting"
     ],
+    "kort_timglas": [
+      "The gate waits for you"
+    ],
     "valkommen": [
       "{namn}, you stand inside the gate in the tower's {horn}. Somewhere in the tower, they say, a serpent sleeps around its treasure. Take what you dare, and come out before the sun goes down."
     ],

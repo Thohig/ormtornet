@@ -60,7 +60,7 @@
         "namn": "A compass without north",
         "hittad": "a compass without north",
         "kort": "the compass",
-        "beskrivning": "The needle points to the nearest gate.",
+        "beskrivning": "The needle points to the nearest open gate.",
         "verkar": []
       },
       {
@@ -342,6 +342,9 @@
     ],
     "kompass_har": [
       "The compass spins. You are standing in a gate."
+    ],
+    "kompass_stangd": [
+      "The compass spins and spins. There is no open gate left to point to."
     ],
     "spegel_ser": [
       "In the shard you see {rum}."

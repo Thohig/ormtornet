@@ -176,4 +176,8 @@ webbläsarprovet körs efter stegen 3, 4 och 7.
    sin karta. I mörkret ritas varken murar eller facklor runt det egna
    rummet. Minikartan har en prick för kistan och ett mörkt rum för
    raset. Testet heter `TestCaveAndChestOnMap`.
+4. **Föremålen:** `compass` hoppar över portar som har slutit sig, med
+   texten `kompass_stangd`, och `portGrace` ger bäraren av timglaset ett
+   stort kort (`kort_timglas`). Testerna heter `TestCompassSkipsShutGates`
+   och `TestHourglassBigCard`.
 

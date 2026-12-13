@@ -765,7 +765,7 @@ inte med till nästa torn. Krönikan berättar vem som hittade vad.
 | Rostigt svärd | Kraft +1 |
 | Fjällbrynja | Försvar +2, men flyr du ur en strid träffar slaget mot ryggen alltid |
 | Väskan med dubbel botten | hälften av det du förlorar när ormen vaknar eller någon river guld är gömt |
-| Kompass utan nord | visar åt vilket håll närmaste port ligger |
+| Kompass utan nord | visar åt vilket håll närmaste öppna port ligger |
 | Sövande flöjt | drar du ett kort som väcker ormen får du dra om (en gång) |
 | Rökpulver | flyr du ur en strid hinner varelsen inte slå (en gång) |
 | Spegelskärva | i ett nytt rum visar den ett rum bakom en dörr som du inte har sett: fällan, varelsen och vandrarna där (tre gånger) |

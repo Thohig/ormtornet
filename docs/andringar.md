@@ -18,6 +18,9 @@ eller leder tornet.
   också på minikartan. Den som går in i väggen av ett ras ser rummet. I
   mörkret ritas inga murar runt ens rum, så att man ser att man kan
   pröva alla håll.
+- Kompassen pekar bara mot öppna portar och säger till när alla har
+  slutit sig. Den som bär timglaset får ett stort kort, Porten väntar på
+  dig, när solen går ner.
 
 ### Provspelare som spelar mer som människor
 

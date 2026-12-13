@@ -875,6 +875,9 @@
     "kort_sol": [
       "Solen går ner"
     ],
+    "kort_timglas": [
+      "Porten väntar på dig"
+    ],
     "valkommen": [
       "{namn}, du står innanför porten i tornets {horn}. Någonstans i tornet sägs en orm sova kring sin skatt. Ta vad du vågar och kom ut innan solen går ner."
     ],

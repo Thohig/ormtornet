@@ -86,7 +86,7 @@
         "namn": "Kompass utan nord",
         "hittad": "en kompass utan nord",
         "kort": "kompassen",
-        "beskrivning": "Nålen pekar mot närmaste port.",
+        "beskrivning": "Nålen pekar mot närmaste öppna port.",
         "vikt": 2,
         "anvandningar": 0,
         "verkar": []
@@ -506,6 +506,9 @@
     ],
     "kompass_har": [
       "Kompassen snurrar. Du står i en port."
+    ],
+    "kompass_stangd": [
+      "Kompassen snurrar och snurrar. Det finns ingen öppen port kvar att peka mot."
     ],
     "spegel_ser": [
       "I skärvan ser du {rum}."

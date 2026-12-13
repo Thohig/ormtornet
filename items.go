@@ -459,10 +459,16 @@ func (g *Game) compass(p *Player) string {
 	}
 	best, bx, by := -1, 0, 0
 	for _, cn := range g.corners() {
+		if g.rooms[cn.y][cn.x].Shut {
+			continue // en port som har slutit sig leder inte ut (docs/smasakerna.md)
+		}
 		d := abs(cn.x-p.X) + abs(cn.y-p.Y)
 		if best < 0 || d < best {
 			best, bx, by = d, cn.x, cn.y
 		}
+	}
+	if best < 0 {
+		return g.data.Text("kompass_stangd")
 	}
 	if best == 0 {
 		return g.data.Text("kompass_har")
@@ -870,7 +876,14 @@ func (g *Game) portGrace() bool {
 			continue
 		}
 		if g.useItem(p, "timglas") {
-			continue // timglaset säger själv att solen står kvar för en
+			// Timglaset säger själv att solen står kvar för en, och bäraren
+			// får ett stort kort, som solkortet (docs/smasakerna.md).
+			text := ""
+			if t := g.data.itemType("timglas"); t != nil {
+				text = pick(t.Verkar)
+			}
+			g.sendCard(p, gameCard{Slag: "foremal", Bild: "timglas", Rubrik: g.data.Text("kort_timglas"), Text: text, Stor: true})
+			continue
 		}
 		p.Status = statusLost
 		g.chronicle("kronika_forlorad", "namn", p.Name)
