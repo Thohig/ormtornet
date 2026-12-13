@@ -1293,6 +1293,16 @@ ibland tiden välja klass; förval är den snabba takten. I båda takterna
 trycker de ibland fel, mot en vägg, i ett genomsökt rum eller tomhänta mot
 porten, eller ändrar sig, på en rad som börjar med `FELSTEG`; raden efter
 visar vad tornet svarade.
+
+Med chansen `ORMTORNET_FRANVARO` per vandring (förval 0.3, 0 stänger av)
+gör en robot dessutom något som människor gör: står still tills AI:n tar
+över och tar sedan tillbaka vandraren (`STILLA`), stänger sidan och
+kommer tillbaka efter 10–30 sekunder (`BORTA` och `TILLBAKA`) eller byter
+språk mitt i vandringen (`SPRÅK`). I slutet går den ibland Till salen och
+kliver in i ett nytt torn (`TILL SALEN`). Med `ORMTORNET_SEN=<sekunder>`
+väntar roboten och går sedan in i ett öppet torn i salen där det redan
+finns människor, eller kliver in om det inte kommer något inom en minut
+(`SEN`). En robot som inte har fler i lobbyn blir redo efter 20 sekunder.
 Kräver Node 22 eller senare. Provspelet 2026-11-21
 beskrivs i [docs/provspel-2026-11-21.md](docs/provspel-2026-11-21.md).
 

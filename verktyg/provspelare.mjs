@@ -38,6 +38,14 @@
 // snabb, som förut. I båda takterna trycker roboten ibland fel: mot en
 // vägg, i ett genomsökt rum, tomhänt mot porten, eller väljer ett drag och
 // ändrar sig. Det står på en rad som börjar med FELSTEG.
+//
+// Med chansen ORMTORNET_FRANVARO per vandring (förval 0.3, 0 stänger av)
+// gör roboten något människor gör: står still tills AI:n tar över och tar
+// sedan tillbaka vandraren (STILLA), stänger sidan och kommer tillbaka
+// (BORTA), eller byter språk mitt i vandringen (SPRÅK). I slutet går den
+// ibland Till salen och kliver in i ett nytt torn (TILL SALEN).
+// ORMTORNET_SEN=<sekunder> låter den vänta och sedan gå in i ett öppet torn
+// i salen där det redan finns människor, eller kliva in om inget finns.
 import fs from "node:fs";
 import { kontrollera, texterI } from "./textkontroll.mjs";
 
@@ -61,17 +69,58 @@ async function walkIn(port) {
   return { url: `ws://127.0.0.1:${port}/ormtornet/${v.kod}/ws?nyckel=${v.nyckel}`, origin };
 }
 
-const dit = /^wss?:\/\//.test(port)
+const lokal = !/^wss?:\/\//.test(port);
+const sprakFran = process.env.ORMTORNET_SPRAK || "sv";
+
+// salen går in i ett öppet torn i salen där det redan finns människor, helst
+// ett som är i slutet. Den tittar i salen varannan sekund i en minut och
+// kliver annars in.
+async function salen(port) {
+  const origin = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 30; i++) {
+    const r = await fetch(`${origin}/ormtornet/torn`, { headers: { Origin: origin } }).catch(() => null);
+    const v = r && r.ok ? await r.json().catch(() => null) : null;
+    const oppna = ((v && v.torn) || []).filter((t) => t.oppen && t.manniskor > 0);
+    oppna.sort((a, b) => (b.fas === "slut") - (a.fas === "slut"));
+    if (oppna.length) {
+      w(`SEN går in i ett torn i fasen ${oppna[0].fas}`);
+      return { url: `ws://127.0.0.1:${port}/ormtornet/${oppna[0].kod}/ws?nyckel=${oppna[0].nyckel}`, origin };
+    }
+    await new Promise((ok) => setTimeout(ok, 2000));
+  }
+  w("SEN inget öppet torn med människor, kliver in");
+  return walkIn(port);
+}
+
+const sen = Number(process.env.ORMTORNET_SEN || 0);
+if (sen > 0) await new Promise((ok) => setTimeout(ok, sen * 1000));
+let dit = !lokal
   ? { url: port, origin: process.env.ORMTORNET_ORIGIN || "http://localhost:8000" }
-  : await walkIn(port);
-const ws = new WebSocket(dit.url, {
-  headers: {
-    Origin: dit.origin,
-    ...(process.env.ORMTORNET_XFF ? { "X-Forwarded-For": process.env.ORMTORNET_XFF } : {}),
-  },
-});
+  : sen > 0 ? await salen(port) : await walkIn(port);
+let ws = null;
+// planerad är sant när roboten själv stänger förbindelsen för att komma
+// tillbaka eller gå till salen.
+let planerad = false;
+
+// koppla ansluter till tornet i dit.
+function koppla() {
+  ws = new WebSocket(dit.url, {
+    headers: {
+      Origin: dit.origin,
+      ...(process.env.ORMTORNET_XFF ? { "X-Forwarded-For": process.env.ORMTORNET_XFF } : {}),
+    },
+  });
+  ws.onopen = () => send({ t: "join", name, sprak });
+  ws.onclose = () => {
+    if (planerad) return;
+    w("STÄNGD");
+    process.exit(0);
+  };
+  ws.onmessage = (ev) => tag(JSON.parse(ev.data));
+}
+
 let st = null, lastRound = -1, readySent = "", classSent = false, played = 0;
-let takes = 0, lastPhase = "";
+let takes = 0, lastPhase = "", lobbySedan = 0, spelade = false;
 
 // Lynnena. lamna: guldet då den går ut; naevar: hur många nävar den tar,
 // och vid vilken sömn (0 djup, 2 lätt) den slutar; dricka: andelen liv då
@@ -112,7 +161,7 @@ function lyssna(text) {
   hort = { d: dirs[0], x: m.x, y: m.y, runda: st.round };
   w(`HÖR r${st.round} ${NESW[dirs[0]]}: ${text}`);
 }
-let sprak = "sv";
+let sprak = sprakFran;
 const sett = new Set();
 
 // misstankt kontrollerar texterna i ett meddelande från tornet och skriver
@@ -126,7 +175,46 @@ function misstankt(msg) {
   }
 }
 
-const send = (o) => ws.send(JSON.stringify(o));
+const send = (o) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
+
+// franvaro är det roboten ska göra under vandringen: { slag, runda }, eller
+// null. Slagen är stilla, borta och sprak.
+const franvaroChans = Number(process.env.ORMTORNET_FRANVARO ?? 0.3);
+let franvaro = null, stillaTill = -1, togsOver = false, tillbakaVantar = false;
+function planera() {
+  franvaro = null;
+  if (Math.random() >= franvaroChans) return;
+  franvaro = { slag: slump(["stilla", "borta", "sprak"]), runda: 3 + Math.floor(Math.random() * 6) };
+}
+
+// gorFranvaro gör det planerade när rundan har kommit; sant om roboten
+// inte ska välja något drag den här rundan.
+function gorFranvaro() {
+  const m = me();
+  if (franvaro && st.round >= franvaro.runda) {
+    const f = franvaro;
+    franvaro = null;
+    if (f.slag === "stilla") {
+      stillaTill = st.round + 3;
+      w(`STILLA r${st.round} står still i tre rundor`);
+    } else if (f.slag === "sprak") {
+      const nytt = sprak === "en" ? "sv" : "en";
+      w(`SPRÅK r${st.round} ${sprak} -> ${nytt}`);
+      send({ t: "sprak", sprak: nytt });
+    } else {
+      const ms = 10000 + Math.random() * 20000;
+      w(`BORTA r${st.round} stänger sidan i ${Math.round(ms / 1000)} s`);
+      planerad = true;
+      tillbakaVantar = true;
+      ws.close();
+      setTimeout(() => { planerad = false; koppla(); }, ms);
+      return true;
+    }
+  }
+  if (m && m.ai && !togsOver) { togsOver = true; w(`STILLA r${st.round} tornet tog över`); }
+  if (m && !m.ai && togsOver) { togsOver = false; w(`STILLA r${st.round} tog tillbaka vandraren`); }
+  return st.round < stillaTill;
+}
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], NESW = "NESW";
 
 function me() { return st.players.find((p) => p.id === st.you); }
@@ -257,10 +345,8 @@ function choose() {
 }
 
 // Varje vandrare har sitt språk; tornet skickar allt på det (tvasprak.go).
-ws.onopen = () => send({ t: "join", name, sprak: process.env.ORMTORNET_SPRAK || "sv" });
-ws.onclose = () => { w("STÄNGD"); process.exit(0); };
-ws.onmessage = (ev) => {
-  const msg = JSON.parse(ev.data);
+// tag tar emot ett meddelande från tornet.
+function tag(msg) {
   if (msg.t === "log" || msg.t === "error") {
     const fel = kontrollera(msg.text, sprak);
     sett.add(msg.text);
@@ -269,16 +355,27 @@ ws.onmessage = (ev) => {
     if (msg.t === "log" && msg.c !== "dim") lyssna(msg.text);
     return;
   }
-  if (msg.t === "state") sprak = msg.sprak || sprak;
+  if (msg.t === "state") {
+    sprak = msg.sprak || sprak;
+    if (tillbakaVantar) { tillbakaVantar = false; w(`TILLBAKA r${msg.round} i fasen ${msg.phase}`); }
+  }
   if (msg.t === "rum") lyssna(msg.hor);
   misstankt(msg);
   if (msg.t !== "state") return;
   st = msg;
   if (st.phase !== lastPhase) { w(`--- fas ${st.phase}`); lastPhase = st.phase; }
   const humans = (st.players || []).filter((p) => p.online && !p.bot).length;
-  if (st.phase === "lobby" && readySent !== "lobby" + played && humans >= Number(process.env.ORMTORNET_ANTAL || 1)) {
+  if (st.phase === "lobby" && !lobbySedan) {
+    // Kommer ingen mer efter en stund blir roboten redo ändå.
+    lobbySedan = Date.now();
+    setTimeout(() => { if (st && st.phase === "lobby") tag(st); }, 20000);
+  }
+  if (st.phase !== "lobby") lobbySedan = 0;
+  const vantat = lobbySedan && Date.now() - lobbySedan >= 19500;
+  if (st.phase === "lobby" && readySent !== "lobby" + played && (humans >= Number(process.env.ORMTORNET_ANTAL || 1) || vantat)) {
     readySent = "lobby" + played;
     takes = 0; classSent = false; lastRound = -1; hort = null;
+    stillaTill = -1; togsOver = false; planera();
     setTimeout(() => send({ t: "ready" }), manniska ? 1000 + Math.random() * 5000 : 300);
   }
   if (st.phase === "klassval" && !classSent && st.erbjudande) {
@@ -294,8 +391,9 @@ ws.onmessage = (ev) => {
   }
   if (st.phase === "spel") {
     const m = me();
-    if (m && m.status === "inne" && st.round !== lastRound && !st.action) {
+    if (m && m.status === "inne" && st.round !== lastRound && (!st.action || m.ai)) {
       lastRound = st.round;
+      if (gorFranvaro()) return;
       const c = choose();
       const ms = tankeTid(st.deadlineMs || 15000);
       if (ms === null) {
@@ -313,7 +411,15 @@ ws.onmessage = (ev) => {
       }
     }
   }
+  if (st.phase === "spel") spelade = true;
+  if (st.phase === "slut" && !readySent.startsWith("slut") && !spelade) {
+    // Kom in i slutet av någon annans vandring: rösta på en till.
+    readySent = "slut" + played;
+    w("SEN väntar i slutet på En vandring till");
+    setTimeout(() => send({ t: "ready" }), 1500);
+  }
   if (st.phase === "slut" && !readySent.startsWith("slut")) {
+    spelade = false;
     readySent = "slut" + played;
     const res = (st.results || []).map((r) => `${r.name}:${r.treasure}:${r.status}`).join(" ");
     w(`RESULTAT ${res}`);
@@ -328,6 +434,20 @@ ws.onmessage = (ev) => {
     }
     played++;
     if (played >= games) { setTimeout(() => process.exit(0), 500); return; }
-    setTimeout(() => send({ t: "ready" }), 800);
+    if (lokal && franvaroChans > 0 && Math.random() < 0.15) {
+      w("TILL SALEN kliver in i ett nytt torn");
+      planerad = true;
+      ws.close();
+      setTimeout(async () => {
+        dit = await walkIn(port);
+        st = null; lastPhase = ""; lobbySedan = 0;
+        planerad = false;
+        koppla();
+      }, 1000 + Math.random() * 2000);
+      return;
+    }
+    setTimeout(() => send({ t: "ready" }), manniska ? 2000 + Math.random() * 6000 : 800);
   }
-};
+}
+
+koppla();
