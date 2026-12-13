@@ -113,6 +113,7 @@
     "knapp_dra": "Pull back",
     "tecken_morker": "The lantern is out. You see only the room you stand in, but not its doors: you must feel your way.",
     "tecken_tom_plats": "An empty place in your bag. You can carry {max} items.",
+    "epilog_rubrik": "The truth",
     "tillstand_kallare": "The cellar vaults",
     "tillstand_fast": "Held fast",
     "tillstand_gift": "Poisoned",

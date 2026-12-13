@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-13
 
+### Nya kortsorter, steg 4: epilogen som det sista stora kortet
+
+- När vandringen är slut vänds epilogen upp som ett stort kort över
+  krönikan, med ormens ögon, rubriken Sanningen (`epilog_rubrik`) och
+  epilogen med ens egen mening. Ett klick låter det glida undan, och
+  epilogen står kvar i krönikan. Kortet kommer en gång för varje vandring,
+  också efter en omladdning (`showEpilogCard` i `web/app.js`).
+  Webbläsarprovet kräver kortet och klickar bort det.
+
 ### Nya kortsorter, steg 3: tillståndskorten
 
 - Källarvalven, att sitta fast, gift, mörker, ormens blick och det

@@ -628,12 +628,31 @@ function playerTag(p) {
 function showPhase() {
   const chron = wantsChron();
   if (chron && chron !== chronWas) chronMap = false; // en ny anledning att visa krönikan
+  const ended = chron === "slut" && chronWas !== "slut";
   chronWas = chron;
   renderChron();
   const want = state.phase === "lobby" ? "lobbyscreen" : state.phase === "klassval" ? "classscreen" : chron && !chronMap ? "chronscreen" : "game";
+  if (ended) showEpilogCard();
   if ($(want).classList.contains("active")) return;
   show(want);
   if (want === "game") MapView.resize();
+}
+
+// showEpilogCard vänder upp epilogen som det sista stora kortet när
+// vandringen är slut, innan krönikan (docs/nya-kortsorter.md): ormens ögon,
+// det tornet var och ens egen mening. Ett klick låter det glida undan, och
+// epilogen står kvar i krönikan. Kortet kommer en gång för varje vandring,
+// också efter en omladdning.
+function showEpilogCard() {
+  const lines = (state.epilog || []).map((l) => l.text).filter(Boolean);
+  if (!lines.length) return;
+  const key = "ormtornet-epilog:" + (state.repris_id || "") + ":" + state.round + ":" + lines.join(" ");
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+  } catch {}
+  hideTip();
+  showCardPopup({ bild: "vaknar", rubrik: t("epilog_rubrik"), text: lines.join(" ") }, "epilog");
 }
 
 // Krönikan på egen skärm. Den som har dött ser sin egen vandring: rundans
@@ -1857,9 +1876,10 @@ $("storkort").addEventListener("click", hideBigCard);
 // showCardPopup visar ett kort stort över hela sidan, när man klickar på
 // ett minikort i Din vandring, på spelkortet eller i krönikan. Ett klick eller
 // Escape stänger det.
-function showCardPopup(c) {
+function showCardPopup(c, kind) {
   const box = $("kortvisning");
   box.hidden = false;
+  box.dataset.slag = kind || "";
   buildCard($("kortvisningKort"), c);
 }
 function hideCardPopup() {

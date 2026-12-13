@@ -122,6 +122,7 @@
     "knapp_dra": "Dra tillbaka",
     "tecken_morker": "Lyktan är släckt. Du ser bara rummet du står i, men inte dess dörrar: du får pröva dig fram.",
     "tecken_tom_plats": "En tom plats i väskan. Du kan bära {max} föremål.",
+    "epilog_rubrik": "Sanningen",
     "tillstand_kallare": "Källarvalven",
     "tillstand_fast": "Du sitter fast",
     "tillstand_gift": "Förgiftad",

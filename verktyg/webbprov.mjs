@@ -426,6 +426,16 @@ try {
         slutfas++;
         if (!s.slut) {
           await vanta(1500);
+          // Epilogen vänds upp som det sista stora kortet, och ett klick
+          // låter det glida undan (showEpilogCard i app.js).
+          const epilog = s.page.locator('#kortvisning[data-slag="epilog"]');
+          if (await epilog.isVisible()) {
+            await bild(s, "6-epilogen");
+            if (await klicka(s, epilog, "epilogens kort")) {
+              await vanta(300);
+              if (await epilog.isVisible()) fynna(s.namn, "epilogens kort gick inte undan");
+            }
+          } else fynna(s.namn, "epilogen kom inte som ett stort kort");
           await granska(s, "slutet");
           await bild(s, "6-slutet");
           const res = await s.page.locator("#chronResults").innerText().catch(() => "");
