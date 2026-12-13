@@ -302,8 +302,9 @@ bara provad med tester, webbläsarprovet och nycklar inlagda för hand:
 
 Sett 2026-11-21 men inte ändrat:
 
-- "Solen har vandrat halva vägen" kan sägas vid 19 handsbredder kvar när
-  klockan har skyndat på solen.
+- ~~"Solen har vandrat halva vägen" kan sägas vid 19 handsbredder kvar
+  när klockan har skyndat på solen.~~ Raden finns inte längre sedan
+  2026-12-13 (kortare-logg.md).
 Sett 2026-11-22 men inte ändrat:
 
 - Har förra rundan ingenting i loggen (man stod kvar i ett tomt rum)

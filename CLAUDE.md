@@ -81,7 +81,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     rubrikerna Före vandringen (lobbyn), Vandringen börjar (klassvalet och
     det första rumsblocket) och Runda 1, 2 … Bara den
     senaste rundan står i bild; de äldre ligger under strecket "tidigare".
-    Det första rumsblocket har porten man kliver in genom, solen och
+    Det första rumsblocket har porten man kliver in genom och
     portarna man hör de andra gå in genom (`atTheGate` i `here.go`), och
     står sist under Vandringen börjar.
     Överst i rundan står **rumsblocket**, som löpande text utan ruta och

@@ -42,5 +42,8 @@ annanstans på skärmen.
    klassens styrka i andra person, behövs inte längre. Synligheten skickas
    med en nyckel (`forsta` i `logMsg`), och spelarsidan visar den bara om
    nyckeln inte finns i webbläsaren (`seenOnce` i `web/app.js`).
-3. Förslag 6: solen.
+3. Förslag 6: solen. *Byggt 2026-12-13.* Också solen i det första
+   rumsblocket ("Solen står 8 handsbredder över horisonten") försvann.
+   "Tornet känner att det blir tomt. Solen sjunker fortare nu." står kvar,
+   eftersom solmätaren inte säger varför.
 4. Förslag 7–8: slutet och en ny logg för varje vandring.

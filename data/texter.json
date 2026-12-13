@@ -1005,10 +1005,6 @@
     "majoritet_nytt": [
       "Fler än hälften vill vandra igen. Ett nytt torn reser sig om {sek} sekunder."
     ],
-    "start": [
-      "Solen står {sol} handsbredder över horisonten.",
-      "Solen har {sol} handsbredder kvar att vandra."
-    ],
     "tvekade": [
       "Du tvekade och blev stående."
     ],
@@ -1032,12 +1028,6 @@
     ],
     "sol_fortare": [
       "Tornet känner att det blir tomt. Solen sjunker fortare nu."
-    ],
-    "sol_halv": [
-      "Solen har vandrat halva vägen mot horisonten. {sol} handsbredder kvar."
-    ],
-    "sol_kvart": [
-      "Ljuset genom gluggarna blir rött. Solen har bara {sol} handsbredder kvar."
     ],
     "sol_snart": [
       "Solen nuddar nästan horisonten. {sol} rundor kvar. Skynda er ut!"

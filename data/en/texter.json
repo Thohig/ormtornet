@@ -950,10 +950,6 @@
     "majoritet_nytt": [
       "More than half want to wander again. A new tower rises in {sek} seconds."
     ],
-    "start": [
-      "The sun stands {sol} hand-breadths above the horizon.",
-      "The sun has {sol} hand-breadths left to travel."
-    ],
     "tvekade": [
       "You hesitated and stayed where you were."
     ],
@@ -977,12 +973,6 @@
     ],
     "sol_fortare": [
       "The tower feels itself emptying. The sun sinks faster now."
-    ],
-    "sol_halv": [
-      "The sun has travelled halfway to the horizon. {sol} hand-breadths left."
-    ],
-    "sol_kvart": [
-      "The light through the arrow slits turns red. The sun has only {sol} hand-breadths left."
     ],
     "sol_snart": [
       "The sun is almost touching the horizon. {sol} rounds left. Hurry out!"

@@ -406,7 +406,6 @@ func TestAbsentWhenClassChoosingEnds(t *testing.T) {
 	}
 }
 
-
 // Klassvalet ger en enda rad i loggen när vandringen börjar: ens egen klass
 // och de andras (docs/kortare-logg.md). Synligheten är märkt att visas
 // bara första gången.

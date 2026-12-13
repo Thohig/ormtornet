@@ -29,7 +29,6 @@ type told struct {
 	x, y  int
 	parts map[string]herePart // det som syntes, på nyckel
 	desc  string              // beskrivningen som väntar på nästa block
-	extra string              // det man också ser, bara i nästa block (atTheGate)
 }
 
 // herePart är en sak man ser i rummet: en varelse, en vandrare eller
@@ -86,7 +85,7 @@ func (g *Game) tellRoom(p *Player) {
 	msg := roomMsg{T: "rum", Kvar: !moved, Hor: strings.Join(heard, " ")}
 	if moved {
 		msg.Text = p.told.desc
-		msg.Har = strings.TrimSpace(g.sayHere(cur) + " " + p.told.extra)
+		msg.Har = g.sayHere(cur)
 		if msg.Text == "" && msg.Har == "" {
 			// Ett känt, tomt rum: en kort rad, så att loggen säger att
 			// draget blev av och var vandraren står.
@@ -144,11 +143,10 @@ func (g *Game) retellRoom(p *Player) {
 }
 
 // atTheGate gör början av vandringen till en del av det första rumsblocket:
-// vid vilken port vandraren kliver in står först i beskrivningen, solen
-// hör till det man ser, och portarna där de andra går in är det man hör.
+// vid vilken port vandraren kliver in står först i beskrivningen, och
+// portarna där de andra går in är det man hör. Solen står i solmätaren.
 func (g *Game) atTheGate(p *Player) {
 	p.told.desc = strings.TrimSpace(g.data.Text("start_port", "horn", g.data.Horn[p.Corner]) + " " + p.told.desc)
-	p.told.extra = g.data.Text("start", "sol", strconv.Itoa(g.sun))
 	others := 0
 	for _, o := range g.players {
 		if o != nil && o != p {

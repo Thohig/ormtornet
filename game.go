@@ -1964,22 +1964,13 @@ func (g *Game) sunRoundsLeft() int {
 	return 3 + (g.sun-3+step-1)/step
 }
 
-// sunWarning varnar när solen passerar halva, en fjärdedel och tre kvar.
-// Klockfällan kan få solen att hoppa över en gräns, därför jämförs före och efter.
-// Med en kort sol hamnar halva och en fjärdedel vid eller under tre rundor;
-// de varningarna hoppas då över, så att "halva vägen" inte kommer efter
-// "nuddar nästan horisonten".
+// sunWarning varnar när solen har tre rundor kvar. Resten visar
+// solmätaren (docs/kortare-logg.md). Klockfällan kan få solen att hoppa
+// över gränsen, därför jämförs före och efter.
 func (g *Game) sunWarning(before int) {
-	passed := func(limit int) bool { return before > limit && g.sun <= limit }
-	early := func(limit int) bool { return limit > 3 && passed(limit) }
 	key := ""
-	switch {
-	case passed(3):
+	if before > 3 && g.sun <= 3 {
 		key = "sol_snart"
-	case early(g.sunMax / 4):
-		key = "sol_kvart"
-	case early(g.sunMax / 2):
-		key = "sol_halv"
 	}
 	if key == "sol_snart" && g.sun == 1 {
 		key = "sol_snart_en" // klockfällan kan hoppa ända ner till en runda
