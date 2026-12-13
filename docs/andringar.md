@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-13
 
+### Utan loggen: proven
+
+- Robotarna skriver korten (`▣`), rumskortet (`▢`), beskeden (`»`) och
+  svaren i panelen Nu (`…`), och webbläsarprovet letar efter rumskortet
+  och minikorten på spelkortet (docs/utan-loggen.md, steg 6). Provspelet
+  står i docs/provspel-2026-12-13-5.md: inga fel.
+
 ### Utan loggen: loggen är borta
 
 - Spelet har ingen logg längre (docs/utan-loggen.md, steg 5). Allt som

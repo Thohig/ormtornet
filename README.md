@@ -1302,8 +1302,9 @@ ORMTORNET_ANTAL=2 node verktyg/provspelare.mjs 8096 Alva 10 provlogg.txt & ORMTO
 Robotarna går in med Kliv in och hamnar i samma torn, och väntar med Redo
 tills så många som `ORMTORNET_ANTAL` är där (förval 1); AI-spelare fyller
 upp till fyra. Med `ORMTORNET_SPRAK=en` spelar de på engelska. Varje robot
-spelar tio vandringar och skriver allt den får i loggen till
-`provlogg.txt`, med namnet först på varje rad. Rader som ser trasiga ut
+spelar tio vandringar och skriver allt den får till `provlogg.txt`, med
+namnet först på varje rad: spelkorten (`▣` med rubriken), rumskortet
+(`▢`), beskeden (`»`) och svaren i panelen Nu (`…`). Rader som ser trasiga ut
 märks med `<<< MISSTÄNKT` och regeln, till exempel en platshållare som
 står kvar, "1 rundor", "1 lives", samma ord två gånger eller svenska ord
 i en engelsk vandring. Texterna i rundans kort, spelkorten, krönikan och

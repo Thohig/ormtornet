@@ -378,17 +378,25 @@ function choose() {
 // Varje vandrare har sitt språk; tornet skickar allt på det (tvasprak.go).
 // tag tar emot ett meddelande från tornet.
 function tag(msg) {
-  if (msg.t === "log" || msg.t === "error") {
-    // En kortrad har sin text på kortet (docs/kort-och-loggen.md).
-    const text = msg.kort ? `▣ ${msg.kort.rubrik}: ${msg.kort.text || ""}` : msg.text;
-    const fel = kontrollera(msg.kort ? msg.kort.text || "" : msg.text, sprak);
-    sett.add(msg.kort ? msg.kort.text : msg.text);
+  // Loggen togs bort 2026-12-13 (docs/utan-loggen.md): roboten skriver det
+  // den får på spelkorten, rumskortet, beskeden och svaren i panelen Nu.
+  const rad = (text, kontroll) => {
+    if (!text) return;
+    const fel = kontrollera(kontroll ?? text, sprak);
+    sett.add(kontroll ?? text);
     const flag = fel.length ? `  <<< MISSTÄNKT [${fel.join(", ")}]` : "";
     w(`${msg.t === "error" ? "FEL " : ""}r${st ? st.round : "?"} ${text}${flag}`);
-    if (msg.t === "log" && msg.c !== "dim") lyssna(msg.kort ? msg.kort.text : msg.text);
+  };
+  const kort = (k) => {
+    if (!k) return;
+    rad(`▣ ${k.rubrik}: ${k.text || ""}`, k.text || "");
+    if (!k.svag) lyssna(k.text);
+  };
+  if (msg.t === "error") {
+    rad(msg.text);
     // Tornet släppte inte in den: vandringen hann börja mellan salen och
     // anslutningen. Då går den tillbaka till salen och letar igen.
-    if (msg.t === "error" && !st && lokal && sen > 0 && senForsok < 5) {
+    if (!st && lokal && sen > 0 && senForsok < 5) {
       senForsok++;
       planerad = true;
       ws.close();
@@ -400,12 +408,21 @@ function tag(msg) {
     }
     return;
   }
+  if (msg.t === "besked") rad(msg.text && `» ${msg.text}`, msg.text);
+  if (msg.t === "svar") rad(msg.text && `… ${msg.text}`, msg.text);
+  if (msg.t === "rum") {
+    const text = [msg.text, msg.kvar ? msg.nu : msg.har].filter(Boolean).join(" ");
+    rad(text && `▢ ${text}${msg.kvar && msg.har ? ` (${msg.har})` : ""}`, text);
+  }
+  if (msg.t === "kort" || msg.t === "storkort") kort(msg.kort);
+  if (msg.t === "intrade") kort(msg.kort);
+  if (msg.t === "runda") (msg.kort || []).forEach(kort);
   if (msg.t === "state") {
     sprak = msg.sprak || sprak;
     if (tillbakaVantar) { tillbakaVantar = false; w(`TILLBAKA r${msg.round} i fasen ${msg.phase}`); }
   }
   if (msg.t === "rum") lyssna(msg.hor);
-  if (msg.t === "kort" || msg.t === "storkort") noteraKort(msg.kort);
+  if (msg.t === "kort" || msg.t === "storkort" || msg.t === "intrade") noteraKort(msg.kort);
   if (msg.t === "runda") for (const k of msg.kort || []) noteraKort(k);
   if (msg.t === "vaknar") sag.vaknade = true;
   misstankt(msg);

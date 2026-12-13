@@ -132,27 +132,39 @@ beskeden.
 
 ## Steg
 
-1. **Raderna blir kort.** Det som står under vandringen som rader, utom
-   rummet, blir kort eller text på ett kort som redan kommer (tabellen
-   Rader under vandringen). Svaren och tillstånden går till panelen Nu.
-2. **Beskeden.** Andras händelser och tornets besked i översta raden,
-   och solnedgången som stort kort för alla.
-3. **Inträdeskortet**, och klassvalets rader på klasskorten.
-4. **Rumskortet** i loggens ställe, med mörkret.
-5. **Loggen tas bort**: `Log` och `#log` i `web/app.js` och
-   `index.html`, kortraderna (`cardLine`), meddelandet `log` (eller bara
-   kvar för lobbyn som `lobbyrad`), lådan som Din vandring, den dolda
-   rutan för skärmläsaren, och protokollnumret räknas upp. De som är ute
-   eller döda får bara det som gäller alla.
-6. **Proven**: robotarna (`verktyg/provspelare.mjs`) och
-   `verktyg/textkontroll.mjs` läser korten, rumskortet, Nu och beskeden i
-   stället för raderna, provsammanfattningen räknar dem, och
-   webbläsarprovet letar efter rumskortet i stället för loggen. Sedan
-   provspel.
+Alla sex stegen är byggda 2026-12-13, med en commit för varje.
 
-Steg 1–3 går att bygga medan loggen finns kvar; det som försvinner ur
-loggen syns då på kortet. Steg 5 är först möjligt när inget längre står
-bara i loggen.
+1. **Raderna blir kort.** Det som stod under vandringen som rader, utom
+   rummet, är text på kortet det hör till (`prefaceCard` i `spelkort.go`
+   för det som står först på nästa kort). Väggen, att man tvekade, den
+   som har gått och den fulla källan står i panelen Nu under nästa runda
+   (`answerNext`), och källarvalven så länge man är kvar.
+2. **Beskeden** (`noticeMsg` i `game.go`, `Besked` i `web/app.js`), och
+   solen som stort kort också för dem som är ute eller döda
+   (`bigCardAll`).
+3. **Inträdeskortet** (`entryCard` i `here.go`), runda 0 i Din vandring.
+   Att klassen redan är tagen blev ett besked i stället för text på
+   klasskortet.
+4. **Rumskortet** (`Rumskort` i `web/app.js`), med `nu` för allt man ser
+   när man står kvar och `darkRoom` för mörkret.
+5. **Loggen togs bort**: `Log`, `#log`, kortraderna (`cardLine`) och
+   meddelandet `log`; svaren är meddelandet `svar`, och lobbyns rader är
+   besked. Lådan är Din vandring och finns bara under vandringen.
+   Skärmläsaren läser rumskortet, spelkorten och beskeden, som har
+   `aria-live`. Protokollnumret är 2.
+6. **Proven**: robotarna skriver korten (`▣`), rumskortet (`▢`),
+   beskeden (`»`) och svaren (`…`), och webbläsarprovet letar efter
+   rumskortet och minikorten på spelkortet. Provspelet står i
+   provspel-2026-12-13-5.md.
+
+## Kvar att prova med människor
+
+- Om rumskortet räcker för att veta var man är, och om ändringen som står
+  en stund under det syns.
+- Om beskeden överst syns, och om de är för många när många kommer och
+  går.
+- Om man saknar loggen för att läsa om vad som hände; Din vandring är
+  det enda stället.
 
 ## Att bestämma
 

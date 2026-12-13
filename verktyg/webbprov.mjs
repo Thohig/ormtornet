@@ -143,9 +143,7 @@ async function granska(s, fas) {
         return { k: el.dataset.key, x: r.x, y: r.y, w: r.width, h: r.height };
       });
     const kartan = document.getElementById("mapbox").getBoundingClientRect();
-    // Raden som loggen skriver ut just nu (.cursor) är inte färdig.
-    const skrivs = [...document.querySelectorAll(".cursor")]
-      .flatMap((e) => e.innerText.split("\n").map((r) => r.trim()));
+    const skrivs = [];
     // Språkvalet står på det andra språket med flit (På svenska, In English).
     for (const id of ["sprakVal", "lobbySprak"]) {
       const e = document.getElementById(id);
@@ -300,10 +298,11 @@ async function spela(s) {
   await s.page.keyboard.press(val);
 }
 
-// minikortet: ett klick på ett minikort i loggen ska öppna kortvisningen,
+// minikortet: ett klick på ett minikort (på spelkortet eller klasskortet
+// bland tecknen) ska öppna kortvisningen,
 // ett klick till stänga den, och sedan ska mellanslag spela (vänta).
 async function provaMinikort(s) {
-  const mini = s.page.locator("#log .minikort[data-kort], #mapleft .minikort[data-kort]");
+  const mini = s.page.locator("#spelkort .minikort[data-kort], #mapleft .minikort[data-kort]");
   const n = await mini.count();
   let synlig = null;
   for (let i = n - 1; i >= 0; i--) {
@@ -314,7 +313,7 @@ async function provaMinikort(s) {
   const kvar = await s.page.evaluate(() => state.deadlineMs - (performance.now() - state.receivedAt));
   if (kvar < 5000) return false;
   const runda0 = await s.page.evaluate(() => state.round);
-  if (!(await klicka(s, synlig, "minikortet i loggen"))) return true;
+  if (!(await klicka(s, synlig, "minikortet"))) return true;
   if (await s.page.locator("#kortvisning").isHidden()) {
     fynna(s.namn, "ett klick på ett minikort öppnade inte kortvisningen");
     return true;
@@ -392,16 +391,16 @@ try {
           await s.page.reload();
           await s.page.waitForFunction(() => typeof state !== "undefined" && state && state.phase === "spel", null, { timeout: 15000 })
             .catch(async () => { if ((await lage(s)).intro) await gaIn(s); });
-          // Loggen skriver raderna en i taget; rummet ska stå i den senaste
-          // rundan inom några sekunder (längre på en dator med mycket att göra).
+          // Rummet ska stå på rumskortet inom några sekunder (längre på en
+          // dator med mycket att göra; docs/utan-loggen.md).
           const rummet = await s.page.waitForFunction(() => {
-            const g = document.querySelector("#log section.round");
-            return !!(g && g.querySelector(".roomblock"));
+            const r = document.querySelector("#rumskort");
+            return !!(r && !r.hidden && r.textContent.trim());
           }, null, { timeout: 20000 }).then(() => true, () => false);
           // I mörkret och i källarvalven ser vandraren inget, och då
           // berättas rummet inte (retellRoom i here.go).
           const blind = await s.page.evaluate(() => state.dark > 0 || state.cellar > 0);
-          if (!rummet && !blind) fynna(s.namn, "efter en omladdning berättas inte rummet igen i loggen");
+          if (!rummet && !blind) fynna(s.namn, "efter en omladdning berättas inte rummet igen på rumskortet");
           await bild(s, "5-omladdningen");
           runda.delete(s);
           continue;
@@ -437,7 +436,7 @@ try {
     if (slutfas === alla.length) break;
     await vanta(300);
   }
-  if (!gjort.minikort) logga("minikorten provades inte: inget minikort syntes i loggen när rundan hade tid kvar");
+  if (!gjort.minikort) logga("minikorten provades inte: inget minikort syntes när rundan hade tid kvar");
 } catch (e) {
   fynna("provet", `stannade: ${e.message.split("\n")[0]}`);
   for (const s of alla) await s.page.screenshot({ path: path.join(mapp, `${s.namn}-fel.png`) }).catch(() => {});

@@ -490,7 +490,8 @@ Skriv dit när ett steg är klart.
   välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).
 - [docs/utan-loggen.md](docs/utan-loggen.md): spelet utan logg, med
   rumskortet, inträdeskortet, beskeden och resten som spelkort eller i
-  panelen Nu. Se Steg för vad som är byggt.
+  panelen Nu. Allt är byggt (2026-12-13); provspelet står i
+  [docs/provspel-2026-12-13-5.md](docs/provspel-2026-12-13-5.md).
 - [docs/blender.md](docs/blender.md): förslaget att modellera varelserna,
   ormens huvud, vandrarna och inredningen i Blender och exportera dem
   som glTF till `web/iso/modeller/`, med rörelserna och den målade ytan
