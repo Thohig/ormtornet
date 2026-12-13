@@ -8,6 +8,7 @@ import (
 	"math/rand/v2"
 	"slices"
 	"strconv"
+	"strings"
 )
 
 type ItemType struct {
@@ -230,13 +231,32 @@ func (g *Game) pickUp(p *Player) {
 
 // useItem förbrukar en användning av föremålet id, om vandraren har det, och
 // berättar vad som händer. Föremål som verkar hela vandringen förbrukas inte.
+// Det föremålet säger blir ett kort med föremålets bild
+// (docs/fler-spelkort.md).
+// När föremålet tar slut står det på samma kort.
 func (g *Game) useItem(p *Player, id string, vars ...string) bool {
-	return g.useItemSay(p, id, func(text string) { g.logTo(p, text, "info") }, vars...)
+	var said, ended string
+	used := g.useItemWith(p, id, func(text string) { said = text }, func(text string) { ended = text }, vars...)
+	text := strings.TrimSpace(said + " " + ended)
+	if t := g.data.itemType(id); used && t != nil && text != "" {
+		g.lineCard(p, "foremal", cardImage(t.Bild, t.ID), t.Namn, text, "info", said == "")
+	}
+	return used
 }
 
 // useItemSay är useItem, men det föremålet säger när det verkar går till
 // say i stället för till loggen, till exempel till ett spelkort.
 func (g *Game) useItemSay(p *Player, id string, say func(string), vars ...string) bool {
+	return g.useItemWith(p, id, say, func(text string) {
+		if t := g.data.itemType(id); t != nil {
+			g.lineCard(p, "foremal", cardImage(t.Bild, t.ID), t.Namn, text, "dim", true)
+		}
+	}, vars...)
+}
+
+// useItemWith är useItem med det föremålet säger när det verkar till say
+// och när det tar slut till end.
+func (g *Game) useItemWith(p *Player, id string, say, end func(string), vars ...string) bool {
 	it := p.has(id)
 	if it == nil {
 		return false
@@ -254,7 +274,7 @@ func (g *Game) useItemSay(p *Player, id string, say func(string), vars ...string
 		if it.uses == 0 {
 			if t != nil {
 				if text := pick(t.Slut); text != "" {
-					g.logTo(p, text, "dim")
+					end(text)
 				}
 			}
 			if left := g.data.itemType(kvarOf(t)); left != nil {
@@ -434,7 +454,7 @@ func (g *Game) thirst(p *Player) {
 	}
 	g.curse(p, "tarst_svard")
 	t := g.data.itemType("tarst_svard")
-	g.logTo(p, g.data.Text("tarst_tar"), "varn")
+	g.lineCard(p, "forbannelse", cardImage(t.Bild, t.ID), t.Namn, g.data.Text("tarst_tar"), "varn", false)
 	p.hurt("foremal", t.Kort)
 	g.damage(p, 1, false)
 }

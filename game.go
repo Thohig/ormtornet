@@ -2050,12 +2050,15 @@ func (g *Game) playTurn(p *Player) {
 	}
 	if wasPoisoned && p.Poison > 0 {
 		p.Poison--
-		g.logTo(p, g.data.Text("gift", "liv", strconv.Itoa(max(0, p.HP-1))), "varn")
+		text := g.data.Text("gift", "liv", strconv.Itoa(max(0, p.HP-1)))
+		if p.Poison == 0 && p.HP > 1 {
+			// Det sista bettet och att giftet släpper står på samma kort.
+			g.lineCard(p, "gift", "dimma", g.data.Text("kort_gift_slut"), text+" "+g.data.Text("gift_slut"), "varn", false)
+		} else {
+			g.lineCard(p, "gift", "dimma", g.data.Text("kort_gift"), text, "varn", false)
+		}
 		p.hurt("gift", "")
 		g.damage(p, 1, false)
-		if p.Poison == 0 && p.Status == statusIn {
-			g.logTo(p, g.data.Text("gift_slut"), "dim")
-		}
 	}
 	if wasDark && p.Dark > 0 {
 		p.Dark--
@@ -2074,7 +2077,7 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	room := &g.rooms[p.Y][p.X]
 	if room.HasExit && room.Exit == d && room.Shut {
 		g.soundTo(p, "vagg")
-		g.logTo(p, g.data.Text("port_stangd_har"), "varn")
+		g.lineCard(p, "port", "port", g.data.Text("kort_port_stangd"), g.data.Text("port_stangd_har"), "varn", false)
 		return
 	}
 	if room.HasExit && room.Exit == d || room.Doors[d] {
@@ -2118,7 +2121,7 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	target := &g.rooms[ny][nx]
 	if target.blocked > 0 {
 		g.soundTo(p, "vagg")
-		g.logTo(p, g.data.Text("ras_stangt"), "dim")
+		g.lineCard(p, "handelse", "ras", g.data.Text("kort_ras"), g.data.Text("ras_stangt"), "dim", true)
 		// Den som har gått in i raset ser stenarna på kartan (docs/smasakerna.md).
 		g.reveal(nx, ny)
 		p.known[ny][nx] = true

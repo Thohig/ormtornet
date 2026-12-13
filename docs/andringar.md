@@ -6,6 +6,21 @@ spelar.
 
 ## 2026-12-13
 
+### Fler spelkort: det som ändrar guld, liv och plats
+
+- Det som förut bara stod som en rad blir ett spelkort med kortraden i
+  loggen (docs/fler-spelkort.md, steg 1): giftet som bränner och släpper,
+  varje föremål som verkar, med texten när det tar slut på samma kort,
+  det törstiga svärdet, kistan som gick till någon annan eller inte gick
+  upp, det klingande guldet som tystnar, Tornet drar tillbaka som
+  misslyckades, Pilgrimens dryck, den hemliga gången, porten som är
+  stängd eller darrar, raset, kammaren som flyttar, ormen som somnar om,
+  golvet som rycker till och slagen mellan vandrare som missar.
+- Fjällamulettens text står på fällans kort i stället för ett eget.
+- Det som nästan hände är svaga kort, och ordningen under `spelkort` har
+  fått sorterna `port`, `sol`, `gift`, `gang`, `ai`, `ledtrad`, `klass`
+  och `morker`.
+
 ### Det klingande guldet
 
 - Skottpengen heter Det klingande guldet (The ringing gold): guldet hos

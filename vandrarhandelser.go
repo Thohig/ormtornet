@@ -42,7 +42,8 @@ func (g *Game) betweenTick() {
 		default:
 			if g.bountyRounds--; g.bountyRounds <= 0 {
 				g.bountyOn, g.bountyRounds = 0, 0
-				g.logTo(h, g.data.Text("handelse_skottpeng_slut"), "info")
+				e := g.data.towerEvent("skottpeng")
+				g.lineCard(h, "handelse", e.Bild, e.Rubrik, g.data.Text("handelse_skottpeng_slut"), "info", true)
 			}
 		}
 	}
@@ -216,7 +217,8 @@ func (g *Game) pullBack(p *Player) {
 	t := g.playerByID(p.pullTarget)
 	p.pullOffer = 0
 	if !g.pullable(t) {
-		g.logTo(p, g.data.Text("handelse_tillbaka_inte"), "dim")
+		e := g.data.towerEvent("tillbaka")
+		g.lineCard(p, "handelse", e.Bild, e.Rubrik, g.data.Text("handelse_tillbaka_inte"), "dim", true)
 		return
 	}
 	e := g.data.towerEvent("tillbaka")
@@ -390,8 +392,9 @@ func (g *Game) openChests(active []*Player) {
 			}
 		}
 		if len(here) < 2 {
+			e := g.data.towerEvent("kista")
 			for _, p := range takers[at] {
-				g.logTo(p, g.data.Text("handelse_kista_ensam"), "dim")
+				g.lineCard(p, "handelse", e.Bild, e.Rubrik, g.data.Text("handelse_kista_ensam"), "dim", true)
 			}
 			continue
 		}
@@ -407,7 +410,7 @@ func (g *Game) openChests(active []*Player) {
 		g.chronicle("kronika_kista", "namn", w.Name, "guld", strconv.Itoa(gold))
 		for _, o := range here {
 			if o != w {
-				g.logTo(o, g.data.Text("handelse_kista_annan", "namn", w.Name), "varn")
+				g.lineCard(o, "handelse", e.Bild, e.Rubrik, g.data.Text("handelse_kista_annan", "namn", w.Name), "varn", true)
 			}
 		}
 	}

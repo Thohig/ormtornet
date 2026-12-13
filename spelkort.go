@@ -101,6 +101,23 @@ func (g *Game) soundCard(p *Player, slag, rubrik, text, class, mot string) {
 	g.cardLog(p, gameCard{Slag: slag, Bild: slag, Rubrik: g.data.Text(rubrik), Text: text, Mot: mot})
 }
 
+// lineCard är ett kort för något som förut bara var en rad i loggen
+// (docs/fler-spelkort.md). Bild är Slag när den saknas, och rubriken är en
+// nyckel i texterna. Den som inte är kvar i tornet får texten som en rad.
+func (g *Game) lineCard(p *Player, slag, bild, rubrik, text, class string, svag bool) {
+	if p == nil {
+		return
+	}
+	if p.Status != statusIn {
+		g.logTo(p, text, class)
+		return
+	}
+	if bild == "" {
+		bild = slag
+	}
+	g.cardLog(p, gameCard{Slag: slag, Bild: bild, Rubrik: rubrik, Text: text, Svag: svag})
+}
+
 // dirMot är väderstrecket för en riktning, för Mot.
 func dirMot(d Dir) string {
 	return [...]string{"n", "o", "s", "v"}[d]

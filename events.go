@@ -53,8 +53,13 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 	roomName := g.roomShort(room)
 	room.Mark = t.Tecken
 	// Fjällamuletten tar nästa fälla. Tecknet syns ändå.
-	if g.useItem(p, "amulett", "falla", t.Kort) {
-		g.trapCard(p, t, g.data.Text("kort_forbi"), true)
+	// Amulettens text står på fällans kort, inte på ett eget.
+	saved := ""
+	if g.useItemSay(p, "amulett", func(text string) { saved = text }, "falla", t.Kort) {
+		if saved == "" {
+			saved = g.data.Text("kort_forbi")
+		}
+		g.trapCard(p, t, saved, true)
 		return
 	}
 	p.Seen[t.ID] = true
@@ -244,7 +249,7 @@ func (g *Game) search(p *Player) {
 	case "gang":
 		if d, ok := g.secretPassage(p.X, p.Y); ok {
 			g.soundAll("gang")
-			g.logTo(p, g.data.SearchText("gang", "riktning", g.data.Riktningar[d]), "syn")
+			g.lineCard(p, "gang", "gang", g.data.Text("kort_gang"), g.data.SearchText("gang", "riktning", g.data.Riktningar[d]), "syn", false)
 		} else {
 			g.soundTo(p, "inget")
 			g.logTo(p, g.data.SearchText("gang_ingen"), "dim")
@@ -259,7 +264,7 @@ func (g *Game) search(p *Player) {
 		if g.is(p, "kartritare") {
 			if d, ok := g.secretPassage(p.X, p.Y); ok {
 				g.soundAll("gang")
-				g.logTo(p, g.data.SearchText("gang", "riktning", g.data.Riktningar[d]), "syn")
+				g.lineCard(p, "gang", "gang", g.data.Text("kort_gang"), g.data.SearchText("gang", "riktning", g.data.Riktningar[d]), "syn", false)
 				return
 			}
 		}

@@ -320,7 +320,12 @@ func (g *Game) wakeSerpent() {
 	}
 	g.wakes++
 	g.buildDeck()
-	g.logAll(pick(o.SomnarOm), "dim")
+	asleep := pick(o.SomnarOm)
+	for _, p := range g.players {
+		if p != nil {
+			g.lineCard(p, "ormen", "sover", g.data.Text("kort_somnar"), asleep, "dim", false)
+		}
+	}
 	g.moveChamber()
 	g.replayWake()
 	for _, p := range g.players {
@@ -388,7 +393,7 @@ func (g *Game) moveChamber() {
 	}
 	for _, p := range g.players {
 		if p != nil && p.Status == statusIn && p.Cellar == 0 {
-			g.logTo(p, g.data.Text("ormen_flyttar"), "varn")
+			g.lineCard(p, "ormen", "ror_sig", g.data.Text("kort_flyttar"), g.data.Text("ormen_flyttar"), "varn", false)
 		}
 	}
 }

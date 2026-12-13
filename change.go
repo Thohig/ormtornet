@@ -89,7 +89,12 @@ func (g *Game) closePorts() {
 		}
 	}
 	g.portNext = best
-	g.tellInside(g.data.Text("port_darrar", "horn", g.data.Horn[best]), "varn")
+	text := g.data.Text("port_darrar", "horn", g.data.Horn[best])
+	for _, p := range g.players {
+		if p != nil && p.Status == statusIn {
+			g.lineCard(p, "port", "port", g.data.Text("kort_port_darrar"), text, "varn", true)
+		}
+	}
 }
 
 // tellInside skriver en rad till alla som är kvar i tornet.

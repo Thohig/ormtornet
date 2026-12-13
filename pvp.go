@@ -143,8 +143,8 @@ func (g *Game) exchange(a, b *Player) {
 	if !aHits && !bHits {
 		g.soundTo(a, "parera")
 		g.soundTo(b, "parera")
-		g.logTo(a, g.data.Text("pvp_inget", "namn", b.Name), "dim")
-		g.logTo(b, g.data.Text("pvp_inget", "namn", a.Name), "dim")
+		g.lineCard(a, "vandrare", "", b.Name, g.data.Text("pvp_inget", "namn", b.Name), "dim", true)
+		g.lineCard(b, "vandrare", "", a.Name, g.data.Text("pvp_inget", "namn", a.Name), "dim", true)
 		return
 	}
 	// Slagen faller samtidigt: räkna bytet innan någon av dem tar något.
@@ -168,7 +168,7 @@ func (g *Game) exchange(a, b *Player) {
 // kartritaren som flyr blir alltid träffad.
 func (g *Game) ambush(a, b *Player) {
 	if g.is(a, "pilgrim") {
-		g.logTo(a, g.data.Text("klass_pilgrim_fred", "namn", b.Name), "dim")
+		g.lineCard(a, "vandrare", "pilgrim", b.Name, g.data.Text("klass_pilgrim_fred", "namn", b.Name), "dim", true)
 		return
 	}
 	g.fightNoise(a, b)
@@ -178,11 +178,11 @@ func (g *Game) ambush(a, b *Player) {
 	if !always && !g.roll(g.hitChance(g.kraft(a), g.forsvar(b), g.guardMod(b.Action))) {
 		g.soundTo(a, "parera")
 		if guard {
-			g.logTo(a, g.data.Text("pvp_garden_miss", "namn", b.Name), "dim")
-			g.logTo(b, g.data.Text("pvp_garden_hall", "namn", a.Name), "dim")
+			g.lineCard(a, "vandrare", "", b.Name, g.data.Text("pvp_garden_miss", "namn", b.Name), "dim", true)
+			g.lineCard(b, "vandrare", "", a.Name, g.data.Text("pvp_garden_hall", "namn", a.Name), "dim", false)
 		} else {
-			g.logTo(a, g.data.Text("pvp_miss", "namn", b.Name), "dim")
-			g.logTo(b, g.data.Text("pvp_missad", "namn", a.Name), "varn")
+			g.lineCard(a, "vandrare", "", b.Name, g.data.Text("pvp_miss", "namn", b.Name), "dim", true)
+			g.lineCard(b, "vandrare", "", a.Name, g.data.Text("pvp_missad", "namn", a.Name), "varn", false)
 		}
 		return
 	}
@@ -294,7 +294,7 @@ func (g *Game) fightStirsSerpent(active []*Player) {
 	g.stirSerpent()
 	for _, p := range active {
 		if p.Status == statusIn && p.Cellar == 0 && (isCombatAction(p.Action) || len(g.foesHere(p)) > 0) {
-			g.logTo(p, g.data.Text("pvp_tornet_kanner"), "info")
+			g.lineCard(p, "ormen", "ror_sig", g.data.Text("kort_golvet"), g.data.Text("pvp_tornet_kanner"), "info", false)
 		}
 	}
 }

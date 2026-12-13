@@ -477,8 +477,8 @@ Skriv dit när ett steg är klart.
 - [docs/fler-spelkort.md](docs/fler-spelkort.md): ett spelkort för allt
   som händer en vandrare men bara står som en rad i loggen (giftet,
   föremålen som verkar, porten som är stängd med mera), och loggen under
-  vandringen som bara rummet och rundans kort. Inget är byggt; fråga
-  innan.
+  vandringen som bara rummet och rundans kort. Byggs i steg; Steg säger
+  vad som är klart.
 - [docs/lobbyn.md](docs/lobbyn.md): lobbyn som en egen skärm vid tornets
   fot, med tornet i skymningen, lyktorna, tornets namn, läget, Redo,
   välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).

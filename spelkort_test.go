@@ -601,3 +601,27 @@ func TestSoundCards(t *testing.T) {
 		t.Fatalf("andetagen: %+v", cards)
 	}
 }
+
+// Det som förut bara var en rad blir ett kort (docs/fler-spelkort.md):
+// porten som är stängd, och ett föremål som verkar och tar slut på samma
+// kort.
+func TestLineCards(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	room := putInRoom(g, p, 4, 4)
+	room.HasExit, room.Exit, room.Shut = true, North, true
+	g.move(p, North, 0)
+	cards := g.roundCardsOf(p)
+	if len(cards) != 1 || cards[0].Slag != "port" || cards[0].Text == "" {
+		t.Fatalf("porten: %+v", cards)
+	}
+	room.HasExit, room.Shut = false, false
+	p.roundCards = nil
+	g.give(p, "skold")
+	p.has("skold").uses = 1
+	g.useItem(p, "skold")
+	cards = g.roundCardsOf(p)
+	if len(cards) != 1 || cards[0].Slag != "foremal" || cards[0].Bild != "skold" || !strings.Contains(cards[0].Text, "faller i bitar") {
+		t.Fatalf("skölden: %+v", cards)
+	}
+}

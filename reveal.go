@@ -66,7 +66,7 @@ func (g *Game) onLevelUp() {
 	for _, p := range g.players {
 		if p != nil && p.Status == statusIn && g.is(p, "pilgrim") {
 			p.Potions++
-			g.logTo(p, g.data.Text("klass_pilgrim_dryck"), "syn")
+			g.lineCard(p, "dryck", "dryck", g.data.Text("kort_dryck_hittad"), g.data.Text("klass_pilgrim_dryck"), "syn", false)
 		}
 	}
 	if g.level == 4 {
