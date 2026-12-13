@@ -1,6 +1,6 @@
 # Nya kortsorter
 
-Förslag 2026-12-13. Inget är byggt.
+Förslag 2026-12-13. Allt är byggt (2026-12-14); se Så blev det sist.
 
 Skisserna står i [skisser/nya-kortsorter.html](skisser/nya-kortsorter.html).
 De är byggda med spelets egna kort (`.okort` i `web/style.css`) och bilder
@@ -158,3 +158,45 @@ att striden har blivit lång (ett märke i `fightView` i `monster.go`).
 Varelsens typ, som är samma ord som bilden, och livet och största livet
 skickas redan (`monsterView`). Allt annat finns redan på sidan. Nya texter (rubriken för epilogen, ordet förbannad) ska in på
 båda språken.
+
+## Så blev det
+
+Frågorna under Att bestämma fick förslagets svar: förklaringen när man
+håller över ett föremål står kvar, epilogkortet kommer för alla, och på
+telefonen rullar raden med tecknen i sidled.
+
+- **Föremålskorten** (steg 1): tornet skickar bilden, Kraft och Försvar,
+  om förbannelsen eller den andra sidan har visat sig, och rundorna tills
+  ett föremål med två sidor vänder (`itemView` i `items.go`). Ett
+  förbannat föremål märks alltså inte förrän förbannelsen har visat sig,
+  så att väskan inte avslöjar något för tidigt. Rundorna till ägget och
+  glödmasken syns nu också för spelaren; förut visste bara AI:n dem.
+  Kortet i väskan vänds inte med en egen rörelse när föremålet vänder
+  eller fogas ihop; spelkortet om det kommer som förut, och kortet i
+  väskan byter bild.
+- **Motståndarkortet** (steg 2): `#motstand` står i `#side` före
+  panelen. Tornet skickar `trott` i `fightView` när striden har blivit
+  lång. Vinken om guldet står inte på kortet, eftersom den redan kommer
+  som ett spelkort när man möter någon. På telefonen ligger kortet på
+  tvären ovanför Nu, i stället för nere till höger på kartan, där
+  spelkortet står; kartan lämnar plats för det (`measureBars`).
+- **Tillståndskorten** (steg 3): korten står först i väskans rad. När ett
+  tillstånd går över försvinner kortet utan att vändas.
+- **Epilogen** (steg 4): kortet har rubriken Sanningen, eftersom
+  epilogens första mening redan säger vad tornet var. Det ligger i
+  kortvisningen över krönikan (`showCardPopup` med slaget `epilog`).
+- **Placeringen** (steg 5): raderna (`.vrad`, `.vhuvud`) finns kvar i
+  sidan och ritas som kort i ett rutnät, där boken tar hela bredden under
+  raden med det valda kortet. Vinnarens kort är guldigt med en större
+  bild i stället för ett större kort, så att rutnätet håller ihop. Namnet
+  står mörkt med en rand i vandrarens färg, eftersom de ljusa färgerna
+  inte syns på pergamentet.
+
+## Att prova
+
+- Är föremålskorten i väskan stora nog att känna igen på datorn, och
+  på telefonen där de är 16 punkter breda?
+- Skymmer motståndarkortet för mycket av kartan på datorn, ovanpå
+  panelen?
+- Ger rundorna till ägget för mycket hjälp nu när de syns?
+- Läses placeringen bättre som kort, och hittar man boken under raden?

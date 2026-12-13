@@ -184,10 +184,13 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      eller gått in i väggen av det.
      Uppe till höger står statusen
      som tecken: klassen som ett litet klasskort (ett klick visar det
-     stort), liv, skatt, drycker,
-     tillstånd som fast, gift och mörker och kompassen, och under dem
-     väskan med föremålen och de tomma platserna. Håll musen över ett tecken, eller tryck på
-     det på en pekskärm, så står det vad det betyder. Styrningen ligger
+     stort), liv, skatt, Kraft, Försvar, drycker och kompassen. Under dem
+     står tillstånden som fast, gift och mörker som små mörka kort så
+     länge de varar, med rundorna kvar i hörnet, och väskan med föremålen
+     som små kort och de tomma platserna som streckade ramar. Ett klick
+     på ett sådant kort visar det stort (docs/nya-kortsorter.md). Håll
+     musen över ett tecken eller kort, eller tryck på ett tecken på en
+     pekskärm, så står det vad det betyder. Styrningen ligger
      bakom **?** (eller tangenten `?` eller `H`) och visas en gång första
      vandringen, tills den tar slut. **Vandrarens bok** (B, raden B i
      styrningen, Boken i översta raden på telefonen eller knappen i
@@ -233,8 +236,9 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      kort. Kortet glider undan när du väljer nästa drag, efter åtta
      sekunder eller vid ett klick. Rundans rader
      står i `data/texter.json` under `sam_`,
-   - **slutet**: en egen skärm med placeringen, där man väljer en vandrare
-     och läser hens bok, med vandringen och hur hen fick sitt guld,
+   - **slutet**: först epilogen som ett stort kort, och sedan en egen
+     skärm med placeringen, vandrarna som sina klasskort, där man väljer
+     en vandrare och läser hens bok, med vandringen och hur hen fick sitt guld,
      och i den egna boken den egna vandringen runda för runda bakom
      knappen Hela vandringen, och epilogen. Tornets dunk
      tystnar där. Visa allas vandring
@@ -412,11 +416,16 @@ och texterna utan port under `ansluter`, `valkommen` och
 Förut gick det att välja att alla syns hela tiden, eller att kartan är
 gemensam. De valen är borttagna; se [docs/synlighet.md](docs/synlighet.md).
 
-När vandringen är slut står krönikan på en egen skärm. Överst står
-**placeringen**, en rad för var och en med platsen, namnet i sin färg, en
-titel till den som ensam har mest av något (den girigaste, rövaren,
-jägaren, upptäckaren …), guldet och under det hens största stund. Ett
-klick på en vandrare öppnar hens bok, **guldboken** (`guldbok.go`,
+När vandringen är slut vänds epilogen upp som ett stort kort, med ormens
+ögon och rubriken Sanningen; ett klick låter det glida undan
+(`showEpilogCard` i `web/app.js`). Sedan står krönikan på en egen skärm.
+Överst står **placeringen**, vandrarna som sina klasskort i placeringens
+ordning, vända upp ett i taget från sista plats: platsen i hörnet (★ för
+vinnaren, vars kort är guldigt och har en större bild), klassens bild med
+ett kryss för den som dog, namnet med en rand i sin färg, en titel till
+den som ensam har mest av något (den girigaste, rövaren, jägaren,
+upptäckaren …), guldet och under det hens största stund. Ett klick på ett
+kort öppnar hens bok under raden med kortet, **guldboken** (`guldbok.go`,
 [docs/guldboken.md](docs/guldboken.md),
 [docs/berattelsen-i-guldboken.md](docs/berattelsen-i-guldboken.md)).
 Den berättar vem hen var och hur det gick. Sedan kommer höjdpunkterna,
@@ -784,8 +793,12 @@ dryck (D) ger tillbaka 2 liv och tar bort gift.
 
 Man bär högst tre föremål (`max_bara` i `data/foremal.json`). De står i
 väskan uppe till höger på kartan, under tecknen: en plats för varje
-föremål man kan bära, med föremålets tecken och namn, och under vandringen
-en svag prick för varje tom plats. Ett nytt föremål lyser en stund. Alla
+föremål man kan bära, med föremålet som ett litet kort med sin bild, och
+under vandringen en streckad ram för varje tom plats. Ett nytt föremål
+lyser en stund. Ett klick visar föremålets kort stort, med namnet,
+beskrivningen och Kraft eller Försvar. Ett förbannat föremål blir mörkt
+med ordet förbannad först när förbannelsen har visat sig, och ett föremål
+som vänder efter några rundor har rundorna kvar i hörnet. Alla
 föremål verkar av sig själva; man använder dem aldrig. Hittar man ett
 när väskan är full blir det kvar i rummet, och den som kommer in där
 härnäst tar det. Den som dör tappar sina föremål och sitt guld i rummet.

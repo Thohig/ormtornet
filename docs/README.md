@@ -15,10 +15,6 @@ senare ändringar står i [andringar.md](andringar.md).
   2026-11-25. Inget är bestämt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
-- [nya-kortsorter.md](nya-kortsorter.md): förslaget att göra föremålen,
-  striden, tillstånden, vandrarna i placeringen och epilogen till kort,
-  med skisser i [skisser/nya-kortsorter.html](skisser/nya-kortsorter.html).
-  Inget är byggt.
 
 ## Tornen i molnet
 
@@ -53,7 +49,10 @@ Alla är byggda. Avsnitten Att prova säger vad som behöver provas i spel.
   [lobbyn.md](lobbyn.md), [utan-loggen.md](utan-loggen.md) (rumskortet,
   inträdeskortet och beskeden i stället för loggen),
   [vandringspanelen.md](vandringspanelen.md) (Nu, rumskortet och Din
-  vandring i en panel).
+  vandring i en panel),
+  [nya-kortsorter.md](nya-kortsorter.md) (föremålen, striden, tillstånden,
+  placeringen och epilogen som kort, med skisser i
+  [skisser/nya-kortsorter.html](skisser/nya-kortsorter.html)).
 - Spelkorten: [spelkort.md](spelkort.md), [ormkorten.md](ormkorten.md),
   [fler-spelkort.md](fler-spelkort.md), [ljuden-som-kort.md](ljuden-som-kort.md).
 - Striden och balansen: [bara-anfall.md](bara-anfall.md),

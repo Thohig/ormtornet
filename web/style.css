@@ -1303,20 +1303,71 @@ body.touch .card .num { display: none; }
 #chronResults, #chronEpilog { margin: 0 0 18px; display: grid; gap: 4px; }
 #chronResults { gap: 2px; margin-bottom: 6px; font-size: 15px; }
 #chronResults .dim { color: var(--chalk); font-size: 13px; text-align: center; margin-top: 4px; }
-/* Placeringen: en rad per vandrare, som öppnar hens guldbok. */
-#chronResults .vrad { border-radius: 6px; padding: 2px 0; }
-#chronResults .vrad.open { background: rgba(255, 255, 255, 0.04); padding-bottom: 10px; }
-#chronResults .vhuvud { display: block; width: 100%; text-align: left; font: inherit; color: var(--fg); background: transparent; border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+/* Placeringen: vandrarna som sina klasskort, i ordning, och ett klick
+   öppnar boken under raden med kortet (renderPeople i app.js,
+   docs/nya-kortsorter.md). Raderna (.vrad) finns kvar i sidan men lägger
+   sina delar direkt i rutnätet, så att boken kan ta hela bredden och de
+   andra korten fyller raden före den. */
+#chronResults { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); grid-auto-flow: row dense; gap: 14px 12px; }
+#chronResults > .dim { grid-column: 1 / -1; }
+#chronResults .vrad { display: contents; }
+#chronResults .vhuvud {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 8px 8px;
+  font: inherit;
+  text-align: center;
+  color: #2a1e12;
+  text-shadow: none;
+  background: radial-gradient(ellipse at 50% 40%, #f1e6c8, #d9c79c);
+  border: 3px solid #3a2414;
+  outline: 1px solid #8a6a3a;
+  outline-offset: -7px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
 #chronResults .vhuvud:disabled { cursor: default; }
-#chronResults .vhuvud:not(:disabled):hover, #chronResults .vhuvud:focus-visible { background: rgba(255, 255, 255, 0.06); outline: none; }
-#chronResults .vhuvud .who { font-weight: bold; }
-#chronResults .vhuvud .titel { color: var(--hi); font-style: italic; }
-#chronResults .vhuvud .du, #chronResults .vhuvud .plats { color: var(--chalk); }
-#chronResults .win .res { color: var(--hi); }
-#chronResults .lost .res { color: var(--warn); }
-#chronResults .mine .vhuvud { background: rgba(255, 255, 255, 0.03); }
-#chronResults .stund { margin: 0 10px 2px 28px; font-size: 13px; line-height: 1.45; color: var(--chalk); }
-#chronResults .guldbok { margin: 8px 10px 0 28px; display: grid; gap: 8px; }
+#chronResults .vhuvud:not(:disabled):hover, #chronResults .vhuvud:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.8); outline-color: var(--hi); }
+#chronResults .vrad.open .vhuvud { outline: 2px solid var(--hi); outline-offset: 3px; }
+#chronResults .vhuvud.vand { animation: vandUpp 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes vandUpp {
+  0% { transform: perspective(700px) rotateY(180deg) translateY(-20px); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { #chronResults .vhuvud.vand { animation: none; } }
+#chronResults .vhuvud .plats {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #3a2414;
+  border: 1px solid #c9a24f;
+  color: #f1e6c8;
+  font-size: 12px;
+  line-height: 24px;
+}
+#chronResults .win .vhuvud { border-color: #8a6a1a; background: radial-gradient(ellipse at 50% 35%, #fbf0c8, #e0c47c); }
+#chronResults .win .vhuvud .plats { background: #c9a24f; color: #2a1e12; }
+#chronResults .vbild { display: block; width: 92px; height: 80px; }
+#chronResults .win .vbild { width: 110px; height: 96px; }
+#chronResults .vbild svg { display: block; width: 100%; height: 100%; }
+#chronResults .vhuvud .who { font-weight: bold; font-size: 14px; border-bottom: 3px solid var(--farg, #8a6a3a); padding: 0 4px 1px; }
+#chronResults .vhuvud .titel { font-style: italic; font-size: 12px; color: #6b4a24; }
+#chronResults .vhuvud .res { font-size: 12px; color: #2a1e12; }
+#chronResults .win .vhuvud .res { color: #6a4a08; font-weight: bold; }
+#chronResults .lost .vhuvud .res { color: #8a2a18; }
+#chronResults .vhuvud .stund { margin-top: 4px; padding-top: 4px; border-top: 1px solid #b89a68; font-size: 11px; line-height: 1.35; color: #3a2a18; }
+#chronResults .guldbok { grid-column: 1 / -1; }
+#chronResults .guldbok { margin: 2px 0 6px; display: grid; gap: 8px; }
 #chronResults .guldbok p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg); }
 #chronResults .guldbok .stycke.in p { color: var(--hi); }
 #chronResults .gb-knappar { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1357,7 +1408,10 @@ body.touch .card .num { display: none; }
 @media (max-width: 700px) {
   /* "SOLEN HAR GÅTT NER" på en rad på telefonen, som rubriken i klassvalet. */
   #chron h1 { font-size: 18px; letter-spacing: 0.2em; }
-  #chronResults .guldbok { margin-left: 10px; }
+  #chronResults .guldbok { margin-left: 0; }
+  #chronResults { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 14px 10px; }
+  #chronResults .vbild { width: 72px; height: 62px; }
+  #chronResults .win .vbild { width: 84px; height: 72px; }
   #chronResults .guldbok .stycke { gap: 12px; }
   #chronResults .guldbok .okort { flex-basis: 96px; width: 96px; }
   #chronResults .guldbok .stycke p { font-size: 14px; }
@@ -2046,3 +2100,5 @@ body:not(.logpakartan) #motstand .ok-namn { text-align: left; padding-bottom: 2p
 body:not(.logpakartan) #motstand .ok-liv { justify-content: flex-start; margin: 3px 0 2px; }
 body:not(.logpakartan) #motstand .ok-text { text-align: left; }
 body.loggenoppen #motstand { display: none; }
+
+#chronResults #chronRest { grid-column: 1 / -1; }

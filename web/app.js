@@ -845,6 +845,7 @@ function storyPartEl(p, n) {
 // bakom en knapp.
 let goldOpen = ""; // vandraren vars guldbok är öppen
 let goldRowsOpen = false;
+let peopleFlipped = "";
 function renderPeople(end) {
   const box = $("chronResults");
   const res = end ? state.results || [] : [];
@@ -860,30 +861,49 @@ function renderPeople(end) {
   if (rest.parentElement !== $("chron")) $("chron").insertBefore(rest, $("chronWait"));
   box.innerHTML = "";
   box.hidden = !res.length;
-  res.forEach((r) => {
+  // Korten vänds upp ett i taget, från sista plats till vinnaren, första
+  // gången placeringen visas (docs/nya-kortsorter.md).
+  const resKey = JSON.stringify(res);
+  const flip = resKey !== peopleFlipped;
+  peopleFlipped = resKey;
+  res.forEach((r, i) => {
     const person = people.find((p) => p.namn === r.name) || {};
+    const player = (state.players || []).find((p) => p.name === r.name) || {};
     const book = books.find((b) => b.namn === r.name);
     const open = !!book && goldOpen === r.name;
     const row = document.createElement("div");
     row.className = "vrad" + (r.winner ? " win" : r.status !== "ute" ? " lost" : "") + (isMine(r) ? " mine" : "") + (open ? " open" : "");
+    // Vandraren som sitt klasskort: platsen i hörnet, klassens bild (med
+    // krysset för den som dog), namnet i sin färg, titeln och utfallet, och
+    // den största stunden under.
     const head = document.createElement("button");
     head.type = "button";
     head.className = "vhuvud";
     head.disabled = !book;
     head.setAttribute("aria-expanded", String(open));
+    if (flip) {
+      head.classList.add("vand");
+      head.style.animationDelay = (res.length - 1 - i) * 0.25 + "s";
+    }
     const add = (cls, text, color) => {
       const s = document.createElement("span");
       s.className = cls;
       s.textContent = text;
       if (color) s.style.color = color;
       head.appendChild(s);
+      return s;
     };
-    add("plats", (r.plats ? r.plats + ". " : "") + (r.winner ? "★ " : ""));
-    add("who", r.name, MapView.PLAYER_COLORS[r.slot] || "");
-    if (person.titel) add("titel", ", " + person.titel);
-    if (isMine(r)) add("du", " " + t("slut_du"));
-    if (r.ai) add("du", " ~");
-    add("res", " · " + resultWord(r));
+    add("plats", r.winner ? "★" : r.plats ? String(r.plats) : "");
+    const bild = document.createElement("span");
+    bild.className = "vbild";
+    bild.innerHTML = Kort.bild(player.klassId || "vandrare", { fallen: r.status === "dod" });
+    head.appendChild(bild);
+    // Namnet står mörkt på pergamentet, med vandrarens färg som en rand.
+    head.style.setProperty("--farg", MapView.PLAYER_COLORS[r.slot] || "#8a6a3a");
+    add("who", r.name);
+    if (person.titel) add("titel", person.titel);
+    add("res", resultWord(r) + (isMine(r) ? " " + t("slut_du") : "") + (r.ai ? " ~" : ""));
+    if (person.stund) add("stund", person.stund);
     head.addEventListener("click", () => {
       goldOpen = open ? "" : r.name;
       goldRowsOpen = false;
@@ -892,12 +912,6 @@ function renderPeople(end) {
       renderChron();
     });
     row.appendChild(head);
-    if (person.stund) {
-      const m = document.createElement("p");
-      m.className = "stund";
-      m.textContent = person.stund;
-      row.appendChild(m);
-    }
     if (open) row.appendChild(goldBookEl(book, isMine(r)));
     if (open && isMine(r) && chronRestOpen) row.appendChild(rest);
     box.appendChild(row);

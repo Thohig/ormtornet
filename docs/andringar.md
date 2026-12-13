@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-13
 
+### Nya kortsorter, steg 5: vandrarna som kort i placeringen, och docs
+
+- I slutet står vandrarna som sina klasskort i placeringens ordning,
+  vända upp ett i taget från sista plats: platsen i hörnet, klassens bild
+  med kryss för den som dog, namnet med en rand i sin färg, titeln,
+  utfallet och den största stunden. Vinnarens kort är guldigt. Ett klick
+  öppnar boken under raden med kortet (`renderPeople` i `web/app.js`).
+- README, CLAUDE.md och docs/nya-kortsorter.md (Så blev det, Att prova)
+  beskriver de nya korten. Webbläsarprovet gick igenom utan fynd.
+
 ### Nya kortsorter, steg 4: epilogen som det sista stora kortet
 
 - När vandringen är slut vänds epilogen upp som ett stort kort över

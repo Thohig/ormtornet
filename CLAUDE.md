@@ -53,8 +53,13 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
     slutet), tiden och knappen Redo (Tillbaka till lobbyn i slutet),
   - **tecknen**: statusen uppe till höger på kartan (klass, liv, skatt,
-    drycker, tillstånd, ormens blick ⊙ och det klingande guldet ¤) och föremålen
-    under dem, med förklaringar,
+    Kraft, Försvar, drycker) och under dem **tillståndskorten** (fast,
+    källarvalven, gift, mörker, ormens blick och det klingande guldet,
+    små mörka kort med rundorna kvar) och väskan, med förklaringar
+    (docs/nya-kortsorter.md),
+  - **motståndarkortet**: den man slåss mot som ett kort ovanför
+    vandringspanelen, med livet som prickar, utsikterna och märket trött
+    (`renderFoeCard` i `web/app.js`, `#motstand`),
   - **frågetecknet**: styrningen, som ligger bakom ? på kartan,
   - **spelkortet**: rundans kort, som vänds upp till höger på kartan
     med bild, rubrik och text för rundans viktigaste händelse, rundans
@@ -146,7 +151,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   `addJourney` i `summary.go`), med vandringens sista kort överst, vad
   skadan kom av, tysta rundor
   ihopslagna och märket "tornet styrde". I slutet ser alla
-  **placeringen**, en rad för var och en med **titeln** (den girigaste,
+  först epilogen som ett stort kort (`showEpilogCard`) och sedan
+  **placeringen**, ett klasskort för var och en med **titeln** (den girigaste,
   jägaren …) och den största stunden, där ett klick öppnar vandrarens
   **guldbok**, hens bok: vem hen var och hur det gick, **höjdpunkterna**
   som handlar om hen, och tornets egna när hen var inne, med var sitt
@@ -178,8 +184,9 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   (`vaktare_annaler.go`, docs/niva4.md). Den får
   aldrig visa namnen eller säga rakt ut vad tornet är
   ([docs/vandrarens-bok.md](docs/vandrarens-bok.md)).
-- **väskan**: föremålen under tecknen, med en plats för varje föremål man
-  kan bära (`tecken` i `data/foremal.json`).
+- **väskan**: föremålen under tecknen som **föremålskort**, med en plats
+  för varje föremål man kan bära; ett klick visar kortet stort (`itemCard`
+  i `web/app.js`, docs/nya-kortsorter.md).
 - **klassvalet**: skärmen efter lobbyn med ett **klasskort** för varje
   klass och en tidsgräns (`klassval_sekunder` i `data/klasser.json`).
   Klasskorten är spelkort med bild och baksida, som vänds upp ett i taget
