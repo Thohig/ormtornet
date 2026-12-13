@@ -119,8 +119,8 @@ func TestPvpCards(t *testing.T) {
 	}
 }
 
-// Ett föremål man tar ger ett kort med namnet och vad det gör, och det
-// står inte i loggen. Ett förbannat föremål som visar sin baksida ger ett
+// Ett föremål man tar ger ett kort med namnet, hur man fick det och vad
+// det gör, och i loggen står kortraden. Ett förbannat föremål som visar sin baksida ger ett
 // förbannat kort. En dryck man dricker ger ett kort utan siffror.
 func TestItemCards(t *testing.T) {
 	g, a, _ := startTwo(t)
@@ -130,7 +130,8 @@ func TestItemCards(t *testing.T) {
 	g.pickUp(p)
 	cards := g.roundCardsOf(p)
 	typ := g.data.itemType("kompass")
-	if len(cards) != 1 || cards[0].Slag != "foremal" || cards[0].Rubrik != typ.Namn || cards[0].Text != typ.Beskrivning {
+	// Kortet säger först hur man fick föremålet och sedan vad det gör.
+	if len(cards) != 1 || cards[0].Slag != "foremal" || cards[0].Rubrik != typ.Namn || !strings.HasSuffix(cards[0].Text, " "+typ.Beskrivning) || !strings.Contains(cards[0].Text, typ.found()) {
 		t.Fatalf("föremålet: %+v", cards)
 	}
 	p.roundCards = nil

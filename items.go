@@ -167,7 +167,7 @@ func (g *Game) catchItem(p *Player, it *Item) {
 	p.items = append(p.items, it)
 	p.stats.items++
 	g.chronicle("kronika_foremal", "namn", p.Name, "foremal", t.found(), "bild", cardImage(t.Bild, t.ID))
-	g.itemCard(p, t)
+	g.itemCard(p, t, "")
 	g.combine(p)
 }
 
@@ -190,8 +190,7 @@ func (g *Game) findItem(p *Player) {
 		return
 	}
 	if g.give(p, id) {
-		g.logTo(p, g.data.Text("foremal_hittar", "foremal", t.found(), "beskrivning", t.Beskrivning), "syn")
-		g.itemCard(p, t)
+		g.itemCard(p, t, g.data.Text("foremal_hittar", "foremal", t.found(), "beskrivning", t.Beskrivning))
 		g.combine(p)
 		return
 	}
@@ -219,8 +218,7 @@ func (g *Game) pickUp(p *Player) {
 			continue
 		}
 		if g.give(p, id) {
-			g.logTo(p, g.data.Text("foremal_ligger", "foremal", t.found(), "beskrivning", t.Beskrivning), "syn")
-			g.itemCard(p, t)
+			g.itemCard(p, t, g.data.Text("foremal_ligger", "foremal", t.found(), "beskrivning", t.Beskrivning))
 			g.combine(p)
 		} else {
 			left = append(left, id)
@@ -351,11 +349,8 @@ func (g *Game) combine(p *Player) {
 			return
 		}
 		g.replaceItem(p, newItemFrom(t, a, b), a, b)
-		if text := pick(t.Fogas); text != "" {
-			g.logTo(p, text, "syn")
-		}
 		g.soundTo(p, "hitta")
-		g.itemCard(p, t)
+		g.itemCard(p, t, pick(t.Fogas))
 	}
 }
 
@@ -641,10 +636,15 @@ func (g *Game) flute(p *Player, i int) int {
 	return g.rng.IntN(len(g.deck))
 }
 
-// itemCard lägger föremålets spelkort: namnet och vad det gör, som inte
-// står i loggen.
-func (g *Game) itemCard(p *Player, t *ItemType) {
-	g.addCard(p, gameCard{Slag: "foremal", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Namn, Text: t.Beskrivning})
+// itemCard lägger föremålets spelkort, med namnet och vad det gör, och
+// kortraden i loggen. lead är hur vandraren fick det (under en sten, två
+// som fogades ihop) och står först på kortet (docs/kort-och-loggen.md).
+func (g *Game) itemCard(p *Player, t *ItemType, lead string) {
+	text := t.Beskrivning
+	if lead != "" {
+		text = lead + " " + text
+	}
+	g.cardLog(p, gameCard{Slag: "foremal", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Namn, Text: text})
 }
 
 // curse: ett förbannat föremål visar sin baksida första gången den verkar.

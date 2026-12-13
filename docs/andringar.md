@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-13
 
+### Föremålens kort säger hur man fick dem
+
+- Ett föremål man hittar, tar upp eller fogar ihop har ett kort som först
+  säger hur man fick det (under en lös sten, två som fogades ihop) och
+  sedan vad det gör. I loggen står kortraden (docs/kort-och-loggen.md,
+  steg 4).
+
 ### Kortraden för rundans kort
 
 - Fällorna, striderna, varelsen som faller, det fria slaget, guldet,
