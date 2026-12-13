@@ -1,6 +1,7 @@
 # Provspelare som spelar mer som människor
 
-Förslag 2026-12-13. Inget är byggt.
+Förslag 2026-12-13. Allt är byggt samma dag; provspelet står i
+docs/provspel-2026-12-13.md.
 
 ## Varför
 
@@ -109,3 +110,22 @@ provspel i `docs/provspel-<datum>.md`.
    förval i README:s exempel.
 3. Ska `verktyg/molnprov.mjs` också få lynnena? Jag föreslår att det inte
    ska det, för molnprovet mäter minnet och processortiden.
+
+## Stegen
+
+Alla fyra är byggda 2026-12-13, med svaren i Att bestämma: robotarna
+letar bara efter fel, den snabba takten är förval (`ORMTORNET_TAKT`), och
+molnprovet har inga lynnen.
+
+1. Lynnena och att lyssna (`LYNNEN`, `lyssna` och raden `HÖR` i
+   `verktyg/provspelare.mjs`).
+2. Tiden och felstegen (`tankeTid`, `felsteg`, `ORMTORNET_TAKT`).
+3. Frånvaron, språket, Till salen och att komma sent (`planera`,
+   `gorFranvaro`, `salen`, `ORMTORNET_FRANVARO`, `ORMTORNET_SEN`).
+   Utöver förslaget blir en robot som är ensam i lobbyn redo efter 20
+   sekunder, så att den som går till salen inte väntar för evigt. En robot
+   som kommer in i slutet röstar på En vandring till utan att räkna det
+   som en vandring.
+4. Raden `SÅG` och `verktyg/provsammanfattning.mjs`. Klasskorten räknas
+   inte bland spelkorten, eftersom de inte skickas som spelkort.
+

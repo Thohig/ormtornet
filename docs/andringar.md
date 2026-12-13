@@ -6,6 +6,18 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### Provspelare som spelar mer som människor
+
+- Robotarna i `verktyg/provspelare.mjs` har lynnen: försiktig, girig,
+  nyfiken, vild och vilsen. De går efter det de hör i loggen.
+- De kan tänka som människor (`ORMTORNET_TAKT=manniska`), trycker ibland
+  fel och står ibland still, stänger sidan, byter språk, går Till salen
+  eller kommer in sent.
+- `verktyg/provsammanfattning.mjs` räknar ihop vad robotarna såg och
+  säger vilka händelser, föremål och spelkort som aldrig syntes.
+- Provspelet med 60 vandringar hittade inga trasiga texter
+  (docs/provspel-2026-12-13.md). Inget i spelet är ändrat.
+
 ### Lättare händelser
 
 - Sex händelser som påverkade spelet minst är borta: Tornet andas,

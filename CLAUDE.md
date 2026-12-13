@@ -430,3 +430,8 @@ Skriv dit när ett steg är klart.
   lättare (`lattare.go`), och mätningen. Allt är byggt (2026-12-13); de
   andra mekanikerna (fällorna, varelserna vid porten, en dryck till) är
   bara mätta, så fråga innan.
+- [docs/manskliga-provspelare.md](docs/manskliga-provspelare.md):
+  provspelarna med lynnen, en människas takt, felsteg, frånvaro,
+  språkbyte och raden SÅG, och `verktyg/provsammanfattning.mjs`. Allt är
+  byggt (2026-12-13); provspelet står i
+  [docs/provspel-2026-12-13.md](docs/provspel-2026-12-13.md).
