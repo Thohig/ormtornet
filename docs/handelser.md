@@ -89,7 +89,8 @@ igen. Av den andra hälften, som följer med in, får den som drar en
 fjärdedel (`andel`). Dör hen
 eller blir kvar räknas bara den säkra hälften i placeringen. Det händer
 bara en gång per vandrare, och bara medan porten är öppen och solen har
-minst åtta handsbredder kvar (`sol_minst`).
+minst sex rundor kvar (`sol_minst_rundor`, sedan 2026-12-13 räknat i
+rundor och inte i handsbredder).
 
 Blicken och skottpengen står bland tecknen (⊙ och ¤) med rundorna kvar.
 Skatan flyttar föremålet som det är: ett ägg som har kläckts eller ett

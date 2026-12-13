@@ -257,29 +257,29 @@ type TowerEvents struct {
 // Bredvid det de andra i samma rum får. Krönikans rad står i texter.json
 // (kronika_handelse_<id>).
 type TowerEvent struct {
-	ID        string   `json:"id"`
-	Vikt      int      `json:"vikt"`
-	Max       int      `json:"max"` // högst så många gånger per vandring
-	Bild      string   `json:"bild"`
-	Rubrik    string   `json:"rubrik"`
-	Text      []string `json:"text,omitempty"`
-	Har       []string `json:"har,omitempty"`
-	HarAnnars []string `json:"har_annars,omitempty"`
-	Bredvid   []string `json:"bredvid,omitempty"`
-	Avstand   int      `json:"avstand,omitempty"`
-	Ormkort   int      `json:"ormkort,omitempty"`
-	GuldMin   int      `json:"guld_min,omitempty"`
-	GuldMax   int      `json:"guld_max,omitempty"`
-	Rundor    int      `json:"rundor,omitempty"`
-	Varelse   string   `json:"varelse,omitempty"`
-	Sol       int      `json:"sol,omitempty"`
-	Liv       int      `json:"liv,omitempty"`       // liven källan ger
-	SolMinst  int      `json:"sol_minst,omitempty"` // tornet drar bara tillbaka med så mycket sol kvar
-	RumIn     int      `json:"rum_in,omitempty"`    // så många rum in längs vägen ut hamnar den som dras tillbaka
-	Andel     float64  `json:"andel,omitempty"`     // den del av guldet som följer med in som den som drar får
-	Guld      int      `json:"guld,omitempty"`      // guldet ormens blick tar när den släpper
-	Vacker    float64  `json:"vacker,omitempty"`    // chansen att en näve med ormens blick väcker ormen
-	Bok       string   `json:"bok"`                 // vad händelsen gör, i ord, för Vandrarens bok
+	ID             string   `json:"id"`
+	Vikt           int      `json:"vikt"`
+	Max            int      `json:"max"` // högst så många gånger per vandring
+	Bild           string   `json:"bild"`
+	Rubrik         string   `json:"rubrik"`
+	Text           []string `json:"text,omitempty"`
+	Har            []string `json:"har,omitempty"`
+	HarAnnars      []string `json:"har_annars,omitempty"`
+	Bredvid        []string `json:"bredvid,omitempty"`
+	Avstand        int      `json:"avstand,omitempty"`
+	Ormkort        int      `json:"ormkort,omitempty"`
+	GuldMin        int      `json:"guld_min,omitempty"`
+	GuldMax        int      `json:"guld_max,omitempty"`
+	Rundor         int      `json:"rundor,omitempty"`
+	Varelse        string   `json:"varelse,omitempty"`
+	Sol            int      `json:"sol,omitempty"`
+	Liv            int      `json:"liv,omitempty"`              // liven källan ger
+	SolMinstRundor int      `json:"sol_minst_rundor,omitempty"` // tornet drar bara tillbaka med så många rundor sol kvar
+	RumIn          int      `json:"rum_in,omitempty"`           // så många rum in längs vägen ut hamnar den som dras tillbaka
+	Andel          float64  `json:"andel,omitempty"`            // den del av guldet som följer med in som den som drar får
+	Guld           int      `json:"guld,omitempty"`             // guldet ormens blick tar när den släpper
+	Vacker         float64  `json:"vacker,omitempty"`           // chansen att en näve med ormens blick väcker ormen
+	Bok            string   `json:"bok"`                        // vad händelsen gör, i ord, för Vandrarens bok
 }
 
 func (d *Data) towerEvent(id string) *TowerEvent {

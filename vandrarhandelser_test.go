@@ -265,3 +265,23 @@ func TestGazeTakenOverIsTold(t *testing.T) {
 		t.Fatal("Bo fick inte veta att blicken släppte")
 	}
 }
+
+// Tornet drar bara tillbaka när solen räcker sol_minst_rundor rundor till,
+// räknat i rundor också när solen sjunker fortare (docs/smasakerna.md).
+func TestPullNeedsRoundsOfSun(t *testing.T) {
+	g, _, b := startTwo(t)
+	pb := b.player
+	pb.Treasure = 40
+	pb.X, pb.Y = g.corners()[pb.Corner].x, g.corners()[pb.Corner].y
+	pb.Status = statusOut
+	min := g.data.towerEvent("tillbaka").SolMinstRundor
+	g.sun = min
+	if !g.pullable(pb) {
+		t.Fatalf("Bo kan inte dras tillbaka med %d rundor sol", g.sunRoundsLeft())
+	}
+	// Lika många handsbredder räcker färre rundor när solen sjunker fortare.
+	g.sunFaster = true
+	if g.sunRoundsLeft() >= min || g.pullable(pb) {
+		t.Fatalf("Bo kan dras tillbaka med %d rundor sol", g.sunRoundsLeft())
+	}
+}

@@ -159,7 +159,7 @@ func (g *Game) pullable(t *Player) bool {
 	}
 	r := &g.rooms[t.Y][t.X]
 	e := g.data.towerEvent("tillbaka")
-	return r.HasExit && !r.Shut && e != nil && g.sun >= e.SolMinst
+	return r.HasExit && !r.Shut && e != nil && g.sunRoundsLeft() >= e.SolMinstRundor
 }
 
 // pullCandidate är den som kom ut med mest guld och kan dras tillbaka.

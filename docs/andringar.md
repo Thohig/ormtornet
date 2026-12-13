@@ -11,6 +11,9 @@ eller leder tornet.
 - Alla börjar med en dryck, och Örtkvinnan med två (docs/smasakerna.md).
   I simuleringen når 32 och 35 % kammaren med fyra och sex AI-spelare,
   mot 26 och 28 % förut, och 19 och 17 % dör, mot 17 och 13 %.
+- Tornet drar bara tillbaka den som gick ut när solen räcker minst sex
+  rundor till. Förut räknades det i handsbredder, så när solen sjönk
+  fortare kunde den som drogs in ha bara fyra rundor.
 
 ### Provspelare som spelar mer som människor
 

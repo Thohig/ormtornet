@@ -169,4 +169,6 @@ webbläsarprovet körs efter stegen 3, 4 och 7.
    - Örtkvinnan med tre drycker: samma siffror som med två.
 
    Därför står förslaget kvar.
+2. **Solgränsen i rundor:** `sol_minst_rundor` (6) med `sunRoundsLeft`,
+   och testet `TestPullNeedsRoundsOfSun`.
 
