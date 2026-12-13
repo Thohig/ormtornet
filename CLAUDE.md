@@ -457,6 +457,11 @@ Skriv dit när ett steg är klart.
   och dog, AI:n och blicken, loggen och spelkortet på telefonen, och
   städningen. Steg 1–8 är byggda (2026-12-13); steg 9, grenarna på
   GitHub och licensen, väntar på ägarens beslut.
+- [docs/handkontroller.md](docs/handkontroller.md): förslaget om en stor
+  skärm vid datorn och telefonerna i handen, efter hur Midsommarnattens
+  tjuv har löst det. Telefonen behåller sin egen karta, och storskärmen
+  visar bara det gemensamma. Inget är byggt; frågorna står i tabellen
+  Att bestämma.
 - [docs/lobbyn.md](docs/lobbyn.md): lobbyn som en egen skärm vid tornets
   fot, med tornet i skymningen, lyktorna, tornets namn, läget, Redo,
   välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).
