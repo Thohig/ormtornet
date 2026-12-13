@@ -98,7 +98,7 @@ func (g *Game) chronicleDeath(p *Player) {
 func (g *Game) resetChronicle() {
 	g.chron = nil
 	g.epilog = nil
-	g.story, g.storyPeople, g.books = nil, nil, nil
+	g.storyPeople, g.books = nil, nil
 	g.replayWho, g.replayFrames, g.replayDone = nil, nil, nil
 	g.replayID = ""
 	for _, p := range g.players {

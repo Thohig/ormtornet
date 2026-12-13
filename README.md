@@ -231,8 +231,8 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      sekunder eller vid ett klick. Rundans rader
      står i `data/texter.json` under `sam_`,
    - **slutet**: en egen skärm med placeringen, där man väljer en vandrare
-     och läser hur hen fick sitt guld, berättelsen om vandringen, epilogen
-     och den egna vandringen runda för runda bakom en knapp. Tornets dunk
+     och läser hens bok, med vandringen och hur hen fick sitt guld,
+     epilogen och den egna vandringen runda för runda bakom en knapp. Tornets dunk
      tystnar där. Visa allas vandring
      visar allas vägar på tornet; Visa kartan finns bara när det inte finns
      någon repris.
@@ -307,7 +307,7 @@ ut med skatt räknas, och den med mest skatt vinner. Den som är kvar inne när
 solen har gått ner är förlorad. I slutet får alla en placering: först de
 som kom ut, efter skatt (tomhänt sist av dem), sedan de som blev kvar inne
 och sist de döda, och lika placering delas. Den som blev kvar med guld
-står som "förlorad med 193 guld", och berättelsen nämner guldet. Var och en får veta sin
+står som "förlorad med 193 guld", och hens bok nämner guldet. Var och en får veta sin
 ("Du kom på plats 2 av 5"). Bär du inget guld frågar porten först:
 gå samma håll en gång till, samma eller nästa runda, om du vill ut tomhänt.
 
@@ -411,24 +411,26 @@ När vandringen är slut står krönikan på en egen skärm. Överst står
 **placeringen**, en rad för var och en med platsen, namnet i sin färg, en
 titel till den som ensam har mest av något (den girigaste, rövaren,
 jägaren, upptäckaren …), guldet och under det hens största stund. Ett
-klick på en vandrare öppnar hens **guldbok** (`guldbok.go`,
-[docs/guldboken.md](docs/guldboken.md)): en längre berättelse om hur hen
-fick sitt guld, från det första myntet till porten, med vad hen förlorade
-på vägen, och bakom knappen Runda för runda en rad för varje gång guldet
-ändrades, med plus eller minus och vad hen bar efteråt.
+klick på en vandrare öppnar hens bok, **guldboken** (`guldbok.go`,
+[docs/guldboken.md](docs/guldboken.md),
+[docs/berattelsen-i-guldboken.md](docs/berattelsen-i-guldboken.md)).
+Den berättar vem hen var och hur det gick. Sedan kommer höjdpunkterna,
+högst fyra av krönikans tyngsta händelser som handlar om hen, var och en
+med ett spelkort bredvid och berättad med när den hände räknat från den
+förra ("Två rundor senare vaknade ormen …") (`berattelse.go`,
+[docs/berattelsen.md](docs/berattelsen.md)). Efter dem kommer guldets
+väg, från det första myntet till porten, med vad hen förlorade på vägen,
+utan det som en höjdpunkt redan har berättat, och sist slutet, där
+vinnaren har kortet Vinnaren. Bakom knappen Runda för runda står en rad
+för varje gång guldet ändrades, med plus eller minus och vad hen bar
+efteråt. Det finns ingen gemensam berättelse om vandringen; man läser
+var och ens vandring i hens bok.
 
-Under placeringen står **berättelsen om vandringen**, en gemensam historia
-i tre delar (`berattelse.go`, [docs/berattelsen.md](docs/berattelsen.md)).
-Inträdet säger vilka som gick in, med sina klasser, och hur länge
-vandringen varade. Höjdpunkterna är de tyngsta av krönikans händelser,
-högst sju, var och en med ett spelkort bredvid och berättad med när den
-hände räknat från den förra ("Två rundor senare vaknade ormen …"). Slutet
-säger vem som bar ut mest, vilka andra som kom ut och vilka som aldrig
-gjorde det. Under berättelsen står epilogen, och sist knappen Visa din
-vandring med den egna vandringen, samma som den som dör ser under
-vandringen. Vilka händelser som räknas och hur mycket de väger står under
-`spelkort.berattelse` i `data/texter.json`, texterna under `ber_*` och
-guldböckernas under `gb_*`.
+Under placeringen står epilogen, och sist knappen Visa din vandring med
+den egna vandringen, samma som den som dör ser under vandringen. Vilka
+händelser som räknas, hur mycket de väger och hur många som står i en
+bok står under `spelkort.berattelse` i `data/texter.json`, texterna under
+`ber_*` och böckernas under `gb_*`.
 
 Knappen **Visa allas vandring** visar **reprisen** (`replay.go`,
 `web/repris.js`, [docs/repris.md](docs/repris.md)): tornet som det blev,
@@ -592,10 +594,9 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
   bara på ett annat stort kort.
 - **Vandringens sista kort**, ute, död eller kvar när solen gick ner,
   står överst i Din vandring.
-- **Berättelsens kort**: i berättelsen om vandringen i slutet har varje
-  höjdpunkt sitt spelkort bredvid sig, och slutet vinnarens kort (eller
-  solen, när tornet vann). Korten vänds upp ett i taget. De ersatte
-  vandringens största stunder 2026-11-24.
+- **Bokens kort**: i vandrarens bok i slutet har varje höjdpunkt sitt
+  spelkort bredvid sig, och vinnarens bok kortet Vinnaren vid slutet.
+  Korten vänds upp ett i taget när boken öppnas.
 - **Klasskortet**: klassen står uppe till höger på kartan som ett litet
   klasskort. Ett klick visar det stort, med styrkan och svagheten.
 - **Inträdeskortet**: när vandringen börjar, stort mitt på kartan med
@@ -1126,8 +1127,10 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `summary.go` rundans sammanfattning, raderna på spelkortet
 - `spelkort.go` spelkorten: rundans kort i ordning, korten mellan
   rundorna och de stora korten (bilderna i `web/kort.js`)
-- `berattelse.go` berättelsen om vandringen i krönikan i slutet
-- `guldbok.go` guldboken: hur var och en fick sitt guld, i slutet
+- `berattelse.go` höjdpunkterna i vandrarnas böcker, titlarna och den
+  största stunden i slutet
+- `guldbok.go` guldboken: vandrarens bok i slutet, med höjdpunkterna och
+  hur hen fick sitt guld
 - `vaktare_annaler.go` Tornets annaler: listorna och `GET /ormtornet/annaler`
 - `dagens.go` Dagens torn: datumet i Sverige och dagens frö
 - `vaktare_repris.go` tornväktarens repriser: `utfall.jsonl`,

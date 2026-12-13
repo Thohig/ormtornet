@@ -321,9 +321,31 @@ func TestJourneyCards(t *testing.T) {
 	}
 }
 
-// Berättelsen: inträdet först, de tyngsta händelserna som höjdpunkter i
-// den ordning de hände, högst två av samma slag, och slutet med vinnaren.
-// Att gå ut blir ingen höjdpunkt, och varje höjdpunkt säger när den hände.
+// bookOf är vandrarens bok med namnet name.
+func bookOf(t *testing.T, g *Game, name string) goldBook {
+	t.Helper()
+	for _, bk := range g.books {
+		if bk.Name == name {
+			return bk
+		}
+	}
+	t.Fatalf("ingen bok för %s", name)
+	return goldBook{}
+}
+
+// bookText är bokens stycken, ett per rad.
+func bookText(bk goldBook) string {
+	var out []string
+	for _, p := range bk.Story {
+		out = append(out, p.Text)
+	}
+	return strings.Join(out, "\n")
+}
+
+// Berättelsen i vandrarens bok: inträdet först, de tyngsta händelserna som
+// handlar om vandraren som höjdpunkter i den ordning de hände, högst två
+// av samma slag, och slutet med kortet Vinnaren för den som vann. Att gå
+// ut blir ingen höjdpunkt, och varje höjdpunkt säger när den hände.
 func TestStory(t *testing.T) {
 	g, a, b := startTwo(t)
 	pa, pb := a.player, b.player
@@ -343,37 +365,88 @@ func TestStory(t *testing.T) {
 		g.chronicle(ev.key, "namn", ev.who, "varelse", "något", "guld", "1")
 	}
 	g.buildStory()
-	s := g.story
-	var dels, slag []string
-	for _, p := range s {
-		dels = append(dels, p.Del)
-		if p.Kort != nil {
-			slag = append(slag, p.Kort.Slag)
+	slagOf := func(bk goldBook) (dels, slag []string) {
+		for _, p := range bk.Story {
+			dels = append(dels, p.Del)
+			if p.Kort != nil {
+				slag = append(slag, p.Kort.Slag)
+			}
 		}
+		return
 	}
+	ba, bb := bookOf(t, g, pa.Name), bookOf(t, g, pb.Name)
+	dels, slag := slagOf(ba)
 	if dels[0] != "in" || dels[len(dels)-1] != "slut" {
 		t.Fatalf("delarna: %v", dels)
 	}
-	want := []string{"varelse", "kammaren", "vaknade", "vaknade", "dod", "vinnare"}
-	if !slices.Equal(slag, want) {
-		t.Fatalf("korten: %v, ville ha %v", slag, want)
+	if want := []string{"kammaren", "vaknade", "vaknade", "vinnare"}; !slices.Equal(slag, want) {
+		t.Fatalf("vinnarens kort: %v, ville ha %v", slag, want)
 	}
-	if !strings.Contains(s[0].Text, pa.Name) || !strings.Contains(s[0].Text, "8") {
-		t.Fatalf("inträdet: %q", s[0].Text)
+	if _, slag := slagOf(bb); !slices.Equal(slag, []string{"varelse", "dod"}) {
+		t.Fatalf("den dödas kort: %v", slag)
 	}
-	for _, p := range s {
-		if strings.Contains(p.Text, "{") || strings.Contains(p.Text, "[") {
-			t.Fatalf("trasig text: %q", p.Text)
+	if strings.Contains(bookText(ba), pb.Name) || strings.Contains(bookText(bb), g.data.Text("stund_vaknade")) {
+		t.Fatalf("en bok berättar om den andra:\n%s\n\n%s", bookText(ba), bookText(bb))
+	}
+	for _, bk := range g.books {
+		for _, p := range bk.Story {
+			if strings.Contains(p.Text, "{") || strings.Contains(p.Text, "[") {
+				t.Fatalf("trasig text: %q", p.Text)
+			}
 		}
 	}
 	// Ormen vaknade tre gånger; det sägs en gång, efter det sista
 	// uppvaknandet som berättas.
-	if strings.Contains(s[3].Text, g.data.Text("tal_3")) || !strings.Contains(s[4].Text, g.data.Text("tal_3")) {
-		t.Fatalf("antalet uppvaknanden: %q och %q", s[3].Text, s[4].Text)
+	s := ba.Story
+	if strings.Contains(s[2].Text, g.data.Text("tal_3")) || !strings.Contains(s[3].Text, g.data.Text("tal_3")) {
+		t.Fatalf("antalet uppvaknanden: %q och %q", s[2].Text, s[3].Text)
 	}
-	end := s[len(s)-1].Text
-	if !strings.Contains(end, pa.Name) || !strings.Contains(end, "50") || !strings.Contains(end, pb.Name) {
-		t.Fatalf("slutet: %q", end)
+	if s[1].Round != 3 || !strings.Contains(s[1].Text, "3") {
+		t.Fatalf("när det hände: %+v", s[1])
+	}
+}
+
+// Ett slag mellan två vandrare står i bådas böcker, och guldet som slaget
+// tog står inte en gång till i guldets väg.
+func TestStoryBothBooksNoGoldTwice(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	pa.Status, pb.Status = statusOut, statusOut
+	g.chron = nil
+	g.round = 4
+	pb.Treasure = 30
+	g.goldNote(pb, "sok", 30, "rum", "ett kallt rum")
+	g.round = 7
+	pa.Treasure, pb.Treasure = 12, 18
+	g.goldNote(pa, "slag", 12, "namn", pb.Name)
+	g.goldNote(pb, "slagen", -12, "namn", pa.Name)
+	g.chronicle("kronika_slag_byte", "namn", pa.Name, "offer", pb.Name, "guld", "12")
+	g.buildStory()
+	ba, bb := bookOf(t, g, pa.Name), bookOf(t, g, pb.Name)
+	for _, bk := range []goldBook{ba, bb} {
+		cards := 0
+		for _, p := range bk.Story {
+			if p.Kort != nil && p.Kort.Slag == "slag" {
+				cards++
+			}
+			if p.Del == "vag" && strings.Contains(p.Text, "12") {
+				t.Fatalf("slaget berättas två gånger i %s bok:\n%s", bk.Name, bookText(bk))
+			}
+		}
+		if cards != 1 {
+			t.Fatalf("slaget i %s bok %d gånger:\n%s", bk.Name, cards, bookText(bk))
+		}
+	}
+	// Angriparen fick allt sitt guld i slaget; boken säger inte att hen
+	// aldrig fick något.
+	for _, v := range g.data.Texter["gb_aldrig"] {
+		if strings.Contains(bookText(ba), v) {
+			t.Fatalf("angriparen fick aldrig något guld:\n%s", bookText(ba))
+		}
+	}
+	// Den slagnas guld från sökandet står kvar.
+	if !strings.Contains(bookText(bb), "ett kallt rum") {
+		t.Fatalf("den slagnas väg:\n%s", bookText(bb))
 	}
 }
 
@@ -437,8 +510,8 @@ func TestCellarNotIntoCaveIn(t *testing.T) {
 	}
 }
 
-// Den som blev kvar med guld får guldet nämnt i slutet och på sin rad, den
-// som tog mest ur ormens hög blir en höjdpunkt, och den dödes guld säger
+// Den som blev kvar med guld får guldet nämnt i sin bok och på sin rad,
+// den som tog mest ur ormens hög blir en höjdpunkt i sin bok, och den dödes guld säger
 // att hen föll när döden inte är berättad (provspelet 2026-11-26).
 func TestStoryLostGoldAndHoard(t *testing.T) {
 	g, a, b := startTwo(t)
@@ -457,14 +530,15 @@ func TestStoryLostGoldAndHoard(t *testing.T) {
 	g.buildStory()
 	g.buildStory() // en gång till skriver inte in högen två gånger
 
-	all := ""
+	all := bookText(bookOf(t, g, pa.Name)) + "\n" + bookText(bookOf(t, g, pb.Name))
 	hoard := 0
-	for _, p := range g.story {
-		all += p.Text + "\n"
-		if p.Kort != nil && p.Kort.Slag == "hogen" {
-			hoard++
-			if p.Round != 5 {
-				t.Fatalf("högen i runda %d, ville ha 5", p.Round)
+	for _, bk := range g.books {
+		for _, p := range bk.Story {
+			if p.Kort != nil && p.Kort.Slag == "hogen" {
+				hoard++
+				if p.Round != 5 {
+					t.Fatalf("högen i runda %d, ville ha 5", p.Round)
+				}
 			}
 		}
 	}
@@ -472,15 +546,12 @@ func TestStoryLostGoldAndHoard(t *testing.T) {
 		t.Fatalf("högen som höjdpunkt %d gånger:\n%s", hoard, all)
 	}
 	for _, want := range []string{
-		g.data.Text("ber_slut_kvar_guld", "namn", pa.Name, "guld", "193"),
+		g.data.Text("gb_kvar_slut", "guld", "193"),
 		"157", "Cecilia", "25",
 	} {
 		if !strings.Contains(all, want) {
-			t.Fatalf("berättelsen saknar %q:\n%s", want, all)
+			t.Fatalf("böckerna saknar %q:\n%s", want, all)
 		}
-	}
-	if strings.Contains(all, g.data.Text("ber_slut_kvar", "namn", pa.Name)) {
-		t.Fatalf("den förlorade står också utan guld:\n%s", all)
 	}
 	fallen := false
 	for _, v := range g.data.Texter["ber_guld_kvar_fallen"] {

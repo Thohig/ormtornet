@@ -22,6 +22,14 @@ berättelsen.
    ensam tog mest ur ormens hög blir en höjdpunkt, och den dödes guld
    säger att hen hade fallit när döden inte är berättad.
 
+4. **I vandrarens bok** (byggt 2026-12-13,
+   [berattelsen-i-guldboken.md](berattelsen-i-guldboken.md)): den
+   gemensamma berättelsen är borta från slutskärmen. Varje vandrares bok
+   (guldboken) har i stället höjdpunkterna som handlar om hen, högst
+   `per_vandrare`, med var sitt kort. Inträdet och slutet nedan
+   (`ber_in`, `ber_slut_*`, `ber_tyst`) finns inte längre; avsnittet
+   nedan beskriver berättelsen som den var.
+
 ## Hur den byggs
 
 `buildStory` i `berattelse.go` skriver berättelsen en gång, när

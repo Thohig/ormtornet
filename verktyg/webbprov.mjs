@@ -414,12 +414,16 @@ try {
           await bild(s, "6-slutet");
           const res = await s.page.locator("#chronResults").innerText().catch(() => "");
           for (const n of l.namn) if (!res.includes(n)) fynna(s.namn, `${n} saknas i resultatet`);
-          // Guldboken: ett klick på en vandrare öppnar berättelsen om hens
-          // guld, och knappen Runda för runda raderna.
+          // Vandrarens bok: ett klick på en vandrare öppnar hens vandring,
+          // med ett spelkort vid varje höjdpunkt, och knappen Runda för
+          // runda raderna.
           const vald = s.page.locator("#chronResults .vhuvud:not([disabled])").first();
           if (await vald.count()) {
             if (await klicka(s, vald, "en vandrare på slutskärmen")) {
               if (!(await s.page.locator("#chronResults .guldbok p").count())) fynna(s.namn, "guldboken öppnas inte");
+              const hojd = await s.page.locator("#chronResults .guldbok .stycke.mitt").count();
+              const kort = await s.page.locator("#chronResults .guldbok .stycke.mitt .okort").count();
+              if (kort !== hojd) fynna(s.namn, `${hojd - kort} höjdpunkter i boken saknar sitt kort`);
               const knapp = s.page.locator("#chronResults .gb-knapp");
               if (await knapp.count() && (await klicka(s, knapp, "knappen Runda för runda"))) {
                 if (!(await s.page.locator("#chronResults .gb-rader span").count())) fynna(s.namn, "Runda för runda visar inga rader");

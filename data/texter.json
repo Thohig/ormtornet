@@ -375,11 +375,11 @@
     "_om": "Spelkorten (docs/spelkort.md): ordningen säger vilket kort som vänds upp när flera saker händer samma runda. Det första i listan är viktigast; resten blir minikort.",
     "ordning": ["intrade", "dod", "skrik", "ut", "ormen", "port", "sol", "andetag", "nave", "varelse", "vandrare", "falla", "gift", "handelse", "forbannelse", "foremal", "guld", "gang", "kallare", "ai", "varsel", "ledtrad", "nivabyte", "dryck", "klass", "morker", "sok", "ljud"],
     "berattelse": {
-      "_om": "Berättelsen i slutet (berattelse.go, docs/berattelsen.md): krönikans händelser (nycklar) som blir höjdpunkter, med ett spelkort var. Varje händelse väger sitt slags vikt, och forst mer om den är den första av sitt slag; vinnare är hur mycket mer en händelse om den som vann väger. De tyngsta tas med, högst per_slag av varje slag och antal i allt, i den ordning de hände. Varje nyckel berättas med texten ber_ och nyckeln utan kronika_. flera är en text med {antal} när slaget hände flera gånger. Att gå ut och bli kvar står i slutet och inte här.",
-      "antal": 7,
+      "_om": "Berättelsen i vandrarnas böcker i slutet (berattelse.go, guldbok.go, docs/berattelsen-i-guldboken.md): krönikans händelser (nycklar) som blir höjdpunkter, med ett spelkort var. En vandrares bok tar bara händelser som handlar om hen. Varje händelse väger sitt slags vikt, och forst mer om den är den första av sitt slag i tornet; vinnare är hur mycket mer en händelse om den som vann väger. De tyngsta tas med, högst per_slag av varje slag och per_vandrare i allt, i den ordning de hände. Varje nyckel berättas med texten ber_ och nyckeln utan kronika_. flera är en text med {antal} när slaget hände flera gånger i tornet. guld är guldbokens slag som höjdpunkten redan berättar i samma runda; de står inte en gång till i guldets väg (för döden bara när den döda bar guld). Att gå ut och bli kvar står i slutet och inte här.",
+      "per_vandrare": 4,
       "per_slag": 2,
       "vinnare": 3,
-      "_titlar": "Raden om var och en under berättelsen: en titel går till den som ensam har mest av sitt mått (matt), den första i listan först. Ingen får två, och lika mycket ger ingen titel. Måtten: kammaren (guld ur kammaren), stulet, traffar (slag på vandrare), varelser, fallor, sokt (sökta rum), foremal, ormkort (dragna) och rum (rum på den egna kartan).",
+      "_titlar": "Raden om var och en i placeringen: en titel går till den som ensam har mest av sitt mått (matt), den första i listan först. Ingen får två, och lika mycket ger ingen titel. Måtten: kammaren (guld ur kammaren), stulet, traffar (slag på vandrare), varelser, fallor, sokt (sökta rum), foremal, ormkort (dragna) och rum (rum på den egna kartan).",
       "titlar": [
         {"matt": "kammaren", "text": "ber_titel_kammaren"},
         {"matt": "stulet", "text": "ber_titel_stulet"},
@@ -393,33 +393,27 @@
       ],
       "slag": [
         {"id": "vaknade", "nycklar": ["kronika_vaknade"], "vikt": 9, "forst": 3, "bild": "vaknar", "rubrik": "stund_vaknade", "flera": "ber_flera_vaknade"},
-        {"id": "dod", "nycklar": ["kronika_dod", "kronika_dod_falla", "kronika_dod_varelse", "kronika_dod_vandrare", "kronika_dod_ormen", "kronika_dod_gift", "kronika_dod_foremal", "kronika_dod_tornet"], "vikt": 8, "forst": 2, "bild": "dod", "rubrik": "kort_dod"},
-        {"id": "slag", "nycklar": ["kronika_slag_byte", "kronika_bakhall_byte"], "vikt": 7, "forst": 1, "bild": "vandrare", "rubrik": "ber_rubrik_slag", "flera": "ber_flera_slag"},
+        {"id": "dod", "nycklar": ["kronika_dod", "kronika_dod_falla", "kronika_dod_varelse", "kronika_dod_vandrare", "kronika_dod_ormen", "kronika_dod_gift", "kronika_dod_foremal", "kronika_dod_tornet"], "vikt": 8, "forst": 2, "bild": "dod", "rubrik": "kort_dod", "guld": ["tappade"]},
+        {"id": "slag", "nycklar": ["kronika_slag_byte", "kronika_bakhall_byte"], "vikt": 7, "forst": 1, "bild": "vandrare", "rubrik": "ber_rubrik_slag", "flera": "ber_flera_slag", "guld": ["slag", "slagen"]},
         {"id": "kammaren", "nycklar": ["kronika_kammaren"], "vikt": 6, "bild": "guld", "rubrik": "stund_kammaren"},
         {"id": "hogen", "nycklar": ["kronika_hogen"], "vikt": 7, "bild": "guld", "rubrik": "ber_rubrik_hogen"},
-        {"id": "guld_kvar", "nycklar": ["kronika_guld_kvar"], "vikt": 6, "bild": "guld", "rubrik": "kort_guld_kvar"},
+        {"id": "guld_kvar", "nycklar": ["kronika_guld_kvar"], "vikt": 6, "bild": "guld", "rubrik": "kort_guld_kvar", "guld": ["dod_guld"]},
         {"id": "port", "nycklar": ["kronika_port"], "vikt": 5, "forst": 1, "bild": "port", "rubrik": "kort_port", "flera": "ber_flera_port"},
         {"id": "slag_tom", "nycklar": ["kronika_slag", "kronika_bakhall"], "vikt": 4, "bild": "vandrare", "rubrik": "ber_rubrik_slag"},
         {"id": "klocka", "nycklar": ["kronika_klocka"], "vikt": 4, "bild": "klocka", "rubrik": "stund_klocka"},
         {"id": "varelse", "nycklar": ["kronika_varelse"], "vikt": 3, "forst": 2, "bild": "fackla", "rubrik": "stund_varelse", "flera": "ber_flera_varelse"},
         {"id": "foremal", "nycklar": ["kronika_foremal"], "vikt": 2, "bild": "guld", "rubrik": "ber_rubrik_foremal"},
-        {"id": "guld_lost", "nycklar": ["kronika_guld_lost"], "vikt": 1, "bild": "guld", "rubrik": "kort_guld_lost"},
+        {"id": "guld_lost", "nycklar": ["kronika_guld_lost"], "vikt": 1, "bild": "guld", "rubrik": "kort_guld_lost", "guld": ["lost", "lost_orm"]},
         {"id": "handelse", "nycklar": ["kronika_handelse_guld", "kronika_handelse_ljus", "kronika_handelse_ras", "kronika_handelse_doden", "kronika_handelse_klockslag", "kronika_handelse_stannar", "kronika_handelse_klirrar", "kronika_handelse_packning", "kronika_handelse_yngel", "kronika_handelse_drommer", "kronika_handelse_tillbaka", "kronika_handelse_blick", "kronika_handelse_skottpeng", "kronika_handelse_skata", "kronika_handelse_vagg", "kronika_handelse_kista", "kronika_handelse_vrider", "kronika_handelse_kalla", "kronika_handelse_somnar", "kronika_handelse_visar", "kronika_handelse_varm", "kronika_handelse_gang", "kronika_handelse_undan"], "vikt": 3, "bild": "andas", "rubrik": "ber_rubrik_handelse"}
       ]
     }
   },
   "texter": {
-    "ber_in": [
-      "{antal} gick in i tornet i skymningen: {vilka}. Vandringen varade i {rundor} rundor."
-    ],
     "ber_in_vem": [
       "{klass} {namn}"
     ],
     "ber_lista": [
       "{namn} och {sista}"
-    ],
-    "ber_tyst": [
-      "Sedan var tornet tyst. Inget som hände var värt att berätta om, och ändå gick timmarna."
     ],
     "ber_nar_runda": [
       "I runda {runda}"
@@ -583,21 +577,6 @@
     "ber_flera_slag": [
       "Vandrarna slog varandra {antal} gånger."
     ],
-    "ber_slut_vinnare": [
-      "När solen gick ner var det {namn} som hade burit ut mest: {guld} guld."
-    ],
-    "ber_slut_ingen": [
-      "Ingen bar ut någon skatt. Tornet behöll allt."
-    ],
-    "ber_slut_ute": [
-      "{namn} kom också ut, med guld i väskan."
-    ],
-    "ber_slut_tom": [
-      "{namn} kom ut tomhänt."
-    ],
-    "ber_slut_kvar_guld": [
-      "{namn} var kvar i tornet när solen gick ner, med {guld} guld."
-    ],
     "ber_vem_kvar_guld": [
       "Var kvar när solen gick ner, med {guld} guld."
     ],
@@ -609,9 +588,6 @@
     ],
     "ber_guld_kvar_fallen": [
       "{nar} kom {namn} till platsen där {dod} hade fallit, och tog upp guldet, {guld} guld."
-    ],
-    "ber_slut_kvar": [
-      "{namn} var kvar i tornet när solen gick ner."
     ],
     "ber_titel_kammaren": [
       "den girigaste"
@@ -651,9 +627,6 @@
     ],
     "ber_vem_kvar": [
       "Var kvar när solen gick ner."
-    ],
-    "ber_slut_doda": [
-      "{namn} kom aldrig ut."
     ],
     "gb_in_vinnare": [
       "{namn} bar ut {guld} guld ur tornet, mer än någon annan.",
@@ -808,9 +781,6 @@
     ],
     "gb_rad_foremal": [
       "Föremålen i väskan blev guld vid porten."
-    ],
-    "ber_tornet_vann": [
-      "Tornet vann"
     ],
     "ber_rubrik_slag": [
       "Vandrare mot vandrare"

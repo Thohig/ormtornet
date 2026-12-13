@@ -1288,7 +1288,7 @@ body.touch .card .num { display: none; }
 #chronResults .stund { margin: 0 10px 2px 28px; font-size: 13px; line-height: 1.45; color: var(--chalk); }
 #chronResults .guldbok { margin: 8px 10px 0 28px; display: grid; gap: 8px; }
 #chronResults .guldbok p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg); }
-#chronResults .guldbok p:first-child { color: var(--hi); }
+#chronResults .guldbok .stycke.in p { color: var(--hi); }
 #chronResults .gb-knapp { justify-self: start; font: inherit; font-size: 14px; color: var(--fg); background: transparent; border: 1px solid var(--dim); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
 #chronResults .gb-knapp:hover, #chronResults .gb-knapp:focus-visible { color: var(--hi); border-color: var(--hi); outline: none; }
 #chronResults .gb-rader { display: grid; grid-template-columns: auto 1fr auto auto; gap: 4px 12px; font-size: 13px; color: var(--chalk); }
@@ -1309,29 +1309,29 @@ body.touch .card .num { display: none; }
   text-transform: uppercase;
   color: var(--hi);
 }
-/* Berättelsen om vandringen: stycken med ett spelkort bredvid, kortet
-   till vänster och varannan gång till höger (renderStory i app.js). */
-#chronStory { display: grid; gap: 16px; margin: 4px 0 22px; text-align: left; }
-#chronStory .stycke { display: flex; align-items: center; gap: 16px; }
-#chronStory .stycke.mitt:nth-child(even) { flex-direction: row-reverse; }
-#chronStory .stycke p { flex: 1; margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg); }
-#chronStory .stycke.in p { color: var(--chalk); font-style: italic; }
-#chronStory .stycke.slut p { color: var(--hi); }
-#chronStory .okort { position: relative; flex: 0 0 132px; width: 132px; perspective: 800px; display: flex; }
-#chronStory .ok-inner { flex: 1; display: flex; transition-delay: var(--vand-efter, 0s); }
-#chronStory .ok-front { flex: 1; min-width: 0; padding: 8px 8px 6px; }
-#chronStory .ok-bild { width: 100%; height: auto; aspect-ratio: 120 / 104; }
-#chronStory .ok-namn { font-size: 9px; letter-spacing: 0.12em; }
+/* Vandrarens bok: stycken, och höjdpunkterna med ett spelkort bredvid,
+   kortet till vänster och varannan gång till höger (storyPartEl i
+   app.js). */
+#chronResults .guldbok { gap: 14px; text-align: left; }
+#chronResults .guldbok .stycke { display: flex; align-items: center; gap: 16px; }
+#chronResults .guldbok .stycke.mitt:nth-child(even) { flex-direction: row-reverse; }
+#chronResults .guldbok .stycke p { flex: 1; }
+#chronResults .guldbok .okort { position: relative; flex: 0 0 132px; width: 132px; perspective: 800px; display: flex; }
+#chronResults .guldbok .ok-inner { flex: 1; display: flex; transition-delay: var(--vand-efter, 0s); }
+#chronResults .guldbok .ok-front { flex: 1; min-width: 0; padding: 8px 8px 6px; }
+#chronResults .guldbok .ok-bild { width: 100%; height: auto; aspect-ratio: 120 / 104; }
+#chronResults .guldbok .ok-namn { font-size: 9px; letter-spacing: 0.12em; }
 @media (max-width: 700px) {
   /* "SOLEN HAR GÅTT NER" på en rad på telefonen, som rubriken i klassvalet. */
   #chron h1 { font-size: 18px; letter-spacing: 0.2em; }
-  #chronStory .stycke { gap: 12px; }
-  #chronStory .okort { flex-basis: 96px; width: 96px; }
-  #chronStory .stycke p { font-size: 14px; }
+  #chronResults .guldbok { margin-left: 10px; }
+  #chronResults .guldbok .stycke { gap: 12px; }
+  #chronResults .guldbok .okort { flex-basis: 96px; width: 96px; }
+  #chronResults .guldbok .stycke p { font-size: 14px; }
 }
 #chronRestBtn { display: block; margin: 0 auto 18px; font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--dim); border-radius: 6px; padding: 6px 14px; cursor: pointer; }
 #chronRestBtn:hover, #chronRestBtn:focus-visible { color: var(--hi); border-color: var(--hi); outline: none; }
-#chronStory[hidden], #chronStoryHead[hidden], #chronRestBtn[hidden], #chronRest[hidden],
+#chronRestBtn[hidden], #chronRest[hidden],
 #chronResults[hidden], #chronPick[hidden], #chronEpilog[hidden], #chronNext[hidden], #chronHost[hidden] { display: none; }
 #chronNext:disabled { opacity: 0.6; cursor: default; }
 /* Pergamentkanten runt kartan snett ovanifrån: en tunn ram och mörker

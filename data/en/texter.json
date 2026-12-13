@@ -356,17 +356,11 @@
     }
   ],
   "texter": {
-    "ber_in": [
-      "{antal} went into the tower at dusk: {vilka}. The journey lasted {rundor} rounds."
-    ],
     "ber_in_vem": [
       "{klass} {namn}"
     ],
     "ber_lista": [
       "{namn} and {sista}"
-    ],
-    "ber_tyst": [
-      "After that the tower was quiet. Nothing that happened was worth the telling, and still the hours went by."
     ],
     "ber_nar_runda": [
       "In round {runda}"
@@ -530,21 +524,6 @@
     "ber_flera_slag": [
       "The wanderers struck each other {antal} times."
     ],
-    "ber_slut_vinnare": [
-      "When the sun went down, it was {namn} who had carried out the most: {guld} gold."
-    ],
-    "ber_slut_ingen": [
-      "No one carried out any treasure. The tower kept it all."
-    ],
-    "ber_slut_ute": [
-      "{namn} came out too, with gold in the bag."
-    ],
-    "ber_slut_tom": [
-      "{namn} came out empty-handed."
-    ],
-    "ber_slut_kvar_guld": [
-      "{namn} was still in the tower when the sun went down, with {guld} gold."
-    ],
     "ber_vem_kvar_guld": [
       "Was still inside when the sun went down, with {guld} gold."
     ],
@@ -556,9 +535,6 @@
     ],
     "ber_guld_kvar_fallen": [
       "{nar}, {namn} came to the place where {dod} had fallen and picked up the gold, {guld} gold."
-    ],
-    "ber_slut_kvar": [
-      "{namn} was still in the tower when the sun went down."
     ],
     "ber_titel_kammaren": [
       "the greediest"
@@ -598,9 +574,6 @@
     ],
     "ber_vem_kvar": [
       "Was still inside when the sun went down."
-    ],
-    "ber_slut_doda": [
-      "{namn} never came out."
     ],
     "gb_in_vinnare": [
       "{namn} carried {guld} gold out of the tower, more than anyone else.",
@@ -755,9 +728,6 @@
     ],
     "gb_rad_foremal": [
       "The items in the bag became gold at the gate."
-    ],
-    "ber_tornet_vann": [
-      "The tower won"
     ],
     "ber_rubrik_slag": [
       "Wanderer against wanderer"

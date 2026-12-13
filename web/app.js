@@ -639,9 +639,15 @@ function renderChron() {
   $("chronLead").textContent = end ? "" : v.dod || "";
   $("chronStatus").textContent = end ? "" : t(state.sun === 1 ? "vandring_pagar_en" : "vandring_pagar", { runda: state.round, sol: state.sun, inne: v.inne, ute: v.ute });
   // Placeringen: en rad för var och en, som går att välja för att läsa
-  // hur hen fick sitt guld.
+  // vandrarens bok.
+  const books = end ? JSON.stringify(state.guldbok || []) : "";
+  if (books !== booksFor) {
+    booksFor = books;
+    chronRestOpen = false;
+    goldOpen = "";
+    goldRowsOpen = false;
+  }
   renderPeople(end);
-  renderStory(end ? state.berattelse || [] : []);
   rows("chronEpilog", end ? state.epilog : []);
   // Din vandring ligger bakom en knapp i slutet; under vandringen ser den
   // döda sin vandring direkt.
@@ -753,50 +759,42 @@ function journeyRound(r) {
   return d;
 }
 
-// renderStory lägger berättelsen om vandringen (berattelse.go): inträdet,
-// höjdpunkterna och slutet som stycken, med ett spelkort bredvid de
-// stycken som har ett. Korten vänds upp ett i taget, en gång, inte vid
-// varje nytt läge.
+// Din vandring bakom sin knapp i slutet, öppen eller stängd. Den stängs,
+// liksom böckerna, när en ny vandring har tagit slut (booksFor).
 let chronRestOpen = false;
-function renderStory(list) {
-  const box = $("chronStory");
-  const key = JSON.stringify(list);
-  if (box.dataset.key === key) return;
-  box.dataset.key = key;
-  box.innerHTML = "";
-  chronRestOpen = false;
-  goldOpen = "";
-  goldRowsOpen = false;
-  let n = 0;
-  list.forEach((p) => {
-    const d = document.createElement("div");
-    d.className = "stycke " + p.del;
-    if (p.kort) {
-      const c = document.createElement("div");
-      c.className = "okort stund";
-      c.style.setProperty("--vand-efter", n++ * 0.35 + "s");
-      d.appendChild(c);
-      const front = buildCard(c, p.kort);
-      if (p.runda) {
-        const r = document.createElement("div");
-        r.className = "ok-runda";
-        r.textContent = t("rundkort_rubrik", { runda: p.runda });
-        front.prepend(r);
-      }
+let booksFor = "";
+// storyPartEl är ett stycke i vandrarens bok (guldbok.go): texten, och
+// ett spelkort bredvid när stycket har ett. Korten vänds upp ett i taget
+// när boken öppnas, i den ordning n räknar.
+function storyPartEl(p, n) {
+  const d = document.createElement("div");
+  d.className = "stycke " + p.del;
+  if (p.kort) {
+    const c = document.createElement("div");
+    c.className = "okort";
+    c.style.setProperty("--vand-efter", n * 0.35 + "s");
+    d.appendChild(c);
+    const front = buildCard(c, p.kort);
+    if (p.runda) {
+      const r = document.createElement("div");
+      r.className = "ok-runda";
+      r.textContent = t("rundkort_rubrik", { runda: p.runda });
+      front.prepend(r);
     }
+  }
+  if (p.text) {
     const text = document.createElement("p");
     text.textContent = p.text;
     d.appendChild(text);
-    box.appendChild(d);
-  });
-  box.hidden = !list.length;
-  $("chronStoryHead").hidden = !list.length;
+  }
+  return d;
 }
 
 // renderPeople är placeringen i slutet: en rad för var och en med
 // platsen, namnet i sin färg, titeln, guldet och hens största stund.
-// Ett klick öppnar hens guldbok (guldbok.go) under raden: berättelsen om
-// hur hen fick sitt guld, och raderna runda för runda bakom en knapp.
+// Ett klick öppnar hens bok (guldbok.go) under raden: hens vandring med
+// höjdpunkterna och hur hen fick sitt guld, och raderna runda för runda
+// bakom en knapp.
 let goldOpen = ""; // vandraren vars guldbok är öppen
 let goldRowsOpen = false;
 function renderPeople(end) {
@@ -857,17 +855,15 @@ function renderPeople(end) {
     box.appendChild(d);
   }
 }
-// goldBookEl är en guldbok: berättelsen i stycken och, bakom knappen
+// goldBookEl är vandrarens bok: inträdet, höjdpunkterna med var sitt
+// spelkort, guldets väg och slutet, och, bakom knappen
 // Runda för runda, en rad för varje gång guldet ändrades, med plus eller
 // minus och vad vandraren bar efteråt.
 function goldBookEl(book) {
   const d = document.createElement("div");
   d.className = "guldbok";
-  book.berattelse.forEach((text) => {
-    const p = document.createElement("p");
-    p.textContent = text;
-    d.appendChild(p);
-  });
+  let n = 0;
+  book.berattelse.forEach((p) => d.appendChild(storyPartEl(p, p.kort ? n++ : n)));
   if (!book.rader.length) return d;
   const btn = document.createElement("button");
   btn.type = "button";

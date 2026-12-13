@@ -44,14 +44,14 @@ func TestGoldBook(t *testing.T) {
 	if last := ba.Rows[6]; last.Total != pa.Treasure || pa.Treasure != 72 {
 		t.Fatalf("sista raden: %+v, bär %d", last, pa.Treasure)
 	}
-	all := strings.Join(ba.Story, "\n")
+	all := bookText(ba)
 	for _, want := range []string{pa.Name, "72", "ett kallt rum", g.data.Text("tal_3"), "30", "63", pb.Name, "1 av 2"} {
 		if !strings.Contains(all, want) {
 			t.Fatalf("berättelsen saknar %q:\n%s", want, all)
 		}
 	}
 	for _, bk := range g.books {
-		for _, s := range append(bk.Story, func() (out []string) {
+		for _, s := range append(strings.Split(bookText(bk), "\n"), func() (out []string) {
 			for _, r := range bk.Rows {
 				out = append(out, r.Text)
 			}
@@ -66,8 +66,8 @@ func TestGoldBook(t *testing.T) {
 	if len(bb.Rows) != 2 || bb.Rows[1].Amount != -5 || bb.Rows[1].Total != 0 {
 		t.Fatalf("den slagnas rader: %+v", bb.Rows)
 	}
-	if !strings.Contains(strings.Join(bb.Story, " "), pa.Name) {
-		t.Fatalf("den slagnas berättelse: %q", bb.Story)
+	if !strings.Contains(bookText(bb), pa.Name) {
+		t.Fatalf("den slagnas berättelse: %q", bookText(bb))
 	}
 }
 
@@ -86,8 +86,8 @@ func TestGoldBookLostKeepsGold(t *testing.T) {
 			continue
 		}
 		want := g.data.Text("gb_kvar_slut", "guld", "40")
-		if !strings.Contains(strings.Join(bk.Story, "\n"), want) {
-			t.Fatalf("boken saknar %q:\n%s", want, strings.Join(bk.Story, "\n"))
+		if !strings.Contains(bookText(bk), want) {
+			t.Fatalf("boken saknar %q:\n%s", want, bookText(bk))
 		}
 		return
 	}

@@ -174,7 +174,7 @@
     "slut_forlorad": "förlorad",
     "slut_sakert_dod": "drogs in och dog, {n} guld säkert ute",
     "slut_sakert_kvar": "drogs in och blev kvar, {n} guld säkert ute",
-    "slut_valj": "Välj en vandrare för att läsa hur hen fick sitt guld.",
+    "slut_valj": "Välj en vandrare för att läsa om hens vandring och hur hen fick sitt guld.",
     "guldbok_rundor_visa": "Runda för runda",
     "guldbok_rundor_dolj": "Dölj rundorna",
     "slut_ai": "~ AI spelade en del av vägen",
@@ -186,7 +186,6 @@
 
     "_nu": "Panelen Nu. {tangent} är en tangent eller, på en pekskärm, en knapp.",
     "nu_dod": "Du är död",
-    "kronika_berattelse": "Berättelsen om vandringen",
     "kronika_rundor_visa": "Visa din vandring",
     "kronika_rundor_dolj": "Dölj din vandring",
     "vandring_rubrik": "Din vandring",

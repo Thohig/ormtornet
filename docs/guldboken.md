@@ -5,6 +5,12 @@ guld, som en längre berättelse, med raderna runda för runda bakom en
 knapp. Användaren bad om det 2026-11-24, tillsammans med att slutskärmen
 skulle bli enklare och att hjärtslagen inte skulle höras där.
 
+Sedan 2026-12-13 är guldboken vandrarens bok: höjdpunkterna som handlar om
+vandraren står med var sitt spelkort mellan det första och det andra
+stycket, och den gemensamma berättelsen om vandringen är borta
+([berattelsen-i-guldboken.md](berattelsen-i-guldboken.md)). Avsnittet
+nedan beskriver slutskärmen som den var före det.
+
 ## Slutskärmen
 
 Uppifrån och ner:

@@ -161,7 +161,7 @@
     "slut_forlorad": "lost",
     "slut_sakert_dod": "pulled back in and died, {n} gold safe outside",
     "slut_sakert_kvar": "pulled back in and left behind, {n} gold safe outside",
-    "slut_valj": "Choose a wanderer to read how they got their gold.",
+    "slut_valj": "Choose a wanderer to read about their journey and how they got their gold.",
     "guldbok_rundor_visa": "Round by round",
     "guldbok_rundor_dolj": "Hide the rounds",
     "slut_ai": "~ AI played part of the way",
@@ -171,7 +171,6 @@
     "panel_nu": "Now",
 
     "nu_dod": "You are dead",
-    "kronika_berattelse": "The tale of the journey",
     "kronika_rundor_visa": "Show your journey",
     "kronika_rundor_dolj": "Hide your journey",
     "vandring_rubrik": "Your journey",

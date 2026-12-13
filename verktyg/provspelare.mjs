@@ -495,12 +495,15 @@ function tag(msg) {
       kammaren: sag.kammaren, vaknade: sag.vaknade, utfall: jag ? jag.status : "?", guld: jag ? jag.treasure : 0,
     })}`);
     sag = nySag();
-    // Berättelsen om vandringen, stycke för stycke, att läsa efteråt.
-    for (const b of st.berattelse || []) w(`BERÄTTELSE ${b.text}`);
+    // Raden om var och en i placeringen, att läsa efteråt.
     for (const v of st.vandrarna || []) w(`BERÄTTELSE ${v.namn}${v.titel ? ", " + v.titel : ""}. ${v.text}`);
-    // Guldböckerna: hur var och en fick sitt guld, och raderna runda för runda.
+    // Vandrarnas böcker: inträdet, höjdpunkterna med sina kort, guldets väg
+    // och slutet, och raderna runda för runda.
     for (const b of st.guldbok || []) {
-      for (const text of b.berattelse) w(`GULDBOK ${b.namn}: ${text}`);
+      for (const p of b.berattelse) {
+        const kort = p.kort ? ` [${p.kort.rubrik}${p.runda ? ", runda " + p.runda : ""}]` : "";
+        w(`GULDBOK ${b.namn} ${p.del}${kort}: ${p.text}`);
+      }
       for (const r of b.rader) w(`GULDRAD ${b.namn} runda ${r.runda} ${r.guld > 0 ? "+" : ""}${r.guld} = ${r.summa}: ${r.text}`);
     }
     played++;

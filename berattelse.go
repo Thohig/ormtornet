@@ -1,13 +1,14 @@
 package main
 
-// Berättelsen: när vandringen är slut berättar tornet vad som hände, som
-// en gemensam historia i tre delar i stället för drag för drag. Inträdet
-// säger vilka som gick in, höjdpunkterna är krönikans viktigaste händelser
-// med var sitt spelkort, och slutet säger vem som kom ut. Epilogen står
-// under, som förut. Vilka händelser som räknas, hur mycket de väger och
-// hur många som tas med står under spelkort.berattelse i data/texter.json.
-// Varje händelse berättas med en egen text, ber_ och krönikans nyckel utan
-// kronika_, med {nar} först (docs/berattelsen.md).
+// Berättelsen: när vandringen är slut berättar tornet vad som hände med
+// var och en, i vandrarens bok (guldbok.go). Höjdpunkterna är de
+// viktigaste händelserna i krönikan som handlar om vandraren, med var sitt
+// spelkort. Vilka händelser som räknas, hur mycket de väger och hur många
+// som tas med står under spelkort.berattelse i data/texter.json. Varje
+// händelse berättas med en egen text, ber_ och krönikans nyckel utan
+// kronika_, med {nar} först (docs/berattelsen.md,
+// docs/berattelsen-i-guldboken.md). Här står också titlarna och den
+// största stunden på raden om var och en.
 
 import (
 	"math/rand/v2"
@@ -19,11 +20,11 @@ import (
 
 // StoryData styr berättelsens höjdpunkter.
 type StoryData struct {
-	Antal   int          `json:"antal"`    // så många höjdpunkter som mest
-	PerSlag int          `json:"per_slag"` // så många av samma slag
-	Vinnare int          `json:"vinnare"`  // det här mycket mer väger en händelse om den som vann
-	Slag    []StoryKind  `json:"slag"`
-	Titlar  []StoryTitle `json:"titlar"` // titlarna på raden om var och en, den viktigaste först
+	PerVandrare int          `json:"per_vandrare"` // så många höjdpunkter som mest i en vandrares bok
+	PerSlag     int          `json:"per_slag"`     // så många av samma slag
+	Vinnare     int          `json:"vinnare"`      // det här mycket mer väger en händelse om den som vann
+	Slag        []StoryKind  `json:"slag"`
+	Titlar      []StoryTitle `json:"titlar"` // titlarna på raden om var och en, den viktigaste först
 }
 
 // StoryTitle är en titel som den får som har mest av något (Matt), till
@@ -73,6 +74,9 @@ type StoryKind struct {
 	Bild    string   `json:"bild"`
 	Rubrik  string   `json:"rubrik"`
 	Flera   string   `json:"flera,omitempty"` // text med {antal}, när slaget hände flera gånger
+	// Guld är guldbokens slag som höjdpunkten redan berättar, i samma
+	// runda; de står inte en gång till i guldets väg (guldbok.go).
+	Guld []string `json:"guld,omitempty"`
 }
 
 // storyPerson är raden om en vandrare under berättelsen: titeln, om hen
@@ -85,8 +89,9 @@ type storyPerson struct {
 	Stund string `json:"stund,omitempty"` // bara den största stunden, för slutskärmens lista
 }
 
-// storyPart är ett stycke i berättelsen: inträdet (in), en höjdpunkt
-// (mitt) eller slutet (slut), med ett spelkort bredvid när det finns.
+// storyPart är ett stycke i vandrarens bok: inträdet (in), en höjdpunkt
+// (mitt), guldets väg (vag) eller slutet (slut), med ett spelkort bredvid
+// när det finns.
 type storyPart struct {
 	Del   string    `json:"del"`
 	Text  string    `json:"text"`
@@ -119,20 +124,11 @@ func (g *Game) andList(names []string) string {
 	return g.data.Text("ber_lista", "namn", strings.Join(names[:len(names)-1], ", "), "sista", names[len(names)-1])
 }
 
-// buildStory skriver berättelsen när vandringen är slut. Den skrivs en
-// gång, så att texterna inte byter variant varje gång tillståndet skickas.
+// buildStory skriver böckerna och raden om var och en när vandringen är
+// slut. Den skrivs en gång, så att texterna inte byter variant varje gång
+// tillståndet skickas.
 func (g *Game) buildStory() {
-	g.story = nil
 	g.noteHoard()
-	if in := g.storyIntro(); in != "" {
-		g.story = append(g.story, storyPart{Del: "in", Text: in})
-	}
-	high := g.storyHighlights()
-	if len(high) == 0 {
-		g.story = append(g.story, storyPart{Del: "mitt", Text: g.data.Text("ber_tyst")})
-	}
-	g.story = append(g.story, high...)
-	g.story = append(g.story, g.storyEnd())
 	g.storyPeople = g.storyPersons()
 	g.books = g.goldBooks()
 }
@@ -230,32 +226,27 @@ func (g *Game) storyPersons() []storyPerson {
 	return out
 }
 
-// storyIntro: vilka som gick in, med sina klasser, och hur länge
-// vandringen varade.
-func (g *Game) storyIntro() string {
-	var who []string
-	for _, p := range g.players {
-		if p == nil || p.Status == statusNew {
-			continue
-		}
-		if cl := g.classOf(p); cl != nil {
-			who = append(who, g.data.Text("ber_in_vem", "klass", cl.Kort, "namn", p.Name))
-		} else {
-			who = append(who, p.Name)
+// involves säger om krönikans händelse handlar om p: hen gjorde det, eller
+// står bland textens variabler, som offret eller den som dödade.
+func involves(e chronEvent, p *Player) bool {
+	if e.who == p.Name {
+		return true
+	}
+	for i := 1; i < len(e.vars); i += 2 {
+		if e.vars[i] == p.Name {
+			return true
 		}
 	}
-	if len(who) == 0 {
-		return ""
-	}
-	return upperFirst(g.data.Text("ber_in", "antal", g.tal(len(who)), "vilka", g.andList(who), "rundor", strconv.Itoa(g.round)))
+	return false
 }
 
-// storyHighlights väljer krönikans viktigaste händelser: varje händelse
-// väger sitt slags vikt, mer om den är den första av sitt slag eller
-// handlar om den som vann. De tyngsta tas med, högst PerSlag av varje och
-// Antal i allt, och berättas i den ordning de hände, med när de hände
-// räknat från den förra.
-func (g *Game) storyHighlights() []storyPart {
+// storyHighlights väljer de viktigaste händelserna i krönikan som handlar
+// om p: varje händelse väger sitt slags vikt, mer om den är den första av
+// sitt slag i tornet eller handlar om den som vann. De tyngsta tas med,
+// högst PerSlag av varje och PerVandrare i allt, och berättas i den
+// ordning de hände, med när de hände räknat från den förra. told får
+// guldbokens slag och rundor som höjdpunkterna redan har berättat.
+func (g *Game) storyHighlights(p *Player, told map[goldTold]bool) []storyPart {
 	sd := g.data.Spelkort.Berattelse
 	winners := map[string]bool{}
 	for _, r := range g.results() {
@@ -281,20 +272,22 @@ func (g *Game) storyHighlights() []storyPart {
 			w += sd.Vinnare
 		}
 		count[k]++
-		all = append(all, pick{k, i, w})
+		if involves(e, p) {
+			all = append(all, pick{k, i, w})
+		}
 	}
 	sort.SliceStable(all, func(a, b int) bool { return all[a].weight > all[b].weight })
 	var chosen []pick
 	per := map[int]int{}
-	for _, p := range all {
-		if len(chosen) >= sd.Antal {
+	for _, c := range all {
+		if len(chosen) >= sd.PerVandrare {
 			break
 		}
-		if sd.PerSlag > 0 && per[p.kind] >= sd.PerSlag {
+		if sd.PerSlag > 0 && per[c.kind] >= sd.PerSlag {
 			continue
 		}
-		per[p.kind]++
-		chosen = append(chosen, p)
+		per[c.kind]++
+		chosen = append(chosen, c)
 	}
 	sort.SliceStable(chosen, func(a, b int) bool { return chosen[a].order < chosen[b].order })
 
@@ -303,17 +296,17 @@ func (g *Game) storyHighlights() []storyPart {
 	// efter den sista av slaget som berättas, inte före de andra
 	// (provspelet 2026-11-25, tredje).
 	lastOf := map[int]int{}
-	for i, p := range chosen {
-		lastOf[p.kind] = i
+	for i, c := range chosen {
+		lastOf[c.kind] = i
 	}
 	said := map[string]bool{}
-	told := map[string]bool{} // de vars död redan är berättad
+	dead := map[string]bool{} // de vars död redan är berättad
 	last := 0
-	for ci, p := range chosen {
-		e := g.chron[p.order]
-		k := sd.Slag[p.kind]
+	for ci, c := range chosen {
+		e := g.chron[c.order]
+		k := sd.Slag[c.kind]
 		if k.ID == "dod" {
-			told[e.who] = true
+			dead[e.who] = true
 		}
 		// Samma slags händelse berättas inte med samma ord två gånger: av
 		// textens varianter tas, i slumpad ordning, den första som inte
@@ -324,9 +317,9 @@ func (g *Game) storyHighlights() []storyPart {
 		list := g.data.Texter[storyKey(e.key)]
 		// Den dödes guld innan döden är berättad säger att hen föll
 		// (provspelet 2026-11-26).
-		if dod := varOf(e.vars, "dod"); e.key == "kronika_guld_kvar" && dod != "" && !told[dod] {
+		if dod := varOf(e.vars, "dod"); e.key == "kronika_guld_kvar" && dod != "" && !dead[dod] {
 			list = g.data.Texter["ber_guld_kvar_fallen"]
-			told[dod] = true
+			dead[dod] = true
 		}
 		for _, i := range rand.Perm(len(list)) {
 			text = upperFirst(fill(list[i], vars...))
@@ -342,11 +335,17 @@ func (g *Game) storyHighlights() []storyPart {
 			}
 		}
 		said[shape] = true
+		guld := k.Guld
 		if burit := varOf(e.vars, "burit"); burit != "" {
 			text += " " + g.data.Text("ber_dod_guld", "guld", burit)
+		} else if k.ID == "dod" {
+			guld = nil // döden säger inget om guldet utan burit
 		}
-		if k.Flera != "" && count[p.kind] > 1 && lastOf[p.kind] == ci {
-			text += " " + g.data.Text(k.Flera, "antal", g.tal(count[p.kind]))
+		for _, kind := range guld {
+			told[goldTold{e.round, kind}] = true
+		}
+		if k.Flera != "" && count[c.kind] > 1 && lastOf[c.kind] == ci {
+			text += " " + g.data.Text(k.Flera, "antal", g.tal(count[c.kind]))
 		}
 		bild := k.Bild
 		if e.bild != "" {
@@ -385,57 +384,6 @@ func varOf(vars []string, key string) string {
 		}
 	}
 	return ""
-}
-
-// storyEnd: vem som bar ut mest, vilka andra som kom ut, vilka som aldrig
-// kom ut och vilka som var kvar när solen gick ner. Vinnaren, eller tornet
-// om ingen vann, får kortet.
-func (g *Game) storyEnd() storyPart {
-	res := g.results()
-	var win, out, empty, dead, lost []string
-	var lostGold []resultView
-	gold := 0
-	for _, r := range res {
-		switch {
-		case r.Winner:
-			win = append(win, r.Name)
-			gold = r.Treasure
-		case r.Status == statusOut && r.Treasure > 0:
-			out = append(out, r.Name)
-		case r.Status == statusOut:
-			empty = append(empty, r.Name)
-		case r.Status == statusDead:
-			dead = append(dead, r.Name)
-		case r.Treasure > 0:
-			lostGold = append(lostGold, r)
-		default:
-			lost = append(lost, r.Name)
-		}
-	}
-	var parts []string
-	var c gameCard
-	if len(win) > 0 {
-		parts = append(parts, g.data.Text("ber_slut_vinnare", "namn", g.andList(win), "guld", strconv.Itoa(gold)))
-		c = gameCard{Slag: "vinnare", Bild: "ut", Rubrik: upperFirst(g.data.Text("stund_vinnare"))}
-	} else {
-		parts = append(parts, g.data.Text("ber_slut_ingen"))
-		c = gameCard{Slag: "tornet", Bild: "sol", Rubrik: upperFirst(g.data.Text("ber_tornet_vann"))}
-	}
-	add := func(names []string, key string) {
-		if len(names) > 0 {
-			parts = append(parts, g.data.Text(key, "namn", g.andList(names)))
-		}
-	}
-	add(out, "ber_slut_ute")
-	add(empty, "ber_slut_tom")
-	// Den som blev kvar med guld får sin egen mening med guldet
-	// (provspelet 2026-11-26: 193 guld nämndes inte).
-	for _, r := range lostGold {
-		parts = append(parts, g.data.Text("ber_slut_kvar_guld", "namn", r.Name, "guld", strconv.Itoa(r.Treasure)))
-	}
-	add(lost, "ber_slut_kvar")
-	add(dead, "ber_slut_doda")
-	return storyPart{Del: "slut", Text: strings.Join(parts, " "), Kort: &c}
 }
 
 // noteHoard skriver in i krönikan vem som tog mest ur ormens hög, när en

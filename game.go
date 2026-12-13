@@ -475,8 +475,7 @@ type Game struct {
 
 	chron       []chronEvent  // krönikan över vandringen
 	epilog      []chronLine   // epilogen som alla fick, för krönikan på egen skärm
-	story       []storyPart   // berättelsen om vandringen, skriven när den är slut (berattelse.go)
-	storyPeople []storyPerson // raden om var och en under berättelsen
+	storyPeople []storyPerson // raden om var och en i placeringen
 
 	keepOutcomes bool       // tornet körs i molnet och berättar om vandringarna (utfall.go)
 	outcomes     []outcome  // vandringar som tornväktaren inte har hämtat än
@@ -904,14 +903,13 @@ type stateMsg struct {
 	Players     []playerView  `json:"players"`
 	Rooms       []roomView    `json:"rooms"`
 	Results     []resultView  `json:"results,omitempty"`
-	Fro         uint64        `json:"fro,omitempty"`        // i slutet: vandringens frö, utom i Dagens torn (frovalet.go)
-	Journey     *journeyView  `json:"vandring,omitempty"`   // den egna vandringen, för den som har dött och för alla i slutet
-	Epilogue    []chronLine   `json:"epilog,omitempty"`     // epilogen, när vandringen är slut
-	Story       []storyPart   `json:"berattelse,omitempty"` // berättelsen om vandringen, när den är slut
-	StoryPeople []storyPerson `json:"vandrarna,omitempty"`  // raden om var och en under berättelsen
-	GoldBooks   []goldBook    `json:"guldbok,omitempty"`    // hur var och en fick sitt guld, när vandringen är slut
-	Replay      *replayView   `json:"repris,omitempty"`     // allas vägar runda för runda, när vandringen är slut (replay.go)
-	ReplayID    string        `json:"repris_id,omitempty"`  // id för att dela reprisen, i molnet (vaktare_repris.go)
+	Fro         uint64        `json:"fro,omitempty"`       // i slutet: vandringens frö, utom i Dagens torn (frovalet.go)
+	Journey     *journeyView  `json:"vandring,omitempty"`  // den egna vandringen, för den som har dött och för alla i slutet
+	Epilogue    []chronLine   `json:"epilog,omitempty"`    // epilogen, när vandringen är slut
+	StoryPeople []storyPerson `json:"vandrarna,omitempty"` // raden om var och en i placeringen
+	GoldBooks   []goldBook    `json:"guldbok,omitempty"`   // vandrarnas böcker, när vandringen är slut (guldbok.go)
+	Replay      *replayView   `json:"repris,omitempty"`    // allas vägar runda för runda, när vandringen är slut (replay.go)
+	ReplayID    string        `json:"repris_id,omitempty"` // id för att dela reprisen, i molnet (vaktare_repris.go)
 }
 
 // logMsg är ett fel till sidan, som att tornet är fullt. Loggen togs bort
@@ -1155,7 +1153,6 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	}
 	if g.phase == phaseEnd {
 		st.Epilogue = append(slices.Clone(g.epilog), me.epilog...)
-		st.Story = g.story
 		st.StoryPeople = g.storyPeople
 		st.GoldBooks = g.books
 		st.Replay = g.replayDone

@@ -142,11 +142,12 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   ihopslagna och märket "tornet styrde". I slutet ser alla
   **placeringen**, en rad för var och en med **titeln** (den girigaste,
   jägaren …) och den största stunden, där ett klick öppnar vandrarens
-  **guldbok**: hur hen fick sitt guld som berättelse, och raderna **runda
-  för runda** bakom en knapp (`guldbok.go`, docs/guldboken.md). Sedan
-  **berättelsen** (inträdet, höjdpunkterna med var sitt spelkort och
-  slutet, `berattelse.go`, docs/berattelsen.md), epilogen och bakom
-  knappen Visa din vandring sin vandring. Knappen Visa allas vandring
+  **guldbok**, hens bok: vem hen var och hur det gick, **höjdpunkterna**
+  som handlar om hen med var sitt spelkort (`berattelse.go`,
+  docs/berattelsen.md), hur hen fick sitt guld och slutet, och raderna
+  **runda för runda** bakom en knapp (`guldbok.go`, docs/guldboken.md,
+  docs/berattelsen-i-guldboken.md). Det finns ingen gemensam berättelse.
+  Sedan epilogen och bakom knappen Visa din vandring sin vandring. Knappen Visa allas vandring
   visar **reprisen**: allas vägar runda för runda på tornet som det blev
   (`replay.go`, `web/repris.js`, docs/repris.md), och i molnet **Dela
   reprisen**, en länk till `repris.html` på Pages som tornväktaren

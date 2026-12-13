@@ -1,11 +1,14 @@
 package main
 
-// Guldboken: hur var och en fick sitt guld. Varje gång en vandrares guld
-// ändras skrivs det ner (goldNote), med rundan, hur mycket och vad som
-// hände. När vandringen är slut blir det en berättelse för varje vandrare,
-// som går att läsa genom att välja vandraren på slutskärmen, och raderna
-// runda för runda bakom en knapp (docs/guldboken.md). Texterna heter gb_
-// i data/texter.json.
+// Guldboken: vandrarens bok, hur det gick för var och en och hur hen fick
+// sitt guld. Varje gång en vandrares guld ändras skrivs det ner
+// (goldNote), med rundan, hur mycket och vad som hände. När vandringen är
+// slut blir det en berättelse för varje vandrare, som går att läsa genom
+// att välja vandraren på slutskärmen: inträdet, höjdpunkterna med var sitt
+// spelkort (berattelse.go), guldets väg och slutet, och raderna runda för
+// runda bakom en knapp (docs/guldboken.md,
+// docs/berattelsen-i-guldboken.md). Texterna heter gb_ i
+// data/texter.json.
 
 import (
 	"strconv"
@@ -39,12 +42,19 @@ type goldRow struct {
 	Total  int    `json:"summa"`
 }
 
-// goldBook är en vandrares guldbok på slutskärmen: berättelsen i stycken
-// och raderna under.
+// goldBook är en vandrares bok på slutskärmen: berättelsen i stycken och
+// raderna under.
 type goldBook struct {
-	Name  string    `json:"namn"`
-	Story []string  `json:"berattelse"`
-	Rows  []goldRow `json:"rader"`
+	Name  string      `json:"namn"`
+	Story []storyPart `json:"berattelse"`
+	Rows  []goldRow   `json:"rader"`
+}
+
+// goldTold är en ändring av guldet som en höjdpunkt redan berättar: rundan
+// och guldbokens slag.
+type goldTold struct {
+	round int
+	kind  string
 }
 
 // goldVars är radens variabler med guldet som ett positivt tal.
@@ -82,9 +92,10 @@ func goldAtGate(kind string) bool {
 	return kind == "foremal" || kind == "ute_igen"
 }
 
-// goldStory är berättelsen om hur p fick sitt guld: vem hen var och hur
-// det gick, vägen dit i den ordning det hände, och slutet.
-func (g *Game) goldStory(p *Player, r resultView) []string {
+// goldStory är berättelsen om p: vem hen var och hur det gick,
+// höjdpunkterna med var sitt spelkort, guldets väg i den ordning det
+// hände, och slutet.
+func (g *Game) goldStory(p *Player, r resultView) []storyPart {
 	t := g.data.Text
 	name := p.Name
 	if cl := g.classOf(p); cl != nil {
@@ -104,19 +115,27 @@ func (g *Game) goldStory(p *Player, r resultView) []string {
 	default:
 		open = t("gb_in_kvar", "namn", name)
 	}
-	story := []string{upperFirst(open)}
+	story := []storyPart{{Del: "in", Text: upperFirst(open)}}
+	told := map[goldTold]bool{}
+	story = append(story, g.storyHighlights(p, told)...)
 
 	// Vägen: ändringarna i tur och ordning, med när de hände räknat från
-	// den förra. Flera av samma slag i rad blir en mening.
+	// den förra. Flera av samma slag i rad blir en mening. Det som en
+	// höjdpunkt redan har berättat står inte en gång till.
 	var road []goldEntry
+	had := false
 	for _, e := range p.goldLog {
-		if !goldAtGate(e.kind) {
+		if goldAtGate(e.kind) {
+			continue
+		}
+		had = true
+		if !told[goldTold{e.round, e.kind}] {
 			road = append(road, e)
 		}
 	}
-	if len(road) == 0 {
-		story = append(story, t("gb_aldrig"))
-	} else {
+	if !had {
+		story = append(story, storyPart{Del: "vag", Text: t("gb_aldrig")})
+	} else if len(road) > 0 {
 		biggest := -1
 		gains := 0
 		for i, e := range road {
@@ -164,7 +183,7 @@ func (g *Game) goldStory(p *Player, r resultView) []string {
 			sentences = append(sentences, s)
 			i = j
 		}
-		story = append(story, strings.Join(sentences, " "))
+		story = append(story, storyPart{Del: "vag", Text: strings.Join(sentences, " ")})
 	}
 
 	// Slutet: det porten lade till, vart guldet tog vägen för den som dog
@@ -202,8 +221,13 @@ func (g *Game) goldStory(p *Player, r resultView) []string {
 	if r.Place > 0 && p.Status == statusOut && p.Treasure > 0 {
 		end = append(end, t("gb_plats", "plats", strconv.Itoa(r.Place), "antal", strconv.Itoa(len(g.results()))))
 	}
-	if len(end) > 0 {
-		story = append(story, strings.Join(end, " "))
+	// Vinnaren får kortet Vinnaren bredvid slutet.
+	var c *gameCard
+	if r.Winner {
+		c = &gameCard{Slag: "vinnare", Bild: "ut", Rubrik: upperFirst(t("stund_vinnare"))}
+	}
+	if len(end) > 0 || c != nil {
+		story = append(story, storyPart{Del: "slut", Text: strings.Join(end, " "), Kort: c})
 	}
 	return story
 }

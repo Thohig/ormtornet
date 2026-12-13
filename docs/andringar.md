@@ -6,6 +6,19 @@ spelar.
 
 ## 2026-12-13
 
+### Berättelsen i vandrarens bok
+
+- Den gemensamma berättelsen om vandringen är borta från slutskärmen.
+  Ett klick på en vandrare i placeringen öppnar hens bok: vem hen var och
+  hur det gick, högst fyra höjdpunkter som handlar om hen med var sitt
+  spelkort, hur hen fick sitt guld och slutet, där vinnaren har kortet
+  Vinnaren (`goldStory` i `guldbok.go`, `storyHighlights` i
+  `berattelse.go`, `storyPartEl` i `web/app.js`). Guld som en höjdpunkt
+  redan har berättat står inte en gång till (`guld` under
+  `spelkort.berattelse`). Raden över placeringen säger att man väljer en
+  vandrare för att läsa om hens vandring
+  (docs/berattelsen-i-guldboken.md, steg 1).
+
 ### Loggen är borta också ur texterna
 
 - Styrningen bakom ? säger "L Din vandring" i stället för "L hela loggen",

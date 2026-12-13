@@ -97,7 +97,7 @@ func TestPulledAndDiedShowsSafeGold(t *testing.T) {
 	if !bo.Saved || bo.Place != 1 {
 		t.Fatalf("Bo: säkert %v, plats %d", bo.Saved, bo.Place)
 	}
-	story := strings.Join(g.goldStory(pb, bo), " ")
+	story := bookText(goldBook{Story: g.goldStory(pb, bo)})
 	if !strings.Contains(story, g.data.Text("gb_sakert_ute", "guld", "30")) {
 		t.Fatalf("guldboken: %s", story)
 	}

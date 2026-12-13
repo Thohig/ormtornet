@@ -16,8 +16,8 @@ senare ändringar står i [andringar.md](andringar.md).
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
 - [berattelsen-i-guldboken.md](berattelsen-i-guldboken.md): förslaget
-  att berättelsen om vandringen står i varje vandrares guldbok. Inget är
-  byggt.
+  att berättelsen om vandringen står i varje vandrares guldbok. Steg 1 är
+  byggt; steg 2 och 3 återstår.
 
 ## Tornen i molnet
 

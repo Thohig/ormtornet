@@ -1,6 +1,6 @@
 # Berättelsen i guldboken
 
-Förslag 2026-12-13. Inget är byggt.
+Förslag 2026-12-13. Steg 1 är byggt (2026-12-13).
 
 Användaren vill att berättelsen om vandringen ska ligga i varje
 vandrares guldbok, så att man måste klicka på en vandrares namn i
@@ -28,9 +28,10 @@ att ormen vaknar, att en port sluter sig och att solen går ner.
 
 En bok för var och en, i placeringens ordning, med fyra stycken:
 
-1. **Inträdet**: vem hen var, porten hen gick in genom och hur det gick.
-   Det är dagens `gb_in_*` och klassens kort, med porten från
-   inträdeskortet (`entryCard` i `here.go`).
+1. **Inträdet**: vem hen var och hur det gick. Det är dagens `gb_in_*`
+   och klassens kort. Porten hen gick in genom kom inte med i steg 1;
+   inträdeskortets text är skriven till den som går in (`atTheGate` i
+   `here.go`), och boken behöver en egen.
 2. **Höjdpunkterna**: de tyngsta händelserna i krönikan som handlar om
    vandraren, som `vem`, som offer eller som namn i texten. Var och en har
    sitt spelkort, med samma vikter som i dag. Det blir högst fyra
@@ -89,7 +90,7 @@ vinnarens bok, som höjdpunkten i slutet.
 
 ## Stegen
 
-1. **Boken med höjdpunkterna**: `goldBooks` får höjdpunkterna med kort
+1. **Boken med höjdpunkterna** (byggt 2026-12-13): `goldBooks` får höjdpunkterna med kort
    för var och en, guldets väg hoppar över det som redan är berättat, och
    spelarsidan ritar korten i boken. Den gemensamma berättelsen tas bort
    från slutskärmen. Texterna på båda språken, robotarna skriver
@@ -97,3 +98,36 @@ vinnarens bok, som höjdpunkten i slutet.
 2. **Tornets händelser** i böckerna hos dem som var inne.
 3. **Docs**: berattelsen.md och guldboken.md skrivs om, README under
    "Vad en spelare ser", och CLAUDE.md under krönikan.
+
+## Så blev steg 1
+
+- `goldStory` i `guldbok.go` ger bokens stycken som `storyPart` med
+  `del`: `in`, `mitt` för höjdpunkterna, `vag` för guldets väg och
+  `slut`. `storyHighlights` i `berattelse.go` tar bara händelser där
+  vandraren är `namn` eller står bland textens variabler (`involves`).
+  Vikten för den första av sitt slag räknas i hela tornet, och texterna
+  med `flera` ("Den natten vaknade ormen tre gånger") räknar också hela
+  tornet.
+- `guld` under varje slag i `spelkort.berattelse` säger vilka av
+  guldbokens slag höjdpunkten redan berättar i samma runda: slaget med
+  byte (`slag`, `slagen`), den dödes guld (`dod_guld`), löst guld
+  (`lost`, `lost_orm`) och döden när den döda bar guld (`tappade`). Har
+  allt guld redan berättats står inget stycke om guldets väg, och inte
+  heller "Hen hittade aldrig något guld".
+- `berattelse` i tillståndet, `storyIntro`, `storyEnd`, rubriken
+  Berättelsen om vandringen och texterna `ber_in`, `ber_slut_*`,
+  `ber_tyst` och `ber_tornet_vann` är borttagna. `antal` heter
+  `per_vandrare` och är 4.
+- Robotarna skriver bokens stycken som `GULDBOK namn del [kortets rubrik,
+  runda]: text`, och webbläsarprovet kräver ett kort vid varje
+  höjdpunkt i boken det öppnar.
+
+## Att prova
+
+- Ormens hög berättas både som höjdpunkt ("hade tagit 108 guld ur
+  ormens hög") och i guldets väg ("tog tre nävar … 108 guld i allt").
+  Ska högen hoppa över nävarna i guldets väg?
+- Läses guldets väg bra efter höjdpunkterna, när den börjar om från en
+  tidigare runda?
+- Slutet hos vinnaren kan bli bara "Det räckte till plats 1 av 4."
+  bredvid kortet Vinnaren. Räcker det?
