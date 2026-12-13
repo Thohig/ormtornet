@@ -1,8 +1,8 @@
 # Ändringar
 
 Det som har ändrats i spelet, nyast först. README beskriver hur allt
-fungerar. Här står vad som är nytt och vad det betyder för den som spelar
-eller leder tornet.
+fungerar. Här står vad som är nytt och vad det betyder för den som
+spelar.
 
 ## 2026-12-13
 

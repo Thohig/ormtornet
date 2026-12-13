@@ -139,3 +139,6 @@ samma frön på Normal:
 
 Drycken tar flest till kammaren men gör att fler dör, eftersom AI:n då
 går längre in. De två första gör det lättare utan att fler dör.
+
+Drycken byggdes samma dag: alla börjar med en dryck och Örtkvinnan med
+två (smasakerna.md, steg 1). De två andra är fortfarande bara mätta.

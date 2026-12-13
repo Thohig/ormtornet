@@ -1,7 +1,8 @@
 # En dryck till och småsakerna
 
-Förslag 2026-12-13. Steg 1–8 byggs samma dag; se Stegen som byggdes
-sist.
+Förslag 2026-12-13. Steg 1–8 byggdes och lades ut samma dag; se Stegen
+som byggdes sist. Steg 9, grenarna på GitHub och licensen, väntar på
+ägarens beslut.
 
 Det som återstod efter de lättare händelserna (lattare-handelser.md),
 provspelarna (manskliga-provspelare.md) och provspelet 2026-12-13, och
@@ -142,7 +143,7 @@ Det mäts i simuleringen.
 |---|---|
 | En dryck till för alla, och två för Örtkvinnan? | Ja |
 | Solgränsen 6 rundor? | Ja |
-| Spelkortet på telefonen nedanför rummet, eller borta vid ett tryck? | Provas, det som syns bäst |
+| Spelkortet på telefonen nedanför rummet, eller borta vid ett tryck? | Provas, det som syns bäst. Blev: mindre, nere till höger |
 | AI:n och blicken (steg 6)? | Ja, mät först |
 | Ta bort de fem grenarna på GitHub? | Ditt klartecken |
 | Vilken licens? | Ditt val |

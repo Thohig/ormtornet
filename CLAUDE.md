@@ -427,11 +427,17 @@ Skriv dit när ett steg är klart.
   Allt är byggt (2026-12-13).
 - [docs/lattare-handelser.md](docs/lattare-handelser.md): sex händelser
   som påverkade minst bytta mot sex som gör vägen till kammaren lite
-  lättare (`lattare.go`), och mätningen. Allt är byggt (2026-12-13); de
-  andra mekanikerna (fällorna, varelserna vid porten, en dryck till) är
-  bara mätta, så fråga innan.
+  lättare (`lattare.go`), och mätningen. Allt är byggt (2026-12-13). En
+  dryck till byggdes samma dag (smasakerna.md); fällorna och varelserna
+  vid porten är bara mätta, så fråga innan.
 - [docs/manskliga-provspelare.md](docs/manskliga-provspelare.md):
   provspelarna med lynnen, en människas takt, felsteg, frånvaro,
   språkbyte och raden SÅG, och `verktyg/provsammanfattning.mjs`. Allt är
   byggt (2026-12-13); provspelet står i
   [docs/provspel-2026-12-13.md](docs/provspel-2026-12-13.md).
+- [docs/smasakerna.md](docs/smasakerna.md): en dryck till för alla (två
+  för Örtkvinnan), solgränsen i rundor för Tornet drar tillbaka, kistan,
+  raset och mörkret på kartan, kompassen och timglaset, den som drogs in
+  och dog, AI:n och blicken, loggen och spelkortet på telefonen, och
+  städningen. Steg 1–8 är byggda (2026-12-13); steg 9, grenarna på
+  GitHub och licensen, väntar på ägarens beslut.

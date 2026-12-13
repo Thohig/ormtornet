@@ -157,7 +157,11 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      `data/fallor.json`. Rummen har inga namn för spelarna; där en text
      behöver nämna ett rum står dess korta beskrivning (`kort` i
      `data/texter.json`, till exempel "en smal gång under låga valv").
-     Uppe till vänster på kartan står bara Mörker eller Källarvalven.
+     Uppe till vänster på kartan står bara Mörker eller Källarvalven. I
+     mörkret ritas inga murar runt rummet, så att kanterna ser okända ut i
+     stället för stängda. Kistan med två lås står på kartan och
+     minikartan, och ett rasat rum har en hög sten, när man har sett det
+     eller gått in i väggen av det.
      Uppe till höger står statusen
      som tecken: klassen som ett litet klasskort (ett klick visar det
      stort), liv, skatt, drycker,
@@ -204,7 +208,9 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      viktigaste händelse, dess text och under den rundans rader, det
      farliga först: liv och guld du vann eller förlorade, föremål du
      hittade, gift, mörker, vem du slogs mot och om ormen vaknade. Resten
-     av rundans kort står som små kort längst ner. Vart du gick står i
+     av rundans kort står som små kort längst ner. På telefonen står
+     kortet mindre, nere till höger ovanför knapparna för zoomen, så att
+     rummet i mitten syns. Vart du gick står i
      loggen, och solen i översta raden, så kortet säger det bara när ett
      steg inte gick eller i mörkret. Har inget ändrat dig kommer inget
      kort. Kortet glider undan när du väljer nästa drag, efter åtta
@@ -516,6 +522,10 @@ förklaringar står de som "(dator)".
   bara med minst halva livet kvar och gott om tid. Hur gärna står som
   `guldlust` i `data/ai.json`. De ger upp efter tio rundor. På väg ut
   tar de en omväg på högst två steg till ett rum de vet var det ligger.
+- Bär de ormens blick går de mot den vandrare de senast såg för att bli av
+  med den, och de stridslystna jagar och anfaller den som har ett pris på
+  sig (`ai_blick.go`). De vet bara var de andra är när de har sett dem,
+  och minns det i sex rundor.
 - Det finns tre personligheter som turas om: en djärv, en försiktig och
   en plundrare.
 - Ledtrådarna om vad tornet är går bara till människor.
@@ -596,13 +606,16 @@ några märker bara den det händer. Händelserna och deras texter står i
 Sju händelser låter vandrarna påverka varandra (`vandrarhandelser.go`).
 Porten kan låta den som bär minst guld dra tillbaka den som gick ut med
 mest (T, eller knappen Dra tillbaka), med hälften av guldet kvar säkert
-ute. Den som dras in hamnar tre rum in längs vägen hen gick ut, och en
+ute, men bara när solen räcker minst sex rundor till (`sol_minst_rundor`
+i `data/handelser.json`). Den som dras in hamnar tre rum in längs vägen hen gick ut, och en
 fjärdedel av guldet som följer med in går till den som drar. Den som drar
 får också ormens blick, som väcker ormen lättare och går vidare till den
 man möter. Tornet kan sätta ett pris på den som bär mest,
 en skata kan flytta ett föremål från en vandrare till en annan, en vägg
 kan rasa mellan två grannar, en kista med två lås går bara upp när två
 står i rummet, och golvet kan vrida sig så att två vandrare byter plats.
+Den som drogs in och sedan dog står i placeringen med guldet som redan
+var säkert ute ("drogs in och dog, 30 guld säkert ute").
 
 ### Skattkammaren och ormen
 
@@ -1304,7 +1317,9 @@ språk mitt i vandringen (`SPRÅK`). I slutet går den ibland Till salen och
 kliver in i ett nytt torn (`TILL SALEN`). Med `ORMTORNET_SEN=<sekunder>`
 väntar roboten och går sedan in i ett öppet torn i salen där det redan
 finns människor, eller kliver in om det inte kommer något inom en minut
-(`SEN`). En robot som inte har fler i lobbyn blir redo efter 20 sekunder.
+(`SEN`). Hinner vandringen börja innan den kommer in, säger tornet att
+vandringen redan har börjat, och roboten går tillbaka till salen och letar
+igen. En robot som inte har fler i lobbyn blir redo efter 20 sekunder.
 
 Efter varje vandring skriver roboten en rad `SÅG` med spelkorten den
 fick, tillstånden, föremålen, om den nådde kammaren och hur det slutade.
