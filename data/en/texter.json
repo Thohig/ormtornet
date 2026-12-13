@@ -512,6 +512,9 @@
     "ber_foremal": [
       "{nar}, {namn} found {foremal}."
     ],
+    "ber_handelse_varm": ["{nar}, the floor grew warm in the direction of the chamber."],
+    "ber_handelse_gang": ["{nar}, a wall slid aside, and a new passage opened."],
+    "ber_handelse_undan": ["{nar}, a creature drew back in the middle of a fight."],
     "ber_guld_lost": [
       "{nar}, {namn} picked up {guld} gold lying loose on the floor."
     ],
@@ -1180,6 +1183,9 @@
     "kronika_tillbaka": [
       "{namn} pulled {offer} back into the tower."
     ],
+    "kronika_handelse_varm": ["The floor grew warm in the direction of the chamber."],
+    "kronika_handelse_gang": ["A wall slid aside, and a new passage opened."],
+    "kronika_handelse_undan": ["A creature drew back in the middle of a fight."],
     "kronika_blick_vidare": [
       "The serpent's gaze passed from {namn} to {offer}."
     ],

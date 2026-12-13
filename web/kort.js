@@ -520,6 +520,35 @@ ${[34, 42, 50, 58, 66].map((x) => `<path d="M${x} 60v26" stroke="${JARN}" stroke
 <path d="M44 62h12M50 58v8" stroke="#f0c860" stroke-width="1.6" stroke-linecap="round"/>
 ${[[22, 30], [50, 22], [78, 30]].map(([x, y]) => `<path d="M${x} ${y}l${f((50 - x) * 0.3)} ${f((56 - y) * 0.4)}" stroke="#f0c860" stroke-width="1" opacity="0.45" stroke-linecap="round"/>`).join("")}`;
 
+  // Den varma vägen: ett golv av stenplattor där värmen darrar uppåt åt
+  // ett håll, med en glöd i fjärran.
+  BILDER.varm_vag = () => `<rect x="4" y="4" width="92" height="92" rx="6" fill="#2a1a10" opacity="0.5"/>
+<circle cx="78" cy="26" r="16" fill="#e8822a" opacity="0.25"/><circle cx="78" cy="26" r="7" fill="#f0a040" opacity="0.55"/>
+<path d="M8 88l30 -40h24l30 40z" fill="${STEN}" opacity="0.35" stroke="${BLAECK}" stroke-width="1"/>
+<path d="M20 72h60M28 60h44M42 48l-8 40M58 48l8 40" stroke="${BLAECK}" stroke-width="0.8" opacity="0.6"/>
+${[[30, 70], [46, 58], [62, 64], [54, 78]].map(([x, y]) => `<path d="M${x} ${y}q4 -6 0 -12t0 -12" fill="none" stroke="#f0a040" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>`).join("")}
+<path d="M50 44l16 -10" stroke="#f0a040" stroke-width="1.4" stroke-dasharray="2 3" opacity="0.7"/>`;
+
+  // Gången mot kammaren: en mur där stenblocken har glidit åt sidan och
+  // lämnat en öppning, med varmt sken inifrån.
+  BILDER.gang = () => `${vagg()}
+<path d="M36 24h28v62H36z" fill="#1e1610"/>
+<path d="M40 30h20v56H40z" fill="#e8822a" opacity="0.22"/>
+<path d="M14 24h22v62H14z" fill="${MORK_STEN}" stroke="${BLAECK}" stroke-width="1.2"/>
+<path d="M64 24h22v62H64z" fill="${MORK_STEN}" stroke="${BLAECK}" stroke-width="1.2"/>
+<path d="M14 44h22M14 64h22M64 44h22M64 64h22M25 24v20M75 44v20M25 64v22" stroke="${BLAECK}" stroke-width="0.8" opacity="0.6"/>
+<path d="M10 55h-4M90 55h4" stroke="${BRUN}" stroke-width="2" stroke-linecap="round"/>
+<path d="M6 55l4 -3v6zM94 55l-4 -3v6z" fill="${BRUN}"/>`;
+
+  // Varelsen drar sig undan: en spricka i muren och en skugga med många
+  // ben som försvinner in i den, och stoft efter.
+  BILDER.undan = () => `${vagg()}
+<path d="M54 10l-6 16 8 12 -10 18 6 14 -4 16" fill="none" stroke="${BLAECK}" stroke-width="9" opacity="0.75" stroke-linejoin="round"/>
+<ellipse cx="44" cy="54" rx="12" ry="8" fill="${BLAECK}" opacity="0.85"/>
+${[-1, 1].map((k) => [44, 50, 56].map((y) => `<path d="M38 ${y}q-8 ${k * 4} -14 ${k * 10}" fill="none" stroke="${BLAECK}" stroke-width="1.6" opacity="0.8"/>`).join("")).join("")}
+${[[22, 76], [30, 82], [18, 64], [26, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="${STEN}"/>`).join("")}
+${golv(88)}`;
+
   // Ett rostigt svärd, snett över kortet.
   BILDER.svard = () => `${ljus}
 <path d="M30 76l42 -50 6 -6 -2 8 -42 50z" fill="#9a8a7a" stroke="${BLAECK}" stroke-width="1.2"/>

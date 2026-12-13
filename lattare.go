@@ -169,3 +169,103 @@ func (g *Game) showTraps() {
 		}
 	}
 }
+
+// ---- Den varma vägen ----
+
+// warmFeelers är de som känner golvet bli varmt: inne, utanför valven och
+// inte i kammaren. Bara före nivå 2, då andetagen börjar höras för alla.
+func (g *Game) warmFeelers() []*Player {
+	if g.level >= 2 {
+		return nil
+	}
+	var w []*Player
+	for _, p := range g.inside() {
+		if p.Cellar == 0 && !g.isChamber(p.X, p.Y) {
+			w = append(w, p)
+		}
+	}
+	return w
+}
+
+// ---- Gången mot kammaren ----
+
+// passage är en vandrare och en dörr som kan öppna sig från hens rum åt
+// kammarens håll.
+type passage struct {
+	p *Player
+	d Dir
+}
+
+// passageSpots är vägg åt kammarens håll från rummen där någon står, där
+// en ny dörr kan öppna sig: inte i valven eller kammaren, och inte mot en
+// port eller ett rasat rum.
+func (g *Game) passageSpots() []passage {
+	cx, cy := g.chamber()
+	var spots []passage
+	for _, p := range g.inside() {
+		if p.Cellar > 0 || g.isChamber(p.X, p.Y) {
+			continue
+		}
+		r := &g.rooms[p.Y][p.X]
+		for d := North; d <= West; d++ {
+			nx, ny := p.X+dirDX[d], p.Y+dirDY[d]
+			if r.Doors[d] || !g.inBounds(nx, ny) || abs(nx-cx)+abs(ny-cy) >= abs(p.X-cx)+abs(p.Y-cy) {
+				continue
+			}
+			if n := &g.rooms[ny][nx]; n.blocked > 0 || g.cornerIndex(nx, ny) >= 0 || (n.Revealed && n.Kind == "ingang") {
+				continue
+			}
+			spots = append(spots, passage{p, d})
+		}
+	}
+	return spots
+}
+
+// openPassage öppnar dörren: rummet bakom byggs om ingen har sett in i det.
+func (g *Game) openPassage(s passage) {
+	nx, ny := s.p.X+dirDX[s.d], s.p.Y+dirDY[s.d]
+	g.reveal(nx, ny)
+	g.rooms[s.p.Y][s.p.X].Doors[s.d] = true
+	g.rooms[ny][nx].Doors[s.d.Opp()] = true
+}
+
+// ---- Varelsen drar sig undan ----
+
+// wearyMonster är en varelse som någon har stridit mot i minst rundor
+// rundor i rad, till och med den här, och ett rum ingen har gått i där
+// den kan ta vägen: ett rum som finns, utan vandrare eller varelse, inte
+// en port eller kammaren.
+func (g *Game) wearyMonster(rounds int) (*Monster, int, int, bool) {
+	var ms []*Monster
+	for _, m := range g.monsters {
+		if m.lastFight == g.round && m.fightRounds >= rounds && g.playerIn(m.X, m.Y) {
+			ms = append(ms, m)
+		}
+	}
+	if len(ms) == 0 {
+		return nil, 0, 0, false
+	}
+	var spots []pos
+	for y := range g.size {
+		for x := range g.size {
+			r := &g.rooms[y][x]
+			if r.Revealed && !r.Walked && r.Kind == "rum" && g.cornerIndex(x, y) < 0 && !g.isChamber(x, y) &&
+				g.monsterAt(x, y) == nil && !g.playerIn(x, y) {
+				spots = append(spots, pos{x, y})
+			}
+		}
+	}
+	if len(spots) == 0 {
+		return nil, 0, 0, false
+	}
+	s := spots[g.rng.IntN(len(spots))]
+	return ms[g.rng.IntN(len(ms))], s.x, s.y, true
+}
+
+// monsterWithdraws flyttar varelsen m till rummet (x, y). Striden är slut,
+// och varelsen har kvar sina sår.
+func (g *Game) monsterWithdraws(m *Monster, x, y int) {
+	m.X, m.Y = x, y
+	m.fightRounds, m.lastFight = 0, 0
+	m.did, m.hit = "", false
+}

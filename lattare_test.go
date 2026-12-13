@@ -91,3 +91,76 @@ func TestTrapsShow(t *testing.T) {
 		t.Fatal("fällan är fortfarande dold")
 	}
 }
+
+// Den varma vägen säger åt alla åt vilket håll kammaren ligger, och AI:n
+// letar åt det hållet. Från nivå 2 händer den inte.
+func TestWarmWay(t *testing.T) {
+	g, a, b := startTwo(t)
+	a.player.bot = &botBrain{pers: &g.data.AI.Personligheter[0]}
+	putInRoom(g, a.player, 0, g.center())
+	putInRoom(g, b.player, g.size-1, g.center())
+	if !g.runTowerEvent("varm") {
+		t.Fatal("golvet blev inte varmt")
+	}
+	if !hasEventCard(a.player, "varm_vag") || !hasEventCard(b.player, "varm_vag") {
+		t.Fatal("alla kände inte värmen")
+	}
+	cx, cy := g.chamber()
+	if !a.player.bot.hasHint || a.player.bot.hint != [2]int{cx, cy} {
+		t.Fatal("AI:n vet inte åt vilket håll kammaren ligger")
+	}
+	g.level = 2
+	if g.eventPossible("varm") {
+		t.Fatal("den varma vägen kan hända på nivå 2")
+	}
+}
+
+// Gången öppnar en dörr åt kammarens håll från rummet där någon står.
+func TestPassage(t *testing.T) {
+	g, a, b := startTwo(t)
+	p := a.player
+	cx, cy := g.chamber()
+	x, y := cx-2, cy
+	r := putInRoom(g, p, x, y)
+	r.Doors = [4]bool{true, false, true, false}
+	putInRoom(g, b.player, cx, cy)
+	g.monsters = nil
+	if !g.runTowerEvent("gang") {
+		t.Fatal("ingen gång öppnade sig")
+	}
+	if !r.Doors[East] || !g.rooms[y][x+1].Doors[West] || !g.rooms[y][x+1].Revealed {
+		t.Fatalf("dörrarna %v", r.Doors)
+	}
+	if !hasEventCard(p, "gang") {
+		t.Fatal("hen som stod där fick inget kort")
+	}
+}
+
+// En varelse som någon har stridit mot i tre rundor drar sig undan till
+// ett rum som ingen har gått i, och striden är slut.
+func TestCreatureWithdraws(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	x, y, _ := eastRoom(g, p, "")
+	g.addMonster(&g.data.Monster.Typer[0], x, y)
+	m := g.monsterAt(x, y)
+	m.fightRounds, m.lastFight = 2, g.round
+	if g.eventPossible("undan") {
+		t.Fatal("varelsen drar sig undan efter två rundor")
+	}
+	m.fightRounds = 3
+	hp := m.HP - 1
+	m.HP = hp
+	if !g.runTowerEvent("undan") {
+		t.Fatal("varelsen drog sig inte undan")
+	}
+	if g.monsterAt(x, y) != nil || m.HP != hp || m.fightRounds != 0 {
+		t.Fatalf("varelsen står i (%d, %d) med %d liv", m.X, m.Y, m.HP)
+	}
+	if r := &g.rooms[m.Y][m.X]; r.Walked || g.playerIn(m.X, m.Y) {
+		t.Fatal("varelsen drog sig undan till ett rum där någon har gått")
+	}
+	if !hasEventCard(p, "undan") {
+		t.Fatal("hen som stred fick inget kort")
+	}
+}

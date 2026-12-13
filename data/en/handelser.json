@@ -211,6 +211,33 @@
         "text": [
           "A pale glow creeps across the floors. Where a trap waits behind your doors, its sign now shows."
         ]
+      },
+      {
+        "id": "varm",
+        "rubrik": "The warm way",
+        "bok": "Before level 2 everyone inside feels the floor grow warm in the direction of the chamber.",
+        "har": [
+          "The floor grows lukewarm under your feet. The warmth comes from the {horn}, as if from a great ember somewhere in there."
+        ]
+      },
+      {
+        "id": "gang",
+        "rubrik": "The passage to the chamber",
+        "bok": "A wall slides aside in the room where someone stands, in the direction of the chamber, and there is now a door.",
+        "text": [
+          "To the {horn} stone grinds on stone, and where there was a wall there is now an opening."
+        ],
+        "har": [
+          "The wall to the {riktning} slides aside with a grinding sound. There is an opening there now, and the air from it is warm."
+        ]
+      },
+      {
+        "id": "undan",
+        "rubrik": "The creature draws back",
+        "bok": "A creature someone has fought for three rounds or more draws back to a room no one has walked in. It keeps its wounds.",
+        "har": [
+          "{Monster} suddenly draws back, backwards through a crack in the wall, and is gone. The fight is over."
+        ]
       }
     ]
   }

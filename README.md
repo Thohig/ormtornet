@@ -588,7 +588,9 @@ tak rasar, den döde vandrar eller en klocka slår. Klockan kan också
 stanna, en tung pung klirra, en glömd packning falla ur taket, ett brev
 glida in under en dörr, ett yngel krypa ut ur väggen eller ormen drömma.
 En kall källa kan porla fram nära den som har minst liv, fällorna kan
-somna en stund eller visa sina tecken bakom dörrarna. Oftast får alla inne ett spelkort och vet åt vilket håll det hände;
+somna en stund eller visa sina tecken bakom dörrarna, golvet bli varmt åt
+kammarens håll, en ny gång öppna sig mot kammaren eller en varelse dra
+sig undan mitt i en lång strid. Oftast får alla inne ett spelkort och vet åt vilket håll det hände;
 några märker bara den det händer. Händelserna och deras texter står i
 `data/handelser.json` (se [docs/handelser.md](docs/handelser.md)).
 
@@ -1104,7 +1106,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
   innehåll på `GET /bok`
 - `items.go` också timglasets runda när solen har gått ner (`portGrace`)
 - `omens.go` varslen
-- `lattare.go` händelserna som gör vägen till kammaren lite lättare: källan, fällorna som somnar och fällorna som visar sig
+- `lattare.go` händelserna som gör vägen till kammaren lite lättare: källan, fällorna, den varma vägen, gången och varelsen som drar sig undan
 - `change.go` tornet som förändras: fällvikterna och portarna som sluter sig
 - `ai.go` datorstyrda vandrare, och `ai_lockelse.go` det de hör och går efter
 - `data.go` läser in datafilerna

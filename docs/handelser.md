@@ -48,6 +48,9 @@ den som står där får en egen text. Varje händelse står i krönikan
 | Källan | `kalla` | en kall källa porlar fram högst två dörrar från den som har minst liv kvar; bara hen hör åt vilket håll, och den som går in först med liv att vinna får tillbaka två liv |
 | Fällorna somnar | `fallor_somnar` | i tre rundor slår inga fällor till; fällan i ett nytt rum klickar och är sedan borta |
 | Fällorna visar sig | `fallor_visar` | fällorna bakom allas dörrar får sina tecken och kommer med på kartan, men väntar fortfarande |
+| Den varma vägen | `varm_vag` | före nivå 2 känner alla inne golvet bli varmt åt det håll kammaren ligger |
+| Gången mot kammaren | `gang` | en vägg glider undan i rummet där någon står, åt kammarens håll, och där finns nu en dörr |
+| Varelsen drar sig undan | `undan` | en varelse som någon har stridit mot i tre rundor eller mer drar sig undan, med sina sår, till ett rum som ingen har gått i |
 
 Händelserna gynnar bara den som drabbas eller hinner dit först, så att
 tävlingen förblir var och ens.
@@ -57,7 +60,8 @@ Spåren glöder (mellan vandrarna) togs bort 2026-12-13, eftersom de
 påverkade spelet minst (lattare-handelser.md). Ormens skinn hittas nu
 som andra förbannade föremål. I deras ställe kom sex som gör vägen till
 kammaren lite lättare (`lattare.go`); AI-spelarna går till källan före
-vägen hem och runt fällorna som har visat sig.
+vägen hem och runt fällorna som har visat sig, och letar åt det håll
+det varma golvet pekar.
 
 ### Händelserna mellan vandrarna
 

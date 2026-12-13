@@ -19,7 +19,8 @@ var eventSounds = map[string]string{
 	"yngel": "monster", "drommer": "ormen_ror", "tillbaka": "ormen_ror",
 	"blick": "ormen_ror", "skottpeng": "skatt", "skata": "hitta",
 	"vagg": "rasande_golv", "kista": "skatt", "vrider": "rasande_golv",
-	"kalla": "drick", "somnar": "klocka", "visar": "rost",
+	"kalla": "drick", "somnar": "klocka", "visar": "rost", "varm": "rost",
+	"gang": "rasande_golv", "undan": "monster",
 }
 
 // towerEventTick slår för en händelse i slutet av rundan och räknar ner
@@ -97,6 +98,17 @@ func (g *Game) eventPossible(id string) bool {
 		return g.round >= g.trapsSleep
 	case "visar":
 		return g.anyHiddenTrap()
+	case "varm":
+		return len(g.warmFeelers()) > 0
+	case "gang":
+		return len(g.passageSpots()) > 0
+	case "undan":
+		e := g.data.towerEvent("undan")
+		if e == nil {
+			return false
+		}
+		_, _, _, ok := g.wearyMonster(max(1, e.Rundor))
+		return ok
 	}
 	return true
 }
@@ -278,6 +290,50 @@ func (g *Game) runTowerEvent(id string) bool {
 			return false
 		}
 		g.showTraps()
+	case "varm":
+		w := g.warmFeelers()
+		if len(w) == 0 {
+			return false
+		}
+		x, y = g.chamber()
+		hit = map[*Player]bool{}
+		for _, p := range w {
+			hit[p] = true
+		}
+		after = func() {
+			for _, p := range w {
+				p.heardSerpent(x, y)
+			}
+		}
+	case "gang":
+		spots := g.passageSpots()
+		if len(spots) == 0 {
+			return false
+		}
+		sp := spots[g.rng.IntN(len(spots))]
+		g.openPassage(sp)
+		x, y = sp.p.X, sp.p.Y
+		hit = map[*Player]bool{}
+		for _, p := range g.inside() {
+			if p.Cellar == 0 && p.X == x && p.Y == y {
+				hit[p] = true
+				vars[p] = []string{"riktning", g.data.Riktningar[sp.d]}
+			}
+		}
+	case "undan":
+		m, mx, my, ok := g.wearyMonster(max(1, e.Rundor))
+		if !ok {
+			return false
+		}
+		x, y = m.X, m.Y
+		hit = map[*Player]bool{}
+		for _, p := range g.inside() {
+			if p.Cellar == 0 && p.X == x && p.Y == y {
+				hit[p] = true
+				vars[p] = g.monsterVars(m, p)
+			}
+		}
+		g.monsterWithdraws(m, mx, my)
 	default:
 		return false
 	}
