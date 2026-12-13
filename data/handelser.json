@@ -1,5 +1,5 @@
 {
-  "_om": "Tornets slumpade händelser (tornhandelser.go, docs/handelser.md). Från runda fran_runda kan en händelse hända varje runda, med chansen chans. vikt är hur ofta just den händer och max hur många gånger per vandring. bild är spelkortets motiv (web/kort.js). text får alla som är inne i tornet, med {horn} åt det håll det hände; har får den som står där. Vad händelsen gör styrs av id:t: guld lägger guld_min–guld_max guld i ett rum, ljus låter mörkret vara i rundor rundor, ras stänger ett rum i rundor rundor och skickar den som står där ner i valven, doden låter en varelse resa sig där någon dog, och klockslag tar sol handsbredder av solen och gör nästa näve säker för den som står i kammaren. Händelserna mellan vandrarna står i vandrarhandelser.go: tillbaka låter den som bär minst dra tillbaka den som gick ut med mest, om solen har minst sol_minst handsbredder kvar; blick lägger ormens blick på någon i rundor rundor, där var näve väcker ormen med chansen vacker och blicken tar guld guld när den släpper; skottpeng sätter ett pris på den som bär mest i rundor rundor; kista lägger guld_min–guld_max guld i en kista med två lås.",
+  "_om": "Tornets slumpade händelser (tornhandelser.go, docs/handelser.md). Från runda fran_runda kan en händelse hända varje runda, med chansen chans. vikt är hur ofta just den händer och max hur många gånger per vandring. bild är spelkortets motiv (web/kort.js). text får alla som är inne i tornet, med {horn} åt det håll det hände; har får den som står där. Vad händelsen gör styrs av id:t: guld lägger guld_min–guld_max guld i ett rum, ljus låter mörkret vara i rundor rundor, ras stänger ett rum i rundor rundor och skickar den som står där ner i valven, doden låter en varelse resa sig där någon dog, och klockslag tar sol handsbredder av solen och gör nästa näve säker för den som står i kammaren. Händelserna mellan vandrarna står i vandrarhandelser.go: tillbaka låter den som bär minst dra tillbaka den som gick ut med mest, om solen har minst sol_minst handsbredder kvar; blick lägger ormens blick på någon i rundor rundor, där var näve väcker ormen med chansen vacker och blicken tar guld guld när den släpper; skottpeng sätter ett pris på den som bär mest i rundor rundor; kista lägger guld_min–guld_max guld i en kista med två lås; kalla låter en källa med liv liv porla fram högst avstand dörrar från den som har minst liv; somnar låter fällorna sova i rundor rundor; visar ger fällorna bakom allas dörrar sina tecken.",
   "handelser": {
     "chans": 0.12,
     "fran_runda": 4,
@@ -260,6 +260,42 @@
         ],
         "har": [
           "Golvet vrider sig under dig med ett gnissel av sten. När det stannar står du i ett annat rum."
+        ]
+      },
+      {
+        "id": "kalla",
+        "vikt": 3,
+        "max": 2,
+        "bild": "kalla",
+        "rubrik": "Källan",
+        "bok": "En kall källa porlar fram i ett rum nära den som har minst liv kvar. Bara hen hör åt vilket håll. Den som går in först och har liv att vinna dricker och får tillbaka två liv.",
+        "avstand": 2,
+        "liv": 2,
+        "har": [
+          "Åt {horn} börjar det porla. Kallt vatten letar sig fram mellan stenarna, inte långt härifrån. Bara du hörde det."
+        ]
+      },
+      {
+        "id": "somnar",
+        "vikt": 2,
+        "max": 1,
+        "bild": "fallor_somnar",
+        "rubrik": "Fällorna somnar",
+        "bok": "I tre rundor slår inga fällor till. Den som går in i ett rum med en fälla hör den klicka, men inget händer, och fällan är borta.",
+        "rundor": 3,
+        "text": [
+          "Ett dovt mummel går genom stenarna, och sedan blir det tyst. Inget klickar, inget spänns. En stund vilar tornets fällor."
+        ]
+      },
+      {
+        "id": "visar",
+        "vikt": 2,
+        "max": 2,
+        "bild": "fallor_visar",
+        "rubrik": "Fällorna visar sig",
+        "bok": "Fällorna i rummen bakom ens dörrar får sina tecken, för alla som är inne. Rummen kommer med på kartan, och fällorna väntar fortfarande på den som går in.",
+        "text": [
+          "Ett blekt sken kryper över golven. Där en fälla väntar bakom dina dörrar syns nu dess tecken."
         ]
       }
     ]

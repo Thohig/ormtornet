@@ -187,6 +187,30 @@
         "har": [
           "The floor turns beneath you with a grinding of stone. When it stops you are standing in another room."
         ]
+      },
+      {
+        "id": "kalla",
+        "rubrik": "The spring",
+        "bok": "A cold spring wells up in a room near whoever has the fewest lives left. Only they hear in which direction. The first to walk in with lives to gain drinks and gets two lives back.",
+        "har": [
+          "To the {horn} something starts to trickle. Cold water is finding its way between the stones, not far from here. Only you heard it."
+        ]
+      },
+      {
+        "id": "somnar",
+        "rubrik": "The traps fall asleep",
+        "bok": "For three rounds no traps spring. Whoever walks into a room with a trap hears it click, but nothing happens, and the trap is gone.",
+        "text": [
+          "A low murmur runs through the stones, and then it goes quiet. Nothing clicks, nothing tightens. For a while the tower's traps rest."
+        ]
+      },
+      {
+        "id": "visar",
+        "rubrik": "The traps show themselves",
+        "bok": "The traps in the rooms behind your doors get their signs, for everyone inside. The rooms appear on the map, and the traps still wait for whoever walks in.",
+        "text": [
+          "A pale glow creeps across the floors. Where a trap waits behind your doors, its sign now shows."
+        ]
       }
     ]
   }

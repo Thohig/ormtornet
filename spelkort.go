@@ -123,6 +123,7 @@ var cardImages = []string{
 	"andas", "spricka", "gluggar", "ormskinn", "ras", "doden", "klockslag",
 	"klocka_stilla", "klirrar", "packning", "brev_dorr", "yngel_vagg",
 	"drom", "tillbaka", "blick", "skottpeng", "skata", "vagg_faller", "kista", "vrider",
+	"kalla", "fallor_somnar", "fallor_visar",
 	"kallare", "varsel",
 	"ut", "dod", "sol", "port",
 	"legoknekt", "tjuv", "ortkvinna", "kartritare", "ormtjusare", "pilgrim",

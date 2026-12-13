@@ -316,6 +316,7 @@ type Room struct {
 	omen     string     // det ett varsel har lovat: "falla:id", "varelse:id" eller "tomt"
 	Shut     bool       // porten har slutit sig (tornet förändras, nivå 4)
 	chest    int        // guldet i kistan med två lås, 0 om ingen kista står här
+	spring   int        // liven i källan som har porlat fram här, 0 om ingen (lattare.go)
 }
 
 // trail är spåren efter den som senast lämnade ett rum.
@@ -483,7 +484,9 @@ type Game struct {
 	// borta, och eventCount hur många gånger varje händelse har hänt under
 	// vandringen (tornhandelser.go).
 	lightRounds int
-	eventCount  map[string]int
+	// trapsSleep är den sista rundan då fällorna sover (lattare.go).
+	trapsSleep int
+	eventCount map[string]int
 	// Händelserna mellan vandrarna (vandrarhandelser.go): vem som bär ormens
 	// blick och hur länge, och vem det står ett pris på och hur länge.
 	gazeOn, gazeRounds     int
@@ -1578,6 +1581,7 @@ func (g *Game) startGame() {
 	g.round = 1
 	g.wakes = 0
 	g.lightRounds = 0
+	g.trapsSleep = 0
 	g.eventCount = map[string]int{}
 	g.gazeOn, g.gazeRounds, g.gazeFrom, g.bountyOn, g.bountyRounds = 0, 0, 0, 0, 0
 	g.clueDeals, g.omens = 0, nil
@@ -2122,7 +2126,11 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 		if target.Event != "" {
 			ev := target.Event
 			target.Event = ""
-			g.trigger(p, g.data.trap(ev), depth)
+			if g.trapsAsleep() {
+				g.logTo(p, g.data.Text("falla_sover"), "dim")
+			} else {
+				g.trigger(p, g.data.trap(ev), depth)
+			}
 		}
 	} else {
 		g.soundTo(p, "steg")
@@ -2130,6 +2138,7 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	}
 	// En fälla kan ha flyttat spelaren; varelsen gäller rummet spelaren står i nu.
 	if p.X == nx && p.Y == ny {
+		g.drinkSpring(p)
 		g.pickUp(p)
 		g.announceMonster(p)
 		g.hornListen(p)

@@ -9,7 +9,7 @@ package main
 type botLure struct {
 	x, y   int    // rummet, om AI:n stod högst botLureNear rum bort; annars -1
 	region string // tornets del
-	kind   string // händelsens id: guld, packning, kista eller klirrar
+	kind   string // händelsens id: guld, packning, kista, klirrar eller kalla
 	round  int
 
 	// Om AI:n går dit (1), inte går (-1) eller inte har bestämt sig (0), och
@@ -22,7 +22,7 @@ type botLure struct {
 const botLureNear = 2
 
 // botLureKinds är händelserna AI:n går efter.
-var botLureKinds = map[string]bool{"guld": true, "packning": true, "kista": true, "klirrar": true}
+var botLureKinds = map[string]bool{"guld": true, "packning": true, "kista": true, "klirrar": true, "kalla": true}
 
 // botHears: AI-spelaren p hörde händelsen id i rummet (x, y).
 func (g *Game) botHears(p *Player, id string, x, y int) {
@@ -69,7 +69,7 @@ func (g *Game) botTowardLure(p *Player, bm *botMap, st *stateMsg, plenty bool) (
 	var target *botLure
 	for i := range p.bot.lures {
 		l := &p.bot.lures[i]
-		if l.chase < 0 {
+		if l.chase < 0 || l.kind == "kalla" {
 			continue
 		}
 		if l.checked == nil {
@@ -107,4 +107,29 @@ func (g *Game) botTowardLure(p *Player, bm *botMap, st *stateMsg, plenty bool) (
 		target.chase = -1 // ingen väg dit som AI:n känner till
 	}
 	return d, ok
+}
+
+// botTowardSpring ger första steget mot källan AI:n har hört porla, så
+// länge den har liv att vinna. Källan går före vägen hem, för det är dit
+// den skadade ska (lattare.go).
+func (g *Game) botTowardSpring(p *Player, bm *botMap, st *stateMsg) (Dir, bool) {
+	if st.HP >= st.MaxHP {
+		return 0, false
+	}
+	for i := range p.bot.lures {
+		l := &p.bot.lures[i]
+		if l.kind != "kalla" || l.chase < 0 || l.x < 0 {
+			continue
+		}
+		if g.round-l.round > botChaseRounds || (l.x == p.X && l.y == p.Y) || g.rooms[l.y][l.x].spring == 0 {
+			l.chase = -1
+			continue
+		}
+		want := func(q pos) bool { return q.x == l.x && q.y == l.y }
+		if d, ok := bm.toward(want, func(pos) int { return 0 }); ok {
+			return d, true
+		}
+		l.chase = -1 // ingen väg dit som AI:n känner till
+	}
+	return 0, false
 }

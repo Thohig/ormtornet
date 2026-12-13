@@ -491,6 +491,35 @@ ${[38, 62].map((x) => `<path d="M${x - 4} 56q0 -6 4 -6t4 6" fill="none" stroke="
 <path d="M38 78l6 4 -1 -8z" fill="${BRUN}"/>
 ${figur(34, 66, 20)}${figur(66, 62, 20, "#6b5a44")}`;
 
+  // Källan: kallt vatten som porlar ur en spricka i muren ner i en
+  // grund skål i golvet, med droppar och ringar på ytan.
+  BILDER.kalla = () => `${vagg(6, 70)}
+<path d="M48 10l-3 12 5 8 -4 12 3 10" fill="none" stroke="${BLAECK}" stroke-width="4" opacity="0.6" stroke-linejoin="round"/>
+<path d="M49 52q-2 10 0 22" fill="none" stroke="#9cc8d8" stroke-width="5" stroke-linecap="round"/>
+<path d="M49 52q-2 10 0 22" fill="none" stroke="#e4f2f6" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="50" cy="80" rx="30" ry="9" fill="${MORK_STEN}" stroke="${BLAECK}" stroke-width="1.4"/>
+<ellipse cx="50" cy="79" rx="25" ry="6.5" fill="#5e94a8"/>
+${[8, 14, 20].map((r, i) => `<ellipse cx="50" cy="79" rx="${r}" ry="${f(r * 0.28)}" fill="none" stroke="#e4f2f6" stroke-width="0.8" opacity="${0.8 - i * 0.2}"/>`).join("")}
+${[[40, 62], [58, 66], [44, 70]].map(([x, y]) => `<path d="M${x} ${y - 3}q2 3 0 5q-2 -2 0 -5z" fill="#9cc8d8"/>`).join("")}`;
+
+  // Fällorna somnar: ett fallgaller i en dörröppning, hopsjunket och
+  // stilla, och ett lugnt z som stiger.
+  BILDER.fallor_somnar = () => `${vagg()}
+<path d="M28 20h44v66H28z" fill="#1e1610" opacity="0.85"/>
+${[34, 42, 50, 58, 66].map((x) => `<path d="M${x} 60v26" stroke="${JARN}" stroke-width="3"/><path d="M${x - 2} 86l2 4 2 -4z" fill="${JARN}"/>`).join("")}
+<path d="M30 60h40M30 72h40" stroke="${JARN}" stroke-width="2.4"/>
+<path d="M28 20h44" stroke="${BLAECK}" stroke-width="2"/>
+<text x="66" y="44" font-size="12" fill="#c9a24f" font-family="serif">z</text><text x="74" y="32" font-size="9" fill="#c9a24f" font-family="serif" opacity="0.8">z</text><text x="80" y="22" font-size="7" fill="#c9a24f" font-family="serif" opacity="0.6">z</text>`;
+
+  // Fällorna visar sig: ett golv i mörker med ett glödande tecken mitt i,
+  // och ett svagt sken runt det.
+  BILDER.fallor_visar = () => `<rect x="4" y="4" width="92" height="92" rx="6" fill="#1a130c" opacity="0.6"/>
+<ellipse cx="50" cy="62" rx="40" ry="16" fill="${STEN}" opacity="0.3"/>
+<ellipse cx="50" cy="62" rx="22" ry="9" fill="#f0c860" opacity="0.18"/>
+<path d="M36 62l14 -7 14 7 -14 7z" fill="none" stroke="#f0c860" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M44 62h12M50 58v8" stroke="#f0c860" stroke-width="1.6" stroke-linecap="round"/>
+${[[22, 30], [50, 22], [78, 30]].map(([x, y]) => `<path d="M${x} ${y}l${f((50 - x) * 0.3)} ${f((56 - y) * 0.4)}" stroke="#f0c860" stroke-width="1" opacity="0.45" stroke-linecap="round"/>`).join("")}`;
+
   // Ett rostigt svärd, snett över kortet.
   BILDER.svard = () => `${ljus}
 <path d="M30 76l42 -50 6 -6 -2 8 -42 50z" fill="#9a8a7a" stroke="${BLAECK}" stroke-width="1.2"/>

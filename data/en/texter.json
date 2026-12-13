@@ -506,6 +506,9 @@
     "ber_handelse_vrider": [
       "{nar}, the floor turned, and two wanderers swapped places."
     ],
+    "ber_handelse_kalla": ["{nar}, a cold spring welled up between the stones."],
+    "ber_handelse_somnar": ["{nar}, the tower's traps fell asleep for a while."],
+    "ber_handelse_visar": ["{nar}, the traps showed their signs."],
     "ber_foremal": [
       "{nar}, {namn} found {foremal}."
     ],
@@ -1146,6 +1149,9 @@
     "handelse_kista_annan": [
       "{namn} reaches the chest first and takes everything in it."
     ],
+    "falla_sover": ["Something in the floor clicks under your foot, but nothing happens. The trap is asleep."],
+    "kalla_full": ["A cold spring trickles here. You have no lives to gain from it, so you leave it be."],
+    "kalla_dricker": ["A cold spring trickles from the wall. You drink, and the water makes you whole again: {liv} lives back. Then it runs dry."],
     "kronika_handelse_tillbaka": [
       "The gate whispered of whoever had gone out with the most gold."
     ],
@@ -1167,6 +1173,10 @@
     "kronika_handelse_vrider": [
       "The floor turned, and two wanderers swapped places."
     ],
+    "kronika_kalla": ["{namn} drank from the spring."],
+    "kronika_handelse_kalla": ["A cold spring welled up in the tower."],
+    "kronika_handelse_somnar": ["The traps fell asleep for a while."],
+    "kronika_handelse_visar": ["The traps showed their signs behind the doors."],
     "kronika_tillbaka": [
       "{namn} pulled {offer} back into the tower."
     ],

@@ -45,6 +45,9 @@ den som står där får en egen text. Varje händelse står i krönikan
 | Brevet under dörren | `brev_dorr` | en vandrare som inte står i mörkret eller valven får ett brev; bara hen märker det |
 | Yngel ur väggen | `yngel_vagg` | ett yngel kryper fram hos den som står ensam längst från portarna; bara hen märker det |
 | Ormen drömmer | `drom` | två kort läggs i ormens lek, sovkort eller vakna-kort; alla märker att ormen rör sig, och den i kammaren vet åt vilket håll |
+| Källan | `kalla` | en kall källa porlar fram högst två dörrar från den som har minst liv kvar; bara hen hör åt vilket håll, och den som går in först med liv att vinna får tillbaka två liv |
+| Fällorna somnar | `fallor_somnar` | i tre rundor slår inga fällor till; fällan i ett nytt rum klickar och är sedan borta |
+| Fällorna visar sig | `fallor_visar` | fällorna bakom allas dörrar får sina tecken och kommer med på kartan, men väntar fortfarande |
 
 Händelserna gynnar bara den som drabbas eller hinner dit först, så att
 tävlingen förblir var och ens.
@@ -52,7 +55,9 @@ tävlingen förblir var och ens.
 Tornet andas, Ömsat skinn, Draget, Tornet sluter sig, Kryp som flyr och
 Spåren glöder (mellan vandrarna) togs bort 2026-12-13, eftersom de
 påverkade spelet minst (lattare-handelser.md). Ormens skinn hittas nu
-som andra förbannade föremål.
+som andra förbannade föremål. I deras ställe kom sex som gör vägen till
+kammaren lite lättare (`lattare.go`); AI-spelarna går till källan före
+vägen hem och runt fällorna som har visat sig.
 
 ### Händelserna mellan vandrarna
 

@@ -209,7 +209,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   `spillGold` i `guld.go`). **Andetagen** hörs genom väggen bredvid den
   och för alla från nivå 2, och alla hör åt vilket håll någon tar en
   näve.
-- **händelserna**: tornets arton slumpade händelser, var och en med ett
+- **händelserna**: tornets tjugoen slumpade händelser, var och en med ett
   eget spelkort (`tornhandelser.go`, `data/handelser.json`,
   docs/handelser.md). De sju **händelserna mellan vandrarna** står i
   `vandrarhandelser.go`, bland dem **Tornet drar tillbaka**: den som ligger

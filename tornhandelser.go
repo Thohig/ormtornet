@@ -19,6 +19,7 @@ var eventSounds = map[string]string{
 	"yngel": "monster", "drommer": "ormen_ror", "tillbaka": "ormen_ror",
 	"blick": "ormen_ror", "skottpeng": "skatt", "skata": "hitta",
 	"vagg": "rasande_golv", "kista": "skatt", "vrider": "rasande_golv",
+	"kalla": "drick", "somnar": "klocka", "visar": "rost",
 }
 
 // towerEventTick slår för en händelse i slutet av rundan och räknar ner
@@ -89,6 +90,13 @@ func (g *Game) eventPossible(id string) bool {
 	case "vrider":
 		_, _, ok := g.swapPair()
 		return ok
+	case "kalla":
+		_, _, _, ok := g.springSpot()
+		return ok
+	case "somnar":
+		return g.round >= g.trapsSleep
+	case "visar":
+		return g.anyHiddenTrap()
 	}
 	return true
 }
@@ -254,6 +262,22 @@ func (g *Game) runTowerEvent(id string) bool {
 			g.noteRoom(p)
 		}
 		hit = map[*Player]bool{a: true, b: true}
+	case "kalla":
+		p, sx, sy, ok := g.springSpot()
+		if !ok {
+			return false
+		}
+		g.rooms[sy][sx].spring = max(1, e.Liv)
+		x, y = sx, sy
+		hit = map[*Player]bool{p: true}
+		after = func() { g.botHears(p, "kalla", sx, sy) }
+	case "somnar":
+		g.trapsSleep = g.round + max(1, e.Rundor)
+	case "visar":
+		if !g.anyHiddenTrap() {
+			return false
+		}
+		g.showTraps()
 	default:
 		return false
 	}

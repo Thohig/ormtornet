@@ -388,6 +388,12 @@ func (g *Game) botDecide(p *Player) (string, int) {
 
 	// Gå ut i tid, när väskan är full nog eller när livet tryter.
 	mustLeave := exitDist >= 0 && st.Sun <= exitDist+pers.Marginal
+	// Källan som porlar nära: dit först, om solen räcker.
+	if !mustLeave {
+		if d, ok := g.botTowardSpring(p, bm, &st); ok {
+			return dirLetter[d], 0
+		}
+	}
 	hurt := g.botHurt(p, &st, bm)
 	// Ägget kläcks efter några rundor: gå ut med det innan dess.
 	if left := g.eggRoundsLeft(p); left >= 0 && exitDist >= 0 && left <= exitDist+1 {

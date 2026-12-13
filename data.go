@@ -273,6 +273,7 @@ type TowerEvent struct {
 	Rundor    int      `json:"rundor,omitempty"`
 	Varelse   string   `json:"varelse,omitempty"`
 	Sol       int      `json:"sol,omitempty"`
+	Liv       int      `json:"liv,omitempty"`       // liven källan ger
 	SolMinst  int      `json:"sol_minst,omitempty"` // tornet drar bara tillbaka med så mycket sol kvar
 	RumIn     int      `json:"rum_in,omitempty"`    // så många rum in längs vägen ut hamnar den som dras tillbaka
 	Andel     float64  `json:"andel,omitempty"`     // den del av guldet som följer med in som den som drar får
