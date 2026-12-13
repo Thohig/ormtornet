@@ -125,8 +125,7 @@ var cardImages = []string{
 	"drom", "kryp", "tillbaka", "blick", "skottpeng", "skata", "vagg_faller", "kista", "spar_glod", "vrider",
 	"kallare", "varsel",
 	"ut", "dod", "sol", "port",
-	"legoknekt", "tjuv", "ortkvinna", "kartritare", "ormtjusare", "sparfinnare", "lyktbarare", "pilgrim",
-	"gravplundrare", "lyssnare", "prast",
+	"legoknekt", "tjuv", "ortkvinna", "kartritare", "ormtjusare", "pilgrim",
 }
 
 // cardImage är motivet för innehåll i data/: fältet bild, annars id:t.

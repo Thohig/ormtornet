@@ -42,8 +42,14 @@ func (g *Game) updateLevel() {
 		}
 		g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
 	case g.round%n == n/2:
-		// Pilgrimen får ledtrådar dubbelt så ofta.
-		g.dealCluesTo(g.data.Avslojande.Ledtradar, "ledtrad", "info", func(p *Player) bool { return g.is(p, "pilgrim") })
+		// Pilgrimen får ledtrådar och varsel dubbelt så ofta: mitt emellan
+		// får hen det som inte kom sist, så att varslen blir dubbelt så många.
+		pilgrim := func(p *Player) bool { return g.is(p, "pilgrim") }
+		if g.level >= 2 && g.clueDeals%2 == 1 {
+			g.dealOmensTo(pilgrim)
+			return
+		}
+		g.dealCluesTo(g.data.Avslojande.Ledtradar, "ledtrad", "info", pilgrim)
 	}
 }
 

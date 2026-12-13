@@ -101,12 +101,17 @@ func (g *Game) startPotions(p *Player) int {
 }
 
 // takenClasses är klasserna som andra redan har valt, med vem som valde.
+// När alla klasser är tagna, med fler vandrare än klasser, är alla lediga
+// igen: den sjunde och åttonde väljer fritt (docs/utan-hemligheten.md).
 func (g *Game) takenClasses(p *Player) map[string]*Player {
 	taken := map[string]*Player{}
 	for _, o := range g.players {
 		if o != nil && o != p && o.classID != "" {
 			taken[o.classID] = o
 		}
+	}
+	if len(taken) >= len(g.data.Klasser) {
+		return map[string]*Player{}
 	}
 	return taken
 }
@@ -124,7 +129,8 @@ func (g *Game) freeClasses(p *Player) []string {
 }
 
 // Klassvalet: när alla är redo i lobbyn lägger tornet fram ett kort för
-// varje klass. Var och en väljer ett kort som ingen annan har tagit.
+// varje klass. Var och en väljer ett kort som ingen annan har tagit, tills
+// alla är tagna.
 // Människorna väljer först; AI-spelarna tar sina kort när alla människor har
 // valt. Den som inte har valt när tiden är slut får ett av de lediga korten,
 // och vandringen börjar när alla har en klass.
@@ -293,14 +299,15 @@ func (g *Game) resetClasses() {
 }
 
 // classCards är korten under klassvalet: alla klasser, och vem som har tagit
-// vilken.
+// vilken. När de andra har tagit alla är alla kort lediga för me igen.
 func (g *Game) classCards(me *Player) []*classView {
 	var cards []*classView
+	taken := g.takenClasses(me)
 	for i := range g.data.Klasser {
 		c := &g.data.Klasser[i]
 		v := viewOfClass(c)
 		for _, o := range g.players {
-			if o != nil && o.classID == c.ID {
+			if o != nil && o.classID == c.ID && (o == me || taken[c.ID] != nil) {
 				v.Tagen = o.Name
 				v.Din = o == me
 			}
@@ -362,10 +369,10 @@ func (g *Game) peekNeighbors(p *Player) {
 	}
 }
 
-// nearLantern är sant när o lyser, som lyktbäraren, kronan av rost och
-// glödmasken som har vänt, och står i ett grannrum till me.
+// nearLantern är sant när o lyser, som kronan av rost och glödmasken som
+// har vänt, och står i ett grannrum till me.
 func (g *Game) nearLantern(me, o *Player) bool {
-	if !(g.is(o, "lyktbarare") || o.has("rostkrona") != nil || g.glowing(o)) || o.Status != statusIn || o.Cellar > 0 {
+	if !(o.has("rostkrona") != nil || g.glowing(o)) || o.Status != statusIn || o.Cellar > 0 {
 		return false
 	}
 	_, ok := g.nextTo(me, o.X, o.Y)
@@ -374,7 +381,7 @@ func (g *Game) nearLantern(me, o *Player) bool {
 
 func itoa(n int) string { return strconv.Itoa(n) }
 
-// darkRounds är hur länge mörkret varar för p: dubbelt för Lyssnaren.
+// darkRounds är hur länge mörkret varar för p (morker_ganger i klassens värden).
 func (g *Game) darkRounds(p *Player, n int) int {
 	return int(float64(n)*g.classVal(p, "morker_ganger", 1) + 0.5)
 }

@@ -6,6 +6,16 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### Sex klasser
+
+- Klasserna är sex: Legoknekten, Tjuven, Örtkvinnan, Kartritaren,
+  Ormtjusaren och Pilgrimen. Lyktbäraren, Spårfinnaren, Lyssnaren,
+  Gravplundraren och Ormens präst är borta.
+- Tjuven får dubbelt så mycket guld där någon har dött, och Pilgrimen
+  får varsel dubbelt så ofta.
+- Med sju eller åtta vandrare väljer de sista fritt när alla sex är
+  tagna.
+
 ### Utan tornets hemlighet
 
 - Tävlingen om ormens namn är borta: inga delar av namnet i tornet, ingen

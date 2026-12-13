@@ -49,16 +49,6 @@ func (g *Game) announceDeath(p *Player) {
 		case o.Status == statusIn && o.Cellar == 0 && o.X == p.X && o.Y == p.Y:
 			text = g.data.Text("dod_andra", "namn", p.Name)
 			heard.x, heard.y = p.X, p.Y
-		case g.is(o, "gravplundrare") && o.Status == statusIn && o.Cellar == 0 &&
-			abs(p.X-o.X)+abs(p.Y-o.Y) <= int(g.classVal(o, "hor_dod_rum", 99)):
-			// Gravplundraren hör var döden kom, och hur långt bort.
-			// Avståndet med bokstäver, som de andra ljuden ("tre rum bort").
-			key, far := "klass_gravplundrare_dod", abs(p.X-o.X)+abs(p.Y-o.Y)
-			if far == 1 {
-				key = "klass_gravplundrare_dod_bredvid"
-			}
-			text = g.data.Text(key, "namn", p.Name, "antal", g.tal(far), "horn", g.hornToward(o.X, o.Y, p.X, p.Y))
-			heard.x, heard.y = p.X, p.Y
 		case hears:
 			text = g.data.Text("ljud_dod", "namn", p.Name, "riktning", dir)
 			heard.x, heard.y = p.X, p.Y
@@ -115,8 +105,8 @@ func (g *Game) pickUpGold(p *Player) {
 	}
 	r := &g.rooms[p.Y][p.X]
 	for _, l := range r.gold {
-		// Gravplundraren får mer av den dödes guld; det extra kommer ur
-		// tornet, inte från någon annan.
+		// Tjuven får mer av den dödes guld; det extra kommer ur tornet,
+		// inte från någon annan.
 		extra := int(float64(l.gold)*(g.classVal(p, "dod_guld", 1)-1) + 0.5)
 		p.Treasure += l.gold + extra
 		g.goldNote(p, "dod_guld", l.gold+extra, "namn", l.name)
@@ -124,7 +114,7 @@ func (g *Game) pickUpGold(p *Player) {
 		g.soundTo(p, "skatt")
 		text := g.data.Text("guld_kvar", "namn", l.name, "antal", n)
 		if extra > 0 {
-			text += " " + g.data.Text("klass_gravplundrare_guld", "antal", strconv.Itoa(extra))
+			text += " " + g.data.Text("klass_tjuv_dod_guld", "antal", strconv.Itoa(extra))
 		}
 		g.logTo(p, text, "syn")
 		g.addCard(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.Text("kort_guld_kvar"), Text: text})

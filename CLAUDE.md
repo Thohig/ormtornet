@@ -171,8 +171,10 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   står klassen bland tecknen som ett litet klasskort; ett klick visar det
   stort (`showClassCard`).
 - **klasser**: det vandrarna väljer i klassvalet (`classes.go`,
-  `data/klasser.json`), till exempel Kartritaren. Elva sedan 2026-11-25,
-  med Gravplundraren, Lyssnaren och Ormens präst (docs/nya-klasser.md).
+  `data/klasser.json`), till exempel Kartritaren. Sex sedan 2026-12-13
+  (docs/utan-hemligheten.md): Legoknekten, Tjuven, Örtkvinnan,
+  Kartritaren, Ormtjusaren och Pilgrimen. Var och en tas en gång tills
+  alla är tagna.
 - **föremål**: det vandrarna hittar och bär, högst tre (`items.go`,
   `data/foremal.json`). Alla verkar av sig själva sedan 2026-11-22; inget
   används med 1–3. Några är förbannade. Två som hör ihop **fogas ihop**
@@ -409,8 +411,8 @@ Skriv dit när ett steg är klart.
   vänder (idé 14). Allt är byggt; avsnittet Att prova säger vad som
   behöver provas i spel.
 - [docs/nya-klasser.md](docs/nya-klasser.md): Gravplundraren,
-  Lyssnaren och Ormens präst (idé 13). Allt är byggt; avsnittet Att prova
-  säger vad som behöver provas i spel.
+  Lyssnaren och Ormens präst (idé 13). Togs bort 2026-12-13 med två
+  andra klasser (utan-hemligheten.md); Tjuven fick Gravplundrarens guld.
 - [docs/slumpade-namn.md](docs/slumpade-namn.md): tornet ger namnen och
   namnrutan är borta. Steg 1–2 är byggda; Nytt namn i lobbyn valdes bort.
 - [docs/kortare-logg.md](docs/kortare-logg.md): en kortare logg, utan det

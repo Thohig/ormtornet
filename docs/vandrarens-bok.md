@@ -106,7 +106,7 @@ i varje tillstånd som `bok`, en sorterad lista med nycklar som
 | `vander:<id>` | föremålet vänder | `turnItem` i `items.go` |
 | `kombination:<id>` | två föremål fogas ihop | `combine` i `items.go` |
 | `varelse:<id>` | en varelse syns i ens rum, inte i mörkret | `announceMonster` i `monster.go` |
-| `falla:<id>` | en fälla slår till, amuletten tar den, eller Spårfinnaren ser den i tid | `trigger` i `events.go`, och `game.go` |
+| `falla:<id>` | en fälla slår till, eller amuletten tar den | `trigger` i `events.go`, och `game.go` |
 | `handelse:<id>` | en händelse ger en ett spelkort | `tornhandelser.go` |
 | `ormkort:<id>` | man drar ett kort som ger guld | `take` i `serpent.go` |
 | `ormkort:<vakna-kortet>` | man ser uppvaknandet, i kammaren eller utanför | `wakeSerpent` i `serpent.go` |

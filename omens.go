@@ -80,9 +80,14 @@ func (g *Game) omenRoom(p *Player) (int, int, bool) {
 // dealOmens ger varje människa i tornet ett varsel om sin omgivning. Den som
 // inte har något rum att få varsel om får en vanlig ledtråd.
 func (g *Game) dealOmens() {
+	g.dealOmensTo(func(*Player) bool { return true })
+}
+
+// dealOmensTo ger ett varsel till var och en som who säger ja till.
+func (g *Game) dealOmensTo(who func(*Player) bool) {
 	v := &g.data.Avslojande.Varsel
 	for _, p := range g.players {
-		if p == nil || p.bot != nil || p.Status != statusIn {
+		if p == nil || p.bot != nil || p.Status != statusIn || !who(p) {
 			continue
 		}
 		x, y, ok := g.omenRoom(p)

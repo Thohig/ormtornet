@@ -446,12 +446,13 @@ på skärmen sedan 2026-11-24.
 ### Klasser
 
 När lobbyn har röstat kommer klassvalet: en skärm med ett spelkort
-för varje klass. Var och en väljer ett kort med 1–9, ett klick eller ett
-tryck; de två sista av de elva korten har ingen siffra. Ingen klass finns två gånger i samma torn, så kort som andra har
-tagit går inte att välja. Vandringen börjar när alla har valt, eller när
-tiden är slut (`klassval_sekunder` i `data/klasser.json`, förval 30, och
-`klassval_extra_per_kort` sekunder till för varje kort utöver åtta, så 42
-sekunder med elva klasser). Den
+för varje klass. Var och en väljer ett kort med 1–6, ett klick eller ett
+tryck. Ingen klass finns två gånger i samma torn förrän alla sex är
+tagna, så kort som andra har tagit går inte att välja; med sju eller åtta
+vandrare väljer de sista fritt bland alla sex. Vandringen börjar när alla
+har valt, eller när tiden är slut (`klassval_sekunder` i
+`data/klasser.json`, förval 30, och `klassval_extra_per_kort` sekunder
+till för varje kort utöver åtta). Den
 som inte har valt får då ett slumpat ledigt kort. Klassen står i listan
 över vandrare. AI-spelarna väljer efter sin
 personlighet, men först när alla människor har valt, så att människorna
@@ -461,22 +462,17 @@ igen.
 | Klass | Kraft / Försvar | Styrka | Svaghet |
 |---|---|---|---|
 | Legoknekten | 3 / 2 | ett liv extra, och slår hårdast av alla | hittar hälften så mycket guld när hen söker |
-| Tjuven | 2 / 2 | en fjärdedel mer guld ur kammaren, hittar oftare föremål, ingen märker när ormen rör sig vid hens näve, river hälften i strid mot vandrare | hittar aldrig drycker när hen söker |
+| Tjuven | 2 / 2 | en fjärdedel mer guld ur kammaren och dubbelt så mycket av den dödes guld (det extra kommer ur tornet), hittar oftare föremål, ingen märker när ormen rör sig vid hens näve, river hälften i strid mot vandrare | hittar aldrig drycker när hen söker |
 | Örtkvinnan | 0 / 2 | börjar med en dryck, en dryck ger tre liv, tål gift | tappar mycket mer skatt när ormen vaknar |
 | Kartritaren | 0 / 1 | ser genom dörrarna in i rummen bredvid, ser alla rum som någon har hittat och var någon har dött (ett x i hörnet), hittar alltid en hemlig gång om det går | flyr hen ur en strid träffar slaget mot ryggen alltid |
 | Ormtjusaren | 2 / 3 | ser i kammaren hur många vakna-kort som är kvar, ormen skadar inte hen när den vaknar | hittar hälften så mycket guld när hen söker |
-| Spårfinnaren | 2 / 1 | ser spår 6 rundor bakåt och vems de är, märker hälften av fällorna i tid, ser var föremål och guld ligger och vem som tog guldet, känner före andra åt vilket håll ristningen finns | hör inget genom väggarna, utom med benluren |
-| Lyktbäraren | 2 / 2 | ett liv extra, tål mörker, ser varelser i grannrummen | syns för andra redan från grannrummet |
-| Pilgrimen | 0 / 3 | ledtrådar dubbelt så ofta, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
-| Gravplundraren | 2 / 2 | hör var någon dör inom sju rum, hur långt bort ("sex rum bort", "i rummet bredvid") och åt vilket håll, och får dubbelt så mycket av den dödes guld (det extra kommer ur tornet) | varelserna anfaller oftare (lynne +10) |
-| Lyssnaren | 2 / 2 | hör två rum bort och om något andas bredvid, som med benluren (tre rum med benluren), och ser sömnmätaren var hen än är | mörkret varar dubbelt så länge |
-| Ormens präst | 1 / 3 | det första vakna-kortet hen drar blir ett sovkort, ormen skadar inte hen när den vaknar, och varje näve ger hälften mer guld | tar bara en näve varje gång hen kommer in i kammaren |
+| Pilgrimen | 0 / 3 | ledtrådar och varsel dubbelt så ofta, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
 
 Kraft är hur lätt klassen träffar i strid och Försvar hur svår den är att
 träffa (se Strider). Namn, beskrivningar, texter och siffror står i `data/klasser.json`. Vad
 styrkan och svagheten gör styrs av klassens `id` i `classes.go` och där
 spelet händer. `styrka` står på klasskortet. När vandringen börjar står
-en rad i loggen med ens egen klass och de andras ("Du är lyktbäraren. Med
+en rad i loggen med ens egen klass och de andras ("Du är pilgrimen. Med
 dig går tjuven, örtkvinnan och legoknekten.", `klass_vald`). Klasserna går
 inte att stänga av.
 
@@ -545,8 +541,8 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
 
 - **Fällorna** har var sin bild: gallret, golvet som ger efter, golvet som
   vrider sig, pilarna, dimman, ormgropen, skinnet, klockan, vindpusten
-  och ekot. Klev du förbi en fälla, med amuletten eller som
-  Spårfinnaren, får du samma kort nedtonat.
+  och ekot. Klev du förbi en fälla med amuletten får du samma kort
+  nedtonat.
 - **Varelserna** har var sin bild. Kortet kommer när varelsen dyker upp,
   med samma text som i loggen, och i varje stridsrunda med hur rundan
   gick. Fäller du den är bilden överkorsad. I mörkret syns varelsen inte,

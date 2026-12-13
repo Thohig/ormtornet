@@ -335,9 +335,7 @@ type Player struct {
 	items   []*Item // föremål i väskan
 
 	lastDone     time.Time // senast människan gjorde något eller kom in (rosterna.go)
-	priestCalm   bool      // ormens präst har lugnat ormen en gång under vandringen
 	safeDraw     bool      // nästa näve väcker inte ormen (klockslaget i tornhandelser.go)
-	tookVisit    bool      // har tagit en näve sedan hen kom in i kammaren
 	breathAt     [2]int    // rummet där vandraren senast hörde andetagen genom väggen, x+1 och y+1
 	X, Y         int
 	client       *Client
@@ -826,7 +824,6 @@ type roomView struct {
 	Mark  string   `json:"mark,omitempty"`
 	MarkI string   `json:"marki,omitempty"`  // fällans id, för modellen på kartan snett ovanifrån
 	S     bool     `json:"s,omitempty"`      // genomsökt
-	F     bool     `json:"f,omitempty"`      // här ligger ett föremål eller guld (bara för spårfinnaren)
 	Fell  bool     `json:"dod,omitempty"`    // här har någon dött (bara för kartritaren)
 	In    []string `json:"in,omitempty"`     // inredningen på kartan snett ovanifrån
 	Shut  bool     `json:"stangd,omitempty"` // porten har slutit sig
@@ -1010,8 +1007,8 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	// dörrar och port.
 	blind := g.phase == phasePlay && me.Status == statusIn && me.Dark > 0
 	st.Sleep = -1
-	// Sömnmätaren syns i kammaren, och för Lyssnaren var hen än är.
-	if g.phase == phasePlay && me.Status == statusIn && me.Cellar == 0 && (g.rooms[me.Y][me.X].Kind == "kammare" || g.is(me, "lyssnare")) {
+	// Sömnmätaren syns i kammaren.
+	if g.phase == phasePlay && me.Status == statusIn && me.Cellar == 0 && g.rooms[me.Y][me.X].Kind == "kammare" {
 		st.Sleep = g.sleepLevel()
 		st.SleepText = g.data.Ormen.Somn[min(st.Sleep, len(g.data.Ormen.Somn)-1)]
 		if g.is(me, "ormtjusare") {
@@ -1081,7 +1078,6 @@ func (g *Game) stateFor(me *Player) stateMsg {
 			if t := g.data.roomType(r.TypeID); r.Kind == "rum" && t.Modell != nil {
 				rv.In = t.Modell.Inredning
 			}
-			rv.F = (len(r.items) > 0 || len(r.gold) > 0) && g.is(me, "sparfinnare")
 			rv.Fell = len(r.fell) > 0 && g.is(me, "kartritare")
 			rv.Other = me.known != nil && !me.known[y][x] && g.phase != phaseEnd
 			rv.Kista = r.chest > 0 && g.phase == phasePlay
@@ -1217,7 +1213,7 @@ func (g *Game) placeAtCorner(p *Player) {
 	p.Potions, p.Stuck, p.Cellar, p.Poison, p.Dark = 0, 0, 0, 0, 0
 	p.known = newGrid[bool](g.size)
 	p.items = nil
-	p.priestCalm, p.tookVisit, p.safeDraw = false, false, false
+	p.safeDraw = false
 	p.banked, p.pulled, p.pullOffer, p.pullTarget = 0, false, 0, 0
 	p.forgetRoom()
 	g.revealPorts()
@@ -1998,11 +1994,6 @@ func (g *Game) endGame() {
 // playTurn utför en spelares drag för rundan, och räknar ner det som
 // pågår (gift, mörker, fastklämd, källaren).
 func (g *Game) playTurn(p *Player) {
-	// Den som börjar rundan utanför kammaren gör ett nytt besök när hen
-	// kommer in (Ormens präst tar en näve per besök).
-	if g.rooms[p.Y][p.X].Kind != "kammare" || p.Cellar > 0 {
-		p.tookVisit = false
-	}
 	if p.Cellar > 0 {
 		p.Cellar--
 		if p.Cellar == 0 {
@@ -2140,18 +2131,7 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 		if target.Event != "" {
 			ev := target.Event
 			target.Event = ""
-			t := g.data.trap(ev)
-			switch {
-			case t != nil && g.is(p, "sparfinnare") && g.rng.Float64() < g.classVal(p, "se_falla", 0):
-				// Spårfinnaren ser fällan i tid. Tecknet visar att den finns.
-				target.Mark = t.Tecken
-				g.learn(p, "falla", t.ID)
-				text := g.data.Text("klass_sparfinnare_falla", "falla", t.Kort)
-				g.logTo(p, text, "info")
-				g.trapCard(p, t, text, true)
-			default:
-				g.trigger(p, g.data.trap(ev), depth)
-			}
+			g.trigger(p, g.data.trap(ev), depth)
 		}
 	} else {
 		g.soundTo(p, "steg")

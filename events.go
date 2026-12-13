@@ -131,8 +131,6 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 	case "morker":
 		if g.lightRounds > 0 {
 			g.logTo(p, g.data.Text("ljus_morker"), "info")
-		} else if g.is(p, "lyktbarare") {
-			g.logTo(p, g.data.Text("klass_lyktbarare_morker"), "info")
 		} else if !g.keepsLight(p) && !g.useItem(p, "veke") {
 			p.Dark = max(p.Dark, g.darkRounds(p, t.Rundor))
 		}

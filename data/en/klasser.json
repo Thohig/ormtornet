@@ -14,7 +14,7 @@
       "namn": "The Thief",
       "kort": "the Thief",
       "beskrivning": "Light fingers and light steps. Has got into more houses than they have walked out of.",
-      "styrka": "Takes a quarter more gold from the chamber, finds items more often, and no one else notices when the serpent stirs at the Thief's hand. Snatches half the gold in fights with wanderers.",
+      "styrka": "Takes a quarter more gold from the chamber and twice as much where someone has died, finds items more often, and no one else notices when the serpent stirs at the Thief's hand. Snatches half the gold in fights with wanderers.",
       "svaghet": "Does not trust other people's potions: never finds any when searching."
     },
     {
@@ -42,52 +42,12 @@
       "svaghet": "Never learned to search: finds only half as much gold when searching."
     },
     {
-      "id": "sparfinnare",
-      "namn": "The Tracker",
-      "kort": "the Tracker",
-      "beskrivning": "Reads the ground as others read books. Sees where someone has walked, and when.",
-      "styrka": "Sees tracks further back and whose they are, spots half the traps in time, and sees where someone has left an item or gold, and who has taken it. Senses before others which way the signs in the wall lie.",
-      "svaghet": "Hears nothing through the walls."
-    },
-    {
-      "id": "lyktbarare",
-      "namn": "The Lantern Bearer",
-      "kort": "the Lantern Bearer",
-      "beskrivning": "Carries a lantern that has never gone out. No one knows what it burns on.",
-      "styrka": "One extra life. The darkness has no hold on them, and they see creatures in the neighbouring rooms.",
-      "svaghet": "The light shows: the others see them already from the neighbouring room."
-    },
-    {
       "id": "pilgrim",
       "namn": "The Pilgrim",
       "kort": "the Pilgrim",
       "beskrivning": "Has walked the whole way to see the tower with their own eyes. Believes it has something to tell.",
-      "styrka": "Gets clues about the tower twice as often, a potion each time the tower changes, and recognises cursed items and leaves them be.",
+      "styrka": "Gets clues and omens about the tower twice as often, a potion each time the tower changes, and recognises cursed items and leaves them be.",
       "svaghet": "Never raises a weapon against other wanderers: can only defend themselves."
-    },
-    {
-      "id": "gravplundrare",
-      "namn": "The Grave Robber",
-      "kort": "the Grave Robber",
-      "beskrivning": "Has dug up more kings than they have seen alive. The dead never complain.",
-      "styrka": "Hears where someone dies within seven rooms, how far away and in which direction, and gets twice as much gold where someone has died.",
-      "svaghet": "Smells of death: the creatures attack them more often."
-    },
-    {
-      "id": "lyssnare",
-      "namn": "The Listener",
-      "kort": "the Listener",
-      "beskrivning": "Went blind from a light no one else saw. Now hears what no one else hears.",
-      "styrka": "Hears sounds two rooms away and whether something breathes next door, as with the bone horn, and hears how deeply the serpent sleeps wherever they are.",
-      "svaghet": "Sees poorly: darkness lasts twice as long."
-    },
-    {
-      "id": "prast",
-      "namn": "The Serpent's Priest",
-      "kort": "the Serpent's Priest",
-      "beskrivning": "Has prayed to the serpent all their life without knowing where it lived. Now they know.",
-      "styrka": "The first card that would wake the serpent becomes one that does not, the serpent does not hurt them when it wakes, and each handful gives half as much gold again.",
-      "svaghet": "Takes only one handful each time they enter the chamber."
     }
   ],
 
@@ -116,39 +76,14 @@
     "klass_ormtjusare_kort": [
       "You count the breaths. {antal} of the cards in the deck would wake the serpent."
     ],
-    "klass_sparfinnare_falla": [
-      "You see the signs in time: {falla}. You step carefully past."
-    ],
-    "klass_lyktbarare_morker": [
-      "A gust sweeps through the room, but your lantern burns on."
-    ],
     "klass_pilgrim_fred": [
       "You do not raise a weapon against {namn}."
     ],
-    "klass_gravplundrare_dod": [
-      "You hear it clearly: {namn} dies, {antal} rooms away to the {horn}."
-    ],
-    "klass_gravplundrare_dod_bredvid": [
-      "You hear it clearly: {namn} dies in the next room, to the {horn}."
-    ],
-    "klass_gravplundrare_guld": [
+    "klass_tjuv_dod_guld": [
       "You know where the dead hide the best of it, and find {antal} gold more."
-    ],
-    "klass_prast_lugnar": [
-      "The serpent stirs under your hand. You whisper a prayer you have known since you were a child, and the breathing slows again."
-    ],
-    "klass_prast_en_nave": [
-      "You have taken your handful. The prayer allows no more until you have gone out and come back."
     ],
     "klass_pilgrim_dryck": [
       "The tower changes around you. In your pocket you find a potion that was not there before."
-    ],
-    "spar_namn": [
-      "Fresh footprints in the dust lead to the {riktning}. They are {namn}'s.",
-      "{namn} has walked here recently. The tracks lead to the {riktning}."
-    ],
-    "spar_ut_namn": [
-      "{namn}'s footprints lead out through the gate."
     ]
   }
 }

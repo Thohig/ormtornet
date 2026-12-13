@@ -149,8 +149,7 @@ func roomViewAt(st stateMsg, x, y int) *roomView {
 	return nil
 }
 
-// Kartritaren ser var någon har dött; spårfinnaren ser guldet och vem
-// som tog det.
+// Kartritaren ser var någon har dött.
 func TestClassesSeeTheFallen(t *testing.T) {
 	g, a, _ := withClass(t, "kartritare")
 	x, y := g.center(), g.center()-1
@@ -160,23 +159,6 @@ func TestClassesSeeTheFallen(t *testing.T) {
 		t.Fatalf("kartritaren ser inte var Bo dog: %+v", rv)
 	}
 
-	g, a, b := withClass(t, "sparfinnare")
-	r = putInRoom(g, a, x, y)
-	r.gold = []leftGold{{by: b.ID, name: "Bo", gold: 9}}
-	st := g.stateFor(a) // stateFor tar inte guldet
-	if rv := roomViewAt(st, x, y); rv == nil || !rv.F {
-		t.Fatalf("spårfinnaren ser inte guldet: %+v", rv)
-	}
-	r.gold, r.goldBy = nil, b.ID
-	found := false
-	for _, part := range g.hereParts(a) {
-		if part.key == "guld_taget" && strings.Contains(part.text, "Bo") {
-			found = true
-		}
-	}
-	if !found {
-		t.Fatal("spårfinnaren ser inte vem som tog guldet")
-	}
 }
 
 // En AI-spelare som hör mynt rassla bakom väggen går dit, om den vill och
@@ -262,4 +244,23 @@ func gameOf(t *testing.T, n int) (*Game, []*Client) {
 		t.Fatal("vandringen startade inte")
 	}
 	return g, cs
+}
+
+// Tjuven får dubbelt så mycket av den dödes guld; det extra kommer ur tornet.
+func TestThiefDeadGold(t *testing.T) {
+	g, pa, pb := withClass(t, "tjuv")
+	putInRoom(g, pa, 1, 1)
+	putInRoom(g, pb, 4, 1)
+	pb.Treasure = 20
+	g.kill(pb)
+	putInRoom(g, pa, 4, 1)
+	before := pa.Treasure
+	logs(pa.client)
+	g.pickUpGold(pa)
+	if pa.Treasure != before+40 {
+		t.Fatalf("tjuven fick %d av den dödes 20 guld", pa.Treasure-before)
+	}
+	if !containsPart(logs(pa.client), g.data.Text("klass_tjuv_dod_guld", "antal", "20")) {
+		t.Fatal("tjuven får inte veta om guldet till")
+	}
 }

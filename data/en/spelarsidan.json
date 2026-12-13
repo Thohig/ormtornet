@@ -290,7 +290,7 @@
     "bok_fel": "The book could not be fetched from the tower.",
     "bok_flik_grunder": "Basics",
     "bok_flik_klasser": "Classes",
-    "bok_klasser_inledning": "Everyone chooses a class before the wandering. No class appears twice in the same tower.",
+    "bok_klasser_inledning": "Everyone chooses a class before the wandering. No class appears twice in the same tower, unless there are more wanderers than classes.",
     "bok_grunder": "mal rundan solen rummen striden vandrare ormen foremal varsel forandras slutet",
     "bok_mal_rubrik": "The goal",
     "bok_mal": "Somewhere in the tower a giant serpent is said to sleep around a treasure. Take as much gold as you dare and get out through a gate before the sun sets. Whoever carries out the most gold wins.",

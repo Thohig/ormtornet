@@ -273,22 +273,6 @@ func TestKartritarePeeks(t *testing.T) {
 	}
 }
 
-func TestLanternSeenFromNextRoom(t *testing.T) {
-	g, pa, pb := withClass(t, "lyktbarare")
-	putInRoom(g, pa, 4, 3)
-	putInRoom(g, pb, 5, 3)
-	if v := viewOf(g.stateFor(pb), pa); v.Hidden {
-		t.Fatal("lyktbäraren syns inte från grannrummet")
-	}
-	if v := viewOf(g.stateFor(pa), pb); !v.Hidden {
-		t.Fatal("lyktbäraren ser Bo i grannrummet")
-	}
-	putInRoom(g, pb, 7, 3)
-	if v := viewOf(g.stateFor(pb), pa); !v.Hidden {
-		t.Fatal("lyktbäraren syns långt bort")
-	}
-}
-
 // Ormtjusaren ser i kammaren hur många vakna-kort som är kvar, också som
 // ett tal för korten på sömnmätaren. Andra ser bara hur djupt ormen sover.
 func TestOrmtjusareSeesWakeCards(t *testing.T) {
@@ -311,18 +295,6 @@ func TestOrmtjusareLessDamage(t *testing.T) {
 	g.wakeSerpent()
 	if want := hp - max(0, g.data.Ormen.Skada-int(g.classVal(pa, "ormskada", 0))); pa.HP != want {
 		t.Fatalf("liv %d, ville ha %d", pa.HP, want)
-	}
-}
-
-func TestSparfinnareNamesTrail(t *testing.T) {
-	g, pa, pb := withClass(t, "sparfinnare")
-	putInRoom(g, pa, 4, 4)
-	g.rooms[4][4].trail = trail{by: pb.ID, round: g.round, dir: West}
-	b := pa.client
-	logs(b)
-	g.noticeTrail(pa)
-	if !containsPart(logs(b), pb.Name) {
-		t.Fatal("spårfinnaren ser inte vems spåren är")
 	}
 }
 
@@ -435,5 +407,85 @@ func TestClassLineWhenWalkStarts(t *testing.T) {
 	}
 	if lines != 1 || once != 1 {
 		t.Errorf("%d rader om klassen och %d som visas en gång, inte 1 och 1", lines, once)
+	}
+}
+
+// Med fler vandrare än klasser är alla klasser lediga igen när alla har
+// tagits en gång: den sjunde väljer fritt.
+func TestClassesRepeatWhenAllTaken(t *testing.T) {
+	g := testGame(t)
+	g.cfg.Classes = true
+	var cs []*Client
+	for i := 0; i < len(g.data.Klasser)+1; i++ {
+		c := testClient()
+		g.Join(c, "")
+		cs = append(cs, c)
+	}
+	for _, c := range cs {
+		g.Ready(c)
+	}
+	if g.phase != phaseChoose {
+		t.Fatalf("fasen är %q", g.phase)
+	}
+	last := cs[len(cs)-1]
+	g.ChooseClass(last, g.data.Klasser[0].ID)
+	if last.player.classID != g.data.Klasser[0].ID {
+		t.Fatal("kunde inte välja det första kortet")
+	}
+	g.ChooseClass(cs[0], g.data.Klasser[0].ID)
+	if cs[0].player.classID != "" {
+		t.Fatal("tog ett kort som var taget fast inte alla var tagna")
+	}
+	for i, k := range g.data.Klasser[1:] {
+		g.ChooseClass(cs[i], k.ID)
+	}
+	g.ChooseClass(cs[len(cs)-2], g.data.Klasser[0].ID)
+	if got := cs[len(cs)-2].player.classID; got != g.data.Klasser[0].ID {
+		t.Fatalf("den sjunde fick %q, inte %q", got, g.data.Klasser[0].ID)
+	}
+}
+
+// Pilgrimen får ett varsel mitt emellan de vanliga, så att varslen blir
+// dubbelt så många.
+func TestPilgrimOmens(t *testing.T) {
+	g, pa, pb := withClass(t, "pilgrim")
+	putInRoom(g, pa, g.center(), g.center())
+	putInRoom(g, pb, 0, 0)
+	n := g.data.Avslojande.LedtradVarNRunda
+	g.level, g.clueDeals, g.round = 2, 1, n/2
+	if g.levelFor(g.sun) > g.level {
+		t.Skip("solen står för lågt")
+	}
+	g.updateLevel()
+	got := map[string]bool{}
+	for _, o := range g.omens {
+		got[o.To] = true
+	}
+	if !got[pa.Name] || got[pb.Name] {
+		t.Fatalf("varsel till %v", got)
+	}
+}
+
+// Korten visar inte att de är tagna när alla är tagna och man själv inte
+// har valt.
+func TestClassCardsFreeWhenAllTaken(t *testing.T) {
+	g := testGame(t)
+	g.cfg.Classes = true
+	var cs []*Client
+	for i := 0; i < len(g.data.Klasser)+1; i++ {
+		c := testClient()
+		g.Join(c, "")
+		cs = append(cs, c)
+	}
+	for _, c := range cs {
+		g.Ready(c)
+	}
+	for i, k := range g.data.Klasser {
+		g.ChooseClass(cs[i], k.ID)
+	}
+	for _, v := range g.classCards(cs[len(cs)-1].player) {
+		if v.Tagen != "" {
+			t.Fatalf("kortet %s är taget av %s", v.ID, v.Tagen)
+		}
 	}
 }

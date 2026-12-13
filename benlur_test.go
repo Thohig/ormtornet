@@ -45,17 +45,3 @@ func TestHornHearsTwoRoomsAway(t *testing.T) {
 		t.Fatalf("med benluren: %q", got)
 	}
 }
-
-// Spårfinnaren hör genom väggarna med benluren.
-func TestHornLetsTrackerHear(t *testing.T) {
-	g, p, _ := withClass(t, "sparfinnare")
-	x, y := g.center()-1, g.center()
-	putInRoom(g, p, x, y)
-	if _, ok := g.hearsFrom(p, x+1, y); ok {
-		t.Fatal("spårfinnaren hörde genom väggen utan benluren")
-	}
-	g.give(p, "benlur")
-	if dir, ok := g.hearsFrom(p, x+1, y); !ok || dir != g.data.Riktningar[East] {
-		t.Fatalf("med benluren: %q %v", dir, ok)
-	}
-}

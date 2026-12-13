@@ -29,13 +29,13 @@
       "namn": "Tjuven",
       "kort": "tjuven",
       "beskrivning": "Lätta fingrar och lätta steg. Har tagit sig in i fler hus än hen har gått ut ur.",
-      "styrka": "Får en fjärdedel mer guld ur kammaren, hittar oftare föremål, och ingen annan märker när ormen rör sig vid tjuvens näve. River hälften av guldet i strid mot vandrare.",
+      "styrka": "Får en fjärdedel mer guld ur kammaren och dubbelt så mycket där någon har dött, hittar oftare föremål, och ingen annan märker när ormen rör sig vid tjuvens näve. River hälften av guldet i strid mot vandrare.",
       "svaghet": "Litar inte på andras drycker: hittar aldrig någon när hen söker.",
       "liv": 0,
       "kraft": 2,
       "forsvar": 2,
       "drycker": 0,
-      "varden": { "byte": 0.5, "kammar_guld": 1.25, "inga_drycker": 1, "foremal_i_stallet": 0.5 }
+      "varden": { "byte": 0.5, "kammar_guld": 1.25, "inga_drycker": 1, "foremal_i_stallet": 0.5, "dod_guld": 2 }
     },
     {
       "id": "ortkvinna",
@@ -86,38 +86,6 @@
       "varden": { "ormskada": 2, "sok_guld": 0.5 }
     },
     {
-      "id": "sparfinnare",
-      "tecken": "⁂",
-      "bild": "sparfinnare",
-      "modell": { "farg": "#6a4a2a", "storlek": 1 },
-      "namn": "Spårfinnaren",
-      "kort": "spårfinnaren",
-      "beskrivning": "Läser marken som andra läser böcker. Ser var någon har gått, och när.",
-      "styrka": "Ser spår längre bakåt och vems de är, märker hälften av fällorna i tid och ser var någon har lämnat ett föremål eller guld, och vem som har tagit det. Känner före andra åt vilket håll tecknen i väggen finns.",
-      "svaghet": "Hör ingenting genom väggarna.",
-      "liv": 0,
-      "kraft": 2,
-      "forsvar": 1,
-      "drycker": 0,
-      "varden": { "spar_rundor": 6, "se_falla": 0.5 }
-    },
-    {
-      "id": "lyktbarare",
-      "tecken": "☼",
-      "bild": "lyktbarare",
-      "modell": { "farg": "#ffd36b", "storlek": 1 },
-      "namn": "Lyktbäraren",
-      "kort": "lyktbäraren",
-      "beskrivning": "Bär en lykta som aldrig har slocknat. Ingen vet vad den brinner på.",
-      "styrka": "Ett liv extra. Mörkret biter inte, och hen ser varelser i grannrummen.",
-      "svaghet": "Ljuset syns: de andra ser henom redan från grannrummet.",
-      "liv": 1,
-      "kraft": 2,
-      "forsvar": 2,
-      "drycker": 0,
-      "varden": {}
-    },
-    {
       "id": "pilgrim",
       "tecken": "⚲",
       "bild": "pilgrim",
@@ -125,61 +93,13 @@
       "namn": "Pilgrimen",
       "kort": "pilgrimen",
       "beskrivning": "Har gått hela vägen för att se tornet med egna ögon. Tror att det har något att berätta.",
-      "styrka": "Får ledtrådar om tornet dubbelt så ofta, en dryck varje gång tornet förändras, och känner igen förbannade föremål och låter dem ligga.",
+      "styrka": "Får ledtrådar och varsel om tornet dubbelt så ofta, en dryck varje gång tornet förändras, och känner igen förbannade föremål och låter dem ligga.",
       "svaghet": "Lyfter aldrig vapen mot andra vandrare: kan bara värja sig.",
       "liv": 0,
       "kraft": 0,
       "forsvar": 3,
       "drycker": 0,
       "varden": {}
-    },
-    {
-      "id": "gravplundrare",
-      "tecken": "⚰",
-      "bild": "gravplundrare",
-      "modell": { "farg": "#5a4a3a", "storlek": 1 },
-      "namn": "Gravplundraren",
-      "kort": "gravplundraren",
-      "beskrivning": "Har grävt upp fler kungar än hen har sett levande. De döda klagar aldrig.",
-      "styrka": "Hör var någon dör inom sju rum, hur långt bort och åt vilket håll, och får dubbelt så mycket guld där någon har dött.",
-      "svaghet": "Luktar död: varelserna anfaller henom oftare.",
-      "liv": 0,
-      "kraft": 2,
-      "forsvar": 2,
-      "drycker": 0,
-      "varden": { "dod_guld": 2, "extra_lynne": 10, "hor_dod_rum": 7 }
-    },
-    {
-      "id": "lyssnare",
-      "tecken": "◎",
-      "bild": "lyssnare",
-      "modell": { "farg": "#8a9a7a", "storlek": 1 },
-      "namn": "Lyssnaren",
-      "kort": "lyssnaren",
-      "beskrivning": "Blev blind av ett ljus som ingen annan såg. Hör nu sådant som ingen annan hör.",
-      "styrka": "Hör ljud två rum bort och om något andas bredvid, som med benluren, och hör hur djupt ormen sover var hen än är.",
-      "svaghet": "Ser dåligt: mörkret varar dubbelt så länge.",
-      "liv": 0,
-      "kraft": 2,
-      "forsvar": 2,
-      "drycker": 0,
-      "varden": { "morker_ganger": 2 }
-    },
-    {
-      "id": "prast",
-      "tecken": "☥",
-      "bild": "prast",
-      "modell": { "farg": "#7a2a2a", "storlek": 1 },
-      "namn": "Ormens präst",
-      "kort": "ormens präst",
-      "beskrivning": "Har bett till ormen i hela sitt liv utan att veta var den bodde. Nu vet hen.",
-      "styrka": "Det första kortet som skulle väcka ormen blir ett som inte gör det, ormen skadar inte henom när den vaknar, och varje näve ger hälften mer guld.",
-      "svaghet": "Tar bara en näve varje gång hen kommer in i kammaren.",
-      "liv": 0,
-      "kraft": 1,
-      "forsvar": 3,
-      "drycker": 0,
-      "varden": { "ormskada": 9, "en_nave": 1, "kammar_guld": 1.5 }
     }
   ],
 
@@ -208,39 +128,14 @@
     "klass_ormtjusare_kort": [
       "Du räknar andetagen. {antal} av korten i leken skulle väcka ormen."
     ],
-    "klass_sparfinnare_falla": [
-      "Du ser tecknen i tid: {falla}. Du tar dig försiktigt förbi."
-    ],
-    "klass_lyktbarare_morker": [
-      "En vindpust far genom rummet, men din lykta brinner vidare."
-    ],
     "klass_pilgrim_fred": [
       "Du lyfter inte vapen mot {namn}."
     ],
-    "klass_gravplundrare_dod": [
-      "Du hör det tydligt: {namn} dör, {antal} rum bort mot {horn}."
-    ],
-    "klass_gravplundrare_dod_bredvid": [
-      "Du hör det tydligt: {namn} dör i rummet bredvid, mot {horn}."
-    ],
-    "klass_gravplundrare_guld": [
+    "klass_tjuv_dod_guld": [
       "Du vet var de döda gömmer det bästa, och hittar {antal} guld till."
-    ],
-    "klass_prast_lugnar": [
-      "Ormen rör sig under din hand. Du viskar en bön du har kunnat sedan du var barn, och andetagen blir långsamma igen."
-    ],
-    "klass_prast_en_nave": [
-      "Du har tagit din näve. Bönen tillåter inte mer förrän du har gått ut och kommit tillbaka."
     ],
     "klass_pilgrim_dryck": [
       "Tornet förändras omkring dig. I fickan hittar du en dryck som inte fanns där förut."
-    ],
-    "spar_namn": [
-      "Färska fotspår i dammet leder åt {riktning}. Det är {namn}s.",
-      "{namn} har gått här nyss. Spåren leder åt {riktning}."
-    ],
-    "spar_ut_namn": [
-      "{namn}s fotspår leder ut genom porten."
     ]
   }
 }

@@ -125,9 +125,9 @@ func TestTowerEventsMore(t *testing.T) {
 		}
 	})
 	t.Run("draget", func(t *testing.T) {
-		g, a, b := withClass(t, "lyktbarare")
-		if !g.runTowerEvent("draget") || a.Dark != 0 || b.Dark == 0 {
-			t.Fatalf("mörker %d och %d", a.Dark, b.Dark)
+		g, a, b := startTwo(t)
+		if !g.runTowerEvent("draget") || a.player.Dark == 0 || b.player.Dark == 0 {
+			t.Fatalf("mörker %d och %d", a.player.Dark, b.player.Dark)
 		}
 		g.lightRounds = 2
 		if g.eventPossible("draget") {

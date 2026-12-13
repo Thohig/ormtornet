@@ -225,7 +225,6 @@ func (g *Game) lynne(m *Monster, p *Player) int {
 		l += 25
 	}
 	l += g.knifeScent(p)
-	l += int(g.classVal(p, "extra_lynne", 0)) // gravplundraren luktar död
 	if p.has("fjallmantel") != nil {
 		// Fjällmanteln: varelserna tar bäraren för något av sitt eget slag.
 		l /= 2
@@ -233,12 +232,12 @@ func (g *Game) lynne(m *Monster, p *Player) int {
 	return min(100, l)
 }
 
-// monsterViews: lyktbäraren ser också varelser i grannrummen.
+// seesMonsterAt: den som bär glödmasken ser också varelser i grannrummen.
 func (g *Game) seesMonsterAt(me *Player, x, y int) bool {
 	if g.knowsRoom(me, x, y) {
 		return true
 	}
-	if (g.is(me, "lyktbarare") || me.has("glodmask") != nil) && g.rooms[y][x].Revealed {
+	if me.has("glodmask") != nil && g.rooms[y][x].Revealed {
 		_, ok := g.nextTo(me, x, y)
 		return ok
 	}

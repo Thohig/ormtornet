@@ -55,5 +55,8 @@ fler än sex vandrare väljer den sjunde och åttonde fritt bland alla sex.
    spelarsidan (viskrutan, tecknen, knappen Viska), boken (avsnittet
    Ormens namn), berättelsen, guldboken, annalerna och robotarna.
    *Byggt 2026-12-13.*
-2. Sex klasser.
+2. Sex klasser: de fem andra tas bort ur servern, datan, AI:ns val,
+   bilderna och testerna, Tjuven får den dödes dubbla guld, Pilgrimen
+   dubbelt så många varsel, och korten blir lediga igen när alla är
+   tagna. *Byggt 2026-12-13.*
 3. Simuleringen och balansen.
