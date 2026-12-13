@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skisser: nya kortsorter</title>
+<!--
+  Skisser till docs/nya-kortsorter.md. Korten byggs med spelets egna
+  stilar (web/style.css) och bilder (web/kort.js), så att de ser ut som i
+  spelet. Inget här är byggt. Öppna från repots rot med en enkel
+  webbserver (konfigurationen kortbilder i .claude/launch.json):
+    python3 -m http.server 8095
+  och gå till http://localhost:8095/docs/skisser/nya-kortsorter.html
+-->
+<link rel="stylesheet" href="../../web/style.css">
+<style>
+  html, body { height: auto; overflow: auto; }
+  body { margin: 0; padding: 24px; background: #0b0c0e; color: var(--fg, #d8cfbf); font: 13px/1.5 Menlo, Monaco, monospace; }
+  h1 { font-size: 15px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--hi, #f0d890); margin: 0 0 4px; }
+  h2 { font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--hi, #f0d890); margin: 40px 0 6px; }
+  p.om { max-width: 78ch; margin: 0 0 14px; color: var(--chalk, #a89c88); }
+  .rad { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
+  .bord { position: relative; padding: 18px; border: 1px solid #2a2620; border-radius: 8px; background: radial-gradient(ellipse at 60% 40%, #2a2118, #0d0b09 75%); }
+  .etikett { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--chalk, #a89c88); margin: 0 0 8px; }
+  .not { max-width: 34ch; font-size: 12px; color: var(--chalk, #a89c88); margin-top: 8px; }
+
+  /* Korten: spelets .okort, uppvända. */
+  .skiss .okort { position: relative; perspective: 800px; display: block; }
+  .skiss .okort .ok-inner { transform: rotateY(0deg); }
+  .skiss .okort .ok-bild svg { display: block; width: 100%; height: 100%; }
+  .skiss .okort .ok-namn { text-align: center; }
+  .w150 { width: 150px; } .w170 { width: 170px; } .w190 { width: 190px; } .w120 { width: 120px; } .w96 { width: 96px; } .w260 { width: 260px; }
+  .w96 .ok-namn { font-size: 8px; } .w96 .ok-front { padding: 6px 6px 5px; } .w96 .ok-text { font-size: 9.5px; }
+
+  /* Nya delar på korten. */
+  .varde { display: flex; gap: 6px; justify-content: center; margin: 4px 0 2px; }
+  .varde span { font-size: 10px; letter-spacing: 0.08em; padding: 1px 6px; border: 1px solid #8a6a3a; border-radius: 3px; background: #efe2bf; }
+  .pips { display: flex; gap: 4px; justify-content: center; margin: 5px 0 3px; }
+  .pips i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #6a1a08; background: #a8321a; }
+  .pips i.tom { background: transparent; }
+  .utsikt { text-align: center; font-size: 10.5px; border-top: 1px solid #b89a68; padding-top: 4px; margin-top: 4px; }
+  .utsikt b { font-weight: normal; color: #6a1a08; }
+  .ok-front:has(.hornrakning) .ok-namn { padding: 0 22px; }
+  .hornrakning { position: absolute; top: 6px; right: 8px; min-width: 18px; padding: 0 4px; height: 18px; border-radius: 9px; background: #3a2414; color: #f1e6c8; font-size: 11px; line-height: 18px; text-align: center; }
+  .plats { position: absolute; top: -10px; left: -10px; width: 26px; height: 26px; border-radius: 50%; background: #3a2414; border: 1px solid #c9a24f; color: #f1e6c8; font-size: 12px; line-height: 25px; text-align: center; z-index: 2; }
+  .vinnare .plats { background: #c9a24f; color: #2a1e12; }
+  .vandrarnamn { text-align: center; font-weight: bold; font-size: 13px; margin-top: 4px; }
+  .titel { text-align: center; font-style: italic; font-size: 11px; color: #6b4a24; }
+  .guld { text-align: center; font-size: 12px; color: #7a5a10; font-weight: bold; margin-top: 2px; }
+  .forbannad-skiss .ok-front { background: radial-gradient(ellipse at 50% 40%, #cfc0a0, #9c8a66); }
+  .forbannad-skiss .ok-namn { color: #6a1408; }
+  .sigill { text-align: center; font-size: 10px; letter-spacing: 0.1em; color: #6a1408; margin-top: 3px; }
+  .pil { align-self: center; font-size: 28px; color: var(--hi, #f0d890); }
+  .halv { opacity: 0.55; transform: rotate(-4deg); }
+  .baksida { width: 150px; }
+  .baksida .ok-inner { transform: rotateY(180deg) !important; }
+  .stort .ok-bild { width: 160px; height: 140px; margin: 0 auto; }
+  .stort .ok-text { font-size: 12px; }
+  .stort .ok-namn { font-size: 14px; }
+
+  /* Ett utsnitt av spelskärmen: tecknen och väskan uppe till höger. */
+  .tecken { display: flex; gap: 6px; align-items: center; padding: 6px 8px; background: rgba(12, 13, 15, 0.85); border-radius: 6px; }
+  .tecken .t { font-size: 13px; color: var(--fg, #d8cfbf); }
+  .vaskan { display: flex; gap: 6px; margin-top: 6px; justify-content: flex-end; }
+  .liten { width: 34px; height: 46px; border-radius: 4px; border: 1.5px solid #3a2414; background: radial-gradient(ellipse at 50% 40%, #f1e6c8, #d9c79c); overflow: hidden; position: relative; }
+  .liten svg { display: block; width: 100%; height: 100%; }
+  .liten.mork { background: radial-gradient(ellipse at 50% 40%, #cfc0a0, #9c8a66); border-color: #6a1408; }
+  .liten .hornrakning { top: auto; bottom: -6px; right: -6px; transform: scale(0.85); }
+  .liten.tom { background: rgba(255, 255, 255, 0.04); border: 1px dashed #4a4438; }
+  .panel-skiss { width: 300px; padding: 7px 11px 9px; border: 1px solid #3a352c; border-radius: 5px; background: rgba(12, 13, 15, 0.85); font-size: 12.5px; }
+  .panel-skiss h3 { margin: 0 0 4px; font-size: 11px; font-weight: normal; letter-spacing: 0.3em; color: var(--chalk, #a89c88); }
+  .panel-skiss .plan { color: var(--hi, #f0d890); }
+  .panel-skiss .rum { border-top: 1px solid #2a2620; margin-top: 6px; padding-top: 6px; }
+</style>
+</head>
+<body class="skiss">
+<h1>Nya kortsorter</h1>
+<p class="om">Skisser till docs/nya-kortsorter.md. Korten är spelets egna (ramen, pergamentet och bilderna); det som är nytt är markerat i texten under. Inget är byggt.</p>
+
+<h2>1. Föremålskort</h2>
+<p class="om">Väskan under tecknen blir tre små kort i stället för tre tecken. Ett klick visar kortet stort i kortvisningen: namnet, bilden, vad det gör och Kraft eller Försvar. Ett förbannat föremål har en mörk framsida. Ett föremål med två sidor vänds när det byter sida, och två som hör ihop läggs ihop till ett.</p>
+<div class="rad">
+  <div class="bord">
+    <div class="etikett">Tecknen och väskan, uppe till höger</div>
+    <div class="tecken"><span class="t">♥ 6/7</span><span class="t">¤ 42</span><span class="t">⚱ 1</span><span class="t">☠</span></div>
+    <div class="vaskan" id="vaskan"></div>
+    <div class="not">Väskan: tre platser, en tom. Ägget har sin räknare: det vänder om 4 rundor.</div>
+  </div>
+  <div><div class="etikett">Stort, efter ett klick</div><div id="brynja"></div></div>
+  <div><div class="etikett">Förbannat</div><div id="parla"></div></div>
+</div>
+<div class="rad" style="margin-top:22px">
+  <div><div class="etikett">Två sidor: före</div><div id="agg1"></div></div>
+  <div class="pil">⟳</div>
+  <div><div class="etikett">efter (vänds på kartan)</div><div id="agg2"></div></div>
+  <div style="width:30px"></div>
+  <div><div class="etikett">Fogas ihop</div><div class="rad" id="fogas"></div></div>
+</div>
+
+<h2>2. Motståndarkortet</h2>
+<p class="om">Så länge striden pågår står motståndaren som ett kort ovanför vandringspanelen: bilden, den korta beskrivningen, livet som prickar och utsikterna längst ned. Nu i panelen säger bara draget. När striden har pågått fyra rundor får kortet märket Trött. Faller varelsen vänds kortet till sin baksida och glider undan. Mot en vandrare är det hens klasskort, utan liv.</p>
+<div class="rad">
+  <div class="bord" style="display:flex;gap:18px;align-items:flex-end">
+    <div>
+      <div class="etikett">På kartan, nere till vänster</div>
+      <div id="motstand"></div>
+      <div style="height:10px"></div>
+      <div class="panel-skiss"><h3>NU</h3><div class="plan">Drag: anfall</div><div class="rum">En sal med tjocka pelare. Gestalten i fjällrustning står vid den bortre pelaren.</div></div>
+    </div>
+  </div>
+  <div><div class="etikett">Efter fyra rundor</div><div id="trott"></div></div>
+  <div><div class="etikett">Mot en vandrare</div><div id="pvp"></div></div>
+</div>
+
+<h2>3. Vandrarna i placeringen</h2>
+<p class="om">I slutet ligger vandrarna som sina klasskort i placeringens ordning, vinnaren först och störst. Kortet har platsen, namnet i sin färg, titeln och guldet; den största stunden står under. Ett klick öppnar vandrarens bok under korten, som i dag.</p>
+<div class="bord rad" id="placering"></div>
+
+<h2>4. Epilogen som det sista stora kortet</h2>
+<p class="om">När vandringen är slut vänds ett stort kort upp mitt på skärmen innan placeringen visas: Tornet var ormen. Den som kom ut får sin mening under, den som blev kvar sin. Kortet glider undan vid ett klick, och epilogen står kvar i krönikan som i dag.</p>
+<div class="bord" style="display:flex;justify-content:center"><div id="epilog"></div></div>
+
+<h2>5. Tillståndskort</h2>
+<p class="om">Gift, mörker, att sitta fast, källarvalven, ormens blick och det klingande guldet blir små kort bredvid väskan så länge de varar, med rundorna kvar i hörnet. Ett klick visar kortet stort med vad tillståndet gör. När tillståndet går över vänds kortet och glider undan.</p>
+<div class="rad">
+  <div class="bord">
+    <div class="etikett">Bredvid väskan</div>
+    <div class="vaskan" id="tillstand" style="justify-content:flex-start"></div>
+    <div class="not">Fast i 2 rundor, i mörkret, ormens blick 1. Giftet har ingen räknare.</div>
+  </div>
+  <div><div class="etikett">Stort, efter ett klick</div><div id="fast"></div></div>
+  <div><div class="etikett">Stort, efter ett klick</div><div id="blick"></div></div>
+</div>
+
+<script src="../../web/kort.js"></script>
+<script>
+  // kort bygger ett uppvänt spelkort som i buildCard (web/app.js).
+  function kort(motiv, rubrik, text, { bredd = "w150", extra = "", klass = "", opt = {}, hornet = "" } = {}) {
+    const d = document.createElement("div");
+    d.className = `okort vand ${bredd} ${klass}`;
+    d.innerHTML = `<div class="ok-inner"><div class="ok-back"></div><div class="ok-front">` +
+      (hornet ? `<span class="hornrakning">${hornet}</span>` : "") +
+      `<div class="ok-namn">${rubrik}</div><div class="ok-bild">${Kort.bild(motiv, opt)}</div>` +
+      extra + (text ? `<div class="ok-text">${text}</div>` : "") + `</div></div>`;
+    return d;
+  }
+  function liten(motiv, { mork = false, hornet = "", tom = false, opt = {} } = {}) {
+    const d = document.createElement("div");
+    d.className = "liten" + (mork ? " mork" : "") + (tom ? " tom" : "");
+    if (!tom) d.innerHTML = Kort.bild(motiv, opt) + (hornet ? `<span class="hornrakning">${hornet}</span>` : "");
+    return d;
+  }
+  const $ = (id) => document.getElementById(id);
+
+  // 1. Föremålen.
+  $("vaskan").append(liten("brynja"), liten("agg", { hornet: "4" }), liten("", { tom: true }));
+  $("brynja").append(kort("brynja", "Fjällbrynja", "Du är svårare att träffa. Den är tung, så flyr du ur en strid träffar slaget mot ryggen alltid.", { bredd: "w190", extra: `<div class="varde"><span>Försvar +2</span></div>` }));
+  $("parla").append(kort("svart_parla", "Den svarta pärlan", "Värd 40 guld när du kommer ut. Varje näve väcker ormen lite mer så länge du bär den.", { bredd: "w190", klass: "forbannad-skiss", opt: { forbannad: true }, extra: `<div class="sigill">förbannad</div>` }));
+  $("agg1").append(kort("agg", "Ägget", "Varmt och tungt, med ett skal som fjäll. Värt 50 guld när du kommer ut.", { bredd: "w170", hornet: "4" }));
+  $("agg2").append(kort("yngel", "Ägget har kläckts", "Något blött och blekt kryper ut, vänder sig mot dig och väser.", { bredd: "w170", klass: "forbannad-skiss" }));
+  const spegel = kort("spegel", "Spegelskärva", "", { bredd: "w120", klass: "halv" });
+  const veke = kort("veke", "Extra veke", "", { bredd: "w120", klass: "halv" });
+  veke.style.marginLeft = "-70px";
+  const plus = document.createElement("div");
+  plus.className = "pil";
+  plus.textContent = "→";
+  $("fogas").append(spegel, veke, plus, kort("ljusspegel", "Ljusspegeln", "Lyktan slocknar inte så länge du bär den, och skärvan visar två av rummen bakom dörrarna.", { bredd: "w170" }));
+
+  // 2. Striden.
+  const pips = (liv, max) => `<div class="pips">${Array.from({ length: max }, (_, i) => `<i class="${i < liv ? "" : "tom"}"></i>`).join("")}</div>`;
+  $("motstand").append(kort("fjallvakt", "Gestalten i fjällrustning", "", { bredd: "w170", extra: pips(3, 4) + `<div class="utsikt">Du träffar <b>sällan</b> · den träffar <b>ibland</b></div>` }));
+  $("trott").append(kort("fjallvakt", "Gestalten i fjällrustning", "", { bredd: "w170", hornet: "trött", extra: pips(2, 4) + `<div class="utsikt">Du träffar <b>ibland</b> · den träffar <b>ibland</b><br>Striden tär på er båda.</div>` }));
+  $("pvp").append(kort("tjuv", "Tjuven Sigge", "", { bredd: "w170", extra: `<div class="utsikt">Du träffar <b>ibland</b> · hen träffar <b>lätt</b><br>Hen bär mer guld än du.</div>` }));
+
+  // 3. Placeringen.
+  const vandrare = [
+    { klass: "legoknekt", namn: "Ingrid", farg: "#e8e0d0", titel: "den girigaste", guld: "54 guld", vann: true, stund: "Tog 108 guld ur ormens hög." },
+    { klass: "ortkvinna", namn: "Alva", farg: "#e0b040", titel: "upptäckaren", guld: "35 guld, förlorad" },
+    { klass: "kartritare", namn: "Sigge", farg: "#40b0a0", titel: "", guld: "6 guld, förlorad" },
+    { klass: "pilgrim", namn: "Bertil", farg: "#60c0e8", titel: "jägaren", guld: "död" },
+  ];
+  vandrare.forEach((v, i) => {
+    const wrap = document.createElement("div");
+    wrap.style.position = "relative";
+    wrap.className = v.vann ? "vinnare" : "";
+    const extra = `<div class="vandrarnamn" style="color:${v.farg === "#e8e0d0" ? "#2a1e12" : v.farg}">${v.namn}</div>` +
+      (v.titel ? `<div class="titel">${v.titel}</div>` : "") + `<div class="guld">${v.guld}</div>`;
+    const k = kort(v.klass, v.klass === "legoknekt" ? "Legoknekten" : v.klass === "ortkvinna" ? "Örtkvinnan" : v.klass === "kartritare" ? "Kartritaren" : "Pilgrimen", "", { bredd: v.vann ? "w170" : "w120", extra });
+    if (v.guld === "död") k.querySelector(".ok-bild").innerHTML = Kort.bild(v.klass, { fallen: true });
+    wrap.innerHTML = `<span class="plats">${v.vann ? "★" : i + 1}</span>`;
+    wrap.append(k);
+    if (v.stund) {
+      const s = document.createElement("div");
+      s.className = "not";
+      s.textContent = v.stund;
+      wrap.append(s);
+    }
+    $("placering").append(wrap);
+  });
+
+  // 4. Epilogen.
+  $("epilog").append(kort("vaknar", "Tornet var ormen", "Väggarna var dess kropp, valven dess revben, trappan dess ryggrad, skattkammaren dess mage och porten dess mun. Du kom ut ur dess mun innan den stängdes.", { bredd: "w260", klass: "stort" }));
+
+  // 5. Tillstånden.
+  $("tillstand").append(liten("fallgaller", { hornet: "2", mork: true }), liten("morker", { mork: true }), liten("blick", { hornet: "1", mork: true }), liten("brynja"), liten("agg", { hornet: "4" }));
+  $("fast").append(kort("fallgaller", "Du sitter fast", "Fast i 2 rundor. Du kan inte gå härifrån.", { bredd: "w170", hornet: "2" }));
+  $("blick").append(kort("blick", "Ormens blick", "Vilar på dig i 1 runda till. Dina nävar väcker ormen lättare, och när blicken släpper tar den guld. Möter du någon går den över till hen.", { bredd: "w170", hornet: "1" }));
+</script>
+</body>
+</html>

@@ -15,6 +15,10 @@ senare ändringar står i [andringar.md](andringar.md).
   2026-11-25. Inget är bestämt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
+- [nya-kortsorter.md](nya-kortsorter.md): förslaget att göra föremålen,
+  striden, tillstånden, vandrarna i placeringen och epilogen till kort,
+  med skisser i [skisser/nya-kortsorter.html](skisser/nya-kortsorter.html).
+  Inget är byggt.
 
 ## Tornen i molnet
 
