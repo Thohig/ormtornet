@@ -2229,6 +2229,7 @@ const PageLang = (() => {
 })();
 
 // Introt: tornet i en storm vid solnedgången, med rykten som tonar fram.
+// Det visas bara före salen; i ett torn går sidan direkt in.
 // Ljudet får bara starta efter ett klick eller en tangent. "Gå in i tornet"
 // visas först efter en stund, utom för den som redan har sett introt i
 // fliken och på tornets egen dator.
@@ -2471,9 +2472,11 @@ const Intro = (() => {
     .then((info) => {
       if (!choosing && info.sprak && info.sprak !== UI.sprak) changeLanguage(info.sprak, false);
       // Den som kommer tillbaka till salen från ett torn har redan sett
-      // introt. Ljudet startar då vid första tryck eller klick, eftersom
-      // webbläsaren bara släpper fram ljud efter något man själv gör.
-      if (info.tillSalen) {
+      // introt, och i ett torn har alla sett det: de kommer från salen
+      // (docs/utan-spelledare.md). Ljudet startar då vid första tryck
+      // eller klick, eftersom webbläsaren bara släpper fram ljud efter
+      // något man själv gör.
+      if (info.tillSalen || !choosing) {
         wakeSoundOnTouch();
         finish();
         return;
@@ -2486,7 +2489,7 @@ const Intro = (() => {
       if (seen) showEnter(false);
       else readyTimer = setTimeout(() => showEnter(true), (info.vanta || 5) * 1000);
     })
-    .catch(() => showEnter(false));
+    .catch(() => (choosing ? showEnter(false) : finish()));
   startStorm();
 
   // Fönstret blinkar, en enda gång, en stund efter att sidan har öppnats.

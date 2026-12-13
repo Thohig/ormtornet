@@ -6,6 +6,12 @@ eller leder tornet.
 
 ## 2026-12-13
 
+### Introt bara en gång
+
+- Introt visas inte längre en andra gång när man går in i ett torn från
+  salen. Sidan går direkt in, också när den laddas om mitt i en vandring.
+  Ljudet startar vid första tryck eller tangent.
+
 ### Tornet utan spelledare, steg 3: varje vandrare sitt språk
 
 - Tornet har inget språk längre. Var och en ser det på sitt eget, också

@@ -106,8 +106,9 @@ spelarsidan (`/`), med två vyer i tur och ordning, och krönikans skärm för
 den som dör och för alla i slutet (se slutet nedan och Strider):
 
 1. **Introt**: tornet i stormen, ryktena och, efter en stund, "Gå in i
-   tornet". Hela övergången in genom porten visas bara första gången i
-   fliken.
+   tornet", som leder till salen. Hela övergången in genom porten visas
+   bara första gången i fliken. När man går in i ett torn från salen, och
+   när sidan laddas om i ett torn, går den direkt in utan introt.
 2. **Spelet**, där spelaren stannar resten av kvällen. Det går igenom fyra faser:
    - **lobbyn**: vandrarna som prickar med namn i översta raden, och
      knappen Redo där (Enter, eller Redo längst ner på en pekskärm). Mitt

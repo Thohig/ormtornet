@@ -233,8 +233,8 @@ const tangent = (s, k) => s.page.evaluate((k) => pressKey(k), k);
 
 // gaIn går förbi introt till salen, och därifrån in i ett torn: datorn
 // startar ett nytt och telefonen går in i det som står i salen (Kliv in
-// fyller bara torn som Kliv in har öppnat). Efter en omladdning går sidan
-// in i tornet igen av sig själv.
+// fyller bara torn som Kliv in har öppnat). I tornet går sidan direkt in,
+// utan introt, också efter en omladdning.
 async function gaIn(s) {
   for (let steg = 0; steg < 4; steg++) {
     // Inne, i salen eller i ett intro med knappen Gå in redo.
@@ -245,6 +245,7 @@ async function gaIn(s) {
     const var_ = await s.page.evaluate(() => joined ? "inne" : document.getElementById("salen").classList.contains("active") ? "salen" : "introt");
     if (var_ === "inne") return;
     if (var_ === "introt") {
+      if (steg) fynna(s.namn, "introt visades igen i tornet");
       await bild(s, steg ? "1-introt-i-tornet" : "1-introt");
       if (s.mobil) await s.page.tap("#enter");
       else await s.page.keyboard.press("Enter");
