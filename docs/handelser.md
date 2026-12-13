@@ -127,8 +127,6 @@ Kartritaren har därför ingen egen dryck längre, och Ormtjusaren har Kraft
   får välja, och bänder upp kistan när någon annan står i rummet, men den
   går inte till kistan och söker inte upp någon för att bli av med
   ormens blick eller jaga den med ett pris på sig.
-- Den som dras tillbaka och dör står som död på slutskärmen, fast den
-  säkra hälften av guldet räknas i placeringen.
 
 - AI-spelarna går efter den glömda packningen, guldet ur sprickan, kistan
   och klirret sedan 2026-12-13 (modigare-ai.md).

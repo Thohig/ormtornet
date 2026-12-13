@@ -80,3 +80,25 @@ func TestHourglassBigCard(t *testing.T) {
 		t.Fatal("inget stort kort för timglaset")
 	}
 }
+
+// Den som drogs tillbaka in och dog står med sitt säkra guld i
+// placeringen, och guldboken slutar med det (docs/smasakerna.md).
+func TestPulledAndDiedShowsSafeGold(t *testing.T) {
+	g, a, b := startTwo(t)
+	pb := b.player
+	pb.Status, pb.Treasure, pb.banked, pb.pulled = statusDead, 5, 30, true
+	a.player.Status, a.player.Treasure = statusOut, 10
+	var bo resultView
+	for _, r := range g.results() {
+		if r.Name == "Bo" {
+			bo = r
+		}
+	}
+	if !bo.Saved || bo.Place != 1 {
+		t.Fatalf("Bo: säkert %v, plats %d", bo.Saved, bo.Place)
+	}
+	story := strings.Join(g.goldStory(pb, bo), " ")
+	if !strings.Contains(story, g.data.Text("gb_sakert_ute", "guld", "30")) {
+		t.Fatalf("guldboken: %s", story)
+	}
+}

@@ -2151,6 +2151,8 @@ function isMine(r) {
 }
 
 function resultWord(r) {
+  // Den som drogs tillbaka in och inte kom ut igen har guld säkert ute.
+  if (r.sakert) return t(r.status === "dod" ? "slut_sakert_dod" : "slut_sakert_kvar", { n: r.treasure });
   if (r.status === "ute") return r.treasure > 0 ? t("slut_guld", { n: r.treasure }) : t("slut_tomhant");
   if (r.status === "dod") return t("slut_dod");
   return r.treasure > 0 ? t("slut_forlorad_guld", { n: r.treasure }) : t("slut_forlorad");

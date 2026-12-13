@@ -180,4 +180,8 @@ webbläsarprovet körs efter stegen 3, 4 och 7.
    texten `kompass_stangd`, och `portGrace` ger bäraren av timglaset ett
    stort kort (`kort_timglas`). Testerna heter `TestCompassSkipsShutGates`
    och `TestHourglassBigCard`.
+5. **Den som drogs in och dog:** `sakert` i resultaten, texterna
+   `slut_sakert_dod` och `slut_sakert_kvar` på slutskärmen, och
+   `gb_sakert_ute` med platsen i guldboken. Testet heter
+   `TestPulledAndDiedShowsSafeGold`.
 

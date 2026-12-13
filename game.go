@@ -836,9 +836,9 @@ type resultView struct {
 	Treasure int    `json:"treasure"`
 	Status   string `json:"status"`
 	Winner   bool   `json:"winner"`
-	AI       bool   `json:"ai"`    // AI:n spelade en del av vandringen
-	Place    int    `json:"plats"` // placeringen, 1 först; lika placering delas
-	saved    bool   // drogs tillbaka in och kom inte ut igen, men har guld ute
+	AI       bool   `json:"ai"`               // AI:n spelade en del av vandringen
+	Place    int    `json:"plats"`            // placeringen, 1 först; lika placering delas
+	Saved    bool   `json:"sakert,omitempty"` // drogs tillbaka in och kom inte ut igen, men har guld säkert ute
 }
 
 type stateMsg struct {
@@ -1143,14 +1143,14 @@ func (g *Game) results() []resultView {
 		rv := resultView{Name: p.Name, Slot: p.Slot, Treasure: p.Treasure, Status: p.Status, AI: p.aiPlayed}
 		if p.Status != statusOut && p.banked > 0 {
 			// Dragen tillbaka och inte ute igen: guldet som var säkert räknas.
-			rv.Treasure, rv.saved = p.banked, true
+			rv.Treasure, rv.Saved = p.banked, true
 		}
 		res = append(res, rv)
 	}
 	// Placeringen: först de som kom ut, efter skatt (tomhänt ger 0), sedan
 	// de som blev kvar inne och sist de döda.
 	score := func(r resultView) int {
-		if r.saved {
+		if r.Saved {
 			return r.Treasure
 		}
 		switch r.Status {
@@ -1165,7 +1165,7 @@ func (g *Game) results() []resultView {
 	// Kom ingen ut får ingen någon plats: alla förlorade lika mycket.
 	anyOut := false
 	for _, r := range res {
-		anyOut = anyOut || r.Status == statusOut || r.saved
+		anyOut = anyOut || r.Status == statusOut || r.Saved
 	}
 	for i := range res {
 		if !anyOut {

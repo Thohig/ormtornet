@@ -21,6 +21,9 @@ eller leder tornet.
 - Kompassen pekar bara mot öppna portar och säger till när alla har
   slutit sig. Den som bär timglaset får ett stort kort, Porten väntar på
   dig, när solen går ner.
+- Den som drogs tillbaka in och dog står i placeringen som "drogs in och
+  dog, 30 guld säkert ute", och guldboken slutar med det säkra guldet och
+  platsen.
 
 ### Provspelare som spelar mer som människor
 

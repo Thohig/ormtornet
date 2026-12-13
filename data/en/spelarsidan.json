@@ -157,6 +157,8 @@
     "slut_dod": "dead",
     "slut_forlorad_guld": "lost with {n} gold",
     "slut_forlorad": "lost",
+    "slut_sakert_dod": "pulled back in and died, {n} gold safe outside",
+    "slut_sakert_kvar": "pulled back in and left behind, {n} gold safe outside",
     "slut_valj": "Choose a wanderer to read how they got their gold.",
     "guldbok_rundor_visa": "Round by round",
     "guldbok_rundor_dolj": "Hide the rounds",

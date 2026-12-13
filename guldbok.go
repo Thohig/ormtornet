@@ -188,6 +188,14 @@ func (g *Game) goldStory(p *Player, r resultView) []string {
 	if (p.Status == statusIn || p.Status == statusLost) && p.Treasure > 0 {
 		end = append(end, t("gb_kvar_slut", "guld", gold))
 	}
+	// Den som drogs tillbaka in och inte kom ut igen har kvar det som var
+	// säkert ute, och placeras efter det (docs/smasakerna.md).
+	if p.Status != statusOut && p.banked > 0 {
+		end = append(end, t("gb_sakert_ute", "guld", strconv.Itoa(p.banked)))
+		if r.Place > 0 {
+			end = append(end, t("gb_plats", "plats", strconv.Itoa(r.Place), "antal", strconv.Itoa(len(g.results()))))
+		}
+	}
 	if p.Status == statusOut && p.Treasure > 0 && len(end) > 0 {
 		end = append(end, t("gb_summa", "guld", gold))
 	}
