@@ -461,6 +461,10 @@ Skriv dit när ett steg är klart.
   tredje provspelet 2026-12-13, efter korten i loggen och rösterna i
   lobbyn: tre fel som rättades (porten som var ny igen, fröets röst som
   följde med och Gå tillbaka i ett fullt torn).
+- [docs/provspel-2026-12-13-4.md](docs/provspel-2026-12-13-4.md): det
+  fjärde provspelet 2026-12-13, efter fler spelkort och den nya loggen:
+  ett fel som rättades (korten vid nivåbytet som föll bort ur Din
+  vandring).
 - [docs/smasakerna.md](docs/smasakerna.md): en dryck till för alla (två
   för Örtkvinnan), solgränsen i rundor för Tornet drar tillbaka, kistan,
   raset och mörkret på kartan, kompassen och timglaset, den som drogs in
@@ -477,8 +481,8 @@ Skriv dit när ett steg är klart.
 - [docs/fler-spelkort.md](docs/fler-spelkort.md): ett spelkort för allt
   som händer en vandrare men bara står som en rad i loggen (giftet,
   föremålen som verkar, porten som är stängd med mera), och loggen under
-  vandringen som bara rummet och rundans kort. Byggs i steg; Steg säger
-  vad som är klart.
+  vandringen som bara rummet och rundans kort. Allt är byggt
+  (2026-12-13).
 - [docs/lobbyn.md](docs/lobbyn.md): lobbyn som en egen skärm vid tornets
   fot, med tornet i skymningen, lyktorna, tornets namn, läget, Redo,
   välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).
