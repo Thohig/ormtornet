@@ -31,6 +31,13 @@
 // vilsen. Lynnet står efter namnet (Alva:girig) eller i ORMTORNET_LYNNE;
 // annars lottas det. Alla lynnen lyssnar: en riktning i det de hör
 // (andetagen, skriket, källan, en näve, den varma vägen) drar dem dit.
+//
+// ORMTORNET_TAKT=manniska ger en människas tid: oftast 2–8 sekunder före
+// ett drag, ibland nästan hela turtiden och några få gånger ingenting, så
+// att rundan går ut. I klassvalet låter den ibland tiden välja. Förval är
+// snabb, som förut. I båda takterna trycker roboten ibland fel: mot en
+// vägg, i ett genomsökt rum, tomhänt mot porten, eller väljer ett drag och
+// ändrar sig. Det står på en rad som börjar med FELSTEG.
 import fs from "node:fs";
 import { kontrollera, texterI } from "./textkontroll.mjs";
 
@@ -149,6 +156,39 @@ function bfs(goal) {
   return null;
 }
 
+const manniska = /^m(a|ä)nniska$/i.test(process.env.ORMTORNET_TAKT || "");
+
+// tankeTid är hur länge roboten tänker före ett drag, i millisekunder, med
+// kvar ms kvar av rundan; null om den inte hinner alls.
+function tankeTid(kvar) {
+  if (!manniska) return 200 + Math.random() * 400;
+  const t = Math.random();
+  if (t < 0.02) return null;
+  let ms;
+  if (t < 0.17) ms = 500 + Math.random() * 1500;
+  else if (t < 0.92) ms = 2000 + Math.random() * 6000;
+  else ms = kvar * (0.7 + Math.random() * 0.25);
+  return Math.max(150, Math.min(ms, kvar - 400));
+}
+
+// felsteg är ett feltryck före det riktiga draget, eller null. Tornet ska
+// avvisa det utan att rundan går förlorad, eller fråga vid den tomma porten.
+function felsteg(val) {
+  if (Math.random() >= (L.fel > 0 ? 0.2 : 0.08)) return null;
+  const m = me(), r = room(m.x, m.y);
+  if (!r || st.dark) return null;
+  const fel = [];
+  const vaggar = [0, 1, 2, 3].filter((d) => !r.d[d] && r.exit !== d);
+  if (vaggar.length) fel.push(["vägg", { a: NESW[slump(vaggar)] }]);
+  if (r.k === "rum" && r.s) fel.push(["sökt", { a: "sok" }]);
+  if (r.k === "ingang" && r.exit >= 0 && !r.stangd && m.treasure === 0 && val.a !== NESW[r.exit]) {
+    fel.push(["tomport", { a: NESW[r.exit] }]);
+  }
+  const ut = dorrar(r, m.x, m.y).filter((d) => NESW[d] !== val.a);
+  if (ut.length && !(st.monsters || []).some((x) => x.x === m.x && x.y === m.y)) fel.push(["ändrar", { a: NESW[slump(ut)] }]);
+  return fel.length ? slump(fel) : null;
+}
+
 // slump väljer ett element.
 const slump = (a) => a[Math.floor(Math.random() * a.length)];
 
@@ -239,20 +279,38 @@ ws.onmessage = (ev) => {
   if (st.phase === "lobby" && readySent !== "lobby" + played && humans >= Number(process.env.ORMTORNET_ANTAL || 1)) {
     readySent = "lobby" + played;
     takes = 0; classSent = false; lastRound = -1; hort = null;
-    setTimeout(() => send({ t: "ready" }), 300);
+    setTimeout(() => send({ t: "ready" }), manniska ? 1000 + Math.random() * 5000 : 300);
   }
   if (st.phase === "klassval" && !classSent && st.erbjudande) {
     classSent = true;
     const free = st.erbjudande.filter((c) => !c.tagen);
     const c = free[Math.floor(Math.random() * free.length)] || st.erbjudande[0];
-    setTimeout(() => send({ t: "klass", name: c.id }), 500);
+    if (manniska && Math.random() < 0.2) {
+      w("KLASSVAL tiden får välja");
+    } else {
+      const ms = manniska ? Math.min(1000 + Math.random() * 9000, (st.deadlineMs || 10000) - 800) : 500;
+      setTimeout(() => send({ t: "klass", name: c.id }), Math.max(200, ms));
+    }
   }
   if (st.phase === "spel") {
     const m = me();
     if (m && m.status === "inne" && st.round !== lastRound && !st.action) {
       lastRound = st.round;
       const c = choose();
-      setTimeout(() => send({ t: "act", ...c }), 200 + Math.random() * 400);
+      const ms = tankeTid(st.deadlineMs || 15000);
+      if (ms === null) {
+        w(`HANN INTE r${st.round}`);
+      } else {
+        const f = felsteg(c);
+        if (f) {
+          w(`FELSTEG r${st.round} ${f[0]}: ${f[1].a}, sedan ${c.a}`);
+          const forst = Math.max(100, ms * 0.4);
+          setTimeout(() => send({ t: "act", ...f[1] }), forst);
+          setTimeout(() => send({ t: "act", ...c }), Math.max(forst + 300, ms));
+        } else {
+          setTimeout(() => send({ t: "act", ...c }), ms);
+        }
+      }
     }
   }
   if (st.phase === "slut" && !readySent.startsWith("slut")) {

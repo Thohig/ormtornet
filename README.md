@@ -1287,6 +1287,12 @@ och drar tillbaka den som gick ut, och `vilsen` går ofta fel. Lynnet står
 efter namnet (`Alva:girig`) eller i `ORMTORNET_LYNNE`, och annars lottas
 det. Alla lynnen lyssnar: en riktning i det de hör drar dem dit, och det
 står på en rad som börjar med `HÖR` (docs/manskliga-provspelare.md).
+Med `ORMTORNET_TAKT=manniska` tänker robotarna som människor, oftast 2–8
+sekunder och ibland så länge att rundan går ut (`HANN INTE`), och låter
+ibland tiden välja klass; förval är den snabba takten. I båda takterna
+trycker de ibland fel, mot en vägg, i ett genomsökt rum eller tomhänta mot
+porten, eller ändrar sig, på en rad som börjar med `FELSTEG`; raden efter
+visar vad tornet svarade.
 Kräver Node 22 eller senare. Provspelet 2026-11-21
 beskrivs i [docs/provspel-2026-11-21.md](docs/provspel-2026-11-21.md).
 
