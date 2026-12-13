@@ -1,0 +1,42 @@
+# En kortare logg
+
+Förslag 2026-12-13, efter att användaren bad om förslag för att minska
+mängden information i loggen. Alla åtta valdes.
+
+## Läget före
+
+En vandrare fick ungefär 100 rader i en vandring på 12 rundor
+(robotarnas logg, utan rumsblocken). Omkring 40 procent av raderna, och
+mer än hälften av texten, kom före och efter själva vandringen: lobbyn,
+klassvalet och den sista rundan. Det mesta av det står redan någon
+annanstans på skärmen.
+
+## Förslagen
+
+1. **Raderna som prickarna och skärmarna redan säger** tas bort: "X är
+   redo", "Du väntar på de andra vid porten", "Tryck Enter när du är redo
+   …" och "Tornet frågar vem du är". Bara raden om nedräkningen står
+   kvar.
+2. **AI-vandrarna i lobbyn** får inga rader. De kommer och går när
+   människor kommer, och prickarna visar dem.
+3. **"Svårighet: Normal. Du har 7 liv."** tas bort. Alla torn har samma
+   svårighet, och livet står bland tecknen.
+4. **Klassvalet blir en rad**: "Du är ormtjusaren. Med dig går
+   örtkvinnan, lyktbäraren och legoknekten." Det klassen gör står på
+   klasskortet.
+5. **Texten om synligheten** visas bara första gången i webbläsaren. Den
+   står också i boken.
+6. **Solens rader** tas bort, utom "3 rundor kvar. Skynda er ut!".
+   Solmätaren visar resten.
+7. **Slutet står på slutskärmen.** Placeringen, vinnaren, avslöjandet och
+   "Tryck Enter för en vandring till" står inte i loggen; där står en rad
+   om hur det gick för en själv.
+8. **En ny logg för varje vandring.** Med En vandring till börjar loggen
+   om; den förra vandringen finns i krönikan.
+
+## Stegen
+
+1. Förslag 1–3: lobbyn och starten. *Byggt 2026-12-13.*
+2. Förslag 4–5: klassvalet och synligheten.
+3. Förslag 6: solen.
+4. Förslag 7–8: slutet och en ny logg för varje vandring.

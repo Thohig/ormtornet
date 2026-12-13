@@ -98,7 +98,7 @@ func (g *Game) syncBots(announce bool) {
 		want = max(0, walkinCrowd-g.humansPresent()) // klivin.go
 	}
 	for g.botCount() > want {
-		if g.removeBot(announce) < 0 {
+		if g.removeBot() < 0 {
 			break
 		}
 	}
@@ -110,9 +110,9 @@ func (g *Game) syncBots(announce bool) {
 		if !announce {
 			continue
 		}
+		// AI-vandrarna som kommer står inte i loggen, bara bland prickarna.
 		for i, p := range g.players {
 			if p != nil && before[i] == nil {
-				g.logAll(fill(pick(g.aiTexts(g.data.AI.Ansluter, g.data.AI.AnsluterDolt)), "namn", p.Name, "horn", g.data.Horn[p.Corner]), "info")
 				g.soundAll("ansluter")
 			}
 		}
@@ -121,7 +121,7 @@ func (g *Game) syncBots(announce bool) {
 
 // removeBot tar bort den datorspelare som kom in sist och ger tillbaka dess
 // plats, eller -1 om det inte finns någon.
-func (g *Game) removeBot(announce bool) int {
+func (g *Game) removeBot() int {
 	if g.phase == phasePlay {
 		return -1
 	}
@@ -129,9 +129,6 @@ func (g *Game) removeBot(announce bool) int {
 		if p != nil && p.bot != nil {
 			g.players[i] = nil
 			g.fitTower(nil)
-			if announce && len(g.data.AI.Lamnar) > 0 {
-				g.logAll(fill(pick(g.aiTexts(g.data.AI.Lamnar, g.data.AI.LamnarDolt)), "namn", p.Name, "horn", g.data.Horn[p.Corner]), "dim")
-			}
 			return i
 		}
 	}

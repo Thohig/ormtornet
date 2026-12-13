@@ -944,18 +944,6 @@
     "sen_ankomst": [
       "{namn}, the wandering has just ended. You will be part of it when the next tower rises. Press Enter when you want to wander again (on a touch screen: One more wandering)."
     ],
-    "lobby": [
-      "Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, or ten seconds after more than half are, and enough have come (at least {min})."
-    ],
-    "lobby_kliv_in": [
-      "Press Enter when you are ready (on a touch screen: Ready). The wandering begins when all are ready, or ten seconds after more than half are. The tower fills up with wanderers it steers itself."
-    ],
-    "redo_andra": [
-      "{namn} is ready."
-    ],
-    "vantar_pa_andra": [
-      "You wait for the others by the gate."
-    ],
     "majoritet_redo": [
       "More than half are ready. The wandering begins in {sek} seconds, and those who are not ready come along."
     ],
@@ -1013,9 +1001,6 @@
     ],
     "vinnare": [
       "{namn} wins with {skatt} gold."
-    ],
-    "svarighet": [
-      "Difficulty: {namn}. You have {liv} lives."
     ],
     "spar": [
       "Fresh footprints in the dust lead to the {riktning}.",

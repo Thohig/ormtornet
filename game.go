@@ -1336,7 +1336,7 @@ func (g *Game) Join(c *Client, rawName string) {
 	}
 	if slot < 0 {
 		// Utanför spelet kliver en datorspelare åt sidan för en människa.
-		slot = g.removeBot(true)
+		slot = g.removeBot()
 	}
 	if slot < 0 {
 		g.send(c, logMsg{T: "error", Text: g.data.Text("fullt")})
@@ -1369,16 +1369,8 @@ func (g *Game) Join(c *Client, rawName string) {
 	g.logTo(p, g.data.Text("namn_givet", "namn", name), "rost")
 	g.logTo(p, g.hiddenText("valkommen", "namn", name, "horn", horn), "syn")
 	// Portrummet beskrivs först när vandringen börjar (atTheGate i here.go).
-	for _, b := range g.players {
-		if b != nil && b.bot != nil {
-			g.logTo(p, fill(pick(g.aiTexts(g.data.AI.Ansluter, g.data.AI.AnsluterDolt)), "namn", b.Name, "horn", g.data.Horn[b.Corner]), "info")
-		}
-	}
-	if g.cfg.Walkin && g.phase == phaseLobby {
-		g.logTo(p, g.data.Text("lobby_kliv_in"), "info")
-	} else {
-		g.logTo(p, g.data.Text("lobby", "min", strconv.Itoa(g.cfg.MinPlayers)), "info")
-	}
+	// AI-vandrarna och hur man blir redo står inte i loggen: prickarna och
+	// texten om Enter på kartan visar det (docs/kortare-logg.md).
 	g.logOthers(p, g.hiddenText("ansluter", "namn", name, "horn", horn), "info")
 	g.walkinJoined()
 	g.recount()
@@ -1457,10 +1449,9 @@ func (g *Game) Ready(c *Client) {
 		return
 	}
 	p.Ready = true
-	g.logOthers(p, g.data.Text("redo_andra", "namn", p.Name), "dim")
+	// Prickarna visar vem som är redo; loggen säger det inte.
 	g.soundTo(p, "val")
 	if !g.checkStart() {
-		g.logTo(p, g.data.Text("vantar_pa_andra"), "dim")
 		g.broadcastState()
 	}
 }
@@ -1654,14 +1645,6 @@ func (g *Game) startGame() {
 		}
 	}
 	g.soundAll("start")
-	if s := g.data.difficulty(g.cfg.Difficulty); s != nil {
-		// Livet efter klassen, så att legoknekten får höra att hen har ett extra.
-		for _, p := range g.players {
-			if p != nil {
-				g.logTo(p, g.data.Text("svarighet", "namn", s.Namn, "liv", strconv.Itoa(g.maxHP(p))), "dim")
-			}
-		}
-	}
 	for _, p := range g.players {
 		if p != nil {
 			g.logTo(p, g.data.Text(g.visibilityKey(p)), "dim")
@@ -2336,15 +2319,6 @@ func (g *Game) serve(conn msgConn) {
 	g.Leave(c)
 	g.mu.Unlock()
 	conn.Close()
-}
-
-// aiTexts väljer de vaga texterna om datorspelare, som inte säger vid vilken
-// port de kom, om de finns.
-func (g *Game) aiTexts(list, hidden []string) []string {
-	if len(hidden) > 0 {
-		return hidden
-	}
-	return list
 }
 
 // fitTower håller tornet i lobbyn lagom stort och ger alla en egen port

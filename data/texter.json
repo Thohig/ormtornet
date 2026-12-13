@@ -999,18 +999,6 @@
     "sen_ankomst": [
       "{namn}, vandringen har just tagit slut. Du är med när nästa torn reser sig. Tryck Enter när du vill vandra igen (på en pekskärm: En vandring till)."
     ],
-    "lobby": [
-      "Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när alla är redo, eller tio sekunder efter att fler än hälften är det, och ni är minst {min}."
-    ],
-    "lobby_kliv_in": [
-      "Tryck Enter när du är redo (på en pekskärm: Redo). Vandringen börjar när alla är redo, eller tio sekunder efter att fler än hälften är det. Tornet fyller på med vandrare som det styr självt."
-    ],
-    "redo_andra": [
-      "{namn} är redo."
-    ],
-    "vantar_pa_andra": [
-      "Du väntar på de andra vid porten."
-    ],
     "majoritet_redo": [
       "Fler än hälften är redo. Vandringen börjar om {sek} sekunder, och de som inte är redo följer med."
     ],
@@ -1068,9 +1056,6 @@
     ],
     "vinnare": [
       "{namn} vinner med {skatt} guld."
-    ],
-    "svarighet": [
-      "Svårighet: {namn}. Du har {liv} liv."
     ],
     "spar": [
       "Färska fotspår i dammet leder åt {riktning}.",

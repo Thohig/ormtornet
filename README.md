@@ -385,7 +385,7 @@ rum. Vill ni veta hur tornet ser ut får ni berätta för varandra. När vandrin
 
 Texterna står i `data/texter.json` under `spar`, `spar_ut` och `ljud_*`,
 och texterna utan port under `ansluter_dolt`, `valkommen_dolt` och
-`start_port` (i `ai.json` under `ansluter_dolt` och `lamnar_dolt`).
+`start_port`. AI-vandrarna som kommer och går står inte i loggen.
 
 Förut gick det att välja att alla syns hela tiden, eller att kartan är
 gemensam. De valen är borttagna; se [docs/synlighet.md](docs/synlighet.md).
