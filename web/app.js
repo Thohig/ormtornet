@@ -1245,27 +1245,45 @@ function renderHud(me) {
       bag.appendChild(b);
       continue;
     }
-    b.tabIndex = 0;
     const fresh = now - (bagNewAt[i] || -Infinity);
-    b.className = "hudicon item" + (fresh < BAG_NEW_MS ? " fresh" : "");
+    b.className = "hudicon item kort" + (fresh < BAG_NEW_MS ? " fresh" : "") + (it.forbannad ? " mork" : "");
     if (fresh < BAG_NEW_MS) b.style.animationDelay = -fresh + "ms";
-    if (it.tecken) {
-      const g = document.createElement("span");
-      g.className = "glyph";
-      g.textContent = it.tecken;
-      b.appendChild(g);
+    // Föremålet står som ett litet kort med sin bild; ett klick visar det
+    // stort i kortvisningen (docs/nya-kortsorter.md). Förklaringen när man
+    // håller över det står kvar.
+    const card = itemCard(it);
+    const mini = Kort.mini(card.bild, { rubrik: card.rubrik, text: card.text });
+    mini.dataset.kort = JSON.stringify(card);
+    mini.removeAttribute("title");
+    b.appendChild(mini);
+    const hornet = it.rundor ? String(it.rundor) : it.kvar > 1 ? "×" + it.kvar : "";
+    if (hornet) {
+      const h = document.createElement("span");
+      h.className = "hornet";
+      h.textContent = hornet;
+      b.appendChild(h);
     }
-    // Namnet står i en egen span, så att telefonen kan visa bara tecknet.
-    const namn = document.createElement("span");
-    namn.className = "namn";
-    namn.textContent = it.namn;
-    b.appendChild(namn);
-    if (it.kvar > 1) b.appendChild(document.createTextNode(" ×" + it.kvar));
-    b.dataset.tip = it.beskrivning;
-    b.setAttribute("aria-label", it.namn + ". " + b.dataset.tip);
+    b.dataset.tip = it.namn + ". " + it.beskrivning + (it.rundor ? " " + t(it.rundor === 1 ? "foremal_vander_en" : "foremal_vander_flera", { n: it.rundor }) : "");
+    mini.setAttribute("aria-label", b.dataset.tip);
     bag.appendChild(b);
   }
   if (!walking && !items.length) bagIds.length = 0;
+}
+
+// itemCard är föremålskortet: namnet, bilden, beskrivningen, Kraft och
+// Försvar som märken, och ordet förbannad när förbannelsen eller den andra
+// sidan har visat sig.
+function itemCard(it) {
+  const marken = [];
+  if (it.kraft) marken.push(t("foremal_kraft", { n: it.kraft }));
+  if (it.forsvar) marken.push(t("foremal_forsvar", { n: it.forsvar }));
+  const c = { bild: it.bild || it.id, rubrik: it.namn, text: it.beskrivning, marken };
+  if (it.forbannad) {
+    c.mork = true;
+    c.sigill = t("foremal_forbannad");
+  }
+  if (it.rundor) c.hornet = String(it.rundor);
+  return c;
 }
 
 // Vilket föremål som låg på varje plats i väskan förra gången, och när ett
@@ -1641,7 +1659,7 @@ function buildCard(el, c, extra) {
   const back = document.createElement("div");
   back.className = "ok-back";
   const front = document.createElement("div");
-  front.className = "ok-front" + (c.bild === "vaknar" ? " vaknar" : "") + (c.forbannad ? " forbannad" : "");
+  front.className = "ok-front" + (c.bild === "vaknar" ? " vaknar" : "") + (c.forbannad || c.mork ? " forbannad" : "");
   const name = document.createElement("div");
   name.className = "ok-namn";
   name.textContent = c.rubrik || "";
@@ -1658,6 +1676,30 @@ function buildCard(el, c, extra) {
     pil.textContent = PIL[c.mot];
     pil.title = t("kort_mot_" + c.mot);
     art.appendChild(pil);
+  }
+  // Märken under bilden, som Kraft +1 på ett föremålskort, och ett ord
+  // som förbannad (docs/nya-kortsorter.md).
+  if (c.marken && c.marken.length) {
+    const m = document.createElement("div");
+    m.className = "ok-marken";
+    for (const text of c.marken) {
+      const sp = document.createElement("span");
+      sp.textContent = text;
+      m.appendChild(sp);
+    }
+    front.appendChild(m);
+  }
+  if (c.sigill) {
+    const sg = document.createElement("div");
+    sg.className = "ok-sigill";
+    sg.textContent = c.sigill;
+    front.appendChild(sg);
+  }
+  if (c.hornet) {
+    const h = document.createElement("span");
+    h.className = "ok-hornet";
+    h.textContent = c.hornet;
+    front.appendChild(h);
   }
   if (c.text) {
     const text = document.createElement("div");

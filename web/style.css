@@ -791,6 +791,56 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
   100% { box-shadow: 0 0 0 rgba(255, 211, 107, 0); }
 }
 @media (prefers-reduced-motion: reduce) { #bag .item.fresh { animation: none; border-color: var(--hi); } }
+/* Föremålen som små kort (itemCard i app.js, docs/nya-kortsorter.md). Ett
+   klick visar kortet stort; rundorna eller användningarna kvar står i
+   hörnet. En tom plats är en streckad ram. */
+#bag .item.kort { position: relative; padding: 2px; }
+#bag .item.kort .minikort {
+  width: 26px;
+  height: 36px;
+  margin: 0;
+  border: 1.5px solid #3a2414;
+  border-radius: 3px;
+  background: radial-gradient(ellipse at 50% 40%, #f1e6c8, #d9c79c);
+  cursor: pointer;
+}
+#bag .item.kort.mork .minikort { background: radial-gradient(ellipse at 50% 40%, #d8b8a0, #9a6a58); border-color: #6a1408; }
+#bag .item.kort .hornet {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: #3a2414;
+  border: 1px solid #c9a24f;
+  color: #f1e6c8;
+  font-size: 10px;
+  line-height: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+#bag .item.empty { min-height: 36px; min-width: 26px; border: 1px dashed #4a4438; justify-content: center; align-items: center; }
+/* Märken och ord på ett kort: Kraft +1, förbannad, och en räknare i hörnet. */
+.okort .ok-marken { display: flex; gap: 5px; justify-content: center; margin: 4px 0 2px; flex-wrap: wrap; }
+.okort .ok-marken span { font-size: 10.5px; padding: 1px 6px; border: 1px solid #8a6a3a; border-radius: 3px; background: #efe2bf; }
+.okort .ok-sigill { text-align: center; font-size: 10.5px; letter-spacing: 0.1em; color: #6a1408; margin: 2px 0; }
+.okort .ok-hornet {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #3a2414;
+  color: #f1e6c8;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+.okort .ok-front:has(.ok-hornet) .ok-namn { padding: 0 24px; }
 #helpBtn {
   width: 26px;
   height: 26px;
@@ -1003,8 +1053,9 @@ body.touch #side { overflow-y: auto; }
   #top #status, #top #bag { flex-wrap: nowrap; justify-content: flex-start; }
   #top #bag { flex: 0 0 auto; }
   #top .hudicon { padding: 1px 5px; white-space: nowrap; }
-  #top #bag .item .namn { display: none; }
-  #top #bag .item.empty { min-width: 1.6em; }
+  #top #bag .item.kort .minikort { width: 16px; height: 22px; }
+  #top #bag .item.kort { padding: 1px 3px; }
+  #top #bag .item.empty { min-width: 18px; min-height: 22px; }
   body.touch #game.active { padding-bottom: calc(var(--nere, 170px) + 8px); }
   body.touch #pad {
     position: fixed;

@@ -113,6 +113,11 @@
     "knapp_dra": "Pull back",
     "tecken_morker": "The lantern is out. You see only the room you stand in, but not its doors: you must feel your way.",
     "tecken_tom_plats": "An empty place in your bag. You can carry {max} items.",
+    "foremal_kraft": "Strength +{n}",
+    "foremal_forsvar": "Defence +{n}",
+    "foremal_forbannad": "cursed",
+    "foremal_vander_en": "It turns next round.",
+    "foremal_vander_flera": "It turns in {n} rounds.",
     "tryck_tangent": "Press {tangent}",
     "tryck_knapp": "Tap {knapp}",
 

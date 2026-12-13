@@ -6,6 +6,19 @@ spelar.
 
 ## 2026-12-13
 
+### Nya kortsorter, steg 1: föremålskorten
+
+- Väskan är tre små kort med föremålets bild i stället för tecken och
+  namn; en tom plats är en streckad ram. Ett klick visar kortet stort i
+  kortvisningen med namnet, beskrivningen och Kraft eller Försvar som
+  märken (`itemCard` i `web/app.js`). Ett förbannat föremål blir mörkt
+  med ordet förbannad först när förbannelsen har visat sig, eller när ett
+  föremål med två sidor har vänt. Ett föremål som vänder efter några
+  rundor har rundorna kvar i hörnet, som också står i förklaringen
+  (`foremal_*` i `data/spelarsidan.json`). Tornet skickar bilden,
+  värdena, förbannelsen och rundorna (`itemView` i `items.go`).
+  Förslaget: docs/nya-kortsorter.md.
+
 ### Vandringspanelen, steg 3: dokumenten
 
 - README under "Vad en spelare ser" och styrningen, CLAUDE.md under

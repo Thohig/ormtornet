@@ -84,6 +84,14 @@ type itemView struct {
 	Namn        string `json:"namn"`
 	Beskrivning string `json:"beskrivning"`
 	Kvar        int    `json:"kvar,omitempty"`
+	// Föremålskortet i väskan (docs/nya-kortsorter.md): bilden, Kraft och
+	// Försvar, om förbannelsen eller den andra sidan har visat sig, och
+	// rundorna tills ett föremål med två sidor vänder.
+	Bild      string `json:"bild"`
+	Kraft     int    `json:"kraft,omitempty"`
+	Forsvar   int    `json:"forsvar,omitempty"`
+	Forbannad bool   `json:"forbannad,omitempty"`
+	Rundor    int    `json:"rundor,omitempty"`
 }
 
 func (d *Data) itemType(id string) *ItemType {
@@ -532,7 +540,16 @@ func (g *Game) itemViews(p *Player) []itemView {
 	var out []itemView
 	for _, it := range p.items {
 		if t := g.data.itemType(it.ID); t != nil {
-			out = append(out, itemView{ID: t.ID, Tecken: t.Tecken, Namn: t.Namn, Beskrivning: t.Beskrivning, Kvar: it.uses})
+			v := itemView{ID: t.ID, Tecken: t.Tecken, Namn: t.Namn, Beskrivning: t.Beskrivning, Kvar: it.uses,
+				Bild: cardImage(t.Bild, t.ID), Kraft: t.Kraft, Forsvar: t.Forsvar,
+				Forbannad: len(it.cursed) > 0 || it.turned}
+			if it.ID == "kniv_minns" {
+				v.Kraft += min(it.kills, knifeMax)
+			}
+			if t.VanderRundor > 0 && !it.turned {
+				v.Rundor = max(1, t.VanderRundor-it.rounds)
+			}
+			out = append(out, v)
 		}
 	}
 	return out
