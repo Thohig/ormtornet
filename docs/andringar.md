@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-13
 
+### Ljuden hörs
+
+- När ett ljudkort kommer spelar sidan ett dämpat ljud, som genom en
+  vägg: ett tungt andetag, mynt som klirrar, ett skrik eller ett dovt
+  slag. Det hörs från vänster eller höger efter var det kommer ifrån på
+  kartan (`heard` i `web/audio.js`, docs/ljuden-som-kort.md, steg 4).
+
 ### Riktningen på ljudkorten
 
 - Andetagen, näven och skriket har en pil i bildens hörn åt det håll de

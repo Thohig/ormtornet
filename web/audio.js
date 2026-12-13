@@ -385,6 +385,59 @@ const Sound = (() => {
     tone(38, 30, "sine", 0.18 * near + 0.05, 0.1, 3, false);
   }
 
+  // ---- Det man hör genom väggarna (docs/ljuden-som-kort.md) ----
+
+  // Hur långt åt vänster (-1) eller höger (1) ett ljud från ett väderstreck
+  // hörs, som kartan står: norr pekar snett uppåt höger.
+  const PAN = { n: 0.6, no: 1, o: 0.6, so: 0, s: -0.6, sv: -1, v: -0.6, nv: 0 };
+
+  // distant spelar ljuden som fn gör dämpade, som genom en vägg, och åt
+  // det håll mot säger. Hjälparna kopplar till master när de anropas, så
+  // master byts mot vägen genom väggen så länge fn spelar.
+  function distant(mot, fn) {
+    const saved = master;
+    const wall = ctx.createBiquadFilter();
+    wall.type = "lowpass";
+    wall.frequency.value = 900;
+    let into = wall;
+    if (ctx.createStereoPanner) {
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = PAN[mot] || 0;
+      pan.connect(wall);
+      into = pan;
+    }
+    wall.connect(saved);
+    master = into;
+    try {
+      fn();
+    } finally {
+      master = saved;
+    }
+  }
+
+  const heardSounds = {
+    // Något andas bakom väggen: ett långt, tungt andetag.
+    andetag() {
+      const f = noiseHit(brown, "lowpass", 260, 0.32, 1.1, 1.6, false);
+      f.frequency.linearRampToValueAtTime(420, ctx.currentTime + 1.1);
+      tone(44, 40, "sine", 0.12, 1.0, 1.6, false);
+    },
+    // Någon tar en näve: mynt som klirrar långt bort.
+    nave() {
+      [0, 0.08, 0.15, 0.27, 0.34].forEach((d, i) => tone(1900 + i * 230, 1700 + i * 200, "triangle", 0.05, 0.002, 0.25, true, d));
+    },
+    // Ett skrik, kort och dovt.
+    skrik() {
+      tone(640, 360, "sawtooth", 0.06, 0.06, 0.9, true);
+      noiseHit(white, "bandpass", 1100, 0.05, 0.05, 0.8, true);
+    },
+    // Ljud genom väggarna: ett dovt slag.
+    ljud() {
+      tone(82, 46, "sine", 0.22, 0.005, 0.4, false);
+      noiseHit(brown, "lowpass", 260, 0.15, 0.005, 0.3, true);
+    },
+  };
+
   const effects = {
     intro,
     // När tornet talar till en vandrare: en viskning med en låg ton under.
@@ -657,6 +710,13 @@ const Sound = (() => {
     },
     level(level) {
       setHeart(level);
+    },
+    // heard spelar ljudet för ett kort med något man hör, dämpat och åt
+    // det håll det kommer ifrån.
+    heard(slag, mot) {
+      if (!ctx || !heardSounds[slag]) return;
+      if (ctx.state === "suspended") ctx.resume();
+      distant(mot, heardSounds[slag]);
     },
     play(name) {
       if (!ctx || !effects[name]) return;

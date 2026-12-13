@@ -472,8 +472,8 @@ Skriv dit när ett steg är klart.
   genomgången av alla dubbletter. Allt är byggt (2026-12-13).
 - [docs/ljuden-som-kort.md](docs/ljuden-som-kort.md): förslaget att det
   man hör (andetagen, näven, skriket och ljuden genom väggarna) blir
-  spelkort med kortrader i loggen, och ljud man hör på riktigt. Byggs
-  i steg; Stegen säger vad som är klart.
+  spelkort med kortrader i loggen, med pilen åt det håll de kommer
+  ifrån och ljud man hör på riktigt. Allt är byggt (2026-12-13).
 - [docs/lobbyn.md](docs/lobbyn.md): lobbyn som en egen skärm vid tornets
   fot, med tornet i skymningen, lyktorna, tornets namn, läget, Redo,
   välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).

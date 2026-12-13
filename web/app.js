@@ -513,6 +513,8 @@ function handle(msg) {
         break;
       }
       Log.push(msg.text, msg.c, msg.svar, msg.kort);
+      // Det man hör hörs också, dämpat och från rätt håll (web/audio.js).
+      if (msg.kort) Sound.heard(msg.kort.slag, msg.kort.mot);
       break;
     case "rum":
       Log.room(msg);
