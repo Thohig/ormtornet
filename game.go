@@ -419,17 +419,20 @@ type Game struct {
 	slain   map[int]int // varelser som har fällts den här vandringen, och av vem (here.go)
 	hearing bool        // rundan avgörs, och ljuden samlas till rumsblocken (sounds.go)
 	atGate  bool        // det första rumsblocket: ljuden från portarna står i blocket (tellRoom)
-	mu      sync.Mutex
-	base    *Data // datafilerna som de är
-	data    *Data // datafilerna med svårighetens förval
-	cfg     Config
-	size    int           // tornets bredd och höjd i rum
-	sunMax  int           // solens rundor i det här tornet
-	turn    time.Duration // turtiden under den här vandringen
-	rooms   [][]Room
-	players [maxPlayers]*Player
-	nextID  int
-	level   int
+	// resolving: rundan avgörs, och korten samlas till rundans
+	// sammanfattning. Utanför den kommer ett kort genast (lineCard).
+	resolving bool
+	mu        sync.Mutex
+	base      *Data // datafilerna som de är
+	data      *Data // datafilerna med svårighetens förval
+	cfg       Config
+	size      int           // tornets bredd och höjd i rum
+	sunMax    int           // solens rundor i det här tornet
+	turn      time.Duration // turtiden under den här vandringen
+	rooms     [][]Room
+	players   [maxPlayers]*Player
+	nextID    int
+	level     int
 
 	phase     string
 	leaveWait time.Duration // hur länge lobbyn väntar på den som har gått innan vandringen kan starta
@@ -1823,6 +1826,7 @@ func (g *Game) resolve() {
 	}
 	sunBefore := g.sun
 	snap, wakes := g.snapshot(), g.wakes
+	g.resolving = true
 	g.hearing = true // ljuden samlas till rumsblocken
 	g.clearMoves()
 	g.wanderMonsters()
@@ -1865,6 +1869,7 @@ func (g *Game) resolve() {
 	g.towerEventTick()
 	g.replayNote()
 	g.summarize(snap, wakes)
+	g.resolving = false
 	g.soundAll("runda")
 	inside := 0
 	for _, p := range g.players {

@@ -196,6 +196,17 @@ func drain(c *Client) [][]byte {
 // Ekot ger ett spelkort som kommer genast och står i Din vandring: Ett eko
 // på nivå 1 och Tornet förändras, med raden om nivåbytet, när nivån byts.
 // Datorspelarna får inget.
+// onlySlag ger korten av sorten slag.
+func onlySlag(list []cardMsg, slag string) []cardMsg {
+	var out []cardMsg
+	for _, m := range list {
+		if m.Kort.Slag == slag {
+			out = append(out, m)
+		}
+	}
+	return out
+}
+
 func TestLevelChangeCard(t *testing.T) {
 	g, a, b := startTwo(t)
 	p := a.player
@@ -204,14 +215,15 @@ func TestLevelChangeCard(t *testing.T) {
 	messagesOf[cardMsg](b, "kort")
 	g.round = g.data.Avslojande.LedtradVarNRunda
 	g.updateLevel()
-	got := messagesOf[cardMsg](a, "kort")
+	// Ledtråden kommer som ett eget kort (ledtrad), också genast.
+	got := onlySlag(messagesOf[cardMsg](a, "kort"), "nivabyte")
 	if len(got) != 1 || got[0].Kort.Slag != "nivabyte" || got[0].Kort.Rubrik != g.data.Text("kort_eko") || !contains(g.data.Avslojande.Ekon["1"], got[0].Kort.Text) {
 		t.Fatalf("ekot på nivå 1: %+v", got)
 	}
 	g.round++
 	g.sun = g.sunMax / 2
 	g.updateLevel()
-	got = messagesOf[cardMsg](a, "kort")
+	got = onlySlag(messagesOf[cardMsg](a, "kort"), "nivabyte")
 	if len(got) != 1 || got[0].Kort.Rubrik != g.data.Text("kort_forandras") {
 		t.Fatalf("nivåbytet: %+v", got)
 	}
@@ -609,6 +621,7 @@ func TestLineCards(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
 	room := putInRoom(g, p, 4, 4)
+	g.resolving = true // korten samlas som när rundan avgörs
 	room.HasExit, room.Exit, room.Shut = true, North, true
 	g.move(p, North, 0)
 	cards := g.roundCardsOf(p)

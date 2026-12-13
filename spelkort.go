@@ -115,7 +115,14 @@ func (g *Game) lineCard(p *Player, slag, bild, rubrik, text, class string, svag 
 	if bild == "" {
 		bild = slag
 	}
-	g.cardLog(p, gameCard{Slag: slag, Bild: bild, Rubrik: rubrik, Text: text, Svag: svag})
+	c := gameCard{Slag: slag, Bild: bild, Rubrik: rubrik, Text: text, Svag: svag}
+	// Efter rundans sammanfattning, som när nivån byts, kommer kortet
+	// genast och står i Din vandring i rundan som just avgjordes.
+	if !g.resolving {
+		g.nowCard(p, c)
+		return
+	}
+	g.cardLog(p, c)
 }
 
 // nowCard visar ett kort genast, utanför rundan, till exempel när tornet

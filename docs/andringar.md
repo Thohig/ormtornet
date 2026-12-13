@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-13
 
+### Korten vid nivåbytet
+
+- Nivån byts efter rundans sammanfattning, så korten för ledtrådarna,
+  Pilgrimens dryck och förklaringarna på nivå 4 kom bara som en kortrad
+  och föll bort ur Din vandring. Ett kort som kommer efter
+  sammanfattningen visas nu genast och står i Din vandring
+  (`resolving` och `lineCard`).
+
 ### Loggen under vandringen
 
 - Under vandringen står bara rundan som pågår i loggen: rummet, som följer
