@@ -15,6 +15,8 @@ eller leder tornet.
   lite chansar mer, och den som bär ormens blick mindre.
 - AI-spelarna går efter guldet ur sprickan, packningen, kistan och
   klirret från den som bär mest, och går runt rasade rum.
+- AI-spelarna får varsel och går runt rum där varslet lovar en fälla
+  eller en varelse, och ett brev som pekar mot kammaren leder dem dit.
 
 ### Sex klasser
 

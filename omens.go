@@ -77,8 +77,10 @@ func (g *Game) omenRoom(p *Player) (int, int, bool) {
 	return c[0], c[1], true
 }
 
-// dealOmens ger varje människa i tornet ett varsel om sin omgivning. Den som
-// inte har något rum att få varsel om får en vanlig ledtråd.
+// dealOmens ger varje vandrare i tornet ett varsel om sin omgivning. Den som
+// inte har något rum att få varsel om får en vanlig ledtråd. AI-spelarna
+// minns varslen och går helst runt det som väntar (docs/modigare-ai.md,
+// steg 4).
 func (g *Game) dealOmens() {
 	g.dealOmensTo(func(*Player) bool { return true })
 }
@@ -87,7 +89,7 @@ func (g *Game) dealOmens() {
 func (g *Game) dealOmensTo(who func(*Player) bool) {
 	v := &g.data.Avslojande.Varsel
 	for _, p := range g.players {
-		if p == nil || p.bot != nil || p.Status != statusIn || !who(p) {
+		if p == nil || p.Status != statusIn || !who(p) {
 			continue
 		}
 		x, y, ok := g.omenRoom(p)
@@ -114,6 +116,12 @@ func (g *Game) dealOmensTo(who func(*Player) bool) {
 		g.logTo(p, text, "info")
 		g.sendCard(p, gameCard{Slag: "varsel", Bild: "varsel", Rubrik: g.data.Text("kort_varsel"), Text: text})
 		g.omens = append(g.omens, omenNote{X: x, Y: y, What: r.omen, To: p.Name, Round: g.round})
+		if p.bot != nil {
+			if p.bot.omens == nil {
+				p.bot.omens = map[pos]string{}
+			}
+			p.bot.omens[pos{x, y}] = kind
+		}
 	}
 }
 

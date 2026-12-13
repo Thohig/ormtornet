@@ -197,3 +197,25 @@ func TestBotFollowsLures(t *testing.T) {
 		t.Fatal("vägen går genom det rasade rummet")
 	}
 }
+
+// AI-spelarna får varsel och går helst runt ett rum där varslet lovar en
+// fälla (steg 4).
+func TestBotOmens(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	p.bot = &botBrain{pers: &g.data.AI.Personligheter[0]}
+	g.data.Monster.Chans, g.data.Regler.Handelsechans = 0, 1
+	g.level = 2
+	g.dealOmens()
+	if len(p.bot.omens) != 1 {
+		t.Fatalf("AI-spelaren fick %d varsel", len(p.bot.omens))
+	}
+	for q, kind := range p.bot.omens {
+		if kind != "falla" || p.bot.omenCost(q) != botOmenCost {
+			t.Fatalf("varslet %q kostar %d", kind, p.bot.omenCost(q))
+		}
+	}
+	if p.bot.omenCost(pos{-5, -5}) != 0 {
+		t.Fatal("ett rum utan varsel kostar något")
+	}
+}

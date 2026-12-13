@@ -653,6 +653,10 @@ func (g *Game) readLetter(p *Player) {
 			if tip := g.letterTip(p); tip != "" {
 				g.logTo(p, tip, "info")
 				text += " " + tip
+				// AI-spelaren följer brevet mot kammaren som ormens andetag.
+				if monster, x, y := g.letterTarget(p); !monster {
+					p.heardSerpent(x, y)
+				}
 			}
 			if t := g.data.itemType("brev"); t != nil {
 				g.addCard(p, gameCard{Slag: "brev", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Namn, Text: text})
@@ -666,6 +670,19 @@ func (g *Game) readLetter(p *Player) {
 // letterTip är det brevet pekar mot i just det här tornet: närmaste
 // varelse, och annars kammaren.
 func (g *Game) letterTip(p *Player) string {
+	monster, x, y := g.letterTarget(p)
+	switch {
+	case monster:
+		return g.data.Text("brev_tips_varelse", "horn", g.hornToward(p.X, p.Y, x, y))
+	case x == p.X && y == p.Y:
+		return ""
+	}
+	return g.data.Text("brev_tips_kammare", "horn", g.hornToward(p.X, p.Y, x, y))
+}
+
+// letterTarget är rummet brevet pekar mot: närmaste varelse (monster är
+// sant), och annars kammaren.
+func (g *Game) letterTarget(p *Player) (monster bool, x, y int) {
 	var near *Monster
 	best := 0
 	for _, m := range g.monsters {
@@ -675,13 +692,10 @@ func (g *Game) letterTip(p *Player) string {
 		}
 	}
 	if near != nil {
-		return g.data.Text("brev_tips_varelse", "horn", g.hornToward(p.X, p.Y, near.X, near.Y))
+		return true, near.X, near.Y
 	}
-	cx, cy := g.chamber()
-	if cx == p.X && cy == p.Y {
-		return ""
-	}
-	return g.data.Text("brev_tips_kammare", "horn", g.hornToward(p.X, p.Y, cx, cy))
+	x, y = g.chamber()
+	return false, x, y
 }
 
 // itemCard lägger föremålets spelkort: namnet och vad det gör, som inte

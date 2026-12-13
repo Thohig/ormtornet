@@ -176,3 +176,12 @@ och byggdes inte.
    stället för 2 %. Det lösa guldet där kammaren låg och skinnet går AI:n
    inte efter: ingen hör var det ligger.
    *Byggt 2026-12-13.*
+4. Varsel och brev: AI-spelarna får varsel som människorna och går hellre
+   fyra rum längre än in i ett rum där varslet lovar en fälla eller en
+   varelse (`omenCost`). Ett brev som pekar mot kammaren ger AI:n samma
+   ledtråd som ormens andetag (`letterTarget` i `items.go`). Ingen mätbar
+   skillnad i simuleringen (Nådde kammaren 25 %): varslen kommer från
+   nivå 2 och bara varannan gång, och de flesta breven pekar mot en
+   varelse. Ändringen står kvar, så att AI:n vet lika mycket som en
+   människa.
+   *Byggt 2026-12-13.*
