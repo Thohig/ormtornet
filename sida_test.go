@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -35,6 +36,17 @@ func TestWriteSiteVersions(t *testing.T) {
 	// engelskt torn (web/repris-sida.js).
 	if b, err := os.ReadFile(filepath.Join(dir, "texter", "spelarsidan.en.js")); err != nil || !strings.Contains(string(b), `"sprak":"en"`) {
 		t.Errorf("texter/spelarsidan.en.js: %v %.80s", err, b)
+	}
+	// Vandrarens bok för salen, på båda språken, med alla klasser.
+	for _, lang := range []string{"sv", "en"} {
+		b, err := os.ReadFile(filepath.Join(dir, "texter", "bok."+lang+".json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var v bookView
+		if err := json.Unmarshal(b, &v); err != nil || v.Sprak != lang || len(v.Klasser) != len(data.Klasser) || len(v.Foremal) == 0 {
+			t.Errorf("texter/bok.%s.json: %v, %s, %d klasser", lang, err, v.Sprak, len(v.Klasser))
+		}
 	}
 	for _, page := range []string{"index.html", "repris.html"} {
 		b, err := os.ReadFile(filepath.Join(dir, page))

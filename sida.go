@@ -101,6 +101,19 @@ func writeSite(dir string, data *Data, other ...*Data) error {
 			return err
 		}
 	}
+	// Vandrarens bok i salen, innan man är i ett torn: bokens innehåll är
+	// detsamma i alla torn (book i bok.go), så det står som en fil på
+	// varje språk (hamta i web/bok.js).
+	for _, d := range append([]*Data{data}, other...) {
+		b, err := json.Marshal(d.book())
+		if err != nil {
+			return err
+		}
+		b = append(renderJSON(b, d.Lang), '\n')
+		if err := writeFile(filepath.Join(dir, "texter", "bok."+d.Lang+".json"), b); err != nil {
+			return err
+		}
+	}
 	return versionPages(dir, siteVersion())
 }
 

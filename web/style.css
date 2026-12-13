@@ -1967,20 +1967,6 @@ body:not(.touch) #spelkort { width: 165px; }
 #bokSida .bok-rad.om { color: #2a4a5e; }
 #bokSida .bok-rad.spar { color: #5a4a36; }
 #bokSida .bok-rad.bad { color: #8a2a18; }
-#bokSida .bok-mott {
-  width: fit-content;
-  margin: 4px 0 -16px auto;
-  padding: 1px 6px;
-  border: 1px solid #2a4a5e;
-  border-radius: 3px;
-  color: #2a4a5e;
-  background: rgba(244, 232, 204, 0.85);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-shadow: none;
-  transform: rotate(4deg);
-}
 @media (max-width: 700px) {
   #bokSida .bok-lek:has(.bok-kort) { grid-template-columns: 1fr 1fr; gap: 10px; }
   #bokSida .ok-bild { width: 80px; height: 70px; }

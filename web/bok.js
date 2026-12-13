@@ -2,10 +2,10 @@
 // spelarsidan, med flikar. Grundernas texter är sidans egna (bok_* i
 // data/spelarsidan.json). Resten kommer från tornet (GET /bok, bok.go) på
 // tornets språk: klasserna, och föremålen, kombinationerna, varelserna,
-// fällorna, händelserna och ormens kort, alla öppna från början. Det man
-// har mött får märket Mött: tornet säger det i tillståndet (bok), och
-// webbläsaren sparar det i localStorage, från vandring till vandring. Boken
-// öppnas med B, knappen i styrningen och knappen i introt, och stängs med
+// fällorna, händelserna och ormens kort, alla öppna från början och lika
+// för alla. I salen, innan man är i ett torn, står samma innehåll i en fil
+// från sidbygget (texter/bok.<språk>.json, writeSite i sida.go). Boken
+// öppnas med B, knappen i styrningen, i lobbyn och i salen, och stängs med
 // B, Esc, ✕ eller ett klick utanför. På GitHub Pages har boken också
 // fliken Annalerna, med de bästa vandringarna i molnet från tornväktaren
 // (docs/niva4.md, Annalerna), där ens egna rader märks du.
@@ -21,7 +21,6 @@ window.Bok = (() => {
     foremal: "foremal", kombinationer: "kombination", varelser: "varelse",
     fallor: "falla", handelser: "handelse", ormen: "ormkort",
   };
-  const NYCKEL = "ormtornet-bok";
   let flik = "grunder";
   let innehall = null; // svaret från /bok
   let hamtar = null;
@@ -53,29 +52,6 @@ window.Bok = (() => {
     return mina.some((m) => m.id === id && m.namn === namn);
   }
 
-  // mott är allt man har mött, i den här webbläsaren.
-  const mott = new Set();
-  try {
-    for (const k of JSON.parse(localStorage.getItem(NYCKEL) || "[]")) mott.add(k);
-  } catch {}
-
-  // merge lägger till det tornet säger att man har mött.
-  function merge(lista) {
-    if (!Array.isArray(lista)) return;
-    let nytt = false;
-    for (const k of lista) {
-      if (!mott.has(k)) {
-        mott.add(k);
-        nytt = true;
-      }
-    }
-    if (!nytt) return;
-    try {
-      localStorage.setItem(NYCKEL, JSON.stringify([...mott]));
-    } catch {}
-    if (oppen()) rita();
-  }
-
   function el(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -91,7 +67,10 @@ window.Bok = (() => {
   // att den följer tornets språk och innehåll.
   function hamta() {
     if (hamtar) return hamtar;
-    hamtar = fetch("/bok?sprak=" + UI.sprak, { cache: "no-store" })
+    // Utan torn (salen på Pages) står boken i en fil bredvid sidan.
+    const utanTorn = window.Natet && !window.Natet.moln;
+    const url = utanTorn ? "texter/bok." + UI.sprak + ".json" : "/bok?sprak=" + UI.sprak;
+    hamtar = fetch(url, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((v) => {
         innehall = v;
@@ -169,13 +148,12 @@ window.Bok = (() => {
   }
 
   // kort bygger ett spelkort i boken, med framsidan upp: rubriken, bilden,
-  // texten och raderna under, och märket Mött om man har mött det.
-  function kort(c, rader, harMott) {
+  // texten och raderna under.
+  function kort(c, rader) {
     const k = el("div", "okort vand bok-kort");
     const inner = el("div", "ok-inner");
     const front = el("div", "ok-front");
     front.appendChild(el("div", "ok-namn", c.rubrik));
-    if (harMott) front.appendChild(el("div", "bok-mott", t("bok_mott")));
     const bild = el("div", "ok-bild");
     bild.innerHTML = Kort.bild(c.bild);
     front.appendChild(bild);
@@ -193,7 +171,6 @@ window.Bok = (() => {
       sida.appendChild(el("p", "bok-inledning", t(innehall ? "bok_fel" : "bok_laddar")));
       return;
     }
-    const slag = SLAG[flik];
     sida.appendChild(el("p", "bok-inledning", t("bok_" + flik + "_inledning")));
     const lek = el("div", "bok-lek");
     for (const c of innehall[flik] || []) {
@@ -208,7 +185,7 @@ window.Bok = (() => {
       } else {
         rader = [["om", c.om], ["spar", c.spar && t("bok_spar", { text: c.spar })]];
       }
-      lek.appendChild(kort(c, rader, mott.has(slag + ":" + c.id)));
+      lek.appendChild(kort(c, rader));
     }
     sida.appendChild(lek);
   }
@@ -373,5 +350,5 @@ window.Bok = (() => {
     open();
   }
 
-  return { open, close, toggle, oppen, merge, minVandring, visaAnnaler };
+  return { open, close, toggle, oppen, minVandring, visaAnnaler };
 })();

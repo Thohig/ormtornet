@@ -160,8 +160,10 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 - **boken**: Vandrarens bok, hjälpsidan i ett lager över spelarsidan
   med flikar (`web/bok.js`, `bok.go`, `GET /bok`, `bok_*` i
   `data/spelarsidan.json`, `bok` i `data/monster.json`,
-  `data/fallor.json`, `data/handelser.json` och `data/ormen.json`). Den visar allt från början, och det man har mött får
-  märket **Mött** (`learn` i `bok.go`, sparat i webbläsaren). På Pages
+  `data/fallor.json`, `data/handelser.json` och `data/ormen.json`). Den visar allt från början, likadant för
+  alla, utan märken för det man har mött (borttaget 2026-12-13). Den finns
+  i salen, i lobbyn och under vandringen; i salen läser den
+  `texter/bok.<språk>.json` från sidbygget (`writeSite` i `sida.go`). På Pages
   har den också fliken **Annalerna**, Tornets annaler från tornväktaren
   (`vaktare_annaler.go`, docs/niva4.md). Den får
   aldrig visa namnen eller säga rakt ut vad tornet är
@@ -402,7 +404,7 @@ Skriv dit när ett steg är klart.
   vägar växer fram runda för runda. Allt är byggt; avsnittet Att prova
   säger vad som behöver provas i spel.
 - [docs/vandrarens-bok.md](docs/vandrarens-bok.md): hjälpsidan
-  Vandrarens bok, med allt öppet och märket Mött på det man har mött.
+  Vandrarens bok, med allt öppet för alla, i salen och i tornet.
   Allt är byggt;
   avsnittet Inte byggt säger vad som återstår.
 - [docs/ideer.md](docs/ideer.md): idéer för framtida utbyggnad, spånade

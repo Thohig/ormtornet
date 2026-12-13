@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-13
 
+### Vandrarens bok i salen, utan märket Mött
+
+- Salen har knappen Vandrarens bok, som lobbyn. Boken visar allt från
+  början, likadant för alla, också innan man har gått in i ett torn.
+- Märket Mött är borttaget. Tornet håller inte längre reda på vad var och
+  en har mött, och webbläsaren sparar det inte.
+
 ### Till salen fastnade i introt
 
 - Till salen i lobbyn och i slutet visade introts torn och sedan

@@ -144,7 +144,6 @@ func (g *Game) give(p *Player, id string) bool {
 	if t == nil {
 		return false
 	}
-	g.learn(p, "foremal", id)
 	if t.Brev {
 		g.readLetter(p)
 		return true
@@ -171,7 +170,6 @@ func (g *Game) catchItem(p *Player, it *Item) {
 		g.logTo(p, g.data.Text("foremal_ligger_full", "foremal", t.found()), "dim")
 		return
 	}
-	g.learn(p, "foremal", it.ID)
 	p.items = append(p.items, it)
 	p.stats.items++
 	g.chronicle("kronika_foremal", "namn", p.Name, "foremal", t.found(), "bild", cardImage(t.Bild, t.ID))
@@ -357,7 +355,6 @@ func (g *Game) combine(p *Player) {
 			return
 		}
 		g.replaceItem(p, newItemFrom(t, a, b), a, b)
-		g.learn(p, "kombination", t.ID)
 		if text := pick(t.Fogas); text != "" {
 			g.logTo(p, text, "syn")
 		}
@@ -721,7 +718,6 @@ func (g *Game) curse(p *Player, id string) bool {
 			it.cursed = map[string]bool{}
 		}
 		it.cursed[id] = true
-		g.learn(p, "forbannelse", id)
 		if t := g.data.itemType(id); t != nil {
 			text := pick(t.Forbannelse)
 			if text != "" {
@@ -781,7 +777,6 @@ func (g *Game) ageItems(p *Player) {
 // visar sig, och det som händer.
 func (g *Game) turnItem(p *Player, it *Item, t *ItemType) {
 	it.turned = true
-	g.learn(p, "vander", t.ID)
 	text := pick(t.Vander)
 	if text != "" {
 		g.logTo(p, text, "varn")

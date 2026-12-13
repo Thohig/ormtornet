@@ -4,13 +4,14 @@ En hjälpsida på spelarsidan med det man behöver veta om tornet: grunderna,
 klasserna, föremålen, kombinationerna, varelserna, fällorna, händelserna
 och ormens kort. Föreslagen och vald 2026-11-25 (variant B, upptäckt) och
 byggd samma dag i tre steg. Samma dag öppnades allt från början, med
-märket Mött på det man har mött.
+märket Mött på det man har mött. 2026-12-13 togs märket bort och boken
+kom till salen.
 
 ## Tanken
 
-Boken visar allt från början. Det man har mött i tornet får märket
-**Mött**, så att det finns något att samla. Två saker står ändå inte i
-boken:
+Boken visar allt från början, likadant för alla. Sedan 2026-12-13 står
+det inte vad man har mött (märket Mött togs bort), och boken finns i
+salen och i lobbyn. Två saker står ändå inte i boken:
 
 - **namnen**: rum, fällor och varelser har inga namn för spelarna, så
   boken visar den korta beskrivningen och aldrig `namn` ur `data/`,
@@ -29,7 +30,7 @@ rundor och klassernas Kraft och Försvar, står kvar.
 
 Varianterna som valdes bort först var A, en uppslagsbok med allt öppet,
 och C, boken med allt öppet för spelledaren på värdsidan. Boken är nu
-närmast A, med märket Mött från B.
+närmast A, och sedan märket Mött togs bort 2026-12-13 helt A.
 
 ## Att öppna och stänga
 
@@ -38,6 +39,7 @@ närmast A, med märket Mött från B.
 - Raden **B Vandrarens bok** i styrningen bakom ?.
 - Knappen **Boken** i översta raden, bara på en pekskärm, där styrningen
   inte syns.
+- Knappen **Vandrarens bok** i salen och i lobbyn.
 - Knappen **Vandrarens bok** i introts nedre högra hörn. Den tonas bort
   när man går in genom porten.
 
@@ -79,8 +81,6 @@ taget mot slutet, med en varning rundan innan och den sista öppen.
 
 ## Vad korten visar
 
-Alla kort har märket Mött under rubriken när man har mött det.
-
 - **Föremål**: namnet, bilden och beskrivningen, förbannelsen (den första
   texten under `forbannelse`) och det som händer när föremålet vänder
   (den första under `vander`).
@@ -93,31 +93,21 @@ Alla kort har märket Mött under rubriken när man har mött det.
 - **Händelser**: `rubrik` och `bok`.
 - **Ormen**: kortets `namn` och `bok`.
 
-## Det man har mött
+## I salen
 
-Det man har mött ger märket Mött. Tornet skriver in det vandraren möter (`learn` i `bok.go`) och skickar det
-i varje tillstånd som `bok`, en sorterad lista med nycklar som
-`varelse:krypare`. Listan börjar om för varje vandring (`placeAtCorner`).
+I salen finns inget torn att fråga. Bokens innehåll beror bara på `data/`
+och är detsamma i alla torn, så sidbygget skriver det som en fil på varje
+språk, `texter/bok.sv.json` och `texter/bok.en.json` (`book` i `bok.go`,
+`writeSite` i `sida.go`). `hamta` i `web/bok.js` läser filen när sidan är
+på Pages utan torn, och annars `GET /bok` från tornet.
 
-| Nyckel | När | Var |
-|---|---|---|
-| `foremal:<id>` | man får föremålet i väskan, eller läser ett brev | `give` i `items.go` |
-| `forbannelse:<id>` | föremålets förbannelse visar sig | `curse` i `items.go` |
-| `vander:<id>` | föremålet vänder | `turnItem` i `items.go` |
-| `kombination:<id>` | två föremål fogas ihop | `combine` i `items.go` |
-| `varelse:<id>` | en varelse syns i ens rum, inte i mörkret | `announceMonster` i `monster.go` |
-| `falla:<id>` | en fälla slår till, eller amuletten tar den | `trigger` i `events.go`, och `game.go` |
-| `handelse:<id>` | en händelse ger en ett spelkort | `tornhandelser.go` |
-| `ormkort:<id>` | man drar ett kort som ger guld | `take` i `serpent.go` |
-| `ormkort:<vakna-kortet>` | man ser uppvaknandet, i kammaren eller utanför | `wakeSerpent` i `serpent.go` |
+## Märket Mött, borttaget
 
-Förbannelserna och vändningarna skrivs fortfarande in men visas inte för
-sig; märket gäller föremålet. Spelarsidan lägger ihop listan med det den
-redan har (`Bok.merge`, som `app.js` anropar när tillståndet kommer) och
-sparar allt i `localStorage` under `ormtornet-bok`. Märkena växer alltså
-från vandring till vandring i samma webbläsare, oavsett torn och namn. Den som byter webbläsare eller
-tömmer den börjar om. På Pages gäller spelarens egen webbläsare, inte
-skalets.
+Fram till 2026-12-13 skrev tornet in det vandraren mötte (`learn` i
+`bok.go`) och skickade det i tillståndet som `bok`, och spelarsidan
+sparade det i `localStorage` under `ormtornet-bok` och märkte korten
+Mött. Allt det är borttaget; en gammal `ormtornet-bok` i webbläsaren
+används inte längre.
 
 ## Texterna
 
@@ -143,20 +133,18 @@ skalets.
 
 ## Koden
 
-- `bok.go`: `Book` bygger svaret på `GET /bok` (`bookView`, med
-  `classView` för klasserna och `bookCard` för resten), `learn` och
-  `learned` håller det vandraren har mött, och `wakeCardID` säger vilket
-  ormkort som väcker ormen. Adressen läggs till i `addHostRoutes` i
+- `bok.go`: `book` bygger bokens innehåll ur `data/` (`bookView`, med
+  `classView` för klasserna och `bookCard` för resten), `Book` ger det på
+  `GET /bok`, och `wakeCardID` säger vilket ormkort som väcker ormen. Adressen läggs till i `addHostRoutes` i
   `host.go` och fungerar därför både från tornets program och på Pages.
-- `web/bok.js`: modulen `Bok` med `open`, `close`, `toggle`, `oppen` och
-  `merge`. Innehållet hämtas varje gång boken öppnas, så att det följer
-  tornets språk och innehåll.
-- `web/index.html`: lagret `#bok`, knapparna `#bokBtn` och `#introBok` och
-  raden `#helpBok`. `web/app.js` kopplar knapparna och anropar
-  `Bok.merge`.
+- `web/bok.js`: modulen `Bok` med `open`, `close`, `toggle` och `oppen`.
+  Innehållet hämtas varje gång boken öppnas, så att det följer språket.
+- `web/index.html`: lagret `#bok`, knapparna `#bokBtn`, `#introBok`,
+  `#lobbyBok` och `#salenBok` och raden `#helpBok`. `web/app.js` kopplar
+  knapparna.
 - `web/style.css`: allt under `#bok`, `#bokSida`, `#introBok` och
   `#bokBtn`. Klasskorten återanvänder `.card`, de andra korten `.okort`
-  med framsidan upp, och märket är `.bok-mott`.
+  med framsidan upp.
 - Filerna i `web/` byggs in i programmet, så tornet måste startas om för
   att visa en ändring där.
 
@@ -165,12 +153,12 @@ skalets.
 - `bok_test.go`:
   - `TestBookHasAllClasses`: `GET /bok` ger alla klasser.
   - `TestBookBasicsTexts`: Grundernas avsnitt finns på båda språken.
-  - `TestBookLearnsWhatYouMeet`: föremål, förbannelse, fälla och varelse
-    skrivs in, och inget man inte har mött.
   - `TestBookHasNoNames`: inga namn på varelser eller fällor i boken, och
     inga hopfogade föremål bland föremålen.
-  - `TestBookLearnsEventsCombosAndSerpent`: kombinationer och ormkort
-    skrivs in, och boken har alla händelser, ormkort och kombinationer.
+  - `TestBookHasEventsCombosAndSerpent`: boken har alla händelser,
+    ormkort och kombinationer.
+- `sida_test.go`: `TestWriteSiteVersions` kräver bokens fil på båda
+  språken.
 - Testet för engelska kräver att alla nya texter är översatta.
 - Webbläsarprovet (`verktyg/webbprov.mjs`) gick igenom efter varje steg.
 - Boken provades för hand i webbläsaren på dator och telefon och på
@@ -190,22 +178,18 @@ skalets.
 4. Allt öppet från början, med märket Mött, och avsnitten Ormens namn,
    Varslen och Tornet förändras i Grunder. Byggt 2026-11-25, samtidigt
    som viskningen blev bara namnet (docs/avslojandet.md).
+5. Märket Mött borttaget, och boken i salen från en fil i sidbygget.
+   Byggt 2026-12-13.
 
 ## Att prova
 
-- Att märket Mött kommer under en riktig vandring, särskilt på
-  händelserna och uppvaknandet, som bara testerna och inlagda nycklar har
-  provat.
 - Om raden med åtta flikar, som blir två rader på datorn, är för lång.
 - Var knappen Boken står i översta raden på telefonen.
-- Om det blir för lätt när allt står öppet, och om märket Mött räcker
-  för att det ska kännas som att samla.
+- Om det blir för lätt när allt står öppet.
 - Om någon listar ut att namnet ska viskas, när boken inte säger det.
 
 ## Inte byggt
 
 - Ett klick på ett kort i boken visar det inte stort.
 - Förbannelserna hos de hopfogade föremålen står inte på deras kort.
-- Det man har mött följer webbläsaren, inte vandraren; det finns inget
-  sätt att flytta det eller börja om, utom att tömma webbläsaren.
 - Spelledaren har ingen egen version av boken med allt öppet (variant C).

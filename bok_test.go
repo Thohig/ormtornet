@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"slices"
 	"strings"
 	"testing"
 )
@@ -54,28 +53,6 @@ func TestBookBasicsTexts(t *testing.T) {
 	}
 }
 
-// Tornet skriver in i boken det vandraren möter, och skickar det i
-// tillståndet: föremål, förbannelser, varelser och fällor.
-func TestBookLearnsWhatYouMeet(t *testing.T) {
-	g, a, _ := startTwo(t)
-	p := a.player
-	putInRoom(g, p, 3, 3)
-	g.give(p, "svart_parla")
-	g.curse(p, "svart_parla")
-	g.trigger(p, g.data.trap("pilar"), 0)
-	g.addMonster(g.data.monsterType("krypare"), 3, 3)
-	g.announceMonster(p)
-	got := g.stateFor(p).Book
-	for _, want := range []string{"foremal:svart_parla", "forbannelse:svart_parla", "falla:pilar", "varelse:krypare"} {
-		if !slices.Contains(got, want) {
-			t.Errorf("%s saknas i boken: %v", want, got)
-		}
-	}
-	if slices.Contains(got, "varelse:yngel") || slices.Contains(got, "foremal:rep") {
-		t.Errorf("boken har sådant vandraren inte har mött: %v", got)
-	}
-}
-
 // Boken visar korta beskrivningar och aldrig namnen på fällor och
 // varelser, och inga hopfogade föremål än.
 func TestBookHasNoNames(t *testing.T) {
@@ -106,26 +83,9 @@ func TestBookHasNoNames(t *testing.T) {
 	}
 }
 
-// Steg 3: händelserna, de hopfogade föremålen och ormkorten skrivs in när
-// vandraren är med om dem, och boken har dem alla.
-func TestBookLearnsEventsCombosAndSerpent(t *testing.T) {
-	g, a, _ := startTwo(t)
-	p := a.player
-	putInRoom(g, p, 3, 3)
-	g.give(p, "mynt_hal")
-	g.give(p, "rep")
-	g.combine(p)
-	cx, cy := g.chamber()
-	p.X, p.Y = cx, cy
-	g.reveal(cx, cy)
-	g.deck = []string{"sover"}
-	g.take(p)
-	got := g.stateFor(p).Book
-	for _, want := range []string{"kombination:pendel", "ormkort:sover"} {
-		if !slices.Contains(got, want) {
-			t.Errorf("%s saknas i boken: %v", want, got)
-		}
-	}
+// Boken har alla händelser, hopfogade föremål och ormkort.
+func TestBookHasEventsCombosAndSerpent(t *testing.T) {
+	g := testGame(t)
 	v := g.Book()
 	if len(v.Handelser) != len(g.data.Handelser.Lista) || len(v.Ormen) != len(g.data.Ormen.Kort) || len(v.Kombinationer) == 0 {
 		t.Fatalf("%d händelser, %d ormkort, %d kombinationer", len(v.Handelser), len(v.Ormen), len(v.Kombinationer))

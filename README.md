@@ -178,10 +178,9 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      bakom **?** (eller tangenten `?` eller `H`) och visas en gång första
      vandringen, tills den tar slut. **Vandrarens bok** (B, raden B i
      styrningen, Boken i översta raden på telefonen eller knappen i
-     introts hörn) säger hur spelet går till, med varslen och
+     salen och lobbyn) säger hur spelet går till, med varslen och
      tornet som förändras, och visar alla klasser, föremål, kombinationer,
-     varelser, fällor, händelser och ormens kort. Det man har mött är
-     märkt Mött, sparat i webbläsaren
+     varelser, fällor, händelser och ormens kort, likadant för alla
      (`web/bok.js`, `bok.go`, `bok` i `data/monster.json`,
      `data/fallor.json`, `data/handelser.json` och `data/ormen.json`,
      [docs/vandrarens-bok.md](docs/vandrarens-bok.md)).
@@ -1122,8 +1121,8 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `difficulty.go` förvalen för svårighet
 - `classes.go` klasserna och valet av klass
 - `items.go` föremålen
-- `bok.go` Vandrarens bok: det vandraren har mött (`learn`) och bokens
-  innehåll på `GET /bok`
+- `bok.go` Vandrarens bok: bokens innehåll på `GET /bok`, och som
+  `texter/bok.<språk>.json` för salen på Pages
 - `items.go` också timglasets runda när solen har gått ner (`portGrace`)
 - `omens.go` varslen
 - `lattare.go` händelserna som gör vägen till kammaren lite lättare: källan, fällorna, den varma vägen, gången och varelsen som drar sig undan
@@ -1163,8 +1162,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
   - `repris.js` reprisen på slutskärmen
   - `repris.html` och `repris-sida.js` en delad repris från tornet i
     molnet, på GitHub Pages
-  - `bok.js` Vandrarens bok: flikarna, korten och märket Mött, sparat
-    i `localStorage`
+  - `bok.js` Vandrarens bok: flikarna och korten
   - `audio.js` allt ljud, skapat med Web Audio API, även stormen i introt
   - `kort.js` spelkortens och klasskortens bilder, ritade som SVG, och
     minikorten

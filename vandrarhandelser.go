@@ -261,7 +261,6 @@ func (g *Game) pullBack(p *Player) {
 	}
 	g.logTo(t, text, "varn")
 	g.soundTo(t, "ormen_ror")
-	g.learn(t, "handelse", "tillbaka")
 	g.addCard(t, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text, Stor: true})
 
 	g.giveGaze(p, g.gazeLength())
@@ -271,7 +270,6 @@ func (g *Game) pullBack(p *Player) {
 		g.soundTo(p, "skatt")
 	}
 	g.gazeCard(p, drog)
-	g.learn(p, "handelse", "blick")
 
 	for _, o := range g.inside() {
 		if o == p || o == t || o.Cellar > 0 {
