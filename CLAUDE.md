@@ -439,6 +439,10 @@ Skriv dit när ett steg är klart.
   språkbyte och raden SÅG, och `verktyg/provsammanfattning.mjs`. Allt är
   byggt (2026-12-13); provspelet står i
   [docs/provspel-2026-12-13.md](docs/provspel-2026-12-13.md).
+- [docs/provspel-2026-12-13-2.md](docs/provspel-2026-12-13-2.md): det
+  andra provspelet 2026-12-13, efter lobbyn, tornens nummer och kammaren
+  som flyttar i reprisen: inga fel i spelet, och brus i
+  provsammanfattningen som rättades.
 - [docs/smasakerna.md](docs/smasakerna.md): en dryck till för alla (två
   för Örtkvinnan), solgränsen i rundor för Tornet drar tillbaka, kistan,
   raset och mörkret på kartan, kompassen och timglaset, den som drogs in

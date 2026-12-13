@@ -24,7 +24,10 @@ const go = fs.readFileSync(path.join(rot, "spelkort.go"), "utf8");
 const motivDel = go.slice(go.indexOf("var cardImages"), go.indexOf("}", go.indexOf("var cardImages")));
 // Klasskorten visas i klassvalet och bland tecknen, inte som spelkort.
 const klassbilder = new Set(lasJson("data/klasser.json").klasser.map((k) => k.bild));
-const motiv = [...motivDel.matchAll(/"([a-z_0-9]+)"/g)].map((m) => m[1]).filter((k) => !klassbilder.has(k));
+// Några motiv är aldrig rundans kort: uppvaknandet visas som det stora
+// kortet mitt på kartan, och fackla och andas står bara i berättelsen.
+const andraKort = new Set(["vaknar", "fackla", "andas"]);
+const motiv = [...motivDel.matchAll(/"([a-z_0-9]+)"/g)].map((m) => m[1]).filter((k) => !klassbilder.has(k) && !andraKort.has(k));
 
 const raknare = () => new Map();
 const oka = (m, k, n = 1) => m.set(k, (m.get(k) || 0) + n);
