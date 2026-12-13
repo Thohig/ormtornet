@@ -28,8 +28,8 @@ senare ändringar står i [andringar.md](andringar.md).
   värdsida, samma inställningar överallt, rösterna och det lokala läget.
 - [missbruk.md](missbruk.md): hur servern kan missbrukas och skydden i
   fem steg.
-- [github-pages.md](github-pages.md): sidorna på GitHub Pages och hur de
-  byggs.
+- [github-pages.md](github-pages.md): sidorna på GitHub Pages, bygget och
+  publiceringen.
 - [gemensam-server.md](gemensam-server.md): servern som tre spel delar.
   Likadan i alla tre repona; ändra här och kopiera till de andra.
 
@@ -90,6 +90,10 @@ listan för provspelet med människor),
 I [historik/](historik/) ligger förslagen om det som har tagits bort
 eller ersatts. De beskriver inte spelet som det är.
 
+- [historik/server-forslaget.md](historik/server-forslaget.md) och
+  [historik/github-pages-forslaget.md](historik/github-pages-forslaget.md):
+  förslagen till tornet i molnet och tornet i spelledarens flik, med
+  stegen som de byggdes.
 - [historik/spelledaren.md](historik/spelledaren.md) och
   [historik/vardsida-tva-kolumner.md](historik/vardsida-tva-kolumner.md):
   värdsidan, borttagen 2026-12-13.

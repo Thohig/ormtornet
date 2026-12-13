@@ -151,7 +151,7 @@ Förslaget är att bygga det som ett eget steg sist, när annalerna finns.
 ## Från tornet till tornväktaren
 
 Idag säger tornet bara `redo` på stdout. Det räcker inte: tornväktarens ände
-av stdout stängs vid ett versionsbyte (server.md, steg 3), så det som
+av stdout stängs vid ett versionsbyte (historik/server-forslaget.md, steg 3), så det som
 tornet skriver efter bytet går förlorat.
 
 - **Tornväktaren frågar tornet** i stället, genom uttaget:
@@ -252,7 +252,7 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
      vandring i ett torn under tornväktaren (`TestVaktareOutcome`), där
      tornet håller utfallet tills tornväktaren frågar. Det är det som gör
      att utfallet tål ett versionsbyte; att den nya tornväktaren når de
-     övertagna tornen genom uttaget provades i steg 3 i server.md. Ett
+     övertagna tornen genom uttaget provades i steg 3 i historik/server-forslaget.md. Ett
      byte mitt i en vandring som sedan tar slut är inte provat för sig.
    - Molnprovet med 5 torn och 2 vandringar var: alla 10 vandringar kom
      fram till tornväktaren.
@@ -373,7 +373,7 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
      som inte står med, raden på slutskärmen, och en riktig vandring där
      den som blev kvar inte fick någon rad. Webbläsarprovet kördes inte.
 6. **Provspel.** Robotar i kliv in-torn och öppna torn samtidigt, och
-   människor på olika nät, som steg 9 i server.md.
+   människor på olika nät, som steg 9 i historik/server-forslaget.md.
    *Robotdelen gjord 2026-12-12*
    ([provspel/provspel-2026-12-12.md](provspel/provspel-2026-12-12.md)): `--klivin` i
    `verktyg/molnprov.mjs`, och tornväktaren hämtar utfallet innan ett
