@@ -327,7 +327,16 @@ const Log = (() => {
     box().querySelectorAll(".round").forEach(label);
   }
 
-  return { push, room, init, relabel, mark };
+  // clear tömmer loggen när en ny vandring börjar i lobbyn; den förra
+  // finns i krönikan (docs/kortare-logg.md).
+  function clear() {
+    queue.length = 0;
+    box().innerHTML = "";
+    stick = true;
+    $("logNew").hidden = true;
+  }
+
+  return { push, room, init, relabel, mark, paint, clear };
 })();
 Log.init();
 
@@ -440,6 +449,11 @@ function handle(msg) {
   switch (msg.t) {
     case "state":
       if (state && state.phase !== msg.phase && msg.phase === "spel") lastTick = -1;
+      // En ny vandring börjar i lobbyn: en ny logg och nya rader i lobbyn.
+      if (state && state.phase !== "lobby" && msg.phase === "lobby") {
+        Log.clear();
+        $("lobbyRader").innerHTML = "";
+      }
       // Styrningen hör till vandringen och ska inte ligga över slutkortet.
       if (state && state.phase === "spel" && msg.phase !== "spel") toggleHelp(false);
       state = msg;
@@ -479,6 +493,11 @@ function handle(msg) {
       break;
     case "log":
       if (msg.forsta && seenOnce(msg.forsta)) break;
+      // Före vandringen står raderna i lobbyn, inte i loggen (docs/lobbyn.md).
+      if (!state || state.phase === "lobby") {
+        lobbyLine(msg.text, msg.c);
+        break;
+      }
       Log.push(msg.text, msg.c, msg.svar);
       break;
     case "rum":
@@ -548,6 +567,7 @@ async function changeLanguage(lang, againIntro) {
     renderTop();
     renderOverlay();
     renderChoose();
+    renderLobby();
     restoreTip();
   }
   if (!againIntro) return;
@@ -2023,8 +2043,12 @@ function lobbyLage(left) {
 // och visas först när den börjar.
 function renderLobby() {
   if (!state || state.phase !== "lobby") return;
-  $("lobbyNamn").textContent = t("lobby_rubrik");
-  $("lobbyOm").textContent = t("lobby_om", { storlek: state.size });
+  const om = state.lobby || {};
+  $("lobbyNamn").textContent = om.torn || t("lobby_rubrik");
+  const delar = [t("lobby_om", { storlek: state.size })];
+  if (om.svarighet) delar.push(om.svarighet);
+  if (om.solRundor) delar.push(t("lobby_sol", { rundor: om.solRundor }));
+  $("lobbyOm").textContent = delar.join(" · ");
   const list = $("lobbyVandrare");
   list.innerHTML = "";
   state.players.filter((p) => p.online || p.id === state.you).forEach((p) => {
@@ -2048,6 +2072,17 @@ function renderLobby() {
     k.textContent = "Enter";
     b.appendChild(k);
   }
+}
+// lobbyLine skriver en rad under Redo i lobbyn: välkomsten och de som
+// kommer och går. De senaste åtta står kvar.
+function lobbyLine(text, cls) {
+  if (!text) return;
+  const box = $("lobbyRader");
+  const d = document.createElement("div");
+  d.className = "lobbyRad " + (cls || "");
+  Log.paint(d, text);
+  box.appendChild(d);
+  while (box.children.length > 8) box.firstElementChild.remove();
 }
 $("lobbyRedo").addEventListener("click", () => send({ t: "ready" }));
 $("lobbyBok").addEventListener("click", () => Bok.open());

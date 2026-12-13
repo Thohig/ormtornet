@@ -342,7 +342,8 @@
 
     "_lobby": "Lobbyn vid tornets fot (docs/lobbyn.md, renderLobby i app.js).",
     "lobby_rubrik": "Vid tornets fot",
-    "lobby_om": "Tornet är {storlek} × {storlek} rum.",
+    "lobby_om": "{storlek} × {storlek} rum",
+    "lobby_sol": "solen räcker ungefär {rundor} rundor",
     "lobby_bok": "Vandrarens bok",
     "lobby_salen": "Till salen",
     "bok_flik_foremal": "Föremål",

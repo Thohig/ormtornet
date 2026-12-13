@@ -321,7 +321,8 @@
     "sprak_byt": "På svenska",
 
     "lobby_rubrik": "At the foot of the tower",
-    "lobby_om": "The tower is {storlek} × {storlek} rooms.",
+    "lobby_om": "{storlek} × {storlek} rooms",
+    "lobby_sol": "the sun lasts about {rundor} rounds",
     "lobby_bok": "The Wanderer's Book",
     "lobby_salen": "To the hall",
     "bok_flik_foremal": "Items",

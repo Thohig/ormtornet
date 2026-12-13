@@ -854,6 +854,7 @@ type stateMsg struct {
 	Round       int           `json:"round"`
 	DeadlineMs  int64         `json:"deadlineMs"`
 	MinPlayers  int           `json:"minPlayers"`
+	Lobby       *lobbyView    `json:"lobby,omitempty"` // tornets namn och storlek i lobbyn (docs/lobbyn.md)
 	Action      string        `json:"action"`
 	HP          int           `json:"hp"`
 	MaxHP       int           `json:"maxHp"`
@@ -1098,6 +1099,9 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	}
 	if g.phase == phaseEnd {
 		st.Results = g.results()
+	}
+	if g.phase == phaseLobby {
+		st.Lobby = g.lobbyView()
 	}
 	if (g.phase == phasePlay && me.Status == statusDead) || (g.phase == phaseEnd && me.Status != statusNew) {
 		st.Journey = g.journeyOf(me)

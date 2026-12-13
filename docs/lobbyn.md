@@ -99,4 +99,12 @@ Varje steg får en commit, och README (Vad en spelare ser), CLAUDE.md
    (`lobbyLage`, samma ord som i översta raden), Redo och knapparna.
    Texterna `lobby_*` i `data/spelarsidan.json` på båda språken.
    Webbläsarprovet trycker på telefonen på den nya Redo.
+2. **Tornets namn och välkomsten.** Läget har `lobby` med tornets namn
+   från salen, svårighetens namn och solens rundor (`lobbyn.go`), på
+   vandrarens språk, och testet `TestLobbyViewOwnLanguage`. Lobbyn har
+   namnet som rubrik (Vid tornets fot utanför molnet) och raden "9 × 9 rum
+   · Normal · solen räcker ungefär 40 rundor". Raderna före vandringen
+   (välkomsten och de som kommer och går) står under Redo i stället för i
+   loggen, de senaste åtta, och loggen börjar med Vandringen börjar.
+   Lobbyn skrivs om när språket byts.
 

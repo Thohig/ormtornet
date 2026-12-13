@@ -2040,6 +2040,8 @@ body:not(.touch) #spelkort { width: 165px; }
 #lobbyRedo:disabled { opacity: 0.6; cursor: default; }
 #lobbyRader { display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; max-width: 34em; }
 #lobbyRader:empty { display: none; }
+.lobbyRad { color: var(--fg); }
+.lobbyRad.info { opacity: 0.7; }
 .lobbyKnappar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
 .lobbyKnappar button {
   background: none;
