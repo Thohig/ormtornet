@@ -406,27 +406,35 @@ func TestAbsentWhenClassChoosingEnds(t *testing.T) {
 	}
 }
 
-// Raden när klassen är vald talar till vandraren: "Du är lyktbäraren. Du har
-// ett liv extra …", inte "… och hen ser varelser" (provspelet 2026-11-26).
-func TestClassChosenSaysYou(t *testing.T) {
-	bad := map[string][]string{langSv: {" hen ", " henom ", " henne", " hens "}, langEn: {" her ", " thief's "}}
-	for _, lang := range []string{langSv, langEn} {
-		d, _, err := loadDataLang("data", lang)
-		if err != nil {
-			t.Fatal(err)
-		}
-		for _, c := range d.Klasser {
-			if c.Du == "" {
-				t.Errorf("%s: %s saknar du", lang, c.ID)
-				continue
+
+// Klassvalet ger en enda rad i loggen när vandringen börjar: ens egen klass
+// och de andras (docs/kortare-logg.md). Synligheten är märkt att visas
+// bara första gången.
+func TestClassLineWhenWalkStarts(t *testing.T) {
+	g, a, b := classGame(t)
+	g.Ready(a)
+	g.Ready(b)
+	messagesOf[logMsg](a, "log")
+	g.ChooseClass(a, "tjuv")
+	g.ChooseClass(b, "ortkvinna")
+	if g.phase != phasePlay {
+		t.Fatalf("fasen är %q", g.phase)
+	}
+	tjuv, ort := g.data.class("tjuv"), g.data.class("ortkvinna")
+	want := g.data.Text("klass_vald", "klass", tjuv.Kort, "andra", ort.Kort)
+	var lines, once int
+	for _, m := range messagesOf[logMsg](a, "log") {
+		if strings.Contains(m.Text, tjuv.Kort) {
+			lines++
+			if m.Text != want {
+				t.Errorf("raden är %q, inte %q", m.Text, want)
 			}
-			line := " " + strings.ToLower(d.Text("klass_vald", "klass", c.Kort, "styrka", c.Du)) + " "
-			line = strings.NewReplacer(",", " ", ".", " ").Replace(line)
-			for _, w := range bad[lang] {
-				if strings.Contains(line, w) {
-					t.Errorf("%s: %s säger %q: %s", lang, c.ID, strings.TrimSpace(w), line)
-				}
-			}
 		}
+		if m.Forsta != "" {
+			once++
+		}
+	}
+	if lines != 1 || once != 1 {
+		t.Errorf("%d rader om klassen och %d som visas en gång, inte 1 och 1", lines, once)
 	}
 }

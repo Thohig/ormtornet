@@ -18,7 +18,6 @@ type Class struct {
 	Bild        string             `json:"bild"`   // klasskortets motiv (web/kort.js); utan bild gäller id:t
 	Beskrivning string             `json:"beskrivning"`
 	Styrka      string             `json:"styrka"`
-	Du          string             `json:"du"` // styrkan sagd till den som har valt klassen, i loggen
 	Svaghet     string             `json:"svaghet"`
 	Liv         int                `json:"liv"` // läggs till svårighetens antal liv
 	Drycker     int                `json:"drycker"`
@@ -146,14 +145,8 @@ func (g *Game) startChoosing() {
 			g.startGame()
 		}
 	})
-	for _, p := range g.players {
-		if p == nil {
-			continue
-		}
-		if p.bot == nil && p.client != nil {
-			g.logTo(p, g.data.Text("klass_val"), "info")
-		}
-	}
+	// Klassvalet har sin egen skärm; loggen säger inget förrän alla har
+	// valt (classLine).
 	g.soundAll("val")
 	if !g.checkChosen() {
 		g.broadcastState()
@@ -205,13 +198,29 @@ func (g *Game) chooseClass(p *Player, id string) bool {
 	}
 	p.classID = id
 	p.HP = g.maxHP(p)
-	strength := cl.Du
-	if strength == "" {
-		strength = cl.Styrka
-	}
-	g.logTo(p, g.data.Text("klass_vald", "klass", cl.Kort, "styrka", strength), "syn")
-	g.logOthers(p, g.data.Text("klass_vald_andra", "namn", p.Name, "klass", cl.Kort), "dim")
 	return true
+}
+
+// classLine är raden i loggen när vandringen börjar: ens egen klass och de
+// andras, på en rad. Det klassen gör står på klasskortet
+// (docs/kortare-logg.md).
+func (g *Game) classLine(p *Player) string {
+	cl := g.data.class(p.classID)
+	if cl == nil {
+		return ""
+	}
+	var others []string
+	for _, b := range g.players {
+		if b != nil && b != p {
+			if o := g.data.class(b.classID); o != nil {
+				others = append(others, o.Kort)
+			}
+		}
+	}
+	if len(others) == 0 {
+		return g.data.Text("klass_vald_ensam", "klass", cl.Kort)
+	}
+	return g.data.Text("klass_vald", "klass", cl.Kort, "andra", g.andList(others))
 }
 
 // botsChoose låter AI-spelarna välja klass när alla människor som är med

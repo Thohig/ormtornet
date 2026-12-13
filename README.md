@@ -477,9 +477,10 @@ igen.
 Kraft är hur lätt klassen träffar i strid och Försvar hur svår den är att
 träffa (se Strider). Namn, beskrivningar, texter och siffror står i `data/klasser.json`. Vad
 styrkan och svagheten gör styrs av klassens `id` i `classes.go` och där
-spelet händer. `styrka` står på klasskortet, och `du` är samma styrka sagd
-till den som har valt klassen, i loggen när vandringen börjar ("Du är
-lyktbäraren. Du har ett liv extra …"). Klasserna går inte att stänga av.
+spelet händer. `styrka` står på klasskortet. När vandringen börjar står
+en rad i loggen med ens egen klass och de andras ("Du är lyktbäraren. Med
+dig går tjuven, örtkvinnan och legoknekten.", `klass_vald`). Klasserna går
+inte att stänga av.
 
 ### Strid mellan vandrare
 
@@ -1044,7 +1045,7 @@ Föremålen och klasserna visas med sina beskrivningar och behöver inget
 - `monster.json` varelserna (liv, skada, guld, Kraft, Försvar och lynne, hur ofta de vandrar, texter, och modellens färg och storlek på kartan snett ovanifrån) och striderna
 - `ai.json` datorspelarnas namn, personligheter och betänketid
 - `svarighet.json` förvalen för svårighet (se nedan)
-- `klasser.json` klasserna: namn, styrka (på klasskortet, och i andra person i loggen som `du`), svaghet, liv, drycker, siffror och texter, och figurens färg och storlek på kartan snett ovanifrån
+- `klasser.json` klasserna: namn, styrka (på klasskortet), svaghet, liv, drycker, siffror och texter, och figurens färg och storlek på kartan snett ovanifrån
 - `foremal.json` föremålen: tecken i väskan, namn, beskrivning, hur ofta, hur länge och texter
 - `avslojande.json` nivågränser, ledtrådar, texter vid nivåbyte, nya
   förklaringar till fällorna, epilogen, svaren, ormens namn och texterna

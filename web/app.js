@@ -473,6 +473,7 @@ function handle(msg) {
       restoreTip();
       break;
     case "log":
+      if (msg.forsta && seenOnce(msg.forsta)) break;
       Log.push(msg.text, msg.c, msg.svar);
       break;
     case "rum":
@@ -1993,6 +1994,19 @@ function renderTop() {
   el.appendChild(m);
   renderCrew();
   updateTimer();
+}
+
+// seenOnce svarar true om raden med nyckeln key redan har visats i den här
+// webbläsaren, och kommer ihåg den annars (logMsg.Forsta i game.go).
+function seenOnce(key) {
+  const KEY = "ormtornet-forsta";
+  try {
+    const seen = JSON.parse(localStorage.getItem(KEY) || "[]");
+    if (seen.includes(key)) return true;
+    seen.push(key);
+    localStorage.setItem(KEY, JSON.stringify(seen));
+  } catch {}
+  return false;
 }
 
 // toHall lämnar tornet och går till salen, förbi introts storm. Den som

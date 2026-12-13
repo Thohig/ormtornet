@@ -37,6 +37,10 @@ annanstans på skärmen.
 ## Stegen
 
 1. Förslag 1–3: lobbyn och starten. *Byggt 2026-12-13.*
-2. Förslag 4–5: klassvalet och synligheten.
+2. Förslag 4–5: klassvalet och synligheten. *Byggt 2026-12-13.* Raden
+   "Tornet frågar vem du är" försvann här, och `du` i `klasser.json`,
+   klassens styrka i andra person, behövs inte längre. Synligheten skickas
+   med en nyckel (`forsta` i `logMsg`), och spelarsidan visar den bara om
+   nyckeln inte finns i webbläsaren (`seenOnce` i `web/app.js`).
 3. Förslag 6: solen.
 4. Förslag 7–8: slutet och en ny logg för varje vandring.

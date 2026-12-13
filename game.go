@@ -925,6 +925,9 @@ type logMsg struct {
 	// Spelarsidan lägger det i rundan som står i bild i stället för att
 	// börja en ny, så att rummet man står i inte försvinner ur bild.
 	Svar bool `json:"svar,omitempty"`
+	// Forsta är en nyckel för en rad som bara visas första gången i
+	// webbläsaren, som synligheten (docs/kortare-logg.md).
+	Forsta string `json:"forsta,omitempty"`
 }
 
 type soundMsg struct {
@@ -1360,9 +1363,6 @@ func (g *Game) Join(c *Client, rawName string) {
 		return
 	}
 	horn := g.data.Horn[slot]
-	if g.phase == phaseChoose {
-		g.logTo(p, g.data.Text("klass_val"), "info")
-	}
 
 	g.broadcastState()
 	g.soundAll("ansluter")
@@ -1647,7 +1647,10 @@ func (g *Game) startGame() {
 	g.soundAll("start")
 	for _, p := range g.players {
 		if p != nil {
-			g.logTo(p, g.data.Text(g.visibilityKey(p)), "dim")
+			g.logTo(p, g.classLine(p), "syn")
+			// Synligheten bara första gången i webbläsaren; den står i boken.
+			key := g.visibilityKey(p)
+			g.send(p.client, logMsg{T: "log", Text: g.data.Text(key), C: "dim", Forsta: key})
 		}
 	}
 	g.revealPorts()
