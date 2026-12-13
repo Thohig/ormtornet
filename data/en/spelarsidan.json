@@ -164,6 +164,8 @@
     "slut_valj": "Choose a wanderer to read about their journey and how they got their gold.",
     "guldbok_rundor_visa": "Round by round",
     "guldbok_rundor_dolj": "Hide the rounds",
+    "guldbok_hela_visa": "The whole journey",
+    "guldbok_hela_dolj": "Hide the journey",
     "slut_ai": "~ AI played part of the way",
     "slut_nytt_torn_tryck": "When more than half want to go back to the lobby, you all go there together and vote on the next wandering.",
     "slut_nytt_torn": "Enter: back to the lobby. When more than half want to, you all go there together and vote on the next wandering.",
@@ -171,8 +173,6 @@
     "panel_nu": "Now",
 
     "nu_dod": "You are dead",
-    "kronika_rundor_visa": "Show your journey",
-    "kronika_rundor_dolj": "Hide your journey",
     "vandring_rubrik": "Your journey",
     "vandring_pagar_en": "The walk goes on: round {runda}, the sun is one hand-breadth above the horizon. {inne} still in the tower, {ute} gone out.",
     "vandring_pagar": "The walk goes on: round {runda}, the sun is {sol} hand-breadths above the horizon. {inne} still in the tower, {ute} gone out.",

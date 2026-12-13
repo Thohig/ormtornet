@@ -28,7 +28,10 @@ Uppifrån och ner:
    placeringen säger att man väljer en vandrare för att läsa om hens
    vandring (`slut_valj`).
 3. Epilogen.
-4. **Visa din vandring**: den egna vandringen runda för runda, som förut.
+4. **Hela vandringen**: en knapp i den egna boken, bredvid Runda för
+   runda, som visar den egna vandringen runda för runda under boken
+   (sedan 2026-12-13; förut var det knappen Visa din vandring under
+   epilogen).
    Hela krönikan står inte längre på skärmen och skickas inte i
    tillståndet; `chronicleLines` finns kvar för testerna.
 

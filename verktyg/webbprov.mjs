@@ -424,7 +424,7 @@ try {
               const hojd = await s.page.locator("#chronResults .guldbok .stycke.mitt").count();
               const kort = await s.page.locator("#chronResults .guldbok .stycke.mitt .okort").count();
               if (kort !== hojd) fynna(s.namn, `${hojd - kort} höjdpunkter i boken saknar sitt kort`);
-              const knapp = s.page.locator("#chronResults .gb-knapp");
+              const knapp = s.page.locator("#chronResults .gb-knapp:not(.gb-hela)");
               if (await knapp.count() && (await klicka(s, knapp, "knappen Runda för runda"))) {
                 if (!(await s.page.locator("#chronResults .gb-rader span").count())) fynna(s.namn, "Runda för runda visar inga rader");
               }
@@ -432,6 +432,19 @@ try {
             await s.page.locator("#chronResults .guldbok").scrollIntoViewIfNeeded().catch(() => {});
             await granska(s, "guldboken");
             await bild(s, "7-guldboken");
+            // Den egna boken har knappen Hela vandringen, som visar Din
+            // vandring runda för runda under boken.
+            const egen = s.page.locator("#chronResults .vrad.mine .vhuvud");
+            if (await egen.count()) {
+              if (!(await s.page.locator("#chronResults .vrad.mine.open").count())) await klicka(s, egen, "sitt eget namn på slutskärmen");
+              const hela = s.page.locator("#chronResults .vrad.mine .gb-hela");
+              if (!(await hela.count())) fynna(s.namn, "den egna boken saknar Hela vandringen");
+              else if (await klicka(s, hela, "knappen Hela vandringen")) {
+                if (!(await s.page.locator("#chronResults .vrad.mine #chronRest .chronRound").count())) fynna(s.namn, "Hela vandringen visar inga rundor");
+                await granska(s, "hela vandringen");
+                await bild(s, "8-hela-vandringen");
+              }
+            } else fynna(s.namn, "ens egen rad saknas på slutskärmen");
           } else fynna(s.namn, "ingen vandrare går att välja i slutet");
           s.slut = true;
         }

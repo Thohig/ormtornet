@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-13
 
+### Hela vandringen i den egna boken
+
+- Knappen Visa din vandring under epilogen är borta. Ens egen bok i
+  placeringen har i stället knappen Hela vandringen bredvid Runda för
+  runda, som visar vandringens sista kort och rundorna under boken
+  (`goldBookEl` och `renderPeople` i `web/app.js`, `guldbok_hela_*` i
+  `data/spelarsidan.json`). Webbläsarprovet öppnar den egna boken och
+  Hela vandringen.
+
 ### Tornets händelser i vandrarens bok
 
 - En port som sluter sig och tornets slumpade händelser handlar inte om

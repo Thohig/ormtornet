@@ -148,7 +148,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   docs/berattelsen.md), hur hen fick sitt guld och slutet, och raderna
   **runda för runda** bakom en knapp (`guldbok.go`, docs/guldboken.md,
   docs/berattelsen-i-guldboken.md). Det finns ingen gemensam berättelse.
-  Sedan epilogen och bakom knappen Visa din vandring sin vandring. Knappen Visa allas vandring
+  Ens egen bok har knappen **Hela vandringen** med Din vandring. Sedan
+  epilogen. Knappen Visa allas vandring
   visar **reprisen**: allas vägar runda för runda på tornet som det blev
   (`replay.go`, `web/repris.js`, docs/repris.md), och i molnet **Dela
   reprisen**, en länk till `repris.html` på Pages som tornväktaren

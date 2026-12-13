@@ -232,7 +232,8 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      står i `data/texter.json` under `sam_`,
    - **slutet**: en egen skärm med placeringen, där man väljer en vandrare
      och läser hens bok, med vandringen och hur hen fick sitt guld,
-     epilogen och den egna vandringen runda för runda bakom en knapp. Tornets dunk
+     och i den egna boken den egna vandringen runda för runda bakom
+     knappen Hela vandringen, och epilogen. Tornets dunk
      tystnar där. Visa allas vandring
      visar allas vägar på tornet; Visa kartan finns bara när det inte finns
      någon repris.
@@ -428,8 +429,9 @@ för varje gång guldet ändrades, med plus eller minus och vad hen bar
 efteråt. Det finns ingen gemensam berättelse om vandringen; man läser
 var och ens vandring i hens bok.
 
-Under placeringen står epilogen, och sist knappen Visa din vandring med
-den egna vandringen, samma som den som dör ser under vandringen. Vilka
+Den egna boken har också knappen **Hela vandringen**, som under boken
+visar den egna vandringen runda för runda, samma som den som dör ser
+under vandringen. Under placeringen står epilogen. Vilka
 händelser som räknas, hur mycket de väger och hur många som står i en
 bok står under `spelkort.berattelse` i `data/texter.json`, texterna under
 `ber_*` och böckernas under `gb_*`.

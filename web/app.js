@@ -649,11 +649,9 @@ function renderChron() {
   }
   renderPeople(end);
   rows("chronEpilog", end ? state.epilog : []);
-  // Din vandring ligger bakom en knapp i slutet; under vandringen ser den
-  // döda sin vandring direkt.
-  $("chronRestBtn").hidden = !end;
-  $("chronRestBtn").textContent = t(chronRestOpen ? "kronika_rundor_dolj" : "kronika_rundor_visa");
-  $("chronRestBtn").setAttribute("aria-expanded", String(chronRestOpen));
+  // Din vandring står i slutet i den egna boken, bakom knappen Hela
+  // vandringen (renderPeople); under vandringen ser den döda sin vandring
+  // direkt.
   $("chronRest").hidden = end && !chronRestOpen;
   const next = $("chronNext");
   const me = myPlayer();
@@ -802,10 +800,14 @@ function renderPeople(end) {
   const res = end ? state.results || [] : [];
   const people = state.vandrarna || [];
   const books = state.guldbok || [];
-  const key = JSON.stringify([res, people, books, goldOpen, goldRowsOpen, myName]);
+  const key = JSON.stringify([res, people, books, goldOpen, goldRowsOpen, chronRestOpen, myName]);
   $("chronPick").hidden = !books.length;
   if (box.dataset.key === key) return;
   box.dataset.key = key;
+  // Din vandring står i den egna boken när den är öppen; den flyttas hem
+  // innan raderna byggs om, och tillbaka in nedan.
+  const rest = $("chronRest");
+  if (rest.parentElement !== $("chron")) $("chron").insertBefore(rest, $("chronWait"));
   box.innerHTML = "";
   box.hidden = !res.length;
   res.forEach((r) => {
@@ -835,7 +837,9 @@ function renderPeople(end) {
     head.addEventListener("click", () => {
       goldOpen = open ? "" : r.name;
       goldRowsOpen = false;
+      chronRestOpen = false;
       renderPeople(true);
+      renderChron();
     });
     row.appendChild(head);
     if (person.stund) {
@@ -844,7 +848,8 @@ function renderPeople(end) {
       m.textContent = person.stund;
       row.appendChild(m);
     }
-    if (open) row.appendChild(goldBookEl(book));
+    if (open) row.appendChild(goldBookEl(book, isMine(r)));
+    if (open && isMine(r) && chronRestOpen) row.appendChild(rest);
     box.appendChild(row);
   });
   // ~ förklaras under resultaten, som i resultatrutan på kartan.
@@ -858,24 +863,40 @@ function renderPeople(end) {
 // goldBookEl är vandrarens bok: inträdet, höjdpunkterna med var sitt
 // spelkort, guldets väg och slutet, och, bakom knappen
 // Runda för runda, en rad för varje gång guldet ändrades, med plus eller
-// minus och vad vandraren bar efteråt.
-function goldBookEl(book) {
+// minus och vad vandraren bar efteråt. Den egna boken (mine) har också
+// knappen Hela vandringen, som visar Din vandring under boken.
+function goldBookEl(book, mine) {
   const d = document.createElement("div");
   d.className = "guldbok";
   let n = 0;
   book.berattelse.forEach((p) => d.appendChild(storyPartEl(p, p.kort ? n++ : n)));
-  if (!book.rader.length) return d;
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "gb-knapp";
-  btn.textContent = t(goldRowsOpen ? "guldbok_rundor_dolj" : "guldbok_rundor_visa");
-  btn.setAttribute("aria-expanded", String(goldRowsOpen));
-  btn.addEventListener("click", () => {
-    goldRowsOpen = !goldRowsOpen;
-    renderPeople(true);
-  });
-  d.appendChild(btn);
-  if (!goldRowsOpen) return d;
+  const knappar = document.createElement("div");
+  knappar.className = "gb-knappar";
+  const knapp = (open, visa, dolj, toggle) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gb-knapp";
+    btn.textContent = t(open ? dolj : visa);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.addEventListener("click", toggle);
+    knappar.appendChild(btn);
+    return btn;
+  };
+  if (book.rader.length) {
+    knapp(goldRowsOpen, "guldbok_rundor_visa", "guldbok_rundor_dolj", () => {
+      goldRowsOpen = !goldRowsOpen;
+      renderPeople(true);
+    });
+  }
+  if (mine) {
+    knapp(chronRestOpen, "guldbok_hela_visa", "guldbok_hela_dolj", () => {
+      chronRestOpen = !chronRestOpen;
+      renderChron();
+      if (chronRestOpen) $("chronRest").scrollIntoView({ behavior: "smooth", block: "start" });
+    }).classList.add("gb-hela");
+  }
+  if (knappar.childElementCount) d.appendChild(knappar);
+  if (!goldRowsOpen || !book.rader.length) return d;
   const list = document.createElement("div");
   list.className = "gb-rader";
   book.rader.forEach((r) => {
@@ -893,11 +914,6 @@ function goldBookEl(book) {
   d.appendChild(list);
   return d;
 }
-$("chronRestBtn").addEventListener("click", () => {
-  chronRestOpen = !chronRestOpen;
-  renderChron();
-  if (chronRestOpen) $("chronRest").scrollIntoView({ behavior: "smooth", block: "start" });
-});
 $("chronNext").addEventListener("click", () => send({ t: "ready" }));
 $("chronReplay").addEventListener("click", () => Repris.open(state && state.repris));
 $("chronHall").addEventListener("click", toHall);

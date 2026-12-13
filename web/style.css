@@ -1289,7 +1289,10 @@ body.touch .card .num { display: none; }
 #chronResults .guldbok { margin: 8px 10px 0 28px; display: grid; gap: 8px; }
 #chronResults .guldbok p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg); }
 #chronResults .guldbok .stycke.in p { color: var(--hi); }
-#chronResults .gb-knapp { justify-self: start; font: inherit; font-size: 14px; color: var(--fg); background: transparent; border: 1px solid var(--dim); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+#chronResults .gb-knappar { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Din vandring under den egna boken (renderPeople i app.js). */
+#chronResults #chronRest { margin: 14px 10px 0 28px; text-align: left; }
+#chronResults .gb-knapp { font: inherit; font-size: 14px; color: var(--fg); background: transparent; border: 1px solid var(--dim); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
 #chronResults .gb-knapp:hover, #chronResults .gb-knapp:focus-visible { color: var(--hi); border-color: var(--hi); outline: none; }
 #chronResults .gb-rader { display: grid; grid-template-columns: auto 1fr auto auto; gap: 4px 12px; font-size: 13px; color: var(--chalk); }
 #chronResults .gb-runda { white-space: nowrap; }
@@ -1329,9 +1332,7 @@ body.touch .card .num { display: none; }
   #chronResults .guldbok .okort { flex-basis: 96px; width: 96px; }
   #chronResults .guldbok .stycke p { font-size: 14px; }
 }
-#chronRestBtn { display: block; margin: 0 auto 18px; font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--dim); border-radius: 6px; padding: 6px 14px; cursor: pointer; }
-#chronRestBtn:hover, #chronRestBtn:focus-visible { color: var(--hi); border-color: var(--hi); outline: none; }
-#chronRestBtn[hidden], #chronRest[hidden],
+#chronRest[hidden],
 #chronResults[hidden], #chronPick[hidden], #chronEpilog[hidden], #chronNext[hidden], #chronHost[hidden] { display: none; }
 #chronNext:disabled { opacity: 0.6; cursor: default; }
 /* Pergamentkanten runt kartan snett ovanifrån: en tunn ram och mörker
