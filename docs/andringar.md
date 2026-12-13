@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-13
 
+### Namnet och välkomsten en gång i lobbyn
+
+- Den som tappade förbindelsen i lobbyn, när telefonen somnade eller
+  tornväktaren byttes ut, såg "Tornet kallar dig …" och välkomsten två
+  gånger. I lobbyn lämnar man sin plats och kommer in som ny när sidan
+  ansluter igen, och de gamla raderna stod kvar. Nu börjar raderna om vid
+  varje anslutning (`connect` i `web/app.js`).
+
 ### Utan loggen: proven
 
 - Robotarna skriver korten (`▣`), rumskortet (`▢`), beskeden (`»`) och

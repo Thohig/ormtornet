@@ -257,6 +257,11 @@ function connect() {
   savedName = ""; // spara namnet igen, med ny tid, när tornet svarar
   ws.onopen = () => {
     $("conn").textContent = "";
+    // I lobbyn lämnar den som tappar förbindelsen sin plats, och tornet tar
+    // emot hen som ny med namnet och välkomsten igen (Leave i game.go).
+    // Raderna börjar därför om vid varje anslutning, så att de inte står
+    // två gånger.
+    $("lobbyRader").innerHTML = "";
     // Varje vandrare ser tornet på sitt språk (docs/utan-spelledare.md).
     send({ t: "join", name: myName, sprak: PageLang.chosen() });
   };
