@@ -110,11 +110,17 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
    bara första gången i fliken. När man går in i ett torn från salen, och
    när sidan laddas om i ett torn, går den direkt in utan introt.
 2. **Spelet**, där spelaren stannar resten av kvällen. Det går igenom fyra faser:
-   - **lobbyn**: vandrarna som prickar med namn i översta raden, och
-     knappen Redo där (Enter, eller Redo längst ner på en pekskärm). Mitt
-     på kartan står en stund "Tryck Enter för att välja klass", som
-     bleknar bort efter sju sekunder eller när du är redo (`lobbyHint` i
-     `web/app.js`),
+   - **lobbyn**, vid tornets fot: en egen skärm och inte ett rum i
+     tornet (docs/lobbyn.md, `renderLobby` i `web/app.js`). Överst står
+     tornet i skymningen med en lykta för varje vandrare i hens färg, som
+     tänds när vandraren är redo; AI-spelarna har mindre lyktor, och tomma
+     krokar visar platserna upp till fyra. Under det tornets namn från
+     salen, storleken, svårigheten och ungefär hur många rundor solen
+     räcker, vandrarnas namn, läget ("2 av 3 är redo", "vandringen börjar
+     om 12 s") och en stor Redo (Enter). Under Redo står välkomsten och
+     de som kommer och går, och efter En vandring till vem som vann förra
+     vandringen. Längst ner Vandrarens bok, språkvalet och Till salen.
+     Kartan, tecknen och loggen visas först när vandringen börjar,
    - **klassvalet**: en egen skärm med ett kort för varje klass, i samma
      stil som spelkorten, med bild, styrka och svaghet. Korten ligger på
      baksidan och vänds upp ett i taget. Välj med 1–9 eller ett klick. Ett
@@ -129,8 +135,8 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      eller tryck, för namn, klass och läge. I lobbyn och slutet står namnet
      bredvid pricken, och knappen Redo (En vandring till i slutet) står till
      höger i översta raden. Panelen Nu syns bara när den har något att
-     säga. Loggen är grupperad under Före vandringen (lobbyn), Vandringen
-     börjar och Runda 1, 2 … Det första rumsblocket säger vid vilken port
+     säga. Loggen är grupperad under Vandringen
+     börjar och Runda 1, 2 …; det som hände i lobbyn står i lobbyn. Det första rumsblocket säger vid vilken port
      du kliver in, hur högt solen står och att portar knarrar långt borta
      när de andra går in. I loggen står vandrarnas namn i deras färg. Överst i
      varje runda står rummet som löpande text, utan ruta och utan namn:

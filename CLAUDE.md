@@ -46,8 +46,11 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   klassvalet, spelet och krönikan. Namnrutan togs bort 2026-11-22; tornet
   ger varje vandrare ett namn (`names.go`, `data/namn.json`). Spelet har faserna lobbyn,
   klassvalet, vandringen och slutet (`lobby`, `klassval`, `spel`, `slut`). README beskriver under "Vad en spelare ser"
-  vad en spelare möter. I lobbyn står **texten om Enter** mitt på kartan
-  en stund och bleknar bort (`lobbyHint` i `web/app.js`).
+  vad en spelare möter. **Lobbyn** är en egen skärm vid tornets fot, med
+  tornet, en **lykta** för varje vandrare som tänds när hen är redo,
+  tornets namn, läget och Redo (`lobbyscreen`, `renderLobby` och
+  `lobbyScene` i `web/app.js`, `lobbyn.go`, docs/lobbyn.md); kartan visas
+  först när vandringen börjar.
 - **spelskärmen**: vyn spelet på spelarsidan. Delarna heter:
   - **översta raden**: solmätaren, **prickarna** (vandrarna i sin färg,
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
@@ -79,8 +82,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     vänster **på kartan** (`placeSide` i `web/app.js`), med den senaste
     rundan nederst och den förra svag, och hela loggen i **lådan** (knappen
     Loggen, L); på telefonen under kartan. Grupperade per runda under
-    rubrikerna Före vandringen (lobbyn), Vandringen börjar (klassvalet och
-    det första rumsblocket) och Runda 1, 2 … Bara den
+    rubrikerna Vandringen börjar (klassvalet och det första
+    rumsblocket) och Runda 1, 2 … Bara den
     senaste rundan står i bild; de äldre ligger under strecket "tidigare".
     En vandring till börjar en ny logg, och det som står på andra
     ställen (redo, solen, vinnaren, epilogen) står inte i loggen
@@ -441,3 +444,6 @@ Skriv dit när ett steg är klart.
   och dog, AI:n och blicken, loggen och spelkortet på telefonen, och
   städningen. Steg 1–8 är byggda (2026-12-13); steg 9, grenarna på
   GitHub och licensen, väntar på ägarens beslut.
+- [docs/lobbyn.md](docs/lobbyn.md): lobbyn som en egen skärm vid tornets
+  fot, med tornet i skymningen, lyktorna, tornets namn, läget, Redo,
+  välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).
