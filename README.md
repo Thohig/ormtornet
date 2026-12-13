@@ -1278,7 +1278,16 @@ står en gång på en rad som börjar med `MISSTÄNKT`, så att
 `verktyg/textkontroll.mjs`; lägg till ett fel i
 `verktyg/textkontroll.prov.mjs` när en regel behöver bli skarpare, och kör
 `node verktyg/textkontroll.prov.mjs` (det görs också i CI). Resultatet av varje vandring står på en
-rad som börjar med `RESULTAT`. Kräver Node 22 eller senare. Provspelet 2026-11-21
+rad som börjar med `RESULTAT`.
+
+Varje robot har ett **lynne** som avgör hur den spelar: `forsiktig` går ut
+tidigt och flyr ur strider, `girig` tar nävar tills ormen nästan vaknar,
+`nyfiken` söker överallt och går efter allt den hör, `vild` slåss med alla
+och drar tillbaka den som gick ut, och `vilsen` går ofta fel. Lynnet står
+efter namnet (`Alva:girig`) eller i `ORMTORNET_LYNNE`, och annars lottas
+det. Alla lynnen lyssnar: en riktning i det de hör drar dem dit, och det
+står på en rad som börjar med `HÖR` (docs/manskliga-provspelare.md).
+Kräver Node 22 eller senare. Provspelet 2026-11-21
 beskrivs i [docs/provspel-2026-11-21.md](docs/provspel-2026-11-21.md).
 
 ### Molnprovet

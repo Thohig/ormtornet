@@ -24,13 +24,18 @@
 // X-Forwarded-For från ORMTORNET_XFF om den finns, som om förbindelsen kom
 // genom Caddy från den adressen.
 //
-// Kräver Node 22 eller senare (inbyggd WebSocket). Den spelar enkelt: slåss
-// mot varelser, går mot kammaren, tar skatt högst två gånger, söker ibland,
-// använder föremål och går ut mot närmaste kända port.
+// Kräver Node 22 eller senare (inbyggd WebSocket).
+//
+// Varje provspelare har ett lynne som avgör hur den spelar
+// (docs/manskliga-provspelare.md): försiktig, girig, nyfiken, vild eller
+// vilsen. Lynnet står efter namnet (Alva:girig) eller i ORMTORNET_LYNNE;
+// annars lottas det. Alla lynnen lyssnar: en riktning i det de hör
+// (andetagen, skriket, källan, en näve, den varma vägen) drar dem dit.
 import fs from "node:fs";
 import { kontrollera, texterI } from "./textkontroll.mjs";
 
-const [port, name, gamesArg, logFile] = process.argv.slice(2);
+const [port, nameArg, gamesArg, logFile] = process.argv.slice(2);
+const [name, lynneArg] = String(nameArg || "Robot").split(":");
 const games = Number(gamesArg || 1);
 const out = fs.createWriteStream(logFile || `/dev/stdout`, { flags: "a" });
 const w = (s) => out.write(`[${name}] ${s}\n`);
@@ -60,6 +65,46 @@ const ws = new WebSocket(dit.url, {
 });
 let st = null, lastRound = -1, readySent = "", classSent = false, played = 0;
 let takes = 0, lastPhase = "";
+
+// Lynnena. lamna: guldet då den går ut; naevar: hur många nävar den tar,
+// och vid vilken sömn (0 djup, 2 lätt) den slutar; dricka: andelen liv då
+// den dricker; fly: andelen liv då den går ur en strid; vanta: chansen
+// att hålla garden i stället för att anfalla; soka: chansen att söka i ett
+// nytt rum; pvp: chansen att anfalla en annan vandrare; dra: chansen att
+// dra tillbaka den som gick ut; lyssna: chansen att gå efter det den hör;
+// fel: chansen att gå åt ett slumpat håll; mitten: hur mycket den drar
+// sig mot mitten.
+const LYNNEN = {
+  forsiktig: { lamna: 20, naevar: 1, sovGrans: 1, dricka: 0.5, fly: 0.4, vanta: 0.3, soka: 0.2, pvp: 0, dra: 0, lyssna: 0.6, fel: 0, mitten: 1 },
+  girig: { lamna: 90, naevar: 8, sovGrans: 2, dricka: 0.34, fly: 0, vanta: 0.1, soka: 0.3, pvp: 0.2, dra: 0.5, lyssna: 0.8, fel: 0, mitten: 1.5 },
+  nyfiken: { lamna: 45, naevar: 2, sovGrans: 1, dricka: 0.4, fly: 0.25, vanta: 0.2, soka: 0.9, pvp: 0.1, dra: 0.3, lyssna: 1, fel: 0, mitten: 0.3 },
+  vild: { lamna: 60, naevar: 3, sovGrans: 2, dricka: 0.25, fly: 0, vanta: 0, soka: 0.2, pvp: 0.8, dra: 1, lyssna: 0.5, fel: 0, mitten: 1 },
+  vilsen: { lamna: 30, naevar: 2, sovGrans: 1, dricka: 0.4, fly: 0.2, vanta: 0.3, soka: 0.4, pvp: 0.1, dra: 0.2, lyssna: 0.3, fel: 0.35, mitten: 0 },
+};
+const lynneNamn = (lynneArg || process.env.ORMTORNET_LYNNE || "").toLowerCase().replace("ö", "o");
+const lynne = LYNNEN[lynneNamn] ? lynneNamn : Object.keys(LYNNEN)[Math.floor(Math.random() * 5)];
+const L = LYNNEN[lynne];
+w(`LYNNE ${lynne}`);
+
+// Det roboten har hört: en riktning, var den stod och vilken runda.
+let hort = null;
+const RIKTNINGAR = {
+  sv: [/(?<!\p{L})norr/iu, /(?<!\p{L})öst/iu, /(?<!\p{L})söd/iu, /(?<!\p{L})väst/iu],
+  en: [/\bnorth/i, /\beast/i, /\bsouth/i, /\bwest/i],
+};
+
+// lyssna läser en text roboten har hört och minns riktningen i den, om
+// det finns en enda.
+function lyssna(text) {
+  if (!text || !st || st.phase !== "spel") return;
+  const m = me();
+  if (!m) return;
+  const dirs = (RIKTNINGAR[sprak] || RIKTNINGAR.sv).map((re, d) => (re.test(text) ? d : -1)).filter((d) => d >= 0);
+  if (dirs.length !== 1) return;
+  if (Math.random() >= L.lyssna) return;
+  hort = { d: dirs[0], x: m.x, y: m.y, runda: st.round };
+  w(`HÖR r${st.round} ${NESW[dirs[0]]}: ${text}`);
+}
 let sprak = "sv";
 const sett = new Set();
 
@@ -104,33 +149,66 @@ function bfs(goal) {
   return null;
 }
 
+// slump väljer ett element.
+const slump = (a) => a[Math.floor(Math.random() * a.length)];
+
+// dorrar ger riktningarna ut ur rummet (x, y) som håller sig i tornet.
+function dorrar(r, x, y) {
+  const out = [];
+  for (let d = 0; d < 4; d++) {
+    if (!r || !r.d[d]) continue;
+    const nx = x + DX[d], ny = y + DY[d];
+    if (nx < 0 || ny < 0 || nx >= st.size || ny >= st.size) continue;
+    out.push(d);
+  }
+  return out;
+}
+
 function choose() {
   const m = me();
   const r = room(m.x, m.y);
+  const hp = st.hp, maxHp = st.maxHp || hp || 1;
   const foe = (st.monsters || []).find((x) => x.x === m.x && x.y === m.y);
-  if (foe && !st.cellar) return { a: ["anfall", "anfall", "anfall", "vanta"][Math.floor(Math.random() * 4)] };
-  if (st.hp <= 2 && st.potions > 0) return { a: "drick" };
+  if (foe && !st.cellar) {
+    // Den försiktiga går ur striden när livet är lågt, om det finns en dörr.
+    if (hp <= maxHp * L.fly) {
+      if (st.potions > 0) return { a: "drick" };
+      const ut = dorrar(r, m.x, m.y);
+      if (ut.length) return { a: NESW[slump(ut)] };
+    }
+    return { a: Math.random() < L.vanta ? "vanta" : "anfall" };
+  }
+  if (hp <= Math.max(1, maxHp * L.dricka) && st.potions > 0) return { a: "drick" };
+  if (st.dra && Math.random() < L.dra) return { a: "dra" };
   const others = st.players.filter((p) => p.id !== st.you && p.status === "inne" && !p.hidden && p.x === m.x && p.y === m.y);
-  if (others.length && st.pvp === "ja" && Math.random() < 0.3) return { a: "anfall", m: -others[0].id };
-  if (r && r.k === "kammare" && takes < 2 && st.sleep < 2) { takes++; return { a: "ta" }; }
-  if (r && r.k === "rum" && !r.s && Math.random() < 0.3) return { a: "sok" };
+  if (others.length && st.pvp === "ja" && Math.random() < L.pvp) return { a: "anfall", m: -others[0].id };
+  if (r && (r.k === "kammare" || r.kista) && takes < L.naevar && st.sleep <= L.sovGrans) { takes++; return { a: "ta" }; }
+  if (r && r.k === "rum" && !r.s && Math.random() < L.soka) return { a: "sok" };
   // på väg ut?
   const toExit = bfs((rr) => rr && rr.k === "ingang" && rr.exit >= 0 && !rr.stangd);
-  const leaving = m.treasure >= 40 || takes >= 2 || (toExit && st.sun <= toExit.length + 4);
+  const kammaren = st.rooms.some((rr) => rr.k === "kammare");
+  const leaving = m.treasure >= L.lamna || (kammaren && takes >= L.naevar) || (toExit && st.sun <= toExit.length + 4);
   if (leaving && toExit) {
     if (toExit.length === 0) return { a: NESW[r.exit] };
     return { a: NESW[toExit[0]] };
   }
+  // Den vilsna går ibland bara någonstans.
+  const ut = dorrar(r, m.x, m.y);
+  if (ut.length && Math.random() < L.fel) return { a: NESW[slump(ut)] };
   const toChamber = bfs((rr) => rr && rr.k === "kammare");
   if (toChamber && toChamber.length) return { a: NESW[toChamber[0]] };
-  // utforska: gå mot närmaste okända rum, helst mot mitten
+  // Det den har hört de senaste rundorna drar den dit.
+  if (hort && st.round - hort.runda > 4) hort = null;
+  // utforska: gå mot närmaste okända rum, mot det den hört och mot mitten
   const c = (st.size - 1) / 2;
   const opts = [];
-  for (let d = 0; d < 4; d++) {
-    if (!r || !r.d[d]) continue;
+  for (const d of ut) {
     const nx = m.x + DX[d], ny = m.y + DY[d];
-    if (nx < 0 || ny < 0 || nx >= st.size || ny >= st.size) continue;
-    const score = Math.abs(nx - c) + Math.abs(ny - c) + (room(nx, ny) ? 2 : 0) + Math.random() * 2;
+    let score = L.mitten * (Math.abs(nx - c) + Math.abs(ny - c)) + (room(nx, ny) ? 2 : 0) + Math.random() * 2;
+    if (hort) {
+      const tx = hort.x + DX[hort.d] * 3, ty = hort.y + DY[hort.d] * 3;
+      score += 2 * (Math.abs(nx - tx) + Math.abs(ny - ty) - Math.abs(m.x - tx) - Math.abs(m.y - ty));
+    }
     opts.push([score, d]);
   }
   opts.sort((a, b) => a[0] - b[0]);
@@ -148,9 +226,11 @@ ws.onmessage = (ev) => {
     sett.add(msg.text);
     const flag = fel.length ? `  <<< MISSTÄNKT [${fel.join(", ")}]` : "";
     w(`${msg.t === "error" ? "FEL " : ""}r${st ? st.round : "?"} ${msg.text}${flag}`);
+    if (msg.t === "log" && msg.c !== "dim") lyssna(msg.text);
     return;
   }
   if (msg.t === "state") sprak = msg.sprak || sprak;
+  if (msg.t === "rum") lyssna(msg.hor);
   misstankt(msg);
   if (msg.t !== "state") return;
   st = msg;
@@ -158,7 +238,7 @@ ws.onmessage = (ev) => {
   const humans = (st.players || []).filter((p) => p.online && !p.bot).length;
   if (st.phase === "lobby" && readySent !== "lobby" + played && humans >= Number(process.env.ORMTORNET_ANTAL || 1)) {
     readySent = "lobby" + played;
-    takes = 0; classSent = false; lastRound = -1;
+    takes = 0; classSent = false; lastRound = -1; hort = null;
     setTimeout(() => send({ t: "ready" }), 300);
   }
   if (st.phase === "klassval" && !classSent && st.erbjudande) {
@@ -179,6 +259,7 @@ ws.onmessage = (ev) => {
     readySent = "slut" + played;
     const res = (st.results || []).map((r) => `${r.name}:${r.treasure}:${r.status}`).join(" ");
     w(`RESULTAT ${res}`);
+    w(`LYNNE ${lynne}`);
     // Berättelsen om vandringen, stycke för stycke, att läsa efteråt.
     for (const b of st.berattelse || []) w(`BERÄTTELSE ${b.text}`);
     for (const v of st.vandrarna || []) w(`BERÄTTELSE ${v.namn}${v.titel ? ", " + v.titel : ""}. ${v.text}`);
