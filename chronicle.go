@@ -20,6 +20,10 @@ type chronEvent struct {
 	who   string
 	bild  string
 	vars  []string // textens variabler, så att berättelsen kan skriva om händelsen (berattelse.go)
+	// inside är de som var inne i tornet när en händelse utan vandrare
+	// hände (en port som sluter sig, tornets händelser), så att den kan stå
+	// i deras böcker (berattelse.go).
+	inside []string
 }
 
 // chronStats räknar det som bara blir en siffra per vandrare i krönikan.
@@ -62,6 +66,11 @@ func (g *Game) chronicle(key string, vars ...string) {
 			e.who = vars[i+1]
 		case "bild":
 			e.bild = vars[i+1]
+		}
+	}
+	if e.who == "" {
+		for _, p := range g.inside() {
+			e.inside = append(e.inside, p.Name)
 		}
 	}
 	g.chron = append(g.chron, e)

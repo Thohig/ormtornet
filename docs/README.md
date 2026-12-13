@@ -15,9 +15,6 @@ senare ändringar står i [andringar.md](andringar.md).
   2026-11-25. Inget är bestämt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
-- [berattelsen-i-guldboken.md](berattelsen-i-guldboken.md): förslaget
-  att berättelsen om vandringen står i varje vandrares guldbok. Steg 1 är
-  byggt; steg 2 och 3 återstår.
 
 ## Tornen i molnet
 
@@ -65,7 +62,9 @@ Alla är byggda. Avsnitten Att prova säger vad som behöver provas i spel.
   [utan-hemligheten.md](utan-hemligheten.md) (sex klasser, utan ormens
   namn).
 - Slutet: [berattelsen.md](berattelsen.md), [guldboken.md](guldboken.md),
-  [repris.md](repris.md), [vandrarens-bok.md](vandrarens-bok.md).
+  [berattelsen-i-guldboken.md](berattelsen-i-guldboken.md) (höjdpunkterna
+  med kort i vandrarens bok), [repris.md](repris.md),
+  [vandrarens-bok.md](vandrarens-bok.md).
 - Småsakerna och proven: [smasakerna.md](smasakerna.md) (steg 9 väntar
   på ägarens beslut), [manskliga-provspelare.md](manskliga-provspelare.md).
 

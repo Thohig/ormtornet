@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-13
 
+### Tornets händelser i vandrarens bok
+
+- En port som sluter sig och tornets slumpade händelser handlar inte om
+  någon vandrare. Nu står de i böckerna hos dem som var inne i tornet när
+  de hände, men väger mindre än vandrarens egna händelser (`tornet` under
+  `spelkort.berattelse`), så de tar bara en plats när hen har färre än
+  fyra egna (`inside` i `chronicle.go`, `involves` i `berattelse.go`).
+  berattelsen.md och guldboken.md beskriver boken som den är nu
+  (docs/berattelsen-i-guldboken.md, steg 2 och 3).
+
 ### Berättelsen i vandrarens bok
 
 - Den gemensamma berättelsen om vandringen är borta från slutskärmen.

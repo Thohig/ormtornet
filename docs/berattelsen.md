@@ -21,32 +21,37 @@ berättelsen.
    blev kvar när solen gick ner står i slutet och på hens rad, den som
    ensam tog mest ur ormens hög blir en höjdpunkt, och den dödes guld
    säger att hen hade fallit när döden inte är berättad.
-
 4. **I vandrarens bok** (byggt 2026-12-13,
    [berattelsen-i-guldboken.md](berattelsen-i-guldboken.md)): den
    gemensamma berättelsen är borta från slutskärmen. Varje vandrares bok
-   (guldboken) har i stället höjdpunkterna som handlar om hen, högst
-   `per_vandrare`, med var sitt kort. Inträdet och slutet nedan
-   (`ber_in`, `ber_slut_*`, `ber_tyst`) finns inte längre; avsnittet
-   nedan beskriver berättelsen som den var.
+   (guldboken) har i stället höjdpunkterna som handlar om hen, med var
+   sitt kort, och tornets egna händelser när hen var inne. Inträdet och
+   slutet (`ber_in`, `ber_slut_*`, `ber_tyst`) finns inte längre; boken
+   har sina egna (docs/guldboken.md).
 
 ## Hur den byggs
 
-`buildStory` i `berattelse.go` skriver berättelsen en gång, när
-vandringen är slut, så att texterna inte byter variant varje gång
-tillståndet skickas. Den skickas som `berattelse` i tillståndet och ritas
-av `renderStory` i `web/app.js`.
+`buildStory` i `berattelse.go` skriver böckerna och raden om var och en en
+gång, när vandringen är slut, så att texterna inte byter variant varje
+gång tillståndet skickas. Höjdpunkterna väljs av `storyHighlights` för en
+vandrare i taget och står i hens bok (`goldStory` i `guldbok.go`), som
+skickas som `guldbok` i tillståndet och ritas av `goldBookEl` och
+`storyPartEl` i `web/app.js`.
 
-- **Inträdet** (`ber_in`): hur många som gick in, var och en med sin
-  klass (`ber_in_vem`, klassens `kort`), och hur många rundor vandringen
-  varade.
-- **Höjdpunkterna**: krönikans händelser (`g.chron`) sparar nu sina
-  variabler (vem, offer, guld, varelse …), så att berättelsen kan säga
-  samma sak med andra ord. Varje händelse väger sitt slags `vikt`, mer
-  (`forst`) om den är den första av sitt slag och mer (`vinnare`) om den
-  handlar om den som vann. De tyngsta tas med, högst `per_slag` av varje
-  slag och `antal` i allt, och berättas i den ordning de hände. Allt står
-  under `spelkort.berattelse` i `data/texter.json`.
+- **Vilka händelser**: krönikans händelser (`g.chron`) sparar sina
+  variabler (vem, offer, guld, varelse …). En händelse står i en
+  vandrares bok när hen gjorde den eller står bland variablerna, som
+  offret eller den som dödade (`involves`). **Tornets egna händelser**,
+  som inte handlar om någon vandrare, är att en port sluter sig och
+  tornets slumpade händelser. Krönikan sparar vilka som var inne när de
+  hände (`inside`), och de står hos dem. Att ormen vaknar handlar om den
+  som tog näven och står bara i hens bok.
+- **Vikterna**: varje händelse väger sitt slags `vikt`, mer (`forst`) om
+  den är den första av sitt slag i tornet och mer (`vinnare`) om den
+  handlar om den som vann, och `tornet` mindre om den är tornets egen. De
+  tyngsta tas med, högst `per_slag` av varje slag och `per_vandrare` i
+  allt (fyra), och berättas i den ordning de hände. Allt står under
+  `spelkort.berattelse` i `data/texter.json`.
 - **Texterna**: varje krönikenyckel har en berättelsetext, `ber_` och
   nyckeln utan `kronika_` (till exempel `ber_vaknade`), som börjar med
   `{nar}`. Därför står verbet efter: "I runda 7 vaknade ormen", "Rundan
@@ -55,26 +60,22 @@ av `renderStory` i `web/app.js`.
   `ber_nar_efter`, `ber_nar_senare` (med talet i ord, `tal_2` till
   `tal_10`), `ber_nar_langt` efter mer än tio rundor och `ber_nar_sist`
   för den sista rundan. Av en texts varianter tas den som inte redan är
-  sagd, så att två uppvaknanden inte berättas med samma ord.
+  sagd i boken, så att två uppvaknanden inte berättas med samma ord.
 - **Ormens hög** (2026-11-26): den som ensam tog mest ur kammaren under
   vandringen blir en händelse i krönikan, `kronika_hogen`, i rundan då
   hen tog sin sista näve (`noteHoard`). Den väger som ett slag mellan
   vandrare och tas med också när hen aldrig kom ut: "I runda 5 hade Alva
   tagit 157 guld ur ormens hög, mer än någon annan."
 - **Den dödes guld** (2026-11-26): tar någon upp en dödes guld innan
-  döden är berättad står `ber_guld_kvar_fallen`, "kom Bo till platsen där
-  Cecilia hade fallit, och tog upp guldet", så att läsaren vet att hen
-  hade dött.
+  döden är berättad i boken står `ber_guld_kvar_fallen`, "kom Bo till
+  platsen där Cecilia hade fallit, och tog upp guldet", så att läsaren
+  vet att hen hade dött.
 - **Flera gånger**: ett slag med `flera` säger en gång hur många gånger
-  det hände ("Den natten vaknade ormen tre gånger").
-- **Slutet**: vem som bar ut mest (`ber_slut_vinnare`, eller
-  `ber_slut_ingen`), vilka andra som kom ut med guld eller tomhänta, vilka
-  som var kvar när solen gick ner, var och en med sitt guld när hen bar
-  något (`ber_slut_kvar_guld`), och vilka som aldrig kom ut. Vinnaren
-  får kortet Vinnaren, och när ingen vann får tornet kortet med solen.
-  Epilogen står under berättelsen som förut, och tornets hemlighet sägs
-  först där.
-- **Inget att berätta**: utan höjdpunkter står `ber_tyst`.
+  det hände i tornet ("Den natten vaknade ormen tre gånger"), efter den
+  sista av slaget i boken.
+- **Guldet en gång**: `guld` under ett slag är guldbokens slag som
+  höjdpunkten redan berättar i samma runda, och de står inte en gång till
+  i guldets väg (docs/guldboken.md).
 
 ## Raden om var och en
 
@@ -97,7 +98,8 @@ Fällde en grönaktig skepnad. Kom ut med 35 guld." Den skickas som
   (`ber_vem_kvar_guld` med guldet hen bar) eller `ber_vem_dod`, utom när
   den största stunden var att dö.
 
-Att gå ut och att bli kvar blir inga höjdpunkter; de står i slutet. Ett
+Att gå ut och att bli kvar blir inga höjdpunkter; de står i bokens första
+och sista stycke. Ett
 validatortest kräver att varje nyckel i `spelkort.berattelse` har sin
 berättelsetext, och språktestet att allt finns på engelska.
 
@@ -105,7 +107,10 @@ berättelsetext, och språktestet att allt finns på engelska.
 
 - Väljer vikterna rätt höjdpunkter? Klockan och portarna kan ta platsen
   från något som kändes viktigare.
-- Är sju höjdpunkter lagom, eller blir det för långt?
+- Är fyra höjdpunkter i en bok lagom?
+- Tornets händelser står i allas böcker som var inne, också "drog sig en
+  varelse undan mitt i striden" hos den som inte var i striden. Blir det
+  tjatigt?
 - Läses "Två rundor senare …" bra flera gånger i rad?
 - Är titlarna roliga, eller blir de tjatiga när samma titel kommer varje
   kväll? Får för få en titel när lika mycket inte ger någon?

@@ -143,7 +143,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   **placeringen**, en rad för var och en med **titeln** (den girigaste,
   jägaren …) och den största stunden, där ett klick öppnar vandrarens
   **guldbok**, hens bok: vem hen var och hur det gick, **höjdpunkterna**
-  som handlar om hen med var sitt spelkort (`berattelse.go`,
+  som handlar om hen, och tornets egna när hen var inne, med var sitt
+  spelkort (`berattelse.go`,
   docs/berattelsen.md), hur hen fick sitt guld och slutet, och raderna
   **runda för runda** bakom en knapp (`guldbok.go`, docs/guldboken.md,
   docs/berattelsen-i-guldboken.md). Det finns ingen gemensam berättelse.

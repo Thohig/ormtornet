@@ -1,6 +1,6 @@
 # Berättelsen i guldboken
 
-Förslag 2026-12-13. Steg 1 är byggt (2026-12-13).
+Förslag 2026-12-13. Allt är byggt (2026-12-13).
 
 Användaren vill att berättelsen om vandringen ska ligga i varje
 vandrares guldbok, så att man måste klicka på en vandrares namn i
@@ -51,10 +51,11 @@ först, och i den egna boken står det namnet. Det fungerar som i dag:
 
 ### 2. Tornets egna händelser
 
-Att ormen vaknar och att en port sluter sig handlar inte om någon. De
-kommer med i boken hos den som var inne i tornet just då, med en lägre
-vikt, så att de bara tar en plats när vandraren inte har mycket eget. Den
-som tog näven som väckte ormen har det redan som sin egen höjdpunkt.
+Att en port sluter sig och tornets slumpade händelser handlar inte om
+någon. De kommer med i boken hos den som var inne i tornet just då, med
+en lägre vikt, så att de bara tar en plats när vandraren inte har mycket
+eget. Att ormen vaknar handlar om den som tog näven, och står bara i hens
+bok.
 
 ### 3. Slutskärmen
 
@@ -95,8 +96,9 @@ vinnarens bok, som höjdpunkten i slutet.
    spelarsidan ritar korten i boken. Den gemensamma berättelsen tas bort
    från slutskärmen. Texterna på båda språken, robotarna skriver
    höjdpunkterna i provloggen, och webbläsarprovet öppnar en bok med kort.
-2. **Tornets händelser** i böckerna hos dem som var inne.
-3. **Docs**: berattelsen.md och guldboken.md skrivs om, README under
+2. **Tornets händelser** i böckerna hos dem som var inne (byggt
+   2026-12-13).
+3. **Docs** (byggt 2026-12-13): berattelsen.md och guldboken.md skrivs om, README under
    "Vad en spelare ser", och CLAUDE.md under krönikan.
 
 ## Så blev steg 1
@@ -122,6 +124,19 @@ vinnarens bok, som höjdpunkten i slutet.
   runda]: text`, och webbläsarprovet kräver ett kort vid varje
   höjdpunkt i boken det öppnar.
 
+## Så blev steg 2
+
+- `chronicle` i `chronicle.go` sparar vilka som var inne i tornet
+  (`inside`) när en händelse utan vandrare skrivs: en port som sluter sig
+  (`kronika_port`) och tornets händelser (`kronika_handelse_*`).
+  `involves` i `berattelse.go` tar med dem i böckerna hos dem, och de
+  väger `tornet` (3) mindre där. En port (5, och 1 till för den första)
+  blir då 3, och en av tornets händelser 0, så de tar bara en plats när
+  vandraren har färre än fyra egna.
+- Testet `TestStoryTowerEvents`: porten står hos den som var inne men
+  inte hos den som redan hade gått ut, och fyra egna händelser som väger
+  mer tar alla platserna.
+
 ## Att prova
 
 - Ormens hög berättas både som höjdpunkt ("hade tagit 108 guld ur
@@ -129,5 +144,9 @@ vinnarens bok, som höjdpunkten i slutet.
   Ska högen hoppa över nävarna i guldets väg?
 - Läses guldets väg bra efter höjdpunkterna, när den börjar om från en
   tidigare runda?
+- Tornets händelser står hos alla som var inne, också "drog sig en
+  varelse undan mitt i striden" hos den som inte var i striden. Ska de
+  bara stå hos dem som var nära, eller hos dem som träffades
+  (`hit` i `tornhandelser.go`)?
 - Slutet hos vinnaren kan bli bara "Det räckte till plats 1 av 4."
   bredvid kortet Vinnaren. Räcker det?

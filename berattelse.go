@@ -23,6 +23,7 @@ type StoryData struct {
 	PerVandrare int          `json:"per_vandrare"` // så många höjdpunkter som mest i en vandrares bok
 	PerSlag     int          `json:"per_slag"`     // så många av samma slag
 	Vinnare     int          `json:"vinnare"`      // det här mycket mer väger en händelse om den som vann
+	Tornet      int          `json:"tornet"`       // det här mycket mindre väger tornets egna händelser i en bok
 	Slag        []StoryKind  `json:"slag"`
 	Titlar      []StoryTitle `json:"titlar"` // titlarna på raden om var och en, den viktigaste först
 }
@@ -226,23 +227,26 @@ func (g *Game) storyPersons() []storyPerson {
 	return out
 }
 
-// involves säger om krönikans händelse handlar om p: hen gjorde det, eller
-// står bland textens variabler, som offret eller den som dödade.
-func involves(e chronEvent, p *Player) bool {
+// involves säger om krönikans händelse står i p:s bok: hen gjorde det,
+// eller står bland textens variabler, som offret eller den som dödade.
+// Tornets egna händelser, som inte handlar om någon, står hos dem som var
+// inne i tornet när de hände; då är own falskt.
+func involves(e chronEvent, p *Player) (in, own bool) {
 	if e.who == p.Name {
-		return true
+		return true, true
 	}
 	for i := 1; i < len(e.vars); i += 2 {
 		if e.vars[i] == p.Name {
-			return true
+			return true, true
 		}
 	}
-	return false
+	return e.who == "" && slices.Contains(e.inside, p.Name), false
 }
 
 // storyHighlights väljer de viktigaste händelserna i krönikan som handlar
 // om p: varje händelse väger sitt slags vikt, mer om den är den första av
-// sitt slag i tornet eller handlar om den som vann. De tyngsta tas med,
+// sitt slag i tornet eller handlar om den som vann, och mindre om det är
+// tornets egen händelse och inte vandrarens. De tyngsta tas med,
 // högst PerSlag av varje och PerVandrare i allt, och berättas i den
 // ordning de hände, med när de hände räknat från den förra. told får
 // guldbokens slag och rundor som höjdpunkterna redan har berättat.
@@ -272,7 +276,10 @@ func (g *Game) storyHighlights(p *Player, told map[goldTold]bool) []storyPart {
 			w += sd.Vinnare
 		}
 		count[k]++
-		if involves(e, p) {
+		if in, own := involves(e, p); in {
+			if !own {
+				w -= sd.Tornet
+			}
 			all = append(all, pick{k, i, w})
 		}
 	}

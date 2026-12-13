@@ -701,3 +701,37 @@ func TestCardAfterSummary(t *testing.T) {
 		t.Fatalf("Din vandring: %+v", last)
 	}
 }
+
+// Tornets egna händelser står i böckerna hos dem som var inne när de
+// hände, inte hos den som redan hade gått ut, och de ger plats åt
+// vandrarens egna höjdpunkter.
+func TestStoryTowerEvents(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	g.chron = nil
+	pa.Status, pb.Status = statusIn, statusOut
+	g.round = 6
+	g.chronicle("kronika_port", "horn", "söder")
+	pa.Status = statusOut
+	g.buildStory()
+	hasPort := func(bk goldBook) bool {
+		for _, p := range bk.Story {
+			if p.Kort != nil && p.Kort.Slag == "port" {
+				return true
+			}
+		}
+		return false
+	}
+	if !hasPort(bookOf(t, g, pa.Name)) || hasPort(bookOf(t, g, pb.Name)) {
+		t.Fatalf("porten:\n%s\n\n%s", bookText(bookOf(t, g, pa.Name)), bookText(bookOf(t, g, pb.Name)))
+	}
+	// Fyra egna händelser som väger mer tar alla platserna.
+	for r, key := range []string{"kronika_kammaren", "kronika_klocka", "kronika_klocka", "kronika_varelse"} {
+		g.round = 8 + r
+		g.chronicle(key, "namn", pa.Name, "varelse", "något")
+	}
+	g.buildStory()
+	if hasPort(bookOf(t, g, pa.Name)) {
+		t.Fatalf("porten tog en plats från vandrarens egna:\n%s", bookText(bookOf(t, g, pa.Name)))
+	}
+}

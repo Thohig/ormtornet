@@ -418,7 +418,9 @@ Den berättar vem hen var och hur det gick. Sedan kommer höjdpunkterna,
 högst fyra av krönikans tyngsta händelser som handlar om hen, var och en
 med ett spelkort bredvid och berättad med när den hände räknat från den
 förra ("Två rundor senare vaknade ormen …") (`berattelse.go`,
-[docs/berattelsen.md](docs/berattelsen.md)). Efter dem kommer guldets
+[docs/berattelsen.md](docs/berattelsen.md)). Tornets egna händelser, som
+en port som sluter sig, står hos dem som var inne när de hände, men bara
+när de inte har nog med egna. Efter dem kommer guldets
 väg, från det första myntet till porten, med vad hen förlorade på vägen,
 utan det som en höjdpunkt redan har berättat, och sist slutet, där
 vinnaren har kortet Vinnaren. Bakom knappen Runda för runda står en rad
