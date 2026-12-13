@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-13
 
+### Vandringspanelen, steg 3: dokumenten
+
+- README under "Vad en spelare ser" och styrningen, CLAUDE.md under
+  spelskärmen (vandringspanelen i stället för panelen Nu, rumskortet som
+  egen skiva och lådan, som står under Borttaget) och
+  docs/vandringspanelen.md med Så blev det och Att prova. utan-loggen.md
+  och mobilvyn.md hänvisar dit.
+
 ### Vandringspanelen, steg 2: tidigare rundor i panelen
 
 - Lådan Din vandring är borta. Sist i vandringspanelen står knappen

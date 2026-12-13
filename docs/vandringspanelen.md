@@ -1,6 +1,6 @@
 # Vandringspanelen
 
-Förslag 2026-12-13. Inget är byggt.
+Förslag 2026-12-13. Allt är byggt (2026-12-13).
 
 Användaren vill slå ihop Din vandring, rumskortet och panelen Nu till
 en del av spelskärmen.
@@ -106,14 +106,47 @@ Inget annat ändras i tornet.
 
 ## Stegen
 
-1. **En panel med nuet**: panelen Nu och rumskortet blir en panel på
+1. **En panel med nuet** (byggt 2026-12-13): panelen Nu och rumskortet blir en panel på
    rumskortets plats på datorn och under kartan på telefonen. Raden under
    kartan försvinner. Webbläsarprovet letar efter panelen i stället för
    rumskortet och panelen Nu, och robotarna ändras inte (de läser det
    tornet skickar).
-2. **Tidigare rundor i panelen**: lådan och knappen Din vandring
+2. **Tidigare rundor i panelen** (byggt 2026-12-13): lådan och knappen Din vandring
    försvinner, och L fäller ut rundorna under nuet. Tornet skickar
    rundans post när rundan är avgjord.
-3. **Docs**: README under "Vad en spelare ser", CLAUDE.md under
+3. **Docs** (byggt 2026-12-13): README under "Vad en spelare ser", CLAUDE.md under
    spelskärmen (panelen Nu, rumskortet och lådan blir en del),
    utan-loggen.md och mobilvyn.md.
+
+## Så blev det
+
+Frågorna under Att bestämma fick förslagets svar: Nu som rubrik, draget
+först, rundorna hopfällda och panelen på kartan.
+
+- **Panelen** är `#panel` i `#side` (`web/index.html`), med `#me` för
+  draget, svaret, striden och de andra i rummet, `#rumskort` och `#lage`
+  för läget, och sist knappen `#logToggle` och rundorna `#logJourney`.
+  `renderNow` skriver `#me` och `#lage`, och `updatePanel` döljer
+  panelen när ingen del har något att säga. Den svarta skivan som
+  rumskortet hade har panelen nu.
+- **Telefonen**: kartan lämnar plats för rubriken, draget och striden och
+  rummets första rad (`--nu`, `measureBars`); resten av panelen står
+  under när man rullar.
+- **Tidigare rundor** heter knappen (`logg_knapp`), och Dölj rundorna när
+  de är utfällda (`logg_stang`); styrningen säger "L tidigare rundor".
+- **Tornet ändrades inte.** I stället för att tornet skickar rundans post
+  hämtar sidan hela vandringen igen när en ny runda börjar medan
+  rundorna är utfällda (`refreshJourney`). Tornet slår ihop tysta rundor
+  ("Runda 10–12"), och det skulle bli fel om sidan lade till en post i
+  taget.
+- **Webbläsarprovet** fäller ut rundorna i båda webbläsarna, ser att
+  nuet står kvar och fäller ihop dem igen (bilden `4-tidigare-rundor`),
+  och letar som förut efter rummet på rumskortet efter en omladdning.
+
+## Att prova
+
+- Skymmer panelen för mycket av kartan i en lång strid, eller när
+  rundorna är utfällda på datorn?
+- Räcker draget och rummets första rad ovanför knapparna på telefonen,
+  eller vill man se läget utan att rulla?
+- Saknar man att se den senaste rundan utan att fälla ut rundorna?

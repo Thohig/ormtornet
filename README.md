@@ -82,7 +82,7 @@ slut är inte med i nästa.
 
 Detsamma gäller den som är kvar men står still: låter tiden gå ut utan
 att välja något drag två rundor i rad (Vänta är ett drag) tar AI:n över,
-och panelen Nu säger att tornet styr stegen. Nästa drag spelaren själv
+och Nu i vandringspanelen säger att tornet styr stegen. Nästa drag spelaren själv
 väljer ger tillbaka vandraren direkt.
 
 Är ingen människa ansluten alls, till exempel när nätet försvinner för
@@ -142,21 +142,23 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      namnet; när du har valt tonas de andra ned. Den som inte har valt när
      tiden är slut får ett av de lediga korten,
    - **vandringen**: kartan, solmätaren, vandrarna som prickar i sin färg
-     i översta raden, panelen Nu som en rad under kartan, och
-     **rumskortet**. Det finns ingen logg sedan 2026-12-13
-     (docs/utan-loggen.md): allt som händer står på spelkorten, i
-     rumskortet, i panelen Nu eller i ett besked. En prick är fylld när
+     i översta raden, och **vandringspanelen** med nuet, rummet och de
+     tidigare rundorna (docs/vandringspanelen.md). Det finns ingen logg
+     sedan 2026-12-13 (docs/utan-loggen.md): allt som händer står på
+     spelkorten, i vandringspanelen eller i ett besked. En prick är fylld när
      vandraren har valt drag (i lobbyn när den är redo), ✕ är död och ◌
      ute; håll musen över den, eller tryck, för namn, klass och läge. I
      lobbyn och slutet står namnet bredvid pricken, och knappen Redo
      (Tillbaka till lobbyn i slutet) står till höger i översta raden.
-     Panelen Nu syns bara när den har något att säga.
      När vandringen börjar vänds **inträdeskortet** upp stort mitt på
      kartan, med klassens bild: din klass och de andras, porten du kliver
      in genom och att portar knarrar långt borta när de andra går in, och
      första gången synligheten (`entryCard` i `here.go`).
-     **Rumskortet** står på en bred skärm nere till vänster på kartan och
-     på telefonen under kartan (`Rumskort` i `web/app.js`). Det är rummet
+     **Vandringspanelen** står på en bred skärm nere till vänster på kartan
+     och på telefonen under kartan. Uppifrån och ned står Nu: draget,
+     striden och de andra i rummet, sedan **rumskortet**, sedan läget, och
+     sist knappen Tidigare rundor (`renderNow`, `Rumskort` och
+     `toggleLog` i `web/app.js`). Rumskortet är rummet
      du står i, utan namn: beskrivningen när rummet är nytt, och det man
      ser där, beskrivet och inte förklarat: varelsens egen text, de andra
      vandrarna, guldet, porten, spåret efter en fälla som har slagit till
@@ -195,9 +197,9 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      (`web/bok.js`, `bok.go`, `bok` i `data/monster.json`,
      `data/fallor.json`, `data/handelser.json` och `data/ormen.json`,
      [docs/vandrarens-bok.md](docs/vandrarens-bok.md)).
-     Panelen Nu visar det valda draget, striden, ormen i
-     kammaren (och att S tar skatt), hur länge man sitter fast eller är
-     kvar i källarvalven och vad som väntar. Svaret på ett drag som inte
+     Nu i panelen visar det valda draget och striden, och läget under
+     rummet ormen i kammaren (och att S tar skatt), hur länge man sitter
+     fast eller är kvar i källarvalven och vad som väntar. Svaret på ett drag som inte
      blev av, som en vägg, står där tills man väljer ett annat drag, och
      det som hände när rundan avgjordes utan att bli ett kort (en vägg,
      att du tvekade, den fulla källan) står där under nästa runda. Den som
@@ -209,14 +211,15 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      beskeden som rader under Redo.
      Ingen text på spelskärmen är dämpad; bara det som inte går att
      använda, som frånkopplade vandrare och tagna kort, är utgråat.
-     Kartan ställer sig i den del som rumskortet inte täcker, och på en
+     Kartan ställer sig i den del som panelen inte täcker, och på en
      bred skärm (minst 760 punkter) håller den också spelkortets plats
      till höger fri, så att kortet inte ligger över ens egen figur.
      Tecknen uppe till höger har en mörk botten, så att facklorna inte
-     syns igenom. Knappen Din vandring under rumskortet, eller L, öppnar
-     en låda med rundans kort runda för runda, med den senaste överst och
-     inträdeskortet under Vandringen börjar; den stängs med L, Esc eller
-     ett klick utanför. Efter varje
+     syns igenom. Knappen Tidigare rundor sist i panelen, eller L, fäller
+     ut Din vandring under nuet: rundans kort runda för runda, med den
+     senaste överst och inträdeskortet under Vandringen börjar. På datorn
+     växer panelen uppåt och rundorna rullar i den; på telefonen täcker de
+     skärmen. De fälls ihop med L, Esc eller ett klick utanför. Efter varje
      runda vänds ett **spelkort** upp till höger på kartan med det som
      ändrade dig (se Spelkorten): en bild och en rubrik för rundans
      viktigaste händelse, dess text och under den rundans rader, det
@@ -224,8 +227,8 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      hittade, gift, mörker, vem du slogs mot och om ormen vaknade. Resten
      av rundans kort står som små kort längst ner. På telefonen står
      kortet mindre, nere till höger ovanför knapparna för zoomen, så att
-     rummet i mitten syns. Vart du gick står på rumskortet och i Din
-     vandring, och solen i översta raden, så kortet säger det bara när ett
+     rummet i mitten syns. Vart du gick står på rumskortet och i de
+     tidigare rundorna, och solen i översta raden, så kortet säger det bara när ett
      steg inte gick eller i mörkret. Har inget ändrat dig kommer inget
      kort. Kortet glider undan när du väljer nästa drag, efter åtta
      sekunder eller vid ett klick. Rundans rader
@@ -261,7 +264,7 @@ varje vägg, och en vägg utan dörr ger en stöt i muren.
 | A          | anfall (i strid)                  |
 | Z          | byt zoom på kartan: (Rummet,) Nära, Mellan, Långt, Allt |
 | K          | visa och dölj minikartan (på en bred skärm) |
-| L          | Din vandring (på en bred skärm)   |
+| L          | tidigare rundor                   |
 | Enter      | redo / spela igen                 |
 
 ### På en telefon eller surfplatta
@@ -280,16 +283,17 @@ Styrningen bakom ? visar på samma sätt bara de tangenter som gäller. På kart
 trycka på pilarna vid dörrarna (och klicka på dem med musen). På en smal
 skärm står allt i en kolumn: översta raden fast högst upp med tecknen på
 en rad under solmätaren (bara tecken och tal; ett tryck förklarar),
-kartan över resten av höjden, raden Nu och knapparna fast längst ner.
+kartan över resten av höjden, vandringspanelen med draget och rummets
+första rad, och knapparna fast längst ner.
 Där går man genom att trycka på pilarna vid dörrarna, så knapparna är en
 rad med Vänta och det som gäller just nu; zoomar man ut till Långt eller
-Allt kommer pilknapparna tillbaka. Under kartan, när man rullar ner, står
-rumskortet, med en lång rumsbeskrivning på två rader och "mer ↓" för
-resten, och knappen Din vandring. På en
-surfplatta, och en telefon på bredden, står rumskortet på kartan som på en
-dator och knapparna nere till vänster under det. En låg skärm (telefonen
-på bredden) får ett smalare rumskort med tre rader och "mer ↓", mindre
-knappar och panelen Nu på en rad. Introt fyller skärmen, så ett tryck var som
+Allt kommer pilknapparna tillbaka. När man rullar ner står resten av
+panelen, med en lång rumsbeskrivning på två rader och "mer ↓" för
+resten, läget och knappen Tidigare rundor. På en
+surfplatta, och en telefon på bredden, står panelen på kartan som på en
+dator och knapparna nere till vänster under den. En låg skärm (telefonen
+på bredden) får en smalare panel med rummet på tre rader och "mer ↓", och
+mindre knappar. Introt fyller skärmen, så ett tryck var som
 helst räknas. I klassvalet står korten två och två och nedräkningen fast
 överst. Står telefonen på ljudlöst hörs inget ljud.
 
@@ -671,7 +675,7 @@ Korten syns så här:
 - **Ormkortet.** Kortet du drar är rundans spelkort till höger på
   kartan: namnet (Ormen sover, Ormen rör sig), en bild av ormen, kortets
   text och guldet. Bara du ser det.
-- **Sömnmätaren.** I kammaren visar panelen Nu en mätare i tre steg för
+- **Sömnmätaren.** I kammaren visar vandringspanelen en mätare i tre steg för
   hur djupt ormen sover, som andas långsamt när den sover djupt och fort
   när den är nära att vakna. Ormtjusaren ser också vakna-korten som är
   kvar som små kort bredvid.
@@ -748,7 +752,7 @@ vilken varelse man fällde står med. Rundor där man bara stod kvar slås
 ihop ("Runda 10–12"), och en runda då man satt fast i en grop eller
 bakom ett galler säger "Du satt fast", och det står när tornet styrde vandraren. Var de andra är och vad de gör står inte där, så att den döda
 inte kan avslöja något för de levande. Visa kartan går tillbaka till
-spelet, och Din vandring i panelen Nu hit igen.
+spelet, och Din vandring i vandringspanelen hit igen.
 
 ### Rum och fällor
 
@@ -1311,7 +1315,7 @@ tills så många som `ORMTORNET_ANTAL` är där (förval 1); AI-spelare fyller
 upp till fyra. Med `ORMTORNET_SPRAK=en` spelar de på engelska. Varje robot
 spelar tio vandringar och skriver allt den får till `provlogg.txt`, med
 namnet först på varje rad: spelkorten (`▣` med rubriken), rumskortet
-(`▢`), beskeden (`»`) och svaren i panelen Nu (`…`). Rader som ser trasiga ut
+(`▢`), beskeden (`»`) och svaren i Nu i vandringspanelen (`…`). Rader som ser trasiga ut
 märks med `<<< MISSTÄNKT` och regeln, till exempel en platshållare som
 står kvar, "1 rundor", "1 lives", samma ord två gånger eller svenska ord
 i en engelsk vandring. Texterna i rundans kort, spelkorten, krönikan och

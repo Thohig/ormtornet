@@ -71,14 +71,22 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   - **minikartan**: allt man har upptäckt, platt och vridet som kartan,
     uppe till vänster på kartan på datorn och i kompassens ställe på
     telefonen (`web/minikarta.js`, docs/minikartan.md),
-  - **sömnmätaren**: hur djupt ormen sover, i panelen Nu i skattkammaren,
-  - **panelen Nu**: draget, striden och vad som väntar, som en rad under
-    kartan (`#nowBlock`), med kistan med två lås och knappen Dra
-    tillbaka när de finns. Den syns bara när den har något att säga,
-  - **rumskortet**: rummet man står i, som text på en mörk skiva utan
-    bild och namn, på en bred skärm nere till vänster **på kartan**
-    (`placeSide` och `Rumskort` i `web/app.js`) och på telefonen under
-    kartan: beskrivningen när rummet är nytt och det man ser (beskrivet,
+  - **sömnmätaren**: hur djupt ormen sover, i läget i vandringspanelen i
+    skattkammaren,
+  - **vandringspanelen**: en mörk skiva på en bred skärm nere till
+    vänster **på kartan** och på telefonen under kartan (`#panel`,
+    `placeSide` i `web/app.js`, docs/vandringspanelen.md). Uppifrån och
+    ned: **Nu**, draget, svaret på ett drag som inte blev av, striden och
+    de andra i rummet (`#me`, `renderNow`), **rumskortet**, **läget**
+    (sömnmätaren, att man sitter fast eller är i källarvalven, kammaren,
+    kistan med två lås och knappen Dra tillbaka, `#lage`) och sist
+    **tidigare rundor** (knappen Tidigare rundor, L, `toggleLog`), som
+    fäller ut Din vandring under nuet: på datorn växer panelen uppåt, på
+    telefonen täcker rundorna skärmen. Panelen ersatte panelen Nu under
+    kartan, rumskortet som egen skiva och lådan 2026-12-13,
+  - **rumskortet**: rummet man står i, som text utan bild och namn, i
+    vandringspanelen under draget och striden (`Rumskort` i
+    `web/app.js`): beskrivningen när rummet är nytt och det man ser (beskrivet,
     inte förklarat) (`here.go`, `har_` i `data/texter.json`,
     `spar_efter` i `data/fallor.json`). Står man kvar och något ändras
     står allt man ser nu, och ändringen en stund under. Ett känt, tomt
@@ -96,12 +104,10 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   - **beskeden**: det som handlar om de andra eller om tornet och inte är
     ett kort (någon ansluter, lämnar eller tas över, tornet stänger
     snart), en stund överst på sidan (`noticeMsg` i `game.go`, `Besked`
-    i `web/app.js`); i lobbyn som rader under Redo,
-  - **lådan**: Din vandring under vandringen, rundans kort runda för
-    runda (knappen Din vandring, L).
+    i `web/app.js`); i lobbyn som rader under Redo.
 
   Det finns ingen logg (docs/utan-loggen.md): allt står på spelkorten,
-  rumskortet, i panelen Nu eller i ett besked. Föreslå inte att något
+  i vandringspanelen eller i ett besked. Föreslå inte att något
   ska stå "i loggen".
 - **namnen**: rum, fällor och varelser har inga namn för spelarna, bara
   beskrivningar. `namn` i `data/` syns aldrig för spelarna; där en text
@@ -247,6 +253,8 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
 - **skalet**, tornet i spelledarens flik med WebAssembly och WebRTC, och
   de privata tornen, 2026-12-12 (docs/server.md, docs/salen.md).
 - **märket Mött** i boken, 2026-12-13.
+- **panelen Nu** som rad under kartan och **lådan** Din vandring,
+  2026-12-13: de står i vandringspanelen (docs/vandringspanelen.md).
 - Hela krönikan och tornets dunk på slutskärmen, och Parera och
   undanmanöver i striden, 2026-11-24.
 - **namnrutan**, 2026-11-22 (docs/slumpade-namn.md), och tangenterna

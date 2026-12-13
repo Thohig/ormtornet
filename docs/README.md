@@ -15,9 +15,6 @@ senare ändringar står i [andringar.md](andringar.md).
   2026-11-25. Inget är bestämt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
-- [vandringspanelen.md](vandringspanelen.md): förslaget att slå ihop
-  panelen Nu, rumskortet och Din vandring till en panel. Inget är
-  byggt.
 
 ## Tornen i molnet
 
@@ -50,7 +47,9 @@ Alla är byggda. Avsnitten Att prova säger vad som behöver provas i spel.
   ovanifrån i `klient/`; bygg om `web/iso/iso.js` efter en ändring),
   [mobilvyn.md](mobilvyn.md), [minikartan.md](minikartan.md),
   [lobbyn.md](lobbyn.md), [utan-loggen.md](utan-loggen.md) (rumskortet,
-  inträdeskortet och beskeden i stället för loggen).
+  inträdeskortet och beskeden i stället för loggen),
+  [vandringspanelen.md](vandringspanelen.md) (Nu, rumskortet och Din
+  vandring i en panel).
 - Spelkorten: [spelkort.md](spelkort.md), [ormkorten.md](ormkorten.md),
   [fler-spelkort.md](fler-spelkort.md), [ljuden-som-kort.md](ljuden-som-kort.md).
 - Striden och balansen: [bara-anfall.md](bara-anfall.md),

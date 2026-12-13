@@ -1,5 +1,9 @@
 # Utan loggen
 
+> Sedan 2026-12-13 står panelen Nu, rumskortet och lådan Din vandring i
+> en panel, vandringspanelen ([vandringspanelen.md](vandringspanelen.md)).
+> Det här dokumentet beskriver dem som de byggdes.
+
 Förslag 2026-12-13. Förslagen under Att bestämma gäller; Steg säger vad som är byggt.
 
 Efter fler-spelkort.md står nästan bara två saker i loggen under

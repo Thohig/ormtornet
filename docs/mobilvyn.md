@@ -1,5 +1,9 @@
 # Samlat förslag: mobilvyn
 
+> Sedan 2026-12-13 står panelen Nu, rumskortet och Din vandring i
+> vandringspanelen under kartan ([vandringspanelen.md](vandringspanelen.md)).
+> Det här dokumentet beskriver telefonen som den byggdes.
+
 Förslag 2026-11-23. Steg 1–5 byggdes samma dag.
 Avsnittet Byggt säger var bygget skiljer sig från förslaget.
 
