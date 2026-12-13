@@ -138,6 +138,19 @@
         "-sol 12 -turtid 3s -min 1"
       ],
       "port": 8790
+    },
+    {
+      "name": "ormtornet-telefon",
+      "runtimeExecutable": "go",
+      "runtimeArgs": [
+        "run",
+        ".",
+        "-addr",
+        "127.0.0.1:8093",
+        "-torn-flaggor",
+        "-turtid 90s"
+      ],
+      "port": 8093
     }
   ]
 }
