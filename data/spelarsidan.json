@@ -19,7 +19,7 @@
     "intro_kliv_in_fel": "Det gick inte att kliva in. Försök igen om en stund.",
     "_salen": "Salen: alla torn på servern efter introt (web/salen.js, docs/salen.md).",
     "salen_rubrik": "SALEN",
-    "salen_text": "Här står tornen som reser sig ur dimman just nu. Gå in i ett som väntar, kliv in där det finns plats, eller res ett eget.",
+    "salen_text": "Här står tornen som reser sig ur dimman just nu. Markera ett med lediga platser och kliv in, eller res ett eget.",
     "salen_nytt": "Starta ett nytt torn",
     "salen_dagens": "Dagens torn",
     "salen_dagens_text": "Dagens torn är detsamma för alla i dag: samma rum, samma fällor, samma kammare. Fyra vandrare, Normal, och en egen lista i annalerna.",

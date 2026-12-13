@@ -268,6 +268,7 @@ async function gaIn(s) {
       await rad.waitFor({ timeout: 15000 });
       await granska(s, "salen");
       await tryck(s, rad, "tornet i salen");
+      await tryck(s, s.page.locator("#salenKlivIn:not([disabled])"), "Kliv in");
     }
     await s.page.waitForFunction(() => !document.getElementById("salen").classList.contains("active"), null, { timeout: 20000 });
   }

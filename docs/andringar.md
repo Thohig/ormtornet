@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-13
 
+### Kliv in går in i det markerade tornet
+
+- Ett klick på ett torn i salen markerar det i stället för att gå in.
+  Kliv in går in i det markerade tornet.
+- Kliv in går inte att trycka förrän man har markerat ett torn med
+  lediga platser, och alltså inte alls när salen är tom. Tornväktaren
+  väljer inte längre tornet åt en; Dagens torn gör det fortfarande.
+
 ### Vandrarens bok i salen, utan märket Mött
 
 - Salen har knappen Vandrarens bok, som lobbyn. Boken visar allt från

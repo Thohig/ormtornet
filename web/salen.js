@@ -2,8 +2,9 @@
 // molnet just nu, knappen för ett nytt torn som man går in i själv
 // (docs/utan-spelledare.md), Kliv in och Dagens torn
 // (samma torn för alla i dag, docs/niva4.md). Alla torn står
-// här; torn som väntar (lobbyn) eller är i slutet går att gå in i, och de
-// som vandrar syns med rundan. Listan kommer från tornväktaren
+// här; torn som väntar (lobbyn) eller är i slutet och har lediga platser
+// går att markera, och Kliv in går in i det markerade. De som vandrar syns
+// med rundan. Listan kommer från tornväktaren
 // (GET /ormtornet/torn) och frågas om var femte sekund.
 const Salen = (() => {
   const el = (id) => document.getElementById(id);
@@ -13,6 +14,7 @@ const Salen = (() => {
   let failed = false;
   let daily = false; // Dagens torn går att välja (dailyOpen i dagens.go)
   let busy = false;
+  let chosen = null; // koden för det markerade tornet
   let pollTimer = null;
   let tickTimer = null;
   const rows = new Map(); // kod -> raden, så att en rad inte byggs om under fingret
@@ -52,6 +54,10 @@ const Salen = (() => {
     return t("salen_slutet");
   }
 
+  // free: tornet väntar eller är i slutet och har en ledig plats.
+  const free = (tw) => !!tw && tw.oppen && tw.lediga > 0;
+  const chosenTower = () => towers.find((x) => x.kod === chosen && free(x));
+
   function crowdText(tw) {
     if (!tw.oppen) return t("salen_vandrare", { antal: tw.manniskor + tw.ai });
     // AI-spelarna ger plats åt människor (klivin.go), så de lediga
@@ -71,9 +77,12 @@ const Salen = (() => {
         s.className = c;
         row.append(s);
       }
+      // Ett klick markerar tornet; Kliv in går in i det.
       row.onclick = () => {
         const now = towers.find((x) => x.kod === row.dataset.kod);
-        if (now && now.oppen) window.Natet.molnet.spela(now);
+        if (!free(now)) return;
+        chosen = now.kod;
+        render();
       };
       row.dataset.kod = tw.kod;
       rows.set(tw.kod, row);
@@ -102,11 +111,15 @@ const Salen = (() => {
     set("lage", phaseText(tw));
     set("vem", crowdText(tw));
     set("vad", tw.dagens ? t("salen_dagens_rad") : "");
-    row.disabled = !tw.oppen;
+    row.disabled = !free(tw);
+    const on = tw.kod === chosen && free(tw);
+    row.classList.toggle("vald", on);
+    row.setAttribute("aria-pressed", on ? "true" : "false");
     return row;
   }
 
   function render() {
+    if (!chosenTower()) chosen = null;
     const list = el("salenLista");
     const keep = new Set(towers.map((tw) => tw.kod));
     for (const [kod, row] of rows) {
@@ -121,7 +134,7 @@ const Salen = (() => {
     });
     el("salenTom").hidden = towers.length > 0 || failed;
     el("salenNytt").disabled = busy || !(room > 0);
-    el("salenKlivIn").disabled = busy;
+    el("salenKlivIn").disabled = busy || !chosen;
     el("salenDagens").disabled = busy;
     el("salenDagens").hidden = !daily;
     el("salenDagensText").hidden = !daily;
@@ -147,6 +160,7 @@ const Salen = (() => {
       fail(e, "salen_fullt", "intro_moln_fel");
     }
   };
+  // Dagens torn går in via tornväktaren, som väljer eller startar det.
   async function walkIn(dagens) {
     if (busy) return;
     busy = true;
@@ -157,7 +171,10 @@ const Salen = (() => {
       fail(e, "intro_kliv_in_fullt", "intro_kliv_in_fel");
     }
   }
-  el("salenKlivIn").onclick = () => walkIn(false);
+  el("salenKlivIn").onclick = () => {
+    const tw = chosenTower();
+    if (!busy && tw) window.Natet.molnet.spela(tw);
+  };
   el("salenDagens").onclick = () => walkIn(true);
 
   // Språket byts i salen: knappen och raderna på det nya språket.

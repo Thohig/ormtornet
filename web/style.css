@@ -288,6 +288,7 @@ body.valet #introBok { display: none; }
 .salenRad .lage, .salenRad .vad { text-align: right; }
 .salenRad:hover:not(:disabled), .salenRad:focus-visible { border-color: var(--hi); outline: none; }
 .salenRad:disabled { opacity: 0.5; cursor: default; }
+.salenRad.vald { border-color: var(--hi); background: rgba(255, 255, 255, 0.06); box-shadow: inset 3px 0 0 var(--hi); }
 
 /* Sidan repris.html: en delad vandring (docs/niva4.md, Delade repriser). */
 html:has(body.reprissida), body.reprissida { overflow-y: auto; }

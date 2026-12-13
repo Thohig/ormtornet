@@ -39,7 +39,8 @@ En rad per torn:
   ändrar beslutet i niva4.md om att pågående vandringar inte listas; de
   står med för att salen ska kännas levande, men knappen är släckt.
 - Överst: **Kliv in** (in i första tornet som väntar, eller ett nytt utan
-  spelledare) och **Starta ett nytt torn** (man blir spelledare och kommer
+  spelledare; sedan 2026-12-13 in i det torn man har markerat i listan,
+  och släckt tills ett torn med lediga platser är markerat) och **Starta ett nytt torn** (man blir spelledare och kommer
   till värdsidan, som idag).
 - Listan frågas om var femte sekund, som listan över öppna torn nu.
 
