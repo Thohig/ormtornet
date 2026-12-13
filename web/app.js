@@ -449,6 +449,9 @@ function handle(msg) {
   switch (msg.t) {
     case "state":
       if (state && state.phase !== msg.phase && msg.phase === "spel") lastTick = -1;
+      // Vinnaren av vandringen som tar slut, för raden i lobbyn efter En
+      // vandring till.
+      if (msg.phase === "slut" && msg.results) lobbyForra = msg.results;
       // En ny vandring börjar i lobbyn: en ny logg och nya rader i lobbyn.
       if (state && state.phase !== "lobby" && msg.phase === "lobby") {
         Log.clear();
@@ -486,7 +489,6 @@ function handle(msg) {
       renderOverlay();
       renderChoose();
       renderLobby();
-      lobbyHint();
       firstHelp();
       checkRoundCard();
       restoreTip();
@@ -1961,37 +1963,6 @@ function renderReady() {
 }
 $("readyBtn").addEventListener("click", () => send({ t: "ready" }));
 
-// lobbyHint säger mitt på kartan, en gång varje gång man kommer till
-// lobbyn, att Enter (Redo på en pekskärm) leder till klassvalet. Texten
-// bleknar bort efter en stund, och direkt när man är redo.
-let lobbyHintShown = false;
-let lobbyHintTimer = 0;
-function lobbyHint() {
-  const el = $("lobbyHint");
-  const me = myPlayer();
-  if (state.phase !== "lobby") {
-    lobbyHintShown = false;
-    clearTimeout(lobbyHintTimer);
-    el.hidden = true;
-    el.classList.remove("borta");
-    return;
-  }
-  if (me && me.ready && !el.hidden) {
-    el.classList.add("borta");
-    return;
-  }
-  if (lobbyHintShown || !me || me.ready) return;
-  lobbyHintShown = true;
-  el.textContent = t(touch ? "lobby_enter_tryck" : "lobby_enter");
-  el.classList.remove("borta");
-  el.hidden = false;
-  clearTimeout(lobbyHintTimer);
-  lobbyHintTimer = setTimeout(() => el.classList.add("borta"), 7000);
-}
-$("lobbyHint").addEventListener("transitionend", (e) => {
-  if (e.target.classList.contains("borta")) e.target.hidden = true;
-});
-
 function hpMeter(hp, maxHp) {
   return meter("hp", t("matare_liv"), hp, maxHp);
 }
@@ -2050,6 +2021,14 @@ function renderLobby() {
   if (om.svarighet) delar.push(om.svarighet);
   if (om.solRundor) delar.push(t("lobby_sol", { rundor: om.solRundor }));
   $("lobbyOm").textContent = delar.join(" · ");
+  const forra = $("lobbyForra");
+  forra.hidden = !lobbyForra;
+  if (lobbyForra) {
+    const vann = lobbyForra.filter((r) => r.winner && r.treasure > 0);
+    forra.textContent = vann.length
+      ? t("lobby_forra", { namn: vann.map((r) => r.name).join(", "), guld: vann[0].treasure })
+      : t("lobby_forra_ingen");
+  }
   const list = $("lobbyVandrare");
   list.innerHTML = "";
   state.players.filter((p) => p.online || p.id === state.you).forEach((p) => {
@@ -2087,6 +2066,7 @@ function svgEl(name, attrs, parent) {
   return e;
 }
 let lobbyLyktorNyckel = "";
+let lobbyForra = null; // resultaten från förra vandringen i det här tornet
 function lobbyScene() {
   const box = $("lobbyBild");
   let svg = box.querySelector("svg");

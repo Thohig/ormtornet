@@ -115,4 +115,17 @@ Varje steg får en commit, och README (Vad en spelare ser), CLAUDE.md
    visar platserna upp till fyra; med fler vandrare står fler lyktor,
    tätare. Bilden byggs en gång, och lyktorna ritas om bara när någon
    kommer, går eller blir redo.
+4. **En vandring till och telefonen.** Efter En vandring till står raden
+   "Förra vandringen: Nanna kom ut med 42 guld." (eller att ingen kom ut
+   med guld) under Redo. Sidan minns vinnaren från slutet, så raden syns
+   inte efter en omladdning. På telefonen står namnet på en rad, och
+   Enter står inte på Redo; allt ryms utan att rulla med fyra vandrare.
+   Texten om Enter mitt på kartan (`lobbyHint`) är borttagen, eftersom
+   kartan inte syns i lobbyn. Webbläsarprovet tar inte längre vandrarnas
+   namn (som Åsa), tornens namn på det andra språket i salen eller
+   språkvalet i lobbyn för trasiga texter.
+
+Provat: testerna, webbläsarprovet på båda språken utan fynd, och fyra
+robotar i 12 vandringar på båda språken utan misstänkta rader. Lobbyn i
+telefonens storlek är provad i webbläsaren.
 

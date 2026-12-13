@@ -147,10 +147,17 @@ async function granska(s, fas) {
     const skrivs = [...document.querySelectorAll(".cursor")]
       .flatMap((e) => e.innerText.split("\n").map((r) => r.trim()));
     // Språkvalet står på det andra språket med flit (På svenska, In English).
-    const sprakVal = document.getElementById("sprakVal");
-    if (sprakVal) skrivs.push(sprakVal.innerText.trim());
+    for (const id of ["sprakVal", "lobbySprak"]) {
+      const e = document.getElementById(id);
+      if (e) skrivs.push(e.innerText.trim());
+    }
+    // Salen visar tornets namn på det andra språket svagare under (salen.js).
+    document.querySelectorAll(".salenRad .annat").forEach((e) => skrivs.push(e.innerText.trim()));
+    // Vandrarnas namn kan ha svenska bokstäver också på engelska (Åsa).
+    const namn = typeof state !== "undefined" && state && state.players ? state.players.map((p) => p.name) : [];
     return {
       text: document.body.innerText,
+      namn,
       skrivs,
       bredd: document.documentElement.scrollWidth,
       skarm: innerWidth,
@@ -163,7 +170,8 @@ async function granska(s, fas) {
   for (const rad of g.text.split("\n").map((r) => r.trim()).filter((r) => r.includes(" "))) {
     if (s.sett.has(rad) || skrivs.has(rad)) continue;
     s.sett.add(rad);
-    const fel = kontrollera(rad, sprak);
+    const utanNamn = g.namn.filter(Boolean).reduce((r, n) => r.split(n).join("X"), rad);
+    const fel = kontrollera(utanNamn, sprak);
     if (fel.length) fynna(s.namn, `trasig text i ${fas} [${fel.join(", ")}]: ${rad}`);
   }
   if (g.bredd > g.skarm + 1) fynna(s.namn, `sidan är ${g.bredd} bildpunkter bred på en skärm på ${g.skarm} i ${fas}`);
