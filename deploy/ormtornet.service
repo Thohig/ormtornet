@@ -33,7 +33,7 @@ ProtectControlGroups=yes
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 # Allt tillsammans, tornväktaren och upp till 20 torn. Varje torn får
 # GOMEMLIMIT=48MiB av tornväktaren; ett torn använde runt 20 MB i
-# molnprovet (docs/server.md, steg 6).
+# molnprovet (docs/historik/server-forslaget.md, steg 6).
 MemoryMax=1G
 # Högst en och en halv av serverns två processorer, så att Kille och
 # reläet alltid får plats (docs/missbruk.md, steg 3).
