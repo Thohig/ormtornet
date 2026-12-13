@@ -137,7 +137,7 @@
     "hjalp_dra": "<b>T</b>dra tillbaka den som gick ut",
     "hjalp_zoom": "<b>Z</b>byt zoom: rummet (på telefonen), nära, mellan, långt, allt",
     "hjalp_minikarta": "<b>K</b>visa och dölj minikartan",
-    "hjalp_logg": "<b>L</b>hela loggen",
+    "hjalp_logg": "<b>L</b>Din vandring",
     "hjalp_redo": "<b>Enter</b>redo",
     "hjalp_visa": "<b>?</b>visa och dölj styrningen",
     "hjalp_tips": "Håll musen över tecknen uppe till höger för att se vad de betyder.",
@@ -149,7 +149,7 @@
     "zoom_vaxla": "Växla till allt du känner till",
     "minikarta_namn": "Minikartan: allt du har upptäckt",
     "minikarta_titel": "Klicka för att se allt du känner till på kartan. K döljer minikartan.",
-    "karta_utan_webgl": "Kartan kan inte ritas här, eftersom webbläsaren saknar WebGL. Loggen och panelen Nu fungerar som vanligt.",
+    "karta_utan_webgl": "Kartan kan inte ritas här, eftersom webbläsaren saknar WebGL. Spelkorten, rumskortet och panelen Nu fungerar som vanligt.",
     "ormkort_guld": "+{antal} guld",
     "nu_ormen": "Ormen",
     "nu_vaknakort": "{antal} vakna-kort kvar i leken",
@@ -160,7 +160,7 @@
     "zoom_langt": "Långt",
     "zoom_allt": "Allt",
 
-    "_rundkort": "Kortet: rundans sammanfattning på kartan och raden i loggen.",
+    "_rundkort": "Spelkortet: rundans kort på kartan.",
     "rundkort_rubrik": "Runda {runda}",
 
     "_slut": "Rutan på kartan i slutet, och när den här datorn leder tornet.",
@@ -289,7 +289,7 @@
     "rs_se": "Se vandringen",
     "rs_till_spelet": "Till Ormtornet",
 
-    "_logg": "Loggen i högerkolumnen.",
+    "_logg": "Lådan Din vandring, rundans kort runda för runda.",
     "logg_mer": "mer ↓",
     "logg_knapp": "Din vandring",
     "logg_stang": "Stäng",

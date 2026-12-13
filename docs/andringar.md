@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-13
 
+### Loggen är borta också ur texterna
+
+- Styrningen bakom ? säger "L Din vandring" i stället för "L hela loggen",
+  och sidan utan WebGL säger att spelkorten, rumskortet och panelen Nu
+  fungerar som vanligt, på båda språken (`hjalp_logg` och
+  `karta_utan_webgl` i `data/spelarsidan.json`). Kommentarerna i
+  `web/app.js` som talade om loggen säger nu rumskortet eller Din
+  vandring.
+
 ### Namnet och välkomsten en gång i lobbyn
 
 - Den som tappade förbindelsen i lobbyn, när telefonen somnade eller

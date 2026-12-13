@@ -156,9 +156,9 @@ const Rumskort = (() => {
   return { show, clear, render };
 })();
 
-// placeSide: på en bred skärm står loggen (och knapparna på en pekskärm)
-// på kartan, som text utan ruta, och kartan får hela bredden. På en smal
-// skärm står de under kartan som förut.
+// placeSide: på en bred skärm står rumskortet och Din vandring (och
+// knapparna på en pekskärm) på kartan, och kartan får hela bredden. På en
+// smal skärm står de under kartan som förut.
 const wideScreen = window.matchMedia("(min-width: 701px)");
 function placeSide() {
   const side = $("side");
@@ -297,7 +297,7 @@ function handle(msg) {
       // Vinnaren av vandringen som tar slut, för raden i lobbyn efter En
       // vandring till.
       if (msg.phase === "slut" && msg.results) lobbyForra = msg.results;
-      // En ny vandring börjar i lobbyn: en ny logg och nya rader i lobbyn.
+      // En ny vandring börjar i lobbyn: ett tomt rumskort och nya rader i lobbyn.
       if (state && state.phase !== "lobby" && msg.phase === "lobby") {
         Rumskort.clear();
         $("lobbyRader").innerHTML = "";
@@ -728,8 +728,8 @@ function journeyRound(r) {
     });
     d.appendChild(row);
   }
-  // Rummet som i loggen: beskrivningen och det man såg, och det man
-  // hörde under.
+  // Rummet som på rumskortet: beskrivningen och det man såg, och det
+  // man hörde under.
   if (r.rum || r.har) {
     const p = document.createElement("div");
     p.className = "room";
@@ -1393,7 +1393,7 @@ function showRoundCard(msg, now) {
     spel.classList.remove("leaving");
     msg.ny = true;
     // Små kort från äldre rundor som fortfarande väntar visas inte efter
-    // den nya rundans kort; de står kvar som minikort i loggen.
+    // den nya rundans kort; de står kvar som minikort i Din vandring.
     for (let i = cardQueue.length - 1; i >= 0; i--) {
       const q = cardQueue[i];
       const qMain = (q.kort || [])[0];
@@ -1639,7 +1639,7 @@ function showWakeCard(msg) {
 $("storkort").addEventListener("click", hideBigCard);
 
 // showCardPopup visar ett kort stort över hela sidan, när man klickar på
-// ett minikort i loggen, på spelkortet eller i krönikan. Ett klick eller
+// ett minikort i Din vandring, på spelkortet eller i krönikan. Ett klick eller
 // Escape stänger det.
 function showCardPopup(c) {
   const box = $("kortvisning");
@@ -1783,8 +1783,8 @@ $("helpbox").addEventListener("click", (e) => {
 // Raden B i styrningen öppnar Vandrarens bok (web/bok.js), och i introt en
 // egen knapp, som inte ska räknas som ett klick på introt.
 $("helpBok").addEventListener("click", () => Bok.open());
-// Språket byts för en själv, också mitt i en vandring. Det som redan står
-// i loggen står kvar; resten kommer på det nya språket.
+// Språket byts för en själv, också mitt i en vandring. De kort som redan
+// står i Din vandring står kvar; resten kommer på det nya språket.
 function switchLanguage() {
   const lang = UI.sprak === "en" ? "sv" : "en";
   PageLang.save(lang);
@@ -1923,7 +1923,7 @@ function lobbyLage(left) {
 }
 
 // Lobbyn vid tornets fot (docs/lobbyn.md): en egen skärm med vandrarna som
-// väntar, läget och Redo. Kartan, tecknen och loggen hör till vandringen
+// väntar, läget och Redo. Kartan, tecknen och Din vandring hör till vandringen
 // och visas först när den börjar.
 function renderLobby() {
   if (!state || state.phase !== "lobby") return;
@@ -2781,7 +2781,7 @@ $("zoomName").addEventListener("click", () => MapView.toggleWhole());
   // styrplatta ger många små steg som blir en jämn zoom.
   $("mapbox").addEventListener("wheel", (e) => {
     if (!state || state.phase !== "spel" || !e.deltaY) return;
-    if (e.target.closest("#side")) return; // hjulet rullar loggen, inte kartan
+    if (e.target.closest("#side")) return; // hjulet rullar Din vandring, inte kartan
     e.preventDefault();
     const px = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
     MapView.zoomBy(Math.max(-0.5, Math.min(0.5, px / 300)));
