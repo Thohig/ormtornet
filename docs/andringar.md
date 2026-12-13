@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-13
 
+### Rösten om fröet
+
+- I lobbyn kan var och en skriva in ett frö och rösta på det. När fler än
+  hälften har röstat på samma frö får vandringen det, och samma frö ger
+  samma torn. En sådan vandring räknas inte i annalerna.
+- Slutet visar vandringens frö, utom i Dagens torn.
+
 ### Föremålens kort säger hur man fick dem
 
 - Ett föremål man hittar, tar upp eller fogar ihop har ett kort som först

@@ -164,6 +164,19 @@
         "-sol 6 -turtid 4s -min 1"
       ],
       "port": 8096
+    },
+    {
+      "name": "ormtornet-robotar",
+      "runtimeExecutable": "go",
+      "runtimeArgs": [
+        "run",
+        ".",
+        "-addr",
+        "127.0.0.1:8097",
+        "-torn-flaggor",
+        "-turtid 3s -sol 20"
+      ],
+      "port": 8097
     }
   ]
 }

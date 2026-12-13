@@ -51,6 +51,12 @@ vandrarna (`klivin.go`). När en människa kommer in i lobbyn kliver en
 AI-spelare åt sidan. Fler än fyra människor kan vandra tillsammans, upp
 till åtta.
 
+Under AI-vandrarna kan var och en skriva in ett frö och rösta på det.
+När fler än hälften av människorna har röstat på samma frö får
+vandringen det, och samma frö med samma antal vandrare ger samma torn.
+En sådan vandring räknas inte i annalerna. Slutet visar vandringens frö,
+utom i Dagens torn (`frovalet.go`).
+
 Tornets storlek följer antalet vandrare: 9 × 9 rum för upp till fyra,
 11 × 11 för fem eller sex och 13 × 13 för sju eller åtta. Solen går ner
 efter 40 rundor i ett torn på 9 × 9, 50 på 11 × 11 och 60 på 13 × 13, lika

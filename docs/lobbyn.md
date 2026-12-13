@@ -140,3 +140,16 @@ den lägre när de är jämnt många, och utan röster fyller det upp till
 fyra. Den som går tar sin röst med sig. Tornets storlek följer antalet
 som förut: 9 × 9 upp till fyra, 11 × 11 för fem eller sex och 13 × 13
 för sju eller åtta.
+
+## Fröet (2026-12-13)
+
+Under AI-vandrarna står fältet Frö med knappen Rösta (`renderLobbySeed`
+i `web/app.js`, `VoteSeed` i `frovalet.go`). Var och en kan skriva in ett
+frö från 1 till 999999999 och rösta på det; rösten står vid namnet, och
+ett tomt fält tar bort den. När fler än hälften av människorna som är där
+har röstat på samma frö säger lobbyn det, och vandringen får det fröet.
+Annars får den ett slumpat frö som förut. Samma frö och samma antal
+vandrare ger samma torn. En vandring med ett valt frö räknas inte i
+annalerna, som en med `-fro`. Slutet visar vandringens frö, så att den
+som vill kan gå in i samma torn igen. I Dagens torn går det inte att
+rösta, och fröet visas inte.

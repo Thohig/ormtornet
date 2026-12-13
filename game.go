@@ -340,7 +340,8 @@ type Player struct {
 	X, Y         int
 	client       *Client
 	Ready        bool
-	aiVote       int // vandrare i allt, med AI-spelarna, som människan röstade på; 0 är ingen röst (klivin.go)
+	aiVote       int    // vandrare i allt, med AI-spelarna, som människan röstade på; 0 är ingen röst (klivin.go)
+	seedVote     uint64 // fröet människan röstade på i lobbyn, 0 för ingen röst (frovalet.go)
 	Action       string
 	Treasure     int
 	Status       string
@@ -450,7 +451,9 @@ type Game struct {
 	seed          uint64     // fröet för den pågående vandringen
 	nextSeed      uint64     // fröet nästa vandring får (seed.go)
 	ownSeed       bool       // fröet för den pågående vandringen kom från -fro
-	nextOwnSeed   bool       // fröet för nästa vandring kommer från -fro
+	nextOwnSeed   bool       // fröet för nästa vandring kommer från -fro eller rösterna
+	votedNext     bool       // nästa frö kommer från rösterna i lobbyn (frovalet.go)
+	randomNext    uint64     // det slumpade frö nästa vandring hade fått utan rösterna
 
 	usedClues map[string]bool // ledtrådar som redan har delats ut
 
@@ -803,7 +806,8 @@ type playerView struct {
 	Online     bool       `json:"online"`
 	Status     string     `json:"status"`
 	Ready      bool       `json:"ready"`
-	AIRost     *int       `json:"aiRost,omitempty"` // hur många AI-spelare människan röstar på i lobbyn (klivin.go)
+	AIRost     *int       `json:"aiRost,omitempty"`  // hur många AI-spelare människan röstar på i lobbyn (klivin.go)
+	FroRost    uint64     `json:"froRost,omitempty"` // fröet människan röstar på i lobbyn (frovalet.go)
 	Chosen     bool       `json:"chosen"`
 	Treasure   int        `json:"treasure"` // -1 om spelaren inte får veta
 	Bot        bool       `json:"bot"`
@@ -894,6 +898,7 @@ type stateMsg struct {
 	Players     []playerView  `json:"players"`
 	Rooms       []roomView    `json:"rooms"`
 	Results     []resultView  `json:"results,omitempty"`
+	Fro         uint64        `json:"fro,omitempty"`        // i slutet: vandringens frö, utom i Dagens torn (frovalet.go)
 	Journey     *journeyView  `json:"vandring,omitempty"`   // den egna vandringen, för den som har dött och för alla i slutet
 	Epilogue    []chronLine   `json:"epilog,omitempty"`     // epilogen, när vandringen är slut
 	Story       []storyPart   `json:"berattelse,omitempty"` // berättelsen om vandringen, när den är slut
@@ -1048,7 +1053,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		pv := playerView{
 			ID: p.ID, Name: p.Name, Slot: p.Slot, X: p.X, Y: p.Y,
 			Online: p.present(), Bot: p.bot != nil, Status: p.Status, Ready: p.Ready,
-			AIRost: g.aiVoteOf(p),
+			AIRost: g.aiVoteOf(p), FroRost: g.seedVoteOf(p),
 			Chosen: p.Action != "", Treasure: -1, AI: p.takenOver, Class: g.classLabel(p), ClassID: g.classID(p), ClassModel: g.classModel(p),
 			Did: p.did, Hit: p.hit,
 		}
@@ -1105,6 +1110,9 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	}
 	if g.phase == phaseEnd {
 		st.Results = g.results()
+		if g.cfg.Daily == "" {
+			st.Fro = g.seed
+		}
 	}
 	if g.phase == phaseLobby {
 		st.Lobby = g.lobbyView()
@@ -1477,6 +1485,7 @@ func (g *Game) begin() {
 	if g.dropAbsent() > 0 {
 		g.syncBots(true) // AI-spelare kan ta de lediga platserna
 	}
+	g.applySeedVote() // fröet som människorna har röstat på (frovalet.go)
 	if g.cfg.Classes && len(g.data.Klasser) > 0 {
 		g.startChoosing()
 		return
@@ -2199,7 +2208,7 @@ func (g *Game) serve(conn msgConn) {
 		g.mu.Lock()
 		g.seen() // en spelare gör något, eller säger att sidan syns (puls)
 		switch m.T {
-		case "act", "ready", "klass", "ai":
+		case "act", "ready", "klass", "ai", "fro":
 			// En puls eller en ny förbindelse räknas inte (activity.go,
 			// rosterna.go).
 			g.lastDone = time.Now()
@@ -2225,6 +2234,8 @@ func (g *Game) serve(conn msgConn) {
 			g.Ready(c)
 		case "ai":
 			g.VoteAI(c, m.M)
+		case "fro":
+			g.VoteSeed(c, m.M)
 		case "klass":
 			g.ChooseClass(c, m.Name)
 		}

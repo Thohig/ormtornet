@@ -2034,6 +2034,15 @@ body:not(.touch) #spelkort { width: 165px; }
 #lobbyAI button:hover:not(:disabled), #lobbyAI button:focus-visible { border-color: var(--hi); outline: none; }
 #lobbyAI button:disabled { opacity: 0.35; cursor: default; }
 #lobbyAIAntal { min-width: 1.5em; text-align: center; color: var(--hi); }
+#lobbyFro { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; }
+#lobbyFro[hidden], #lobbyFroInfo[hidden], #chronFro[hidden] { display: none; }
+#lobbyFro .mlabel { color: var(--chalk); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
+#lobbyFroText { background: none; border: 1px solid var(--dim); color: var(--hi); font: inherit; width: 9ch; padding: 4px 6px; text-align: center; }
+#lobbyFroText:focus { border-color: var(--hi); outline: none; }
+#lobbyFro button { background: none; border: 1px solid var(--dim); color: var(--hi); font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; }
+#lobbyFro button:hover:not(:disabled), #lobbyFro button:focus-visible { border-color: var(--hi); outline: none; }
+#lobbyFro button:disabled { opacity: 0.35; cursor: default; }
+#lobbyFroInfo, #chronFro { margin: 0; font-size: 12px; opacity: 0.6; max-width: 34em; }
 #lobbyAIText { margin: 0; font-size: 12px; opacity: 0.6; max-width: 34em; }
 #lobbyRedo {
   background: none;

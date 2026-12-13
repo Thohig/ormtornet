@@ -113,6 +113,13 @@
         <button id="lobbyAIFler" type="button" data-t-aria="lobby_ai_fler">+</button>
       </div>
       <p id="lobbyAIText" hidden></p>
+      <!-- Rösten om fröet (frovalet.go): ett tomt fält tar bort rösten. -->
+      <div id="lobbyFro" hidden>
+        <label for="lobbyFroText" class="mlabel" data-t="lobby_fro"></label>
+        <input id="lobbyFroText" type="text" inputmode="numeric" maxlength="9" autocomplete="off" spellcheck="false">
+        <button id="lobbyFroRosta" type="button"></button>
+      </div>
+      <p id="lobbyFroInfo" hidden></p>
       <p id="lobbyLage" aria-live="polite"></p>
       <button id="lobbyRedo" class="main" type="button"></button>
       <p id="lobbyForra" hidden></p>
@@ -164,6 +171,7 @@
       </div>
       <p id="chronWait"></p>
       <button type="button" id="chronAnnal" hidden></button>
+      <p id="chronFro" hidden></p>
       <div id="chronButtons">
         <button type="button" id="chronReplay" hidden data-t="repris_knapp"></button>
         <button type="button" id="chronShare" hidden data-t="dela_repris" data-t-title="dela_repris_tips"></button>

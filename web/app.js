@@ -809,6 +809,10 @@ function renderChron() {
   $("chronReplay").hidden = !end || !state.repris;
   $("chronShare").hidden = !end || !state.repris || !state.repris_id;
   annalLine(end ? state.repris_id : "");
+  // Vandringens frö, så att man kan rösta på det i lobbyn och spela samma
+  // torn igen (frovalet.go).
+  $("chronFro").hidden = !end || !state.fro;
+  if (end && state.fro) $("chronFro").textContent = t("kronika_fro", { fro: state.fro });
   // Vandringens sista kort: ute, död eller kvar när solen gick ner. Det
   // vänds upp en gång, inte vid varje nytt läge.
   const last = $("chronCard");
@@ -2059,6 +2063,12 @@ function renderLobby() {
     d.style.color = MapView.PLAYER_COLORS[p.slot];
     d.textContent = p.bot ? t("vandrare_namn_dator", { namn: p.name }) : p.name;
     d.setAttribute("aria-label", p.ready ? d.textContent + ", " + t("vandrare_redo") : d.textContent);
+    if (p.froRost) {
+      const r = document.createElement("small");
+      r.className = "airost";
+      r.textContent = t("lobby_fro_rost", { fro: p.froRost });
+      d.appendChild(r);
+    }
     if (p.aiRost != null) {
       // Rösten om AI-vandrarna står vid namnet, som lyktan visar Redo.
       const r = document.createElement("small");
@@ -2071,6 +2081,7 @@ function renderLobby() {
   });
   const me = myPlayer();
   renderLobbyAI(om, me);
+  renderLobbySeed(om, me);
   const b = $("lobbyRedo");
   const done = !!(me && me.ready);
   b.textContent = done ? t("knapp_redo_klar") : t("knapp_redo");
@@ -2123,6 +2134,37 @@ function voteAI(step) {
     renderLobby();
   }, 1500);
 }
+// renderLobbySeed visar rösten om fröet (frovalet.go): ett fält och en
+// knapp, och vilket frö tornet får när fler än hälften har röstat på
+// samma. Ett tomt fält tar bort ens röst.
+function renderLobbySeed(om, me) {
+  const box = $("lobbyFro");
+  box.hidden = !om.froRost || !me;
+  $("lobbyFroInfo").hidden = box.hidden;
+  if (box.hidden) return;
+  const typed = $("lobbyFroText").value.trim();
+  $("lobbyFroRosta").textContent = t(!typed && me.froRost ? "lobby_fro_bort" : "lobby_fro_rosta");
+  $("lobbyFroRosta").disabled = !typed && !me.froRost;
+  $("lobbyFroInfo").textContent = om.fro ? t("lobby_fro_valt", { fro: om.fro }) : t("lobby_fro_text");
+}
+function voteSeed() {
+  const typed = $("lobbyFroText").value.trim();
+  if (typed && !/^[1-9][0-9]{0,8}$/.test(typed)) {
+    $("lobbyFroInfo").textContent = t("lobby_fro_fel");
+    return;
+  }
+  send({ t: "fro", m: typed ? +typed : 0 });
+}
+$("lobbyFroRosta").addEventListener("click", voteSeed);
+$("lobbyFroText").addEventListener("input", () => state && renderLobby());
+$("lobbyFroText").addEventListener("keydown", (e) => {
+  // Enter röstar i fältet; tangenterna gör inget annat där (pressKey).
+  e.stopPropagation();
+  if (e.key === "Enter") {
+    e.preventDefault();
+    voteSeed();
+  }
+});
 $("lobbyAIFarre").addEventListener("click", () => voteAI(-1));
 $("lobbyAIFler").addEventListener("click", () => voteAI(1));
 // lobbyScene ritar tornet i skymningen med en lykta för varje vandrare vid

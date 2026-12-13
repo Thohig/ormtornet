@@ -112,8 +112,10 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   drag, eller att komma tillbaka, ger vandraren tillbaka.
 - **tornets dator**: datorn som kör servern.
 - **fröet**: talet som avgör tornet; samma frö och samma drag ger samma
-  vandring (`seed.go`). Det går bara att välja med `-fro` för den som
-  provar, och en sådan vandring räknas inte i annalerna.
+  vandring (`seed.go`). Människorna i lobbyn kan rösta om ett frö, och
+  när fler än hälften har röstat på samma får vandringen det; slutet visar
+  vandringens frö (`frovalet.go`). Den som provar kan också välja det med
+  `-fro`. En vandring med ett valt frö räknas inte i annalerna.
 - **språket**: varje vandrares eget språk, svenska eller engelska
   (`c.lang` i `game.go`). Tornet har inget språk sedan 2026-12-13: det
   läser båda och har varje text som skiljer sig som en **markör** med
@@ -460,7 +462,7 @@ Skriv dit när ett steg är klart.
   GitHub och licensen, väntar på ägarens beslut.
 - [docs/kort-och-loggen.md](docs/kort-och-loggen.md): förslaget att en
   text som står på ett spelkort bara står som en kortrad i loggen, med
-  genomgången av alla dubbletter. Inget är byggt; fråga innan.
+  genomgången av alla dubbletter. Allt är byggt (2026-12-13).
 - [docs/lobbyn.md](docs/lobbyn.md): lobbyn som en egen skärm vid tornets
   fot, med tornet i skymningen, lyktorna, tornets namn, läget, Redo,
   välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).
