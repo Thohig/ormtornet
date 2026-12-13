@@ -15,6 +15,9 @@ eller leder tornet.
   får varsel dubbelt så ofta.
 - Med sju eller åtta vandrare väljer de sista fritt när alla sex är
   tagna.
+- Balansen efter simuleringen: Legoknekten har inget extra liv,
+  Ormtjusaren har Försvar 2 och Kartritaren Försvar 2. På Normal vinner
+  alla klasser nu 23–26 % av vandringarna med fyra AI-spelare.
 
 ### Utan tornets hemlighet
 

@@ -59,4 +59,35 @@ fler än sex vandrare väljer den sjunde och åttonde fritt bland alla sex.
    bilderna och testerna, Tjuven får den dödes dubbla guld, Pilgrimen
    dubbelt så många varsel, och korten blir lediga igen när alla är
    tagna. *Byggt 2026-12-13.*
-3. Simuleringen och balansen.
+3. Simuleringen och balansen (nedan). *Byggt 2026-12-13.*
+
+## Balansen
+
+Simuleringen (`go run . -simulera 3000 -ai 4 -svarighet normal`, och med
+`-ai 6`) med de sex klasserna, före ändringarna. Rättvis andel är 25 %
+med fyra AI-spelare och 17 % med sex.
+
+| Klass | 4 före | 6 före | 4 efter | 6 efter | Svår 4 före | Svår 4 efter |
+| --- | --- | --- | --- | --- | --- | --- |
+| Legoknekten | 30 % | 20 % | 26 % | 16 % | 29 % | 25 % |
+| Ormtjusaren | 31 % | 19 % | 26 % | 16 % | 29 % | 25 % |
+| Tjuven | 25 % | 15 % | 26 % | 17 % | 23 % | 25 % |
+| Örtkvinnan | 23 % | 16 % | 24 % | 17 % | 26 % | 26 % |
+| Pilgrimen | 22 % | 15 % | 24 % | 15 % | 24 % | 27 % |
+| Kartritaren | 20 % | 16 % | 23 % | 19 % | 17 % | 18 % |
+
+"4 efter" är 6000 vandringar, de andra 3000. Ändringarna:
+
+- Legoknekten har inte längre ett liv extra (Kraft 3, Försvar 2).
+- Ormtjusaren har Försvar 2 i stället för 3.
+- Kartritaren har Försvar 2 i stället för 1.
+
+Provat och inte valt:
+
+- Pilgrimen med Kraft 1: 27–29 % med fyra.
+- Kartritaren med en dryck: 26 % med fyra och 23 % med sex.
+- Ormtjusaren som tar ett liv när ormen vaknar i stället för Försvar 2:
+  30 % med fyra.
+
+På Svår är Kartritaren fortfarande svagast, som i balansen 2026-11-22: med
+färre liv väger en dryck mer, och Kartritaren har ingen.

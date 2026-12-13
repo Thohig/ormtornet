@@ -157,7 +157,7 @@ func TestBotWaitsWhenTimeRunsOut(t *testing.T) {
 
 func TestLegoknektStrong(t *testing.T) {
 	g, pa, pb := withClass(t, "legoknekt")
-	if pa.HP != g.data.Regler.Liv+1 {
+	if pa.HP != g.data.Regler.Liv {
 		t.Fatalf("legoknekten har %d liv", pa.HP)
 	}
 	if g.kraft(pa) != 3 || g.forsvar(pa) != 2 {
