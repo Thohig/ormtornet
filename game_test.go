@@ -587,6 +587,14 @@ func logs(c *Client) []string {
 				}
 			}
 		default:
+			// Kort som ligger bland rundans kort kommer först med rundans
+			// sammanfattning; de räknas som sagda och tas bort, som raderna.
+			if c.player != nil {
+				for _, k := range c.player.roundCards {
+					out = append(out, k.Text)
+				}
+				c.player.roundCards = nil
+			}
 			return out
 		}
 	}

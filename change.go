@@ -96,12 +96,3 @@ func (g *Game) closePorts() {
 		}
 	}
 }
-
-// tellInside skriver en rad till alla som är kvar i tornet.
-func (g *Game) tellInside(text, class string) {
-	for _, p := range g.players {
-		if p != nil && p.Status == statusIn {
-			g.logTo(p, text, class)
-		}
-	}
-}

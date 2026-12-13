@@ -457,7 +457,7 @@ html:has(body.reprissida), body.reprissida { overflow-y: auto; }
 #overlay .win { color: var(--hi); }
 #overlay .lost { color: var(--warn); }
 
-/* Högerkolumnen: loggen i hela höjden (och knapparna på en pekskärm). */
+/* Högerkolumnen: rumskortet (och knapparna på en pekskärm). */
 #side {
   flex: 0 0 clamp(300px, 30%, 440px);
   display: flex;
@@ -482,22 +482,9 @@ html:has(body.reprissida), body.reprissida { overflow-y: auto; }
 #me .meter, #me .somn { margin: 0; }
 #me .plan, #me .plan:first-child { margin: 0 0 0 auto; padding: 0; border: 0; }
 
-/* Loggen på kartan (en bred skärm): placeSide i app.js flyttar #side in
-   på kartan. Texten står utan ruta, nere till vänster, med en mörk skugga
-   runt bokstäverna så att den går att läsa på ljusa golv, och en svag
-   toning längst till vänster. Den senaste rundan står nederst i full
-   styrka, den förra svagt ovanför, och de äldre syns inte. Texten släpper
+/* Rumskortet och knapparna på kartan (en bred skärm): placeSide i app.js
+   flyttar #side in på kartan, nere till vänster. Det som står där släpper
    igenom musen till kartan. */
-body.logpakartan #mapbox::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: min(48ch, 46%);
-  background: linear-gradient(to right, rgba(8, 9, 11, 0.55), rgba(8, 9, 11, 0.3) 60%, transparent);
-  pointer-events: none;
-  z-index: 1;
-  border-radius: 6px 0 0 6px;
-}
 #mapbox > #side {
   position: absolute;
   left: 12px;
@@ -512,28 +499,13 @@ body.logpakartan #mapbox::before {
   pointer-events: none;
   text-shadow: 0 0 2px #000, 0 0 5px #000, 0 1px 3px #000;
 }
-#mapbox > #side #logwrap { flex: 0 1 auto; min-height: 0; }
-body:not(.loggenoppen) #mapbox > #side #log {
-  display: flex;
-  flex-direction: column-reverse;
-  overflow: hidden;
-  padding-right: 0;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3em);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 3em);
-}
-body:not(.loggenoppen) #mapbox > #side #log .round { margin-top: 0; margin-bottom: 10px; flex: 0 0 auto; }
-body:not(.loggenoppen) #mapbox > #side #log .round:first-child { min-height: 0; margin-bottom: 0; }
-body:not(.loggenoppen) #mapbox > #side #log .round:nth-child(2) { opacity: 0.4; }
-body:not(.loggenoppen) #mapbox > #side #log .round:nth-child(n + 3) { display: none; }
-body:not(.loggenoppen) #mapbox > #side #log .round:first-child + .round::before { display: none; }
-body:not(.loggenoppen) #mapbox > #side #log .roundhead { border-top: 0; padding-top: 0; }
-body:not(.loggenoppen) #mapbox > #side #logNew { display: none; }
+
 #mapbox > #side #pad { order: 2; pointer-events: auto; text-shadow: none; }
-/* Minikorten i loggen går att klicka på fast loggen släpper igenom klicken till kartan. */
-#mapbox > #side #log .minikort[data-kort] { pointer-events: auto; cursor: pointer; }
-#mapbox > #side #log .who { text-shadow: 0 0 2px #000, 0 0 5px #000; }
-/* Knappen Loggen under texten, bara när loggen står på kartan. */
+
+/* Knappen Din vandring under rumskortet, bara på kartan och under
+   vandringen. */
 #logToggle { display: none; }
+#logToggle[hidden] { display: none !important; }
 #mapbox > #side #logToggle {
   display: inline-block;
   order: 1;
@@ -551,8 +523,7 @@ body:not(.loggenoppen) #mapbox > #side #logNew { display: none; }
 }
 #mapbox > #side #logToggle:hover, #mapbox > #side #logToggle:focus-visible { color: var(--hi); border-color: var(--dim); outline: none; }
 #logToggle .key { margin-left: 6px; color: var(--chalk); font-size: 11px; }
-/* Lådan med hela loggen: rundorna under sina rubriker som på telefonen,
-   och de äldre under strecket "tidigare" när man rullar ner. */
+/* Lådan med Din vandring, på kartan. */
 body.loggenoppen #mapbox > #side {
   top: 8px;
   bottom: 8px;
@@ -567,43 +538,34 @@ body.loggenoppen #mapbox > #side {
   pointer-events: auto;
   text-shadow: none;
 }
-body.loggenoppen #mapbox > #side #logwrap { flex: 1 1 auto; }
+
 /* Lådan under vandringen: Din vandring, den senaste rundan överst. */
-#logwrap[hidden], #logJourney[hidden] { display: none !important; }
+#logJourney[hidden] { display: none !important; }
 #logJourney { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 10px; }
 #logJourney .chronRound h3 { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
 #logJourney .chronRound .room, #logJourney .chronRound .hear { font-size: 13px; }
 #me .svar { color: var(--fg); font-style: italic; }
-body.loggenoppen #mapbox::before { display: none; }
+
 body:not(.logpakartan) .widelog { display: none !important; }
-/* Pekskärm med loggen på kartan (surfplattan, telefonen på bredden):
-   knapparna står nere till vänster under loggen, på en mörk botten. */
+/* Pekskärm med rumskortet på kartan (surfplattan, telefonen på bredden):
+   knapparna står nere till vänster under rumskortet, på en mörk botten. */
 body.touch #mapbox > #side { overflow: visible; }
 #mapbox > #side #pad { margin: 0; justify-content: flex-start; flex-wrap: nowrap; }
 #mapbox > #side #pad button { background: rgba(12, 13, 15, 0.8); }
 body.loggenoppen #mapbox > #side #pad { display: none; }
-/* Telefonen på bredden: en låg skärm. Loggen blir smalare, bara den
-   senaste rundan står där, rumsbeskrivningen kortas till tre rader med
-   "mer", knapparna blir mindre och panelen Nu blir en rad. */
+/* Telefonen på bredden: en låg skärm. Rumskortet blir smalare och
+   kortas till tre rader med "mer", knapparna blir mindre och panelen Nu
+   blir en rad. */
 @media (min-width: 701px) and (max-height: 500px) {
   #game { padding: 4px 10px; gap: 4px; }
   #mapbox > #side { top: 8px; bottom: 8px; width: min(30ch, 36%); font-size: 12px; gap: 6px; }
-  body:not(.loggenoppen) #mapbox > #side #log .round:nth-child(2) { display: none; }
-  #mapbox > #side #log .roomblock:not(.open) .roomtext {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  #mapbox > #side #log .roomblock.lang .roommore { display: inline-block; pointer-events: auto; }
-  #mapbox > #side #log .roomblock.open .roommore { display: none; }
   #mapbox > #side #pad .dirs { grid-template-columns: repeat(3, 36px); grid-template-rows: repeat(3, 36px); gap: 3px; }
   #mapbox > #side #pad button { min-height: 36px; }
   #mapbox > #side #pad .acts { flex: 0 1 150px; }
   .panel.nowbar { flex-wrap: nowrap; padding: 3px 10px; overflow: hidden; white-space: nowrap; }
   #me { flex-wrap: nowrap; overflow: hidden; }
 }
-/* Kompassen flyttar från loggens hörn till ovanför zoomen. */
+/* Kompassen flyttar från rumskortets hörn till ovanför zoomen. */
 body.logpakartan .isokompass { left: auto; right: 12px; bottom: 50px; }
 
 /* Rummets namn uppe till vänster, statusen uppe till höger på kartan. */
@@ -721,8 +683,8 @@ body.touch .isotangenter span.over-kort { opacity: 0.35; }
 .isokompass[hidden], .isokant[hidden], .isokant > div[hidden], .isotangenter[hidden], .isotangenter span[hidden] { display: none; }
 
 /* Minikartan: allt man har upptäckt, platt och vridet som kartan
-   (web/minikarta.js). Uppe till vänster på datorn, med rummets rad och
-   loggen under, och nere till vänster i kompassens ställe på telefonen. */
+   (web/minikarta.js). Uppe till vänster på datorn, med rumskortet
+   under, och nere till vänster i kompassens ställe på telefonen. */
 #minikarta {
   position: absolute;
   left: 10px;
@@ -914,125 +876,8 @@ body.touch #helpBtn { display: none; }
 #help { color: var(--fg); }
 #help b { display: inline-block; width: 11ch; font-weight: normal; color: var(--fg); }
 
-#logwrap {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 6em;
-  display: flex;
-  flex-direction: column;
-}
-#log {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  line-height: 1.35;
-  padding-right: 6px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--chalkline) transparent;
-  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 1.2em);
-  mask-image: linear-gradient(to top, transparent 0, #000 1.2em);
-}
-#log::-webkit-scrollbar { width: 5px; }
-#log::-webkit-scrollbar-thumb { background: var(--chalkline); border-radius: 3px; }
-#logNew {
-  position: absolute;
-  right: 10px;
-  top: 6px;
-  padding: 3px 10px;
-  border: 1px solid var(--chalkline);
-  border-radius: 12px;
-  background: var(--slate);
-  color: var(--hi);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-}
-/* Rundorna: en rubrik som skiljer dem åt. Den senaste rundan fyller hela
-   loggens höjd, så att de äldre ligger under strecket "tidigare" och bara
-   syns när man rullar ner. */
-#log .round { margin-top: 6px; }
-#log .round:first-child { min-height: 100%; margin-top: 0; }
-/* I lådan står hela loggen, så den senaste rundan fyller inte höjden: annars
-   ser lådan tom ut under den första rundan (docs/smasakerna.md). */
-body.loggenoppen #log .round:first-child { min-height: 0; }
-#log .roundhead {
-  display: block;
-  width: 100%;
-  margin: 0 0 3px;
-  padding: 3px 0 2px;
-  border: 0;
-  border-top: 1px solid var(--chalkline);
-  background: none;
-  color: var(--fg);
-  font: inherit;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-align: left;
-}
-#log .round:first-child .roundhead { border-top: 0; }
-#log .round:first-child + .round { margin-top: 10px; }
-#log .round:first-child + .round::before {
-  content: attr(data-earlier);
-  display: block;
-  margin-bottom: 6px;
-  padding-top: 4px;
-  border-top: 1px solid var(--dim);
-  color: var(--chalk);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-align: right;
-}
-#log .appear { animation: logfade 0.35s ease-out; }
 @keyframes logfade { from { opacity: 0; transform: translateY(3px); } }
 
-/* Loggen: ett tecken i marginalen säger vad slags rad det är. */
-#log .lines > div {
-  margin: 2px 0;
-  white-space: pre-wrap;
-  padding-left: 2.2ch;
-  text-indent: -2.2ch;
-  transition: opacity 1.2s;
-}
-#log .lines > div::before { display: inline-block; width: 2.2ch; text-indent: 0; content: ""; }
-#log .varn::before { content: "!"; }
-#log .syn::before { content: "›"; }
-#log .rubrik::before { content: "▸"; }
-#log .info::before { content: "·"; }
-#log .rost::before { content: "❝"; }
-#log .dim { color: var(--fg); }
-#log .info { color: var(--info); }
-#log .syn { color: var(--hi); }
-#log .rubrik { color: var(--hi); letter-spacing: 0.08em; }
-/* Kortraden: minikortet och kortets rubrik i stället för texten, som står
-   på kortet (docs/kort-och-loggen.md). Minikortet står i tecknets ställe. */
-#log .kortlinje { color: var(--hi); letter-spacing: 0.04em; }
-#log .kortlinje::before { display: none; }
-/* Rummet överst i rundan (here.go), som löpande text utan ruta: namnet i
-   versaler, beskrivningen och det man ser i ett stycke, och det man hör
-   sist. */
-#log .lines > .roomblock { margin: 2px 0 8px; padding-left: 0; text-indent: 0; }
-#log .lines > .roomblock::before { display: none; }
-#log .roomhere { color: inherit; }
-#log .roomhear { margin-top: 3px; color: var(--fg); font-style: italic; }
-#log .roommore {
-  display: none;
-  margin-top: 2px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--chalk);
-  font: inherit;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-}
-#log .varn { color: var(--warn); }
-#log .rost { color: #e3b8f0; letter-spacing: 0.04em; text-shadow: 0 0 6px rgba(227, 184, 240, 0.35); }
-#log .cursor::after {
-  content: "▌";
-  animation: blink 0.8s steps(1) infinite;
-}
 @keyframes blink { 50% { opacity: 0; } }
 
 /* Pekskärm: knappar i stället för tangenter. */
@@ -1092,9 +937,8 @@ body.touch .keys { display: none; }
 body.touch #side { overflow-y: auto; }
 
 /* Smal skärm, som en telefon på höjden: en kolumn med översta raden fast
-   högst upp, kartan, raden Nu och loggen, och knapparna fast längst ner.
-   Sidan rullar, och loggen rullar med sidan. Den senaste rundan tar så
-   mycket plats att de äldre bara syns när man rullar ner. */
+   högst upp, kartan, raden Nu och rumskortet, och knapparna fast längst
+   ner. Sidan rullar. */
 @media (max-width: 700px) {
   html, body { overflow-x: hidden; overflow-y: auto; }
   #crt { height: auto; min-height: 100%; }
@@ -1129,22 +973,6 @@ body.touch #side { overflow-y: auto; }
     isolation: isolate; /* det som står på kartan hamnar under översta raden och lådan */
   }
   #side { display: block; overflow: visible; }
-  #logwrap { margin-top: 4px; }
-  #log {
-    height: auto;
-    overflow: visible;
-    padding-right: 0;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  /* Under kartan står bara den senaste rundan, tätt. Hela loggen ligger i
-     lådan (knappen Loggen), som täcker skärmen mellan översta raden och
-     knapparna. */
-  #log { font-size: 12.5px; line-height: 1.3; }
-  #log .round:first-child { min-height: 0; }
-  body:not(.loggenoppen) #log .round:nth-child(n + 2) { display: none; }
-  body:not(.loggenoppen) #log .roundhead { display: none; }
-  body:not(.loggenoppen) #logNew { display: none; }
   #logToggle {
     display: inline-block;
     margin: 6px 0 0;
@@ -1157,18 +985,7 @@ body.touch #side { overflow-y: auto; }
     border-radius: 4px;
   }
   #logToggle .key { display: none; }
-  body.loggenoppen #logwrap {
-    position: fixed;
-    left: 0;
-    right: 0;
-    top: var(--topp, 64px);
-    bottom: var(--nere, 0px);
-    z-index: 7;
-    margin: 0;
-    padding: 8px 12px 12px;
-    background: var(--bg);
-  }
-  body.loggenoppen #log { height: 100%; overflow-y: auto; }
+
   body.loggenoppen #logJourney {
     position: fixed;
     left: 0;
@@ -1187,15 +1004,6 @@ body.touch #side { overflow-y: auto; }
     margin: 0;
     background: var(--bg);
   }
-  /* En lång rumsbeskrivning visar två rader, och "mer" fäller ut resten. */
-  #log .roomblock:not(.open) .roomtext {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  #log .roomblock.lang .roommore { display: inline-block; }
-  #log .roomblock.open .roommore { display: none; }
   /* Tecknen som en rad i översta raden (placeSide i app.js): bara tecken
      och tal, utan föremålens namn. Raden rullar i sidled om den inte får
      plats. */
@@ -2177,3 +1985,4 @@ body.touch #lobbyRedo .key { display: none; }
   #rumskort.lang .roommore { display: inline-block; }
   #rumskort.open .roommore { display: none; }
 }
+body.loggenoppen #rumskort { display: none; }

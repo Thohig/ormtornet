@@ -12,7 +12,7 @@ package main
 
 var version = "utveckling"
 
-const protocol = 1
+const protocol = 2 // 2: utan loggen (docs/utan-loggen.md)
 
 // versionMsg är det första tornet skickar till en ny anslutning på /ws.
 func versionMsg() map[string]any {

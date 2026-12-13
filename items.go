@@ -686,7 +686,7 @@ func (g *Game) itemLine(p *Player, id, text string) {
 		g.lineCard(p, "foremal", cardImage(t.Bild, t.ID), t.Namn, text, "info", false)
 		return
 	}
-	g.logTo(p, text, "info")
+	g.noticeTo(p, text, "info")
 }
 
 // curse: ett förbannat föremål visar sin baksida första gången den verkar.
@@ -854,7 +854,6 @@ func (g *Game) portGrace() bool {
 			c := gameCard{Slag: "foremal", Bild: "timglas", Rubrik: g.data.Text("kort_timglas"), Text: text, Stor: true}
 			g.sendCard(p, c)
 			g.journeyCard(p, c)
-			g.cardLine(p, c)
 		}) {
 			continue
 		}

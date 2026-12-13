@@ -346,7 +346,6 @@ func (g *Game) wakeSerpent() {
 func (g *Game) wakeLine(p *Player, name, text string) {
 	c := gameCard{Slag: "vaknar", Bild: "vaknar", Rubrik: name, Text: text}
 	g.journeyCard(p, c)
-	g.cardLine(p, c)
 }
 
 // moveChamber: när ormen har vaknat kryper den till en ny kammare, med

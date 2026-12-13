@@ -6,6 +6,25 @@ spelar.
 
 ## 2026-12-13
 
+### Utan loggen: loggen är borta
+
+- Spelet har ingen logg längre (docs/utan-loggen.md, steg 5). Allt som
+  händer står på spelkorten, på rumskortet, i panelen Nu eller i ett
+  besked, och kortraderna som sa samma sak som korten är borta.
+- Knappen Loggen heter Din vandring och finns bara under vandringen. I
+  lobbyn och slutet finns ingen låda: lobbyn har sina rader och slutet
+  sin krönika.
+- Den som är ute eller död hör inte längre ljuden genom väggarna och får
+  inte tornets rader; hen ser de stora korten (solen, uppvaknandet), att
+  någon annan kommer ut och ormen som somnar om, som besked.
+- Raden om platsen i slutet är borta; placeringen står på slutskärmen.
+- Ljudet för det man hör spelas när kortet kommer, inte när kortraden
+  skrevs (`heardCards` i `web/app.js`).
+- Rumskortet, spelkorten och beskeden läses upp av en skärmläsare
+  (`aria-live`), som loggen gjorde.
+- Protokollnumret är 2: en sida från före ändringen förstår inte tornet
+  (`version.go`).
+
 ### Utan loggen: rumskortet
 
 - Rummet man står i står på **rumskortet**, en mörk skiva där loggen

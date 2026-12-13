@@ -90,21 +90,7 @@ func (g *Game) sendCard(p *Player, c gameCard) {
 	g.send(p.client, cardMsg{T: "kort", Round: g.round, Kort: c})
 }
 
-// cardLine skickar kortraden till loggen: ett minikort och kortets rubrik,
-// i stället för texten som står på kortet. Ett klick på raden visar kortet
-// stort. Så står texten bara på ett ställe, och lådan med hela loggen och
-// telefonen, som inte hinner visa alla kort, tappar ändå inget
-// (docs/kort-och-loggen.md).
-func (g *Game) cardLine(p *Player, c gameCard) {
-	if p == nil || p.client == nil {
-		return
-	}
-	c.Rubrik = upperFirst(c.Rubrik)
-	g.send(p.client, logMsg{T: "log", Text: c.Rubrik, C: "kortlinje", Kort: &c})
-}
-
-// cardLog lägger kortet bland rundans kort och kortraden i loggen, i
-// stället för att skriva texten i loggen också (docs/kort-och-loggen.md).
+// cardLog lägger kortet bland rundans kort.
 //
 // Efter rundans sammanfattning, som när nivån byts och alla hör
 // andetagen, kommer kortet genast och står i Din vandring i rundan som
@@ -115,16 +101,14 @@ func (g *Game) cardLog(p *Player, c gameCard) {
 		return
 	}
 	g.addCard(p, c)
-	g.cardLine(p, c)
 }
 
 // soundCard är ett kort för något vandraren hör (docs/ljuden-som-kort.md):
-// den som är inne får det bland rundans kort och kortraden i loggen, och
-// den som är ute eller död, som också hör tornet, får texten som en rad.
+// den som är inne får det bland rundans kort. Den som är ute eller död hör
+// inte längre tornet (docs/utan-loggen.md).
 // mot är väderstrecket, eller "" när det inte finns något.
 func (g *Game) soundCard(p *Player, slag, rubrik, text, class, mot string) {
 	if p.Status != statusIn {
-		g.logTo(p, text, class)
 		return
 	}
 	g.cardLog(p, gameCard{Slag: slag, Bild: slag, Rubrik: g.data.Text(rubrik), Text: text, Mot: mot})
@@ -132,13 +116,14 @@ func (g *Game) soundCard(p *Player, slag, rubrik, text, class, mot string) {
 
 // lineCard är ett kort för något som förut bara var en rad i loggen
 // (docs/fler-spelkort.md). Bild är Slag när den saknas, och rubriken är en
-// nyckel i texterna. Den som inte är kvar i tornet får texten som en rad.
+// nyckel i texterna. Den som inte är kvar i tornet, som när någon annan
+// kommer ut, får texten som ett besked (docs/utan-loggen.md).
 func (g *Game) lineCard(p *Player, slag, bild, rubrik, text, class string, svag bool) {
 	if p == nil {
 		return
 	}
 	if p.Status != statusIn {
-		g.logTo(p, text, class)
+		g.noticeTo(p, text, class)
 		return
 	}
 	if bild == "" {
@@ -157,7 +142,6 @@ func (g *Game) nowCard(p *Player, c gameCard) {
 	c.Text = p.withPreface(c.Text)
 	g.sendCard(p, c)
 	g.journeyCard(p, c)
-	g.cardLine(p, c)
 }
 
 // searchCard är ett svagt kort för ett sök som inte gav något.
@@ -171,7 +155,7 @@ func (g *Game) classCard(p *Player, text string) {
 		g.lineCard(p, "klass", cl.ID, cl.Namn, text, "info", false)
 		return
 	}
-	g.logTo(p, text, "info")
+	g.noticeTo(p, text, "info")
 }
 
 // dirMot är väderstrecket för en riktning, för Mot.
@@ -225,10 +209,7 @@ func (g *Game) bigCardInside(c gameCard) {
 	for _, p := range g.players {
 		if p != nil && p.Status == statusIn {
 			g.send(p.client, bigMsg{T: "storkort", Kort: c})
-			// Kortet står i Din vandring, och kortraden i loggen
-			// (docs/kort-och-loggen.md).
-			g.journeyCard(p, c)
-			g.cardLine(p, c)
+			g.journeyCard(p, c) // kortet står i Din vandring
 		}
 	}
 }
@@ -257,9 +238,9 @@ func (g *Game) endCard(p *Player, c gameCard) {
 		return
 	}
 	// Den som är kvar när vandringen tar slut får kortet bara i Din
-	// vandring, så texten står i loggen. Blir hen kvar medan någon annan
-	// vandrar vidare med timglaset kommer kortet som för den som dör.
-	g.logTo(p, c.Text, "varn")
+	// vandring (lastCard), och slutskärmen säger resten. Blir hen kvar
+	// medan någon annan vandrar vidare med timglaset kommer kortet som för
+	// den som dör.
 }
 
 // roundCardsOf ger rundans kort i ordningen ur data, det viktigaste först.

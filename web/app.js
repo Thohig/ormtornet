@@ -38,343 +38,33 @@ function show(id) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
 }
 
-// Loggen. Raderna samlas i grupper, en per runda (och en för tiden före
-// och efter vandringen). Den senaste rundan står överst, och inom en runda
-// står raderna i den ordning de hände. Den första raden i en grupp skrivs
-// fram tecken för tecken, resten kommer en hel rad i taget i lugn takt.
-// Ligger loggen efter skrivs rader från förbigångna rundor ikapp fort. Har
-// man rullat ner för att läsa ligger texten kvar där, och "↑ nya rader" tar
-// en tillbaka upp. Bara den senaste rundan står i bild; de äldre ligger
-// under strecket "tidigare" och syns när man rullar ner.
-const Log = (() => {
-  const queue = [];
-  let busy = false;
-  const MAX_LINES = 300;
-  const LINE_GAP = 320; // ms mellan hela rader
-  const CHAR_MS = 24;
-  const CATCH_UP = 60; // ms mellan rader från en runda som redan är förbi
-  let stick = true; // loggen står överst, där det nya kommer
-
-  function box() {
-    return $("log");
+// paintNames skriver texten och färgar vandrarnas namn i deras färg, så
+// att det syns vem den handlar om. Ett s efter namnet hör till namnet.
+// Loggen togs bort 2026-12-13 (docs/utan-loggen.md); rumskortet, beskeden
+// och lobbyns rader skriver med den.
+function paintNames(line, text) {
+  const players = (state && state.players) || [];
+  const names = players.map((p) => p.name).filter(Boolean).sort((a, b) => b.length - a.length);
+  if (!names.length) {
+    line.textContent = text;
+    return;
   }
-
-  function keyNow() {
-    if (!state || state.phase === "lobby") return "lobby";
-    // Klassvalet och början av vandringen, med portrummet, står för sig:
-    // portrummets block kommer innan rundan har börjat (atTheGate i here.go).
-    if (state.phase === "klassval") return "start";
-    if (state.phase === "slut") return "slut";
-    return "r" + state.round;
+  const esc = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const re = new RegExp("(?<![\\p{L}\\p{N}])(" + esc.join("|") + ")(?=s?(?![\\p{L}\\p{N}]))", "gu");
+  line.textContent = "";
+  let at = 0;
+  for (const m of text.matchAll(re)) {
+    if (m.index > at) line.appendChild(document.createTextNode(text.slice(at, m.index)));
+    const p = players.find((x) => x.name === m[1]);
+    const s = document.createElement("span");
+    s.className = "who";
+    s.textContent = m[1];
+    if (p) s.style.color = MapView.PLAYER_COLORS[p.slot];
+    line.appendChild(s);
+    at = m.index + m[1].length;
   }
-
-  // Rader som hör till ett spelkort får ett minikort framför sig. Kortet
-  // kommer med rundans sammanfattning, ofta innan raden har skrivits
-  // färdigt; mark minns texten tills raden står där.
-  const marks = new Map();
-  function mark(cards) {
-    (cards || []).forEach((c) => {
-      if (c.text) marks.set(c.text, c);
-    });
-    box().querySelectorAll(".round:nth-child(-n+2) .lines > div").forEach(addMark);
-    if (marks.size > 40) marks.clear();
-  }
-  function addMark(line) {
-    const c = marks.get(line.dataset.text);
-    if (!c || line.classList.contains("cursor") || line.querySelector(".minikort")) return;
-    marks.delete(line.dataset.text);
-    line.prepend(Kort.mini(c.bild, c));
-  }
-
-  // Svaret på ett drag som inte blev av (svar, som en vägg) läggs i rundan
-  // som står i bild, så att rummet man står i inte hamnar under "tidigare"
-  // innan rundan har hänt. Det gäller också när förra rundan inte gav
-  // någon rad, som när man stod kvar i ett tomt rum (docs/smasakerna.md).
-  function push(text, cls, svar, kort, nasta) {
-    if (!text) return;
-    // Under vandringen står svaret på ett drag i panelen Nu en stund, inte
-    // i loggen (docs/fler-spelkort.md). Ett svar från rundan som avgörs
-    // (nasta: väggen, att man tvekade) står där under nästa runda, tills
-    // man väljer ett drag (docs/utan-loggen.md).
-    if (svar && state && state.phase === "spel" && !kort) {
-      nowAnswer = { text, cls, round: state.round + (nasta ? 1 : 0), action: nasta ? "" : state.action || "" };
-      renderNow(myPlayer());
-      return;
-    }
-    let key = keyNow();
-    if (svar && /^r\d+$/.test(key)) {
-      const top = box().firstElementChild;
-      const prev = queue.length ? queue[queue.length - 1].key : top && top.dataset.key;
-      if (prev === "start" || /^r\d+$/.test(prev || "")) key = prev;
-    }
-    queue.push({ text, cls, key, kort });
-    if (!busy) next();
-  }
-
-  // room lägger rumsblocket (here.go) överst i rundan (under Vandringen
-  // börjar sist): beskrivningen när rummet är nytt och vad som finns där.
-  // Ett nytt block i samma runda ersätter det förra.
-  function room(msg) {
-    queue.push({ room: msg, key: keyNow() });
-    if (!busy) next();
-  }
-
-  // roomBlock skriver rummet som löpande text, utan ruta och utan namn:
-  // beskrivningen och det man ser i ett stycke, och det man hör sist. Står
-  // man kvar är det bara det som har ändrats.
-  function roomBlock(g, msg) {
-    const list = g.querySelector(".lines");
-    const block = document.createElement("div");
-    block.className = "roomblock" + (msg.kvar ? " kvar" : "");
-    const text = document.createElement("div");
-    text.className = "roomtext";
-    if (msg.text) text.append(msg.text);
-    if (msg.har) {
-      const h = document.createElement("span");
-      h.className = "roomhere";
-      paint(h, msg.har);
-      if (msg.text) text.append(" ");
-      text.append(h);
-    }
-    block.appendChild(text);
-    if (msg.text) {
-      // På en telefon visar stycket tre rader; "mer" visar resten.
-      const more = document.createElement("button");
-      more.type = "button";
-      more.className = "roommore";
-      more.textContent = t("logg_mer");
-      more.addEventListener("click", () => block.classList.add("open"));
-      block.appendChild(more);
-    }
-    if (msg.hor) {
-      const h = document.createElement("div");
-      h.className = "roomhear";
-      paint(h, msg.hor);
-      block.appendChild(h);
-    }
-    block.classList.add("appear");
-    // Under Vandringen börjar står porten sist, efter klasserna och
-    // svårigheten, närmast det som händer sedan.
-    const last = g.dataset.key === "start";
-    keep(() => {
-      const old = list.querySelector(":scope > .roomblock");
-      if (old) old.replaceWith(block);
-      else if (last) list.append(block);
-      else list.prepend(block);
-    });
-    if (msg.text && text.scrollHeight > text.clientHeight + 1) block.classList.add("lang");
-    follow();
-  }
-
-  // keep gör en ändring utan att texten man läser flyttar sig när man har
-  // rullat ner: raden överst i rutan står kvar på samma plats.
-  function keep(change) {
-    const b = box();
-    if (stick || b.scrollTop <= 0) {
-      change();
-      return;
-    }
-    const top = b.getBoundingClientRect().top;
-    const anchor = [...b.querySelectorAll(".roundhead, .lines > div")].find(
-      (el) => el.offsetParent && el.getBoundingClientRect().bottom > top
-    );
-    const before = anchor ? anchor.getBoundingClientRect().top : 0;
-    change();
-    if (anchor && anchor.isConnected) b.scrollTop += anchor.getBoundingClientRect().top - before;
-  }
-
-  // group ger gruppen för key, och gör en ny överst när rundan har bytts.
-  // Den översta rundan fyller hela loggens höjd, så att de äldre hamnar
-  // under strecket "tidigare" och bara syns när man rullar ner.
-  function group(key) {
-    const first = box().firstElementChild;
-    if (first && first.dataset.key === key) return first;
-    // En ny vandring börjar en ny logg; den förra finns i krönikan
-    // (docs/kortare-logg.md).
-    if (key === "lobby" && first) keep(() => (box().innerHTML = ""));
-    // Under vandringen står bara rundan som pågår: rummet och rundans kort.
-    // De förra rundorna finns i lådan, som Din vandring
-    // (docs/fler-spelkort.md). Rummet följer med tills ett nytt block
-    // kommer, så att det man står i alltid syns.
-    let carried = null;
-    if (key === "start" || /^r\d+$/.test(key)) {
-      const old = first && first.querySelector(".lines > .roomblock");
-      if (old) {
-        carried = old;
-        carried.classList.add("kvar");
-      }
-      keep(() => (box().innerHTML = ""));
-    }
-    const g = document.createElement("section");
-    g.className = "round";
-    g.dataset.key = key;
-    const head = document.createElement("div");
-    head.className = "roundhead";
-    const lines = document.createElement("div");
-    lines.className = "lines";
-    g.append(head, lines);
-    if (carried) lines.append(carried);
-    label(g);
-    keep(() => box().prepend(g));
-    trim();
-    follow();
-    return g;
-  }
-
-  // label skriver gruppens rubrik och strecket som står ovanför den när den
-  // inte längre är den översta.
-  function label(g) {
-    const key = g.dataset.key;
-    let text;
-    if (key === "lobby") text = t("logg_fore");
-    else if (key === "start") text = t("logg_start");
-    else if (key === "slut") text = t("logg_slut");
-    else text = t("logg_runda", { runda: key.slice(1) });
-    g.querySelector(".roundhead").textContent = text;
-    g.dataset.earlier = t("logg_tidigare");
-  }
-
-  function trim() {
-    let n = box().querySelectorAll(".lines > div").length;
-    while (n > MAX_LINES && box().children.length > 2) {
-      const last = box().lastElementChild;
-      n -= last.querySelectorAll(".lines > div").length;
-      last.remove();
-    }
-  }
-
-  // paint skriver raden och färgar vandrarnas namn i deras färg, så att
-  // det syns vem raden handlar om. Ett s efter namnet hör till namnet.
-  function paint(line, text) {
-    const players = (state && state.players) || [];
-    const names = players.map((p) => p.name).filter(Boolean).sort((a, b) => b.length - a.length);
-    if (!names.length) {
-      line.textContent = text;
-      return;
-    }
-    const esc = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    const re = new RegExp("(?<![\\p{L}\\p{N}])(" + esc.join("|") + ")(?=s?(?![\\p{L}\\p{N}]))", "gu");
-    line.textContent = "";
-    let at = 0;
-    for (const m of text.matchAll(re)) {
-      if (m.index > at) line.appendChild(document.createTextNode(text.slice(at, m.index)));
-      const p = players.find((x) => x.name === m[1]);
-      const s = document.createElement("span");
-      s.className = "who";
-      s.textContent = m[1];
-      if (p) s.style.color = MapView.PLAYER_COLORS[p.slot];
-      line.appendChild(s);
-      at = m.index + m[1].length;
-    }
-    if (at < text.length) line.appendChild(document.createTextNode(text.slice(at)));
-  }
-
-  function atTop() {
-    return box().scrollTop <= 6;
-  }
-
-  // follow håller loggen överst, eller visar att det finns nya rader.
-  function follow() {
-    if (stick) {
-      box().scrollTop = 0;
-      $("logNew").hidden = true;
-    } else {
-      $("logNew").hidden = false;
-    }
-  }
-
-  function next() {
-    const item = queue.shift();
-    if (!item) {
-      busy = false;
-      return;
-    }
-    busy = true;
-    const g = group(item.key);
-    if (item.room) {
-      roomBlock(g, item.room);
-      setTimeout(next, queue.some((q) => q.key !== item.key) ? CATCH_UP : LINE_GAP);
-      return;
-    }
-    const list = g.querySelector(".lines");
-    const first = list.children.length === 0;
-    const line = document.createElement("div");
-    if (item.cls) line.className = item.cls;
-    line.dataset.text = item.text;
-    keep(() => list.appendChild(line));
-    // Rader från en runda som redan är förbi kommer ikapp fort, så att
-    // loggen inte hamnar efter. Den aktuella rundan kommer i lugn takt.
-    const behind = queue.some((q) => q.key !== item.key);
-    if (item.kort) {
-      // Kortraden: ett minikort och rubriken. Texten står på kortet, som
-      // ett klick visar stort (docs/kort-och-loggen.md).
-      const k = item.kort;
-      keep(() => {
-        line.textContent = item.text;
-        line.prepend(Kort.mini(k.bild, { rubrik: k.rubrik, text: k.text, svag: k.svag, fallen: k.fallen, forbannad: k.forbannad }));
-      });
-      line.classList.add("appear");
-      follow();
-      setTimeout(next, behind ? CATCH_UP : LINE_GAP);
-      return;
-    }
-    if (!first || behind) {
-      // Hela raden på en gång, med en mjuk övergång.
-      keep(() => paint(line, item.text));
-      addMark(line);
-      line.classList.add("appear");
-      follow();
-      setTimeout(next, behind ? CATCH_UP : LINE_GAP);
-      return;
-    }
-    line.classList.add("cursor");
-    const chars = [...item.text];
-    let i = 0;
-    function tick() {
-      i = Math.min(chars.length, i + 1);
-      keep(() => (line.textContent = chars.slice(0, i).join("")));
-      follow();
-      if (i < chars.length) {
-        const ch = chars[i - 1];
-        setTimeout(tick, ".!?".includes(ch) ? 180 : ",".includes(ch) ? 70 : CHAR_MS);
-      } else {
-        line.classList.remove("cursor");
-        keep(() => paint(line, item.text));
-        addMark(line);
-        setTimeout(next, LINE_GAP);
-      }
-    }
-    tick();
-  }
-
-  function init() {
-    box().addEventListener("scroll", () => {
-      stick = atTop();
-      if (stick) $("logNew").hidden = true;
-    });
-    $("logNew").addEventListener("click", () => {
-      stick = true;
-      follow();
-    });
-  }
-
-  // relabel skriver om gruppernas rubriker, när språket har bytts.
-  function relabel() {
-    box().querySelectorAll(".round").forEach(label);
-  }
-
-  // clear tömmer loggen när en ny vandring börjar i lobbyn; den förra
-  // finns i krönikan (docs/kortare-logg.md).
-  function clear() {
-    queue.length = 0;
-    box().innerHTML = "";
-    stick = true;
-    $("logNew").hidden = true;
-  }
-
-  return { push, room, init, relabel, mark, paint, clear };
-})();
-Log.init();
+  if (at < text.length) line.appendChild(document.createTextNode(text.slice(at)));
+}
 
 // Rumskortet (docs/utan-loggen.md): rummet man står i, som text utan bild
 // och rubrik, där loggen stod. Beskrivningen när rummet är nytt och det man
@@ -409,7 +99,7 @@ const Rumskort = (() => {
       if (har) {
         const h = document.createElement("span");
         h.className = "roomhere";
-        Log.paint(h, har);
+        paintNames(h, har);
         if (desc) text.append(" ");
         text.append(h);
       }
@@ -426,13 +116,13 @@ const Rumskort = (() => {
     if (!cellar && change) {
       const c = document.createElement("div");
       c.className = "roomchange";
-      Log.paint(c, change);
+      paintNames(c, change);
       b.appendChild(c);
     }
     if (!cellar && hor) {
       const h = document.createElement("div");
       h.className = "roomhear";
-      Log.paint(h, hor);
+      paintNames(h, hor);
       b.appendChild(h);
     }
     if (desc && text.scrollHeight > text.clientHeight + 1) b.classList.add("lang");
@@ -508,13 +198,14 @@ if (window.ResizeObserver) {
 window.addEventListener("resize", measureBars);
 measureBars();
 
-// toggleLog öppnar och stänger hela loggen: en låda där de äldre rundorna
-// går att läsa och rulla i (knappen Loggen, L, Esc). På en bred skärm står
-// den på kartan, på telefonen över skärmen mellan översta raden och
-// knapparna.
+// toggleLog öppnar och stänger lådan med Din vandring, rundans kort runda
+// för runda (knappen Din vandring, L, Esc). Den finns bara under
+// vandringen (docs/utan-loggen.md). På en bred skärm står den på kartan,
+// på telefonen över skärmen mellan översta raden och knapparna.
 function toggleLog(open) {
   const was = document.body.classList.contains("loggenoppen");
   if (open === undefined) open = !was;
+  if (!state || state.phase !== "spel") open = false;
   document.body.classList.toggle("loggenoppen", open);
   const b = $("logToggle");
   b.setAttribute("aria-expanded", open ? "true" : "false");
@@ -524,13 +215,8 @@ function toggleLog(open) {
   k.className = "key";
   k.textContent = "L";
   b.append(k);
-  if (open !== was) $("log").scrollTop = 0;
-  // Under vandringen visar lådan Din vandring, rundans kort runda för
-  // runda, i stället för loggen med text (docs/fler-spelkort.md).
-  const journey = open && state && state.phase === "spel";
-  $("logJourney").hidden = !journey;
-  $("logwrap").hidden = journey;
-  if (journey && open !== was) {
+  $("logJourney").hidden = !open;
+  if (open && open !== was) {
     $("logJourney").innerHTML = "";
     send({ t: "vandring" });
   }
@@ -608,7 +294,6 @@ function handle(msg) {
       if (msg.phase === "slut" && msg.results) lobbyForra = msg.results;
       // En ny vandring börjar i lobbyn: en ny logg och nya rader i lobbyn.
       if (state && state.phase !== "lobby" && msg.phase === "lobby") {
-        Log.clear();
         Rumskort.clear();
         $("lobbyRader").innerHTML = "";
       }
@@ -647,16 +332,15 @@ function handle(msg) {
       checkRoundCard();
       restoreTip();
       break;
-    case "log":
-      if (msg.forsta && seenOnce(msg.forsta)) break;
-      // Före vandringen står raderna i lobbyn, inte i loggen (docs/lobbyn.md).
-      if (!state || state.phase === "lobby") {
-        lobbyLine(msg.text, msg.c);
-        break;
+    case "svar":
+      // Svaret på ett drag som inte blev av står i panelen Nu en stund. Ett
+      // svar från rundan som avgörs (nasta: väggen, att man tvekade) står
+      // där under nästa runda, tills man väljer ett drag
+      // (docs/utan-loggen.md).
+      if (state && state.phase === "spel") {
+        nowAnswer = { text: msg.text, cls: msg.c, round: state.round + (msg.nasta ? 1 : 0), action: msg.nasta ? "" : state.action || "" };
+        renderNow(myPlayer());
       }
-      Log.push(msg.text, msg.c, msg.svar, msg.kort, msg.nasta);
-      // Det man hör hörs också, dämpat och från rätt håll (web/audio.js).
-      if (msg.kort) Sound.heard(msg.kort.slag, msg.kort.mot);
       break;
     case "besked":
       // Något om de andra eller om tornet: en rad i lobbyn, annars en stund
@@ -672,9 +356,11 @@ function handle(msg) {
       break;
     case "runda":
       showRoundCard(msg, true);
+      heardCards(msg.kort);
       break;
     case "kort":
       showRoundCard({ round: msg.round, kort: [msg.kort] });
+      heardCards([msg.kort]);
       break;
     case "storkort":
       showRoundCard({ round: state ? state.round : 0, kort: [msg.kort] });
@@ -717,7 +403,7 @@ function handle(msg) {
         ws.onclose = null;
         ws.close();
       } else {
-        Log.push(msg.text, "varn");
+        Besked.show(msg.text, "varn");
       }
       break;
   }
@@ -728,7 +414,6 @@ function handle(msg) {
 // ritar om det den själv har skrivit, utan att laddas om.
 async function changeLanguage(lang, againIntro) {
   if (!(await refreshTexts("spelarsidan", lang))) return;
-  Log.relabel();
   if (zoomKey) $("zoomName").textContent = t(zoomKey);
   toggleLog(document.body.classList.contains("loggenoppen"));
   const round = $("spelkort").dataset.round;
@@ -1400,6 +1085,9 @@ function updateChooseStatus() {
 function renderSide() {
   renderReady();
   Rumskort.render();
+  // Knappen Din vandring finns bara under vandringen.
+  $("logToggle").hidden = !state || state.phase !== "spel";
+  if ($("logToggle").hidden && document.body.classList.contains("loggenoppen")) toggleLog(false);
   const me = myPlayer();
   // Rummen har inga namn för spelarna; här står bara om man är i
   // källarvalven eller i mörkret.
@@ -1677,6 +1365,11 @@ const BIG_MS = 5000;
 let cardTimer = null;
 let bigTimer = null;
 let cardAction = "";
+// heardCards spelar ljudet för det man hör (andetagen, näven, skriket och
+// ljuden genom väggarna), dämpat och från rätt håll (web/audio.js).
+function heardCards(cards) {
+  (cards || []).forEach((c) => c && Sound.heard(c.slag, c.mot));
+}
 const cardQueue = [];
 const busy = (el) => !el.hidden && !el.classList.contains("leaving");
 function canShow(msg) {
@@ -1688,7 +1381,6 @@ function canShow(msg) {
 // före kort som väntar i kön.
 function showRoundCard(msg, now) {
   if (!(msg.lines || []).length && !(msg.kort || []).length) return;
-  Log.mark(msg.kort);
   if (now) {
     const spel = $("spelkort");
     clearTimeout(cardTimer);
@@ -2423,7 +2115,7 @@ const Besked = (() => {
   function paint(item) {
     const box = $("besked");
     box.className = item.cls || "";
-    Log.paint(box, item.text);
+    paintNames(box, item.text);
     box.hidden = false;
     requestAnimationFrame(() => box.classList.add("syns"));
   }
@@ -2465,7 +2157,7 @@ function lobbyLine(text, cls) {
   const box = $("lobbyRader");
   const d = document.createElement("div");
   d.className = "lobbyRad " + (cls || "");
-  Log.paint(d, text);
+  paintNames(d, text);
   box.appendChild(d);
   while (box.children.length > 8) box.firstElementChild.remove();
 }
@@ -2602,7 +2294,7 @@ function backToStart() {
   towerClosed = false;
   $("conn").textContent = "";
   $("overlay").hidden = true;
-  $("log").textContent = "";
+  Rumskort.clear();
   $("nameerr").textContent = "";
   Intro.reset();
   show("start");

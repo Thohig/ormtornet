@@ -118,7 +118,6 @@ func (g *Game) dealOmensTo(who func(*Player) bool) {
 		c := gameCard{Slag: "varsel", Bild: "varsel", Rubrik: g.data.Text("kort_varsel"), Text: text}
 		g.sendCard(p, c)
 		g.journeyCard(p, c)
-		g.cardLine(p, c)
 		g.omens = append(g.omens, omenNote{X: x, Y: y, What: r.omen, To: p.Name, Round: g.round})
 		if p.bot != nil {
 			if p.bot.omens == nil {

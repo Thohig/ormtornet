@@ -271,15 +271,10 @@
     "rs_se": "Watch the wandering",
     "rs_till_spelet": "To the Serpent Tower",
 
-    "logg_nya": "↑ new lines",
     "logg_mer": "more ↓",
-    "logg_knapp": "Log",
-    "logg_stang": "Close the log",
-    "logg_fore": "Before the wandering",
+    "logg_knapp": "Your journey",
+    "logg_stang": "Close",
     "logg_start": "The wandering begins",
-    "logg_slut": "The end",
-    "logg_runda": "Round {runda}",
-    "logg_tidigare": "earlier ↓",
 
     "anslutning_bruten": "connection lost, trying again",
     "anslutning_ingen": "The tower does not answer.",

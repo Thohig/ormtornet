@@ -914,24 +914,22 @@ type stateMsg struct {
 	ReplayID    string        `json:"repris_id,omitempty"`  // id för att dela reprisen, i molnet (vaktare_repris.go)
 }
 
+// logMsg är ett fel till sidan, som att tornet är fullt. Loggen togs bort
+// 2026-12-13 (docs/utan-loggen.md); namnet står kvar för felen.
 type logMsg struct {
 	T    string `json:"t"`
 	Text string `json:"text"`
-	C    string `json:"c,omitempty"`
-	// Svar är sant för svaret på ett drag som inte blev av, som en vägg.
-	// Spelarsidan lägger det i rundan som står i bild i stället för att
-	// börja en ny, så att rummet man står i inte försvinner ur bild.
-	Svar bool `json:"svar,omitempty"`
-	// Nasta: svaret gäller nästa runda, för det som händer när rundan
-	// avgörs (en vägg, att man tvekade). Panelen Nu visar det tills man
-	// väljer ett drag (docs/utan-loggen.md).
-	Nasta bool `json:"nasta,omitempty"`
-	// Forsta är en nyckel för en rad som bara visas första gången i
-	// webbläsaren, som synligheten (docs/kortare-logg.md).
-	Forsta string `json:"forsta,omitempty"`
-	// Kort gör raden till en kortrad: ett minikort och kortets rubrik i
-	// stället för texten, som står på kortet (cardLine i spelkort.go).
-	Kort *gameCard `json:"kort,omitempty"`
+}
+
+// svarMsg är svaret på ett drag som inte blev av, som en vägg. Panelen Nu
+// visar det tills man väljer ett annat drag eller rundan byts. Nasta: svaret
+// kommer när rundan avgörs och gäller nästa runda, tills man väljer ett
+// drag (docs/utan-loggen.md).
+type svarMsg struct {
+	T     string `json:"t"`
+	Text  string `json:"text"`
+	C     string `json:"c,omitempty"`
+	Nasta bool   `json:"nasta,omitempty"`
 }
 
 type soundMsg struct {
@@ -956,16 +954,10 @@ func (g *Game) send(c *Client, v any) {
 	}
 }
 
-func (g *Game) logTo(p *Player, text, class string) {
-	if p != nil && text != "" {
-		g.send(p.client, logMsg{T: "log", Text: text, C: class})
-	}
-}
-
 // answerTo svarar på ett drag som inte blev av (se logMsg.Svar).
 func (g *Game) answerTo(p *Player, text, class string) {
 	if p != nil && text != "" {
-		g.send(p.client, logMsg{T: "log", Text: text, C: class, Svar: true})
+		g.send(p.client, svarMsg{T: "svar", Text: text, C: class})
 	}
 }
 
@@ -1008,19 +1000,7 @@ func (g *Game) noticeStay(text, class string) {
 // runda (docs/utan-loggen.md).
 func (g *Game) answerNext(p *Player, text, class string) {
 	if p != nil && text != "" {
-		g.send(p.client, logMsg{T: "log", Text: text, C: class, Svar: true, Nasta: true})
-	}
-}
-
-func (g *Game) logAll(text, class string) {
-	g.logOthers(nil, text, class)
-}
-
-func (g *Game) logOthers(except *Player, text, class string) {
-	for _, p := range g.players {
-		if p != nil && p != except {
-			g.logTo(p, text, class)
-		}
+		g.send(p.client, svarMsg{T: "svar", Text: text, C: class, Nasta: true})
 	}
 }
 
@@ -2027,11 +2007,6 @@ func (g *Game) endGame() {
 	// Vinnaren, de som blev kvar, epilogen och hur man vandrar igen står på
 	// slutskärmen, inte i loggen. Där får var och en bara sin placering
 	// (docs/kortare-logg.md).
-	for _, r := range res {
-		if p := g.playerByName(r.Name); p != nil && r.Place > 0 {
-			g.logTo(p, g.data.Text("plats_du", "plats", strconv.Itoa(r.Place), "antal", strconv.Itoa(len(res))), "info")
-		}
-	}
 	g.epilogue()
 	g.goldEpilogue()
 	g.buildStory()

@@ -163,7 +163,6 @@ func (g *Game) dealEchoes(changed map[*Player]string) {
 		}
 		g.sendCard(p, c)
 		g.journeyCard(p, c)
-		g.cardLine(p, c)
 	}
 }
 

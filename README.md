@@ -101,7 +101,7 @@ solen inte hinner gå ner medan AI:n spelar ensam.
    knappen direkt. Ryktena står i
    `data/texter.json` under `rykten`. Väntetiden står under `intro` → `vanta`
    och uppmaningen att klicka under `intro_ljud`.
-2. Tornet ger dig ett namn, till exempel "Dagny Ekfot", och loggen säger
+2. Tornet ger dig ett namn, till exempel "Dagny Ekfot", och lobbyn säger
    "Tornet kallar dig Dagny Ekfot." Ingen skriver något namn.
 3. Tryck Enter, eller Redo i översta raden, när du är redo. Redo är en
    röst: vandringen börjar genast när alla är redo, och tio sekunder
@@ -134,7 +134,7 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      om 12 s") och en stor Redo (Enter). Under Redo står välkomsten och
      de som kommer och går, och efter Tillbaka till lobbyn vem som vann förra
      vandringen. Längst ner Vandrarens bok, språkvalet och Till salen.
-     Kartan, tecknen och loggen visas först när vandringen börjar,
+     Kartan, tecknen och rumskortet visas först när vandringen börjar,
    - **klassvalet**: en egen skärm med ett kort för varje klass, i samma
      stil som spelkorten, med bild, styrka och svaghet. Korten ligger på
      baksidan och vänds upp ett i taget. Välj med 1–9 eller ett klick. Ett
@@ -142,39 +142,36 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      namnet; när du har valt tonas de andra ned. Den som inte har valt när
      tiden är slut får ett av de lediga korten,
    - **vandringen**: kartan, solmätaren, vandrarna som prickar i sin färg
-     i översta raden, panelen Nu som en rad under kartan, och loggen. På en
-     bred skärm fyller kartan hela bredden och loggen står på kartan, nere
-     till vänster (se nedan). En prick är fylld när vandraren har valt drag
-     (i lobbyn när den är redo), ✕ är död och ◌ ute; håll musen över den,
-     eller tryck, för namn, klass och läge. I lobbyn och slutet står namnet
-     bredvid pricken, och knappen Redo (Tillbaka till lobbyn i slutet) står till
-     höger i översta raden. Panelen Nu syns bara när den har något att
-     säga. Loggen är grupperad under Vandringen
-     börjar och Runda 1, 2 …; det som hände i lobbyn står i lobbyn. Det första rumsblocket säger vid vilken port
-     du kliver in, hur högt solen står och att portar knarrar långt borta
-     när de andra går in. I loggen står vandrarnas namn i deras färg. Överst i
-     varje runda står rummet som löpande text, utan ruta och utan namn:
-     beskrivningen när
-     rummet är nytt, och det man ser där, beskrivet och inte förklarat:
-     varelsens egen text, de andra vandrarna, guldet, porten, spåret
-     efter en fälla som har slagit till (utan fällans namn) och föremål
-     som någon har lämnat. Går man in i ett känt, tomt rum står bara
-     "Du känner igen rummet:" och rummets korta beskrivning (`har_igen`),
-     så att man ser att draget blev av. Står man kvar
-     kommer bara det som har ändrats, som "Gestalten i fjällrustning är borta."
-     En varelse som någon annan fällde "ligger fälld på golvet"; den som
-     fällde den har redan läst det. Spåret efter en fälla som nyss slog
-     till mot en själv står inte i blocket, eftersom loggen säger vad som
-     hände. Det
-     man hörde under rundan, som stridsljud från ett grannrum, och
-     fotspåren står på spelkortet Ljud genom väggarna, och andetagen
-     bakom väggen, näven och skriket på egna kort; i loggen står
-     kortraden. En strid som pågår hörs bara första rundan. I
-     striden beskrivs varelsen helt första rundan och sedan kort
-     (`kort_igen` i `data/monster.json`), som "det mångbenta". Under
-     Vandringen börjar står porten sist, efter klasserna och svårigheten. I
-     mörkret och i källarvalven väntar blocket tills man ser igen.
-     Texterna står under `har_*` i `data/texter.json` och `spar_efter` i
+     i översta raden, panelen Nu som en rad under kartan, och
+     **rumskortet**. Det finns ingen logg sedan 2026-12-13
+     (docs/utan-loggen.md): allt som händer står på spelkorten, i
+     rumskortet, i panelen Nu eller i ett besked. En prick är fylld när
+     vandraren har valt drag (i lobbyn när den är redo), ✕ är död och ◌
+     ute; håll musen över den, eller tryck, för namn, klass och läge. I
+     lobbyn och slutet står namnet bredvid pricken, och knappen Redo
+     (Tillbaka till lobbyn i slutet) står till höger i översta raden.
+     Panelen Nu syns bara när den har något att säga.
+     När vandringen börjar vänds **inträdeskortet** upp stort mitt på
+     kartan, med klassens bild: din klass och de andras, porten du kliver
+     in genom och att portar knarrar långt borta när de andra går in, och
+     första gången synligheten (`entryCard` i `here.go`).
+     **Rumskortet** står på en bred skärm nere till vänster på kartan och
+     på telefonen under kartan (`Rumskort` i `web/app.js`). Det är rummet
+     du står i, utan namn: beskrivningen när rummet är nytt, och det man
+     ser där, beskrivet och inte förklarat: varelsens egen text, de andra
+     vandrarna, guldet, porten, spåret efter en fälla som har slagit till
+     (utan fällans namn) och föremål som någon har lämnat. Går man in i
+     ett känt, tomt rum står "Du känner igen rummet:" och rummets korta
+     beskrivning (`har_igen`). Står man kvar och något ändras står allt
+     man ser nu, och ändringen en stund under, som "Gestalten i
+     fjällrustning är borta." En varelse som någon annan fällde "ligger
+     fälld på golvet". I mörkret säger kortet att man inte ser rummet,
+     och i källarvalven bara Källarvalven. Det man hörde under rundan står
+     på spelkortet Ljud genom väggarna, och andetagen bakom väggen, näven
+     och skriket på egna kort. En strid som pågår hörs bara första rundan.
+     I striden beskrivs varelsen helt första rundan och sedan kort
+     (`kort_igen` i `data/monster.json`), som "det mångbenta". Texterna
+     står under `har_*` i `data/texter.json` och `spar_efter` i
      `data/fallor.json`. Rummen har inga namn för spelarna; där en text
      behöver nämna ett rum står dess korta beskrivning (`kort` i
      `data/texter.json`, till exempel "en smal gång under låga valv").
@@ -199,31 +196,27 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      `data/fallor.json`, `data/handelser.json` och `data/ormen.json`,
      [docs/vandrarens-bok.md](docs/vandrarens-bok.md)).
      Panelen Nu visar det valda draget, striden, ormen i
-     kammaren (och att S tar skatt), hur länge man sitter fast och vad som
-     väntar. Den som har gått ut
-     ser där hur mycket guld hen bar ut medan de andra är kvar.
+     kammaren (och att S tar skatt), hur länge man sitter fast eller är
+     kvar i källarvalven och vad som väntar. Svaret på ett drag som inte
+     blev av, som en vägg, står där tills man väljer ett annat drag, och
+     det som hände när rundan avgjordes utan att bli ett kort (en vägg,
+     att du tvekade, den fulla källan) står där under nästa runda. Den som
+     har gått ut ser där hur mycket guld hen bar ut medan de andra är kvar.
+     Det som handlar om de andra eller om tornet, som att någon ansluter,
+     lämnar eller tas över av tornet, är ett **besked** som står en stund
+     överst på sidan och tonar bort; att tornet snart stängs står kvar
+     tills någon gör något (`Besked` i `web/app.js`). I lobbyn står
+     beskeden som rader under Redo.
      Ingen text på spelskärmen är dämpad; bara det som inte går att
      använda, som frånkopplade vandrare och tagna kort, är utgråat.
-     I loggen säger ett tecken i marginalen vad slags rad det är (`!` fara,
-     `›` det du ser, `·` besked, `❝` tornet talar till dig).
-     Varje runda har en rubrik. På en bred skärm står loggen som text
-     utan ruta nere till vänster på kartan, med en mörk skugga runt
-     bokstäverna och en svag toning, så att kartan syns mellan raderna och
-     går att klicka genom texten. Under vandringen står bara rundan som
-     pågår: rummet och en kortrad för varje kort, och svaret på ett drag
-     som inte blev av, som en vägg, står i panelen Nu. Kartan ställer sig i den
-     del som loggen inte täcker, och på en bred skärm (minst 760 punkter)
-     håller den också spelkortets plats till höger fri, så att kortet inte
-     ligger över ens egen figur. Tecknen uppe till höger har en mörk
-     botten, så att facklorna inte syns igenom. Knappen Loggen under texten, eller L,
-     öppnar en låda på kartan; den stängs med L, Esc eller ett klick
-     utanför. Under vandringen står Din vandring i lådan, rundans kort
-     runda för runda med den senaste överst, och i lobbyn och slutet
-     loggen (docs/fler-spelkort.md). Inom en runda står raderna i den ordning de hände. Den första
-     raden i en runda skrivs fram tecken för tecken, resten kommer en hel
-     rad i taget. Har man rullat ner för att läsa ligger texten kvar där,
-     och "↑ nya rader" tar en tillbaka upp. Ligger loggen efter
-     skrivs rader från rundor som redan är förbi ikapp fort. Efter varje
+     Kartan ställer sig i den del som rumskortet inte täcker, och på en
+     bred skärm (minst 760 punkter) håller den också spelkortets plats
+     till höger fri, så att kortet inte ligger över ens egen figur.
+     Tecknen uppe till höger har en mörk botten, så att facklorna inte
+     syns igenom. Knappen Din vandring under rumskortet, eller L, öppnar
+     en låda med rundans kort runda för runda, med den senaste överst och
+     inträdeskortet under Vandringen börjar; den stängs med L, Esc eller
+     ett klick utanför. Efter varje
      runda vänds ett **spelkort** upp till höger på kartan med det som
      ändrade dig (se Spelkorten): en bild och en rubrik för rundans
      viktigaste händelse, dess text och under den rundans rader, det
@@ -231,8 +224,8 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      hittade, gift, mörker, vem du slogs mot och om ormen vaknade. Resten
      av rundans kort står som små kort längst ner. På telefonen står
      kortet mindre, nere till höger ovanför knapparna för zoomen, så att
-     rummet i mitten syns. Vart du gick står i
-     loggen, och solen i översta raden, så kortet säger det bara när ett
+     rummet i mitten syns. Vart du gick står på rumskortet och i Din
+     vandring, och solen i översta raden, så kortet säger det bara när ett
      steg inte gick eller i mörkret. Har inget ändrat dig kommer inget
      kort. Kortet glider undan när du väljer nästa drag, efter åtta
      sekunder eller vid ett klick. Rundans rader
@@ -245,7 +238,7 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      någon repris.
      Enter eller Tillbaka till lobbyn är en röst: tornet går tillbaka till
      lobbyn med ett nytt torn när alla vill, eller tio sekunder efter att
-     fler än hälften vill, och loggen börjar om. Därefter kommer ett nytt klassval. Till salen
+     fler än hälften vill. Därefter kommer ett nytt klassval. Till salen
      lämnar tornet.
 
 Under spelet kan spelaren också se "tornet är stängt" när tornet stänger och "förbindelsen bröts,
@@ -267,7 +260,7 @@ varje vägg, och en vägg utan dörr ger en stöt i muren.
 | A          | anfall (i strid)                  |
 | Z          | byt zoom på kartan: (Rummet,) Nära, Mellan, Långt, Allt |
 | K          | visa och dölj minikartan (på en bred skärm) |
-| L          | hela loggen (på en bred skärm)    |
+| L          | Din vandring (på en bred skärm)   |
 | Enter      | redo / spela igen                 |
 
 ### På en telefon eller surfplatta
@@ -290,12 +283,12 @@ kartan över resten av höjden, raden Nu och knapparna fast längst ner.
 Där går man genom att trycka på pilarna vid dörrarna, så knapparna är en
 rad med Vänta och det som gäller just nu; zoomar man ut till Långt eller
 Allt kommer pilknapparna tillbaka. Under kartan, när man rullar ner, står
-den senaste rundan, med en lång rumsbeskrivning på två rader och "mer ↓"
-för resten, och knappen Loggen öppnar hela loggen. På en
-surfplatta, och en telefon på bredden, står loggen på kartan som på en
-dator och knapparna nere till vänster under den. En låg skärm (telefonen
-på bredden) får en smalare logg med bara den senaste rundan, tre rader
-rumsbeskrivning med "mer ↓", mindre knappar och panelen Nu på en rad. Introt fyller skärmen, så ett tryck var som
+rumskortet, med en lång rumsbeskrivning på två rader och "mer ↓" för
+resten, och knappen Din vandring. På en
+surfplatta, och en telefon på bredden, står rumskortet på kartan som på en
+dator och knapparna nere till vänster under det. En låg skärm (telefonen
+på bredden) får ett smalare rumskort med tre rader och "mer ↓", mindre
+knappar och panelen Nu på en rad. Introt fyller skärmen, så ett tryck var som
 helst räknas. I klassvalet står korten två och två och nedräkningen fast
 överst. Står telefonen på ljudlöst hörs inget ljud.
 
@@ -409,7 +402,7 @@ rum. Vill ni veta hur tornet ser ut får ni berätta för varandra. När vandrin
 
 Texterna står i `data/texter.json` under `spar`, `spar_ut` och `ljud_*`,
 och texterna utan port under `ansluter`, `valkommen` och
-`start_port`. AI-vandrarna som kommer och går står inte i loggen.
+`start_port`. AI-vandrarna som kommer och går får inget besked.
 
 Förut gick det att välja att alla syns hela tiden, eller att kartan är
 gemensam. De valen är borttagna; se [docs/synlighet.md](docs/synlighet.md).
@@ -498,7 +491,7 @@ Kraft är hur lätt klassen träffar i strid och Försvar hur svår den är att
 träffa (se Strider). Namn, beskrivningar, texter och siffror står i `data/klasser.json`. Vad
 styrkan och svagheten gör styrs av klassens `id` i `classes.go` och där
 spelet händer. `styrka` står på klasskortet. När vandringen börjar står
-en rad i loggen med ens egen klass och de andras ("Du är pilgrimen. Med
+på inträdeskortet ens egen klass och de andras ("Du är pilgrimen. Med
 dig går tjuven, örtkvinnan och legoknekten.", `klass_vald`). Klasserna går
 inte att stänga av.
 
@@ -566,7 +559,7 @@ kort längst ner på kortet. Ordningen,
 det viktigaste först, står under `spelkort` i `data/texter.json`. En
 runda utan eget kort har Runda N som rubrik och en fackla som bild.
 
-Korten visar bara det som hände dig, och säger inte mer än loggen. Fällor
+Korten visar bara det som hände dig. Fällor
 och varelser har sin korta beskrivning som rubrik, aldrig namnet.
 
 - **Fällorna** har var sin bild: gallret, golvet som ger efter, golvet som
@@ -574,13 +567,14 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
   och ekot. Klev du förbi en fälla med amuletten får du samma kort
   nedtonat.
 - **Varelserna** har var sin bild. Kortet kommer när varelsen dyker upp,
-  med samma text som i loggen, och i varje stridsrunda med hur rundan
-  gick. Fäller du den är bilden överkorsad. I mörkret syns varelsen inte,
+  med varelsens egen text, och i varje stridsrunda med hur rundan
+  gick. Fäller du den är bilden överkorsad, och kortet säger hur slaget
+  gick och vad du fick. I mörkret syns varelsen inte,
   och då kommer inget kort när den dyker upp.
 - **Striden mot en vandrare** ger båda ett kort med två skuggor och den
-  andras namn. Liv och guld står på kortets rader, inte i loggen.
+  andras namn, och hur slaget föll. Liv och guld står på kortets rader.
 - **Föremålen** har var sin bild. Kortet har föremålets namn och vad det
-  gör; loggen säger bara att du hittade det. Visar ett förbannat föremål
+  gör. Visar ett förbannat föremål
   sin baksida vänds kortet en gång till och blir mörkt.
 - **Drycker** och **guld** du hittar när du söker, och drycken du
   dricker, ger var sitt kort. Siffrorna står på kortets rader.
@@ -591,7 +585,9 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
   väntar det tills det första har gått undan.
 - **Stora kort** mitt på kartan: uppvaknandet, en port som stängs och
   solen när tre rundor är kvar och när den går ner visas för alla som är
-  kvar inne (meddelandet `storkort`), och att du kommer ut bara för dig.
+  kvar inne (meddelandet `storkort`), solen också för den som är ute
+  eller död, och att du kommer ut bara för dig. Inträdeskortet kommer
+  när vandringen börjar (meddelandet `intrade`).
   En ny runda ersätter spelkortet som står uppe; ett stort kort väntar
   bara på ett annat stort kort.
 - **Vandringens sista kort**, ute, död eller kvar när solen gick ner,
@@ -602,8 +598,9 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
   vandringens största stunder 2026-11-24.
 - **Klasskortet**: klassen står uppe till höger på kartan som ett litet
   klasskort. Ett klick visar det stort, med styrkan och svagheten.
-- **Minikorten**: en rad i loggen som hör till ett kort får ett litet
-  kort framför sig, och varje runda i Din vandring har rundans kort som
+- **Inträdeskortet**: när vandringen börjar, stort mitt på kartan med
+  klassens bild (se Vad en spelare ser).
+- **Minikorten**: varje runda i Din vandring har rundans kort som
   små spelkort med bilden och rubriken. Ett klick på ett minikort, eller Enter,
   visar kortet stort med sin text; ett klick till eller Escape stänger
   det. På raden med siffror i Din vandring, för den som har dött, står
@@ -738,7 +735,7 @@ Varelserna sköts alltid av tornet. Den som dör väntar rundan inte på.
 
 Den som dör får en egen skärm, **Din vandring**, med vandringens sista
 kort överst: rundans kort runda för
-runda, med rummet som i loggen: beskrivningen, det hen såg och det hen
+runda, med rummet: beskrivningen, det hen såg och det hen
 hörde, hur hen dog och sina siffror, och hur många som är kvar i tornet och
 har gått ut. Där kortet bara säger "−2 liv" säger Din vandring vad det kom
 av ("Pilar ur små hål i väggen: −2 liv"), och vad som dödade en och
@@ -1032,8 +1029,9 @@ sitt eget språk, också när två står i samma rum. Introt och salen har
 knappen **In English** (**På svenska**) uppe till höger, och inne i tornet
 står samma val i frågetecknet. Valet sparas i webbläsaren; utan val blir
 det svenska om webbläsaren har svenska bland sina språk, annars engelska
-(`PageLang` i `web/app.js`). Byts språket mitt i en vandring står loggen
-som redan står kvar, och resten kommer på det nya språket. Salen visar
+(`PageLang` i `web/app.js`). Byts språket mitt i en vandring står
+rumskortet och korten som redan står kvar, och resten kommer på det nya
+språket. Salen visar
 tornets namn på ens eget språk och det andra svagare under.
 
 Tornet läser datafilerna på båda språken och lägger ihop dem till en Data
@@ -1123,7 +1121,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `monster.go` varelser, strider och hur varelserna vandrar
 - `reveal.go` avslöjandet: nivåer, ledtrådar och epilog
 - `chronicle.go` krönikan över vandringen
-- `here.go` rumsblocket i loggen: rummets beskrivning och vad som finns där
+- `here.go` rumskortet: rummets beskrivning och vad som finns där, och inträdeskortet
 - `sounds.go` spår och ljud från grannrummen
 - `summary.go` rundans sammanfattning, raderna på spelkortet
 - `spelkort.go` spelkorten: rundans kort i ordning, korten mellan
@@ -1402,7 +1400,7 @@ telefonen med tangenterna vid dörrarna. Under vägen letar det efter
 - en sida som är bredare än skärmen,
 - tangenter vid dörrarna som ligger över varandra, eller som inte går att
   trycka på (med det som låg över, eller varför trycket inte gick),
-- ett minikort i loggen som inte öppnar kortvisningen, och att mellanslag
+- ett minikort som inte öppnar kortvisningen, och att mellanslag
   spelar efter att kortvisningen har stängts,
 - en omladdning mitt i vandringen som inte berättar rummet igen,
 - och vandrare som saknas i resultatet.

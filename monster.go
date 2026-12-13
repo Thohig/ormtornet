@@ -279,7 +279,7 @@ func (g *Game) announceMonster(p *Player) {
 		if len(t.DykerUpp) > 0 {
 			text = t.DykerUpp[m.ID%len(t.DykerUpp)]
 		}
-		g.monsterCard(p, t, t.Kort, text, false, false)
+		g.monsterCard(p, t, t.Kort, text, false)
 	}
 	// Varelsen beskrivs i rumsblocket i slutet av rundan (here.go), med sin
 	// egen text och utan utrop.
@@ -350,10 +350,6 @@ func (g *Game) duel(p *Player, m *Monster) {
 	// varelsen har kortet i stället att den föll, och då står hur det gick
 	// i loggen (docs/kort-och-loggen.md).
 	card := gameCard{Slag: "varelse", Bild: cardImage(t.Bild, t.ID), Rubrik: g.fightName(m, p), Text: result}
-	killing := playerHits && m.HP-g.data.Monster.Spelarskada <= 0
-	if !killing {
-		g.cardLine(p, card)
-	}
 	if monsterHits {
 		p.hurt("varelse", t.Kort)
 		g.shieldWear(p)
@@ -381,14 +377,10 @@ func (g *Game) fightName(m *Monster, p *Player) string {
 }
 
 // monsterCard lägger varelsens spelkort, med den korta beskrivningen som
-// rubrik. fallen är en varelse som vandraren fällde. line skriver också
-// kortraden i loggen, där texten annars skulle stå (docs/kort-och-loggen.md).
-func (g *Game) monsterCard(p *Player, t *MonsterType, rubrik, text string, fallen, line bool) {
+// rubrik. fallen är en varelse som vandraren fällde.
+func (g *Game) monsterCard(p *Player, t *MonsterType, rubrik, text string, fallen bool) {
 	c := gameCard{Slag: "varelse", Bild: cardImage(t.Bild, t.ID), Rubrik: rubrik, Text: text, Fallen: fallen}
 	g.addCard(p, c)
-	if line {
-		g.cardLine(p, c)
-	}
 }
 
 // freeAttack: spelaren gör något annat än att anfalla, och varelsen
@@ -406,7 +398,7 @@ func (g *Game) freeAttack(p *Player, m *Monster, key string, mod int, always boo
 	if !always && !g.roll(g.hitChance(t.Kraft, g.forsvar(p), mod+g.weary(m, false))) {
 		g.soundTo(p, "parera")
 		text := g.data.MonsterText(key+"_miss", g.monsterVars(m, p)...)
-		g.monsterCard(p, t, g.fightName(m, p), text, false, true)
+		g.monsterCard(p, t, g.fightName(m, p), text, false)
 		return
 	}
 	if always {
@@ -417,7 +409,7 @@ func (g *Game) freeAttack(p *Player, m *Monster, key string, mod int, always boo
 		g.prefaceCard(p, g.data.Text(key))
 	}
 	text := g.data.MonsterText(key+"_traff", g.monsterVars(m, p, "skada", strconv.Itoa(t.Skada))...)
-	g.monsterCard(p, t, g.fightName(m, p), text, false, true)
+	g.monsterCard(p, t, g.fightName(m, p), text, false)
 	p.hurt("varelse", t.Kort)
 	g.shieldWear(p)
 	g.damage(p, t.Skada, false)
@@ -447,7 +439,7 @@ func (g *Game) defeat(p *Player, m *Monster) {
 	dor := pick(t.Dor)
 	seger := g.data.MonsterText("seger", g.monsterVars(m, p,
 		"guld", strconv.Itoa(t.Guld), "skatt", strconv.Itoa(p.Treasure))...)
-	g.monsterCard(p, t, t.KortBestamd, strings.TrimSpace(dor+" "+seger), true, true)
+	g.monsterCard(p, t, t.KortBestamd, strings.TrimSpace(dor+" "+seger), true)
 }
 
 // canMonsterGo säger om varelsen kan gå åt hållet d. Varelser går genom

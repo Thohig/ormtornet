@@ -159,24 +159,14 @@ func TestOmenCardComesAtOnce(t *testing.T) {
 	g.dealOmens()
 	msgs := drain(a)
 	var got []cardMsg
-	var lines []logMsg
 	for _, b := range msgs {
 		var c cardMsg
 		if json.Unmarshal(b, &c) == nil && c.T == "kort" {
 			got = append(got, c)
 		}
-		var l logMsg
-		if json.Unmarshal(b, &l) == nil && l.T == "log" {
-			lines = append(lines, l)
-		}
 	}
 	if len(got) != 1 || got[0].Kort.Slag != "varsel" || got[0].Kort.Text == "" || got[0].Round != g.round {
 		t.Fatalf("varslet: %+v", got)
-	}
-	// I loggen står bara kortraden, med kortet, och inte texten en gång
-	// till (docs/kort-och-loggen.md).
-	if len(lines) != 1 || lines[0].C != "kortlinje" || lines[0].Kort == nil || lines[0].Kort.Text != got[0].Kort.Text || lines[0].Text != got[0].Kort.Rubrik {
-		t.Fatalf("loggen: %+v", lines)
 	}
 }
 
@@ -538,27 +528,24 @@ func TestCellarComesUpNear(t *testing.T) {
 	}
 }
 
-// Ett stort kort, som porten som stängs, står i Din vandring och som
-// kortrad i loggen. Kommer det medan rundan avgörs slås det ihop med
-// rundan och blir inte en runda till (docs/kort-och-loggen.md).
+// Ett stort kort, som porten som stängs, står i Din vandring. Kommer det
+// medan rundan avgörs slås det ihop med rundan och blir inte en runda till
+// (docs/kort-och-loggen.md).
 func TestBigCardLineAndJourney(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
 	drain(a)
 	c := gameCard{Slag: "port", Bild: "port", Rubrik: "Porten", Text: "En port stängs."}
 	g.bigCardInside(c)
-	var line *logMsg
+	var big *bigMsg
 	for _, b := range drain(a) {
-		var l logMsg
-		if json.Unmarshal(b, &l) == nil && l.T == "log" {
-			if l.Kort == nil || l.C != "kortlinje" {
-				t.Fatalf("en rad utan kort: %+v", l)
-			}
-			line = &l
+		var m bigMsg
+		if json.Unmarshal(b, &m) == nil && m.T == "storkort" {
+			big = &m
 		}
 	}
-	if line == nil || line.Kort.Text != c.Text {
-		t.Fatalf("kortraden: %+v", line)
+	if big == nil || big.Kort.Text != c.Text {
+		t.Fatalf("det stora kortet: %+v", big)
 	}
 	g.addJourney(p, nil, nil, false, false)
 	n := 0
@@ -576,8 +563,7 @@ func TestBigCardLineAndJourney(t *testing.T) {
 }
 
 // Det man hör blir spelkort (docs/ljuden-som-kort.md): skriket när någon
-// dör, och andetagen bakom väggen. Texten står på kortet, och i loggen
-// står kortraden.
+// dör, och andetagen bakom väggen. Texten står på kortet.
 func TestSoundCards(t *testing.T) {
 	g, a, b := startTwo(t)
 	pa, pb := a.player, b.player
@@ -589,21 +575,6 @@ func TestSoundCards(t *testing.T) {
 	cards := g.roundCardsOf(pa)
 	if len(cards) != 1 || cards[0].Slag != "skrik" || cards[0].Bild != "skrik" || !strings.Contains(cards[0].Text, pb.Name) || cards[0].Mot != "o" {
 		t.Fatalf("skriket: %+v", cards)
-	}
-	lines := 0
-	for _, raw := range drain(a) {
-		var m logMsg
-		if json.Unmarshal(raw, &m) == nil && m.T == "log" {
-			if m.Kort == nil && strings.Contains(m.Text, pb.Name) {
-				t.Fatalf("skriket står i loggen: %q", m.Text)
-			}
-			if m.C == "kortlinje" {
-				lines++
-			}
-		}
-	}
-	if lines != 1 {
-		t.Fatalf("%d kortrader för skriket", lines)
 	}
 	pa.roundCards = nil
 	cx, cy := g.chamber()

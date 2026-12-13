@@ -80,30 +80,33 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   - **panelen Nu**: draget, striden och vad som väntar, som en rad under
     kartan (`#nowBlock`), med kistan med två lås och knappen Dra
     tillbaka när de finns. Den syns bara när den har något att säga. Panelen Vandrare togs bort 2026-11-22,
-  - **loggen**: raderna, på en bred skärm som text utan ruta nere till
-    vänster **på kartan** (`placeSide` i `web/app.js`), med den senaste
-    rundan nederst och den förra svag, och hela loggen i **lådan** (knappen
-    Loggen, L); på telefonen under kartan. Grupperade per runda under
-    rubrikerna Vandringen börjar (klassvalet och det första
-    rumsblocket) och Runda 1, 2 … Bara den
-    senaste rundan står i bild; de äldre ligger under strecket "tidigare".
-    Tillbaka till lobbyn börjar en ny logg, och det som står på andra
-    ställen (redo, solen, vinnaren, epilogen) står inte i loggen
-    (docs/kortare-logg.md).
-    Det första rumsblocket har porten man kliver in genom och
-    portarna man hör de andra gå in genom (`atTheGate` i `here.go`), och
-    står sist under Vandringen börjar.
-    Överst i rundan står **rumsblocket**, som löpande text utan ruta och
-    utan namn: beskrivningen när rummet är nytt, det man
-    ser (beskrivet, inte förklarat) (`here.go`,
-    `har_` i `data/texter.json`, `spar_efter` i `data/fallor.json`). Det
-    man hörde och spåren står på kortet Ljud genom väggarna, och
-    andetagen, näven och skriket på egna kort (docs/ljuden-som-kort.md);
-    bara portarna i det första blocket står kvar i blocket.
-    Ett känt, tomt rum ger bara raden "Du känner igen rummet" med den
-    korta beskrivningen (`har_igen`), och en strid som pågår hörs bara
-    första rundan (`hearFight` i `sounds.go`).
-    Teckenförklaringen togs bort 2026-11-22.
+  - **rumskortet**: rummet man står i, som text på en mörk skiva utan
+    bild och namn, på en bred skärm nere till vänster **på kartan**
+    (`placeSide` och `Rumskort` i `web/app.js`) och på telefonen under
+    kartan: beskrivningen när rummet är nytt och det man ser (beskrivet,
+    inte förklarat) (`here.go`, `har_` i `data/texter.json`,
+    `spar_efter` i `data/fallor.json`). Står man kvar och något ändras
+    står allt man ser nu, och ändringen en stund under. Ett känt, tomt
+    rum ger "Du känner igen rummet" med den korta beskrivningen
+    (`har_igen`). I mörkret säger det att man inte ser (`darkRoom`), och
+    i källarvalven bara Källarvalven. Det man hörde och spåren står på
+    kortet Ljud genom väggarna, och andetagen, näven och skriket på egna
+    kort (docs/ljuden-som-kort.md); en strid som pågår hörs bara första
+    rundan (`hearFight` i `sounds.go`),
+  - **inträdeskortet**: det stora kortet när vandringen börjar, med
+    klassens bild, klassen, porten man kliver in genom, portarna man hör
+    de andra gå in genom och första gången synligheten (`entryCard` och
+    `atTheGate` i `here.go`). Det står först i Din vandring, under
+    Vandringen börjar,
+  - **beskeden**: det som handlar om de andra eller om tornet och inte är
+    ett kort (någon ansluter, lämnar eller tas över, tornet stänger
+    snart), en stund överst på sidan (`noticeMsg` i `game.go`, `Besked`
+    i `web/app.js`); i lobbyn som rader under Redo,
+  - **lådan**: Din vandring under vandringen, rundans kort runda för
+    runda (knappen Din vandring, L).
+    **Loggen** togs bort 2026-12-13 (docs/utan-loggen.md): allt står på
+    spelkorten, rumskortet, i panelen Nu eller i ett besked. Föreslå inte
+    att något ska stå "i loggen". Teckenförklaringen togs bort 2026-11-22.
 - **namnen**: rum, fällor och varelser har inga namn för spelarna, bara
   beskrivningar. `namn` i `data/` syns aldrig för spelarna; där en text
   behöver nämna något står den **korta beskrivningen** (`kort`, och
@@ -158,8 +161,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   salen (`toHall` i `web/app.js`).
 - **tangenterna vid dörrarna**: piltangenterna som står vid dörrarna i ens
   rum på kartan snett ovanifrån (`ritaTangenter` i `klient/src/karta.ts`).
-- **minikort**: ett litet spelkort framför en rad i loggen, på
-  spelkortet och i krönikan (`Kort.mini` i `web/kort.js`). Ett klick
+- **minikort**: ett litet spelkort på spelkortet och i krönikan (`Kort.mini` i `web/kort.js`). Ett klick
   visar det stort i **kortvisningen**, ett lager över hela sidan
   (`showCardPopup` i `web/app.js`). I Din vandring står rundans kort som
   små spelkort med bild och rubrik.
@@ -486,7 +488,6 @@ Skriv dit när ett steg är klart.
 - [docs/lobbyn.md](docs/lobbyn.md): lobbyn som en egen skärm vid tornets
   fot, med tornet i skymningen, lyktorna, tornets namn, läget, Redo,
   välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).
-- [docs/utan-loggen.md](docs/utan-loggen.md): förslaget att ta bort
-  loggen helt, med rumskortet, inträdeskortet, beskeden i översta raden
-  och resten som spelkort eller i panelen Nu. Inget är byggt; fråga
-  innan.
+- [docs/utan-loggen.md](docs/utan-loggen.md): spelet utan logg, med
+  rumskortet, inträdeskortet, beskeden och resten som spelkort eller i
+  panelen Nu. Se Steg för vad som är byggt.

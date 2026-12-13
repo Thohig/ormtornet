@@ -70,9 +70,9 @@ func TestWallReplyIsMarked(t *testing.T) {
 	g.Act(a, "NESW"[wall:wall+1], 0)
 	found := false
 	for len(a.send) > 0 {
-		var m logMsg
-		if json.Unmarshal(<-a.send, &m) == nil && m.T == "log" {
-			found = found || m.Svar
+		var m svarMsg
+		if json.Unmarshal(<-a.send, &m) == nil && m.T == "svar" {
+			found = true
 		}
 	}
 	if !found {
@@ -103,15 +103,11 @@ func TestSunWarningOneRound(t *testing.T) {
 	found := false
 	for len(a.send) > 0 {
 		raw := <-a.send
-		var m logMsg
-		if json.Unmarshal(raw, &m) == nil && m.T == "log" {
-			if strings.Contains(m.Text, "1 rundor") {
-				t.Fatalf("varningen säger %q", m.Text)
-			}
-			found = found || strings.Contains(m.Text, "En runda kvar") || m.Kort != nil && strings.Contains(m.Kort.Text, "En runda kvar")
-		}
 		var b bigMsg
 		if json.Unmarshal(raw, &b) == nil && b.T == "storkort" {
+			if strings.Contains(b.Kort.Text, "1 rundor") {
+				t.Fatalf("varningen säger %q", b.Kort.Text)
+			}
 			found = found || strings.Contains(b.Kort.Text, "En runda kvar")
 		}
 	}
@@ -133,14 +129,10 @@ func TestShortSunWarningsInOrder(t *testing.T) {
 		g.sun = before - 1
 		g.sunWarning(before)
 		for len(a.send) > 0 {
-			var m logMsg
-			if json.Unmarshal(<-a.send, &m) == nil && m.T == "log" {
-				// Inne i tornet är varningen en kortrad med texten på kortet.
-				text := m.Text
-				if m.Kort != nil {
-					text = m.Kort.Text
-				}
-				if strings.Contains(text, "Solen") {
+			var m bigMsg
+			if json.Unmarshal(<-a.send, &m) == nil && m.T == "storkort" {
+				// Inne i tornet är varningen det stora kortet.
+				if text := m.Kort.Text; strings.Contains(text, "Solen") {
 					got = append(got, text)
 				}
 			}
@@ -263,19 +255,14 @@ func TestFreeAttackCalmWhenNotAttacking(t *testing.T) {
 		m := &Monster{ID: 90 + i, Type: typ.ID, X: p.X, Y: p.Y, HP: 2}
 		p.HP = 50
 		key := []string{"inte_beredd", "fly", "garden"}[i%3]
+		p.roundCards = nil
 		g.freeAttack(p, m, key, 0, false)
-		for len(a.send) > 0 {
-			var msg logMsg
-			if json.Unmarshal(<-a.send, &msg) != nil || msg.T != "log" {
-				continue
+		for _, c := range p.roundCards {
+			text := c.Text // texten står på kortet
+			if strings.Contains(text, "försöker") {
+				t.Fatalf("fritt drag: %q", text)
 			}
-			if msg.Kort != nil {
-				msg.Text = msg.Kort.Text // texten står på kortet
-			}
-			if strings.Contains(msg.Text, "försöker") {
-				t.Fatalf("fritt drag: %q", msg.Text)
-			}
-			if strings.Contains(msg.Text, "låter dig vara") || strings.Contains(msg.Text, "följer inte efter") || strings.Contains(msg.Text, "väntar också") || strings.Contains(msg.Text, "inte rör sig") {
+			if strings.Contains(text, "låter dig vara") || strings.Contains(text, "följer inte efter") || strings.Contains(text, "väntar också") || strings.Contains(text, "inte rör sig") {
 				calm++
 				if p.HP != 50 {
 					t.Fatalf("skadad fast varelsen inte anföll: %d", p.HP)

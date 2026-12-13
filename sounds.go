@@ -48,9 +48,9 @@ func (g *Game) hearFight(x, y int, skip ...*Player) {
 	}
 }
 
-// hearTo låter o höra text. Under rundan samlas ljuden och står sist i
-// rumsblocket (here.go), en gång var, också för den som är död eller ute
-// (provspelet 2026-11-25, tredje); annars blir de en egen rad i loggen.
+// hearTo låter o höra text. Under rundan samlas ljuden på kortet Ljud
+// genom väggarna (heardCard i here.go), en gång var; annars blir de ett
+// eget sådant kort. Den som är ute eller död hör dem inte.
 func (g *Game) hearTo(o *Player, text, class string) {
 	if o == nil || text == "" {
 		return
@@ -61,7 +61,9 @@ func (g *Game) hearTo(o *Player, text, class string) {
 		}
 		return
 	}
-	g.logTo(o, text, class)
+	if o.Status == statusIn {
+		g.cardLog(o, gameCard{Slag: "ljud", Bild: "ljud", Rubrik: g.data.Text("kort_ljud"), Text: text})
+	}
 }
 
 // hearOthers låter alla utom p höra text, som hearTo.

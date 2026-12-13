@@ -149,17 +149,13 @@ func (g *Game) darkRoom(p *Player) {
 	p.told = told{}
 }
 
-// heardCard lägger rundans ljud genom väggarna på ett kort, med kortraden
-// i loggen. Den som är ute eller död hör dem som rader, som förut.
+// heardCard lägger rundans ljud genom väggarna på ett kort.
 func (g *Game) heardCard(p *Player, heard []string) {
 	if len(heard) == 0 {
 		return
 	}
 	if p.Status != statusIn {
-		for _, h := range heard {
-			g.logTo(p, h, "dim")
-		}
-		return
+		return // den som är ute eller död hör inte tornet (docs/utan-loggen.md)
 	}
 	g.cardLog(p, gameCard{Slag: "ljud", Bild: "ljud", Rubrik: g.data.Text("kort_ljud"), Text: strings.Join(heard, " ")})
 }
