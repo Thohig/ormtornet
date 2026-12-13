@@ -6,6 +6,12 @@ spelar.
 
 ## 2026-12-13
 
+### Skårorna på solmätaren
+
+- Solmätaren har tre skåror, där tornet förändras. En skåra tänds när
+  solen har passerat den, så att man ser hur långt det är kvar till nästa
+  nivå.
+
 ### Äldre regler i annalerna
 
 - Reglerna har en **regelversion** (`version` under `regler` i

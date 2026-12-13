@@ -1970,7 +1970,9 @@ function myPlayer() {
   return state && state.players.find((p) => p.id === state.you);
 }
 
-// Solmätaren byggs med fast bredd i kod.
+// Solmätaren byggs med fast bredd i kod. Avslöjandets gränser står som
+// skåror, som tänds när solen har passerat dem och tornet har förändrats
+// (granser i tillståndet).
 const SUN_WIDTH = 24;
 function renderTop() {
   const el = $("solmatare");
@@ -1979,6 +1981,13 @@ function renderTop() {
   const m = meter("sun", t("topp_sol"), filled, SUN_WIDTH, String(state.sun));
   if (state.sun <= 3) m.classList.add("last");
   else if (state.sun <= state.sunMax / 4) m.classList.add("low");
+  const segs = m.querySelector(".segs").children;
+  (state.granser || []).forEach((g, j) => {
+    const seg = segs[Math.round(g * SUN_WIDTH)];
+    if (!seg) return;
+    seg.classList.add("skara");
+    if (state.level >= j + 2) seg.classList.add("tand");
+  });
   el.appendChild(m);
   renderCrew();
   updateTimer();

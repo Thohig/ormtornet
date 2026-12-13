@@ -852,6 +852,7 @@ type stateMsg struct {
 	Phase       string        `json:"phase"`
 	Sun         int           `json:"sun"`
 	SunMax      int           `json:"sunMax"`
+	Granser     []float64     `json:"granser"` // avslöjandets gränser, som skåror på solmätaren
 	Round       int           `json:"round"`
 	DeadlineMs  int64         `json:"deadlineMs"`
 	MinPlayers  int           `json:"minPlayers"`
@@ -988,7 +989,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	g.noteRoom(me)
 	st := stateMsg{
 		T: "state", Sprak: g.base.Lang, You: me.ID, Size: g.size, Level: g.level, Reveal: true,
-		Phase: g.phase, Sun: g.sun, SunMax: g.sunMax, Round: g.round,
+		Phase: g.phase, Sun: g.sun, SunMax: g.sunMax, Granser: g.data.Avslojande.Granser, Round: g.round,
 		MinPlayers: g.cfg.MinPlayers, Action: me.Action,
 		HP: me.HP, MaxHP: g.maxHP(me), Potions: me.Potions, MaxItems: g.data.maxItems(),
 		Stuck: me.Stuck, Cellar: me.Cellar, Poison: me.Poison, Dark: me.Dark,

@@ -863,6 +863,8 @@ gradvis, i fyra nivåer som följer solen:
   Ekot kommer också som ett spelkort, som står i Din vandring: Ett eko
   på nivå 1, och Tornet förändras med raden om nivåbytet när nivån byts
   (`kort_eko` och `kort_forandras`).
+- Solmätaren har en skåra vid var och en av gränserna (`granser`), och
+  skåran tänds när solen har passerat den och tornet har förändrats.
 - På nivå 4 får varje spelare nya förklaringar till de fällor och varelser
   hen har mött (gallret som rasade ner var tänderna, de roterande rummen tarmarna ...).
 - När spelet är slut säger epilogen rakt ut vad tornet var, och porten

@@ -618,6 +618,15 @@ func TestEchoes(t *testing.T) {
 	}
 }
 
+// Tillståndet har avslöjandets gränser, som solmätaren visar som skåror.
+func TestStateHasLevelLimits(t *testing.T) {
+	g, a, _ := startTwo(t)
+	st := g.stateFor(a.player)
+	if len(st.Granser) != 3 || st.Granser[0] != g.data.Avslojande.Granser[0] {
+		t.Fatalf("gränserna: %v", st.Granser)
+	}
+}
+
 func TestRevealCluesAndExplanations(t *testing.T) {
 	g, a, b := startTwo(t)
 	a.player.Seen["fallgaller"] = true

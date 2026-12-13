@@ -362,6 +362,10 @@ html:has(body.reprissida), body.reprissida { overflow-y: auto; }
 .meter.sun .seg.on { background: var(--hi); }
 .meter.sun.low .seg.on { background: #ff9a5a; }
 .meter.sun.last .seg.on { background: var(--warn); animation: blink 1s steps(1) infinite; }
+/* Skårorna: avslöjandets gränser, som tänds när tornet har förändrats. */
+.meter.sun .seg.skara { position: relative; }
+.meter.sun .seg.skara::before { content: ""; position: absolute; left: -2px; top: -4px; bottom: -4px; width: 2px; border-radius: 1px; background: var(--chalk); opacity: 0.45; }
+.meter.sun .seg.skara.tand::before { background: #ff9a5a; opacity: 1; box-shadow: 0 0 5px #ff9a5a; }
 #turn { color: var(--fg); min-width: 18ch; text-align: right; }
 #crew { display: inline-flex; gap: 2px; align-self: center; }
 #crew .dot {
