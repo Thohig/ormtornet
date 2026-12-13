@@ -353,8 +353,7 @@ tryck gör den stor över kartan tills du trycker igen.
 Tornet berättar fortfarande när någon faller ner i källaren eller kommer
 upp, eller när en fälla slår till, men bara i vilken del av tornet och
 inte vem.
-De vaga texterna har nycklar som slutar på `_dolt` i datafilerna, och
-fällorna har `andra_dolt`. Ekofällan visar som förut var den drabbade är.
+Ekofällan visar som förut var den drabbade är.
 Att någon går ut eller dör får alla veta. Skriket när någon dör säger i
 vilken del av tornet det hördes, eller från vilket håll för den som står
 bredvid, och bar den döda guld hörs mynten rassla. Rummet minns sedan
@@ -382,7 +381,7 @@ rum. Vill ni veta hur tornet ser ut får ni berätta för varandra. När vandrin
   med delen av tornet. Ekofällan och klockan hörs lika i hela tornet.
 
 Texterna står i `data/texter.json` under `spar`, `spar_ut` och `ljud_*`,
-och texterna utan port under `ansluter_dolt`, `valkommen_dolt` och
+och texterna utan port under `ansluter`, `valkommen` och
 `start_port`. AI-vandrarna som kommer och går står inte i loggen.
 
 Förut gick det att välja att alla syns hela tiden, eller att kartan är

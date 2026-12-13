@@ -318,18 +318,20 @@ Sett 2026-11-22 men inte ändrat:
 
 Sett efter provspelet 2026-11-22, med förslag men inte ändrat:
 
-- **Mörkret ser ut som ett rum utan dörrar.** När lyktan är släckt ritar
+- ~~**Mörkret ser ut som ett rum utan dörrar.** När lyktan är släckt ritar
   kartan hela murar runt rummet, och man går rakt igenom dem. Förslag:
   rita inga murar alls runt rummet i mörkret, så att kanterna ser okända
   ut i stället för stängda. Ordet Mörker och ◐ står kvar.
   Sedan 2026-11-25 står en streckad tangent vid varje vägg i mörkret, så
-  att man ser att man kan gå; murarna ritas fortfarande.
-- **Timglaset märks knappt.** Sedan 2026-11-24 väntar porten en runda
+  att man ser att man kan gå; murarna ritas fortfarande.~~ Rättat
+  2026-12-13: i mörkret ritas inga murar runt rummet (smasakerna.md).
+- ~~**Timglaset märks knappt.** Sedan 2026-11-24 väntar porten en runda
   till på den som bär det när solen går ner
   ([individuell-tavling.md](individuell-tavling.md)), men det är bara en
-  rad i loggen. Förslag: ett eget stort kort för bäraren, som solkortet.
-- **Kompassen kan peka mot en stängd port.** Den räknar inte med att
-  portarna sluter sig på nivå 4 (`compass` i `items.go`).
+  rad i loggen. Förslag: ett eget stort kort för bäraren, som solkortet.~~
+  Byggt 2026-12-13 (smasakerna.md).
+- ~~**Kompassen kan peka mot en stängd port.**~~ Rättat 2026-12-13: den
+  pekar bara mot öppna portar (smasakerna.md).
 
 Sett i provspelet 2026-11-24 och prövat:
 
@@ -340,16 +342,16 @@ Sett i provspelet 2026-11-24 och prövat:
 
 Från förut:
 
-- De vaga `_dolt`-texterna och originalen finns båda kvar i `data/`. Sedan
-  egen karta är det enda läget kan de slås ihop, så att varje text finns
-  en gång.
+- ~~De vaga `_dolt`-texterna och originalen finns båda kvar i `data/`.~~
+  Ihopslagna 2026-12-13: de vaga texterna har tagit originalens plats
+  (smasakerna.md).
 
 Sett 2026-11-24 men inte ändrat:
 
 - AI-spelarna vet inte om rasade rum och kan försöka gå in i ett några
   rundor. De går inte heller efter löst guld eller ormens skinn.
-- Ett rasat rum syns inte på kartan; man märker det när man försöker gå
-  in.
+- ~~Ett rasat rum syns inte på kartan.~~ Sedan 2026-12-13 ligger en hög
+  sten i det (smasakerna.md).
 - Webbläsarprovet kunde två gånger inte nå sitt torn redan innan
   vandringen började. Det har inte gått att få fram igen; provet skriver
   nu ut tornets sista rader om det avslutas.
@@ -385,9 +387,8 @@ Från [slumpade-namn.md](slumpade-namn.md):
 
 Från [isometrisk.md](isometrisk.md):
 
-- `bild` i `klient/src/karta.ts`, som ritade bilderna i
-  teckenförklaringen, används inte längre och kan tas bort nästa gång
-  kartan byggs om.
+- ~~`bild` i `klient/src/karta.ts`~~ togs bort 2026-12-13
+  (smasakerna.md).
 
 ## Nya idéer
 

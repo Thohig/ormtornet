@@ -121,7 +121,8 @@ Texterna ligger i `texter.json`.
   försvinner om sidan laddas om.
 - Ekofällan visar platsen för alla som förut.
 - Den döda spelaren som styr varelserna ser alla vandrare.
-- De vaga texterna ligger i datafilerna med `_dolt` och `andra_dolt`.
+- De vaga texterna ligger i datafilerna under de vanliga nycklarna sedan
+  2026-12-13; `_dolt` och `andra_dolt` finns inte längre.
 
 ## Beslut för steg 2
 

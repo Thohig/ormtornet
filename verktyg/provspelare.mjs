@@ -46,6 +46,7 @@
 // ibland Till salen och kliver in i ett nytt torn (TILL SALEN).
 // ORMTORNET_SEN=<sekunder> låter den vänta och sedan gå in i ett öppet torn
 // i salen där det redan finns människor, eller kliva in om inget finns.
+// Hinner vandringen börja innan den kommer in, går den tillbaka till salen.
 //
 // Efter varje vandring skriver roboten en rad SÅG med det den mötte:
 // spelkortens bilder, tillstånden, föremålen, om den nådde kammaren och hur
@@ -106,6 +107,9 @@ let ws = null;
 // planerad är sant när roboten själv stänger förbindelsen för att komma
 // tillbaka eller gå till salen.
 let planerad = false;
+// senForsok är hur många gånger den sena roboten har gått tillbaka till
+// salen för att tornet hann börja.
+let senForsok = 0;
 
 // koppla ansluter till tornet i dit.
 function koppla() {
@@ -380,6 +384,18 @@ function tag(msg) {
     const flag = fel.length ? `  <<< MISSTÄNKT [${fel.join(", ")}]` : "";
     w(`${msg.t === "error" ? "FEL " : ""}r${st ? st.round : "?"} ${msg.text}${flag}`);
     if (msg.t === "log" && msg.c !== "dim") lyssna(msg.text);
+    // Tornet släppte inte in den: vandringen hann börja mellan salen och
+    // anslutningen. Då går den tillbaka till salen och letar igen.
+    if (msg.t === "error" && !st && lokal && sen > 0 && senForsok < 5) {
+      senForsok++;
+      planerad = true;
+      ws.close();
+      setTimeout(async () => {
+        dit = await salen(port);
+        planerad = false;
+        koppla();
+      }, 3000);
+    }
     return;
   }
   if (msg.t === "state") {

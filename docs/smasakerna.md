@@ -197,4 +197,15 @@ webbläsarprovet körs efter stegen 3, 4 och 7.
    står spelkortet nere till höger ovanför knapparna för zoomen, och
    mindre, så att rummet i mitten syns. Provat i webbläsaren i telefonens
    storlek, med en strid i rummet.
+8. **Städning i koden:** de vaga texterna har tagit originalens plats i
+   `data/` på båda språken (`ansluter`, `valkommen`, `kallare_ut_andra`
+   och fällans `andra`), och `hiddenText` och `AndraDolt` är borta.
+   Bilderna till den gamla teckenförklaringen (`bild`, `ritaBild` och
+   `portbage` i `klient/src/karta.ts`) är borttagna, och kartan är
+   ombyggd. Den sena roboten (`ORMTORNET_SEN`) provades med två robotar
+   och fyra sena: alla fyra kom in i ett torn i slutet, väntade på En
+   vandring till och spelade nästa vandring. En hann inte in, eftersom
+   vandringen började mellan salen och anslutningen, och då sa tornet
+   "Vandringen har redan börjat" och roboten blev stående. Nu går den
+   tillbaka till salen och letar igen, högst fem gånger.
 

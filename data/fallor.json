@@ -47,9 +47,6 @@
         "Plattorna sjunker som om de vore mjuka, och du glider ner genom ett hål i golvet. Nedanför finns bara mörka, smala valv."
       ],
       "andra": [
-        "Ett dovt brak hörs i tornets {region} del. Sedan är det tyst. {namn} syns inte längre."
-      ],
-      "andra_dolt": [
         "Ett dovt brak hörs i tornets {region} del. Sedan är det tyst."
       ]
     },
@@ -300,9 +297,6 @@
       "Du hittar en trappa och kliver upp ur källarvalven. Du är i {rum}."
     ],
     "kallare_ut_andra": [
-      "{namn} kliver upp ur ett hål i golvet i tornets {region} del."
-    ],
-    "kallare_ut_andra_dolt": [
       "Något skrapar under golvet i tornets {region} del, och en lucka slår igen."
     ],
     "morker_nytt": [

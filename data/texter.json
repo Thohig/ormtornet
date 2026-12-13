@@ -881,9 +881,6 @@
     "kort_timglas": [
       "Porten väntar på dig"
     ],
-    "valkommen": [
-      "{namn}, du står innanför porten i tornets {horn}. Någonstans i tornet sägs en orm sova kring sin skatt. Ta vad du vågar och kom ut innan solen går ner."
-    ],
     "tillbaka": [
       "Du är tillbaka. Tornet har väntat på dig."
     ],
@@ -894,14 +891,10 @@
       "Du tar själv över dina steg igen."
     ],
     "ansluter": [
-      "{namn} kliver in genom porten i {horn}.",
-      "En ny lykta tänds vid porten i {horn}. Det är {namn}."
-    ],
-    "ansluter_dolt": [
       "{namn} har kommit till tornet. Någonstans knarrar en port.",
       "En ny lykta tänds vid en av portarna. Det är {namn}."
     ],
-    "valkommen_dolt": [
+    "valkommen": [
       "{namn}, du står i skymningen vid tornets fot. Någonstans i tornet sägs en orm sova kring sin skatt. Ta vad du vågar och kom ut innan solen går ner. Vilken port du går in genom får du veta när vandringen börjar."
     ],
     "start_hor_en": [

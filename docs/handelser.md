@@ -134,5 +134,5 @@ Kartritaren har därför ingen egen dryck längre, och Ormtjusaren har Kraft
   och klirret sedan 2026-12-13 (modigare-ai.md).
 - AI-spelarna minns ett rasat rum när de har gått in i väggen av det
   (sedan 2026-12-13); de går inte efter löst guld.
-- Ett rasat rum syns inte på kartan; man märker det när man försöker gå
-  in.
+- Ett rasat rum syns på kartan sedan 2026-12-13, med en hög sten, när man
+  har sett det eller gått in i väggen av det (smasakerna.md).

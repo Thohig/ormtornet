@@ -26,9 +26,6 @@
         "The flagstones sink as if they were soft, and you slide down through a hole in the floor. Below there is nothing but dark, narrow vaults."
       ],
       "andra": [
-        "A dull crash in the {region} part of the tower. Then silence. {namn} is no longer to be seen."
-      ],
-      "andra_dolt": [
         "A dull crash in the {region} part of the tower. Then silence."
       ]
     },
@@ -239,9 +236,6 @@
       "You find a stair and climb up out of the cellar vaults. You are in {rum}."
     ],
     "kallare_ut_andra": [
-      "{namn} climbs up out of a hole in the floor in the {region} part of the tower."
-    ],
-    "kallare_ut_andra_dolt": [
       "Something scrapes beneath the floor in the {region} part of the tower, and a hatch slams shut."
     ],
     "morker_nytt": [

@@ -38,9 +38,9 @@ type Trap struct {
 	Tecken string   `json:"tecken"`
 	Bild   string   `json:"bild"` // spelkortets motiv (web/kort.js); utan bild gäller id:t
 	Texter []string `json:"texter"`
-	Andra  []string `json:"andra"`
-	// AndraDolt ersätter Andra när vandrarna bara ser varandra vid möten.
-	AndraDolt []string `json:"andra_dolt"`
+	// Andra är det de andra vandrarna hör, utan att få veta vem eller var
+	// i rummet det hände.
+	Andra []string `json:"andra"`
 	// SparEfter är det man ser i rummet efter att fällan har slagit till,
 	// i rumsblocket (here.go). Fällans namn sägs inte där.
 	SparEfter []string `json:"spar_efter"`

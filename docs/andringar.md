@@ -29,6 +29,9 @@ eller leder tornet.
   ett pris på sig.
 - På telefonen står spelkortet nere till höger, så att rummet syns, och
   lådan med loggen ser inte längre tom ut under första rundan.
+- Städning: de vaga texterna har ersatt originalen, den gamla bildkoden i
+  kartan är borta, och en sen provspelare som inte hinner in går tillbaka
+  till salen.
 
 ### Provspelare som spelar mer som människor
 

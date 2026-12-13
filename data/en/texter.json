@@ -828,9 +828,6 @@
     "kort_timglas": [
       "The gate waits for you"
     ],
-    "valkommen": [
-      "{namn}, you stand inside the gate in the tower's {horn}. Somewhere in the tower, they say, a serpent sleeps around its treasure. Take what you dare, and come out before the sun goes down."
-    ],
     "tillbaka": [
       "You are back. The tower has been waiting for you."
     ],
@@ -841,14 +838,10 @@
       "You take back your own steps."
     ],
     "ansluter": [
-      "{namn} steps in through the gate in the {horn}.",
-      "A new lantern is lit by the gate in the {horn}. It is {namn}."
-    ],
-    "ansluter_dolt": [
       "{namn} has come to the tower. Somewhere a gate creaks.",
       "A new lantern is lit by one of the gates. It is {namn}."
     ],
-    "valkommen_dolt": [
+    "valkommen": [
       "{namn}, you stand in the dusk at the foot of the tower. Somewhere in the tower, they say, a serpent sleeps around its treasure. Take what you dare, and come out before the sun goes down. Which gate you enter by, you will learn when the wandering begins."
     ],
     "start_hor_en": [

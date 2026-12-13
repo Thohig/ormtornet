@@ -68,12 +68,8 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 	text := pick(t.Texter)
 	g.logTo(p, text, "varn")
 	g.trapCard(p, t, text, false)
-	others := t.Andra
-	if len(t.AndraDolt) > 0 {
-		others = t.AndraDolt
-	}
 	general := ""
-	if other := pick(others); other != "" {
+	if other := pick(t.Andra); other != "" {
 		general = fill(other, "namn", p.Name, "region", region, "rum", roomName)
 	}
 	if t.ID == "eko" || t.ID == "klocka" {
@@ -206,7 +202,7 @@ func (g *Game) leaveCellar(p *Player) {
 	g.noticeTrail(p)
 	g.pickUp(p)
 	g.hornListen(p)
-	g.logOthers(p, g.hiddenText("kallare_ut_andra", "namn", p.Name, "region", g.data.region(p.X, p.Y, g.size)), "info")
+	g.logOthers(p, g.data.Text("kallare_ut_andra", "namn", p.Name, "region", g.data.region(p.X, p.Y, g.size)), "info")
 	g.announceMonster(p)
 }
 

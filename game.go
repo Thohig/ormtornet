@@ -981,15 +981,6 @@ func (g *Game) sees(me, o *Player) bool {
 		o.X == me.X && o.Y == me.Y
 }
 
-// hiddenText väljer den vaga varianten av en text (nyckeln med "_dolt"),
-// som inte säger var den andra är, om den finns i datafilerna.
-func (g *Game) hiddenText(key string, vars ...string) string {
-	if len(g.data.Texter[key+"_dolt"]) > 0 {
-		key += "_dolt"
-	}
-	return g.data.Text(key, vars...)
-}
-
 // stateFor bygger det en viss spelare får se. Andras skatt och val av drag
 // hålls hemliga tills spelet är slut.
 func (g *Game) stateFor(me *Player) stateMsg {
@@ -1331,7 +1322,7 @@ func (g *Game) Join(c *Client, rawName string) {
 		g.soundAll("ansluter")
 		g.logTo(p, g.data.Text("namn_givet", "namn", name), "rost")
 		g.logTo(p, g.data.Text("sen_ankomst", "namn", name), "syn")
-		g.logOthers(p, g.hiddenText("ansluter", "namn", name, "horn", g.data.Horn[slot]), "info")
+		g.logOthers(p, g.data.Text("ansluter", "namn", name, "horn", g.data.Horn[slot]), "info")
 		g.recount()
 		return
 	}
@@ -1340,11 +1331,11 @@ func (g *Game) Join(c *Client, rawName string) {
 	g.broadcastState()
 	g.soundAll("ansluter")
 	g.logTo(p, g.data.Text("namn_givet", "namn", name), "rost")
-	g.logTo(p, g.hiddenText("valkommen", "namn", name, "horn", horn), "syn")
+	g.logTo(p, g.data.Text("valkommen", "namn", name, "horn", horn), "syn")
 	// Portrummet beskrivs först när vandringen börjar (atTheGate i here.go).
 	// AI-vandrarna och hur man blir redo står inte i loggen: prickarna och
 	// texten om Enter på kartan visar det (docs/kortare-logg.md).
-	g.logOthers(p, g.hiddenText("ansluter", "namn", name, "horn", horn), "info")
+	g.logOthers(p, g.data.Text("ansluter", "namn", name, "horn", horn), "info")
 	g.walkinJoined()
 	g.recount()
 }
