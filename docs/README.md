@@ -15,6 +15,9 @@ senare ändringar står i [andringar.md](andringar.md).
   2026-11-25. Inget är bestämt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
+- [berattelsen-i-guldboken.md](berattelsen-i-guldboken.md): förslaget
+  att berättelsen om vandringen står i varje vandrares guldbok. Inget är
+  byggt.
 
 ## Tornen i molnet
 
