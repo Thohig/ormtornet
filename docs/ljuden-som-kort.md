@@ -1,6 +1,6 @@
 # Ljuden som spelkort
 
-Förslag 2026-12-13. Steg 1 är byggt.
+Förslag 2026-12-13. Steg 1–2 är byggda.
 
 ## Varför
 

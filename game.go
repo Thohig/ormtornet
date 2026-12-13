@@ -418,6 +418,7 @@ type Client struct {
 type Game struct {
 	slain   map[int]int // varelser som har fällts den här vandringen, och av vem (here.go)
 	hearing bool        // rundan avgörs, och ljuden samlas till rumsblocken (sounds.go)
+	atGate  bool        // det första rumsblocket: ljuden från portarna står i blocket (tellRoom)
 	mu      sync.Mutex
 	base    *Data // datafilerna som de är
 	data    *Data // datafilerna med svårighetens förval
@@ -1640,7 +1641,9 @@ func (g *Game) startGame() {
 			p.forgetRoom()
 			g.describeLater(p, &g.rooms[p.Y][p.X], p.X, p.Y)
 			g.atTheGate(p)
+			g.atGate = true // portarna man hör står i blocket (tellRoom)
 			g.tellRoom(p)
+			g.atGate = false
 		}
 	}
 	g.replayStart()

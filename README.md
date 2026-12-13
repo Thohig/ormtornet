@@ -165,10 +165,11 @@ den som dör och för alla i slutet (se slutet nedan och Strider):
      En varelse som någon annan fällde "ligger fälld på golvet"; den som
      fällde den har redan läst det. Spåret efter en fälla som nyss slog
      till mot en själv står inte i blocket, eftersom loggen säger vad som
-     hände. Sist
-     står det man hörde under rundan, som stridsljud från ett grannrum
-     eller klockan som slår i hela tornet; ljuden står inte längre som
-     egna rader. En strid som pågår hörs bara första rundan. I
+     hände. Det
+     man hörde under rundan, som stridsljud från ett grannrum, och
+     fotspåren står på spelkortet Ljud genom väggarna, och andetagen
+     bakom väggen, näven och skriket på egna kort; i loggen står
+     kortraden. En strid som pågår hörs bara första rundan. I
      striden beskrivs varelsen helt första rundan och sedan kort
      (`kort_igen` i `data/monster.json`), som "det mångbenta". Under
      Vandringen börjar står porten sist, efter klasserna och svårigheten. I

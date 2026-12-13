@@ -95,8 +95,11 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     står sist under Vandringen börjar.
     Överst i rundan står **rumsblocket**, som löpande text utan ruta och
     utan namn: beskrivningen när rummet är nytt, det man
-    ser (beskrivet, inte förklarat) och sist det man hörde (`here.go`,
-    `har_` i `data/texter.json`, `spar_efter` i `data/fallor.json`).
+    ser (beskrivet, inte förklarat) (`here.go`,
+    `har_` i `data/texter.json`, `spar_efter` i `data/fallor.json`). Det
+    man hörde och spåren står på kortet Ljud genom väggarna, och
+    andetagen, näven och skriket på egna kort (docs/ljuden-som-kort.md);
+    bara portarna i det första blocket står kvar i blocket.
     Ett känt, tomt rum ger bara raden "Du känner igen rummet" med den
     korta beskrivningen (`har_igen`), och en strid som pågår hörs bara
     första rundan (`hearFight` i `sounds.go`).

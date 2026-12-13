@@ -102,9 +102,10 @@ func (g *Game) noticeTrail(p *Player) {
 			return // den som lämnade spåren står här, och då ser man den
 		}
 	}
+	// Spåren står med ljuden på kortet Ljud genom väggarna (hearTo).
 	if room.HasExit && room.Exit == t.dir {
-		g.logTo(p, g.data.Text("spar_ut"), "dim")
+		g.hearTo(p, g.data.Text("spar_ut"), "dim")
 	} else {
-		g.logTo(p, g.data.Text("spar", "riktning", g.data.Riktningar[t.dir]), "dim")
+		g.hearTo(p, g.data.Text("spar", "riktning", g.data.Riktningar[t.dir]), "dim")
 	}
 }

@@ -58,14 +58,15 @@ func (g *Game) tellRooms() {
 // gått. I mörkret och i källarvalven ser vandraren inget, och då väntar
 // blocket.
 func (g *Game) tellRoom(p *Player) {
+	// Rundans ljud står på kortet Ljud genom väggarna, efter rumsblocket
+	// (docs/ljuden-som-kort.md).
 	heard := p.heard
 	p.heard = nil
+	if !g.atGate {
+		defer g.heardCard(p, heard)
+	}
 	p.fightsBefore, p.fights = p.fights, nil
 	if p.Status != statusIn || p.Cellar > 0 || p.Dark > 0 || !g.inBounds(p.X, p.Y) {
-		// Utan rumsblock blir ljuden egna rader, som förut.
-		for _, h := range heard {
-			g.logTo(p, h, "dim")
-		}
 		return
 	}
 	all := g.hereParts(p)
@@ -82,7 +83,11 @@ func (g *Game) tellRoom(p *Player) {
 	}
 	p.trapNow = ""
 	moved := !p.told.ok || p.told.x != p.X || p.told.y != p.Y
-	msg := roomMsg{T: "rum", Kvar: !moved, Hor: strings.Join(heard, " ")}
+	msg := roomMsg{T: "rum", Kvar: !moved}
+	if g.atGate {
+		// Portarna man hör de andra gå in genom hör till inträdet.
+		msg.Hor = strings.Join(heard, " ")
+	}
 	if moved {
 		msg.Text = p.told.desc
 		msg.Har = g.sayHere(cur)
@@ -116,7 +121,7 @@ func (g *Game) tellRoom(p *Player) {
 			}
 			gone = append(gone, part.gone)
 		}
-		if len(added) == 0 && len(gone) == 0 && len(heard) == 0 {
+		if len(added) == 0 && len(gone) == 0 {
 			return
 		}
 		slices.Sort(gone)
@@ -128,6 +133,21 @@ func (g *Game) tellRoom(p *Player) {
 	}
 	g.send(p.client, msg)
 	p.roundRoom = &msg
+}
+
+// heardCard lägger rundans ljud genom väggarna på ett kort, med kortraden
+// i loggen. Den som är ute eller död hör dem som rader, som förut.
+func (g *Game) heardCard(p *Player, heard []string) {
+	if len(heard) == 0 {
+		return
+	}
+	if p.Status != statusIn {
+		for _, h := range heard {
+			g.logTo(p, h, "dim")
+		}
+		return
+	}
+	g.cardLog(p, gameCard{Slag: "ljud", Bild: "ljud", Rubrik: g.data.Text("kort_ljud"), Text: strings.Join(heard, " ")})
 }
 
 // retellRoom skickar rummet vandraren står i en gång till, när hen kommer

@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-13
 
+### Ljud genom väggarna
+
+- Rundans småljud (strid, fälla, varelse, någon som dricker eller går
+  ut, benluren) och fotspåren står på ett kort, Ljud genom väggarna, i
+  stället för sist i rumsblocket (docs/ljuden-som-kort.md, steg 2).
+  Portarna man hör de andra gå in genom står kvar i det första blocket.
+
 ### Det man hör blir spelkort
 
 - Andetagen bakom väggen, andetagen för alla vid nivå 2, näven ur

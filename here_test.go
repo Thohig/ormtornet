@@ -147,8 +147,9 @@ func TestJourneyRoundHasRoom(t *testing.T) {
 	}
 }
 
-// Det vandraren hör under rundan står sist i rumsblocket och inte som egna
-// rader; står hen kvar kommer ett block bara med ljuden.
+// Det vandraren hör under rundan står på kortet Ljud genom väggarna, en
+// gång var, och inte som egna rader eller i rumsblocket
+// (docs/ljuden-som-kort.md).
 func TestRoomBlockCarriesWhatIsHeard(t *testing.T) {
 	g, a, _ := startTwo(t)
 	pa := a.player
@@ -163,10 +164,14 @@ func TestRoomBlockCarriesWhatIsHeard(t *testing.T) {
 	if l := logs(a); len(l) != 0 {
 		t.Fatalf("ljudet kom som egna rader: %v", l)
 	}
+	pa.roundCards = nil
 	g.tellRoom(pa)
-	got := rooms(a)
-	if len(got) != 1 || !got[0].Kvar || got[0].Hor != "Stridsljud från norr." {
-		t.Fatalf("väntade ett block med ljudet en gång, fick %+v", got)
+	if got := rooms(a); len(got) != 0 {
+		t.Fatalf("ljudet gav ett rumsblock: %+v", got)
+	}
+	cards := g.roundCardsOf(pa)
+	if len(cards) != 1 || cards[0].Slag != "ljud" || cards[0].Text != "Stridsljud från norr." {
+		t.Fatalf("väntade kortet med ljudet en gång, fick %+v", cards)
 	}
 }
 
@@ -334,12 +339,14 @@ func TestOngoingFightHeardOnce(t *testing.T) {
 		g.hearing = true
 		g.hearFight(5, 5, pb)
 		g.hearing = false
+		pa.roundCards = nil
 		g.tellRoom(pa)
-		got := rooms(a)
-		if len(got) == 0 {
-			return ""
+		for _, c := range pa.roundCards {
+			if c.Slag == "ljud" {
+				return c.Text
+			}
 		}
-		return got[0].Hor
+		return ""
 	}
 	if heard() == "" {
 		t.Fatal("striden hördes inte första rundan")
