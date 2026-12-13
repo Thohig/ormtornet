@@ -486,3 +486,7 @@ Skriv dit när ett steg är klart.
 - [docs/lobbyn.md](docs/lobbyn.md): lobbyn som en egen skärm vid tornets
   fot, med tornet i skymningen, lyktorna, tornets namn, läget, Redo,
   välkomsten och raden om förra vandringen. Allt är byggt (2026-12-13).
+- [docs/utan-loggen.md](docs/utan-loggen.md): förslaget att ta bort
+  loggen helt, med rumskortet, inträdeskortet, beskeden i översta raden
+  och resten som spelkort eller i panelen Nu. Inget är byggt; fråga
+  innan.
