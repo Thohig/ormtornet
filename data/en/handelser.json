@@ -130,13 +130,13 @@
       },
       {
         "id": "skottpeng",
-        "rubrik": "The bounty",
-        "bok": "The tower puts a price on whoever carries the most. For three rounds, anyone who hits them takes twice as much gold.",
+        "rubrik": "The ringing gold",
+        "bok": "The gold of whoever carries the most starts to ring, so the whole tower hears it. For three rounds, anyone who hits them takes twice as much gold.",
         "text": [
-          "A coin rings on the stone floor throughout the tower. There is a price on whoever carries the most: anyone who hits them in the next three rounds takes twice as much."
+          "A ringing sounds through the whole tower, like coins striking each other. The gold of whoever carries the most has begun to sing: anyone who hits them in the next three rounds takes twice as much."
         ],
         "har": [
-          "A coin rings on the floor in front of you. The tower has put a price on you: anyone who hits you in the next three rounds takes twice as much gold."
+          "The gold in your bag starts to ring, and it does not stop when you hold your hand over it. The whole tower hears where you are: anyone who hits you in the next three rounds takes twice as much gold."
         ]
       },
       {

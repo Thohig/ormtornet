@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-13
 
+### Det klingande guldet
+
+- Skottpengen heter Det klingande guldet (The ringing gold): guldet hos
+  den som bär mest börjar klinga, så att hela tornet hör det, och den som
+  träffar hen tar dubbelt så mycket i tre rundor. Kortet visar en väska
+  full av guld som klingar, i stället för ett sikte. Reglerna är desamma.
+
 ### Ljuden hörs
 
 - När ett ljudkort kommer spelar sidan ett dämpat ljud, som genom en

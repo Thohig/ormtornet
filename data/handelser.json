@@ -1,5 +1,5 @@
 {
-  "_om": "Tornets slumpade händelser (tornhandelser.go, docs/handelser.md). Från runda fran_runda kan en händelse hända varje runda, med chansen chans. vikt är hur ofta just den händer och max hur många gånger per vandring. bild är spelkortets motiv (web/kort.js). text får alla som är inne i tornet, med {horn} åt det håll det hände; har får den som står där. Vad händelsen gör styrs av id:t: guld lägger guld_min–guld_max guld i ett rum, ljus låter mörkret vara i rundor rundor, ras stänger ett rum i rundor rundor och skickar den som står där ner i valven, doden låter en varelse resa sig där någon dog, och klockslag tar sol handsbredder av solen och gör nästa näve säker för den som står i kammaren. Händelserna mellan vandrarna står i vandrarhandelser.go: tillbaka låter den som bär minst dra tillbaka den som gick ut med mest, om solen räcker minst sol_minst_rundor rundor till; blick lägger ormens blick på någon i rundor rundor, där var näve väcker ormen med chansen vacker och blicken tar guld guld när den släpper; skottpeng sätter ett pris på den som bär mest i rundor rundor; kista lägger guld_min–guld_max guld i en kista med två lås; kalla låter en källa med liv liv porla fram högst avstand dörrar från den som har minst liv; somnar låter fällorna sova i rundor rundor; visar ger fällorna bakom allas dörrar sina tecken; varm låter alla känna åt vilket håll kammaren ligger, före nivå 2; gang öppnar en dörr åt kammarens håll där någon står; undan flyttar en varelse som någon har stridit mot i minst rundor rundor till ett rum som ingen har gått i.",
+  "_om": "Tornets slumpade händelser (tornhandelser.go, docs/handelser.md). Från runda fran_runda kan en händelse hända varje runda, med chansen chans. vikt är hur ofta just den händer och max hur många gånger per vandring. bild är spelkortets motiv (web/kort.js). text får alla som är inne i tornet, med {horn} åt det håll det hände; har får den som står där. Vad händelsen gör styrs av id:t: guld lägger guld_min–guld_max guld i ett rum, ljus låter mörkret vara i rundor rundor, ras stänger ett rum i rundor rundor och skickar den som står där ner i valven, doden låter en varelse resa sig där någon dog, och klockslag tar sol handsbredder av solen och gör nästa näve säker för den som står i kammaren. Händelserna mellan vandrarna står i vandrarhandelser.go: tillbaka låter den som bär minst dra tillbaka den som gick ut med mest, om solen räcker minst sol_minst_rundor rundor till; blick lägger ormens blick på någon i rundor rundor, där var näve väcker ormen med chansen vacker och blicken tar guld guld när den släpper; skottpeng (Det klingande guldet) låter guldet hos den som bär mest klinga i rundor rundor, så att den som träffar hen tar dubbelt; kista lägger guld_min–guld_max guld i en kista med två lås; kalla låter en källa med liv liv porla fram högst avstand dörrar från den som har minst liv; somnar låter fällorna sova i rundor rundor; visar ger fällorna bakom allas dörrar sina tecken; varm låter alla känna åt vilket håll kammaren ligger, före nivå 2; gang öppnar en dörr åt kammarens håll där någon står; undan flyttar en varelse som någon har stridit mot i minst rundor rundor till ett rum som ingen har gått i.",
   "handelser": {
     "chans": 0.12,
     "fran_runda": 4,
@@ -186,14 +186,14 @@
         "vikt": 2,
         "max": 2,
         "bild": "skottpeng",
-        "rubrik": "Skottpengen",
-        "bok": "Tornet sätter ett pris på den som bär mest. Under tre rundor tar den som träffar hen dubbelt så mycket guld.",
+        "rubrik": "Det klingande guldet",
+        "bok": "Guldet hos den som bär mest börjar klinga, så att hela tornet hör det. Under tre rundor tar den som träffar hen dubbelt så mycket guld.",
         "rundor": 3,
         "text": [
-          "Ett mynt klingar mot stengolvet i hela tornet. Det står ett pris på den som bär mest: den som träffar hen de närmaste tre rundorna tar dubbelt så mycket."
+          "Ett klingande hörs genom hela tornet, som av mynt som slår mot varandra. Guldet hos den som bär mest har börjat sjunga: den som träffar hen de närmaste tre rundorna tar dubbelt så mycket."
         ],
         "har": [
-          "Ett mynt klingar mot golvet framför dig. Tornet har satt ett pris på dig: den som träffar dig de närmaste tre rundorna tar dubbelt så mycket guld."
+          "Guldet i din väska börjar klinga, och det tystnar inte när du håller handen över det. Hela tornet hör var du är: den som träffar dig de närmaste tre rundorna tar dubbelt så mycket guld."
         ]
       },
       {

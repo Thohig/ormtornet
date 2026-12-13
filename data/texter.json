@@ -542,7 +542,7 @@
       "{nar} öppnade ormen ett öga och såg på en av vandrarna."
     ],
     "ber_handelse_skottpeng": [
-      "{nar} satte tornet ett pris på den som bar mest."
+      "{nar} började guldet klinga hos den som bar mest."
     ],
     "ber_handelse_skata": [
       "{nar} tog en skata något ur en väska och släppte det hos någon annan."
@@ -1202,7 +1202,7 @@
       "Ormen sluter ögat, och blicken släpper dig."
     ],
     "handelse_skottpeng_slut": [
-      "Priset på dig faller bort. Ingen tar längre dubbelt av dig."
+      "Guldet i din väska tystnar. Ingen tar längre dubbelt av dig."
     ],
     "handelse_kista_ensam": [
       "Locket rör sig inte. Kistan har två lås, och ensam når du bara det ena."
@@ -1223,7 +1223,7 @@
       "Ormen öppnade ett öga och såg på en av vandrarna."
     ],
     "kronika_handelse_skottpeng": [
-      "Tornet satte ett pris på den som bar mest."
+      "Guldet började klinga hos den som bar mest."
     ],
     "kronika_handelse_skata": [
       "En skata tog något ur en väska och släppte det hos någon annan."

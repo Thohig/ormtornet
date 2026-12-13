@@ -466,14 +466,18 @@ ${[[14, 88], [20, 92], [84, 90]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" r
 <path d="M24 32q26 22 52 0" fill="none" stroke="#4f5e2f" stroke-width="2"/>
 ${figur(32, 88, 20, "#6b5a44")}`;
 
-  // Skottpengen: en vandrare inom ett sikte av ringar, och ett mynt.
-  BILDER.skottpeng = () => `${golv(80)}
-<circle cx="50" cy="54" r="30" fill="none" stroke="${ROD}" stroke-width="1.6" opacity="0.7"/>
-<circle cx="50" cy="54" r="20" fill="none" stroke="${ROD}" stroke-width="1.2" opacity="0.5" stroke-dasharray="4 3"/>
-<path d="M50 18v12M50 78v12M14 54h12M74 54h12" stroke="${ROD}" stroke-width="1.6" opacity="0.7"/>
-${figur(50, 70, 28)}
-<circle cx="76" cy="22" r="9" fill="${GULD}" stroke="${BRUN}" stroke-width="1"/>
-<path d="M72 22h8M76 18v8" stroke="${BRUN}" stroke-width="1.2"/>`;
+  // Det klingande guldet (skottpeng): en väska full av guld som klingar,
+  // med klangen som ringar ut åt båda håll och mynt som studsar upp.
+  BILDER.skottpeng = () => `${vagg()}
+${golv(82)}
+<path d="M30 50q-4 30 6 36h28q10 -6 6 -36z" fill="${BRUN}" stroke="${BLAECK}" stroke-width="1.4"/>
+<path d="M30 50q20 -8 40 0" fill="none" stroke="${BLAECK}" stroke-width="1.4"/>
+<path d="M34 48q16 -12 32 0" fill="${GULD}" stroke="#a87a22" stroke-width="1"/>
+<path d="M40 46l4 -3M50 44l2 -3M58 46l3 -3" stroke="#fff0b0" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M38 58q12 4 24 0" fill="none" stroke="${BLAECK}" stroke-width="1.6"/>
+${[[46, 30, 0], [56, 24, 1], [40, 20, 1]].map(([x, y, k]) => `<ellipse cx="${x}" cy="${y}" rx="${k ? 3.4 : 4}" ry="${k ? 3.4 : 2}" fill="${GULD}" stroke="${BRUN}" stroke-width="0.8"/>`).join("")}
+${[10, 17, 24].map((r, i) => `<path d="M${24 - i * 3} ${60 - r}q-${r * 0.6} ${r} 0 ${r * 2}" fill="none" stroke="${GULD}" stroke-width="2" opacity="${(0.9 - i * 0.25).toFixed(2)}"/>`).join("")}
+${[10, 17, 24].map((r, i) => `<path d="M${76 + i * 3} ${60 - r}q${r * 0.6} ${r} 0 ${r * 2}" fill="none" stroke="${GULD}" stroke-width="2" opacity="${(0.9 - i * 0.25).toFixed(2)}"/>`).join("")}`;
 
   // Skatan: en svart fågel med utbredda vingar som bär något som glimmar.
   BILDER.skata = () => `<rect x="4" y="4" width="92" height="92" rx="6" fill="#2a2018" opacity="0.3"/>

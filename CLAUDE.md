@@ -58,7 +58,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
     slutet), tiden och knappen Redo (Tillbaka till lobbyn i slutet),
   - **tecknen**: statusen uppe till höger på kartan (klass, liv, skatt,
-    drycker, tillstånd, ormens blick ⊙ och skottpengen ¤) och föremålen
+    drycker, tillstånd, ormens blick ⊙ och det klingande guldet ¤, förut skottpengen) och föremålen
     under dem, med förklaringar,
   - **frågetecknet**: styrningen, som ligger bakom ? på kartan,
   - **spelkortet**: rundans kort, som vänds upp till höger på kartan
