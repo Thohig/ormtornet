@@ -2022,6 +2022,15 @@ body:not(.touch) #spelkort { width: 165px; }
 .lobbyVandrare { font-size: 14px; opacity: 0.55; }
 .lobbyVandrare.redo { opacity: 1; }
 .lobbyVandrare.jag { text-decoration: underline; text-underline-offset: 4px; }
+.lobbyVandrare .airost { margin-left: 6px; font-size: 11px; opacity: 0.8; }
+#lobbyAI { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 14px; }
+#lobbyAI[hidden], #lobbyAIText[hidden] { display: none; }
+#lobbyAI .mlabel { color: var(--chalk); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
+#lobbyAI button { background: none; border: 1px solid var(--dim); color: var(--hi); font: inherit; width: 2em; height: 2em; cursor: pointer; }
+#lobbyAI button:hover:not(:disabled), #lobbyAI button:focus-visible { border-color: var(--hi); outline: none; }
+#lobbyAI button:disabled { opacity: 0.35; cursor: default; }
+#lobbyAIAntal { min-width: 1.5em; text-align: center; color: var(--hi); }
+#lobbyAIText { margin: 0; font-size: 12px; opacity: 0.6; max-width: 34em; }
 #lobbyRedo {
   background: none;
   border: 1px solid var(--fg);

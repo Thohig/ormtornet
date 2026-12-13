@@ -129,3 +129,14 @@ Provat: testerna, webbläsarprovet på båda språken utan fynd, och fyra
 robotar i 12 vandringar på båda språken utan misstänkta rader. Lobbyn i
 telefonens storlek är provad i webbläsaren.
 
+## AI-vandrarna (2026-12-13)
+
+Människorna i lobbyn röstar om hur många AI-vandrare som ska vara med,
+med − och + under lyktorna (`renderLobbyAI` i `web/app.js`, `VoteAI` i
+`klivin.go`). Rösten står vid namnet. En röst gäller vandrarna i allt:
+den som är ensam och röstar på två vill ha tre vandrare, så en människa
+som kommer in tar en AI-vandrares plats. Tornet tar mitten av rösterna,
+den lägre när de är jämnt många, och utan röster fyller det upp till
+fyra. Den som går tar sin röst med sig. Tornets storlek följer antalet
+som förut: 9 × 9 upp till fyra, 11 × 11 för fem eller sex och 13 × 13
+för sju eller åtta.

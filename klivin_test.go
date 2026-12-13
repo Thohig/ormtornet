@@ -85,3 +85,61 @@ func TestNotWalkin(t *testing.T) {
 		t.Fatal("vanligt torn betedde sig som kliv in")
 	}
 }
+
+// Människorna röstar om AI-spelarna i lobbyn. Tornet tar mitten av
+// rösterna, och en människa som kommer in tar en AI-spelares plats.
+func TestWalkinAIVote(t *testing.T) {
+	g := walkinGame(t)
+	a, b, c := testClient(), testClient(), testClient()
+	g.Join(a, "Alva")
+	size := g.size
+	g.VoteAI(a, 0)
+	if n := g.botCount(); n != 0 {
+		t.Fatalf("Alva röstade på 0: %d AI", n)
+	}
+	if g.size > size {
+		t.Errorf("tornet växte när AI-spelarna gick: %d till %d", size, g.size)
+	}
+	g.VoteAI(a, 5)
+	if n := g.botCount(); n != 5 {
+		t.Fatalf("Alva röstade på 5: %d AI", n)
+	}
+	if g.size < size {
+		t.Errorf("tornet krympte när AI-spelarna kom: %d till %d", size, g.size)
+	}
+	// Bo tar en AI-spelares plats, och Alvas röst räknas om.
+	g.Join(b, "Bo")
+	if n := g.botCount(); n != 4 {
+		t.Fatalf("Bo kom in: %d AI", n)
+	}
+	if v := g.stateFor(b.player).Players[0].AIRost; v == nil || *v != 4 {
+		t.Fatalf("Alvas röst syns som %v", v)
+	}
+	// Två röster: den lägre av de två i mitten.
+	g.VoteAI(b, 1)
+	if n := g.botCount(); n != 1 {
+		t.Fatalf("Alva 4 och Bo 1: %d AI", n)
+	}
+	g.Join(c, "Cia")
+	g.VoteAI(c, 2) // fem vandrare
+	if n := g.botCount(); n != 2 {
+		t.Fatalf("tre röster om 6, 3 och 5 vandrare: %d AI, väntade 2", n)
+	}
+	// Den som går tar sin röst med sig.
+	g.Leave(c)
+	if n := g.botCount(); n != 1 {
+		t.Fatalf("efter att Cia gick: %d AI", n)
+	}
+	// Ingen kan rösta på fler än det finns plats för.
+	g.VoteAI(a, 99)
+	g.VoteAI(b, 99)
+	if n := g.botCount(); n != maxPlayers-2 {
+		t.Fatalf("för många: %d AI", n)
+	}
+	// Utanför lobbyn gäller rösten inte.
+	g.ForceStart()
+	g.VoteAI(a, 0)
+	if g.aiVoteOf(a.player) != nil {
+		t.Error("rösten syns utanför lobbyn")
+	}
+}

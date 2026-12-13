@@ -27,7 +27,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 
 - **spelledaren** och **värdsidan** togs bort 2026-12-13
   (docs/utan-spelledare.md): ingen leder tornet, alla torn har samma
-  inställningar (Normal, AI-spelare upp till fyra vandrare, `klivin.go`),
+  inställningar (Normal, AI-spelare upp till fyra vandrare eller så många
+  som människorna i lobbyn röstar på, `klivin.go`),
   den som startar ett torn går in i det och spelar, och salen är den enda
   vyn. Spelarna ser inte ordet spelledare.
 - **länken**: adressen med kod och nyckel

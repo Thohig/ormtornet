@@ -2046,9 +2046,18 @@ function renderLobby() {
     d.style.color = MapView.PLAYER_COLORS[p.slot];
     d.textContent = p.bot ? t("vandrare_namn_dator", { namn: p.name }) : p.name;
     d.setAttribute("aria-label", p.ready ? d.textContent + ", " + t("vandrare_redo") : d.textContent);
+    if (p.aiRost != null) {
+      // Rösten om AI-vandrarna står vid namnet, som lyktan visar Redo.
+      const r = document.createElement("small");
+      r.className = "airost";
+      r.textContent = t("lobby_ai_rost", { antal: p.aiRost });
+      d.appendChild(r);
+      d.setAttribute("aria-label", d.getAttribute("aria-label") + ", " + t("lobby_ai") + " " + p.aiRost);
+    }
     list.appendChild(d);
   });
   const me = myPlayer();
+  renderLobbyAI(om, me);
   const b = $("lobbyRedo");
   const done = !!(me && me.ready);
   b.textContent = done ? t("knapp_redo_klar") : t("knapp_redo");
@@ -2061,6 +2070,48 @@ function renderLobby() {
     b.appendChild(k);
   }
 }
+// renderLobbyAI visar rösten om AI-vandrarna (klivin.go): tornets antal
+// mellan − och +, som ändrar ens egen röst ett steg. Tornet tar mitten av
+// rösterna, och en människa som kommer in tar en AI-vandrares plats.
+function renderLobbyAI(om, me) {
+  const box = $("lobbyAI");
+  box.hidden = !om.aiRost || !me;
+  $("lobbyAIText").hidden = box.hidden;
+  if (box.hidden) return;
+  $("lobbyAIAntal").textContent = om.ai;
+  if (aiSent != null && me.aiRost === aiSent) aiSent = null;
+  const mine = myAIVote(om, me);
+  $("lobbyAIFarre").disabled = mine <= 0;
+  $("lobbyAIFler").disabled = mine >= om.aiMax;
+  const roster = state.players.filter((p) => p.aiRost != null && p.online).length;
+  $("lobbyAIText").textContent = t(roster > 1 ? "lobby_ai_mitten" : "lobby_ai_text");
+}
+// aiSent är rösten som är skickad men inte har kommit tillbaka från tornet,
+// så att flera snabba klick räknas vart och ett.
+let aiSent = null;
+let aiSentTimer = 0;
+function myAIVote(om, me) {
+  if (aiSent != null) return aiSent;
+  return me.aiRost != null ? me.aiRost : om.ai;
+}
+function voteAI(step) {
+  const om = (state && state.lobby) || {};
+  const me = myPlayer();
+  if (!me || !om.aiRost) return;
+  const mine = myAIVote(om, me);
+  const n = Math.max(0, Math.min(om.aiMax, mine + step));
+  if (n === mine && me.aiRost != null) return;
+  aiSent = n;
+  send({ t: "ai", m: n });
+  // Tornet kan ha räknat om rösten (fler kom in); då gäller dess svar.
+  clearTimeout(aiSentTimer);
+  aiSentTimer = setTimeout(() => {
+    aiSent = null;
+    renderLobby();
+  }, 1500);
+}
+$("lobbyAIFarre").addEventListener("click", () => voteAI(-1));
+$("lobbyAIFler").addEventListener("click", () => voteAI(1));
 // lobbyScene ritar tornet i skymningen med en lykta för varje vandrare vid
 // dess fot, i vandrarens färg (docs/lobbyn.md). Lyktan är svag tills
 // vandraren är redo och tänds då; en AI-spelare har en mindre lykta. Tomma

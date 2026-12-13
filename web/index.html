@@ -105,6 +105,14 @@
       <h1 id="lobbyNamn"></h1>
       <p id="lobbyOm"></p>
       <div id="lobbyVandrare" role="list"></div>
+      <!-- Rösten om AI-vandrarna (klivin.go): − och + ändrar ens röst. -->
+      <div id="lobbyAI" hidden>
+        <span class="mlabel" data-t="lobby_ai"></span>
+        <button id="lobbyAIFarre" type="button" data-t-aria="lobby_ai_farre">−</button>
+        <span id="lobbyAIAntal"></span>
+        <button id="lobbyAIFler" type="button" data-t-aria="lobby_ai_fler">+</button>
+      </div>
+      <p id="lobbyAIText" hidden></p>
       <p id="lobbyLage" aria-live="polite"></p>
       <button id="lobbyRedo" class="main" type="button"></button>
       <p id="lobbyForra" hidden></p>

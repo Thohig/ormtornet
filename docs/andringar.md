@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-13
 
+### Rösten om AI-vandrarna i lobbyn
+
+- Lobbyn har − och + för AI-vandrarna. Människorna röstar, som de röstar
+  Redo, och rösten står vid namnet. Tornet tar mitten av rösterna och
+  blir större eller mindre efter vandrarna.
+- En människa som kommer in tar alltid en AI-vandrares plats, och den som
+  går tar sin röst med sig. Utan röster fyller tornet upp till fyra som
+  förut.
+
 ### Skårorna på solmätaren
 
 - Solmätaren har tre skåror, där tornet förändras. En skåra tänds när

@@ -340,6 +340,7 @@ type Player struct {
 	X, Y         int
 	client       *Client
 	Ready        bool
+	aiVote       int // vandrare i allt, med AI-spelarna, som människan röstade på; 0 är ingen röst (klivin.go)
 	Action       string
 	Treasure     int
 	Status       string
@@ -802,6 +803,7 @@ type playerView struct {
 	Online     bool       `json:"online"`
 	Status     string     `json:"status"`
 	Ready      bool       `json:"ready"`
+	AIRost     *int       `json:"aiRost,omitempty"` // hur många AI-spelare människan röstar på i lobbyn (klivin.go)
 	Chosen     bool       `json:"chosen"`
 	Treasure   int        `json:"treasure"` // -1 om spelaren inte får veta
 	Bot        bool       `json:"bot"`
@@ -1043,6 +1045,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		pv := playerView{
 			ID: p.ID, Name: p.Name, Slot: p.Slot, X: p.X, Y: p.Y,
 			Online: p.present(), Bot: p.bot != nil, Status: p.Status, Ready: p.Ready,
+			AIRost: g.aiVoteOf(p),
 			Chosen: p.Action != "", Treasure: -1, AI: p.takenOver, Class: g.classLabel(p), ClassID: g.classID(p), ClassModel: g.classModel(p),
 			Did: p.did, Hit: p.hit,
 		}
@@ -2194,7 +2197,7 @@ func (g *Game) serve(conn msgConn) {
 		g.mu.Lock()
 		g.seen() // en spelare gör något, eller säger att sidan syns (puls)
 		switch m.T {
-		case "act", "ready", "klass":
+		case "act", "ready", "klass", "ai":
 			// En puls eller en ny förbindelse räknas inte (activity.go,
 			// rosterna.go).
 			g.lastDone = time.Now()
@@ -2218,6 +2221,8 @@ func (g *Game) serve(conn msgConn) {
 			g.Act(c, m.A, m.M)
 		case "ready":
 			g.Ready(c)
+		case "ai":
+			g.VoteAI(c, m.M)
 		case "klass":
 			g.ChooseClass(c, m.Name)
 		}

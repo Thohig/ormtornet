@@ -95,7 +95,7 @@ func (g *Game) syncBots(announce bool) {
 	}
 	want := min(g.cfg.AI, maxPlayers-g.humansPresent())
 	if g.cfg.Walkin {
-		want = max(0, walkinCrowd-g.humansPresent()) // klivin.go
+		want = g.aiWanted() // rösterna i klivin.go
 	}
 	for g.botCount() > want {
 		if g.removeBot() < 0 {

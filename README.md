@@ -44,7 +44,10 @@ till introt, som säger att sådana torn inte finns längre.
 ### Tornen
 
 Alla torn är likadana: svårigheten Normal, och AI-spelare som fyller upp
-till fyra vandrare. När en människa kommer in i lobbyn kliver en
+till fyra vandrare. Människorna i lobbyn kan rösta om hur många
+AI-vandrare som ska vara med, med − och + under lyktorna, som de röstar
+Redo; tornet tar mitten av rösterna och växer och krymper efter
+vandrarna (`klivin.go`). När en människa kommer in i lobbyn kliver en
 AI-spelare åt sidan. Fler än fyra människor kan vandra tillsammans, upp
 till åtta.
 
