@@ -336,10 +336,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 
 	// I kammaren: ta skatt så länge ormen sover tillräckligt djupt.
 	if known && room.K == "kammare" {
-		chance := 0.0
-		if st.Sleep >= 0 && len(pers.TaVidSomn) > 0 {
-			chance = pers.TaVidSomn[min(st.Sleep, len(pers.TaVidSomn)-1)]
-		}
+		chance := g.botTakeChance(p, &st)
 		// Ormtjusaren ser vakna-korten: utan något kvar i leken kan ormen
 		// inte vakna av nästa näve.
 		if st.WakeCards != nil && *st.WakeCards == 0 {
@@ -407,6 +404,28 @@ func (g *Game) botDecide(p *Player) (string, int) {
 		}
 	}
 	return actWait, 0
+}
+
+// botTakeChance är chansen att datorspelaren tar en näve i kammaren, efter
+// hur djupt ormen sover (ta_vid_somn). Den som bär lite chansar som om ormen
+// sov ett steg djupare, och den som bär ormens blick som om den sov ett
+// steg lättare (docs/modigare-ai.md, steg 2).
+func (g *Game) botTakeChance(p *Player, st *stateMsg) float64 {
+	pers := p.bot.pers
+	if st.Sleep < 0 || len(pers.TaVidSomn) == 0 {
+		return 0
+	}
+	level := st.Sleep
+	if p.Treasure < pers.SkattMal/3 {
+		level--
+	}
+	if st.Blick > 0 {
+		level++
+	}
+	if level >= len(pers.TaVidSomn) {
+		return 0
+	}
+	return pers.TaVidSomn[max(level, 0)]
 }
 
 // botHurt säger om datorspelaren är så skadad att den bör gå hem. Den som

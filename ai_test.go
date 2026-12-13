@@ -131,3 +131,32 @@ func TestBotHurtWithEmptyHands(t *testing.T) {
 		t.Fatal("med guld i väskan går den inte hem vid gränsen")
 	}
 }
+
+// Den som bär lite chansar som om ormen sov djupare, och den som bär ormens
+// blick som om den sov lättare (docs/modigare-ai.md, steg 2).
+func TestBotTakeChance(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	p.bot = &botBrain{pers: &Personality{SkattMal: 90, TaVidSomn: []float64{1, 0.3, 0}}}
+	st := stateMsg{Sleep: 1}
+	p.Treasure = 60
+	if c := g.botTakeChance(p, &st); c != 0.3 {
+		t.Fatalf("med 60 guld: %v", c)
+	}
+	p.Treasure = 10
+	if c := g.botTakeChance(p, &st); c != 1 {
+		t.Fatalf("med 10 guld: %v", c)
+	}
+	st.Blick = 3
+	if c := g.botTakeChance(p, &st); c != 0.3 {
+		t.Fatalf("med 10 guld och blicken: %v", c)
+	}
+	p.Treasure = 60
+	if c := g.botTakeChance(p, &st); c != 0 {
+		t.Fatalf("med 60 guld och blicken: %v", c)
+	}
+	st.Sleep = -1
+	if c := g.botTakeChance(p, &st); c != 0 {
+		t.Fatalf("utanför kammaren: %v", c)
+	}
+}

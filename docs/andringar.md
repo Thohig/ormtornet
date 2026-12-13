@@ -11,6 +11,8 @@ eller leder tornet.
 - Simuleringen visar hur många som nådde kammaren (tog minst en näve).
 - AI-spelare som inte har tagit någon näve än vänder hem ett liv senare,
   och fortsätter om de har hört ormen nära (docs/modigare-ai.md).
+- I kammaren tar plundraren en näve när ormen sover djupt, den som bär
+  lite chansar mer, och den som bär ormens blick mindre.
 
 ### Sex klasser
 

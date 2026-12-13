@@ -157,3 +157,11 @@ och byggdes inte.
    fortsätter den om kammaren eller ormens andetag är högst tre rum bort
    (`botHurt` i `ai.go`). Måttet Nådde kammaren i simuleringen.
    *Byggt 2026-12-13.*
+2. Kammaren: plundraren tar när ormen sover djupt (`ta_vid_somn`
+   [1.0, 0.3, 0.0]), den som bär mindre än en tredjedel av `skatt_mal`
+   chansar som om ormen sov ett steg djupare, och den som bär ormens blick
+   som om den sov ett steg lättare (`botTakeChance`). Nådde kammaren
+   26 % (plundraren 24 % i stället för 16 %), ormen vaknade 0,7 gånger
+   per vandring i stället för 0,5. Att söka upp någon för att bli av med
+   blicken byggdes inte: AI:n ser de andra bara i samma rum.
+   *Byggt 2026-12-13.*

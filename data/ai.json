@@ -35,7 +35,7 @@
         "namn": "plundrare",
         "marginal": 3,
         "skatt_mal": 90,
-        "ta_vid_somn": [0.3, 0.0, 0.0],
+        "ta_vid_somn": [1.0, 0.3, 0.0],
         "sok_chans": 0.7,
         "fly_marginal": 1,
         "ga_hem_vid_liv": 3,
