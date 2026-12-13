@@ -1211,13 +1211,17 @@ function renderHud(me) {
     const tryck = pressWord("knapp_drick", "D");
     icon("⚱", String(state.potions), state.potions === 1 ? t("tecken_dryck_en", { tryck }) : t("tecken_dryck_flera", { n: state.potions, tryck }), "");
   }
+  // Tillstånden är små mörka kort först i väskans rad, så länge de varar,
+  // med rundorna kvar i hörnet (docs/nya-kortsorter.md). Ett klick visar
+  // kortet stort med förklaringen.
+  const conds = [];
   if (me.status === "inne") {
-    if (state.cellar > 0) icon("▼", "", t("tecken_kallare"), "warn");
-    if (state.stuck > 0) icon("⛓", String(state.stuck), t(state.stuck === 1 ? "tecken_fast_en" : "tecken_fast_flera", { n: state.stuck }), "warn");
-    if (state.poison > 0) icon("☠", "", t("tecken_gift"), "warn");
-    if (state.dark > 0) icon("◐", "", t("tecken_morker"), "warn");
-    if (state.blick > 0) icon("⊙", String(state.blick), t("tecken_blick", { n: state.blick }), "warn");
-    if (state.skottpeng > 0) icon("¤", String(state.skottpeng), t("tecken_skottpeng", { n: state.skottpeng }), "warn");
+    if (state.cellar > 0) conds.push({ id: "kallare", bild: "kallare", text: t("tecken_kallare") });
+    if (state.stuck > 0) conds.push({ id: "fast", bild: "fallgaller", n: state.stuck, text: t(state.stuck === 1 ? "tecken_fast_en" : "tecken_fast_flera", { n: state.stuck }) });
+    if (state.poison > 0) conds.push({ id: "gift", bild: "dimma", text: t("tecken_gift") });
+    if (state.dark > 0) conds.push({ id: "morker", bild: "morker", text: t("tecken_morker") });
+    if (state.blick > 0) conds.push({ id: "blick", bild: "blick", n: state.blick, text: t("tecken_blick", { n: state.blick }) });
+    if (state.skottpeng > 0) conds.push({ id: "skottpeng", bild: "skottpeng", n: state.skottpeng, text: t("tecken_skottpeng", { n: state.skottpeng }) });
   }
   if (state.kompass) icon("✧", "", state.kompass, "");
   if (state.pendel) icon("♁", "", state.pendel, "");
@@ -1227,6 +1231,26 @@ function renderHud(me) {
   // Väskan: en plats för varje föremål man kan bära, med föremålets tecken
   // och namn. Under vandringen står de tomma platserna som en prick, så att
   // man ser hur mycket det finns plats för. Ett nytt föremål lyser en stund.
+  for (const c of conds) {
+    const b = document.createElement("span");
+    b.dataset.slot = "t" + c.id;
+    b.className = "hudicon item kort mork tillstand";
+    const card = { bild: c.bild, rubrik: t("tillstand_" + c.id), text: c.text, mork: true };
+    if (c.n) card.hornet = String(c.n);
+    const mini = Kort.mini(card.bild, { rubrik: card.rubrik, text: card.text });
+    mini.dataset.kort = JSON.stringify(card);
+    mini.removeAttribute("title");
+    mini.setAttribute("aria-label", card.rubrik + ". " + c.text);
+    b.appendChild(mini);
+    if (c.n) {
+      const h = document.createElement("span");
+      h.className = "hornet";
+      h.textContent = String(c.n);
+      b.appendChild(h);
+    }
+    b.dataset.tip = c.text;
+    bag.appendChild(b);
+  }
   const items = state.foremal || [];
   const walking = state.phase === "spel" && me.status === "inne";
   const slots = walking ? Math.max(items.length, state.maxForemal || 3) : items.length;

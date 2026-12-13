@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-13
 
+### Nya kortsorter, steg 3: tillståndskorten
+
+- Källarvalven, att sitta fast, gift, mörker, ormens blick och det
+  klingande guldet är små mörka kort först i väskans rad i stället för
+  tecken, med rundorna kvar i hörnet. Ett klick visar kortet stort med
+  förklaringen (`tillstand_*` i `data/spelarsidan.json`). Liv, skatt,
+  Kraft, Försvar och drycker står kvar som tecken.
+
 ### Nya kortsorter, steg 2: motståndarkortet
 
 - Den man slåss mot står som ett kort ovanför vandringspanelen: den
