@@ -471,6 +471,7 @@ function handle(msg) {
       renderTop();
       renderOverlay();
       renderChoose();
+      renderLobby();
       lobbyHint();
       firstHelp();
       checkRoundCard();
@@ -713,7 +714,7 @@ function showPhase() {
   if (chron && chron !== chronWas) chronMap = false; // en ny anledning att visa krönikan
   chronWas = chron;
   renderChron();
-  const want = state.phase === "klassval" ? "classscreen" : chron && !chronMap ? "chronscreen" : "game";
+  const want = state.phase === "lobby" ? "lobbyscreen" : state.phase === "klassval" ? "classscreen" : chron && !chronMap ? "chronscreen" : "game";
   if ($(want).classList.contains("active")) return;
   show(want);
   if (want === "game") MapView.resize();
@@ -2006,6 +2007,53 @@ function seenOnce(key) {
   return false;
 }
 
+// lobbyLage är läget i lobbyn: hur många som är redo och när vandringen
+// börjar, med samma ord som i översta raden.
+function lobbyLage(left) {
+  const n = state.players.filter((p) => p.online).length;
+  const humans = state.players.filter((p) => p.online && !p.bot);
+  const ready = humans.filter((p) => p.ready).length;
+  let lage = left > 0 ? t("topp_borjar_om", { sek: left }) : t(n < state.minPlayers ? "topp_vantar_vandrare" : "topp_vantar_redo");
+  if (humans.length > 1 && ready > 0) lage = t("topp_redo", { redo: ready, av: humans.length }) + " · " + lage;
+  return lage;
+}
+
+// Lobbyn vid tornets fot (docs/lobbyn.md): en egen skärm med vandrarna som
+// väntar, läget och Redo. Kartan, tecknen och loggen hör till vandringen
+// och visas först när den börjar.
+function renderLobby() {
+  if (!state || state.phase !== "lobby") return;
+  $("lobbyNamn").textContent = t("lobby_rubrik");
+  $("lobbyOm").textContent = t("lobby_om", { storlek: state.size });
+  const list = $("lobbyVandrare");
+  list.innerHTML = "";
+  state.players.filter((p) => p.online || p.id === state.you).forEach((p) => {
+    const d = document.createElement("div");
+    d.className = "lobbyVandrare" + (p.ready ? " redo" : "") + (p.bot ? " dator" : "") + (p.id === state.you ? " jag" : "");
+    d.setAttribute("role", "listitem");
+    d.style.color = MapView.PLAYER_COLORS[p.slot];
+    d.textContent = p.bot ? t("vandrare_namn_dator", { namn: p.name }) : p.name;
+    d.setAttribute("aria-label", p.ready ? d.textContent + ", " + t("vandrare_redo") : d.textContent);
+    list.appendChild(d);
+  });
+  const me = myPlayer();
+  const b = $("lobbyRedo");
+  const done = !!(me && me.ready);
+  b.textContent = done ? t("knapp_redo_klar") : t("knapp_redo");
+  b.disabled = done || !me;
+  b.classList.toggle("done", done);
+  if (!done) {
+    const k = document.createElement("span");
+    k.className = "key";
+    k.textContent = "Enter";
+    b.appendChild(k);
+  }
+}
+$("lobbyRedo").addEventListener("click", () => send({ t: "ready" }));
+$("lobbyBok").addEventListener("click", () => Bok.open());
+$("lobbySprak").addEventListener("click", switchLanguage);
+$("lobbySalen").addEventListener("click", toHall);
+
 // toHall lämnar tornet och går till salen, förbi introts storm. Den som
 // går räknas inte längre i rösten om en vandring till.
 function toHall() {
@@ -2064,12 +2112,9 @@ function updateTimer() {
   const left = (state.phase === "lobby" || state.phase === "slut") && state.deadlineMs > 0
     ? Math.ceil(Math.max(0, state.deadlineMs - (performance.now() - state.receivedAt)) / 1000) : 0;
   if (state.phase === "lobby") {
-    const n = state.players.filter((p) => p.online).length;
-    const humans = state.players.filter((p) => p.online && !p.bot);
-    const ready = humans.filter((p) => p.ready).length;
-    let lage = left > 0 ? t("topp_borjar_om", { sek: left }) : t(n < state.minPlayers ? "topp_vantar_vandrare" : "topp_vantar_redo");
-    if (humans.length > 1 && ready > 0) lage = t("topp_redo", { redo: ready, av: humans.length }) + " · " + lage;
+    const lage = lobbyLage(left);
     el.textContent = t("topp_lobby", { lage, storlek: state.size });
+    if ($("lobbyLage")) $("lobbyLage").textContent = lage;
     el.classList.remove("urgent");
     return;
   }

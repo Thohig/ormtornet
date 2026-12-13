@@ -1,6 +1,6 @@
 # Lobbyn vid tornets fot
 
-Förslag 2026-12-13. Inget är byggt.
+Förslag 2026-12-13, byggt samma dag; se Stegen som byggdes sist.
 
 ## I dag
 
@@ -91,3 +91,12 @@ Varje steg får en commit, och README (Vad en spelare ser), CLAUDE.md
 | Visa AI-spelarna i lobbyn? | Ja, med en mindre lykta och (dator) |
 | Raden om förra vandringen i En vandring till? | Ja, en rad |
 | Ska man kunna läsa om klasserna i lobbyn? | Nej, de vänds upp i klassvalet, och boken finns |
+
+## Stegen som byggdes
+
+1. **Vyn.** `lobbyscreen` i `web/index.html` och `renderLobby` i
+   `web/app.js`, med namnen i sina färger (svaga tills de är redo), läget
+   (`lobbyLage`, samma ord som i översta raden), Redo och knapparna.
+   Texterna `lobby_*` i `data/spelarsidan.json` på båda språken.
+   Webbläsarprovet trycker på telefonen på den nya Redo.
+

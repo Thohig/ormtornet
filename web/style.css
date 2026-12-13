@@ -2003,3 +2003,51 @@ body:not(.touch) #spelkort { width: 165px; }
   #bokSida .bok-lek:has(.bok-kort) { grid-template-columns: 1fr 1fr; gap: 10px; }
   #bokSida .ok-bild { width: 80px; height: 70px; }
 }
+
+/* Lobbyn vid tornets fot (docs/lobbyn.md, renderLobby i app.js): som
+   salen, en kolumn i mitten, med vandrarna, läget och Redo. */
+#lobbyscreen { align-items: flex-start; justify-content: center; overflow-y: auto; }
+#lobbyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(36em, 100% - 32px);
+  margin: 6vh auto 40px;
+  text-align: center;
+}
+#lobbyBild:empty { display: none; }
+#lobbyNamn { margin: 0; color: var(--hi); font-weight: normal; letter-spacing: 0.3em; }
+#lobbyOm, #lobbyLage, #lobbyForra { margin: 0; font-size: 13px; line-height: 1.5; }
+#lobbyOm, #lobbyForra { opacity: 0.75; }
+#lobbyForra[hidden] { display: none; }
+#lobbyVandrare { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+.lobbyVandrare { font-size: 14px; opacity: 0.55; }
+.lobbyVandrare.redo { opacity: 1; }
+.lobbyVandrare.jag { text-decoration: underline; text-underline-offset: 4px; }
+#lobbyRedo {
+  background: none;
+  border: 1px solid var(--fg);
+  color: var(--hi);
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0.15em;
+  padding: 10px 34px;
+  cursor: pointer;
+}
+#lobbyRedo .key { margin-left: 10px; font-size: 11px; opacity: 0.6; }
+#lobbyRedo:hover:not(:disabled), #lobbyRedo:focus-visible { border-color: var(--hi); outline: none; }
+#lobbyRedo:disabled { opacity: 0.6; cursor: default; }
+#lobbyRader { display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; max-width: 34em; }
+#lobbyRader:empty { display: none; }
+.lobbyKnappar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.lobbyKnappar button {
+  background: none;
+  border: 1px solid var(--dim);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.lobbyKnappar button:hover, .lobbyKnappar button:focus-visible { color: var(--hi); border-color: var(--hi); outline: none; }

@@ -95,6 +95,27 @@
     </div>
   </section>
 
+  <!-- Lobbyn vid tornets fot (docs/lobbyn.md, renderLobby i web/app.js):
+       vandrarna som väntar, läget och Redo. Kartan visas först när
+       vandringen börjar. -->
+  <section id="lobbyscreen" class="screen">
+    <div id="lobbyBox">
+      <div id="lobbyBild" aria-hidden="true"></div>
+      <h1 id="lobbyNamn"></h1>
+      <p id="lobbyOm"></p>
+      <div id="lobbyVandrare" role="list"></div>
+      <p id="lobbyLage" aria-live="polite"></p>
+      <button id="lobbyRedo" class="main" type="button"></button>
+      <p id="lobbyForra" hidden></p>
+      <div id="lobbyRader" aria-live="polite"></div>
+      <div class="lobbyKnappar">
+        <button id="lobbyBok" type="button" data-t="lobby_bok"></button>
+        <button id="lobbySprak" type="button" data-t="sprak_byt"></button>
+        <button id="lobbySalen" type="button" data-t="lobby_salen"></button>
+      </div>
+    </div>
+  </section>
+
   <!-- Om tornet inte släpper in en, som när det är fullt: felet och en
        knapp tillbaka. Namnet ger tornet (names.go). -->
   <section id="namescreen" class="screen">

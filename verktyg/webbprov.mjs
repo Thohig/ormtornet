@@ -358,7 +358,7 @@ try {
         await bild(s, "2-lobbyn");
         if (!s.redo) {
           s.redo = true;
-          if (s.mobil) { if (!(await tryck(s, s.page.locator("#padEnter"), "Redo"))) await tangent(s, "Enter"); }
+          if (s.mobil) { if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo"))) await tangent(s, "Enter"); }
           else await s.page.keyboard.press("Enter");
         }
       } else if (l.phase === "klassval") {

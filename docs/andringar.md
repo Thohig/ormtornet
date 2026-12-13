@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-13
 
+### Lobbyn vid tornets fot
+
+- Lobbyn är en egen skärm och inte längre ett rum i tornet: vandrarna som
+  väntar, läget och en stor Redo, med Vandrarens bok, språkvalet och Till
+  salen under (docs/lobbyn.md). Kartan, tecknen och loggen visas först när
+  vandringen börjar.
+
 ### En dryck till och småsakerna
 
 - Alla börjar med en dryck, och Örtkvinnan med två (docs/smasakerna.md).
