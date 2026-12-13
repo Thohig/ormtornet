@@ -45,3 +45,67 @@ ormens namn.
 - Är 0,65 sekund per runda lagom i en lång vandring med 40 rundor?
 - Syns vägarna tydligt med åtta vandrare, och går det att följa en?
 - Fungerar den på telefonen, där lagret är smalt?
+
+## Förslag: kammaren som flyttar (2026-12-13)
+
+*Inte byggt. Ett förslag efter reprisen `nugd7s8sdzra` (Torn 1,
+2026-12-13, frö 665566305).*
+
+### Problemet
+
+Reprisen ritar kammaren där den låg när vandringen tog slut (`K: r.Kind`
+i `replayEnd`). När ormen vaknar flyttar kammaren (`moveChamber` i
+`serpent.go`), och den gamla blir ett vanligt rum med löst guld. I
+reprisen ser det då ut som om ingen var i kammaren förrän den nya
+hittades. I `nugd7s8sdzra` tog Runa fem nävar i (5,6) och bar 163 guld,
+men (5,6) är grått och det ljusa rummet är (6,3), där Sigge tog sina 96
+guld efter uppvaknandet. Reprisen säger alltså fel om vandringens största
+stund.
+
+### Förslaget
+
+1. **Kammaren runda för runda.** Tornet skriver ner varje gång kammaren
+   flyttar: rundan, den gamla platsen och den nya (`replayChamber` i
+   `moveChamber`). Reprisen får en lista `kammare` med platserna och
+   rundan de gäller från, till exempel
+   `[{"x":5,"y":6,"fran":0},{"x":6,"y":3,"fran":17}]`. Ett rum som ingen
+   hade sett när kammaren låg där kommer inte med, som i dag.
+2. **Det ljusa rummet följer reglaget.** Kammaren är ljus där den låg i
+   den runda som visas. Före uppvaknandet är (5,6) ljust, efter det (6,3).
+3. **Den gamla kammaren.** Ett rum där kammaren har legat får en svag
+   gulaktig kant efter flytten, så att man ser att det var där den låg.
+   Rummet blir inte ljust igen.
+4. **Uppvaknandet syns.** Den runda ormen vaknar blinkar den gamla
+   kammaren till, och rundan står som "Runda 17 · ormen vaknar" till
+   höger. Rummen ritas som förut; inget nytt lager.
+5. **Guldet i vägarna.** Inget nytt: guldet under kartan visar redan
+   hur mycket var och en bar.
+
+Inget av detta säger något om ormens namn eller att tornet är ormen;
+reprisen visas bara i slutet, efter avslöjandet. Kortet Ormen vaknar
+finns redan i spelet.
+
+### Vad som ändras
+
+- `replay.go`: `replayView` får `Chambers []replayChamber
+  json:"kammare"`, med platsen och rundan. `replayStart` skriver ner
+  kammaren som den är, och `moveChamber` lägger till den nya.
+- `web/repris.js`: `draw()` väljer kammaren efter `at`, ritar de gamla
+  med en egen klass (`rp-gammal`) och skriver "ormen vaknar" i rundan.
+  `web/repris-sida.js` och `repris.html` får samma sak, eftersom de
+  använder samma ritning.
+- `web/style.css`: `rp-gammal` och blinket, avstängt med
+  `prefers-reduced-motion`.
+- Texterna `repris_vaknar` på båda språken.
+- Repriser som redan är sparade har ingen lista `kammare`. Då ritas
+  kammaren som i dag, från `k`.
+- Tester: en vandring där ormen vaknar ger två platser i rätt runda.
+- Prov: reprisen `nugd7s8sdzra` kan inte ritas om (den saknar listan),
+  så jag provar med `-fro 665566305` på datorn, eller med en vandring
+  där ormen tvingas vakna, och tittar på reprisen i webbläsaren.
+
+### Att bestämma
+
+- Ska den gamla kammaren ha en kant efter flytten, eller bara bli grå
+  som i dag? Jag föreslår en svag kant.
+- Ska uppvaknandet stå i rundan ("ormen vaknar")? Jag föreslår ja.
