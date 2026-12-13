@@ -25,6 +25,8 @@ type botBrain struct {
 	blocked map[pos]int
 	// omens är varslen AI:n har fått: falla, varelse eller tomt per rum.
 	omens map[pos]string
+	// seen är var AI:n senast såg de andra vandrarna (ai_blick.go).
+	seen map[int]botSeen
 }
 
 // heardSerpent: datorspelaren har hört ormen i rummet (x, y).
@@ -344,6 +346,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	bm.dropBlocked(p.bot.blocked, g.round)
 	room, known := bm.rooms[here]
 	exitDir, exitDist := bm.toExit(here)
+	g.botNoteOthers(p, &st)
 
 	// Strid: slå tillbaka, eller fly om nästa slag kan döda.
 	if foe, ok := bm.monsters[here]; ok {
@@ -395,6 +398,15 @@ func (g *Game) botDecide(p *Player) (string, int) {
 		}
 	}
 	hurt := g.botHurt(p, &st, bm)
+	// Ormens blick och priset på någon (ai_blick.go).
+	if !mustLeave && !hurt {
+		if d, ok := g.botShedGaze(p, bm); ok {
+			return dirLetter[d], 0
+		}
+		if a, m, ok := g.botHunt(p, bm); ok {
+			return a, m
+		}
+	}
 	// Ägget kläcks efter några rundor: gå ut med det innan dess.
 	if left := g.eggRoundsLeft(p); left >= 0 && exitDist >= 0 && left <= exitDist+1 {
 		mustLeave = true

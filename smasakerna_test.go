@@ -102,3 +102,44 @@ func TestPulledAndDiedShowsSafeGold(t *testing.T) {
 		t.Fatalf("guldboken: %s", story)
 	}
 }
+
+// boldBot gör p till en AI-spelare med en stridslysten personlighet.
+func boldBot(t *testing.T, g *Game, p *Player) {
+	t.Helper()
+	for i := range g.data.AI.Personligheter {
+		if pe := &g.data.AI.Personligheter[i]; pe.Stridslust >= botBold {
+			p.bot = &botBrain{pers: pe}
+			return
+		}
+	}
+	t.Fatal("ingen stridslysten personlighet")
+}
+
+// En AI-spelare med ormens blick går mot den hon senast såg, och den
+// stridslystna jagar och anfaller den som har ett pris på sig.
+func TestBotShedsGazeAndHunts(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	x, y, _ := eastRoom(g, pa, "")
+	pa.known[y][x+1] = true
+	putInRoom(g, pb, 0, 0)
+	boldBot(t, g, pa)
+	pa.HP, pa.Treasure = g.maxHP(pa), 0
+	g.sun = g.sunMax
+	pa.bot.seen = map[int]botSeen{pb.ID: {x + 1, y, g.round}}
+	g.giveGaze(pa, 4)
+	if a, _ := g.botDecide(pa); a != "E" {
+		t.Fatalf("med blicken: %s", a)
+	}
+	g.gazeOn, g.gazeRounds = 0, 0
+	g.bountyOn, g.bountyRounds = pb.ID, 4
+	if a, _ := g.botDecide(pa); a != "E" {
+		t.Fatalf("mot priset: %s", a)
+	}
+	g.cfg.PvP = pvpOn
+	putInRoom(g, pb, x, y)
+	putInRoom(g, pa, x, y)
+	if a, m := g.botDecide(pa); g.rooms[y][x].Kind == "rum" && (a != actAttack || m != -pb.ID) {
+		t.Fatalf("anföll inte den med priset: %s %d", a, m)
+	}
+}

@@ -24,6 +24,9 @@ eller leder tornet.
 - Den som drogs tillbaka in och dog står i placeringen som "drogs in och
   dog, 30 guld säkert ute", och guldboken slutar med det säkra guldet och
   platsen.
+- AI-spelarna med ormens blick söker upp den vandrare de senast såg för
+  att bli av med den, och de stridslystna jagar och anfaller den som har
+  ett pris på sig.
 
 ### Provspelare som spelar mer som människor
 

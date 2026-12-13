@@ -184,4 +184,10 @@ webbläsarprovet körs efter stegen 3, 4 och 7.
    `slut_sakert_dod` och `slut_sakert_kvar` på slutskärmen, och
    `gb_sakert_ute` med platsen i guldboken. Testet heter
    `TestPulledAndDiedShowsSafeGold`.
+6. **AI:n och blicken:** `ai_blick.go` med `botShedGaze` och `botHunt`,
+   och testet `TestBotShedsGazeAndHunts`. I 3000 vandringar med fyra
+   AI-spelare gick AI:n mot någon för att bli av med blicken 105 gånger.
+   Den jagade den med ett pris 43 gånger, och 19 av dem blev anfall.
+   Siffrorna i stort är desamma som efter steg 1, eftersom händelserna är
+   ovanliga.
 

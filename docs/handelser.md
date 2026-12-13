@@ -124,9 +124,11 @@ Kartritaren har därför ingen egen dryck längre, och Ormtjusaren har Kraft
 ## Inte byggt
 
 - AI:n drar tillbaka den som gick ut ungefär sex gånger av tio när den
-  får välja, och bänder upp kistan när någon annan står i rummet, men den
-  går inte till kistan och söker inte upp någon för att bli av med
-  ormens blick eller jaga den med ett pris på sig.
+  får välja, och bänder upp kistan när någon annan står i rummet. Sedan
+  2026-12-13 söker den med ormens blick upp den vandrare den senast såg,
+  och den stridslystna jagar den som har ett pris på sig
+  (`ai_blick.go`, docs/smasakerna.md). Den vet bara var de andra är när
+  den har sett dem, och minns det i sex rundor.
 
 - AI-spelarna går efter den glömda packningen, guldet ur sprickan, kistan
   och klirret sedan 2026-12-13 (modigare-ai.md).
