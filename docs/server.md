@@ -18,6 +18,9 @@ missbruk i [missbruk.md](missbruk.md).
 Servern är samma Hetzner CX23 som kör reläet för Midsommarnattens tjuv och
 Killes bordstjänst, bakom samma Caddy och samma
 `<ip-med-bindestreck>.sslip.io`-namn ([gemensam-server.md](gemensam-server.md)).
+Grunden, med Caddy och alla spelens vägar, ägs sedan 2026-12-14 av serverns
+eget repo, `thohig-server-hetzner`. Ormtornet äger bara tjänsten,
+utläggningen, trafikvakten och koden.
 Upplägget följer Kille: en systemd-tjänst med minnesgräns, en egen väg i
 Caddy, utläggning från GitHub Actions över SSH med en låst nyckel som
 lägger tillbaka förra versionen om något går fel, serverns adress som
@@ -134,8 +137,9 @@ Siffrorna ändras efter mätningen i steg 6.
 
 ## Vägen i Caddy
 
-`deploy/ormtornet.caddy`, importerad i samma webbplatsblock som reläet och
-Kille, precis som `kille.caddy`:
+Vägen står i Caddyfile i serverrepot (`caddy/Caddyfile` i
+`thohig-server-hetzner`), i samma webbplatsblock som reläet och Kille.
+Ormtornet rör inte Caddy:
 
 ```
 handle /ormtornet* {
@@ -289,21 +293,20 @@ bygg -> tornvaktaren -> publicera
   aldrig i repot. Den syns ändå i sidans skript för den som letar.
 - **Kontroll utifrån:** jobbet hämtar `<ORMTORNET_MOLN>/halsa` med
   `Origin: https://thohig.github.io` och kontrollerar versionen.
-- **Ingen omladdning av Caddy** vid utläggningen. Det sker bara när
-  `installera.sh` körs.
+- **Ingen omladdning av Caddy** vid utläggningen eller installationen.
+  Caddy laddas bara om från serverrepot, när ingen spelar.
 
 ### Filerna i deploy/
 
 | Fil | Hamnar i | Gör |
 |---|---|---|
 | `ormtornet.service` | `/etc/systemd/system/` | Kör `/opt/ormtornet/aktuell/ormtornet -vaktare -addr 127.0.0.1:8790 -origins https://thohig.github.io` med `DynamicUser`, `StateDirectory=ormtornet`, `RuntimeDirectory=ormtornet` (700), `ExecReload=kill -HUP $MAINPID`, minnesgränserna ovan och samma skydd som Killes tjänst. Startar först när `aktuell` finns. |
-| `ormtornet.caddy` | `/etc/caddy/` | `handle /ormtornet*` till 127.0.0.1:8790. |
 | `ormtornet-deploy` | `/usr/local/bin/` | Det enda utläggningsnyckeln får köra. |
-| `installera.sh` | körs en gång | Som Killes: användaren, mapparna, sudo-regeln, tjänsten och import-raden i Caddyfile, med `caddy validate` och återställning. Laddar om Caddy först när ingen spelar på reläet. Går att köra igen. |
+| `installera.sh` | körs en gång | Som Killes: användaren, mapparna, sudo-regeln, tjänsten och trafikvakten. Rör inte Caddy, men säger till om Caddy inte skickar `/ormtornet` vidare. Går att köra igen. |
 
-En omladdning av Caddy bryter också Killes förbindelser en kort stund.
-Kille återansluter själv, men `installera.sh` bör vänta på både reläet och
-Killes `/kille/halsa` innan den laddar om.
+En omladdning av Caddy bryter förbindelserna i alla tre spelen. Den görs
+bara från serverrepot, med `caddy/installera.sh` där, som väntar tills
+reläet, Kille och tornväktaren (`"torn":0`) alla visar att ingen spelar.
 
 ### Första uppsättningen
 
@@ -320,8 +323,8 @@ och GitHub:
 4. Kör workflowen. Kontrollera `…/ormtornet/halsa` och att salen visar
    tornen.
 
-**Ta bort:** på servern `systemctl disable --now ormtornet` och
-import-raden ur Caddyfile. Utan servern finns inga torn att spela i, eftersom
+**Ta bort:** på servern `systemctl disable --now ormtornet`. Vägen i Caddy
+får stå kvar och svarar 502 utan tjänsten. Utan servern finns inga torn att spela i, eftersom
 tornen bara finns i molnet.
 
 ## Säkerhet

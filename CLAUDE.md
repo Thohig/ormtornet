@@ -292,8 +292,9 @@ Det här styr arbetet:
   `tornvaktaren` i `.github/workflows/sida.yml` lägger ut tornväktaren
   före sidan. Serverns adress står aldrig i repot, bara i hemligheterna
   på GitHub, och servern och hemligheterna ändras bara efter ägarens
-  klartecken. [docs/gemensam-server.md](docs/gemensam-server.md) är
-  likadan i spelets tre repon; ändra den bara tillsammans med de andra.
+  klartecken. Servern som tre spel delar beskrivs i serverns eget repo,
+  `thohig-server-hetzner` ([docs/gemensam-server.md](docs/gemensam-server.md)
+  hänvisar dit). Caddy och brandväggen ändras bara där, aldrig härifrån.
 - [docs/isometrisk.md](docs/isometrisk.md): kartan i TypeScript i
   `klient/`, byggd med Vite till `web/iso/iso.js`. Bygg om och checka in
   skriptet efter en ändring i `klient/src/`.
