@@ -379,7 +379,7 @@ function choose() {
 // tag tar emot ett meddelande från tornet.
 function tag(msg) {
   // Loggen togs bort 2026-12-13 (docs/utan-loggen.md): roboten skriver det
-  // den får på spelkorten, rumskortet, beskeden och svaren i panelen Nu.
+  // den får på spelkorten, rumskortet, beskeden och svaren på draget.
   const rad = (text, kontroll) => {
     if (!text) return;
     const fel = kontrollera(kontroll ?? text, sprak);

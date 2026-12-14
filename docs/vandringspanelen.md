@@ -1,6 +1,7 @@
 # Vandringspanelen
 
-Förslag 2026-12-13. Allt är byggt (2026-12-13).
+Förslag 2026-12-13. Allt är byggt (2026-12-13). Panelen ersattes av
+bordet 2026-12-14 (docs/panelen-som-kort.md).
 
 Användaren vill slå ihop Din vandring, rumskortet och panelen Nu till
 en del av spelskärmen.

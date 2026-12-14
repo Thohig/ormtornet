@@ -6,10 +6,30 @@ spelar.
 
 ## 2026-12-14
 
+### Bordet och vandrarkortet: panelen och tecknen som kort
+
+- Vandringspanelen är ett **bord** med kort som ligger kvar: draget (med
+  baksidan upp tills du väljer), rummet som ett textkort med sin korta
+  beskrivning som rubrik, motståndaren, de andra i rummet, kammaren med
+  sömnmätaren som prickar, kistan och Dra tillbaka, som är ett kort man
+  klickar på. Sist ligger **högen**, som breder ut tidigare rundor (L).
+  Ett klick på ett kort visar det stort.
+- På datorn står **handen** ovanför bordet: de drag du kan göra som små
+  kort.
+- Rundans kort **läggs på** kortet de ändrar (en fälla på rummet, ett slag
+  på motståndaren, ormkortet på kammaren), kort av samma slag **staplas**
+  med antalet i hörnet, och draget du gjorde ligger snett bredvid rundans
+  kort och i Din vandring.
+- Tecknen och väskan är **vandrarkortet**: klasskortet med ditt namn,
+  livet som prickar, guldet, Kraft, Försvar och dryckerna, med föremålen
+  instoppade under som remsor och tillstånden snett över. På telefonen är
+  det ett band i översta raden. Minikartan är som förut.
+- Docs: docs/panelen-som-kort.md (Så blev det, Att prova).
+
 ### Den som dör väntar på slutet
 
 - Den som dör får inte längre skärmen Din vandring. Hen stannar på kartan
-  och väntar på slutskärmen: Nu säger "Du är död och väntar på slutet", och
+  och väntar på slutskärmen: draget säger Död, och
   tidigare rundor (L) går inte att fälla ut (`wantsChron` och `toggleLog`
   i `web/app.js`). Din vandring står kvar i den egna boken i slutet.
 

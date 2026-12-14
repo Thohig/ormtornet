@@ -1,6 +1,7 @@
 # Panelen som kort
 
-Förslag 2026-12-14. Inget är byggt.
+Förslag 2026-12-14. Byggt 2026-12-14, utom D och kartkortet (se Så blev
+det sist).
 
 Skisserna står i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html),
 byggda med spelets egna kort och bilder. Öppna dem från repots rot med en
@@ -331,3 +332,45 @@ Alternativet ger tre sätt till, utöver A–E:
 Väljs alternativet kommer tre steg till efter steg 3: vandrarkortet i
 tecknens ställe, föremålen och tillstånden under och över det, och
 kartkortet i minikartans ställe. Skisserna gjordes 2026-12-14.
+
+## Så blev det
+
+Användaren bad om allt 2026-12-14, och om att minikartan skulle stå kvar
+som den är. Byggt i den här ordningen, en commit för varje:
+
+1. **Bordet** (`web/bordet.js`, `#bordet` i `web/index.html`): draget,
+   rumskortet, motståndaren, läget och högen som kort som ligger kvar, och
+   handen på datorn (E). Panelen, `#me`, `#lage` och `renderNow` i
+   `web/app.js` är borta. Rumskortet har rummets korta beskrivning som
+   rubrik (`kort` i `roomMsg`, `here.go`), och ett känt, tomt rum ligger
+   med baksidan upp. Ett kort vänds bara när det är nytt; ändras bara
+   texten byts den utan att kortet vänds.
+2. **Kombinationerna A, B och C**: rundans kort läggs på det kort på
+   bordet de ändrar (`layOn`), kort av samma slag i en runda staplas med
+   antalet i hörnet och en pil för varje håll (`stackCards`), och draget
+   man gjorde ligger snett bredvid rundans kort och först i rundan i Din
+   vandring (`parCard`, `drag` i `summaryMsg` och `journeyRound`).
+3. **Vandrarkortet** (`renderHud` i `web/bordet.js`) med remsorna (F) och
+   tillstånden (G). Tecknen och väskan är borta. På telefonen är kortet
+   ett band i översta raden.
+
+Det som inte byggdes:
+
+- **D, fogning bortom föremålen**, eftersom den gör föremålen till något
+  man använder, och alla föremål verkar av sig själva sedan
+  docs/passiva-foremal.md. Den behöver ett eget förslag om regeln ska
+  ändras.
+- **Kartkortet och H**, eftersom användaren ville behålla minikartan.
+  Mörkret ligger därför bara över vandrarkortet, inte över kartan.
+
+## Att prova
+
+- Om handen gör styrningen bakom ? onödig på datorn, eller om den tar för
+  mycket av kartan.
+- Om det är lätt att se att draget har vänts, och att svaret på ett drag
+  som inte blev av står på baksidan.
+- Om korten som läggs på (A) syns tillräckligt länge, eller om de stör
+  när rundan har många kort.
+- Om remsorna går att läsa med tre föremål och två tillstånd ovanpå.
+- På telefonen: om bordets rad och vandrarkortets band räcker, eller om
+  kartan blev för liten.

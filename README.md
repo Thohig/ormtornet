@@ -142,10 +142,10 @@ alla i slutet (se slutet nedan och Strider):
      namnet; när du har valt tonas de andra ned. Den som inte har valt när
      tiden är slut får ett av de lediga korten,
    - **vandringen**: kartan, solmätaren, vandrarna som prickar i sin färg
-     i översta raden, och **vandringspanelen** med nuet, rummet och de
-     tidigare rundorna (docs/vandringspanelen.md). Det finns ingen logg
+     i översta raden, och **bordet** med draget, rummet, läget och högen
+     med de tidigare rundorna (docs/panelen-som-kort.md). Det finns ingen logg
      sedan 2026-12-13 (docs/utan-loggen.md): allt som händer står på
-     spelkorten, i vandringspanelen eller i ett besked. En prick är fylld när
+     spelkorten, på bordet eller i ett besked. En prick är fylld när
      vandraren har valt drag (i lobbyn när den är redo), ✕ är död och ◌
      ute; håll musen över den, eller tryck, för namn, klass och läge. I
      lobbyn och slutet står namnet bredvid pricken, och knappen Redo
@@ -154,11 +154,21 @@ alla i slutet (se slutet nedan och Strider):
      kartan, med klassens bild: din klass och de andras, porten du kliver
      in genom och att portar knarrar långt borta när de andra går in, och
      första gången synligheten (`entryCard` i `here.go`).
-     **Vandringspanelen** står på en bred skärm nere till vänster på kartan
-     och på telefonen under kartan. Uppifrån och ned står Nu: draget,
-     striden och de andra i rummet, sedan **rumskortet**, sedan läget, och
-     sist knappen Tidigare rundor (`renderNow`, `Rumskort` och
-     `toggleLog` i `web/app.js`). Rumskortet är rummet
+     **Bordet** står på en bred skärm nere till vänster på kartan och på
+     telefonen under kartan, som en rad kort som ligger kvar så länge det
+     de visar gäller (`web/bordet.js`). Först **draget**, med baksidan upp
+     tills du har valt och sedan vänt med draget, svaret på ett drag som
+     inte blev av eller Tornet styr. Sedan **rumskortet**, motståndaren
+     med livet som prickar, och **läget**: de andra i rummet som små
+     klasskort, kammaren med sömnmätaren som prickar, kistan med två lås
+     och Dra tillbaka, som är ett kort man klickar på. Sist **högen**, som
+     breder ut de tidigare rundorna (L). Ett klick på ett kort visar det
+     stort. På datorn står **handen** ovanför bordet: de drag man kan göra
+     just nu som små kort (Sök, Vänta, Drick, Anfall och Håll garden).
+     Rundans kort **läggs på** kortet de ändrar, som en fälla på rummet och
+     ett slag på motståndaren, kort av samma slag **staplas** med antalet
+     i hörnet, och draget du gjorde ligger snett bredvid rundans kort, också
+     i Din vandring. Rumskortet är rummet
      du står i, utan namn: beskrivningen när rummet är nytt, och det man
      ser där, beskrivet och inte förklarat: varelsens egen text, de andra
      vandrarna, guldet, porten, spåret efter en fälla som har slagit till
@@ -182,15 +192,17 @@ alla i slutet (se slutet nedan och Strider):
      stället för stängda. Kistan med två lås står på kartan och
      minikartan, och ett rasat rum har en hög sten, när man har sett det
      eller gått in i väggen av det.
-     Uppe till höger står statusen
-     som tecken: klassen som ett litet klasskort (ett klick visar det
-     stort), liv, skatt, Kraft, Försvar, drycker och kompassen. Under dem
-     står tillstånden som fast, gift och mörker som små mörka kort så
-     länge de varar, med rundorna kvar i hörnet, och väskan med föremålen
-     som små kort och de tomma platserna som streckade ramar. Ett klick
-     på ett sådant kort visar det stort (docs/nya-kortsorter.md). Håll
-     musen över ett tecken eller kort, eller tryck på ett tecken på en
-     pekskärm, så står det vad det betyder. Styrningen ligger
+     Uppe till höger står **vandrarkortet**: klasskortet med ditt namn i
+     din färg, livet som prickar (gröna när du är förgiftad), guldet,
+     Kraft och Försvar (guldiga när ett föremål höjer dem), dryckerna och
+     kompassen. Föremålen ligger instoppade under kortet som remsor med
+     bild, namn och vad de ger, och de tomma platserna som streckade
+     remsor. Tillstånden som fast, gift och mörker ligger snett över
+     kortet så länge de varar, med rundorna kvar i hörnet. Ett klick på
+     klassen, en remsa eller ett tillstånd visar kortet stort. Håll musen
+     över en del av kortet, eller tryck på den på en pekskärm, så står
+     det vad den betyder. På telefonen är vandrarkortet ett band i
+     översta raden. Styrningen ligger
      bakom **?** (eller tangenten `?` eller `H`) och visas en gång första
      vandringen, tills den tar slut. **Vandrarens bok** (B, raden B i
      styrningen, Boken i översta raden på telefonen eller knappen i
@@ -683,8 +695,8 @@ Korten syns så här:
 - **Ormkortet.** Kortet du drar är rundans spelkort till höger på
   kartan: namnet (Ormen sover, Ormen rör sig), en bild av ormen, kortets
   text och guldet. Bara du ser det.
-- **Sömnmätaren.** I kammaren visar vandringspanelen en mätare i tre steg för
-  hur djupt ormen sover, som andas långsamt när den sover djupt och fort
+- **Sömnmätaren.** I kammaren ligger kammarens kort på bordet med en mätare
+  i tre prickar för hur djupt ormen sover, som andas långsamt när den sover djupt och fort
   när den är nära att vakna. Ormtjusaren ser också vakna-korten som är
   kvar som små kort bredvid.
 - **Uppvaknandet.** När ormen vaknar ser alla kortet Ormen vaknar stort mitt

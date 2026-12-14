@@ -152,7 +152,7 @@
     "hjalp_logg": "<b>L</b>tidigare rundor",
     "hjalp_redo": "<b>Enter</b>redo",
     "hjalp_visa": "<b>?</b>visa och dölj styrningen",
-    "hjalp_tips": "Håll musen över tecknen uppe till höger för att se vad de betyder.",
+    "hjalp_tips": "Håll musen över vandrarkortet uppe till höger, eller klicka på ett kort, för att se vad det betyder.",
 
     "_zoom": "Zoomen i kartans hörn.",
     "zoom_rad": "Zoom",

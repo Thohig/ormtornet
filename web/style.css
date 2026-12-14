@@ -2154,7 +2154,7 @@ body.loggenoppen #mapbox > #side #hand { display: none; }
   #top .vk-kort .vk-liv i { width: 6px; height: 6px; }
   #top .vk-under { flex-direction: row; width: auto; margin: 0; gap: 3px; }
   #top .vk-remsa, #top .vk-remsa:nth-child(n) { width: auto; height: 20px; margin: 0; border-top: 1.5px solid; border-radius: 4px; align-self: auto; }
-  #top .vk-remsa.tom { border-top-style: dashed; min-width: 16px; }
+  #top .vk-remsa.tom { border-top-style: dashed; min-width: 16px; font-size: 0; }
   #top .vk-remsa .vk-ger, #top .vk-remsa-namn { display: none; }
   #top .vk-over { position: static; flex-direction: row; gap: 3px; }
   #top .vk-tillstand { width: 18px; height: 24px; margin: 0; transform: none; }
