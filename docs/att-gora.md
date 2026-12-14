@@ -97,7 +97,7 @@ Föremålen:
 Skärmen:
 
 - Spelkorten ([spelkort.md](spelkort.md)): blir det för många kort, och
-  hinner man läsa dem? Står kortet i vägen för kartan på en telefon?
+  hinner man läsa dem?
 - Rumskortet och beskeden ([utan-loggen.md](utan-loggen.md)): förstår
   man vad figurerna på kartan är när bara rumskortet säger vad som finns
   i rummet? Saknar någon loggen? Märks det att en pågående strid bara
@@ -107,19 +107,16 @@ Skärmen:
   striden, som "Det bleka mångbenta träffar dig"?
 - Kartan ([isometrisk.md](isometrisk.md)): är rummen längre bort för
   mörka, murarna med krön för plottriga, och skymmer den egna figuren det
-  som står i rummets nordvästra hörn? Är Mellan på datorn och Nära på
-  telefonen bra förval, är ett hack på hjulet lagom (talet 300 i
-  `web/app.js`), och går det att nypa på en riktig telefon? Nivå 3 och 4
+  som står i rummets nordvästra hörn? Är Mellan ett bra förval, och är ett
+  hack på hjulet lagom (talet 300 i `web/app.js`)? Nivå 3 och 4
   är bara sedda genom att tvinga fram dem.
-- Tangenterna vid dörrarna på telefonen: hittar man att de går att
-  trycka på, och träffar man dem? Märks det när ett steg mot en vägg
-  avvisas?
+- Tangenterna vid dörrarna: märks det när ett steg mot en vägg avvisas?
 - Minikartan ([minikartan.md](minikartan.md)): är den till nytta på
-  datorn, går den att läsa på telefonen, och ska kompassen på datorn bort?
+  datorn, och ska kompassen bort?
 - Prickarna i färg: syns vem som väljer, och syns den vita färgen (plats
   8)?
 - Klassvalet och klasskorten: räcker 30 sekunder för att läsa korten och
-  vänta på vändningen, och går pergamentet att läsa på en riktig telefon?
+  vänta på vändningen?
 - AI:n som tar över den som står still: är två rundor lagom, och märker
   spelaren att hen fick tillbaka vandraren med sitt drag?
 
@@ -142,10 +139,9 @@ Sidan, introt och boken:
 - Vandrarens bok ([vandrarens-bok.md](vandrarens-bok.md)): öppnar
   spelarna den, och när: i salen, i lobbyn eller mitt i vandringen? Säger
   varelsernas och fällornas texter för mycket, eller för lite? Är raden
-  med flikar för lång, och står knappen Boken rätt på telefonen?
+  med flikar för lång?
 - Engelskan ([engelska.md](engelska.md)): är tonen rätt, särskilt i
-  introt och avslöjandet? Får alla knappar och etiketter plats på en
-  telefon? Den är skriven av AI och inte läst av någon som spelar.
+  introt och avslöjandet? Den är skriven av AI och inte läst av någon som spelar.
 
 ### Justera efter provet
 
@@ -297,7 +293,7 @@ Andra föremål som föreslogs när kritan ersattes av benluren
   runda märken, kartritarens karta på sotat pergament eller guld på
   läder.
 - **Tester för klienten:** webbläsarprovet (`verktyg/webbprov.mjs`,
-  2026-11-23) spelar en kort vandring på dator och telefon och letar efter
+  2026-11-23) spelar en kort vandring på två datorer och letar efter
   fel på sidan. Kvar som idéer:
   - **Webbläsarprovet i CI:** det kräver Chromium vid varje push och tar
     ett par minuter.

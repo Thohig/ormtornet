@@ -941,7 +941,7 @@
       "In a corner lies {foremal}."
     ],
     "sen_ankomst": [
-      "{namn}, the wandering has just ended. You will be part of it when the next tower rises. Press Enter when you want to wander again (on a touch screen: Back to the lobby)."
+      "{namn}, the wandering has just ended. You will be part of it when the next tower rises. Press Enter when you want to wander again."
     ],
     "majoritet_redo": [
       "More than half are ready. The wandering begins in {sek} seconds, and those who are not ready come along."

@@ -995,7 +995,7 @@
       "I ett hörn ligger {foremal}."
     ],
     "sen_ankomst": [
-      "{namn}, vandringen har just tagit slut. Du är med när nästa torn reser sig. Tryck Enter när du vill vandra igen (på en pekskärm: Tillbaka till lobbyn)."
+      "{namn}, vandringen har just tagit slut. Du är med när nästa torn reser sig. Tryck Enter när du vill vandra igen."
     ],
     "majoritet_redo": [
       "Fler än hälften är redo. Vandringen börjar om {sek} sekunder, och de som inte är redo följer med."

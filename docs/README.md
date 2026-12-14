@@ -20,7 +20,7 @@ senare ändringar står i [andringar.md](andringar.md).
   skisser i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html)
   och alternativet att också minikartan och tecknen blir kort i
   [skisser/allt-som-kort.html](skisser/allt-som-kort.html).
-  Inget är byggt.
+  Byggt 2026-12-14 utom D och kartkortet; Att prova står sist.
 
 ## Tornen i molnet
 
@@ -51,7 +51,8 @@ Alla är byggda. Avsnitten Att prova säger vad som behöver provas i spel.
   (tornet ger namnen).
 - Kartan och skärmen: [isometrisk.md](isometrisk.md) (kartan snett
   ovanifrån i `klient/`; bygg om `web/iso/iso.js` efter en ändring),
-  [mobilvyn.md](mobilvyn.md), [minikartan.md](minikartan.md),
+  [utan-telefonen.md](utan-telefonen.md) (bara datorn sedan
+  2026-12-14), [minikartan.md](minikartan.md),
   [lobbyn.md](lobbyn.md), [utan-loggen.md](utan-loggen.md) (rumskortet,
   inträdeskortet och beskeden i stället för loggen),
   [vandringspanelen.md](vandringspanelen.md) (Nu, rumskortet och Din
@@ -122,3 +123,5 @@ eller ersatts. De beskriver inte spelet som det är.
   [historik/kortare-logg.md](historik/kortare-logg.md) och
   [historik/kort-och-loggen.md](historik/kort-och-loggen.md): gränssnittet med
   loggen, som togs bort 2026-12-13.
+- [historik/mobilvyn.md](historik/mobilvyn.md): telefonen, som lades ner
+  2026-12-14 ([utan-telefonen.md](utan-telefonen.md)).

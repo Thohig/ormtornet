@@ -16,7 +16,9 @@ Spelet spelas från en länk på GitHub Pages. Ingen behöver installera
 något eller vara på samma wifi.
 
 1. Alla öppnar <https://thohig.github.io/ormtornet/> i Chrome, Edge,
-   Safari eller Firefox, på en dator, telefon eller surfplatta.
+   Safari eller Firefox, på en dator. Spelet görs bara för en dator med
+   tangentbord och mus sedan 2026-12-14; den som öppnar det på en telefon
+   eller surfplatta får en varning på introt och i salen.
 2. Introt leder till **salen**, med alla torn som står öppna just nu, deras
    namn och läge. Tornen heter Torn 1, Torn 2 … i den ordning de har
    startats under dagen (Tower 1 på engelska). Där kliver man in i ett torn som väntar, startar ett
@@ -115,7 +117,7 @@ solen inte hinner gå ner medan AI:n spelar ensam.
 
 ### Vad en spelare ser
 
-En spelare som ansluter från en annan dator eller telefon ser bara
+En spelare som ansluter från en annan dator ser bara
 spelarsidan (`/`), med två vyer i tur och ordning, och krönikans skärm för
 alla i slutet (se slutet nedan och Strider):
 
@@ -154,8 +156,7 @@ alla i slutet (se slutet nedan och Strider):
      kartan, med klassens bild: din klass och de andras, porten du kliver
      in genom och att portar knarrar långt borta när de andra går in, och
      första gången synligheten (`entryCard` i `here.go`).
-     **Bordet** står på en bred skärm nere till vänster på kartan och på
-     telefonen under kartan, som en rad kort som ligger kvar så länge det
+     **Bordet** står nere till vänster på kartan, som en rad kort som ligger kvar så länge det
      de visar gäller (`web/bordet.js`). Först **draget**, med baksidan upp
      tills du har valt och sedan vänt med draget, svaret på ett drag som
      inte blev av eller Tornet styr. Sedan **rumskortet**, motståndaren
@@ -163,7 +164,7 @@ alla i slutet (se slutet nedan och Strider):
      klasskort, kammaren med sömnmätaren som prickar, kistan med två lås
      och Dra tillbaka, som är ett kort man klickar på. Sist **högen**, som
      breder ut de tidigare rundorna (L). Ett klick på ett kort visar det
-     stort. På datorn står **handen** ovanför bordet: de drag man kan göra
+     stort. Ovanför bordet står **handen**: de drag man kan göra
      just nu som små kort (Sök, Vänta, Drick, Anfall och Håll garden).
      Rundans kort **läggs på** kortet de ändrar, som en fälla på rummet och
      ett slag på motståndaren, kort av samma slag **staplas** med antalet
@@ -200,13 +201,10 @@ alla i slutet (se slutet nedan och Strider):
      remsor. Tillstånden som fast, gift och mörker ligger snett över
      kortet så länge de varar, med rundorna kvar i hörnet. Ett klick på
      klassen, en remsa eller ett tillstånd visar kortet stort. Håll musen
-     över en del av kortet, eller tryck på den på en pekskärm, så står
-     det vad den betyder. På telefonen är vandrarkortet ett band i
-     översta raden. Styrningen ligger
+     över en del av kortet, så står det vad den betyder. Styrningen ligger
      bakom **?** (eller tangenten `?` eller `H`) och visas en gång första
      vandringen, tills den tar slut. **Vandrarens bok** (B, raden B i
-     styrningen, Boken i översta raden på telefonen eller knappen i
-     salen och lobbyn) säger hur spelet går till, med varslen och
+     styrningen eller knappen i salen och lobbyn) säger hur spelet går till, med varslen och
      tornet som förändras, och visar alla klasser, föremål, kombinationer,
      varelser, fällor, händelser och ormens kort, likadant för alla
      (`web/bok.js`, `bok.go`, `bok` i `data/monster.json`,
@@ -232,17 +230,14 @@ alla i slutet (se slutet nedan och Strider):
      Tecknen uppe till höger har en mörk botten, så att facklorna inte
      syns igenom. Knappen Tidigare rundor sist i panelen, eller L, fäller
      ut Din vandring under nuet: rundans kort runda för runda, med den
-     senaste överst och inträdeskortet under Vandringen börjar. På datorn
-     växer panelen uppåt och rundorna rullar i den; på telefonen täcker de
-     skärmen. De fälls ihop med L, Esc eller ett klick utanför. Efter varje
+     senaste överst och inträdeskortet under Vandringen börjar. De står
+     ovanför bordet och rullar där. De fälls ihop med L, Esc eller ett klick utanför. Efter varje
      runda vänds ett **spelkort** upp till höger på kartan med det som
      ändrade dig (se Spelkorten): en bild och en rubrik för rundans
      viktigaste händelse, dess text och under den rundans rader, det
      farliga först: liv och guld du vann eller förlorade, föremål du
      hittade, gift, mörker, vem du slogs mot och om ormen vaknade. Resten
-     av rundans kort står som små kort längst ner. På telefonen står
-     kortet mindre, nere till höger ovanför knapparna för zoomen, så att
-     rummet i mitten syns. Vart du gick står på rumskortet och i de
+     av rundans kort står som små kort längst ner. Vart du gick står på rumskortet och i de
      tidigare rundorna, och solen i översta raden, så kortet säger det bara när ett
      steg inte gick eller i mörkret. Har inget ändrat dig kommer inget
      kort. Kortet glider undan när du väljer nästa drag, efter åtta
@@ -278,40 +273,17 @@ varje vägg, och en vägg utan dörr ger en stöt i muren.
 | S          | sök igenom rummet, eller ta skatt i skattkammaren |
 | D          | drick en dryck                    |
 | A          | anfall (i strid)                  |
-| Z          | byt zoom på kartan: (Rummet,) Nära, Mellan, Långt, Allt |
-| K          | visa och dölj minikartan (på en bred skärm) |
+| Z          | byt zoom på kartan: Nära, Mellan, Långt, Allt |
+| K          | visa och dölj minikartan          |
 | L          | tidigare rundor                   |
 | Enter      | redo / spela igen                 |
 
-### På en telefon eller surfplatta
+### Svaga datorer
 
-Kartan snett ovanifrån ritar högst 30 bilder i sekunden på en pekskärm,
-och går den trögt slår den av skuggorna och ritar med lägre upplösning.
-`/?kvalitet=lag` i adressen gör det från början.
-
-En iPhone, iPad eller Android-telefon kan vara med. Öppna samma adress i
-Safari eller Chrome. På en pekskärm visas knappar i stället
-för tangenterna, och bara de som gäller just nu: utanför strid pilarna,
-`·` (vänta), Sök och Drick; i strid pilarna (att gå är att fly), Vänta
-(håll garden), Anfall, Sök och Drick; och i lobbyn och
-slutet bara Redo (som Enter, och Tillbaka till lobbyn när vandringen är slut).
-Styrningen bakom ? visar på samma sätt bara de tangenter som gäller. På kartan snett ovanifrån går det också att
-trycka på pilarna vid dörrarna (och klicka på dem med musen). På en smal
-skärm står allt i en kolumn: översta raden fast högst upp med tecknen på
-en rad under solmätaren (bara tecken och tal; ett tryck förklarar),
-kartan över resten av höjden, vandringspanelen med draget och rummets
-första rad, och knapparna fast längst ner.
-Där går man genom att trycka på pilarna vid dörrarna, så knapparna är en
-rad med Vänta och det som gäller just nu; zoomar man ut till Långt eller
-Allt kommer pilknapparna tillbaka. När man rullar ner står resten av
-panelen, med en lång rumsbeskrivning på två rader och "mer ↓" för
-resten, läget och knappen Tidigare rundor. På en
-surfplatta, och en telefon på bredden, står panelen på kartan som på en
-dator och knapparna nere till vänster under den. En låg skärm (telefonen
-på bredden) får en smalare panel med rummet på tre rader och "mer ↓", och
-mindre knappar. Introt fyller skärmen, så ett tryck var som
-helst räknas. I klassvalet står korten två och två och nedräkningen fast
-överst. Står telefonen på ljudlöst hörs inget ljud.
+Kartan snett ovanifrån ritar högst 60 bilder i sekunden, och går den trögt
+slår den av skuggorna och ritar med lägre upplösning. `/?kvalitet=lag` i
+adressen gör det från början. Pilarna vid dörrarna på kartan går också att
+klicka på med musen.
 
 Solen sjunker en handsbredd per runda och visas som en mätare överst.
 När hälften eller fler av vandrarna är ute eller döda, och minst en av dem
@@ -364,14 +336,12 @@ Från början känner du bara rummet du börjar i, och kartan växer därifrån.
 Kartan följer rummet du står i: det står i mitten, med ljusare golv och
 en tunn ram i din färg. Vid tornets kanter går rutan bara lite utanför
 tornet, så att portarna syns och ett rum i hörnet inte hamnar under
-knapparna. Hur nära kartan går väljer du själv: på en smal skärm
-Rummet (rummet du står i fyller bredden), och överallt Nära
+knapparna. Hur nära kartan går väljer du själv: Nära
 (3 × 3 rum), Mellan (5 × 5), Långt (9 × 9) eller Allt du känner till. Z
 går runt mellan dem, och knapparna nere till höger på kartan går en nivå
-närmare eller längre ut. Scrollhjulet och två fingrar på en pekskärm zoomar gradvis, så att
+närmare eller längre ut. Scrollhjulet zoomar gradvis, så att
 du kan stanna mellan nivåerna, och ett klick på
-nivåns namn växlar mellan din nivå och Allt. En smal skärm börjar på Rummet och en
-större på Mellan, och sidan kommer ihåg ditt val på den enheten. Ligger
+nivåns namn växlar mellan din nivå och Allt. Kartan börjar på Mellan, och sidan kommer ihåg ditt val på den enheten. Ligger
 en port eller kammaren du känner till, eller en vandrare du ser, utanför
 rutan pekar en liten pil vid kanten åt det hållet, med samma tecken som
 på kartan. De andras portar är okända tills du själv går in
@@ -386,10 +356,8 @@ att norr pekar snett uppåt höger: rummen, dörrarna (ett streck mot ett
 rum du inte har varit i är en väg du inte har gått), portarna, kammaren
 när du har hittat den och var du står. En streckad ram visar vad kartan
 visar just nu. Kartritaren ser också de andras rum, streckade, och kryss
-där någon har dött. På en bred skärm står den uppe till vänster på
-kartan; ett klick växlar mellan din zoom och Allt, och K döljer och visar
-den. På telefonen står den nere till vänster i kompassens ställe, och ett
-tryck gör den stor över kartan tills du trycker igen.
+där någon har dött. Den står uppe till vänster på kartan; ett klick
+växlar mellan din zoom och Allt, och K döljer och visar den.
 
 Tornet berättar fortfarande när någon faller ner i källaren eller kommer
 upp, eller när en fälla slår till, men bara i vilken del av tornet och
@@ -584,7 +552,7 @@ det viktigaste upp till höger på kartan med en bild, en rubrik och
 händelsens text, och under den står rundans rader. Händer flera saker
 samma runda står på datorn de två nästa till vänster om det i en rad,
 lika stora och med sin text, och raden står längre ju fler kort den har.
-Fler kort än tre, och på telefonen alla utom det första, står som små
+Fler kort än tre står som små
 kort längst ner på kortet. Ordningen,
 det viktigaste först, står under `spelkort` i `data/texter.json`. En
 runda utan eget kort har Runda N som rubrik och en fackla som bild.
@@ -1185,8 +1153,8 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
   säger vad som aldrig syntes
 - `verktyg/textkontroll.mjs` reglerna som märker trasiga texter, och
   `verktyg/textkontroll.prov.mjs` som provar dem
-- `verktyg/webbprov.mjs` webbläsarprovet: en kort vandring på en dator och
-  en telefon i Chromium (se Webbläsarprovet)
+- `verktyg/webbprov.mjs` webbläsarprovet: en kort vandring på två datorer
+  i Chromium (se Webbläsarprovet)
 - `verktyg/kortbilder.html` visar alla spelkortens och klasskortens bilder
 - `lang.go` språken: översättningarna i `data/en/` läggs över de svenska texterna
 - `tvasprak.go` varje vandrare sitt språk: datan med båda språken som markörer, och språket som väljs när något skickas
@@ -1416,24 +1384,24 @@ stället för porten:
 
 Robotarna ser bara det tornet skickar. Det som går fel på sidan, som ett
 minikort som inte går att klicka på eller tangenterna vid dörrarna som
-ligger över varandra på telefonen, hittar webbläsarprovet:
+ligger över varandra, hittar webbläsarprovet:
 
 ```bash
 node verktyg/webbprov.mjs webbprov sv
 ```
 
 Det bygger och startar tornväktaren på den egna datorn (solen 8 rundor)
-och spelar en vandring i två webbläsare samtidigt, en dator (1440 × 900)
-och en telefon (iPhone 13, med tryck). Datorn startar ett nytt torn i
-salen och telefonen går in i det från salen; AI-spelare fyller upp till
-fyra. Datorn spelar med piltangenterna och
-telefonen med tangenterna vid dörrarna. Under vägen letar det efter
+och spelar en vandring i två webbläsare samtidigt, en stor dator
+(1440 × 900) och en liten (1024 × 700). Den stora startar ett nytt torn i
+salen och den lilla går in i det från salen; AI-spelare fyller upp till
+fyra. Den stora spelar med piltangenterna och den lilla klickar med musen
+på tangenterna vid dörrarna. Under vägen letar det efter
 
 - fel i skripten och i konsolen, och filer som inte går att hämta,
 - trasiga texter på sidan (samma regler som robotarna),
 - en sida som är bredare än skärmen,
 - tangenter vid dörrarna som ligger över varandra, eller som inte går att
-  trycka på (med det som låg över, eller varför trycket inte gick),
+  klicka på (med det som låg över, eller varför klicket inte gick),
 - ett minikort som inte öppnar kortvisningen, och att mellanslag
   spelar efter att kortvisningen har stängts,
 - en omladdning mitt i vandringen som inte berättar rummet igen,
@@ -1442,8 +1410,8 @@ telefonen med tangenterna vid dörrarna. Under vägen letar det efter
 Det tar en bild av varje fas i båda webbläsarna (introt, salen, lobbyn,
 klassvalet, vandringen, kortvisningen, omladdningen och slutet) och
 skriver allt det hittade till `rapport.txt` i mappen (`webbprov/` om
-ingen anges; den checkas inte in). Går något inte att trycka på på
-telefonen, för att till exempel spelkortet ligger över, står det på en
+ingen anges; den checkas inte in). Går något inte att klicka på för den
+lilla datorn, för att till exempel spelkortet ligger över, står det på en
 rad som börjar med `OBS` och säger vad som låg över; det räknas inte som
 ett fynd, och provet trycker på tangenten i stället. Ett klick som inte går
 igenom på tio sekunder, till exempel på en vandrare på slutskärmen, blir

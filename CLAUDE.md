@@ -58,18 +58,18 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     dryckerna, med förklaringar (`renderHud` i `web/bordet.js`). Under
     det ligger föremålen instoppade som **remsor**, och över det ligger
     **tillståndskorten** (fast, källarvalven, gift, mörker, ormens blick
-    och det klingande guldet) snett så länge de varar. På telefonen är
-    det ett band i översta raden (docs/panelen-som-kort.md),
+    och det klingande guldet) snett så länge de varar
+    (docs/panelen-som-kort.md),
   - **motståndarkortet**: den man slåss mot som ett kort på bordet, med
     livet som prickar, utsikterna och märket trött (`renderFoeCard` i
     `web/app.js`, `#motstand`),
   - **frågetecknet**: styrningen, som ligger bakom ? på kartan,
   - **spelkortet**: rundans kort, som vänds upp till höger på kartan
     med bild, rubrik och text för rundans viktigaste händelse, rundans
-    rader under (`summary.go`, `sam_` i `data/texter.json`). På datorn
-    står rundans två nästa kort lika stora till vänster om det, i
-    **raden** (`renderRow` i `web/app.js`), och resten av rundans kort,
-    på telefonen alla utom det första, som **minikort** (`spelkort.go`,
+    rader under (`summary.go`, `sam_` i `data/texter.json`). Rundans två
+    nästa kort står lika stora till vänster om det, i
+    **raden** (`renderRow` i `web/app.js`), och resten av rundans kort
+    som **minikort** (`spelkort.go`,
     `showRoundCard` i `web/app.js`, bilderna i `web/kort.js`, ordningen
     under `spelkort` i `data/texter.json`). **Ormkortet** är spelkortet
     när du tar en näve,
@@ -77,21 +77,19 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     kortet Ormen vaknar som alla ser (`showWakeCard` i `web/app.js`), en
     port som stängs, solen och att komma ut,
   - **minikartan**: allt man har upptäckt, platt och vridet som kartan,
-    uppe till vänster på kartan på datorn och i kompassens ställe på
-    telefonen (`web/minikarta.js`, docs/minikartan.md),
+    uppe till vänster på kartan (`web/minikarta.js`, docs/minikartan.md),
   - **sömnmätaren**: hur djupt ormen sover, som prickar på kammarens kort
     på bordet i skattkammaren,
   - **bordet**: en rad kort som ligger kvar så länge det de visar gäller,
-    på en bred skärm nere till vänster **på kartan** och på telefonen
-    under kartan (`#bordet`, `web/bordet.js`, docs/panelen-som-kort.md).
+    nere till vänster **på kartan** (`#bordet`, `web/bordet.js`, docs/panelen-som-kort.md).
     Det ersatte vandringspanelen 2026-12-14. Korten är **draget**
     (`#dragkort`, baksidan upp tills man har valt; svaret på ett drag som
     inte blev av, Tornet styr, ute och död), **rumskortet**,
     motståndarkortet, **läget** (`#lagekort`: de andra i rummet som små
     klasskort, kammaren, kistan med två lås och Dra tillbaka, som är ett
     kort man klickar på) och sist **högen** (`#logToggle`, L,
-    `toggleLog`), som breder ut Din vandring över bordet. På datorn står
-    **handen** ovanför: de drag man kan göra som små kort (`renderHand`).
+    `toggleLog`), som breder ut Din vandring över bordet. Ovanför står
+    **handen**: de drag man kan göra som små kort (`renderHand`).
     Rundans kort **läggs på** bordets kort de ändrar, kort av samma slag
     **staplas**, och draget man gjorde ligger **parat** bredvid rundans
     kort (`layOn`, `stackCards`, `parCard`),
@@ -268,6 +266,11 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
 - **skalet**, tornet i spelledarens flik med WebAssembly och WebRTC, och
   de privata tornen, 2026-12-12 (docs/server.md, docs/salen.md).
 - **märket Mött** i boken, 2026-12-13.
+- **mobilversionen**, 2026-12-14: spelet görs bara för en dator med
+  tangentbord och mus. Telefonens layout, knapparna under kartan, zoomen
+  Rummet, den stora minikartan och telefonen i webbläsarprovet är borta.
+  Den som öppnar spelet på en pekskärm får en varning på introt och i
+  salen (`telefon_varning`). Föreslå inga telefonanpassningar.
 - **panelen Nu** som rad under kartan och **lådan** Din vandring,
   2026-12-13, och **vandringspanelen**, **tecknen** och **väskan**,
   2026-12-14: allt står på bordet och vandrarkortet

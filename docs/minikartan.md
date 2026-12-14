@@ -1,5 +1,8 @@
 # Minikartan
 
+> Sedan 2026-12-14 finns ingen telefon ([utan-telefonen.md](utan-telefonen.md));
+> det som står om telefonen här gäller inte längre.
+
 En liten karta med allt vandraren har upptäckt, byggd 2026-11-24. Förslaget
 hade tre varianter: A, en fast ruta på kartan; B, kompassen blir
 minikartan; och C, en karta som bara syns när man ber om den. A byggdes för

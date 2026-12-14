@@ -6,6 +6,18 @@ spelar.
 
 ## 2026-12-14
 
+### Bara datorn: mobilversionen läggs ner
+
+- Spelet görs bara för en dator med tangentbord och mus. Telefonens
+  layout, knapparna under kartan, Boken i översta raden, zoomen Rummet,
+  den stora minikartan och pekpilarna vid dörrarna är borta.
+- Den som öppnar spelet på en telefon eller surfplatta får en varning på
+  introt och i salen: "Ormtornet fungerar bäst på en dator, med
+  tangentbord och mus."
+- Webbläsarprovet spelar med en stor och en liten dator i stället för en
+  dator och en telefon. Docs: docs/utan-telefonen.md, och förslaget till
+  telefonen ligger i docs/historik/mobilvyn.md.
+
 ### Bordet och vandrarkortet: panelen och tecknen som kort
 
 - Vandringspanelen är ett **bord** med kort som ligger kvar: draget (med

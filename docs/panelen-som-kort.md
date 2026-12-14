@@ -1,7 +1,8 @@
 # Panelen som kort
 
 Förslag 2026-12-14. Byggt 2026-12-14, utom D och kartkortet (se Så blev
-det sist).
+det sist). Telefonen lades ner samma dag ([utan-telefonen.md](utan-telefonen.md)),
+så det som står om den här gäller inte längre.
 
 Skisserna står i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html),
 byggda med spelets egna kort och bilder. Öppna dem från repots rot med en
@@ -372,5 +373,3 @@ Det som inte byggdes:
 - Om korten som läggs på (A) syns tillräckligt länge, eller om de stör
   när rundan har många kort.
 - Om remsorna går att läsa med tre föremål och två tillstånd ovanpå.
-- På telefonen: om bordets rad och vandrarkortets band räcker, eller om
-  kartan blev för liten.

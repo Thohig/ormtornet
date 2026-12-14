@@ -1,5 +1,8 @@
 # Vandrarens bok
 
+> Sedan 2026-12-14 finns ingen telefon ([utan-telefonen.md](utan-telefonen.md));
+> det som står om telefonen här gäller inte längre.
+
 En hjälpsida på spelarsidan med det man behöver veta om tornet: grunderna,
 klasserna, föremålen, kombinationerna, varelserna, fällorna, händelserna
 och ormens kort. Föreslagen och vald 2026-11-25 (variant B, upptäckt) och

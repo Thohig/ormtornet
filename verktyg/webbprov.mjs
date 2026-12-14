@@ -1,12 +1,12 @@
 // Webbläsarprovet: startar tornet och spelar en kort vandring i två
-// webbläsare, en dator och en telefon, och letar efter det som robotarna
+// webbläsare, en stor och en liten dator, och letar efter det som robotarna
 // inte ser: fel i skripten, texter på sidan som är trasiga, tangenterna vid
 // dörrarna som ligger över varandra, en sida som är bredare än skärmen,
 // minikort som inte går att öppna, mellanslag som inte spelar efter ett
 // minikort och en omladdning som inte berättar rummet igen. Det tar en
 // bild av varje fas i båda webbläsarna. Tornet är en tornväktare på den
 // egna datorn med sidorna som på GitHub Pages (dev.go): datorn startar ett
-// nytt torn i salen och telefonen går in i det från salen. Se README,
+// nytt torn i salen och den lilla datorn går in i det från salen. Se README,
 // "Webbläsarprovet".
 //
 //   node verktyg/webbprov.mjs [mapp] [sv|en]
@@ -40,7 +40,7 @@ function hamtaPlaywright() {
   console.error("Hittar inte Playwright. Kör npm install playwright i klient/ eller globalt.");
   process.exit(2);
 }
-const { chromium, devices } = hamtaPlaywright();
+const { chromium } = hamtaPlaywright();
 
 fs.mkdirSync(mapp, { recursive: true });
 const rapport = [];
@@ -93,7 +93,7 @@ const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=sw
 async function spelare(namn, opt) {
   const ctx = await browser.newContext(opt);
   const page = await ctx.newPage();
-  const s = { namn, page, sett: new Set(), bilder: new Set(), mobil: !!opt.isMobile };
+  const s = { namn, page, sett: new Set(), bilder: new Set(), musen: !!opt.musen };
   page.on("pageerror", (e) => fynna(namn, `skriptfel: ${e.message}`));
   page.on("console", (m) => {
     if (m.type() === "error") fynna(namn, `konsolen: ${m.text()}`);
@@ -110,8 +110,10 @@ async function spelare(namn, opt) {
 }
 
 const dator = await spelare("datorn", { viewport: { width: 1440, height: 900 } });
-const telefon = await spelare("telefonen", { ...devices["iPhone 13"], defaultBrowserType: undefined });
-const alla = [dator, telefon];
+// Den lilla datorn spelar med musen: den klickar på knapparna och på
+// tangenterna vid dörrarna.
+const lilla = await spelare("lilla-datorn", { viewport: { width: 1024, height: 700 }, musen: true });
+const alla = [dator, lilla];
 
 // Läget i sidan: tillståndet från tornet och vad som syns.
 const lage = (s) => s.page.evaluate(() => {
@@ -192,15 +194,15 @@ async function bild(s, namn) {
   await s.page.screenshot({ path: path.join(mapp, `${s.namn}-${namn}.png`) });
 }
 
-// tryck trycker på något på telefonen. Ligger något annat över det, som
+// tryck klickar på något med musen. Ligger något annat över det, som
 // det stora kortet, väntar det högst tre sekunder och skriver vad som låg
 // i vägen (en iakttagelse, inget fynd), och svarar false.
 async function tryck(s, loc, vad) {
   try {
-    await loc.tap({ timeout: 3000 });
+    await loc.click({ timeout: 3000 });
     return true;
   } catch (e) {
-    const rad = `OBS ${s.namn}: ${vad} gick inte att trycka på` + (await iVagen(loc, e));
+    const rad = `OBS ${s.namn}: ${vad} gick inte att klicka på` + (await iVagen(loc, e));
     if (!rapport.includes(rad)) logga(rad);
     return false;
   }
@@ -224,7 +226,7 @@ async function iVagen(loc, e) {
   return varfor ? `; ${varfor}` : "; " + String(e.message).split("\n")[0];
 }
 
-// klicka klickar på något på datorn eller telefonen. Går det inte på tio
+// klicka klickar på något i en av webbläsarna. Går det inte på tio
 // sekunder blir det ett fynd som säger varför, och provet fortsätter.
 async function klicka(s, loc, vad) {
   try {
@@ -238,7 +240,7 @@ async function klicka(s, loc, vad) {
 const tangent = (s, k) => s.page.evaluate((k) => pressKey(k), k);
 
 // gaIn går förbi introt till salen, och därifrån in i ett torn: datorn
-// startar ett nytt och telefonen går in i det som står i salen (Kliv in
+// startar ett nytt och den lilla datorn går in i det som står i salen (Kliv in
 // fyller bara torn som Kliv in har öppnat). I tornet går sidan direkt in,
 // utan introt, också efter en omladdning.
 async function gaIn(s) {
@@ -253,7 +255,7 @@ async function gaIn(s) {
     if (var_ === "introt") {
       if (steg) fynna(s.namn, "introt visades igen i tornet");
       await bild(s, steg ? "1-introt-i-tornet" : "1-introt");
-      if (s.mobil) await s.page.tap("#enter");
+      if (s.musen) await s.page.click("#enter");
       else await s.page.keyboard.press("Enter");
       await s.page.waitForFunction(() => joined || !document.getElementById("start").classList.contains("active"), null, { timeout: 15000 });
       continue;
@@ -273,8 +275,8 @@ async function gaIn(s) {
   fynna(s.namn, "kom inte in i tornet efter introt och salen");
 }
 
-// draget för en spelare: datorn trycker en pil mot en öppen dörr, och
-// telefonen trycker på tangenten vid en dörr (eller pilknapparna).
+// draget för en spelare: datorn trycker en pil mot en öppen dörr, och den
+// lilla datorn klickar på tangenten vid en dörr.
 async function spela(s) {
   const val = await s.page.evaluate(() => {
     const me = state.players.find((p) => p.id === state.you);
@@ -283,15 +285,10 @@ async function spela(s) {
     const oppna = rum ? pilar.filter((_, i) => rum.d[i]) : [];
     return oppna.length ? oppna[Math.floor(Math.random() * oppna.length)] : " ";
   });
-  if (s.mobil) {
+  if (s.musen) {
     const vid = s.page.locator(`.isotangenter span[data-key="${val}"]`);
     if (await vid.count() && await vid.first().isVisible()) {
       if (!(await tryck(s, vid.first(), "tangenten vid dörren"))) await tangent(s, val);
-      return;
-    }
-    const knapp = s.page.locator(`#pad button[data-key="${val}"]`);
-    if (await knapp.count() && await knapp.first().isVisible()) {
-      if (!(await tryck(s, knapp.first(), "pilknappen"))) await tangent(s, val);
       return;
     }
   }
@@ -350,9 +347,9 @@ const slut = setTimeout(() => {
 }, 5 * 60 * 1000);
 
 try {
-  // Datorn först, så att tornet står i salen när telefonen kommer dit.
+  // Datorn först, så att tornet står i salen när den lilla kommer dit.
   await gaIn(dator);
-  await gaIn(telefon);
+  await gaIn(lilla);
   logga("båda är inne i tornet");
   const gjort = { minikort: false, omladdning: false };
   const runda = new Map();
@@ -366,7 +363,7 @@ try {
         await bild(s, "2-lobbyn");
         if (!s.redo) {
           s.redo = true;
-          if (s.mobil) { if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo"))) await tangent(s, "Enter"); }
+          if (s.musen) { if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo"))) await tangent(s, "Enter"); }
           else await s.page.keyboard.press("Enter");
         }
       } else if (l.phase === "klassval") {
@@ -375,7 +372,7 @@ try {
         await bild(s, "3-klassvalet");
         if (!s.klass) {
           s.klass = true;
-          if (s.mobil) { if (!(await tryck(s, s.page.locator("#cards button.card").nth(1), "klasskortet"))) await tangent(s, "2"); }
+          if (s.musen) { if (!(await tryck(s, s.page.locator("#cards button.card").nth(1), "klasskortet"))) await tangent(s, "2"); }
           else await s.page.keyboard.press(s === dator ? "1" : "2");
         }
       } else if (l.phase === "spel") {

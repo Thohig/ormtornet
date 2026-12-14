@@ -1,14 +1,13 @@
 # Samlat förslag: mobilvyn
 
-> Sedan 2026-12-13 står panelen Nu, rumskortet och Din vandring i
-> vandringspanelen under kartan ([vandringspanelen.md](vandringspanelen.md)).
+> Mobilversionen lades ner 2026-12-14 ([../utan-telefonen.md](../utan-telefonen.md)).
 > Det här dokumentet beskriver telefonen som den byggdes.
 
 Förslag 2026-11-23. Steg 1–5 byggdes samma dag.
 Avsnittet Byggt säger var bygget skiljer sig från förslaget.
 
 Sedan 2026-11-24 finns inte Parera och Undan, och i strid står Vänta,
-Anfall, Sök och Drick ([bara-anfall.md](bara-anfall.md)).
+Anfall, Sök och Drick ([bara-anfall.md](../bara-anfall.md)).
 
 ## Målet
 

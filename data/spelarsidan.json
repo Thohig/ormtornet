@@ -98,7 +98,7 @@
     "rum_kallarvalven": "Källarvalven",
     "rum_morker": "Mörker",
 
-    "_tecken": "Tecknen uppe till höger på kartan och deras förklaringar. {tryck} är tryck_tangent eller tryck_knapp.",
+    "_tecken": "Vandrarkortet uppe till höger på kartan och dess förklaringar. {tryck} är tryck_tangent.",
     "tecken_du": "Du",
     "tecken_foremal": "Föremål",
     "tecken_klass": "{namn}\n{beskrivning}\n+ {styrka}\n− {svaghet}",
@@ -145,7 +145,7 @@
     "hjalp_drick": "<b>D</b>drick en dryck",
     "hjalp_anfall": "<b>A</b>anfall",
     "hjalp_dra": "<b>T</b>dra tillbaka den som gick ut",
-    "hjalp_zoom": "<b>Z</b>byt zoom: rummet (på telefonen), nära, mellan, långt, allt",
+    "hjalp_zoom": "<b>Z</b>byt zoom: nära, mellan, långt, allt",
     "hjalp_minikarta": "<b>K</b>visa och dölj minikartan",
     "hjalp_logg": "<b>L</b>tidigare rundor",
     "hjalp_redo": "<b>Enter</b>redo",
@@ -205,7 +205,7 @@
     "bord_morker_text": "Du ser inget.",
     "bord_garden": "Håll garden",
 
-    "_nu": "Panelen Nu. {tangent} är en tangent eller, på en pekskärm, en knapp.",
+    "_nu": "Draget och läget på bordet. {tangent} är en tangent.",
     "nu_dod": "Du är död och väntar på slutet",
     "vandring_rubrik": "Din vandring",
     "vandring_pagar_en": "Vandringen pågår: runda {runda}, solen står en handsbredd över horisonten. {inne} kvar i tornet, {ute} har gått ut.",
