@@ -36,6 +36,10 @@ let towerClosed = false; // tornet har stängt
 
 function show(id) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
+  // Språkvalet uppe till höger hör till introt och salen; i tornet står
+  // det i frågetecknet.
+  if (id === "salen") PageLang.show();
+  else if (id !== "start") PageLang.hide();
 }
 
 // paintNames skriver texten och färgar vandrarnas namn i deras färg, så
@@ -591,9 +595,14 @@ function showPhase() {
   const ended = chron === "slut" && chronWas !== "slut";
   chronWas = chron;
   renderChron();
-  const want = state.phase === "lobby" ? "lobbyscreen" : state.phase === "klassval" ? "classscreen" : chron && !chronMap ? "chronscreen" : "game";
+  // Lobbyn står i salen, till höger om tornen (docs/salen-och-lobbyn.md).
+  const want = state.phase === "lobby" ? "salen" : state.phase === "klassval" ? "classscreen" : chron && !chronMap ? "chronscreen" : "game";
   if (ended) showEpilogCard();
   if ($(want).classList.contains("active")) return;
+  if (want === "salen") {
+    Salen.open(true);
+    return;
+  }
   show(want);
   if (want === "game") MapView.resize();
 }
@@ -1962,7 +1971,7 @@ $("helpBok").addEventListener("click", () => Bok.open());
 function switchLanguage() {
   const lang = UI.sprak === "en" ? "sv" : "en";
   PageLang.save(lang);
-  changeLanguage(lang, false);
+  changeLanguage(lang, false).then(() => PageLang.changed());
   send({ t: "sprak", sprak: lang });
 }
 $("helpSprak").addEventListener("click", switchLanguage);
@@ -2080,7 +2089,6 @@ function lobbyLage(left) {
 // och visas först när den börjar.
 function renderLobby() {
   if (!state || state.phase !== "lobby") return;
-  lobbyScene();
   const om = state.lobby || {};
   $("lobbyNamn").textContent = om.torn || t("lobby_rubrik");
   const delar = [t("lobby_om", { storlek: state.size })];
@@ -2134,6 +2142,8 @@ function renderLobby() {
     k.textContent = "Enter";
     b.appendChild(k);
   }
+  // Salen visar lobbyn till höger och lyktorna i bilden bakom.
+  if (typeof Salen !== "undefined") Salen.render();
 }
 // renderLobbyAI visar rösten om AI-vandrarna (klivin.go): tornets antal
 // mellan − och +, som ändrar ens egen röst ett steg. Tornet tar mitten av
@@ -2208,8 +2218,10 @@ $("lobbyFroText").addEventListener("keydown", (e) => {
 });
 $("lobbyAIFarre").addEventListener("click", () => voteAI(-1));
 $("lobbyAIFler").addEventListener("click", () => voteAI(1));
-// lobbyScene ritar tornet i skymningen med en lykta för varje vandrare vid
-// dess fot, i vandrarens färg (docs/lobbyn.md). Lyktan är svag tills
+// lobbyScene ritar tornet i skymningen bakom salen med en lykta för varje
+// vandrare vid dess fot, i vandrarens färg (docs/lobbyn.md,
+// docs/salen-och-lobbyn.md). folk är vandrarna i tornet man står i eller
+// tittar på ({slot, ready, bot}), eller inga. Lyktan är svag tills
 // vandraren är redo och tänds då; en AI-spelare har en mindre lykta. Tomma
 // krokar visar platserna upp till fyra. Bilden byggs en gång, och lyktorna
 // ritas om när någon kommer, går eller blir redo.
@@ -2222,8 +2234,8 @@ function svgEl(name, attrs, parent) {
 }
 let lobbyLyktorNyckel = "";
 let lobbyForra = null; // resultaten från förra vandringen i det här tornet
-function lobbyScene() {
-  const box = $("lobbyBild");
+function lobbyScene(folk) {
+  const box = $("salenBild");
   let svg = box.querySelector("svg");
   if (!svg) {
     svg = svgEl("svg", { viewBox: "150 56 380 236", class: "lobbyScen" }, box);
@@ -2237,7 +2249,7 @@ function lobbyScene() {
     svgEl("path", { d: "M328 240 V224 a12 12 0 0 1 24 0 V240 Z", class: "port" }, torn);
     svgEl("g", { class: "lyktor" }, svg);
   }
-  const folk = state.players.filter((p) => p.online || p.id === state.you);
+  folk = folk || [];
   const nyckel = folk.map((p) => [p.slot, p.ready ? 1 : 0, p.bot ? 1 : 0].join(":")).join(",");
   if (nyckel === lobbyLyktorNyckel) return;
   lobbyLyktorNyckel = nyckel;
@@ -2320,9 +2332,7 @@ function lobbyLine(text, cls) {
   while (box.children.length > 8) box.firstElementChild.remove();
 }
 $("lobbyRedo").addEventListener("click", () => send({ t: "ready" }));
-$("lobbyBok").addEventListener("click", () => Bok.open());
 $("salenBok").addEventListener("click", () => Bok.open());
-$("lobbySprak").addEventListener("click", switchLanguage);
 $("lobbySalen").addEventListener("click", toHall);
 
 // toHall lämnar tornet och går till salen, utan att sidan laddas om
@@ -2587,6 +2597,11 @@ const PageLang = (() => {
     const b = $("sprakVal");
     b.hidden = false;
     b.onclick = () => {
+      // I ett torn får tornet veta språket också (switchLanguage).
+      if (joined) {
+        switchLanguage();
+        return;
+      }
       const lang = UI.sprak === "en" ? "sv" : "en";
       save(lang);
       load(lang);
@@ -2600,7 +2615,7 @@ const PageLang = (() => {
   function hide() {
     $("sprakVal").hidden = true;
   }
-  return { chosen, load, save, show, hide, onChange: (f) => hooks.push(f) };
+  return { chosen, load, save, show, hide, onChange: (f) => hooks.push(f), changed: () => hooks.forEach((f) => f()) };
 })();
 
 // Introt: tornet i en storm vid solnedgången, med rykten som tonar fram.

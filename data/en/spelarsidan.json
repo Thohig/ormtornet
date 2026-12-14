@@ -14,7 +14,7 @@
     "intro_ny_version": "The game has a new version. Reload the page.",
     "intro_kliv_in": "Step in",
     "salen_rubrik": "THE HALL",
-    "salen_text": "Here stand the towers rising out of the mist right now. Mark one with room to spare and step in, or raise your own.",
+    "salen_text": "Here stand the towers rising out of the mist right now. Pick one to see who is waiting there and step in, or raise your own.",
     "salen_nytt": "Start a new tower",
     "salen_ditt_rad": "you wandered here",
     "salen_tillbaka": "Go back",
@@ -29,6 +29,9 @@
     "salen_platser": "{antal} of {av} waiting",
     "salen_vandrare": "{antal} wanderers",
     "salen_ai": "{antal} AI",
+    "salen_valj": "Pick a tower in the list to see who is waiting there.",
+    "salen_du_star": "you are here",
+    "salen_ingen": "No one is waiting here yet.",
 
     "namn_tillbaka": "Back",
 
@@ -318,8 +321,7 @@
     "lobby_sol": "the sun lasts about {rundor} rounds",
     "lobby_forra": "Last wandering: {namn} came out with {guld} gold.",
     "lobby_forra_ingen": "Last wandering, no one came out with gold.",
-    "lobby_bok": "The Wanderer's Book",
-    "lobby_salen": "To the hall",
+    "lobby_lamna": "Leave the tower",
     "lobby_ai": "AI wanderers",
     "lobby_fro": "Seed",
     "kort_mot_n": "It comes from the north",

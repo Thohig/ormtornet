@@ -1,12 +1,15 @@
-// Salen (docs/salen.md): sidan efter introt med alla torn som finns i
-// molnet just nu, knappen för ett nytt torn som man går in i själv
-// (docs/utan-spelledare.md) och Kliv in. Alla torn står
-// här; torn som väntar (lobbyn) eller är i slutet och har lediga platser
-// går att markera, och Kliv in går in i det markerade. Tornet man senast
-// gick in i går att markera också när det vandrar, och då heter knappen
-// Gå tillbaka. De som vandrar syns
-// med rundan. Listan kommer från tornväktaren
-// (GET /ormtornet/torn) och frågas om var femte sekund.
+// Salen (docs/salen.md, docs/salen-och-lobbyn.md): sidan efter introt med
+// alla torn som finns i molnet just nu till vänster, och knappen för ett
+// nytt torn som man går in i själv (docs/utan-spelledare.md). Alla torn
+// står här; torn som väntar (lobbyn) eller är i slutet och har lediga
+// platser går att markera. Det markerade tornet står till höger med
+// vilka som väntar där och Kliv in, utan att man går in (titta först).
+// Tornet man senast gick in i går att markera också när det vandrar, och
+// då heter knappen Gå tillbaka. Står man i ett torn som väntar är
+// högersidan dess lobby (renderLobby i web/app.js), och tornet i
+// skymningen bakom har lyktorna för det torn som står till höger. Listan
+// kommer från tornväktaren (GET /ormtornet/torn) och frågas om var femte
+// sekund medan salen syns.
 const Salen = (() => {
   const el = (id) => document.getElementById(id);
   let towers = [];
@@ -19,16 +22,22 @@ const Salen = (() => {
   let tickTimer = null;
   const rows = new Map(); // kod -> raden, så att en rad inte byggs om under fingret
 
-  function open() {
+  // open visar salen. quiet: lobbyn i ett torn, utan att fokus flyttas.
+  function open(quiet) {
     show("salen");
+    if (ownCode()) chosen = ownCode();
     render();
     ask();
     clearInterval(pollTimer);
     clearInterval(tickTimer);
     pollTimer = setInterval(ask, 5000);
     tickTimer = setInterval(render, 1000);
-    el("salenNytt").focus();
+    if (!quiet) el("salenNytt").focus();
   }
+  // ownCode är tornet man står i, eller "".
+  const ownCode = () => (window.Natet && window.Natet.kod) || "";
+  // inLobby: man står i ett torn som väntar, och lobbyn står till höger.
+  const inLobby = () => typeof joined !== "undefined" && joined && state && state.phase === "lobby";
 
   // here: salen syns, så att listan bara frågas om och ritas då.
   const here = () => el("salen").classList.contains("active");
@@ -85,7 +94,8 @@ const Salen = (() => {
         s.className = c;
         row.append(s);
       }
-      // Ett klick markerar tornet; Kliv in går in i det.
+      // Ett klick markerar tornet och visar det till höger; Kliv in går in
+      // i det.
       row.onclick = () => {
         const now = towers.find((x) => x.kod === row.dataset.kod);
         if (!free(now)) return;
@@ -118,7 +128,7 @@ const Salen = (() => {
     }
     set("lage", phaseText(tw));
     set("vem", crowdText(tw));
-    set("vad", mine(tw) ? t("salen_ditt_rad") : "");
+    set("vad", tw.kod === ownCode() && joined ? t("salen_du_star") : mine(tw) ? t("salen_ditt_rad") : "");
     row.disabled = !free(tw);
     const on = tw.kod === chosen && free(tw);
     row.classList.toggle("vald", on);
@@ -128,7 +138,10 @@ const Salen = (() => {
 
   function render() {
     if (!here()) return;
-    if (!chosenTower()) chosen = null;
+    // Ens eget torn är valt tills man väljer ett annat, också innan
+    // listan har hunnit få med det.
+    if (!chosenTower() && !(chosen && chosen === ownCode())) chosen = null;
+    if (!chosen && ownCode()) chosen = ownCode();
     const list = el("salenLista");
     const keep = new Set(towers.map((tw) => tw.kod));
     for (const [kod, row] of rows) {
@@ -143,13 +156,58 @@ const Salen = (() => {
     });
     el("salenTom").hidden = towers.length > 0 || failed;
     el("salenNytt").disabled = busy || !(room > 0);
-    el("salenKlivIn").disabled = busy || !chosen;
+    renderSide();
     // Ens eget torn som vandrar: Kliv in heter Gå tillbaka.
     const label = t(back(chosenTower()) ? "salen_tillbaka" : "intro_kliv_in");
     if (el("salenKlivIn").textContent !== label) el("salenKlivIn").textContent = label;
     if (!busy) {
       el("salenNote").textContent = failed ? t("salen_svarar_inte") : !(room > 0) ? t("salen_fullt") : "";
     }
+  }
+
+  // renderSide visar högersidan: lobbyn i tornet man står i, tornet man
+  // tittar på med Kliv in, eller att man kan välja ett torn.
+  function renderSide() {
+    const lobby = inLobby() && chosen === ownCode();
+    const tw = lobby ? null : chosenTower();
+    el("lobbyBox").hidden = !lobby;
+    el("salenTitta").hidden = !tw;
+    el("salenValj").hidden = lobby || !!tw;
+    if (lobby) {
+      lobbyScene(state.players.filter((p) => p.online || p.id === state.you));
+      return;
+    }
+    if (!tw) {
+      lobbyScene([]);
+      return;
+    }
+    const names = tw.namnen || {};
+    el("tittaNamn").textContent = names[UI.sprak] || tw.namn || "?";
+    el("tittaOm").textContent = [crowdText(tw), tw.svarighet_namn].filter(Boolean).join(" · ");
+    el("tittaLage").textContent = phaseText(tw);
+    const folk = (tw.vandrare || []).map((p) => ({ slot: p.slot, ready: !!p.redo, bot: !!p.ai, name: p.namn }));
+    const list = el("tittaVandrare");
+    const key = JSON.stringify(folk) + UI.sprak;
+    if (list.dataset.key !== key) {
+      list.dataset.key = key;
+      list.innerHTML = "";
+      for (const p of folk) {
+        const d = document.createElement("div");
+        d.className = "lobbyVandrare" + (p.ready ? " redo" : "") + (p.bot ? " dator" : "");
+        d.setAttribute("role", "listitem");
+        d.style.color = MapView.PLAYER_COLORS[p.slot];
+        d.textContent = p.bot ? t("vandrare_namn_dator", { namn: p.name }) : p.name;
+        list.appendChild(d);
+      }
+      if (!folk.length && tw.oppen) {
+        const d = document.createElement("div");
+        d.className = "lobbyVandrare tom";
+        d.textContent = t("salen_ingen");
+        list.appendChild(d);
+      }
+    }
+    lobbyScene(folk);
+    el("salenKlivIn").disabled = busy;
   }
 
   function fail(e, full, other) {
@@ -164,7 +222,9 @@ const Salen = (() => {
     render();
     try {
       // Den som öppnar ett torn går in i det (docs/utan-spelledare.md).
-      window.Natet.molnet.spela(await window.Natet.molnet.nytt(UI.sprak));
+      const tw = await window.Natet.molnet.nytt(UI.sprak);
+      chosen = tw.kod;
+      window.Natet.molnet.spela(tw);
       busy = false;
     } catch (e) {
       fail(e, "salen_fullt", "intro_moln_fel");
@@ -182,5 +242,5 @@ const Salen = (() => {
     render();
   });
 
-  return { open };
+  return { open, render };
 })();

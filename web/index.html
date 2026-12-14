@@ -79,56 +79,63 @@
        salen (PageLang i web/app.js). Knappen säger det andra språket. -->
   <button id="sprakVal" type="button" data-t="sprak_byt" hidden></button>
 
-  <!-- Salen (docs/salen.md, web/salen.js): alla torn i molnet efter
-       introt, ett nytt torn och Kliv in. -->
+  <!-- Salen (docs/salen.md, docs/salen-och-lobbyn.md, web/salen.js): tornen
+       till vänster och det valda tornet till höger, med tornet i
+       skymningen bakom. Den som står i ett torn som väntar har lobbyn till
+       höger (renderLobby i web/app.js): vandrarna, läget och Redo. -->
   <section id="salen" class="screen">
-    <div id="salenBox">
-      <h1 data-t="salen_rubrik"></h1>
-      <p class="salenText" data-t="salen_text"></p>
-      <p class="telefonvarning" data-t="telefon_varning" hidden></p>
-      <div class="salenKnappar">
-        <button id="salenNytt" class="main" type="button" data-t="salen_nytt"></button>
-        <button id="salenKlivIn" type="button" data-t="intro_kliv_in"></button>
-        <button id="salenBok" type="button" data-t="intro_bok"></button>
+    <div id="salenBild" aria-hidden="true"></div>
+    <div id="salenYta">
+      <div id="salenBox">
+        <h1 data-t="salen_rubrik"></h1>
+        <p class="salenText" data-t="salen_text"></p>
+        <p class="telefonvarning" data-t="telefon_varning" hidden></p>
+        <div class="salenKnappar">
+          <button id="salenNytt" class="main" type="button" data-t="salen_nytt"></button>
+          <button id="salenBok" type="button" data-t="intro_bok"></button>
+        </div>
+        <p id="salenNote" role="status"></p>
+        <div id="salenLista"></div>
+        <p id="salenTom" data-t="salen_tom" hidden></p>
       </div>
-      <p id="salenNote" role="status"></p>
-      <div id="salenLista"></div>
-      <p id="salenTom" data-t="salen_tom" hidden></p>
-    </div>
-  </section>
-
-  <!-- Lobbyn vid tornets fot (docs/lobbyn.md, renderLobby i web/app.js):
-       vandrarna som väntar, läget och Redo. Kartan visas först när
-       vandringen börjar. -->
-  <section id="lobbyscreen" class="screen">
-    <div id="lobbyBox">
-      <div id="lobbyBild" aria-hidden="true"></div>
-      <h1 id="lobbyNamn"></h1>
-      <p id="lobbyOm"></p>
-      <div id="lobbyVandrare" role="list"></div>
-      <!-- Rösten om AI-vandrarna (klivin.go): − och + ändrar ens röst. -->
-      <div id="lobbyAI" hidden>
-        <span class="mlabel" data-t="lobby_ai"></span>
-        <button id="lobbyAIFarre" type="button" data-t-aria="lobby_ai_farre">−</button>
-        <span id="lobbyAIAntal"></span>
-        <button id="lobbyAIFler" type="button" data-t-aria="lobby_ai_fler">+</button>
-      </div>
-      <p id="lobbyAIText" hidden></p>
-      <!-- Rösten om fröet (frovalet.go): ett tomt fält tar bort rösten. -->
-      <div id="lobbyFro" hidden>
-        <label for="lobbyFroText" class="mlabel" data-t="lobby_fro"></label>
-        <input id="lobbyFroText" type="text" inputmode="numeric" maxlength="9" autocomplete="off" spellcheck="false">
-        <button id="lobbyFroRosta" type="button"></button>
-      </div>
-      <p id="lobbyFroInfo" hidden></p>
-      <p id="lobbyLage" aria-live="polite"></p>
-      <button id="lobbyRedo" class="main" type="button"></button>
-      <p id="lobbyForra" hidden></p>
-      <div id="lobbyRader" aria-live="polite"></div>
-      <div class="lobbyKnappar">
-        <button id="lobbyBok" type="button" data-t="lobby_bok"></button>
-        <button id="lobbySprak" type="button" data-t="sprak_byt"></button>
-        <button id="lobbySalen" type="button" data-t="lobby_salen"></button>
+      <div id="salenTorn">
+        <p id="salenValj" data-t="salen_valj"></p>
+        <!-- Ett torn man tittar på: vilka som står där och Kliv in. -->
+        <div id="salenTitta" hidden>
+          <h2 id="tittaNamn"></h2>
+          <p id="tittaOm"></p>
+          <div id="tittaVandrare" role="list"></div>
+          <p id="tittaLage"></p>
+          <button id="salenKlivIn" class="main" type="button" data-t="intro_kliv_in"></button>
+        </div>
+        <!-- Lobbyn i tornet man står i (docs/lobbyn.md). -->
+        <div id="lobbyBox" hidden>
+          <h2 id="lobbyNamn"></h2>
+          <p id="lobbyOm"></p>
+          <div id="lobbyVandrare" role="list"></div>
+          <!-- Rösten om AI-vandrarna (klivin.go): − och + ändrar ens röst. -->
+          <div id="lobbyAI" hidden>
+            <span class="mlabel" data-t="lobby_ai"></span>
+            <button id="lobbyAIFarre" type="button" data-t-aria="lobby_ai_farre">−</button>
+            <span id="lobbyAIAntal"></span>
+            <button id="lobbyAIFler" type="button" data-t-aria="lobby_ai_fler">+</button>
+          </div>
+          <p id="lobbyAIText" hidden></p>
+          <!-- Rösten om fröet (frovalet.go): ett tomt fält tar bort rösten. -->
+          <div id="lobbyFro" hidden>
+            <label for="lobbyFroText" class="mlabel" data-t="lobby_fro"></label>
+            <input id="lobbyFroText" type="text" inputmode="numeric" maxlength="9" autocomplete="off" spellcheck="false">
+            <button id="lobbyFroRosta" type="button"></button>
+          </div>
+          <p id="lobbyFroInfo" hidden></p>
+          <p id="lobbyLage" aria-live="polite"></p>
+          <button id="lobbyRedo" class="main" type="button"></button>
+          <p id="lobbyForra" hidden></p>
+          <div id="lobbyRader" aria-live="polite"></div>
+          <div class="lobbyKnappar">
+            <button id="lobbySalen" type="button" data-t="lobby_lamna"></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>

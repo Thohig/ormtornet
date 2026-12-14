@@ -147,7 +147,7 @@ async function granska(s, fas) {
     const kartan = document.getElementById("mapbox").getBoundingClientRect();
     const skrivs = [];
     // Språkvalet står på det andra språket med flit (På svenska, In English).
-    for (const id of ["sprakVal", "lobbySprak"]) {
+    for (const id of ["sprakVal"]) {
       const e = document.getElementById(id);
       if (e) skrivs.push(e.innerText.trim());
     }
@@ -270,7 +270,8 @@ async function gaIn(s) {
       await tryck(s, rad, "tornet i salen");
       await tryck(s, s.page.locator("#salenKlivIn:not([disabled])"), "Kliv in");
     }
-    await s.page.waitForFunction(() => !document.getElementById("salen").classList.contains("active"), null, { timeout: 20000 });
+    // Lobbyn står i salen (docs/salen-och-lobbyn.md): inne är ansluten.
+    await s.page.waitForFunction(() => joined, null, { timeout: 20000 });
   }
   fynna(s.namn, "kom inte in i tornet efter introt och salen");
 }
@@ -281,9 +282,9 @@ async function gaIn(s) {
 async function utOchIn(s) {
   await s.page.waitForFunction(() => joined && state && state.phase === "lobby", null, { timeout: 20000 });
   await s.page.evaluate(() => (window.provLaddning = 1));
-  await klicka(s, s.page.locator("#lobbySalen"), "Till salen");
+  await klicka(s, s.page.locator("#lobbySalen"), "Lämna tornet");
   await s.page.waitForFunction(() => !joined && document.getElementById("salen").classList.contains("active"), null, { timeout: 15000 })
-    .catch(() => fynna(s.namn, "Till salen ledde inte till salen"));
+    .catch(() => fynna(s.namn, "Lämna tornet lämnade inte tornet"));
   if (await s.page.evaluate(() => location.hash.includes("torn="))) fynna(s.namn, "länken står kvar i salen");
   const rad = s.page.locator("#salenLista .salenRad:not([disabled])").first();
   await rad.waitFor({ timeout: 15000 });

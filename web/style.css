@@ -242,14 +242,70 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 #choiceNote:empty { display: none; }
 body.valet #introBok { display: none; }
 
-/* Salen (docs/salen.md): tornen i en kolumn, en rad per torn. */
-#salen { align-items: flex-start; justify-content: center; overflow-y: auto; }
+/* Salen (docs/salen.md, docs/salen-och-lobbyn.md): tornen till vänster,
+   en rad per torn, och det valda tornet eller lobbyn till höger, med
+   tornet i skymningen bakom (lobbyScene i app.js). */
+#salen { position: relative; align-items: flex-start; justify-content: center; overflow-y: auto; }
+#salenBild {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  width: min(70em, 110vw);
+  transform: translateX(-50%);
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+#salenYta {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 36em) minmax(0, 32em);
+  gap: 48px;
+  align-items: start;
+  width: min(72em, 100% - 32px);
+  margin: 8vh auto 40px;
+}
 #salenBox {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  width: min(40em, 100% - 32px);
-  margin: 8vh auto 40px;
+}
+#salenTorn {
+  position: sticky;
+  top: 8vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px 22px;
+  border: 1px solid var(--faint);
+  background: rgba(10, 10, 12, 0.88);
+  text-align: center;
+}
+#salenValj { margin: 0; font-size: 13px; line-height: 1.5; opacity: 0.75; }
+#salenValj[hidden], #salenTitta[hidden], #lobbyBox[hidden] { display: none; }
+#salenTitta { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+#tittaNamn, #lobbyNamn { margin: 0; color: var(--hi); font-weight: normal; letter-spacing: 0.3em; font-size: 1.3em; }
+#tittaOm, #tittaLage { margin: 0; font-size: 13px; line-height: 1.5; }
+#tittaOm { opacity: 0.75; }
+#tittaVandrare { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+.lobbyVandrare.tom { color: var(--dim); font-style: italic; }
+#salenKlivIn {
+  background: none;
+  border: 1px solid var(--fg);
+  color: var(--hi);
+  font: inherit;
+  padding: 8px 20px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+#salenKlivIn:hover:not(:disabled), #salenKlivIn:focus-visible { border-color: var(--hi); outline: none; }
+#salenKlivIn:disabled { opacity: 0.4; cursor: default; }
+/* Ett smalt fönster: det valda tornet under listan. */
+@media (max-width: 900px) {
+  #salenYta { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  #salenTorn { position: static; }
 }
 #salenBox h1 { margin: 0; color: var(--hi); font-weight: normal; letter-spacing: 0.4em; text-align: center; }
 #salenBox .salenText, #salenNote, #salenTom { margin: 0; text-align: center; font-size: 13px; line-height: 1.5; }
@@ -1646,20 +1702,15 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 #bokSida .bok-rad.spar { color: #5a4a36; }
 #bokSida .bok-rad.bad { color: #8a2a18; }
 
-/* Lobbyn vid tornets fot (docs/lobbyn.md, renderLobby i app.js): som
-   salen, en kolumn i mitten, med vandrarna, läget och Redo. */
-#lobbyscreen { align-items: flex-start; justify-content: center; overflow-y: auto; }
+/* Lobbyn vid tornets fot (docs/lobbyn.md, renderLobby i app.js): till
+   höger i salen, med vandrarna, läget och Redo. */
 #lobbyBox {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  width: min(36em, 100% - 32px);
-  margin: 6vh auto 40px;
-  text-align: center;
+  width: 100%;
 }
-#lobbyBild { width: min(100%, 30em); }
-#lobbyBild:empty { display: none; }
 .lobbyScen { display: block; width: 100%; height: auto; overflow: visible; }
 .lobbyScen .sol path { fill: #ff9a5a; opacity: 0.75; }
 .lobbyScen .sol .rand { fill: var(--bg); }
@@ -1681,7 +1732,6 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .lobbyScen .lykta.tand .sken { animation: none; }
 }
-#lobbyNamn { margin: 0; color: var(--hi); font-weight: normal; letter-spacing: 0.3em; }
 #lobbyOm, #lobbyLage, #lobbyForra { margin: 0; font-size: 13px; line-height: 1.5; }
 #lobbyOm, #lobbyForra { opacity: 0.75; }
 #lobbyForra[hidden] { display: none; }
