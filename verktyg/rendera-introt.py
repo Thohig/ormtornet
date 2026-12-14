@@ -1,13 +1,19 @@
 # Renderar introts torn (docs/introt-i-blender.md): bygger scenen från
-# grunden, sparar den som modeller/intro/tornet.blend och renderar lagren
-# skymningen och blixten till mappen som anges efter --.
+# grunden, sparar den som modeller/intro/tornet.blend och renderar tornet
+# i skymningen och i blixten till web/bilder/, eller till mappen som anges
+# efter --.
 #
 #   /Applications/Blender.app/Contents/MacOS/Blender --background \
-#     --factory-startup --python verktyg/rendera-introt.py -- <mapp>
+#     --factory-startup --python verktyg/rendera-introt.py [-- <mapp> [hela]]
+#
+# Bilderna till sidan är bara tornet, utan himmel och mark, som WebP med
+# genomskinlighet: solen, stjärnorna, horisonten, skuggan, molnen, regnet
+# och blixtens himmel är kvar i introts SVG och kod (web/index.html), och
+# tornet står där SVG:ns torn stod. Med "hela" efter mappen renderas hela
+# scenen med himmel och sol som PNG, som i provet.
 #
 # Allt i scenen står här, så att en ändring görs i skriptet och inte för
-# hand i .blend-filen. Molnen, regnet och blixtens himmel är kvar i kod på
-# sidan; de renderas inte.
+# hand i .blend-filen.
 
 import math
 import os
@@ -16,7 +22,9 @@ import sys
 import bpy
 
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UT = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else os.path.join(ROT, "web", "bilder")
+ARG = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+UT = ARG[0] if ARG else os.path.join(ROT, "web", "bilder")
+HELA = "hela" in ARG[1:]
 BREDD, HOJD = 1360, 600  # dubbla scenens mått (680 × 300 i web/index.html)
 
 
@@ -31,7 +39,6 @@ def farg(hexa):
 
 # Färgerna från sidan: sandstenen (--fg), solen och mörkret.
 SANDSTEN = farg("#d8c391")
-FOG = farg("#5e5138")
 MARK = farg("#2a241a")
 SOL = farg("#ff9a5a")
 NATT = farg("#0d0f14")
@@ -120,9 +127,11 @@ def toon(namn, bas, murverk=False):
         tegel = n.new("ShaderNodeTexBrick")
         tegel.inputs["Color1"].default_value = bas
         tegel.inputs["Color2"].default_value = tuple(c * 0.9 for c in bas[:3]) + (1,)
-        tegel.inputs["Mortar"].default_value = FOG
-        tegel.inputs["Scale"].default_value = 2.4
-        tegel.inputs["Mortar Size"].default_value = 0.035
+        # Fogarna bara lite mörkare än stenen: på sidan är tornet runt 100
+        # punkter brett, och mörka fogar gör då hela muren grå.
+        tegel.inputs["Mortar"].default_value = tuple(c * 0.68 for c in bas[:3]) + (1,)
+        tegel.inputs["Scale"].default_value = 1.5
+        tegel.inputs["Mortar Size"].default_value = 0.03
         tegel.inputs["Brick Width"].default_value = 1.1
         tegel.inputs["Row Height"].default_value = 0.5
         tegel.offset = 0.5
@@ -163,7 +172,7 @@ def tornet():
     """Tornet: en fyrkantig kropp, vriden så att två sidor syns, med en
     krans av tinnar, en port i ett valv och några skottgluggar."""
     VRID = math.radians(28)
-    B, H = 4.2, 9.0
+    B, H = 4.2, 12.0
     kropp = lada("Tornet", (0, 0, H / 2), (B, B, H))
     # Porten: ett valv av en låda och en cylinder.
     port = lada("port", (0, -B / 2, 0.85), (1.05, 1.2, 1.7))
@@ -171,9 +180,9 @@ def tornet():
     valv = bpy.context.object
     valv.name = "valv"
     gluggar = []
-    for i, (x, z) in enumerate([(-1.1, 4.6), (1.1, 6.2), (0, 7.6)]):
+    for i, (x, z) in enumerate([(-1.1, 5.2), (1.1, 7.6), (0, 10.0)]):
         gluggar.append(lada("glugg%d" % i, (x, -B / 2, z), (0.16, 0.6, 0.75)))
-    for i, z in enumerate([3.4, 6.0]):
+    for i, z in enumerate([4.0, 8.2]):
         gluggar.append(lada("sidglugg%d" % i, (B / 2, -0.6 + i * 1.2, z), (0.6, 0.16, 0.75)))
     hal(kropp, [port, valv] + gluggar)
     # Kransen: en list som skjuter ut och tinnar på den.
@@ -197,6 +206,14 @@ def tornet():
     kontur = bpy.data.collections.new("Konturen")
     bpy.context.scene.collection.children.link(kontur)
     kontur.objects.link(kropp)
+    # Porten är mörk inuti: en mörk skiva i valvets botten, vriden med
+    # tornet.
+    d = -B / 2 + 0.55
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(-d * math.sin(VRID), d * math.cos(VRID), 1.1), rotation=(math.pi / 2, 0, VRID))
+    morker = bpy.context.object
+    morker.name = "Portens mörker"
+    morker.scale = (1.1, 2.3, 1)
+    morker.data.materials.append(platt("portens mörker", NATT))
     return kropp
 
 
@@ -292,11 +309,13 @@ def kameran():
     d = bpy.data.cameras.new("Kameran")
     d.lens = 50
     d.sensor_width = 36
-    # Horisonten 80 % ned i bilden, som i SVG:n: kameran står vågrätt
-    # och bilden förskjuts uppåt, så att murarna står lodrätt.
-    d.shift_y = 0.12
+    # Horisonten 80 % ned i bilden, som i SVG:n (y = 240 av 300): kameran
+    # står vågrätt och bilden förskjuts uppåt, så att murarna står
+    # lodrätt. Kameran står lågt, så att tornets fot hamnar strax under
+    # horisonten, där SVG:ns torn stod.
+    d.shift_y = 0.132
     o = bpy.data.objects.new("Kameran", d)
-    o.location = (0, -64, 2.2)
+    o.location = (0, -70, 0.6)
     o.rotation_euler = (math.radians(90), 0, 0)
     bpy.context.collection.objects.link(o)
     bpy.context.scene.camera = o
@@ -324,8 +343,13 @@ def konturen(s):
 
 
 def rendera(s, namn):
-    s.render.filepath = os.path.join(UT, namn)
-    s.render.image_settings.file_format = "PNG"
+    s.render.filepath = os.path.join(UT, namn + (".png" if HELA else ".webp"))
+    if HELA:
+        s.render.image_settings.file_format = "PNG"
+    else:
+        s.render.image_settings.file_format = "WEBP"
+        s.render.image_settings.color_mode = "RGBA"
+        s.render.image_settings.quality = 82
     bpy.ops.render.render(write_still=True)
 
 
@@ -334,9 +358,14 @@ def main():
     s = tom_scen()
     torn = tornet()
     sol = solen()
-    marken()
+    mark = marken()
     kameran()
     konturen(s)
+    if not HELA:
+        # Bara tornet: himlen, solen och marken finns på sidan.
+        s.render.film_transparent = True
+        sol.hide_render = True
+        mark.hide_render = True
     # Skymningen: solen bakom tornet till vänster, ett varmt motljus och
     # ett svagt kallt ljus från himlen.
     himlen(SKYMNING_LAG, SKYMNING_HOG, 0.12)
@@ -344,7 +373,7 @@ def main():
     fyll = ljus("Fyllnaden", 0.15, farg("#8a94c0"), (60, 0, 40))
     os.makedirs(os.path.join(ROT, "modeller", "intro"), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROT, "modeller", "intro", "tornet.blend"))
-    rendera(s, "intro-skymning.png")
+    rendera(s, "intro-skymning")
     # Blixten: himlen ljus och kall, solen bleknar, och ett hårt ljus
     # snett ovanifrån ger murarna skarpa skuggor.
     himlen(BLIXT_LAG, BLIXT_HOG, 0.25)
@@ -352,7 +381,7 @@ def main():
     fyll.data.energy = 0.0
     ljus("Blixten", 6.0, farg("#e4ecff"), (38, 0, 35))
     sol.hide_render = True
-    rendera(s, "intro-blixt.png")
+    rendera(s, "intro-blixt")
 
 
 main()

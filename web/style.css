@@ -154,6 +154,20 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 #scene.lit #sun { opacity: 0.15; }
 #scene.lit #shadow { stroke: #0d0f14; }
 
+/* Tornet renderat i Blender (docs/introt-i-blender.md): när bilderna har
+   laddats tonas de in och SVG:ns torn göms. Ögat står kvar, och porten
+   flyttas till den renderade porten så att den kan glimma. I blixten byts
+   skymningen mot tornet i blixtens ljus. */
+#tornbild { display: none; }
+#scene.renderad #tornbild { display: inline; animation: tornIn 1.6s ease-out; }
+@keyframes tornIn { from { opacity: 0; } to { opacity: 1; } }
+#tornbild image { transition: opacity 0.08s; }
+#tornBlixt { opacity: 0; }
+#scene.renderad.lit #tornSkymning { opacity: 0; }
+#scene.renderad.lit #tornBlixt { opacity: 1; }
+#scene.renderad #tower > path:not(#eye):not(#gate), #scene.renderad #tower > rect, #scene.renderad #scales { display: none; }
+#scene.renderad { transform-origin: 51.8% 77.5%; } /* övergången in genom den renderade porten */
+
 /* Ögat glöder en stund efter en blixt. */
 #scene #eye.glint { fill: #b8401c; transition: fill 0.4s; filter: drop-shadow(0 0 3px #ff6a2a); }
 
@@ -210,6 +224,7 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   #sun, #tower, #clouds .far, #clouds .near, #rumor:not(.fade), #scene #gate.glow { animation: none; }
+  #tornbild image { transition: opacity 0.8s; }
   #scene #gate.glow { fill: #4a3412; }
   #intro.entering #scene { transform: none; transition: opacity 1.2s ease-in 1.4s; }
   #intro.entering #gate { transform: none; }
