@@ -101,10 +101,6 @@ function lysande(farg: THREE.ColorRepresentation): THREE.Material {
   return m;
 }
 
-function morkare(farg: string, f: number): THREE.Color {
-  return new THREE.Color(farg).multiplyScalar(f);
-}
-
 const geometrier = new Map<string, THREE.BufferGeometry>();
 function geo(k: string, gor: () => THREE.BufferGeometry): THREE.BufferGeometry {
   let g = geometrier.get(k);
@@ -161,201 +157,365 @@ export const SOCKEL = 0.1;
 
 // ---- Vandrarna ----
 
-const HUD = 0xe4cfb2;
-const STOVEL = 0x2e2a26;
+// Vandrarna är mörka tennfigurer (väg C i docs/vandrarnas-grafik.md):
+// långa och smala, med små huvuden och en lätt framåtlutning, blek hud,
+// matta färger och trasiga fållar. Klassens kännetecken är stora, och
+// vandrarens färg sitter på det största: kåpan, rocken, kjolen eller
+// capen. Kläderna är koner som vidgar sig nedåt, så att de fångar
+// facklan, som lyser uppifrån. Ett svalt kantljus snett bakifrån skiljer
+// figuren från golvet.
+
+const HUD = 0xb4ad9c; // blek och gråaktig
 const TRA = 0x6b4f2e;
 const METALL = 0x9a9a92;
-const PERGAMENT = 0xe9dcc0;
 
-// Formen ger varje klass en egen kropp, så att klasserna går att skilja åt
-// uppifrån: bålens bredd upptill och nedtill, var bålen slutar nedtill (0
-// är en kåpa ända ner till golvet), hur långt fram vandraren lutar, hur
-// lång kappan på ryggen är (0 är ingen) och hur långt ut armarna sitter.
-interface Form {
-  topp: number;
-  botten: number;
-  nere: number;
-  lut: number;
-  kappa: number;
-  axel: number;
+// ton gör en färg mörkare och mattare. egen är vandrarens färg, som får
+// behålla mer av sin ton.
+function ton(c: THREE.ColorRepresentation, egen = false): THREE.Color {
+  const f = new THREE.Color(c);
+  const hsl = { h: 0, s: 0, l: 0 };
+  f.getHSL(hsl);
+  return egen ? f.setHSL(hsl.h, hsl.s * 0.8, hsl.l * 0.72) : f.setHSL(hsl.h, hsl.s * 0.55, hsl.l * 0.62);
 }
 
-const FORM: Record<string, Partial<Form>> = {
-  legoknekt: { topp: 0.24, botten: 0.33, kappa: 0.55, axel: 0.28 },
-  tjuv: { topp: 0.14, botten: 0.22, nere: 0.5, lut: 0.14, kappa: 0.78, axel: 0.18 },
-  ortkvinna: { topp: 0.16, botten: 0.37, nere: 0.1, kappa: 0.42 },
-  kartritare: { kappa: 0 },
-  ormtjusare: { kappa: 0.5 },
-  pilgrim: { topp: 0.17, botten: 0.4, nere: 0.02, kappa: 0 },
+// kant är lam med kantljuset: ett svalt ljus snett bakifrån, bara på
+// figuren, räknat i samma shader som den målade ytan.
+function kant(farg: THREE.ColorRepresentation): THREE.Material {
+  const c = new THREE.Color(farg);
+  const k = "kant" + c.getHexString();
+  let m = material.get(k);
+  if (!m) {
+    const n = new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+    n.onBeforeCompile = (s) => {
+      s.fragmentShader = s.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        `{
+        vec3 mV = isOrthographic ? vec3(0.0, 0.0, 1.0) : normalize(vViewPosition);
+        float mKant = clamp(dot(normal, mV), 0.0, 1.0);
+        float mUpp = dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
+        outgoingLight *= mix(0.3, 1.0, smoothstep(0.12, 0.6, mKant));
+        outgoingLight *= 1.0 - 0.4 * clamp(-mUpp, 0.0, 1.0);
+        outgoingLight += diffuseColor.rgb * 0.28 * smoothstep(0.45, 0.9, mUpp);
+        vec3 kL = normalize((viewMatrix * vec4(-0.7, 0.45, -0.7, 0.0)).xyz);
+        float kKant = pow(1.0 - mKant, 2.0);
+        outgoingLight += vec3(0.55, 0.68, 0.95) * 1.15 * kKant * clamp(dot(normal, kL) + 0.35, 0.0, 1.0);
+      }
+      #include <opaque_fragment>`,
+      );
+    };
+    n.customProgramCacheKey = () => "maladKant";
+    m = n;
+    material.set(k, m);
+  }
+  return m;
+}
+
+// d sätter en del i en färg som redan är tonad, på en plats.
+function d(g: THREE.BufferGeometry, farg: THREE.ColorRepresentation | THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
+  return del(g, farg instanceof THREE.Material ? farg : kant(farg), x, y, z);
+}
+// lathe ger en rund form ur en profil [radie, höjd] nerifrån och upp.
+function lathe(k: string, profil: [number, number][], sidor = 10): THREE.BufferGeometry {
+  return geo("lathe" + k, () => new THREE.LatheGeometry(profil.map(([r, h]) => new THREE.Vector2(r, h)), sidor));
+}
+// trasig är lathe med en hackig nedre kant, som en sliten fåll.
+function trasig(k: string, profil: [number, number][], sidor = 12): THREE.BufferGeometry {
+  return geo("trasig" + k, () => {
+    const g = new THREE.LatheGeometry(profil.map(([r, h]) => new THREE.Vector2(r, h)), sidor);
+    const p = g.attributes.position;
+    const lag = profil[0][1];
+    for (let i = 0; i < p.count; i++) {
+      if (p.getY(i) > lag + 0.001) continue;
+      const a = Math.atan2(p.getX(i), p.getZ(i));
+      p.setY(i, p.getY(i) + (Math.floor((a + Math.PI) * 6) % 3) * 0.05);
+    }
+    g.computeVertexNormals();
+    return g;
+  });
+}
+function cyl(k: string, rt: number, rb: number, h: number, n = 8): THREE.BufferGeometry {
+  return geo(`cyl${k}|${rt}|${rb}|${h}|${n}`, () => new THREE.CylinderGeometry(rt, rb, h, n));
+}
+function klot(r: number, n = 10): THREE.BufferGeometry {
+  return geo(`klot${r}|${n}`, () => new THREE.SphereGeometry(r, n, Math.max(6, n - 3)));
+}
+function lada(x: number, y: number, z: number): THREE.BufferGeometry {
+  return geo(`låda${x}|${y}|${z}`, () => new THREE.BoxGeometry(x, y, z));
+}
+function kon(r: number, h: number, n: number, oppen = false): THREE.BufferGeometry {
+  return geo(`kon${r}|${h}|${n}|${oppen}`, () => new THREE.ConeGeometry(r, h, n, 1, oppen));
+}
+function ring(r: number, t: number, n: number, m: number, bage = Math.PI * 2): THREE.BufferGeometry {
+  return geo(`ring${r}|${t}|${n}|${m}|${bage}`, () => new THREE.TorusGeometry(r, t, n, m, bage));
+}
+
+// Kroppen som klasserna bygger på: armarna och benen rör sig när
+// vandraren går, och huvudet sitter högst upp.
+interface Kropp {
+  g: THREE.Group; // allt som står på foten
+  kropp: THREE.Group; // det som rör sig med andningen
+  ben: THREE.Group[];
+  armar: { a: THREE.Group; fram: number; svang: number }[];
+}
+// arm hänger från axeln med armbågen böjd: vinkel framåt och ut åt sidan.
+// svang är hur mycket armen svänger när vandraren går.
+function arm(b: Kropp, farg: THREE.ColorRepresentation, sida: number, fram: number, ut = 0.15, lang = 0.46, svang = 0.5): THREE.Group {
+  const a = new THREE.Group();
+  a.position.set(sida * 0.22, 1.08, 0);
+  a.add(d(cyl("arm", 0.06, 0.05, lang, 6), farg, 0, -lang / 2, 0));
+  a.add(d(klot(0.055, 6), HUD, 0, -lang - 0.02, 0));
+  a.rotation.set(-fram, 0, sida * ut);
+  b.armar.push({ a, fram: -fram, svang });
+  return a;
+}
+function huvud(): THREE.Group {
+  const h = new THREE.Group();
+  h.position.y = 1.36;
+  h.scale.setScalar(0.82);
+  h.add(d(klot(0.17), HUD));
+  h.add(d(klot(0.028, 5), 0x1a1410, -0.06, 0.02, 0.15), d(klot(0.028, 5), 0x1a1410, 0.06, 0.02, 0.15));
+  return h;
+}
+// benpar ger två ben som svänger kring höften.
+function benpar(b: Kropp, farg: THREE.ColorRepresentation, hojd = 0.56): void {
+  const sko = ton(0x4a4038);
+  [-1, 1].forEach((s) => {
+    const ben = new THREE.Group();
+    ben.position.set(s * 0.1, hojd, 0);
+    ben.add(d(cyl("ben", 0.075, 0.065, hojd, 6), farg, 0, -hojd / 2, 0));
+    ben.add(d(lada(0.13, 0.07, 0.2), sko, 0, -hojd + 0.035, 0.03));
+    b.g.add(ben);
+    b.ben.push(ben);
+  });
+}
+
+// Klassernas egna delar. f är vandrarens färg (tonad), kf klassens färg
+// ur data/klasser.json (tonad) eller klassens egen.
+type Klass = (b: Kropp, f: THREE.Color, kf: (egen: number) => THREE.Color) => void;
+const N = {
+  morkt: ton(0x4a4038),
+  lader: ton(0x8a6440),
+  tra: ton(0x9a7048),
+  jarn: ton(0xb0b4b6),
+  linne: ton(0xeee4cc),
+  ort: ton(0x5f8a3e),
+  guld: ton(0xc9a040),
 };
-const VANLIG: Form = { topp: 0.17, botten: 0.3, nere: 0.44, lut: 0, kappa: 0.5, axel: 0.21 };
 
-const AXLAR = 1.08; // där bålen slutar upptill
-const HUVUD = 1.29; // huvudets mitt
-
-// vandrare bygger en vandrare i färgen farg. klassFarg är färgen på det
-// klassen bär (modell.farg i klasser.json), annars klassens egen. Manteln
-// över axlarna och kappan på ryggen har vandrarens färg, så att den syns
-// uppifrån även när hatten har klassens.
-export function vandrare(klass: string, farg: string, foremal: string[] = [], klassFarg?: string): Figur {
-  const kf = (egen: THREE.ColorRepresentation): THREE.ColorRepresentation => klassFarg || egen;
-  const form: Form = { ...VANLIG, ...FORM[klass] };
-  const g = new THREE.Group();
-  const tyg = lam(farg);
-  const huva = lam(morkare(farg, 0.5));
-
-  const ben = [-0.11, 0.11].map((x) => {
-    const b = del(hangande("ben", 0.075, 0.07, 0.46), lam(STOVEL), x, 0.46, 0);
-    g.add(b);
-    return b;
-  });
-  const kropp = new THREE.Group();
-  g.add(kropp);
-  // Lutar vandraren framåt vrids kroppen kring höften, inte kring fötterna.
-  kropp.rotation.x = form.lut;
-  kropp.position.z = -Math.sin(form.lut) * 0.46;
-
-  const hojd = AXLAR - form.nere;
-  const k = `torso${form.topp}|${form.botten}|${form.nere}`;
-  kropp.add(del(geo(k, () => new THREE.CylinderGeometry(form.topp, form.botten, hojd, 8)), tyg, 0, form.nere + hojd / 2, 0));
-  kropp.add(del(geo("hals", () => new THREE.CylinderGeometry(0.07, 0.08, 0.1, 6)), lam(HUD), 0, AXLAR + 0.02, 0));
-  kropp.add(del(geo("stortHuvud", () => new THREE.IcosahedronGeometry(0.2, 1)), lam(HUD), 0, HUVUD, 0));
-  // Ögonen, så att man ser vart vandraren tittar.
-  [-1, 1].forEach((s) => kropp.add(del(geo("vandraröga", () => new THREE.BoxGeometry(0.045, 0.05, 0.04)), lam(0x1a1410), s * 0.075, HUVUD - 0.02, 0.18)));
-
-  // Manteln: en krage över axlarna och en kappa som hänger på ryggen.
-  kropp.add(del(geo("mantel" + form.topp, () => new THREE.CylinderGeometry(0.15, form.topp + 0.16, 0.17, 9)), tyg, 0, AXLAR - 0.04, 0));
-  let kappa: THREE.Mesh | null = null;
-  if (form.kappa > 0) {
-    const langd = form.kappa;
-    const b = geo("kappa" + langd, () => {
-      const l = new THREE.BoxGeometry(0.44, langd, 0.035);
-      l.translate(0, -langd / 2, 0);
-      return l;
+const KLASSER: Record<string, Klass> = {
+  // Järnhatt med brätte, vapenrock i ens färg med ett kors, rund sköld i
+  // ens färg och ett kort svärd.
+  legoknekt(b, f, kf) {
+    benpar(b, N.lader);
+    const k = b.kropp;
+    k.add(d(lathe("lk", [[0.26, 0.5], [0.2, 1.0], [0.16, 1.12], [0.1, 1.16]]), N.jarn));
+    k.add(d(trasig("lk", [[0.36, 0.42], [0.3, 0.6], [0.22, 0.95], [0.17, 1.12], [0.1, 1.16]]), f));
+    k.add(d(lada(0.06, 0.4, 0.02), N.linne, 0, 0.78, 0.3), d(lada(0.24, 0.06, 0.02), N.linne, 0, 0.84, 0.29));
+    const h = huvud();
+    h.add(d(geo("järnhatt", () => new THREE.SphereGeometry(0.19, 10, 7).scale(1, 0.8, 1)), N.jarn, 0, 0.06, 0));
+    h.add(d(cyl("brätte", 0.33, 0.33, 0.03, 14), N.jarn, 0, 0.04, 0));
+    k.add(h);
+    const v = arm(b, N.jarn, 1, 0.5);
+    const svard = new THREE.Group();
+    svard.position.set(0, -0.5, 0.02);
+    svard.rotation.x = 1.2;
+    svard.add(d(lada(0.05, 0.62, 0.015), ton(0xc8ccd0), 0, 0.36, 0), d(lada(0.2, 0.035, 0.05), N.morkt, 0, 0.05, 0), d(cyl("fäste", 0.025, 0.025, 0.12, 5), N.lader, 0, -0.02, 0));
+    v.add(svard);
+    const sk = arm(b, N.jarn, -1, 0.9, 0.3, 0.46, 0.1);
+    const skold = new THREE.Group();
+    skold.position.set(0.02, -0.4, 0.12);
+    skold.rotation.x = Math.PI / 2 - 0.9;
+    skold.add(d(cyl("sköld", 0.27, 0.27, 0.05, 16), f), d(cyl("sköldkant", 0.29, 0.29, 0.035, 16), kf(0x9a7048), 0, -0.01, 0), d(klot(0.06, 8), N.jarn, 0, 0.04, 0));
+    sk.add(skold);
+    k.add(v, sk);
+  },
+  // Huva och kort cape i ens färg, framåtlutad, dolk i varje hand och en
+  // pung vid bältet.
+  tjuv(b, f, kf) {
+    benpar(b, N.morkt, 0.52);
+    const k = b.kropp;
+    k.rotation.x = 0.18;
+    k.position.z = -0.03;
+    const tunika = ton(0x6a6058);
+    k.add(d(lathe("tj", [[0.25, 0.48], [0.2, 0.75], [0.16, 1.0], [0.1, 1.14]]), tunika));
+    k.add(d(cyl("bälte", 0.245, 0.245, 0.06, 10), N.lader, 0, 0.62, 0), d(klot(0.07, 6), kf(0x8a6440), 0.17, 0.56, 0.12));
+    k.add(d(trasig("tj", [[0.4, 0.55], [0.32, 0.8], [0.22, 1.06], [0.12, 1.18]]), f));
+    const h = huvud();
+    h.position.y = 1.32;
+    h.add(d(kon(0.23, 0.42, 10, true), f, 0, 0.12, -0.04));
+    h.add(d(klot(0.2, 10), f, 0, 0.02, -0.04));
+    k.add(h);
+    [-1, 1].forEach((s) => {
+      const a = arm(b, tunika, s, 0.8, 0.35, 0.42, 0.25);
+      const dolk = d(lada(0.035, 0.26, 0.012), ton(0xd0d4d8), 0, -0.55, 0.12);
+      dolk.rotation.x = 1.4;
+      a.add(dolk);
+      k.add(a);
     });
-    kappa = del(b, tyg, 0, AXLAR - 0.04, -form.topp - 0.04);
-    kappa.rotation.x = 0.3;
-    kropp.add(kappa);
-  }
+  },
+  // Lång kjol och huvudduk i ens färg, ljus sjal, korg med örter på armen
+  // och en krokig stav med en knippa som hänger.
+  ortkvinna(b, f, kf) {
+    const k = b.kropp;
+    k.add(d(trasig("ok", [[0.42, 0.0], [0.36, 0.25], [0.26, 0.65], [0.18, 0.95], [0.1, 1.13]]), f));
+    const sjal = ton(0xc8b490);
+    k.add(d(lathe("oksjal", [[0.36, 0.74], [0.28, 0.92], [0.18, 1.08], [0.1, 1.16]], 12), sjal));
+    const snibb = d(kon(0.16, 0.36, 3), sjal, 0, 0.66, -0.22);
+    snibb.rotation.x = Math.PI + 0.25;
+    k.add(snibb);
+    const h = huvud();
+    h.add(d(geo("huvudduk", () => new THREE.SphereGeometry(0.2, 10, 7).scale(1, 1.05, 0.95)), f, 0, 0.04, -0.07));
+    h.add(d(kon(0.09, 0.2, 4), f, 0, -0.12, -0.17));
+    k.add(h);
+    const v = arm(b, f, -1, 0.35, 0.35, 0.46, 0.15);
+    const korg = new THREE.Group();
+    korg.position.set(0.02, -0.5, 0.1);
+    korg.rotation.x = 0.35;
+    korg.add(d(cyl("korg", 0.16, 0.12, 0.16, 10), N.tra));
+    korg.add(d(ring(0.14, 0.018, 4, 10, Math.PI), N.tra, 0, 0.08, 0));
+    for (let i = 0; i < 5; i++) korg.add(d(kon(0.04, 0.16, 4), N.ort, Math.cos(i * 1.3) * 0.08, 0.13, Math.sin(i * 1.3) * 0.08));
+    v.add(korg);
+    const h2 = arm(b, f, 1, 0.4, 0.1, 0.46, 0.15);
+    const stav = new THREE.Group();
+    stav.position.set(0, -0.48, 0.05);
+    stav.add(d(cyl("okstav", 0.028, 0.032, 1.5, 5), N.tra, 0, 0.3, 0));
+    stav.add(d(ring(0.1, 0.028, 4, 8, Math.PI * 1.2), N.tra, -0.1, 1.05, 0));
+    const knippa = d(kon(0.06, 0.2, 5), kf(0x5f8a3e), -0.19, 0.92, 0);
+    knippa.rotation.x = Math.PI;
+    stav.add(knippa);
+    stav.rotation.x = 0.4;
+    h2.add(stav);
+    k.add(v, h2);
+  },
+  // Lång rock i ens färg, platt mössa med en fjäder, kartor under armen,
+  // en kartrulle på ryggen och en fjäderpenna i handen.
+  kartritare(b, f, kf) {
+    benpar(b, N.morkt);
+    const k = b.kropp;
+    k.add(d(trasig("kr", [[0.38, 0.28], [0.3, 0.6], [0.2, 0.98], [0.15, 1.1], [0.1, 1.15]]), f));
+    k.add(d(cyl("krbälte", 0.255, 0.27, 0.05, 10), N.lader, 0, 0.78, 0));
+    k.add(d(lada(0.1, 0.36, 0.02), N.linne, 0, 0.88, 0.22));
+    const rulle = d(cyl("kartrulle", 0.08, 0.08, 0.72, 8), N.lader, 0, 0.95, -0.27);
+    rulle.rotation.z = 0.55;
+    k.add(rulle, d(cyl("rullock", 0.085, 0.085, 0.06, 8), N.guld, 0.2, 1.24, -0.27));
+    const h = huvud();
+    const mossa = ton(0x5a4a3c);
+    h.add(d(cyl("mössa", 0.19, 0.2, 0.09, 12), mossa, 0, 0.13, 0), d(cyl("mössbrätte", 0.27, 0.27, 0.025, 12), mossa, 0, 0.09, 0));
+    const fjader = d(kon(0.04, 0.38, 4), ton(0xe8e0c8), 0.14, 0.28, -0.05);
+    fjader.rotation.z = -0.6;
+    h.add(fjader);
+    k.add(h);
+    const v = arm(b, f, -1, 0.55, 0.25, 0.46, 0.15);
+    const kartor = new THREE.Group();
+    kartor.position.set(0.05, -0.38, 0.08);
+    kartor.rotation.z = Math.PI / 2;
+    const papper = kf(0xeee4cc);
+    for (let i = 0; i < 3; i++) kartor.add(d(cyl("karta", 0.045, 0.045, 0.4, 6), i === 1 ? papper.clone().multiplyScalar(0.85) : papper, 0, 0, i * 0.08 - 0.08));
+    v.add(kartor);
+    const h2 = arm(b, f, 1, 0.9, 0.2, 0.46, 0.2);
+    const penna = d(kon(0.03, 0.3, 4), ton(0xf0ead8), 0, -0.55, 0.1);
+    penna.rotation.x = 1.0;
+    h2.add(penna);
+    k.add(v, h2);
+  },
+  // Vida byxor, väst och stor turban i ens färg med en sten, flöjten mot
+  // munnen och korgen vid fötterna med ormen som reser sig.
+  ormtjusare(b, f, kf) {
+    const k = b.kropp;
+    [-1, 1].forEach((s) => {
+      const ben = new THREE.Group();
+      ben.position.set(s * 0.11, 0.56, 0);
+      const byxa = d(lathe("byxa", [[0.06, 0.0], [0.13, 0.1], [0.12, 0.4], [0.1, 0.56]], 8), N.linne, 0, -0.56, 0);
+      ben.add(byxa);
+      b.g.add(ben);
+      b.ben.push(ben);
+    });
+    k.add(d(trasig("ot", [[0.3, 0.5], [0.24, 0.75], [0.17, 1.02], [0.1, 1.14]], 10), f));
+    k.add(d(cyl("skärp", 0.275, 0.28, 0.1, 10), N.guld, 0, 0.62, 0));
+    const h = huvud();
+    for (let i = 0; i < 3; i++) {
+      const varv = d(ring(0.17 - i * 0.025, 0.07, 6, 12), f, 0, 0.1 + i * 0.07, 0);
+      varv.rotation.x = Math.PI / 2;
+      h.add(varv);
+    }
+    h.add(d(klot(0.13, 8), f, 0, 0.24, 0), d(klot(0.04, 6), ton(0x3fc0a0), 0, 0.12, 0.2));
+    k.add(h);
+    [-1, 1].forEach((s) => k.add(arm(b, ton(0xb0703e), s, 1.45, 0.35, 0.42, 0.05)));
+    const flojt = d(cyl("flöjt", 0.022, 0.03, 0.44, 6), N.tra, 0, 1.26, 0.32);
+    flojt.rotation.x = 1.25;
+    k.add(flojt);
+    const korg = new THREE.Group();
+    korg.position.set(0.3, 0, 0.32);
+    korg.add(d(lathe("ormkorg", [[0.1, 0], [0.15, 0.08], [0.13, 0.2], [0.1, 0.22]], 10), N.tra));
+    const orm = kf(0x6d8040);
+    korg.add(d(geo("korgorm", () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, 0.18, 0], [0.02, 0.35, 0.03], [-0.03, 0.5, 0.0], [0.0, 0.58, 0.06]].map(([x, y, z]) => new THREE.Vector3(x, y, z))), 16, 0.035, 6)), orm));
+    korg.add(d(geo("korgormhuvud", () => new THREE.SphereGeometry(0.05, 6, 6).scale(1, 0.7, 1.4)), orm, 0.0, 0.6, 0.09));
+    b.g.add(korg);
+  },
+  // Lång kåpa i ens färg, axelkrage, bred hatt med en pilgrimsmussla, hög
+  // stav med en kalebass och en väska på sidan.
+  pilgrim(b, f, kf) {
+    const k = b.kropp;
+    k.add(d(trasig("pg", [[0.4, 0.0], [0.34, 0.3], [0.24, 0.72], [0.17, 1.0], [0.1, 1.12]]), f));
+    const krage = ton(0x8a7a64);
+    k.add(d(lathe("pgkrage", [[0.34, 0.8], [0.26, 0.97], [0.16, 1.1], [0.1, 1.15]], 12), krage));
+    k.add(d(lada(0.16, 0.18, 0.08), N.lader, -0.27, 0.62, 0.05));
+    const rem = d(lada(0.04, 0.7, 0.02), N.lader, -0.05, 0.9, 0.23);
+    rem.rotation.z = -0.55;
+    k.add(rem);
+    const h = huvud();
+    const hatt = kf(0x6a5a48);
+    h.add(d(cyl("pghatt", 0.16, 0.19, 0.16, 12), hatt, 0, 0.17, 0));
+    const bratte = d(cyl("pgbrätte", 0.38, 0.38, 0.03, 16), hatt, 0, 0.09, 0);
+    bratte.rotation.x = -0.25;
+    h.add(bratte);
+    h.add(d(geo("mussla", () => new THREE.SphereGeometry(0.06, 6, 6).scale(1, 1, 0.4)), ton(0xf0e6d0), 0, 0.2, 0.17));
+    k.add(h);
+    k.add(arm(b, krage, -1, 0.2, 0.2));
+    const v = arm(b, krage, 1, 0.55, 0.15, 0.46, 0.1);
+    const stav = new THREE.Group();
+    stav.position.set(0, -0.48, 0.04);
+    stav.rotation.x = 0.55;
+    stav.add(d(cyl("pgstav", 0.03, 0.03, 1.9, 5), N.tra, 0, 0.5, 0), d(geo("kalebass", () => new THREE.SphereGeometry(0.07, 8, 6).scale(1, 1.3, 1)), ton(0xb08a40), 0.07, 1.18, 0));
+    v.add(stav);
+    k.add(v);
+  },
+};
 
-  // Armarna svänger kring axlarna. Den högra (vid +x) bär klassens föremål.
-  const armar = [1, -1].map((s) => {
-    const a = new THREE.Group();
-    a.position.set(s * form.axel, 1.02, 0);
-    a.rotation.z = s * 0.22;
-    a.add(del(hangande("arm", 0.05, 0.045, 0.42, 5), tyg));
-    a.add(del(geo("hand", () => new THREE.IcosahedronGeometry(0.055, 0)), lam(HUD), 0, -0.44, 0));
-    kropp.add(a);
-    return a;
-  });
-  const [bar, annan] = armar;
-  let fram = 0; // hur långt fram armen med föremålet hålls
+// En klass utan egen form får en enkel kåpa med huva.
+const VANLIG: Klass = (b, f) => {
+  benpar(b, N.morkt);
+  const k = b.kropp;
+  k.add(d(trasig("vanlig", [[0.34, 0.4], [0.28, 0.65], [0.2, 0.98], [0.1, 1.14]]), f));
+  const h = huvud();
+  h.add(d(kon(0.23, 0.42, 10, true), f, 0, 0.12, -0.04), d(klot(0.2, 10), f, 0, 0.02, -0.04));
+  k.add(h);
+  [-1, 1].forEach((s) => k.add(arm(b, f, s, 0.2, 0.18)));
+};
 
-  // Huvudbonaden.
-  const hatt = (brattet: number, farg: THREE.ColorRepresentation) => {
-    kropp.add(del(geo("brätte" + brattet, () => new THREE.CylinderGeometry(brattet, brattet, 0.03, 10)), lam(farg), 0, HUVUD + 0.15, 0));
-    kropp.add(del(geo("kulle", () => new THREE.CylinderGeometry(0.15, 0.19, 0.2, 8)), lam(farg), 0, HUVUD + 0.26, 0));
-  };
-  const luva = (m: THREE.Material) => {
-    const h = del(geo("storHuva", () => new THREE.ConeGeometry(0.25, 0.44, 8)), m, 0, HUVUD + 0.2, -0.05);
-    h.rotation.x = -0.28;
-    kropp.add(h);
-  };
-  // stav är en stav i handen, med något överst.
-  const stav = (langd: number, topp?: THREE.Object3D) => {
-    const s = del(geo("stav" + langd, () => new THREE.CylinderGeometry(0.025, 0.03, langd, 5)), lam(TRA), 0, -0.44 + langd * 0.4, 0.05);
-    bar.add(s);
-    if (topp) {
-      topp.position.set(0, -0.44 + langd * 0.9, 0.05);
-      bar.add(topp);
-    }
-    fram = -0.2;
-  };
-
-  switch (klass) {
-    case "legoknekt": {
-      // Bred, med hjälm och axelskydd av järn.
-      const metall = lam(METALL);
-      kropp.add(del(geo("storHjälm", () => new THREE.SphereGeometry(0.23, 9, 5, 0, Math.PI * 2, 0, Math.PI / 2)), metall, 0, HUVUD + 0.01, 0));
-      kropp.add(del(geo("hjälmkant", () => new THREE.CylinderGeometry(0.245, 0.245, 0.04, 9)), metall, 0, HUVUD + 0.02, 0));
-      kropp.add(del(geo("näsa", () => new THREE.BoxGeometry(0.035, 0.13, 0.03)), metall, 0, HUVUD - 0.03, 0.22));
-      [-1, 1].forEach((s) => {
-        const p = del(geo("axelskydd", () => new THREE.SphereGeometry(0.14, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2)), metall, s * 0.27, 1.02, 0);
-        p.rotation.z = -s * 0.35;
-        kropp.add(p);
-      });
-      const skold = del(geo("sköld", () => new THREE.CylinderGeometry(0.28, 0.28, 0.05, 8)), lam(kf(0x7a5a32)), -0.42, 0.78, 0.06);
-      skold.rotation.z = Math.PI / 2;
-      kropp.add(skold);
-      kropp.add(del(geo("buckla", () => new THREE.IcosahedronGeometry(0.06, 0)), metall, -0.46, 0.78, 0.06));
-      bar.add(del(geo("svärd", () => new THREE.BoxGeometry(0.04, 0.55, 0.06)), metall, 0, -0.64, 0.08));
-      break;
-    }
-    case "tjuv": {
-      // Smal och framåtböjd, med en lång kappa och säcken på ryggen.
-      luva(lam(kf(0x2a2a30)));
-      kropp.add(del(geo("säck", () => new THREE.IcosahedronGeometry(0.17, 0)), lam(0x6a5434), 0.1, 0.78, -0.3));
-      bar.add(del(geo("dolk", () => new THREE.BoxGeometry(0.03, 0.22, 0.05)), lam(METALL), 0, -0.52, 0.06));
-      break;
-    }
-    case "ortkvinna":
-      // Kjol ända ner till fötterna, staven med en blomma och korgen.
-      luva(huva);
-      stav(1.35, del(geo("blomma", () => new THREE.IcosahedronGeometry(0.08, 0)), lam(kf(0xe070b0))));
-      kropp.add(del(geo("korg", () => new THREE.CylinderGeometry(0.14, 0.1, 0.15, 8)), lam(0x8a6a3a), -0.36, 0.62, 0.1));
-      break;
-    case "kartritare": {
-      // Ett koger fullt av kartrullar på ryggen och en rulle i handen.
-      luva(huva);
-      const pergament = lam(kf(PERGAMENT));
-      kropp.add(del(geo("koger", () => new THREE.CylinderGeometry(0.13, 0.11, 0.42, 8)), lam(0x7a5a34), 0, 0.86, -0.27));
-      [[-0.06, 0.02], [0.05, 0.05], [0, -0.05]].forEach(([x, z], i) => {
-        const r = del(geo("ryggrulle", () => new THREE.CylinderGeometry(0.045, 0.045, 0.5, 7)), pergament, x, 1.05 + i * 0.03, -0.27 + z);
-        r.rotation.z = x * 2;
-        kropp.add(r);
-      });
-      const rulle = del(geo("rulle", () => new THREE.CylinderGeometry(0.055, 0.055, 0.44, 8)), pergament, 0, -0.46, 0.08);
-      rulle.rotation.z = Math.PI / 2;
-      bar.add(rulle);
-      fram = -0.6;
-      break;
-    }
-    case "ormtjusare": {
-      // En turban och ormen kring axlarna.
-      const vit = lam(0xd9cdae);
-      const turban = del(geo("turban", () => new THREE.TorusGeometry(0.17, 0.08, 6, 12)), vit, 0, HUVUD + 0.13, 0);
-      turban.rotation.x = Math.PI / 2;
-      kropp.add(turban);
-      kropp.add(del(geo("turbantopp", () => new THREE.SphereGeometry(0.17, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2)), vit, 0, HUVUD + 0.15, 0));
-      const orm = del(geo("axelorm", () => new THREE.TorusGeometry(0.23, 0.05, 5, 14)), lam(kf(0x6d8040)), 0, AXLAR + 0.05, 0);
-      orm.rotation.x = Math.PI / 2;
-      kropp.add(orm);
-      const flojt = del(geo("flöjt", () => new THREE.CylinderGeometry(0.025, 0.025, 0.36, 6)), lam(TRA), 0, -0.48, 0.1);
-      flojt.rotation.x = Math.PI / 2;
-      bar.add(flojt);
-      fram = -0.9;
-      break;
-    }
-    case "pilgrim":
-      // En lång kåpa ända ner till golvet, bred hatt och vandringsstav.
-      hatt(0.4, kf(0x3a3530));
-      stav(1.7, del(geo("kalebass", () => new THREE.IcosahedronGeometry(0.09, 0)), lam(0x9a6a3a)));
-      break;
-    default:
-      luva(huva);
-  }
-  foremal.forEach((id) => fastPa(kropp, id, form.topp - VANLIG.topp));
+// vandrare bygger en vandrare i färgen farg. klassFarg är färgen på något
+// klassen bär (modell.farg i klasser.json), annars klassens egen.
+export function vandrare(klass: string, farg: string, foremal: string[] = [], klassFarg?: string): Figur {
+  const g = new THREE.Group();
+  const kropp = new THREE.Group();
+  const b: Kropp = { g: new THREE.Group(), kropp, ben: [], armar: [] };
+  // Längre och smalare än en vanlig figur, lätt framåtlutad.
+  b.g.scale.set(0.9, 1.1, 0.9);
+  b.g.rotation.x = 0.07;
+  b.g.add(kropp);
+  g.add(b.g);
+  (KLASSER[klass] || VANLIG)(b, ton(farg, true), (egen) => ton(klassFarg || egen));
+  const lut = kropp.rotation.x;
+  foremal.forEach((id) => fastPa(kropp, id, 0.04));
 
   return {
     grupp: g,
     steg(t, gar) {
       const s = gar ? Math.sin(t / 115) : 0;
-      ben[0].rotation.x = s * 0.6;
-      ben[1].rotation.x = -s * 0.6;
-      annan.rotation.x = s * 0.5;
-      bar.rotation.x = fram + (fram ? s * 0.15 : -s * 0.5);
-      kropp.position.y = gar ? Math.abs(s) * 0.04 : Math.sin(t / 700) * 0.01;
-      if (kappa) kappa.rotation.x = 0.3 + (gar ? 0.15 + Math.abs(s) * 0.12 : Math.sin(t / 900) * 0.02);
+      b.ben.forEach((ben, i) => (ben.rotation.x = (i ? -s : s) * 0.6));
+      b.armar.forEach(({ a, fram, svang }, i) => (a.rotation.x = fram + (i % 2 ? s : -s) * svang));
+      kropp.position.y = gar ? Math.abs(s) * 0.04 : Math.sin(t / 800) * 0.01;
+      kropp.rotation.x = lut + (gar ? 0.05 : 0);
     },
   };
 }

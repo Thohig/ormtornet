@@ -7,7 +7,7 @@
 // Alla vyer ritas av en enda WebGLRenderer och kopieras till var sin
 // canvas, så att sidan inte behöver en WebGL-kontext per vy.
 import * as THREE from "three";
-import * as M from "../src/modeller";
+import * as M from "./modeller-forr";
 import * as K from "../src/krita";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 

@@ -6,6 +6,19 @@ spelar.
 
 ## 2026-12-14
 
+### Vandrarna som mörka tennfigurer
+
+- De sex klasserna har nya figurer på kartan (väg C i
+  docs/vandrarnas-grafik.md): längre och smalare, med små huvuden, blek
+  hud, matta färger och trasiga fållar. Vandrarens färg sitter på det
+  största (kåpan, rocken, kjolen eller capen), och klassens kännetecken
+  är stora: Legoknektens järnhatt och sköld, Tjuvens huva och dolkar,
+  Örtkvinnans korg och krokiga stav, Kartritarens mössa med fjäder och
+  kartrulle, Ormtjusarens turban, flöjt och orm i korgen, och Pilgrimens
+  breda hatt och stav.
+- Ett svalt kantljus snett bakifrån skiljer figurerna från golvet.
+- Varelserna är som förut; de kommer i ett senare steg.
+
 ### Rumskortet utan dubbla meningar
 
 - Står man kvar och allt i rummet är nytt, som ett galler som slår igen i
