@@ -1805,24 +1805,3 @@ body.loggenoppen #mapbox > #side { top: 8px; z-index: 15; }
 #mapbox > #side #logJourney { pointer-events: auto; width: min(56ch, 60vw); max-width: 100%; padding: 10px 12px; border: 1px solid var(--faint); border-radius: 8px; background: rgba(12, 13, 15, 0.94); color: var(--fg); text-shadow: none; }
 body.loggenoppen #mapbox > #side #hand { display: none; }
 
-/* Kombinationerna (docs/panelen-som-kort.md). */
-/* A. Ett kort från rundan glider upp på kortet det ändrar, som lyser till. */
-.okort.flygande { position: fixed; z-index: 40; perspective: 800px; pointer-events: none; transition: transform 0.65s cubic-bezier(0.3, 0.6, 0.3, 1), opacity 0.65s ease-in 0.2s; transform-origin: 50% 50%; }
-.okort.flygande .ok-inner { transform: rotateY(0deg); transition: none; }
-.palagd .ok-front, .palagd.hudkort, #hud.palagd { animation: palagd 1.1s ease-out; }
-@keyframes palagd { 0% { box-shadow: 0 0 0 3px #f0d890, 0 0 26px #e8a83a; } 100% { box-shadow: 0 0 0 0 transparent, 0 6px 22px rgba(0, 0, 0, 0.75); } }
-/* B. En hög av samma slag: korten under sticker fram. */
-.okort.stapel .ok-inner::before, .okort.stapel .ok-inner::after { content: ""; position: absolute; inset: 0; border-radius: 10px; border: 3px solid #3a2414; background: #d9c79c; transform: translate(5px, 5px) rotate(3deg); z-index: -1; }
-.okort.stapel .ok-inner::after { transform: translate(9px, 9px) rotate(6deg); }
-.ok-mot-n, .ok-mot-no { top: 2px !important; right: 2px !important; left: auto !important; bottom: auto !important; }
-.ok-mot-o, .ok-mot-so { right: 2px !important; bottom: 2px !important; top: auto !important; left: auto !important; }
-.ok-mot-s, .ok-mot-sv { left: 2px !important; bottom: 2px !important; top: auto !important; right: auto !important; }
-.ok-mot-v, .ok-mot-nv { left: 2px !important; top: 2px !important; right: auto !important; bottom: auto !important; }
-#chron .kortlek figure.stapel .minikort, #logJourney .kortlek figure.stapel .minikort { box-shadow: 4px 4px 0 -1px #d9c79c, 4px 4px 0 1px #3a2414; }
-/* C. Draget man gjorde, snett i hörnet av rundans kort. */
-.okort .ok-par, #spelkort > .ok-par { position: absolute; left: -34px; top: 46px; width: 54px; z-index: 3; transform: rotate(-9deg); perspective: 800px; pointer-events: none; }
-.ok-par .ok-front { padding: 4px 4px 3px; }
-.ok-par .ok-namn { font-size: 6px; letter-spacing: 0.04em; padding-bottom: 2px; }
-.ok-par .ok-bild { width: 42px; height: 36px; margin: 2px auto 0; }
-.ok-par .ok-pil { font-size: 11px; }
-#chron .kortlek figure.par, #logJourney .kortlek figure.par { transform: rotate(-5deg); opacity: 0.92; }

@@ -179,7 +179,6 @@ type journeyRound struct {
 	Heard string        `json:"hor,omitempty"`    // vad vandraren hörde
 	To    int           `json:"till,omitempty"`   // sista rundan, när tysta rundor har slagits ihop
 	Tower bool          `json:"tornet,omitempty"` // tornet (AI:n) styrde vandraren
-	Drag  string        `json:"drag,omitempty"`   // draget vandraren gjorde, bredvid rundans kort
 	quiet bool          // inget hände, eller vandraren stod bara kvar
 	stuck bool          // en tyst runda då vandraren satt fast
 }

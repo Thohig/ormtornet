@@ -36,9 +36,6 @@ type summaryMsg struct {
 	Round int           `json:"round"`
 	Lines []summaryLine `json:"lines"`
 	Kort  []gameCard    `json:"kort,omitempty"` // spelkorten, det viktigaste först (spelkort.go)
-	// Drag är draget vandraren gjorde, som sidan lägger bredvid rundans
-	// kort (docs/panelen-som-kort.md, C).
-	Drag string `json:"drag,omitempty"`
 }
 
 // snapshot sparar allas läge innan rundan avgörs.
@@ -98,9 +95,6 @@ func (g *Game) summarize(snap map[*Player]before, wakesBefore int) {
 		cards := g.roundCardsOf(p)
 		p.roundCards = nil
 		g.addJourney(p, lines, room, b.tower, b.stuck > 0, cards...)
-		if n := len(p.journal); n > 0 && p.journal[n-1].Round == g.round && !p.journal[n-1].quiet {
-			p.journal[n-1].Drag = b.action
-		}
 		var card []summaryLine
 		for _, l := range lines {
 			if !l.journey {
@@ -108,7 +102,7 @@ func (g *Game) summarize(snap map[*Player]before, wakesBefore int) {
 			}
 		}
 		if p.client != nil && (len(card) > 0 || len(cards) > 0) {
-			g.send(p.client, summaryMsg{T: "runda", Round: g.round, Lines: card, Kort: cards, Drag: b.action})
+			g.send(p.client, summaryMsg{T: "runda", Round: g.round, Lines: card, Kort: cards})
 		}
 	}
 }
