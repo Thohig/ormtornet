@@ -703,7 +703,7 @@ export function varelse(typ: string, farg?: string): Figur | null {
   inre.rotation.x = 0.1;
   const g = new THREE.Group();
   g.add(inre);
-  return { grupp: g, steg: fig.steg, dor: fig.dor, gor: fig.gor };
+  return { grupp: g, steg: fig.steg, dor: fig.dor, gor: fig.gor && ((slag, f, t) => fig.gor!.call(fig, slag, f, t)) };
 }
 
 const FARG: Record<string, number> = { krypare: 0xd8d0bf, yngel: 0x6d8040, fjallvakt: 0x62897f, gallgast: 0x8ac77f, benvaktare: 0xe8e0cc };
@@ -761,6 +761,21 @@ const VARELSER: Record<string, Bygg> = {
           b.rotation.z = s * 1.5 * e;
         });
       },
+      gor(slag, f) {
+        const s = Math.sin(Math.PI * f);
+        if (slag === "upp") this.dor(1 - f); // kryper upp ur golvet: döden baklänges
+        else if (slag === "anfall") {
+          // Reser framkroppen och hugger med frambenen.
+          kropp.rotation.x = -0.5 * s;
+          ben.forEach(({ b, i, s: sida }) => {
+            if (i === 3) b.rotation.z = -sida * 0.9 * s;
+          });
+        } else if (slag === "traffad") {
+          // Drar ihop sig, benen in.
+          kropp.scale.set(1 - 0.12 * s, 1, 1 - 0.12 * s);
+          ben.forEach(({ b, s: sida }) => (b.rotation.z = sida * 0.5 * s));
+        }
+      },
     };
   },
   // Det långa väsande: en ring av kroppen i en hög av damm, halsen i ett
@@ -799,6 +814,21 @@ const VARELSER: Record<string, Bygg> = {
         hals.scale.y = 1 - 0.8 * e;
         huvud.rotation.x = 0.35 + 1.1 * e;
         tunga.visible = false;
+      },
+      gor(slag, f) {
+        const s = Math.sin(Math.PI * f);
+        if (slag === "upp") {
+          // Reser sig ur en virvel av damm.
+          this.dor(1 - f);
+          hals.rotation.y += (1 - f) * 2.5;
+        } else if (slag === "anfall") {
+          // Drar huvudet bakåt och slår.
+          const bak = f < 0.45 ? f / 0.45 : 0;
+          const slag_ = f < 0.45 ? 0 : Math.sin((Math.PI * (f - 0.45)) / 0.55);
+          hals.rotation.x = -0.35 * bak + 0.55 * slag_;
+          huvud.position.z = 0.1 + 0.15 * slag_;
+          tunga.visible = false;
+        } else if (slag === "traffad") hals.rotation.y = Math.sin(f * Math.PI * 3) * 0.4 * s; // vrider sig
       },
     };
   },
@@ -867,6 +897,24 @@ const VARELSER: Record<string, Bygg> = {
         sk.rotation.z = -0.08 - 1.2 * e;
         skold.position.y = -0.4 - 0.3 * e;
       },
+      gor(slag, f) {
+        const s = Math.sin(Math.PI * f);
+        if (slag === "upp") {
+          // Kliver fram med två tunga steg.
+          const steg = Math.sin(f * Math.PI * 2);
+          g.position.z = -0.9 * (1 - ut(f));
+          ben[0].rotation.x = steg * 0.5;
+          ben[1].rotation.x = -steg * 0.5;
+          kropp.position.y = Math.abs(steg) * 0.05;
+        } else if (slag === "anfall") {
+          // Stöter med spjutet över skölden.
+          v.rotation.x = -0.12 - 1.3 * s;
+          spjut.position.z = 0.02 + 0.25 * s;
+        } else if (slag === "traffad" || slag === "garden") {
+          // Tar emot slaget med skölden.
+          sk.rotation.x = -0.4 - 0.5 * s;
+        }
+      },
     };
   },
   // Den grönaktiga skepnaden: en genomskinlig kåpa med taggig fåll, en
@@ -931,6 +979,21 @@ const VARELSER: Record<string, Bygg> = {
           if (o instanceof THREE.Mesh && o.material !== egen) o.visible = e < 0.5;
         });
       },
+      gor(slag, f, t) {
+        const s = Math.sin(Math.PI * f);
+        if (slag === "upp") this.dor(1 - f); // tonar fram ur luften
+        else if (slag === "anfall") {
+          // Glider fram med armarna framsträckta, tunnare.
+          kropp.position.z = 0.35 * s;
+          kropp.scale.set(1 - 0.25 * s, 1 + 0.1 * s, 1 - 0.25 * s);
+          armar.forEach((a) => (a.rotation.x = -0.6 * s));
+        } else if (slag === "traffad") {
+          // Flimrar och skakar.
+          kropp.visible = s < 0.05 || Math.sin(t / 30) > -0.6 * s;
+          kropp.position.x = Math.sin(t / 25) * 0.05 * s;
+        }
+        if (slag !== "traffad") kropp.visible = true;
+      },
     };
   },
   // Väsenet av vita ben: en stor bröstkorg av revben, en böjd ryggrad med
@@ -984,6 +1047,19 @@ const VARELSER: Record<string, Bygg> = {
           o.position.set(p.x + Math.cos(v) * 0.22 * e, p.y + (0.06 + (i % 3) * 0.04 - p.y) * e, p.z + Math.sin(v) * 0.22 * e);
           o.rotation.set(r.x + (Math.PI / 2) * e, r.y + v * e, r.z + 0.6 * Math.sin(v) * e);
         });
+      },
+      gor(slag, f) {
+        const s = Math.sin(Math.PI * f);
+        if (slag === "upp") this.dor(1 - f); // reser sig ur högen av ben
+        else if (slag === "anfall") {
+          // Höjer båda armarna och slår ner.
+          const upp = f < 0.5 ? f / 0.5 : 1 - (f - 0.5) / 0.5;
+          armar.forEach((a) => (a.rotation.x = -1.6 * upp + 0.4 * (f > 0.5 ? s : 0)));
+        } else if (slag === "traffad") {
+          // Kotorna far isär och dras tillbaka.
+          skalle.position.y = 1.42 + 0.12 * s;
+          armar.forEach((a, i) => (a.position.x = (i ? 1 : -1) * (0.3 + 0.1 * s)));
+        }
       },
     };
   },
@@ -1113,7 +1189,10 @@ export function orm(): Orm {
     steg(t, sov, vaken) {
       const [period, mangd] = ANDNING[sov] || ANDNING[-1];
       const andas = Math.sin((t / period) * Math.PI * 2);
-      ringar.scale.set(1 + andas * mangd, 1 + andas * mangd * 1.6, 1 + andas * mangd);
+      // När den vaknar drar ringarna ihop sig.
+      const f0 = vaken / VAKEN_MS;
+      const drag = f0 < 1 ? Math.sin(Math.PI * Math.min(1, f0 * 1.5)) * 0.07 : 0;
+      ringar.scale.set(1 + andas * mangd - drag, 1 + andas * mangd * 1.6 + drag, 1 + andas * mangd - drag);
       // Nästan vaken: huvudet rör sig oroligt i sömnen.
       const oro = sov === 2 ? Math.sin(t / 380) * 0.06 : 0;
       // Uppvaknandet: huvudet reser sig, munnen öppnas och tungan
@@ -1122,15 +1201,24 @@ export function orm(): Orm {
       const lyft = f < 1 ? ut(f * 7) * (1 - ut((f - 0.75) * 4)) : 0;
       huvud.position.copy(vila).addScaledVector(fram, lyft * 0.15);
       huvud.position.y += 0.03 * andas + lyft * 0.85;
-      huvud.rotation.set(-0.35 * lyft + oro * 0.5, Math.PI / 4 + oro, 0);
+      // Vaken sveper huvudet över kammaren.
+      const svep = lyft > 0.5 ? Math.sin(f * Math.PI * 3) * 0.6 * lyft : 0;
+      huvud.rotation.set(-0.35 * lyft + oro * 0.5, Math.PI / 4 + oro + svep, 0);
       riktning.copy(huvud.position).sub(hals);
       halsen.scale.set(1, riktning.length(), 1);
       halsen.quaternion.setFromUnitVectors(upp, riktning.normalize());
       kake.rotation.x = 0.55 * lyft;
-      tunga.visible = lyft > 0.5 && Math.floor(t / 140) % 2 === 0;
+      // I lätt sömn smakar tungan luften ibland, och ett öga glipar.
+      const smakar = sov >= 1 && t % 5200 < 700;
+      tunga.visible = (lyft > 0.5 || smakar) && Math.floor(t / 140) % 2 === 0;
+      tunga.scale.setScalar(smakar && lyft <= 0.5 ? 1.5 : 1);
       const ser = lyft > 0.15;
-      slutna.forEach((o) => (o.visible = !ser));
-      oppna.forEach((o) => (o.visible = ser));
+      const glipar = !ser && sov === 2 && t % 7300 < 900;
+      slutna.forEach((o, i) => (o.visible = !ser && !(glipar && i === 1)));
+      oppna.forEach((o, i) => {
+        o.visible = ser || (glipar && i === 1);
+        o.scale.set(1, glipar && !ser ? 0.35 : 0.7, 1);
+      });
     },
   };
 }

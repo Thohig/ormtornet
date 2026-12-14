@@ -87,7 +87,6 @@ if (rrad) {
 // Varelserna i spelet nu. De står en stund, går en stund och dör, så att
 // man ser deras egna dödsrörelser.
 const VARELSER = ["krypare", "yngel", "fjallvakt", "gallgast", "benvaktare"];
-const SLINGA = 9000;
 const vrad = $("v-varelser");
 if (vrad) {
   const v = vy(vrad, 900, 230, KARTA_PPU * 1.4, new THREE.Vector3(0, 0.8, 0));
@@ -100,21 +99,47 @@ if (vrad) {
     v.scen.add(f.grupp);
     return f;
   }
+  // Faserna: dyker upp, står, anfaller, blir träffad, är trött och dör.
+  const FASER: [string, number][] = [["upp", 1300], ["står", 1200], ["anfall", 650], ["paus", 500], ["traffad", 520], ["trött", 1800], ["dör", 1700]];
+  const VARV = FASER.reduce((n, [, ms]) => n + ms, 0);
   v.rita = (t) => {
     // Ett nytt varv bygger om dem, eftersom en död figur inte reser sig.
-    const n = Math.floor(t / SLINGA);
+    const n = Math.floor(t / VARV);
     if (n !== varv) {
       varv = n;
       figs.forEach((f) => v.scen.remove(f.grupp));
       figs = VARELSER.map((typ, i) => bygg(typ, i));
     }
-    const x = t % SLINGA;
+    let x = t % VARV;
+    let fas = FASER[0][0], ms = FASER[0][1];
+    for (const [namn, langd] of FASER) {
+      if (x < langd) {
+        fas = namn;
+        ms = langd;
+        break;
+      }
+      x -= langd;
+    }
+    const f = x / ms;
     const text = document.getElementById("v-varelser-fas");
-    const fas = x < 3500 ? "står" : x < 6000 ? "går" : "dör";
     if (text && text.textContent !== fas) text.textContent = fas;
-    figs.forEach((f) => {
-      if (fas === "dör") f.dor?.(Math.min(1, (x - 6000) / 1300));
-      else f.steg(t, fas === "går");
+    figs.forEach((fig) => {
+      const m = (fig.grupp.userData.modell as THREE.Object3D | undefined) || fig.grupp;
+      m.position.set(0, G.SOCKEL, 0);
+      m.rotation.set(0, 0, 0);
+      if (fas === "dör") {
+        fig.dor?.(Math.min(1, f / 0.8));
+        return;
+      }
+      fig.steg(t, false);
+      if (RORELSE_MS[fas]) {
+        rorelse(m, fas, f, t);
+        fig.gor?.(fas, f, t);
+      }
+      if (fas === "trött") {
+        m.rotation.x += 0.16;
+        m.position.y -= 0.03;
+      }
     });
   };
 }

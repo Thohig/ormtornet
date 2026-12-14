@@ -6,6 +6,25 @@ spelar.
 
 ## 2026-12-14
 
+### Varelsernas och ormens rörelser
+
+- En varelse som dyker upp när man kommer in gör det på sitt sätt:
+  kryparen kryper upp ur golvet, ynglet reser sig ur en virvel av damm,
+  gestalten kliver fram med två tunga steg, skepnaden tonar fram och
+  benväsenet reser sig ur högen av ben (steg 7 i
+  docs/vandrarnas-grafik.md). Tornet skickar `ny` för varelsen rundan
+  efter att den dök upp.
+- Varje varelse anfaller och tar emot slag på sitt sätt: kryparen reser
+  framkroppen och hugger, ynglet drar huvudet bakåt och slår, gestalten
+  stöter med spjutet och tar emot med skölden, skepnaden glider fram
+  tunnare och flimrar när den träffas, och benväsenet höjer armarna och
+  slår ner, med kotorna som far isär när det träffas.
+- Efter en lång strid lutar sig varelsen fram och sjunker lite (`trott`,
+  samma som märket trött på motståndarkortet).
+- Ormen smakar luften med tungan i lätt sömn, och nästan vaken glipar
+  ett öga ibland. När den vaknar drar ringarna ihop sig och huvudet
+  sveper över kammaren.
+
 ### Vandrarnas rörelser för dragen
 
 - Armarna följer med i rörelserna på kartan: i anfallet höjs vapnet eller

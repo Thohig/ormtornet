@@ -135,6 +135,7 @@ interface Aktor {
   blixtStart?: number;
   ring?: THREE.Mesh; // den egna vandrarens ring
   pol?: THREE.Mesh; // ljuspölen kring den egna vandraren
+  trott?: boolean; // varelsen är trött efter en lång strid och lutar sig fram
 }
 
 const DOD_MS = 1300;
@@ -1217,6 +1218,11 @@ float puls() {
       modell.rotation.set(0, 0, 0);
       if (!a.dod || a.dodStart !== -Infinity) a.fig.steg(t, gar);
       this.gorRorelse(a, modell, t, gar);
+      if (a.trott && !a.dod) {
+        // Trött efter en lång strid: lutar sig fram och sjunker lite.
+        modell.rotation.x += 0.16;
+        modell.position.y -= 0.03;
+      }
       if (a.dod) {
         // Den döda faller när den har gjort det den gjorde. En figur med
         // en egen död (varelserna) faller på sitt sätt; de andra faller
@@ -1242,12 +1248,12 @@ float puls() {
     const ny = state.round !== undefined && this.runda !== undefined && state.round !== this.runda;
     const forsta = this.runda === undefined;
     this.runda = state.round;
-    const levande = (state.monsters || []).map((m) => ({ id: "m" + m.id, x: m.x, y: m.y, gjorde: m.gjorde, traffad: m.traffad }));
+    const levande = (state.monsters || []).map((m) => ({ id: "m" + m.id, x: m.x, y: m.y, gjorde: m.gjorde, traffad: m.traffad, ny: m.ny, trott: m.trott }));
     const fallna = (state.fallna || []).map((m) => ({ id: "m" + m.id, x: m.x, y: m.y, gjorde: m.gjorde, traffad: m.traffad }));
     const vandrare = state.players
       .filter((p) => !(p.status === "ute" || p.hidden || p.x < 0))
-      .map((p) => ({ id: "v" + p.id, x: p.x, y: p.y, gjorde: p.gjorde, traffad: p.traffad }));
-    const alla = [...vandrare, ...levande, ...fallna];
+      .map((p) => ({ id: "v" + p.id, x: p.x, y: p.y, gjorde: p.gjorde, traffad: p.traffad, ny: false, trott: false }));
+    const alla: { id: string; x: number; y: number; gjorde?: string; traffad?: boolean; ny?: boolean; trott?: boolean }[] = [...vandrare, ...levande, ...fallna];
     alla.forEach((f) => {
       const a = this.aktorer.get(f.id);
       if (!a) return;
@@ -1256,9 +1262,14 @@ float puls() {
       if (a.dod && !a.varDod) a.dodStart = forsta || a.skapad ? -Infinity : -1;
       if (!a.dod) a.dodStart = -Infinity;
       a.varDod = a.dod;
+      a.trott = !!f.trott;
+      const nyFigur = a.skapad;
       a.skapad = false;
       if (!ny) return;
       a.rorelser = [f.gjorde || "", f.traffad ? "traffad" : ""].filter((s) => s && RORELSE_MS[s]);
+      // En varelse som dök upp när man kom in kryper fram, reser sig eller
+      // tonar fram först (Figur.gor i modeller.ts).
+      if (f.ny && nyFigur && a.fig.gor) a.rorelser.unshift("upp");
       a.rorelseStart = -1;
       if (!a.rorelser.some((s) => s === "anfall" || s === "traffad" || s === "garden")) return;
       // Vänd figuren mot den den slåss med: en vandrare mot varelsen i
@@ -1285,6 +1296,8 @@ float puls() {
       const slag = a.rorelser[0];
       const f = (t - a.rorelseStart) / RORELSE_MS[slag];
       if (f >= 1) {
+        // Ställ armarna och delarna som de var efter rörelsen.
+        a.fig.gor?.(slag, 1, t);
         a.rorelser.shift();
         a.rorelseStart = -1;
       } else {

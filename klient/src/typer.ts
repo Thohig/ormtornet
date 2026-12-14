@@ -50,6 +50,8 @@ export interface Varelse {
   y: number;
   gjorde?: string; // varelsens val under rundan
   traffad?: boolean; // varelsen blev träffad under rundan
+  ny?: boolean; // varelsen dök upp under rundan
+  trott?: boolean; // striden mot varelsen är lång
 }
 
 export interface Tillstand {

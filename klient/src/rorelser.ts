@@ -4,7 +4,7 @@
 import * as THREE from "three";
 
 // Hur länge varje rörelse pågår, i millisekunder.
-export const RORELSE_MS: Record<string, number> = { anfall: 650, traffad: 520, ta: 800, sok: 800, drick: 900, garden: 2400, fast: 2000 };
+export const RORELSE_MS: Record<string, number> = { anfall: 650, traffad: 520, ta: 800, sok: 800, drick: 900, garden: 2400, fast: 2000, upp: 1300 };
 
 // rorelse ställer modellen (som tittar mot +z) mitt i en rörelse: f går från
 // 0 till 1, och s är 0 i början och slutet och 1 mitt i.

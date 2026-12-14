@@ -71,3 +71,31 @@ func TestGuardAndStuckForTheMap(t *testing.T) {
 		t.Fatalf("utan varelse: gjorde = %q", did)
 	}
 }
+
+// En varelse som dök upp när någon gick in i rummet är ny rundan efter,
+// men inte rundan därpå.
+func TestNewMonsterForTheMap(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	typ := g.data.Monster.Typer[0]
+	g.addMonster(&typ, p.X, p.Y)
+	m := g.monsters[len(g.monsters)-1]
+	m.born = g.round
+	g.round++
+	ny := func() bool {
+		for _, v := range g.stateFor(p).Monsters {
+			if v.ID == m.ID {
+				return v.New
+			}
+		}
+		t.Fatal("varelsen syns inte")
+		return false
+	}
+	if !ny() {
+		t.Fatal("varelsen är inte ny rundan efter")
+	}
+	g.round++
+	if ny() {
+		t.Fatal("varelsen är fortfarande ny")
+	}
+}

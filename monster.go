@@ -25,6 +25,9 @@ type Monster struct {
 	// figuren på kartan.
 	did string
 	hit bool
+	// born är rundan då varelsen dök upp i ett rum som någon gick in i
+	// (spawnMonster), 0 för de andra. Kartan låter den dyka upp rundan efter.
+	born int
 	// fightRounds är hur många rundor i rad någon har stridit mot varelsen,
 	// och lastFight den senaste av dem (weary).
 	fightRounds, lastFight int
@@ -41,6 +44,8 @@ type monsterView struct {
 	Model *ModelLook `json:"modell,omitempty"`  // färg och storlek på modellen
 	Did   string     `json:"gjorde,omitempty"`  // varelsens val under rundan, för figuren
 	Hit   bool       `json:"traffad,omitempty"` // varelsen blev träffad under rundan
+	New   bool       `json:"ny,omitempty"`      // varelsen dök upp under rundan, för figuren
+	Weary bool       `json:"trott,omitempty"`   // striden mot varelsen är lång (weary), för figuren
 	X     int        `json:"x"`
 	Y     int        `json:"y"`
 	HP    int        `json:"hp"`
@@ -196,6 +201,7 @@ func (g *Game) spawnMonster(x, y int) bool {
 		return false
 	}
 	g.addMonster(t, x, y)
+	g.monsters[len(g.monsters)-1].born = g.round
 	return true
 }
 
@@ -533,7 +539,7 @@ func (g *Game) viewsOf(ms []*Monster, me *Player, blind bool) []monsterView {
 		t := g.data.monsterType(m.Type)
 		out = append(out, monsterView{
 			ID: m.ID, Name: t.KortBestamd, Glyph: t.Tecken, Type: m.Type, Model: t.Modell, X: m.X, Y: m.Y, HP: m.HP, MaxHP: t.Liv,
-			Did: m.did, Hit: m.hit,
+			Did: m.did, Hit: m.hit, New: m.born > 0 && m.born == g.round-1, Weary: g.weary(m, true) > 0,
 		})
 	}
 	return out
