@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-14
 
+### Ljuspölen kring den egna vandraren
+
+- Den egna vandraren står i en mjuk, varm ljuspöl på golvet, så att man
+  hittar sig själv på kartan. Den blir svagt rödare på nivå 3 och 4,
+  som om ens egen lykta också förändras (steg 1 i
+  docs/vandrarnas-grafik.md).
+
 ### Figurerna går inte genom murarna
 
 - En figur som fick ett nytt drag medan den fortfarande gick, gick rakt

@@ -41,6 +41,9 @@ const FARG = {
 };
 const KANT_VARELSE = "#7a2418"; // varelsernas socklar har en mörkröd kant
 const RING = ["#c9a24f", "#c9a24f", "#c9a24f", "#c98a5a", "#c4483a"]; // per nivå
+// Ljuspölen kring den egna vandraren, per nivå: varm, och svagt rödare på
+// nivå 3 och 4, som om ens egen lykta också förändras.
+const POL = [0xffb060, 0xffb060, 0xffb060, 0xff9a58, 0xff7448];
 
 // Avslöjandet: tornets utseende följer nivån. På
 // nivå 2 andas kritan, på nivå 3 syns revbenen och hjärtslagen, på nivå 4
@@ -130,6 +133,7 @@ interface Aktor {
   blixt?: THREE.Mesh; // den röda ringen när figuren blir träffad
   blixtStart?: number;
   ring?: THREE.Mesh; // den egna vandrarens ring
+  pol?: THREE.Mesh; // ljuspölen kring den egna vandraren
 }
 
 // Hur länge varje rörelse pågår, i millisekunder.
@@ -1170,6 +1174,22 @@ float puls() {
       a.hall.remove(a.ring);
       a.ring = undefined;
     }
+    if (a.pol && !farg) {
+      a.hall.remove(a.pol);
+      a.pol = undefined;
+    }
+    if (farg && !a.pol) {
+      // Ljuspölen: en mjuk, varm fläck på golvet, så att man hittar sig själv.
+      a.pol = new THREE.Mesh(
+        this.yta(3.2),
+        new THREE.MeshBasicMaterial({ map: K.sken(), color: POL[this.niva()], transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }),
+      );
+      a.pol.rotation.x = -Math.PI / 2;
+      a.pol.position.y = 0.012;
+      a.pol.renderOrder = 1;
+      a.hall.add(a.pol);
+    }
+    if (a.pol) (a.pol.material as THREE.MeshBasicMaterial).color.setHex(POL[this.niva()]);
     if (!farg || a.ring) return;
     a.ring = new THREE.Mesh(this.yta(1.05), this.kritMaterial(K.liten(), farg, "liten", 1));
     a.ring.rotation.x = -Math.PI / 2;
