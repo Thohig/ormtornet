@@ -1,7 +1,8 @@
 # Renderar introts torn (docs/introt-i-blender.md): bygger scenen från
 # grunden, sparar den som modeller/intro/tornet.blend och renderar tornet
-# i skymningen och i blixten till web/bilder/, eller till mappen som anges
-# efter --.
+# i skymningen och i blixten och fjällen till web/bilder/, eller till
+# mappen som anges efter --. Salen visar samma skymning bakom tornlistan
+# (lobbyScene i web/app.js).
 #
 #   /Applications/Blender.app/Contents/MacOS/Blender --background \
 #     --factory-startup --python verktyg/rendera-introt.py [-- <mapp> [hela]]

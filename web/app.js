@@ -2204,7 +2204,19 @@ function lobbyScene(folk) {
     const torn = svgEl("g", { class: "torn" }, svg);
     svgEl("path", { d: "M300 90 V62 H313 V74 H323 V62 H337 V74 H347 V62 H357 V74 H367 V62 H380 V90 Z" }, torn);
     svgEl("rect", { x: 306, y: 88, width: 68, height: 152 }, torn);
-    svgEl("path", { d: "M328 240 V224 a12 12 0 0 1 24 0 V240 Z", class: "port" }, torn);
+    const port = svgEl("path", { d: "M328 240 V224 a12 12 0 0 1 24 0 V240 Z", class: "port" }, torn);
+    // Samma torn som i introt, renderat i Blender (docs/introt-i-blender.md),
+    // i samma mått som introts scen. Till dess bilden har laddats, eller
+    // om den inte går att ladda, står SVG:ns torn kvar.
+    const bild = new Image();
+    bild.onload = () => {
+      const im = svgEl("image", { x: 0, y: 0, width: 680, height: 300, class: "tornbild" }, torn);
+      im.setAttribute("href", bild.src);
+      torn.insertBefore(im, torn.firstChild);
+      port.setAttribute("d", "M347.5 248 V222.5 a4.5 4.5 0 0 1 9 0 V248 Z");
+      svg.classList.add("renderad");
+    };
+    bild.src = "bilder/intro-skymning.webp";
     svgEl("g", { class: "lyktor" }, svg);
   }
   folk = folk || [];

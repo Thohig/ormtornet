@@ -1700,6 +1700,8 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 .lobbyScen .horisont { fill: #7d6d4c; }
 .lobbyScen .torn > path, .lobbyScen .torn > rect { fill: #d8c391; }
 .lobbyScen .torn .port { fill: var(--bg); }
+.lobbyScen.renderad .torn > path:not(.port), .lobbyScen.renderad .torn > rect { display: none; }
+.lobbyScen .tornbild { animation: tornIn 1.6s ease-out; }
 .lobbyScen .krok { fill: none; stroke: #5a4f3a; stroke-width: 2; stroke-linecap: round; }
 .lobbyScen .lykta .lock { fill: #6b5c3e; }
 .lobbyScen .lykta .glas { fill: currentColor; opacity: 0.25; transition: opacity 0.6s; }
