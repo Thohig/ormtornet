@@ -6,6 +6,18 @@ spelar.
 
 ## 2026-12-14
 
+### Vandrarnas rörelser för dragen
+
+- Armarna följer med i rörelserna på kartan: i anfallet höjs vapnet eller
+  staven och slår framåt, vid sök sträcks handen mot golvet, vid dryck
+  går handen upp till munnen och den som blir träffad slänger armarna
+  bakåt (steg 3 i docs/vandrarnas-grafik.md).
+- Den som väntar mot en varelse håller garden hela rundan: hukar och
+  höjer vapnet och skölden. Den som sitter fast sliter i benen med små
+  ryck. Tornet skickar `garden` och `fast` som det vandraren gjorde.
+- Rörelserna står i `klient/src/rorelser.ts`, och sidan med det vi valt
+  (docs/skisser/valt.html) visar dem för alla sex klasser.
+
 ### Ljuspölen kring den egna vandraren
 
 - Den egna vandraren står i en mjuk, varm ljuspöl på golvet, så att man

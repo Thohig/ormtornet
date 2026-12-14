@@ -15,6 +15,10 @@ export interface Figur {
   // dor låter figuren falla på sitt eget sätt: f går från 0 till 1 och står
   // sedan kvar på 1. En figur utan dor faller framåt (se karta.ts).
   dor?(f: number): void;
+  // gor rör armarna, benen eller huvudet i en rörelse (anfall, traffad, ta,
+  // sok, drick, garden, fast), efter steg och utöver hela figurens rörelse i
+  // karta.ts. f går från 0 till 1 under rörelsen.
+  gor?(slag: string, f: number, t: number): void;
 }
 
 // ---- Delade material och geometrier ----
@@ -139,7 +143,7 @@ export function miniatyr(f: Figur, kant: THREE.ColorRepresentation, storlek = 1)
   g.add(fot, modell);
   g.userData.modell = modell;
   konturera(g);
-  return { grupp: g, steg: f.steg, dor: f.dor };
+  return { grupp: g, steg: f.steg, dor: f.dor, gor: f.gor };
 }
 
 // SOCKEL är sockelns höjd, där figuren står.
@@ -507,7 +511,54 @@ export function vandrare(klass: string, farg: string, foremal: string[] = [], kl
       kropp.position.y = gar ? Math.abs(s) * 0.04 : Math.sin(t / 800) * 0.01;
       kropp.rotation.x = lut + (gar ? 0.05 : 0);
     },
+    gor(slag, f, t) {
+      armRorelse(b, slag, f, t);
+    },
   };
+}
+
+// armRorelse rör vandrarens armar och ben i en rörelse. Den högra armen
+// (x > 0) bär vapnet eller staven, den vänstra skölden eller det andra.
+function armRorelse(b: Kropp, slag: string, f: number, t: number): void {
+  const s = Math.sin(Math.PI * f);
+  const hela = Math.max(0, Math.min(1, f * 6, (1 - f) * 6));
+  b.armar.forEach(({ a, fram }) => {
+    const hoger = a.position.x > 0;
+    switch (slag) {
+      case "anfall": {
+        // Upp och bakåt, sedan ett hugg framåt och ner.
+        if (!hoger) {
+          a.rotation.x = fram - 0.4 * s;
+          break;
+        }
+        const upp = f < 0.45 ? f / 0.45 : 1 - (f - 0.45) / 0.55;
+        const hugg = f < 0.45 ? 0 : Math.sin((Math.PI * (f - 0.45)) / 0.55);
+        a.rotation.x = fram - 2.2 * upp - 0.6 * hugg;
+        break;
+      }
+      case "garden": // vapnet och skölden höjs framför kroppen
+        a.rotation.x = fram - (hoger ? 0.9 : 1.2) * hela;
+        break;
+      case "traffad": // armarna slängs bakåt
+        a.rotation.x = fram + 0.5 * s;
+        break;
+      case "ta":
+      case "sok": // handen sträcks mot golvet
+        if (hoger) a.rotation.x = fram - 0.9 * s;
+        break;
+      case "drick": // handen upp till munnen
+        if (hoger) a.rotation.x = fram - 2.4 * s;
+        break;
+      case "fast": // armarna far åt sidan för att hålla balansen
+        a.rotation.x = fram + Math.sin(t / 90 + (hoger ? 0 : 2)) * 0.3 * hela;
+        break;
+    }
+  });
+  if (slag === "fast") {
+    // Benen rycker var för sig, som om de satt fast i något.
+    const h = Math.max(0, Math.min(1, f * 6, (1 - f) * 6));
+    b.ben.forEach((ben, i) => (ben.rotation.x = Math.max(0, Math.sin(t / 60 + i * 2.1)) * 0.5 * h));
+  }
 }
 
 // fastPa sätter ett föremål vandraren bär på kroppen: vid bältet, på bröstet,
@@ -652,12 +703,12 @@ export function varelse(typ: string, farg?: string): Figur | null {
   inre.rotation.x = 0.1;
   const g = new THREE.Group();
   g.add(inre);
-  return { grupp: g, steg: fig.steg, dor: fig.dor };
+  return { grupp: g, steg: fig.steg, dor: fig.dor, gor: fig.gor };
 }
 
 const FARG: Record<string, number> = { krypare: 0xd8d0bf, yngel: 0x6d8040, fjallvakt: 0x62897f, gallgast: 0x8ac77f, benvaktare: 0xe8e0cc };
 
-type Bygg = (g: THREE.Group, c: THREE.Color) => { steg: Figur["steg"]; dor: (f: number) => void };
+type Bygg = (g: THREE.Group, c: THREE.Color) => { steg: Figur["steg"]; dor: (f: number) => void; gor?: Figur["gor"] };
 
 const VARELSER: Record<string, Bygg> = {
   // Det bleka mångbenta: en ledad kropp i tre delar med ränder, åtta

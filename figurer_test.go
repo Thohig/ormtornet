@@ -41,3 +41,33 @@ func TestMovesAndFallenForTheMap(t *testing.T) {
 		t.Fatalf("rundan efter: fallna %+v, gjorde %q", st.Fallen, viewOf(st, p).Did)
 	}
 }
+
+// Kartan får veta att vandraren håller garden när hen väntar mot en
+// varelse, och att hen sliter i benen när hen sitter fast.
+func TestGuardAndStuckForTheMap(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	typ := g.data.Monster.Typer[0]
+	m := &Monster{ID: 78, Type: typ.ID, X: p.X, Y: p.Y, HP: 99}
+	g.monsters = append(g.monsters, m)
+	m.X, m.Y = p.X, p.Y
+	p.HP, p.Action = 50, actWait
+	g.resolve()
+	if p.Status == statusIn && m.X == p.X && m.Y == p.Y {
+		if did := viewOf(g.stateFor(p), p).Did; did != didGuard {
+			t.Fatalf("med varelsen i rummet: gjorde = %q", did)
+		}
+	}
+	g.monsters = nil
+	p.HP, p.Action, p.Stuck = 50, actWait, 2
+	g.resolve()
+	if did := viewOf(g.stateFor(p), p).Did; did != didStuck {
+		t.Fatalf("fast: gjorde = %q", did)
+	}
+	p.Stuck = 0
+	p.Action = actWait
+	g.resolve()
+	if did := viewOf(g.stateFor(p), p).Did; did != "" {
+		t.Fatalf("utan varelse: gjorde = %q", did)
+	}
+}

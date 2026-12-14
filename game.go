@@ -47,6 +47,13 @@ const (
 	actDrink  = "drick"
 )
 
+// Det figuren på kartan gör, utöver dragen: håller garden i en strid och
+// sliter i benen när den sitter fast (playerView.Did).
+const (
+	didGuard = "garden"
+	didStuck = "fast"
+)
+
 type Config struct {
 	AI           int    // önskat antal datorspelare
 	AbsentRounds int    // rundor innan AI tar över en frånvarande vandrare, 0 = aldrig
@@ -1827,6 +1834,10 @@ func (g *Game) resolve() {
 			active = append(active, p)
 			if p.Cellar == 0 && (isCombatAction(p.Action) || p.Action == actTake || p.Action == actSearch || p.Action == actDrink) {
 				p.did = p.Action
+			} else if p.Cellar == 0 && p.Stuck > 0 {
+				p.did = didStuck // sliter i benen (docs/vandrarnas-grafik.md)
+			} else if p.Cellar == 0 && p.Action == actWait && g.monsterAt(p.X, p.Y) != nil {
+				p.did = didGuard // håller garden mot varelsen
 			}
 		}
 	}

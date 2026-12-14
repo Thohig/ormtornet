@@ -7,6 +7,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import * as I from "./inredning";
 import * as K from "./krita";
 import * as M from "./modeller";
+import { RORELSE_MS, rorelse } from "./rorelser";
 import type { Figur } from "./modeller";
 import type { Rum, Tillstand, Utsnitt, Val } from "./typer";
 
@@ -136,34 +137,7 @@ interface Aktor {
   pol?: THREE.Mesh; // ljuspölen kring den egna vandraren
 }
 
-// Hur länge varje rörelse pågår, i millisekunder.
-const RORELSE_MS: Record<string, number> = { anfall: 650, traffad: 520, ta: 800, sok: 800, drick: 700 };
 const DOD_MS = 1300;
-
-// rorelse ställer modellen (som tittar mot +z) mitt i en rörelse: f går från
-// 0 till 1, och s är 0 i början och slutet och 1 mitt i.
-function rorelse(m: THREE.Object3D, slag: string, f: number, t: number): void {
-  const s = Math.sin(Math.PI * f);
-  switch (slag) {
-    case "anfall": // ett utfall framåt
-      m.position.z += 0.42 * s;
-      m.rotation.x += 0.35 * s;
-      break;
-    case "traffad": // ett ryck bakåt som skakar
-      m.position.z -= 0.2 * s;
-      m.position.x += Math.sin(t / 22) * 0.035 * s;
-      m.rotation.x -= 0.32 * s;
-      break;
-    case "ta":
-    case "sok": // ner på knä, framåtböjd
-      m.position.y -= 0.2 * s;
-      m.rotation.x += 0.5 * s;
-      break;
-    case "drick": // huvudet bakåt
-      m.rotation.x -= 0.28 * s;
-      break;
-  }
-}
 
 // kompassSvg ritar ett N med en pil åt det håll norr ligger på skärmen,
 // räknat från kamerans vinkel.
@@ -1286,7 +1260,7 @@ float puls() {
       if (!ny) return;
       a.rorelser = [f.gjorde || "", f.traffad ? "traffad" : ""].filter((s) => s && RORELSE_MS[s]);
       a.rorelseStart = -1;
-      if (!a.rorelser.some((s) => s === "anfall" || s === "traffad")) return;
+      if (!a.rorelser.some((s) => s === "anfall" || s === "traffad" || s === "garden")) return;
       // Vänd figuren mot den den slåss med: en vandrare mot varelsen i
       // rummet, annars mot en annan vandrare där; en varelse mot vandrarna.
       const motstandare = (f.id[0] === "v" ? [...levande, ...fallna, ...vandrare] : vandrare)
@@ -1313,7 +1287,10 @@ float puls() {
       if (f >= 1) {
         a.rorelser.shift();
         a.rorelseStart = -1;
-      } else rorelse(modell, slag, f, t);
+      } else {
+        rorelse(modell, slag, f, t);
+        a.fig.gor?.(slag, f, t);
+      }
     }
     if (a.blixt && a.blixtStart !== undefined) {
       const f = (t - a.blixtStart) / 600;
