@@ -9,6 +9,7 @@
 import * as THREE from "three";
 import * as M from "../src/modeller";
 import * as K from "../src/krita";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 const FARGER = ["#ffcc66", "#66e0ff", "#ff7a9a", "#9dff7a", "#c9a0ff", "#ff9a3c", "#3fd0b0", "#f2f2f2"]; // PLAYER_COLORS i web/map.js
 const KLASSER = ["legoknekt", "tjuv", "ortkvinna", "kartritare", "ormtjusare", "pilgrim"];
@@ -858,6 +859,259 @@ for (const efter of [false, true]) {
     }
   };
 }
+
+// ---- 9. Fria modeller ----
+
+// Modeller från KayKit och Quaternius (CC0, docs/fria-modeller.md), som
+// inte ligger i repot: de hämtas från docs/skisser/modeller-prov, en länk
+// till en mapp utanför repot. Finns de inte står en rad om det.
+const PROV = "modeller-prov/";
+const laddare = new GLTFLoader();
+const laddat = new Map<string, Promise<import("three/examples/jsm/loaders/GLTFLoader.js").GLTF>>();
+function hamta(fil: string) {
+  let p = laddat.get(fil);
+  if (!p) {
+    p = laddare.loadAsync(PROV + fil);
+    laddat.set(fil, p);
+  }
+  return p;
+}
+
+// maladKopia är malad i modeller.ts (som inte exporteras): kanterna
+// mörknar, undersidan blir mörkare och topparna fångar ljuset.
+function maladKopia(m: THREE.Material): void {
+  m.onBeforeCompile = (s) => {
+    s.fragmentShader = s.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      `{
+        vec3 mV = isOrthographic ? vec3(0.0, 0.0, 1.0) : normalize(vViewPosition);
+        float mKant = clamp(dot(normal, mV), 0.0, 1.0);
+        float mUpp = dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
+        outgoingLight *= mix(0.3, 1.0, smoothstep(0.12, 0.6, mKant));
+        outgoingLight *= 1.0 - 0.4 * clamp(-mUpp, 0.0, 1.0);
+        outgoingLight += diffuseColor.rgb * 0.28 * smoothstep(0.45, 0.9, mUpp);
+      }
+      #include <opaque_fragment>`,
+    );
+  };
+  m.customProgramCacheKey = () => "malad";
+}
+
+// skinnadKontur är konturen för en skinnad modell: skalet sticker ut d i
+// modellens egna enheter.
+function skinnadKontur(d: number): THREE.MeshBasicMaterial {
+  const k = new THREE.MeshBasicMaterial({ color: 0x0c0906, side: THREE.BackSide });
+  k.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>\n\ttransformed += normalize(objectNormal) * ${d.toFixed(4)};`);
+  };
+  k.customProgramCacheKey = () => "skinnadKontur" + d.toFixed(4);
+  return k;
+}
+
+interface Prov {
+  fil: string;
+  behall: RegExp; // delarna som hör till klassen; resten döljs
+  mantel?: RegExp; // delen som får vandrarens färg
+  farger?: Record<string, string>; // nya färger på namngivna material
+  klipp: Record<string, string>; // fasen till klippet
+  jamfor: string; // dagens klass eller varelse
+  hojd: "hojd" | "langd"; // vad som ska bli lika stort som dagens
+}
+const PROVEN: Record<string, Prov> = {
+  knight: {
+    fil: "kaykit/Knight.glb",
+    behall: /^(Knight_|1H_Sword$|Round_Shield)/,
+    mantel: /Cape/,
+    klipp: { vilar: "Idle", anfaller: "1H_Melee_Attack_Chop", "träffad": "Hit_A", "söker": "PickUp", "dör": "Death_A" },
+    jamfor: "legoknekt",
+    hojd: "hojd",
+  },
+  rogue: {
+    fil: "kaykit/Rogue_Hooded.glb",
+    behall: /^(Rogue_|Knife$)/,
+    mantel: /Cape/,
+    klipp: { vilar: "Idle", anfaller: "1H_Melee_Attack_Stab", "träffad": "Hit_A", "söker": "PickUp", "dör": "Death_A" },
+    jamfor: "tjuv",
+    hojd: "hojd",
+  },
+  mage: {
+    fil: "kaykit/Mage.glb",
+    behall: /^(Mage_|2H_Staff$)/,
+    mantel: /Cape/,
+    klipp: { vilar: "Idle", anfaller: "Spellcast_Shoot", "träffad": "Hit_A", "söker": "PickUp", "dör": "Death_A" },
+    jamfor: "ormtjusare",
+    hojd: "hojd",
+  },
+  snake: {
+    fil: "quaternius/Snake.glb",
+    behall: /./,
+    farger: { DarkGreen: "#4f5e2c", LightGreen: "#8a9a52" },
+    klipp: { vilar: "SnakeArmature|Snake_Idle", anfaller: "SnakeArmature|Snake_Attack", "träffad": "SnakeArmature|Snake_Jump", "söker": "SnakeArmature|Snake_Idle", "dör": "SnakeArmature|Snake_Idle" },
+    jamfor: "yngel",
+    hojd: "langd",
+  },
+};
+const PROVFASER: [string, number][] = [
+  ["vilar", 1500],
+  ["anfaller", 1100],
+  ["vilar", 700],
+  ["träffad", 800],
+  ["söker", 1300],
+  ["dör", 1900],
+];
+const PROVSLINGA = PROVFASER.reduce((a, [, ms]) => a + ms, 0);
+function provfas(t: number): { namn: string; ms: number; f: number } {
+  let x = t % PROVSLINGA;
+  for (const [namn, ms] of PROVFASER) {
+    if (x < ms) return { namn, ms: x, f: x / ms };
+    x -= ms;
+  }
+  return { namn: "vilar", ms: 0, f: 0 };
+}
+
+const PROVFARG = "#c0392b";
+
+// dagens bygger dagens figur att jämföra med och ger dess storlek.
+function dagens(typ: string): { fig: M.Figur; storlek: number; hojd: number } {
+  const varelse = M.varelse(typ);
+  const fig = varelse ? M.miniatyr(varelse, "#7a2418") : M.miniatyr(M.vandrare(typ, PROVFARG), PROVFARG);
+  const modell = fig.grupp.userData.modell as THREE.Group;
+  const b = new THREE.Box3().setFromObject(modell.children[0]);
+  const st = b.getSize(new THREE.Vector3());
+  return { fig, storlek: Math.max(st.x, st.z), hojd: st.y };
+}
+
+async function provmodell(namn: string, stil: boolean): Promise<{ rot: THREE.Group; spela: (fas: string, ms: number) => void } | null> {
+  const p = PROVEN[namn];
+  let gltf;
+  try {
+    gltf = await hamta(p.fil);
+  } catch {
+    return null;
+  }
+  // En egen kopia för varje vy: skelettet och klippen kan inte delas.
+  const { clone } = await import("three/examples/jsm/utils/SkeletonUtils.js");
+  const modell = clone(gltf.scene) as THREE.Group;
+  modell.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    if (!p.behall.test(o.name)) o.visible = false;
+    o.castShadow = true;
+  });
+  // Lika stor som dagens figur.
+  const idag = dagens(p.jamfor);
+  const b = new THREE.Box3();
+  modell.updateMatrixWorld(true);
+  modell.traverse((o) => {
+    if (o instanceof THREE.Mesh && o.visible) b.expandByObject(o);
+  });
+  const st = b.getSize(new THREE.Vector3());
+  const skala = p.hojd === "hojd" ? idag.hojd / st.y : (idag.storlek * 1.15) / Math.max(st.x, st.z);
+  modell.scale.setScalar(skala);
+  if (stil) {
+    const nya = new Map<THREE.Material, THREE.MeshLambertMaterial>();
+    const skins: THREE.SkinnedMesh[] = [];
+    modell.traverse((o) => {
+      if (!(o instanceof THREE.Mesh) || !o.visible) return;
+      const gammal = o.material as THREE.MeshStandardMaterial;
+      const mantel = p.mantel && p.mantel.test(o.name);
+      const nyckel = mantel ? null : gammal;
+      let n = nyckel ? nya.get(nyckel) : undefined;
+      if (!n) {
+        const lam = new THREE.MeshLambertMaterial({ map: gammal.map, color: gammal.color.clone() });
+        if (p.farger && p.farger[gammal.name]) lam.color.set(p.farger[gammal.name]);
+        if (mantel) lam.color.copy(mattad(PROVFARG)).multiplyScalar(1.6);
+        maladKopia(lam);
+        n = medKantljus(lam, true);
+        if (nyckel) nya.set(nyckel, n);
+      }
+      o.material = n;
+      if (o instanceof THREE.SkinnedMesh) skins.push(o);
+    });
+    modell.updateMatrixWorld(true);
+    skins.forEach((m) => {
+      // Konturen räknas i delens egna enheter, och noderna kan ha egen skala.
+      const ws = m.getWorldScale(new THREE.Vector3()).x;
+      const k = new THREE.SkinnedMesh(m.geometry, skinnadKontur(0.026 / ws));
+      k.bind(m.skeleton, m.bindMatrix);
+      k.position.copy(m.position);
+      k.quaternion.copy(m.quaternion);
+      k.scale.copy(m.scale);
+      m.parent!.add(k);
+    });
+  }
+  // Sockeln är dagens.
+  const sockel = M.miniatyr({ grupp: new THREE.Group(), steg() {} }, p.jamfor === "yngel" ? "#7a2418" : PROVFARG, p.jamfor === "yngel" ? 1 : 1);
+  (sockel.grupp.userData.modell as THREE.Group).add(modell);
+  const rot = sockel.grupp;
+  rot.rotation.y = 0.45;
+  const mixer = new THREE.AnimationMixer(modell);
+  const handlingar = new Map<string, THREE.AnimationAction>();
+  for (const c of gltf.animations) handlingar.set(c.name, mixer.clipAction(c));
+  const spela = (fas: string, ms: number) => {
+    const klipp = p.klipp[fas] || p.klipp.vilar;
+    handlingar.forEach((a, k) => {
+      if (k !== klipp) a.stop();
+    });
+    const a = handlingar.get(klipp);
+    if (!a) return;
+    a.play();
+    const d = a.getClip().duration;
+    const sek = ms / 1000;
+    a.time = fas === "dör" || fas === "träffad" || fas === "anfaller" ? Math.min(sek, d - 0.001) : sek % d;
+    mixer.update(0);
+  };
+  return { rot, spela };
+}
+
+Object.keys(PROVEN).forEach((namn) => {
+  const p = PROVEN[namn];
+  for (const [skala, nara] of [["mellan", false], ["nara", true]] as const) {
+    for (const vad of ["idag", "orig", "stil"] as const) {
+      const el = document.getElementById(`s9-${namn}-${skala}-${vad}`) as HTMLCanvasElement | null;
+      if (!el) continue;
+      const w = nara ? 200 : 110;
+      const ppu = nara ? KARTA_PPU * 2.4 : KARTA_PPU;
+      const v = vy(el, w, w, ppu, new THREE.Vector3(0, nara ? 0.8 : 0.6, 0));
+      const etikett = document.getElementById(`s9-${namn}-fas`);
+      if (vad === "idag") {
+        const { fig } = dagens(p.jamfor);
+        fig.grupp.rotation.y = 0.45;
+        v.scen.add(fig.grupp);
+        const modell = fig.grupp.userData.modell as THREE.Group;
+        v.rita = (t) => {
+          const { namn: n, f } = provfas(t);
+          if (etikett && !nara && etikett.textContent !== n) etikett.textContent = n;
+          modell.position.set(0, M.SOCKEL, 0);
+          modell.rotation.set(0, 0, 0);
+          fig.steg(t, false);
+          if (n === "anfaller") rorelse(modell, "anfall", f, t);
+          if (n === "träffad") rorelse(modell, "traffad", f, t);
+          if (n === "söker") rorelse(modell, "sok", f, t);
+          if (n === "dör") {
+            const e = 1 - Math.pow(1 - Math.min(1, f * 1.6), 3);
+            if (fig.dor) fig.dor(Math.min(1, f * 1.6));
+            else {
+              modell.rotation.x += e * Math.PI * 0.48;
+              modell.position.y += e * 0.2;
+            }
+          } else if (fig.dor) fig.dor(0);
+        };
+        continue;
+      }
+      provmodell(namn, vad === "stil").then((r) => {
+        if (!r) {
+          el.replaceWith(Object.assign(document.createElement("p"), { className: "saknas", textContent: "Modellen finns inte här (se docs/fria-modeller.md)." }));
+          return;
+        }
+        v.scen.add(r.rot);
+        v.rita = (t) => {
+          const { namn: n, ms } = provfas(t);
+          r.spela(n, ms);
+        };
+      });
+    }
+  }
+});
 
 // ---- Ritningen ----
 

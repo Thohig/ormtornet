@@ -1,6 +1,7 @@
 # Fria modeller för vandrarna och varelserna
 
-Undersökning 2026-12-14. Inget är nedladdat eller byggt. Det hör till
+Undersökning 2026-12-14. Inget är byggt i spelet. Fyra modeller är
+provade på skissidan (avsnittet Provet nedan). Det hör till
 förslaget i [vandrarnas-grafik.md](vandrarnas-grafik.md) och det vilande
 [blender.md](blender.md).
 
@@ -102,16 +103,60 @@ Det är ett större steg än förslagen i vandrarnas-grafik.md:
 - **Stilen:** två upphovsmäns stilar blandas. Vår kontur och vårt ljus
   jämnar ut det i 40 punkter, men det bör provas.
 
+## Provet
+
+KayKit Knight, Rogue_Hooded och Mage (från KayKits repo på GitHub,
+LICENSE.txt: CC0) och Quaternius Snake (Poly Pizza, CC0) är provade i
+avsnitt 9 på [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html),
+bredvid Legoknekten, Tjuven, Ormtjusaren och Det långa väsande. De står i
+kartans ljus, på samma sockel och lika höga, i Mellan (cirka 40 punkter)
+och Nära. Varje modell visas som den är och med spelets stil: platt ljus,
+den målade ytan, konturen (ett skinnat skal) och kantljuset. Klippen
+spelas i en slinga: vilar, anfaller, träffad, söker och dör.
+
+Modellerna ligger inte i repot. Sidan hämtar dem från
+`docs/skisser/modeller-prov`, en länk till en mapp utanför repot som git
+inte ser (`.git/info/exclude`). Utan länken står en rad i deras ställe.
+
+Fynden:
+
+| | Knight | Rogue_Hooded | Mage | Snake |
+|---|---|---|---|---|
+| Trianglar | 6 952 | 6 035 | 5 683 | 1 618 |
+| Fil | 3,7 MB (76 klipp) | 3,6 MB | 3,6 MB | 217 kB (4 klipp) |
+
+- **KayKit läser bäst.** Hjälmen, huvan och hatten syns redan i Mellan,
+  och klippen (hugget, träffen, att plocka upp, att falla och bli liggande)
+  är mer levande än dagens rörelser av hela figuren.
+- **Stilen är gullig och ljus:** stora huvuden och klara färger, mer
+  leksak än mörk tennfigur. Vår kontur och vårt ljus ändrar lite. Färgerna
+  behöver tonas ned och mattas, i atlasen (GIMP) eller i shadern.
+- **Vandrarens färg saknas framifrån.** Den enda delen som kan bära den är
+  capen, som sitter på ryggen. Knight är silver och Rogue grön sett från
+  kartans vinkel. Färgen måste flyttas till bålen eller en tabard: i
+  Blender som ett eget material, eller i GIMP som en nyckelfärg i atlasen.
+  Det är det största arbetet, och nödvändigt eftersom färgen är hur man
+  känner igen varandra.
+- **Varje figur bär alla sina tillbehör** (Knight har fyra sköldar och två
+  svärd); skissen döljer dem som inte hör till klassen. I spelet görs det
+  i Blender före exporten.
+- **Quaternius Snake** är tecknad, med stora ögon och röd mun, och står
+  upprätt i vilan. Den passar sämre än KayKit och sämst till ormen.
+- **Konturen** fungerar på skinnade modeller, men måste räknas i varje
+  dels egen skala (Snakes nod är skalad).
+
 ## Förslaget
 
-1. **Prova en figur först.** Ladda ner KayKit Adventurers och Quaternius
-   Snake till en mapp utanför repot. Visa Knight och Snake på skissidan
-   bredvid dagens Legoknekt och yngel, med kartans ljus och kontur, i 40
-   punkter. Det svarar på om det är värt det innan något görs i Blender.
-2. Om det är det: KayKit för vandrarna, skelettet och fjällvakten, och
-   Quaternius för kryparen, ynglet och skepnaden. Kännetecknen görs i
-   Blender och färgerna i GIMP, som ovan.
-3. Ormen behåller sin kod, med ett nytt huvud.
+1. **Provat** (se Provet): KayKit läser bättre än dagens figurer men är
+   för ljus och gullig, och saknar vandrarens färg framifrån.
+2. **Nästa prov, om det ska vidare:** en KayKit-figur i Blender med
+   färgen flyttad till bålen, tillbehören borttagna, klippen sex till
+   (vila, gång, anfall, träff, sök, död) och atlasen tonad i GIMP. Visa
+   den bredvid de andra i avsnitt 9 och mät filen.
+3. Om den håller: KayKit för vandrarna, skelettet och fjällvakten.
+   Varelserna utan KayKit-motsvarighet (kryparen, ynglet, skepnaden)
+   behåller sin kod, eftersom Quaternius stil skiljer sig för mycket.
+4. Ormen behåller sin kod.
 
 Förslagen i vandrarnas-grafik.md (ljuset, konturen, rörelserna och
 tillstånden) gäller med eller utan modellerna och kan byggas först.

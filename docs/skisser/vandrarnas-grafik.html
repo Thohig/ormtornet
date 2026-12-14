@@ -34,6 +34,8 @@
   code { color: #e8d8b0; }
   .varelse { border: 1px solid #2a2620; border-radius: 6px; padding: 10px; background: #12100d; }
   .par { display: flex; gap: 8px; }
+  .prov { margin-top: 6px; }
+  .saknas { font-size: 11px; color: #c08060; width: 110px; }
   .fas { font-size: 11px; color: #a89c88; margin: 4px 0 0; min-height: 1.5em; }
 </style>
 </head>
@@ -142,6 +144,31 @@
 <div class="rad">
   <div class="ruta"><p class="etikett"><b>I dag</b> · <span id="s8fore-fas"></span></p><canvas id="s8fore"></canvas></div>
   <div class="ruta"><p class="etikett"><b>Förslaget</b> · <span id="s8efter-fas"></span></p><canvas id="s8efter"></canvas></div>
+</div>
+
+<h2>9. Fria modeller</h2>
+<p class="om">KayKit Adventurers och Quaternius Snake (CC0, se <code>docs/fria-modeller.md</code>) bredvid dagens figurer, i samma ljus och på samma sockel, lika höga. "Som den är" har modellens egna material; "med spelets stil" har platt ljus, den målade ytan, konturen, kantljuset och manteln i vandrarens färg. Rörelserna är modellernas egna klipp. Modellerna ligger inte i repot utan hämtas från <code>docs/skisser/modeller-prov</code>.</p>
+<div class="rad">
+  <div class="varelse">
+    <p class="etikett"><b>KayKit Knight</b> · <span id="s9-knight-fas"></span></p>
+    <div class="par prov"><div><canvas id="s9-knight-mellan-idag"></canvas><p class="fas">Mellan · i dag: Legoknekten</p></div><div><canvas id="s9-knight-mellan-orig"></canvas><p class="fas">Mellan · som den är</p></div><div><canvas id="s9-knight-mellan-stil"></canvas><p class="fas">Mellan · med spelets stil</p></div></div>
+    <div class="par prov"><div><canvas id="s9-knight-nara-idag"></canvas><p class="fas">Nära · i dag: Legoknekten</p></div><div><canvas id="s9-knight-nara-orig"></canvas><p class="fas">Nära · som den är</p></div><div><canvas id="s9-knight-nara-stil"></canvas><p class="fas">Nära · med spelets stil</p></div></div>
+  </div>
+  <div class="varelse">
+    <p class="etikett"><b>KayKit Rogue_Hooded</b> · <span id="s9-rogue-fas"></span></p>
+    <div class="par prov"><div><canvas id="s9-rogue-mellan-idag"></canvas><p class="fas">Mellan · i dag: Tjuven</p></div><div><canvas id="s9-rogue-mellan-orig"></canvas><p class="fas">Mellan · som den är</p></div><div><canvas id="s9-rogue-mellan-stil"></canvas><p class="fas">Mellan · med spelets stil</p></div></div>
+    <div class="par prov"><div><canvas id="s9-rogue-nara-idag"></canvas><p class="fas">Nära · i dag: Tjuven</p></div><div><canvas id="s9-rogue-nara-orig"></canvas><p class="fas">Nära · som den är</p></div><div><canvas id="s9-rogue-nara-stil"></canvas><p class="fas">Nära · med spelets stil</p></div></div>
+  </div>
+  <div class="varelse">
+    <p class="etikett"><b>KayKit Mage</b> · <span id="s9-mage-fas"></span></p>
+    <div class="par prov"><div><canvas id="s9-mage-mellan-idag"></canvas><p class="fas">Mellan · i dag: Ormtjusaren</p></div><div><canvas id="s9-mage-mellan-orig"></canvas><p class="fas">Mellan · som den är</p></div><div><canvas id="s9-mage-mellan-stil"></canvas><p class="fas">Mellan · med spelets stil</p></div></div>
+    <div class="par prov"><div><canvas id="s9-mage-nara-idag"></canvas><p class="fas">Nära · i dag: Ormtjusaren</p></div><div><canvas id="s9-mage-nara-orig"></canvas><p class="fas">Nära · som den är</p></div><div><canvas id="s9-mage-nara-stil"></canvas><p class="fas">Nära · med spelets stil</p></div></div>
+  </div>
+  <div class="varelse">
+    <p class="etikett"><b>Quaternius Snake</b> · <span id="s9-snake-fas"></span></p>
+    <div class="par prov"><div><canvas id="s9-snake-mellan-idag"></canvas><p class="fas">Mellan · i dag: Det långa väsande</p></div><div><canvas id="s9-snake-mellan-orig"></canvas><p class="fas">Mellan · som den är</p></div><div><canvas id="s9-snake-mellan-stil"></canvas><p class="fas">Mellan · med spelets stil</p></div></div>
+    <div class="par prov"><div><canvas id="s9-snake-nara-idag"></canvas><p class="fas">Nära · i dag: Det långa väsande</p></div><div><canvas id="s9-snake-nara-orig"></canvas><p class="fas">Nära · som den är</p></div><div><canvas id="s9-snake-nara-stil"></canvas><p class="fas">Nära · med spelets stil</p></div></div>
+  </div>
 </div>
 
 <script src="vandrarnas-grafik/skiss.js"></script>
