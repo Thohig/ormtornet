@@ -110,6 +110,9 @@ och vem som helst kunde välja sin egen adress för alla gränserna.
   fröet får `eget_fro` i utfallet, och annalerna hoppar över den.
   Reprisen sparas som förut. Ett frö som spelledaren slumpar räknas, och
   så gör `-fro` inte (`ownSeed` i `seed.go`).
+- *Dagens torn, saltet och avvikelsen om fröet nedan togs bort
+  2026-12-14. Filen `dagens-salt` kan ligga kvar i `StateDirectory` men
+  läses inte längre.*
 - **Dagens torn får ett salt** som bara servern känner: en slumpad fil i
   `StateDirectory` som skapas när tornväktaren startar första gången och
   ges till Dagens torn när det startar. Då går fröet inte att räkna ut ur
@@ -173,4 +176,4 @@ torn och ut igen får varje annan förbindelse där att få ungefär 3 kB.
 | Stilla i lobbyn innan man inte räknas | 2 minuter |
 | Kasta ut på värdsidan | Ja, i lobbyn och i slutet |
 | Valt frö i annalerna | Räknas inte |
-| Salt för Dagens torn | Ja |
+| Salt för Dagens torn | Ja (borttaget 2026-12-14 med Dagens torn) |

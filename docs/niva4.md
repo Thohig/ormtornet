@@ -7,8 +7,8 @@ byggda och utlagda 2026-12-12**; kvar är provspelet med människor (steg 6,
 listan i [provspel/provspel-2026-12-12.md](provspel/provspel-2026-12-12.md)).
 
 Samma dag ersatte salen ([salen.md](salen.md)) några av förslagen nedan:
-introt leder till salen, där alla torn står och Kliv in och Dagens torn
-finns, och tornet i fliken och privata torn är borta. Det som står om
+introt leder till salen, där alla torn står och Kliv in finns (och en
+tid Dagens torn, borttaget 2026-12-14), och tornet i fliken och privata torn är borta. Det som står om
 listan i introt, Privat och Öppet och tornet i fliken är därför historia;
 anteckningarna under stegen säger hur det blev.
 
@@ -132,9 +132,9 @@ annaler**.
 
 ## Dagens torn (senare)
 
-*Byggt 2026-12-12, se steg 7 nedan. Parkerat samma dag: knappen och
-listan i annalerna syns inte så länge `dailyOpen` i `dagens.go` är
-`false`.*
+*Byggt 2026-12-12, se steg 7 nedan. Parkerat samma dag och borttaget
+2026-12-14: `dagens.go`, knappen, saltet, listan i annalerna och flaggan
+`-dagens` finns inte längre. Det står kvar här som historik.*
 
 Fröet gör en sak möjlig som Kille inte har: **samma torn för alla under en
 dag**.
@@ -391,3 +391,4 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
    `dagens` med dagens torn i dag, och platsen i den (`mina`); boken har
    en tredje knapp, Dagens torn, och slutskärmen säger platsen. Reprisen
    för de tio bästa i dag sparas så länge de står där.
+   *Borttaget 2026-12-14*, se Dagens torn ovan.

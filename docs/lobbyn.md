@@ -151,5 +151,4 @@ har röstat på samma frö säger lobbyn det, och vandringen får det fröet.
 Annars får den ett slumpat frö som förut. Samma frö och samma antal
 vandrare ger samma torn. En vandring med ett valt frö räknas inte i
 annalerna, som en med `-fro`. Slutet visar vandringens frö, så att den
-som vill kan gå in i samma torn igen. I Dagens torn går det inte att
-rösta, och fröet visas inte.
+som vill kan gå in i samma torn igen.

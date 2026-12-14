@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-14
 
+### Dagens torn tas bort
+
+- **Dagens torn**, samma torn för alla under en dag, är borttaget. Det
+  var parkerat sedan 2026-12-12 och syntes inte i salen. Koden, saltet,
+  flaggan `-dagens` och listan i annalerna är borta, och salen, boken och
+  slutskärmen nämner det inte längre. Kliv in, annalerna och fröet som
+  människorna röstar om i lobbyn fungerar som förut.
+
 ### Bara datorn: mobilversionen läggs ner
 
 - Spelet görs bara för en dator med tangentbord och mus. Telefonens

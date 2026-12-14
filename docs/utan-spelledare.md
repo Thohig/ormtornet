@@ -234,6 +234,6 @@ Varje steg provas med robotarna och webbläsarprovet och läggs ut för sig.
 | 3 | Ska AI-spelare fylla upp till fyra, eller inte alls? | Fyra. Tornet är byggt för att man ska mötas, och människorna tar AI-spelarnas platser. |
 | 4 | Var ska språket kunna ändras? | Varje vandrare har sitt eget språk, valt i salen och bytt i tornet. |
 | 5 | Ska Kliv in och Starta ett nytt torn båda finnas? | Ja. Kliv in samlar dem som vill möta vem som helst, ett nytt torn är hur vänner får ett eget. |
-| 6 | Ska Dagens torn, som nu är parkerat, följa samma regler när det öppnas igen? | Ja; det är redan ett kliv in-torn med Normal och fyra vandrare, och med eget språk blir det ett för alla. |
+| 6 | Ska Dagens torn, som nu är parkerat, följa samma regler när det öppnas igen? | Ja; det är redan ett kliv in-torn med Normal och fyra vandrare, och med eget språk blir det ett för alla. *Dagens torn togs bort 2026-12-14.* |
 | 7 | Ska annalerna bli en lista, eller behålla svårigheterna för det som redan står där? | En lista. De gamla raderna ligger kvar i Någonsin, märkta med svårigheten. |
 | 8 | Hur står tornets namn i salen när språken skiljer sig? | På ens eget språk, med det andra svagare under, så att vänner med olika språk hittar samma torn. |

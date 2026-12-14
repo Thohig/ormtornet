@@ -70,7 +70,7 @@ korten två i bredd.
 | Fällor | den korta beskrivningen, vad den gör och spåret efteråt |
 | Händelser | tornets händelser och vad de gör |
 | Ormen | ormens kort och vad de gör, under en inledning om leken |
-| Annalerna | bara på Pages: de bästa vandringarna i molnet, den här veckan och någonsin, och Dagens torn i dag, med du på ens egna (docs/niva4.md) |
+| Annalerna | bara på Pages: de bästa vandringarna i molnet, den här veckan och någonsin, med du på ens egna (docs/niva4.md) |
 
 Korten står i samma ordning som i `data/`. Flikarna har ingen räknare.
 

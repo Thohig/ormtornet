@@ -4,8 +4,8 @@
 Beslut gäller som de står. Alla tre stegen är byggda och utlagda
 2026-12-12.* Det bygger på nivå 4 (docs/niva4.md) och ersatte steg 2
 (Privat eller Öppet) och ändrade steg 3 (Kliv in). Sedan fick salen
-också knappen Dagens torn (niva4.md, steg 7) och språkvalet uppe till
-höger (README, Språk).
+språkvalet uppe till höger (README, Språk), och en tid knappen Dagens
+torn (niva4.md, steg 7), som togs bort 2026-12-14.
 
 ## Idén
 

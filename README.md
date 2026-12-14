@@ -23,7 +23,7 @@ något eller vara på samma wifi.
    namn och läge. Tornen heter Torn 1, Torn 2 … i den ordning de har
    startats under dagen (Tower 1 på engelska). Där kliver man in i ett torn som väntar, startar ett
    nytt eller trycker **Kliv in** för att hamna i ett torn som Kliv in har
-   öppnat. (Dagens torn är parkerat, se nedan.) Knappen In English uppe
+   öppnat. Knappen In English uppe
    till höger byter till engelska. Tornet man senast gick in i står med
    "du vandrade här", och medan det vandrar kan man markera det och trycka
    **Gå tillbaka** för att komma in som samma vandrare igen. Tornet känner
@@ -60,8 +60,8 @@ till åtta.
 Under AI-vandrarna kan var och en skriva in ett frö och rösta på det.
 När fler än hälften av människorna har röstat på samma frö får
 vandringen det, och samma frö med samma antal vandrare ger samma torn.
-En sådan vandring räknas inte i annalerna. Slutet visar vandringens frö,
-utom i Dagens torn (`frovalet.go`).
+En sådan vandring räknas inte i annalerna. Slutet visar vandringens frö
+(`frovalet.go`).
 
 Tornets storlek följer antalet vandrare: 9 × 9 rum för upp till fyra,
 11 × 11 för fem eller sex och 13 × 13 för sju eller åtta. Solen går ner
@@ -438,17 +438,6 @@ varje vandring i molnet, delad eller inte.
 ut mest guld från tornen i molnet, den här veckan och någonsin, för varje
 svårighet. Bara den som kom ut och spelade hela vandringen själv räknas,
 och ens egna rader märks du. Slutskärmen säger var man kom.
-
-**Dagens torn** är parkerat sedan 2026-12-12: knappen och listan i
-annalerna syns inte, men koden ligger kvar bakom `dailyOpen` i
-`dagens.go`. När det är öppet är det en knapp i salen bredvid Kliv in: ett kliv in-torn med
-dagens frö, räknat från datumet i Sverige och ett salt som bara servern
-känner, så att alla som går in samma dag möter samma torn men ingen kan
-räkna ut det i förväg. Fröet står inte i dagens repriser. Det har alltid Normal och fyra vandrare (människor
-och AI-spelare som fyller upp), eftersom samma frö bara ger samma torn med
-lika många vandrare, och fröet följer med till nästa vandring i samma
-torn. Annalerna har en egen lista, Dagens torn i dag, som börjar om vid
-midnatt (`dagens.go`, [docs/niva4.md](docs/niva4.md)).
 
 Krönikan, händelserna runda för runda (`kronika_*` i `data/texter.json`),
 är det berättelsen och den största stunden byggs av. Den står inte längre
@@ -1124,7 +1113,6 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `guldbok.go` guldboken: vandrarens bok i slutet, med höjdpunkterna och
   hur hen fick sitt guld
 - `vaktare_annaler.go` Tornets annaler: listorna och `GET /ormtornet/annaler`
-- `dagens.go` Dagens torn: datumet i Sverige och dagens frö
 - `vaktare_repris.go` tornväktarens repriser: `utfall.jsonl`,
   `repriser/<id>.json.gz`, städningen och `GET /ormtornet/repris/<id>`
 - `replay.go` reprisen: var alla stod runda för runda, i slutet

@@ -35,9 +35,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 - **salen**: skärmen på spelarsidan efter introt på GitHub Pages, med
   alla torn i molnet, deras namn (Torn 1, Torn 2 … i den ordning de
   startas under dagen, `tornnamn` i `data/namn.json`, `vaktare_nummer.go`) och läge,
-  knappen Starta ett nytt torn, Kliv in och **Dagens torn**, samma torn
-  för alla under en dag (`dagens.go`, parkerat sedan 2026-12-12 bakom
-  `dailyOpen`) (`web/salen.js`,
+  knapparna Starta ett nytt torn och Kliv in (`web/salen.js`,
   `vaktare_salen.go`, `GET /ormtornet/torn`, docs/salen.md). Alla torn
   är öppna.
 - **spelarsidan**: sidan på `/` som spelarna öppnar, med vyerna introt,
@@ -275,6 +273,9 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
   undanmanöver i striden, 2026-11-24.
 - **namnrutan**, 2026-11-22 (docs/slumpade-namn.md), och tangenterna
   1–3 för föremålen (docs/passiva-foremal.md).
+- **Dagens torn**, samma torn för alla under en dag, 2026-12-14: byggt
+  och parkerat 2026-12-12, sedan borttaget med saltet och listan i
+  annalerna (docs/niva4.md).
 - Att stänga av avslöjandet, 2026-11-23. **Skottpengen** heter det
   klingande guldet.
 

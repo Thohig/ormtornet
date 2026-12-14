@@ -26,8 +26,8 @@ senare ändringar står i [andringar.md](andringar.md).
 
 - [server.md](server.md): tornet i molnet (nivå 3), med tornväktaren,
   WebSocket och utläggningen. Besluten är tagna.
-- [niva4.md](niva4.md): öppna torn, Kliv in, annalerna, delade repriser
-  och Dagens torn.
+- [niva4.md](niva4.md): öppna torn, Kliv in, annalerna och delade
+  repriser (Dagens torn togs bort 2026-12-14).
 - [salen.md](salen.md): salen, med alla torn i molnet och knappen för
   ett nytt.
 - [utan-spelledare.md](utan-spelledare.md): tornen utan spelledare och
