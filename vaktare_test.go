@@ -566,6 +566,10 @@ func TestVaktareHall(t *testing.T) {
 	if a["nyckel"] != keyA || a["fas"] != "lobby" || a["oppen"] != true || a["namn"] == "" || names["sv"] != a["namn"] || names["en"] == "" || names["en"] == names["sv"] {
 		t.Errorf("torn A: %v", a)
 	}
+	// Vandrarna i ett torn som väntar står med, för lyktorna i salen.
+	if p, _ := a["vandrare"].([]any); len(p) != int(a["ai"].(float64))+int(a["manniskor"].(float64)) {
+		t.Errorf("vandrarna i torn A: %v", a["vandrare"])
+	}
 	if b["namn"] == a["namn"] {
 		t.Errorf("torn B: %v (A heter %v)", b, a["namn"])
 	}

@@ -74,5 +74,26 @@ func TestTowerStatus(t *testing.T) {
 	if s.Phase != phasePlay || s.Humans != 2 || s.Free != maxPlayers-2-s.AI || s.Round != g.round {
 		t.Fatalf("läget: %+v", s)
 	}
+	// Under vandringen står vandrarna inte i läget, bara i lobbyn och i
+	// slutet (docs/salen-och-lobbyn.md).
+	if len(s.People) != 0 {
+		t.Fatalf("vandrarna under vandringen: %+v", s.People)
+	}
+	g.mu.Lock()
+	g.phase = phaseLobby
+	g.mu.Unlock()
+	s = g.Status()
+	humans := 0
+	for _, p := range s.People {
+		if p.Name == "" {
+			t.Fatalf("en vandrare utan namn: %+v", s.People)
+		}
+		if !p.AI {
+			humans++
+		}
+	}
+	if humans != 2 || len(s.People) != 2+s.AI {
+		t.Fatalf("vandrarna i lobbyn: %+v", s.People)
+	}
 
 }

@@ -60,6 +60,19 @@ type towerStatus struct {
 	Lang       string `json:"sprak"`
 	Round      int    `json:"runda"`
 	StartsIn   int    `json:"start_om,omitempty"` // sekunder tills ett kliv in-torn startar (klivin.go)
+	// People är vandrarna som står i tornet när det väntar eller är i
+	// slutet, så att salen kan visa lyktorna för den som tittar
+	// (docs/salen-och-lobbyn.md).
+	People []statusPerson `json:"vandrare,omitempty"`
+}
+
+// statusPerson är en vandrare i tornets läge: namnet, färgen (platsen),
+// om hen är redo och om tornet styr hen.
+type statusPerson struct {
+	Name  string `json:"namn"`
+	Slot  int    `json:"slot"`
+	Ready bool   `json:"redo,omitempty"`
+	AI    bool   `json:"ai,omitempty"`
 }
 
 // noteOutcome skriver ner vandringen som just tog slut, när tornet körs i
@@ -126,6 +139,13 @@ func (g *Game) Status() towerStatus {
 		s.StartsIn = int(math.Ceil(time.Until(at).Seconds()))
 	}
 	s.Name = g.towerName()
+	if g.phase == phaseLobby || g.phase == phaseEnd {
+		for _, p := range g.players {
+			if p != nil && p.present() {
+				s.People = append(s.People, statusPerson{Name: p.Name, Slot: p.Slot, Ready: p.Ready, AI: p.bot != nil})
+			}
+		}
+	}
 	if d := g.base.difficulty(g.cfg.Difficulty); d != nil {
 		s.DiffName = d.Namn
 	}
