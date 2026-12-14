@@ -1037,6 +1037,46 @@ function renderSide() {
   renderNow(me);
 }
 
+// Märket när ett värde bland tecknen ändras (docs/tecknen-som-ikoner.md):
+// "+12" vid guldet eller "−2" vid livet en stund under tecknet. Värdena
+// från förra gången tecknen ritades står i hudForra, och märkena i
+// hudMarken med när de kom, så att ett märke står kvar när tecknen ritas
+// om. Efter en omladdning, eller utanför vandringen, finns inget att
+// jämföra med.
+const HUD_MARKE_MS = 1800;
+let hudForra = null;
+const hudMarken = {};
+function hudAndringar(me) {
+  const nu = state.phase === "spel" && me.status === "inne"
+    ? { liv: state.hp, guld: me.treasure, svard: state.kraft, skold: state.forsvar, dryck: state.potions || 0 }
+    : null;
+  const forra = hudForra;
+  hudForra = nu;
+  if (!nu || !forra) return;
+  const at = performance.now();
+  for (const k of Object.keys(nu)) {
+    if (nu[k] === undefined || forra[k] === undefined || nu[k] === forra[k]) continue;
+    const d = nu[k] - forra[k];
+    hudMarken[k] = { text: (d > 0 ? "+" : "−") + Math.abs(d), cls: d > 0 ? "upp" : "ned", at };
+  }
+}
+// hudMarke sätter märket på tecknet för motivet, om det kom nyss.
+function hudMarke(d, motiv) {
+  const m = hudMarken[motiv];
+  if (!m) return;
+  const gatt = performance.now() - m.at;
+  if (gatt >= HUD_MARKE_MS) {
+    delete hudMarken[motiv];
+    return;
+  }
+  const s = document.createElement("span");
+  s.className = "andring " + m.cls;
+  s.setAttribute("aria-hidden", "true");
+  s.textContent = m.text;
+  s.style.animationDelay = -Math.round(gatt) + "ms";
+  d.appendChild(s);
+}
+
 // Statusen står som tecken uppe till höger på kartan: klassen, liv, skatt,
 // drycker, tillstånd och föremålen. Varje tecken har en förklaring som syns
 // när musen är över det, eller efter ett tryck på en pekskärm.
@@ -1045,7 +1085,11 @@ function renderHud(me) {
   const bag = $("bag");
   box.innerHTML = "";
   bag.innerHTML = "";
-  if (!me) return;
+  if (!me) {
+    hudForra = null;
+    return;
+  }
+  hudAndringar(me);
   // Ett tecken är en ikon ur spelkortens motiv (Kort.ikon i web/kort.js,
   // docs/tecknen-som-ikoner.md) och ett värde.
   const icon = (motiv, value, tip, cls) => {
@@ -1067,6 +1111,7 @@ function renderHud(me) {
       d.appendChild(v);
     }
     d.setAttribute("aria-label", tip);
+    if (motiv) hudMarke(d, motiv);
     box.appendChild(d);
     return d;
   };

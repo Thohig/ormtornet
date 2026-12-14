@@ -421,7 +421,12 @@ try {
         }
       } else if (l.phase === "spel") {
         await granska(s, `runda ${l.round}`);
-        if (l.round === 2) await bild(s, "4-vandringen");
+        if (l.round === 2) {
+          await bild(s, "4-vandringen");
+          // Tecknen är ikoner ur spelkortens motiv (Kort.ikon, docs/tecknen-som-ikoner.md).
+          const ikoner = await s.page.evaluate(() => [...document.querySelectorAll("#status .hudicon")].filter((d) => d.querySelector(".ikon svg")).length);
+          if (ikoner < 4) fynna(s.namn, `bara ${ikoner} av tecknen har en ikon`);
+        }
         if (!l.inne || l.action || runda.get(s) === l.round) continue;
         runda.set(s, l.round);
         if (s === dator && !gjort.minikort && l.round >= 2) {
