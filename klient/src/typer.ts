@@ -29,7 +29,7 @@ export interface Vandrare {
   hidden: boolean;
   klassId?: string; // klassens id i klasser.json
   klassModell?: Modell; // modell i klasser.json
-  gjorde?: string; // det vandraren gjorde under rundan: anfall, parera, undan, ta, sok, drick
+  gjorde?: string; // det vandraren gjorde under rundan: anfall, ta, sok, drick
   traffad?: boolean; // vandraren blev skadad under rundan
 }
 

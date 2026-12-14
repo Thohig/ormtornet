@@ -132,9 +132,8 @@ interface Aktor {
 }
 
 // Hur länge varje rörelse pågår, i millisekunder.
-const RORELSE_MS: Record<string, number> = { anfall: 650, parera: 550, undan: 600, traffad: 520, ta: 800, sok: 800, drick: 700 };
+const RORELSE_MS: Record<string, number> = { anfall: 650, traffad: 520, ta: 800, sok: 800, drick: 700 };
 const DOD_MS = 1300;
-const STRID = new Set(["anfall", "parera", "undan"]);
 
 // rorelse ställer modellen (som tittar mot +z) mitt i en rörelse: f går från
 // 0 till 1, och s är 0 i början och slutet och 1 mitt i.
@@ -144,14 +143,6 @@ function rorelse(m: THREE.Object3D, slag: string, f: number, t: number): void {
     case "anfall": // ett utfall framåt
       m.position.z += 0.42 * s;
       m.rotation.x += 0.35 * s;
-      break;
-    case "parera": // bakåt, med kroppen bakom vapnet
-      m.position.z -= 0.1 * s;
-      m.rotation.x -= 0.14 * s;
-      break;
-    case "undan": // ett kliv åt sidan
-      m.position.x += 0.34 * s;
-      m.rotation.z -= 0.28 * s;
       break;
     case "traffad": // ett ryck bakåt som skakar
       m.position.z -= 0.2 * s;
@@ -1248,7 +1239,7 @@ float puls() {
       if (!ny) return;
       a.rorelser = [f.gjorde || "", f.traffad ? "traffad" : ""].filter((s) => s && RORELSE_MS[s]);
       a.rorelseStart = -1;
-      if (!a.rorelser.some((s) => STRID.has(s) || s === "traffad")) return;
+      if (!a.rorelser.some((s) => s === "anfall" || s === "traffad")) return;
       // Vänd figuren mot den den slåss med: en vandrare mot varelsen i
       // rummet, annars mot en annan vandrare där; en varelse mot vandrarna.
       const motstandare = (f.id[0] === "v" ? [...levande, ...fallna, ...vandrare] : vandrare)
