@@ -404,16 +404,19 @@ webbläsarprovet, och en närbild visas.
 
 ## Att bestämma
 
-1. Ska alla fem stegen byggas, eller bara 1 och 2 först?
-2. Steg 4: får tornet skicka de andras gift, blick och klingande guld till
-   den som står i samma rum?
+Med mitt förslag under varje fråga.
+
+1. Ska alla stegen byggas, eller bara 1 och 2 först?
+   *Förslag:* Alla utom säcken, ett i taget i ordningen ovan, med ett stopp efter varje. Steg 6 och 1 först; sedan väg C i stället för steg 2.
+2. Steg 4: får tornet skicka de andras gift, blick och klingande guld till den som står i samma rum?
+   *Förslag:* Ja. Det syns bara för den som står i samma rum, och synligheten ändras inte. Men inte lågt liv: det säger för mycket om den man kanske ska slåss mot. Bara gift, blick och guld.
 3. Steg 5: ska säcken visa guldet, och i så fall med vilka gränser?
-4. Ska den egna ljuspölen bli rödare med avslöjandet, eller vara lika
-   hela vandringen?
-5. Blender: vänta tills steg 2 är provat (förslaget), eller pröva
-   modellerade kännetecken direkt, tillsammans med docs/blender.md?
-6. Steg 7: ska alla fem varelserna få sina rörelser, och ormen sina tre
-   tillägg, eller bara anfallet och att dyka upp först?
-7. Steg 8: ska klasserna ritas om som i avsnitt 10 (i stället för steg 2),
-   och varelserna som i avsnitt 11, och i så fall i den mörkare varianten
-   i avsnitt 12?
+   *Förslag:* Nej, inte nu. Vinken säger redan om den andra bär mer eller mindre, och en säck som syns på håll gör jakten för lätt. Prova först med människor.
+4. Ska den egna ljuspölen bli rödare med avslöjandet, eller vara lika hela vandringen?
+   *Förslag:* Rödare, men svagt och först på nivå 3 och 4. Det följer murarna och säger inget rakt ut.
+5. Blender: vänta tills steg 2 är provat, eller pröva modellerade kännetecken direkt?
+   *Förslag:* Vänta. Väg C gör kännetecknen i kod, och Blender behövs inte. Blender-förslaget (docs/blender.md) får vila som förut.
+6. Steg 7: ska alla fem varelserna få sina rörelser, och ormen sina tre tillägg, eller bara anfallet och att dyka upp först?
+   *Förslag:* Anfallet och att dyka upp först, för alla fem; det är där skillnaden syns. Sedan dödsrörelserna för de nya figurerna. Vilan, tröttheten och ormens tillägg sist; ögat och tungan måste lysa för att synas.
+7. Steg 8: ska klasserna och varelserna ritas om (i stället för steg 2), och i så fall i den mörkare varianten?
+   *Förslag:* Ja, i den mörkare varianten (väg C), i stället för steg 2. Benväsenet och kryparen får smutsigare färger så att de är mörka även nära facklan. Klasserna först, varelserna sedan.
