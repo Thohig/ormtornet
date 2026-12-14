@@ -482,7 +482,14 @@ try {
           // I mörkret och i källarvalven ser vandraren inget, och då
           // berättas rummet inte (retellRoom i here.go).
           const blind = await s.page.evaluate(() => state.dark > 0 || state.cellar > 0);
-          if (!rummet && !blind) fynna(s.namn, "efter en omladdning berättas inte rummet igen på rumskortet");
+          // Tar vandringen slut, eller är vandraren inte längre inne, medan
+          // provet väntar, finns inget rumskort att berätta (Rumskort.render).
+          const inne = await s.page.evaluate(() => {
+            const me = typeof myPlayer === "function" ? myPlayer() : null;
+            return !!(state && state.phase === "spel" && me && me.status === "inne");
+          });
+          if (!rummet && !inne) console.log(`${s.namn}: vandringen tog slut under omladdningen; rumskortet provades inte`);
+          else if (!rummet && !blind) fynna(s.namn, "efter en omladdning berättas inte rummet igen på rumskortet");
           await bild(s, "5-omladdningen");
           runda.delete(s);
           continue;
