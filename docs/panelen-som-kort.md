@@ -1,7 +1,8 @@
 # Panelen som kort
 
-Förslag 2026-12-14. Byggt 2026-12-14, utom D och kartkortet (se Så blev
-det sist). Telefonen lades ner samma dag ([utan-telefonen.md](utan-telefonen.md)),
+Förslag 2026-12-14. Bara bordet, förslaget att ersätta vandringspanelen
+med kort, är kvar sedan 2026-12-14; kombinationerna och alternativet med
+vandrarkortet byggdes och togs bort samma dag (se Så blev det sist). Telefonen lades ner samma dag ([utan-telefonen.md](utan-telefonen.md)),
 så det som står om den här gäller inte längre.
 
 Skisserna står i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html),
@@ -355,21 +356,22 @@ som den är. Byggt i den här ordningen, en commit för varje:
    tillstånden (G). Tecknen och väskan är borta. På telefonen är kortet
    ett band i översta raden.
 
-Det som inte byggdes:
+Samma dag bad användaren att bara förslaget att ersätta vandringspanelen
+med kort skulle vara kvar. Därför togs handen (E), kombinationerna A, B
+och C och vandrarkortet bort igen, och tecknen och väskan kom tillbaka.
+Kvar är bordet: draget, rumskortet, motståndaren, läget och högen.
+
+Det som aldrig byggdes:
 
 - **D, fogning bortom föremålen**, eftersom den gör föremålen till något
   man använder, och alla föremål verkar av sig själva sedan
-  docs/passiva-foremal.md. Den behöver ett eget förslag om regeln ska
-  ändras.
+  docs/passiva-foremal.md.
 - **Kartkortet och H**, eftersom användaren ville behålla minikartan.
-  Mörkret ligger därför bara över vandrarkortet, inte över kartan.
 
 ## Att prova
 
-- Om handen gör styrningen bakom ? onödig på datorn, eller om den tar för
-  mycket av kartan.
 - Om det är lätt att se att draget har vänts, och att svaret på ett drag
   som inte blev av står på baksidan.
-- Om korten som läggs på (A) syns tillräckligt länge, eller om de stör
-  när rundan har många kort.
-- Om remsorna går att läsa med tre föremål och två tillstånd ovanpå.
+- Om rumskortet räcker som det enda stället där rummet beskrivs, när
+  beskrivningen blir lång.
+- Om högen är lätt att hitta, och om L och ett klick på den räcker.

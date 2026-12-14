@@ -52,14 +52,11 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   - **översta raden**: solmätaren, **prickarna** (vandrarna i sin färg,
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
     slutet), tiden och knappen Redo (Tillbaka till lobbyn i slutet),
-  - **vandrarkortet**: ens eget kort uppe till höger på kartan, som
-    ersatte tecknen och väskan 2026-12-14: klassen, namnet i ens färg,
-    livet som prickar, guldet, Kraft och Försvar som märken och
-    dryckerna, med förklaringar (`renderHud` i `web/bordet.js`). Under
-    det ligger föremålen instoppade som **remsor**, och över det ligger
-    **tillståndskorten** (fast, källarvalven, gift, mörker, ormens blick
-    och det klingande guldet) snett så länge de varar
-    (docs/panelen-som-kort.md),
+  - **tecknen**: statusen uppe till höger på kartan (klass, liv, skatt,
+    Kraft, Försvar, drycker) och under dem **tillståndskorten** (fast,
+    källarvalven, gift, mörker, ormens blick och det klingande guldet,
+    små mörka kort med rundorna kvar) och väskan, med förklaringar
+    (docs/nya-kortsorter.md),
   - **motståndarkortet**: den man slåss mot som ett kort på bordet, med
     livet som prickar, utsikterna och märket trött (`renderFoeCard` i
     `web/app.js`, `#motstand`),
@@ -88,11 +85,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     motståndarkortet, **läget** (`#lagekort`: de andra i rummet som små
     klasskort, kammaren, kistan med två lås och Dra tillbaka, som är ett
     kort man klickar på) och sist **högen** (`#logToggle`, L,
-    `toggleLog`), som breder ut Din vandring över bordet. Ovanför står
-    **handen**: de drag man kan göra som små kort (`renderHand`).
-    Rundans kort **läggs på** bordets kort de ändrar, kort av samma slag
-    **staplas**, och draget man gjorde ligger **parat** bredvid rundans
-    kort (`layOn`, `stackCards`, `parCard`),
+    `toggleLog`), som breder ut Din vandring över bordet,
   - **rumskortet**: rummet man står i, som ett textkort utan bild med den
     korta beskrivningen som rubrik, på bordet (`Rumskort` i
     `web/bordet.js`): beskrivningen när rummet är nytt och det man ser (beskrivet,
@@ -189,15 +182,14 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   (`vaktare_annaler.go`, docs/niva4.md). Den får
   aldrig visa namnen eller säga rakt ut vad tornet är
   ([docs/vandrarens-bok.md](docs/vandrarens-bok.md)).
-- **remsorna**: föremålen instoppade under vandrarkortet, med en plats
-  för varje föremål man kan bära; ett klick visar **föremålskortet** stort
-  (`itemCard` i `web/app.js`, docs/nya-kortsorter.md). De hette väskan
-  till 2026-12-14.
+- **väskan**: föremålen under tecknen som **föremålskort**, med en plats
+  för varje föremål man kan bära; ett klick visar kortet stort (`itemCard`
+  i `web/app.js`, docs/nya-kortsorter.md).
 - **klassvalet**: skärmen efter lobbyn med ett **klasskort** för varje
   klass och en tidsgräns (`klassval_sekunder` i `data/klasser.json`).
   Klasskorten är spelkort med bild och baksida, som vänds upp ett i taget
   (`renderChoose` och `buildClassCard` i `web/app.js`). Under vandringen
-  står klassen överst på vandrarkortet; ett klick visar klasskortet
+  står klassen bland tecknen som ett litet klasskort; ett klick visar det
   stort (`showClassCard`).
 - **klasser**: det vandrarna väljer i klassvalet (`classes.go`,
   `data/klasser.json`). De är sex (docs/utan-hemligheten.md): Legoknekten, Tjuven, Örtkvinnan,
@@ -272,9 +264,13 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
   Den som öppnar spelet på en pekskärm får en varning på introt och i
   salen (`telefon_varning`). Föreslå inga telefonanpassningar.
 - **panelen Nu** som rad under kartan och **lådan** Din vandring,
-  2026-12-13, och **vandringspanelen**, **tecknen** och **väskan**,
-  2026-12-14: allt står på bordet och vandrarkortet
+  2026-12-13, och **vandringspanelen**, 2026-12-14: allt står på bordet
   (docs/panelen-som-kort.md, docs/vandringspanelen.md).
+- **Vandrarkortet** (tecknen och väskan som ett kort med remsor och
+  tillstånd), **handen** (dragen som kort över bordet) och
+  **kombinationerna** (att lägga på, stapla och para kort), 2026-12-14:
+  byggda och borttagna samma dag; bara bordet blev kvar
+  (docs/panelen-som-kort.md).
 - Hela krönikan och tornets dunk på slutskärmen, och Parera och
   undanmanöver i striden, 2026-11-24.
 - **namnrutan**, 2026-11-22 (docs/slumpade-namn.md), och tangenterna

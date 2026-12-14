@@ -7,7 +7,7 @@ görs bara för en dator med tangentbord och mus.
 
 - **Telefonens layout** i `web/style.css`: alla regler för en smal skärm
   (`max-width: 700px`), med kolumnen där kartan, bordet och knapparna stod
-  under varandra, vandrarkortet som band i översta raden och spelkortet
+  under varandra, tecknen i översta raden och spelkortet
   nere till höger.
 - **Knapparna under kartan** (`#pad`): pilarna, Vänta, Anfall, Sök, Drick
   och Redo, och läget `touch` i `web/app.js` som visade dem så fort någon

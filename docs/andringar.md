@@ -18,6 +18,13 @@ spelar.
   dator och en telefon. Docs: docs/utan-telefonen.md, och förslaget till
   telefonen ligger i docs/historik/mobilvyn.md.
 
+### Bara bordet är kvar
+
+- Av förslaget om panelen som kort är bara **bordet** kvar, som ersätter
+  vandringspanelen. Tecknen och väskan står uppe till höger som förut, och
+  vandrarkortet, handen och kombinationerna (att lägga på, stapla och
+  para kort) är borta. Draget du gjorde står inte längre i Din vandring.
+
 ### Bordet och vandrarkortet: panelen och tecknen som kort
 
 - Vandringspanelen är ett **bord** med kort som ligger kvar: draget (med

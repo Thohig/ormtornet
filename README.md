@@ -164,12 +164,7 @@ alla i slutet (se slutet nedan och Strider):
      klasskort, kammaren med sömnmätaren som prickar, kistan med två lås
      och Dra tillbaka, som är ett kort man klickar på. Sist **högen**, som
      breder ut de tidigare rundorna (L). Ett klick på ett kort visar det
-     stort. Ovanför bordet står **handen**: de drag man kan göra
-     just nu som små kort (Sök, Vänta, Drick, Anfall och Håll garden).
-     Rundans kort **läggs på** kortet de ändrar, som en fälla på rummet och
-     ett slag på motståndaren, kort av samma slag **staplas** med antalet
-     i hörnet, och draget du gjorde ligger snett bredvid rundans kort, också
-     i Din vandring. Rumskortet är rummet
+     stort. Rumskortet är rummet
      du står i, utan namn: beskrivningen när rummet är nytt, och det man
      ser där, beskrivet och inte förklarat: varelsens egen text, de andra
      vandrarna, guldet, porten, spåret efter en fälla som har slagit till
@@ -193,15 +188,14 @@ alla i slutet (se slutet nedan och Strider):
      stället för stängda. Kistan med två lås står på kartan och
      minikartan, och ett rasat rum har en hög sten, när man har sett det
      eller gått in i väggen av det.
-     Uppe till höger står **vandrarkortet**: klasskortet med ditt namn i
-     din färg, livet som prickar (gröna när du är förgiftad), guldet,
-     Kraft och Försvar (guldiga när ett föremål höjer dem), dryckerna och
-     kompassen. Föremålen ligger instoppade under kortet som remsor med
-     bild, namn och vad de ger, och de tomma platserna som streckade
-     remsor. Tillstånden som fast, gift och mörker ligger snett över
-     kortet så länge de varar, med rundorna kvar i hörnet. Ett klick på
-     klassen, en remsa eller ett tillstånd visar kortet stort. Håll musen
-     över en del av kortet, så står det vad den betyder. Styrningen ligger
+     Uppe till höger står statusen
+     som tecken: klassen som ett litet klasskort (ett klick visar det
+     stort), liv, skatt, Kraft, Försvar, drycker och kompassen. Under dem
+     står tillstånden som fast, gift och mörker som små mörka kort så
+     länge de varar, med rundorna kvar i hörnet, och väskan med föremålen
+     som små kort och de tomma platserna som streckade ramar. Ett klick
+     på ett sådant kort visar det stort (docs/nya-kortsorter.md). Håll
+     musen över ett tecken eller kort, så står det vad det betyder. Styrningen ligger
      bakom **?** (eller tangenten `?` eller `H`) och visas en gång första
      vandringen, tills den tar slut. **Vandrarens bok** (B, raden B i
      styrningen eller knappen i salen och lobbyn) säger hur spelet går till, med varslen och

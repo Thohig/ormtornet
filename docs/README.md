@@ -20,7 +20,7 @@ senare ändringar står i [andringar.md](andringar.md).
   skisser i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html)
   och alternativet att också minikartan och tecknen blir kort i
   [skisser/allt-som-kort.html](skisser/allt-som-kort.html).
-  Byggt 2026-12-14 utom D och kartkortet; Att prova står sist.
+  Bara bordet är kvar sedan 2026-12-14; Så blev det står sist.
 
 ## Tornen i molnet
 
