@@ -110,7 +110,8 @@ listan för provspelet med människor),
 [2026-12-13 (2)](provspel/provspel-2026-12-13-2.md),
 [2026-12-13 (3)](provspel/provspel-2026-12-13-3.md),
 [2026-12-13 (4)](provspel/provspel-2026-12-13-4.md),
-[2026-12-13 (5)](provspel/provspel-2026-12-13-5.md).
+[2026-12-13 (5)](provspel/provspel-2026-12-13-5.md),
+[2026-12-14](provspel/provspel-2026-12-14.md).
 
 ## Historik
 

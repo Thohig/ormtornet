@@ -1849,6 +1849,10 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
   transition: opacity 0.35s, transform 0.35s;
 }
 #besked.syns { opacity: 1; transform: translate(-50%, 0); }
+/* Krönikan har ingen översta rad, och rubriken står överst: där står
+   beskedet nederst i stället. */
+body:has(#chronscreen.active) #besked { top: auto; bottom: 16px; transform: translate(-50%, 6px); }
+body:has(#chronscreen.active) #besked.syns { transform: translate(-50%, 0); }
 #besked.varn { color: var(--warn); border-color: var(--warn); }
 #besked.dim { color: var(--dim); }
 #besked.info { color: var(--info); }

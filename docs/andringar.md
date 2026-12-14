@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-14
 
+### Beskedet på slutskärmen
+
+- På krönikan står beskeden nederst i stället för överst, där de låg
+  över rubriken (till exempel "Solen sjunker under horisonten" över
+  SOLEN HAR GÅTT NER).
+- Provspelet: docs/provspel/provspel-2026-12-14.md.
+
 ### En knapp i slutet: Till salen
 
 - Krönikan har bara en väg ut, **Till salen** (och Enter, och samma knapp
