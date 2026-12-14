@@ -455,7 +455,7 @@ html:has(body.reprissida), body.reprissida { overflow-y: auto; }
 #overlay .win { color: var(--hi); }
 #overlay .lost { color: var(--warn); }
 
-/* Bordet på kartan. */
+/* Vandringspanelen på kartan. */
 #side {
   flex: 0 0 clamp(300px, 30%, 440px);
   display: flex;
@@ -463,7 +463,29 @@ html:has(body.reprissida), body.reprissida { overflow-y: auto; }
   font-size: 13px;
   min-height: 0;
 }
-/* Rumskortet och knapparna på kartan (en bred skärm): placeSide i app.js
+/* Vandringspanelen (docs/vandringspanelen.md): nuet uppifrån och ned på
+   en mörk skiva, draget och striden (#me), rummet (#rumskort) och läget
+   (#lage). På kartan nere till vänster. */
+#panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.4;
+  padding: 7px 11px 9px;
+  border: 1px solid var(--chalkline, var(--faint));
+  border-radius: 5px;
+  background: rgba(12, 13, 15, 0.78);
+  color: var(--fg);
+  text-shadow: none;
+}
+#panel[hidden], #panel > [hidden] { display: none; }
+#panel h2 { margin: 0 !important; }
+#panel #me div, #panel #lage div { margin: 0; }
+#panel .meter, #panel .somn { margin: 2px 0; }
+#panel #rumskort, #panel #lage { border-top: 1px solid var(--faint); padding-top: 6px; }
+#panel .svar { color: var(--fg); font-style: italic; }
+
+/* Vandringspanelen på kartan: placeSide i app.js
    flyttar #side in på kartan, nere till vänster. Det som står där släpper
    igenom musen till kartan. */
 #mapbox > #side {
@@ -471,8 +493,7 @@ html:has(body.reprissida), body.reprissida { overflow-y: auto; }
   left: 12px;
   top: 40px;
   bottom: 12px;
-  width: auto;
-  max-width: calc(100% - 250px);
+  width: min(42ch, 40%);
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -482,19 +503,45 @@ html:has(body.reprissida), body.reprissida { overflow-y: auto; }
   text-shadow: 0 0 2px #000, 0 0 5px #000, 0 1px 3px #000;
 }
 
+/* Knappen Tidigare rundor sist i vandringspanelen, under vandringen. */
+#logToggle {
+  align-self: flex-start;
+  font: inherit;
+  font-size: 12px;
+  color: var(--chalk);
+  background: none;
+  border: 1px solid var(--faint);
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+#logToggle[hidden] { display: none !important; }
+#logToggle:hover, #logToggle:focus-visible { color: var(--hi); border-color: var(--dim); outline: none; }
+#logToggle .key { margin-left: 6px; color: var(--chalk); font-size: 11px; }
+/* De tidigare rundorna utfällda på kartan: panelen växer uppåt, nuet
+   står kvar överst och rundorna rullar under det. */
+body.loggenoppen #mapbox > #side {
+  top: 8px;
+  bottom: 8px;
+  left: 8px;
+  width: min(56ch, 62%);
+  z-index: 15;
+}
+body.loggenoppen #mapbox > #side #panel { flex: 1 1 auto; overflow: hidden; background: rgba(12, 13, 15, 0.92); }
+
 /* Tidigare rundor: Din vandring, den senaste rundan överst. */
 #logJourney[hidden] { display: none !important; }
-#logJourney { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 10px; }
+#logJourney { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 10px; border-top: 1px solid var(--faint); padding-top: 8px; }
 #logJourney .chronRound h3 { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
 #logJourney .chronRound .room, #logJourney .chronRound .hear { font-size: 13px; }
 
 body:not(.logpakartan) .widelog { display: none !important; }
 
-/* Ett lågt fönster: bordet och kanterna blir tätare. */
+/* Ett lågt fönster: panelen och kanterna blir tätare. */
 @media (max-height: 500px) {
   #game { padding: 4px 10px; gap: 4px; }
   #mapbox > #side { top: 8px; bottom: 8px; width: min(30ch, 36%); font-size: 12px; gap: 6px; }
-  #bordrad { padding: 5px; gap: 5px; }
+  #panel { padding: 5px 9px 6px; gap: 4px; }
 }
 /* Kompassen flyttar från rumskortets hörn till ovanför zoomen. */
 body.logpakartan .isokompass { left: auto; right: 12px; bottom: 50px; }
@@ -599,7 +646,7 @@ body.logpakartan .isokompass { left: auto; right: 12px; bottom: 50px; }
 .isokompass[hidden], .isokant[hidden], .isokant > div[hidden], .isotangenter[hidden], .isotangenter span[hidden] { display: none; }
 
 /* Minikartan: allt man har upptäckt, platt och vridet som kartan
-   (web/minikarta.js), uppe till vänster på kartan med bordet under. */
+   (web/minikarta.js), uppe till vänster på kartan med vandringspanelen under. */
 #minikarta {
   position: absolute;
   left: 10px;
@@ -825,6 +872,12 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
   text-transform: uppercase;
 }
 #here { color: var(--fg); }
+#panel .plan { color: var(--hi); }
+#panel .cond { color: var(--warn); }
+#panel .sleep { color: var(--info); }
+#panel .foe { color: #f0a080; }
+#panel .gold { color: #ffd36b; }
+#panel .dimline { color: var(--fg); }
 #help { color: var(--fg); }
 #help b { display: inline-block; width: 11ch; font-weight: normal; color: var(--fg); }
 
@@ -860,6 +913,8 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 
 /* Föremålen i väskan. */
 .item { color: var(--fg); }
+
+#panel .rost { color: #e3b8f0; }
 
 /* Klassvalet: ett spelkort för varje klass. */
 #classscreen { align-items: center; justify-content: center; overflow-y: auto; }
@@ -1034,6 +1089,7 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 }
 #chronButtons button:hover, #chronButtons button:focus-visible, .chronBack:hover, .chronBack:focus-visible { color: var(--hi); border-color: var(--hi); outline: none; }
 .chronBack { margin-top: 6px; font-size: 13px; }
+#panel .chronBack { margin: 4px 0 0; align-self: flex-start; }
 #chronResults, #chronEpilog { margin: 0 0 18px; display: grid; gap: 4px; }
 #chronResults { gap: 2px; margin-bottom: 6px; font-size: 15px; }
 #chronResults .dim { color: var(--chalk); font-size: 13px; text-align: center; margin-top: 4px; }
@@ -1705,89 +1761,60 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 #besked.dim { color: var(--dim); }
 #besked.info { color: var(--info); }
 
-/* Motståndarkortet på bordet (renderFoeCard i app.js): bilden, livet som
-   prickar och utsikterna. */
+/* Rumskortet (Rumskort i app.js, docs/utan-loggen.md): rummet man står i,
+   i vandringspanelen under draget och striden. */
+#rumskort { color: var(--fg); }
+#rumskort[hidden] { display: none; }
+#rumskort.appear { animation: logfade 0.35s ease-out; }
+#rumskort.mork { color: var(--dim); font-style: italic; }
+#rumskort .roomhere { color: var(--hi); }
+#rumskort .roomchange { margin-top: 4px; color: var(--info); }
+#rumskort .roomhear { margin-top: 4px; font-style: italic; }
+#rumskort .roommore {
+  display: none;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--chalk);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  pointer-events: auto;
+}
+#mapbox > #side #panel { flex: 0 1 auto; min-height: 0; overflow-y: auto; pointer-events: auto; }
+@media (max-height: 500px) {
+  #rumskort:not(.open) .roomtext {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  #rumskort.lang .roommore { display: inline-block; }
+  #rumskort.open .roommore { display: none; }
+}
+
+/* Motståndarkortet ovanför vandringspanelen (renderFoeCard i app.js,
+   docs/nya-kortsorter.md): bilden, livet som prickar och utsikterna. På
+   en smal skärm ligger det på tvären, med bilden till vänster. */
+#motstand {
+  position: relative;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: 150px;
+  perspective: 800px;
+  cursor: pointer;
+  pointer-events: auto;
+  text-shadow: none;
+  transition: opacity 0.4s;
+}
+#motstand .ok-bild { width: 100px; height: 86px; }
 #motstand .ok-text { text-align: center; }
-.okort .ok-liv { display: flex; gap: 4px; justify-content: center; margin: 3px 0 4px; flex-wrap: wrap; }
+#motstand:focus-visible { outline: 1px solid var(--hi); outline-offset: 3px; border-radius: 10px; }
+.okort .ok-liv { display: flex; gap: 4px; justify-content: center; margin: 3px 0 4px; }
 .okort .ok-liv i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #6a1a08; background: #a8321a; }
 .okort .ok-liv i.tom { background: transparent; }
-.okort .ok-prickar.somn i { border-color: #3a4a20; background: #5b6b34; }
-.okort .ok-prickar.somn i.tom { background: transparent; }
+body.loggenoppen #motstand { display: none; }
 
 #chronResults #chronRest { grid-column: 1 / -1; }
-
-/* Bordet (docs/panelen-som-kort.md, web/bordet.js): det som gäller just
-   nu som kort, nere till vänster på kartan. Över raden står de tidigare
-   rundorna när högen är utbredd. */
-#bordet { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 0; max-height: 100%; text-shadow: none; }
-#bordet[hidden], #bordet [hidden] { display: none !important; }
-#bordrad { display: flex; align-items: flex-end; gap: 8px; padding: 8px; border-radius: 8px; background: rgba(12, 13, 15, 0.55); pointer-events: auto; max-width: 100%; }
-#lagekort { display: contents; }
-.okort.bk { position: relative; flex: 0 0 auto; width: 96px; perspective: 800px; cursor: pointer; }
-.okort.bk .ok-front { padding: 6px 6px 5px; }
-.okort.bk .ok-namn { font-size: 8px; letter-spacing: 0.1em; padding-bottom: 3px; }
-.okort.bk .ok-bild { width: 76px; height: 66px; margin: 3px auto 1px; }
-.okort.bk .ok-text { font-size: 9px; line-height: 1.3; max-height: 7.8em; }
-.okort.bk .ok-hornet { transform: scale(0.8); top: 4px; right: 4px; }
-.okort.bk .ok-marken span { font-size: 8.5px; padding: 0 4px; }
-.okort.bk.liten { width: 64px; }
-.okort.bk.liten .ok-bild { width: 48px; height: 42px; }
-.okort.bk.liten .ok-text { font-size: 8px; }
-#motstand.bk { width: 120px; }
-#motstand.bk .ok-bild { width: 94px; height: 80px; }
-.okort.bk:focus-visible { outline: 1px solid var(--hi); outline-offset: 3px; border-radius: 10px; }
-.okort.stilla .ok-inner { transition: none !important; }
-.okort.knappkort .ok-front { box-shadow: 0 0 0 2px #c9a24f, 0 6px 22px rgba(0, 0, 0, 0.75); }
-
-/* Baksidan upp, med en remsa: draget som inte är valt och ett känt rum. */
-.okort.bak .ok-inner { transform: rotateY(180deg) !important; }
-.okort .ok-baktext { position: absolute; left: 7px; right: 7px; bottom: 9px; z-index: 2; padding: 3px 4px; border-radius: 4px; background: rgba(241, 230, 200, 0.94); color: #2a1e12; font-size: 9.5px; line-height: 1.3; text-align: center; pointer-events: none; }
-.okort .ok-bakrubrik { display: block; font-size: 7.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6b4a24; }
-
-/* Textkortet: rummet, utan bild. Rubriken är rummets korta beskrivning. */
-.okort.textkort { width: 190px; }
-.okort.textkort .ok-front { min-height: 120px; }
-.okort.textkort .ok-namn { text-transform: none; font-style: italic; letter-spacing: 0.06em; font-size: 9.5px; }
-.okort.bk.textkort .ok-text { font-size: 10px; line-height: 1.4; max-height: 9.8em; margin-top: 5px; overflow: hidden; }
-.okort.textkort.lang .ok-text { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
-.okort .ok-text .ser { color: #5a3a14; }
-.okort .ok-text .andring { color: #8a2a18; }
-.okort .ok-text .who { font-weight: bold; text-shadow: 0 0 1px #2a1e12; }
-.okort .ok-front.natt { background: radial-gradient(ellipse at 50% 40%, #2a2420, #0e0c0a); color: #a89c88; border-color: #000; }
-.okort .ok-front.natt .ok-namn { border-color: #3a352c; }
-.okort .ok-front.natt .ok-text { font-style: italic; text-align: center; padding-top: 18px; }
-#kortvisningKort.textkort { width: min(340px, 86vw); }
-#kortvisningKort.textkort .ok-text { font-size: 13px; line-height: 1.5; margin-top: 6px; }
-
-/* Draget: en pil åt hållet, och svagt när det inte blev av. */
-.okort .ok-pil { position: absolute; left: 50%; top: 50%; width: 1.6em; height: 1.6em; margin: -0.8em 0 0 -0.8em; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f1e4c6; border: 1.5px solid #8a6a3a; font-size: 16px; font-weight: bold; color: #2a1e12; }
-.okort .ok-front.svag .ok-bild { opacity: 0.45; filter: grayscale(1); }
-.okort .ok-front.svag .ok-text { font-style: italic; }
-
-/* Högen: de tidigare rundorna med baksidan upp. Ett klick eller L breder
-   ut dem. */
-#logToggle.hog { position: relative; flex: 0 0 auto; width: 62px; height: 86px; margin: 0 6px 16px 4px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
-.hog-bak {
-  position: absolute;
-  inset: 0;
-  border-radius: 8px;
-  border: 3px solid #1a0f08;
-  outline: 1px solid #c9a24f;
-  outline-offset: -7px;
-  background:
-    radial-gradient(circle at 50% 50%, transparent 0 14px, #c9a24f 15px 16px, transparent 17px),
-    repeating-linear-gradient(45deg, #3a2414 0 6px, #331f11 6px 12px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
-}
-.hog-bak:nth-child(1) { transform: translate(5px, 4px) rotate(5deg); }
-.hog-bak:nth-child(2) { transform: translate(2px, 2px) rotate(-3deg); }
-.hogtal { position: absolute; right: -7px; top: -7px; z-index: 2; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #c9a24f; color: #2a1e12; font-size: 10px; line-height: 18px; text-align: center; }
-.hog-namn { position: absolute; left: -14px; right: -14px; top: calc(100% + 3px); font-size: 9.5px; color: var(--chalk); text-align: center; white-space: nowrap; text-shadow: 0 0 3px #000; }
-.hog-namn .key { font-size: 9px; color: var(--chalk); }
-#logToggle.hog:hover .hog-bak:nth-child(3), #logToggle.hog:focus-visible .hog-bak:nth-child(3) { outline-color: var(--hi); }
-#logToggle.hog:focus-visible { outline: none; }
-
-/* De tidigare rundorna utbredda: ovanför bordet på kartan. */
-body.loggenoppen #mapbox > #side { top: 8px; z-index: 15; }
-#mapbox > #side #logJourney { pointer-events: auto; width: min(56ch, 60vw); max-width: 100%; padding: 10px 12px; border: 1px solid var(--faint); border-radius: 8px; background: rgba(12, 13, 15, 0.94); color: var(--fg); text-shadow: none; }
-

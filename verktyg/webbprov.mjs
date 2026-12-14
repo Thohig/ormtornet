@@ -383,15 +383,15 @@ try {
         if (s === dator && !gjort.minikort && l.round >= 2) {
           if (await provaMinikort(s)) { gjort.minikort = true; continue; }
         }
-        // Högen på bordet: den breder ut tidigare rundor, draget står kvar,
-        // och ett klick till lägger ihop dem igen.
+        // Tidigare rundor i vandringspanelen: knappen fäller ut rundorna,
+        // nuet står kvar överst, och knappen fäller ihop dem igen.
         if (!gjort["rundor" + s.namn] && l.round >= 3) {
           gjort["rundor" + s.namn] = true;
           const knapp = s.page.locator("#logToggle");
           if (await knapp.isVisible().catch(() => false) && (await klicka(s, knapp, "knappen Tidigare rundor"))) {
-            const rundor = await s.page.waitForFunction(() => document.querySelectorAll("#bordet #logJourney .chronRound").length > 0, null, { timeout: 8000 }).then(() => true, () => false);
+            const rundor = await s.page.waitForFunction(() => document.querySelectorAll("#panel #logJourney .chronRound").length > 0, null, { timeout: 8000 }).then(() => true, () => false);
             if (!rundor) fynna(s.namn, "Tidigare rundor visar inga rundor");
-            if (!(await s.page.locator("#dragkort").isVisible().catch(() => false))) fynna(s.namn, "draget syns inte när rundorna är utbredda");
+            if (!(await s.page.locator("#panel #me").isVisible().catch(() => false))) fynna(s.namn, "nuet syns inte när rundorna är utfällda");
             await granska(s, "tidigare rundor");
             await bild(s, "4-tidigare-rundor");
             await klicka(s, s.page.locator("#logToggle"), "knappen Dölj rundorna");

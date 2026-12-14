@@ -235,18 +235,22 @@
         </div>
       </div>
       <aside id="side">
-        <!-- Bordet (docs/panelen-som-kort.md): det som gäller just nu som
-             kort, i bordet.js. Över raden står de tidigare rundorna när
-             högen är utbredd. -->
-        <section id="bordet" data-t-aria="bord_rubrik" hidden>
+        <!-- Vandringspanelen: nuet uppifrån och ned, draget och striden
+             (#me, renderNow i app.js), rummet man står i (Rumskort i app.js)
+             och läget (#lage), och under dem de tidigare rundorna
+             (docs/vandringspanelen.md). -->
+        <!-- Motståndarkortet: den man slåss mot, ovanför vandringspanelen
+             (renderFoeCard i app.js, docs/nya-kortsorter.md). -->
+        <div id="motstand" class="okort" role="button" tabindex="0" hidden></div>
+        <section id="panel" hidden>
+          <h2 data-t="panel_nu"></h2>
+          <div id="me"></div>
+          <div id="rumskort" aria-live="polite" hidden></div>
+          <div id="lage"></div>
+          <!-- Tidigare rundor: Din vandring, den senaste rundan överst,
+               hopfälld bakom knappen (L) (toggleLog i app.js). -->
+          <button type="button" id="logToggle" aria-expanded="false"></button>
           <div id="logJourney" hidden></div>
-          <div id="bordrad">
-            <div id="dragkort" class="okort bk" role="button" tabindex="0" hidden></div>
-            <div id="rumskort" class="okort bk" role="button" tabindex="0" aria-live="polite" hidden></div>
-            <div id="motstand" class="okort bk" role="button" tabindex="0" hidden></div>
-            <div id="lagekort"></div>
-            <button type="button" id="logToggle" class="hog" aria-expanded="false" hidden></button>
-          </div>
         </section>
       </aside>
     </div>
@@ -277,7 +281,6 @@
 <script src="kort.js"></script>
 <script src="bok.js"></script>
 <script src="app.js"></script>
-<script src="bordet.js"></script>
 <script src="salen.js"></script>
 </body>
 </html>
