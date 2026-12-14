@@ -1,0 +1,222 @@
+# Vandrarnas grafik
+
+Förslag 2026-12-14. Inget är byggt; förslagen gäller inte förrän
+användaren har svarat på frågorna under Att bestämma.
+
+Förslaget handlar om hur vandrarna på kartan kan bli lättare att se, känna
+igen och läsa: vem som är vem, vilken klass hen har, vad hen gör och hur
+det går för henom. Det kommer från provspelen 2026-12-14
+(docs/provspel/provspel-2026-12-14-2.md) och en närbild av en vandrare från
+webbläsarprovet.
+
+## Så ser vandrarna ut i dag
+
+Allt ritas i kod i `klient/src/` och byggs till `web/iso/iso.js`.
+
+| Del | Var | Hur |
+|---|---|---|
+| Kroppen | `vandrare` och `FORM` i `modeller.ts` | Cylindrar och klot: ben, bål, huvud, mantel, kappa och armar. Varje klass har en egen form (bredd, lut, kappa) |
+| Klassens kännetecken | `switch (klass)` i `vandrare` | Legoknektens hjälm, sköld och svärd, Tjuvens luva och säck, Örtkvinnans stav och korg, Kartritarens kartrullar, Ormtjusarens turban och orm, Pilgrimens hatt och stav |
+| Föremålen | `fastPa` | Små former vid bältet, på bröstet, på ryggen eller huvudet |
+| Färgen | `PLAYER_COLORS` i `web/map.js` | Mantel, kappa och armar i vandrarens färg; åtta färger efter platsen |
+| Ytan | `lam`, `malad`, `konturera` | Platt skuggning som en målad tennfigur, och ett mörkt skal som kontur |
+| Sockeln | `miniatyr` | En rund tennsockel med en kant i färgen |
+| Den egna vandraren | `egenRing` i `karta.ts` | En kritring i ens färg på golvet |
+| Rörelserna | `steg` i `modeller.ts`, `rorelse` i `karta.ts` | Gång och en svag andning. Hela figuren gör utfallet (anfall), rycket bakåt (träffad), knäet (sök och ta) och huvudet bakåt (drick). Döda faller |
+| Ljuset | `karta.ts` | Två facklor per rum (orange), ett punktljus där man står och ett svagt månljus |
+
+Det som inte fungerar så bra:
+
+- **Figuren är liten:** ungefär 40 punkter hög på zoomen Mellan. Klassens
+  kännetecken är några punkter stora och syns inte.
+- **Färgen drunknar:** fackelljuset är orange, golvet och murarna bruna.
+  Guld (`#ffcc66`) och orange (`#ff9a3c`) syns knappt mot dem; i
+  närbilden syns den orange vandraren mest på ringen. Konturen är för
+  tunn (0,016) för att skilja figuren från golvet.
+- **Rörelserna är hela kroppen:** armarna och vapnet står stilla i ett
+  anfall, och det finns ingen rörelse för garden (vänta i strid) eller
+  för att sitta fast.
+- **Tillstånden syns inte på figuren:** gift, mörker, ormens blick och
+  det klingande guldet står bara på tillståndskorten.
+- **Gammal kod:** `FORM` och `switch` har kvar de fem klasser som togs
+  bort 2026-12-13 (sparfinnare, lyktbarare, gravplundrare, lyssnare och
+  prast), och `rorelse` har kvar parera och undan, som togs bort ur
+  striden 2026-11-24.
+
+## Förslagen
+
+Var och en är ett steg för sig, med en commit och ett stopp efteråt så att
+användaren kan titta. Alla steg sker i `klient/src/`, och skriptet byggs
+om och checkas in (`web/iso/iso.js`). Inget ändras på servern eller i
+reglerna utom i steg 5.
+
+### 1. Synas mot golvet
+
+Målet: varje vandrare syns direkt, i alla åtta färgerna, på alla nivåer
+av avslöjandet.
+
+- **Ett svalt kantljus:** ett svagt blåvitt ljus snett bakifrån som bara
+  lyser på figurerna (ett eget lager, `layers`, så att golvet och murarna
+  inte påverkas). Det ger en ljus kant mot det varma golvet, som i en
+  målad miniatyr.
+- **En tjockare kontur** för vandrarna än för varelserna och inredningen,
+  ungefär 0,03 i stället för 0,016. Konturen slås redan av på svaga
+  datorer (`sankKvalitet`), och den gör det även då.
+- **Mättade färger på figuren:** manteln och kappan får en något mörkare
+  och mättare ton av färgen (`morkare` finns), så att guld och orange
+  skiljer sig från fackelljuset. Färgen på prickarna, lyktorna och
+  ringarna ändras inte.
+- **Ljuspölen kring den egna vandraren:** en mjuk, varm ljusfläck på
+  golvet under ens figur, utöver ringen. Den blir rödare med avslöjandet
+  (samma `niva` som murarna), som om ens egen lykta också förändras.
+
+Mätt: en närbild från webbläsarprovet före och efter, för alla åtta
+färgerna, på nivå 1 och 4.
+
+### 2. Klassen i siluetten
+
+Målet: man ser vilken klass en vandrare har på zoomen Mellan, utan att
+hålla musen över den.
+
+- **Större kännetecken**, ungefär 1,4 gånger: Legoknektens hjälm och
+  sköld, Tjuvens luva och säck, Örtkvinnans korg och blomma, Kartritarens
+  rullar, Ormtjusarens turban och orm, Pilgrimens hatt och stav.
+- **Huvudet något större** (0,2 till 0,24), som på en spelpjäs, och
+  kroppen oförändrad, så att `steg` och `rorelse` fungerar som förut.
+- **Samma bild som klasskorten:** kännetecknen följer motiven i
+  `web/kort.js` (klasskortens bilder), så att kortet i lobbyn och figuren
+  på kartan känns igen som samma sak. Där kortet och figuren skiljer sig
+  ändras figuren, inte kortet.
+- **Städning:** de fem borttagna klasserna tas bort ur `FORM` och
+  `switch`. En klass utan form får fortfarande den vanliga figuren.
+
+Mätt: ett ark med de sex klasserna sida vid sida på Mellan och Nära,
+före och efter.
+
+### 3. Rörelser för dragen
+
+Målet: man ser på kartan vad de andra i rummet gör, inte bara i texten.
+
+Rörelserna av hela kroppen finns kvar och får armarna med sig:
+
+- **Anfall:** armen med vapnet svingar i ett hugg (Legoknekten,
+  Tjuven) eller en stöt med staven (Örtkvinnan, Pilgrimen); Kartritaren
+  slår med rullen och Ormtjusaren låter ormen hugga.
+- **Garden** (vänta i strid): vapnet eller skölden höjs framför kroppen
+  så länge rundan varar.
+- **Sök:** handen sträcks mot golvet medan figuren går ner på knä.
+- **Dryck:** handen upp till munnen medan huvudet går bakåt.
+- **Träffad:** som i dag, och figuren lyser kort rött.
+- **Fast:** figuren sliter i benen, med små ryck, så länge hen sitter
+  fast.
+- **Städning:** parera och undan tas bort ur `rorelse` och `RORELSE_MS`.
+
+`Figur` får en funktion för armarna (som `steg` men med rörelsens namn och
+f), så att varje klass kan svinga sitt eget föremål. Dragen och träffarna
+finns redan i tillståndet (`gjorde`, `traffad`); garden och fast behöver
+läsas ur samma tillstånd.
+
+### 4. Tillstånden på figuren
+
+Målet: det som står på tillståndskorten syns också på figuren, för en
+själv och för den man möter i rummet.
+
+| Tillstånd | På figuren |
+|---|---|
+| Gift | En grön ton i ansiktet och små bubblor som stiger |
+| Mörker | Ingen ljuspöl (steg 1), och figuren mörkare |
+| Ormens blick | Ett svagt gult sken ovanför huvudet, som ett öga |
+| Det klingande guldet | Små gnistor vid bältet |
+| Lågt liv | Figuren lutar och går långsammare |
+
+Synligheten gäller som förut: en annan vandrare syns bara när man står i
+samma rum. Steg 4 visar alltså inget man inte redan kan se, men det man
+ser säger mer. Det kräver att tillståndet skickar de andras tillstånd i
+rummet (gift, blick, guld); i dag skickas bara ens egna. Det är det enda
+steget utom 5 som rör servern.
+
+### 5. Säcken och guldet (en regelfråga)
+
+Säcken på ryggen växer i tre steg med guldet man bär: ingen, liten och
+stor. Det passar med vinken ("Det är mer än du bär") och gör den som bär
+mycket till ett mål, men det säger mer än vinken gör i dag: man ser det
+på håll i rummet, utan att mötas. Därför är det en fråga om reglerna lika
+mycket som om grafiken. Gränserna ska i så fall ligga i `data/` (till
+exempel 30 och 80 guld), och tornet skickar bara steget, aldrig guldet.
+
+### 6. Städningen
+
+Det som togs bort ur spelet tas bort ur figurernas kod: de fem klasserna i
+`FORM` och `switch` (steg 2) och parera och undan i `rorelse` (steg 3).
+Görs det inte i de stegen kan det göras för sig, först av allt, eftersom
+det inte ändrar något som syns.
+
+## Blender och GIMP
+
+Det finns verktyg för båda i den här miljön. Bedömningen:
+
+### Blender
+
+Blender-förslaget (docs/blender.md) vilar och väntar på ägaren. Det
+bedömde vandrarna som "medel": figurerna är små, och kroppen måste ha
+samma delar som i dag för att `steg` och `rorelse` ska fungera. Det
+gäller fortfarande.
+
+- **Inte för steg 1, 3, 4 och 6.** Ljuset, konturen, rörelserna och
+  tillstånden är kod och shaders i Three.js. En modell från Blender
+  ändrar inget av det.
+- **Möjligt för steg 2, men inte först.** Kännetecknen (hjälmen,
+  turbanen, hatten, korgen) är just det som är svårt med cylindrar. Ett
+  mellanläge vore att bara kännetecknen modelleras i Blender och laddas
+  som små glTF-filer i `web/iso/`, fästa på den kropp koden bygger, så att
+  rörelserna fungerar som förut. Det kräver en laddare (`GLTFLoader`,
+  cirka 40 kB till `iso.js`), att modellerna får materialet från `lam`,
+  och att kartan väntar på filerna eller visar den enkla formen tills de
+  har kommit. Det hör ihop med svaret på docs/blender.md.
+- **Som ritbord.** Blender kan rendera siluetterna av de sex klasserna i
+  samma vinkel och storlek som kartan, för att prova proportionerna
+  innan de skrivs i kod. Det går lika bra med en sida i webbläsaren som
+  ritar figurerna (som `verktyg/kortbilder.html` gör för korten), och den
+  visar dem med kartans eget ljus och material. Det är bättre.
+
+Förslaget: steg 2 byggs i kod. Blender tas upp först om siluetterna efter
+steg 2 fortfarande inte går att läsa, och då som modellerade kännetecken
+på kodens kropp, tillsammans med beslutet om docs/blender.md.
+
+### GIMP
+
+GIMP gör inga figurer; kartan är 3D i Three.js. Men det kan hjälpa till
+att mäta och visa:
+
+- **Före och efter:** bilderna från webbläsarprovet beskärs och ställs
+  sida vid sida, ett ark för färgerna (steg 1) och ett för klasserna (steg
+  2), som kan läggas i förslaget eller provspelet.
+- **Kontrasten:** färgen på en vandrares mantel och på golvet bredvid
+  läses ur bilden (`get_pixel_color`), så att steg 1 kan mätas och inte
+  bara bedömas med ögat, för alla åtta färgerna.
+
+Förslaget: GIMP används för arken och mätningen i steg 1 och 2, inte för
+något som checkas in i spelet.
+
+## Ordningen
+
+1. Städningen (6), utan att något syns.
+2. Synas mot golvet (1).
+3. Klassen i siluetten (2).
+4. Rörelserna (3).
+5. Tillstånden (4).
+6. Säcken (5), bara om användaren vill.
+
+Steg 1 och 2 ger mest för minst kod. Efter varje steg körs
+webbläsarprovet, och en närbild visas.
+
+## Att bestämma
+
+1. Ska alla fem stegen byggas, eller bara 1 och 2 först?
+2. Steg 4: får tornet skicka de andras gift, blick och klingande guld till
+   den som står i samma rum?
+3. Steg 5: ska säcken visa guldet, och i så fall med vilka gränser?
+4. Ska den egna ljuspölen bli rödare med avslöjandet, eller vara lika
+   hela vandringen?
+5. Blender: vänta tills steg 2 är provat (förslaget), eller pröva
+   modellerade kännetecken direkt, tillsammans med docs/blender.md?
