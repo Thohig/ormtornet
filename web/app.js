@@ -416,13 +416,7 @@ function handle(msg) {
 // ritar om det den själv har skrivit, utan att laddas om.
 async function changeLanguage(lang, againIntro) {
   if (!(await refreshTexts("spelarsidan", lang))) return;
-  if (zoomKey) $("zoomName").textContent = t(zoomKey);
-  toggleLog(document.body.classList.contains("loggenoppen"));
-  const round = $("spelkort").dataset.round;
-  if (round) {
-    const head = document.querySelector("#spelkort .ok-runda, #spelkort .ok-runda-namn");
-    if (head) head.textContent = t("rundkort_rubrik", { runda: round });
-  }
+  ownTexts();
   if (state) {
     lobbyClassKey = ""; // klasskorten i lobbyn byggs om på det nya språket
     renderSide();
@@ -436,6 +430,20 @@ async function changeLanguage(lang, againIntro) {
     const info = await (await fetch("/intro?sprak=" + lang, { cache: "no-store" })).json();
     if (state && mapReady) MapView.draw(state);
   } catch {}
+}
+
+// ownTexts skriver om de texter sidan själv har satt och som applyTexts
+// inte når: zoomens namn, knappen Tidigare rundor och spelkortets rubrik.
+// Den körs vid ett språkbyte i tornet (changeLanguage) och när sidan har
+// laddat språket man har valt (PageLang).
+function ownTexts() {
+  if (zoomKey) $("zoomName").textContent = t(zoomKey);
+  toggleLog(document.body.classList.contains("loggenoppen"));
+  const round = $("spelkort").dataset.round;
+  if (round) {
+    const head = document.querySelector("#spelkort .ok-runda, #spelkort .ok-runda-namn");
+    if (head) head.textContent = t("rundkort_rubrik", { runda: round });
+  }
 }
 
 const ACTION_WORDS = {
@@ -3066,6 +3074,7 @@ MapView.setZoomListener((name, n, min) => {
   $("zoomIn").disabled = n <= min;
   $("zoomOut").disabled = n >= 3;
 });
+PageLang.onChange(ownTexts);
 $("zoomIn").addEventListener("click", () => MapView.zoom(-1));
 $("zoomOut").addEventListener("click", () => MapView.zoom(1));
 $("zoomName").addEventListener("click", () => MapView.toggleWhole());

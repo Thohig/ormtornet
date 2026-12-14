@@ -1126,7 +1126,9 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 #chronscreen { align-items: flex-start; justify-content: center; overflow-y: auto; }
 #chron {
   width: min(720px, 100%);
-  padding: 28px 18px 40px;
+  /* Nederst plats för beskedet, som står där på krönikan, så att man kan
+     rulla förbi det och läsa de sista raderna. */
+  padding: 28px 18px 110px;
   margin: 0 auto;
 }
 #chron h1 {

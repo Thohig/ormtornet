@@ -447,6 +447,15 @@ try {
           // Tecknen är ikoner ur spelkortens motiv (Kort.ikon, docs/tecknen-som-ikoner.md).
           const ikoner = await s.page.evaluate(() => [...document.querySelectorAll("#status .hudicon")].filter((d) => d.querySelector(".ikon svg")).length);
           if (ikoner < 4) fynna(s.namn, `bara ${ikoner} av tecknen har en ikon`);
+          // Knapparna som sidan själv skriver ska stå på sidans språk
+          // (ownTexts i web/app.js), också när språket laddades efter dem.
+          const egna = await s.page.evaluate(() => ({
+            zoom: [$("zoomName").textContent, zoomKey ? t(zoomKey) : ""],
+            logg: [$("logToggle").textContent.replace(/\s*L$/, ""), t("logg_knapp")],
+          }));
+          for (const [namn, [nu, ska]] of Object.entries(egna)) {
+            if (ska && nu.trim() !== ska) fynna(s.namn, `knappen ${namn} säger "${nu.trim()}" och inte "${ska}"`);
+          }
         }
         if (!l.inne || l.action || runda.get(s) === l.round) continue;
         runda.set(s, l.round);

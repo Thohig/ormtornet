@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-14
 
+### Provspel: knapparna på engelska och beskedet på krönikan
+
+- Zoomens namn och knappen Tidigare rundor står på ens språk också när
+  man har valt engelska innan man gick in i tornet (`ownTexts` i
+  `web/app.js`). Webbläsarprovet kontrollerar dem.
+- Krönikan har plats nederst för beskedet, så att det går att rulla förbi
+  det och läsa de sista raderna (docs/provspel/provspel-2026-12-14-4.md).
+
 ### Provspel: den sista i slutet
 
 - Den sista människan i ett torn utan AI-spelare kom inte vidare från
