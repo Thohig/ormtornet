@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-14
 
+### Figurerna går inte genom murarna
+
+- En figur som fick ett nytt drag medan den fortfarande gick, gick rakt
+  mot nästa dörr från där den stod och skar genom murarna. Nu går den
+  klart till rummet den var på väg till och fortsätter därifrån, och
+  hinner ikapp om den har långt kvar.
+- Figurerna går rakt genom dörrarna, från en punkt framför dem, i stället
+  för snett in mellan dörrposterna.
+- Där det inte finns någon dörr mellan två rum står figuren i det nya
+  rummet direkt, i stället för att gå genom muren.
+
 ### Vandrarna som mörka tennfigurer
 
 - De sex klasserna har nya figurer på kartan (väg C i

@@ -78,6 +78,7 @@ const BRICKA = 0.3; // brickans tjocklek
 // Den som har bett om mindre rörelse får rummen utan fallande brickor.
 const LUGN = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FART = 3.4; // så fort figurerna går, i världens enheter per sekund
+const FRAMFOR = 1.1; // figurerna går rakt genom dörrarna från så här långt in
 const VAKEN_MS = 3500;
 
 // Svaga datorer: kartan ritar högst 60 bilder i sekunden, och går det för
@@ -1125,17 +1126,42 @@ float puls() {
       return a;
     }
     const [ox, oy] = a.rum;
+    // Är figuren fortfarande på väg, går den klart till rummet den var på
+    // väg till och fortsätter därifrån. Annars skulle den gå rakt mot nästa
+    // dörr från där den står och skära genom murarna. Platsen den skulle
+    // stå på i det rummet behövs inte, om den går vidare.
+    const kvar = a.vag.length > 1 ? a.vag.slice(0, -1) : [];
+    const granne = Math.abs(ox - rx) + Math.abs(oy - ry) === 1;
     if (ox === rx && oy === ry) {
-      if (a.hall.position.distanceTo(mal) > 0.01) a.vag = [mal];
-    } else if (Math.abs(ox - rx) + Math.abs(oy - ry) === 1) {
+      if (a.hall.position.distanceTo(mal) > 0.01 || a.vag.length) a.vag = [...kvar, mal];
+    } else if (granne && this.dorrMellan(ox, oy, rx, ry)) {
+      // Genom dörren rakt: till en punkt framför den, genom den och till en
+      // punkt framför den på andra sidan, så att figuren inte går snett
+      // in i dörrposterna.
+      const dx = rx - ox, dy = ry - oy;
       const dorr = new THREE.Vector3(((ox + rx + 1) / 2) * S, 0, ((oy + ry + 1) / 2) * S);
-      a.vag = [dorr, mal];
+      const fore = dorr.clone().add(new THREE.Vector3(-dx * FRAMFOR, 0, -dy * FRAMFOR));
+      const efter = dorr.clone().add(new THREE.Vector3(dx * FRAMFOR, 0, dy * FRAMFOR));
+      a.vag = [...kvar, fore, dorr, efter, mal];
     } else {
+      // Inget att gå genom: ett ras, att dras tillbaka in eller ett rum
+      // utan dörr dit. Figuren står där direkt.
       a.hall.position.copy(mal);
       a.vag = [];
     }
     a.rum = [rx, ry];
     return a;
+  }
+
+  // dorrMellan säger om det finns en dörr mellan grannrummen (ox, oy) och
+  // (rx, ry), sett från något av dem.
+  private dorrMellan(ox: number, oy: number, rx: number, ry: number): boolean {
+    const rum = this.state?.rooms || [];
+    // Sidorna: N, Ö, S, V.
+    const sida = (dx: number, dy: number) => (dy < 0 ? 0 : dx > 0 ? 1 : dy > 0 ? 2 : 3);
+    const fran = rum.find((r) => r.x === ox && r.y === oy);
+    const till = rum.find((r) => r.x === rx && r.y === ry);
+    return !!((fran && fran.d[sida(rx - ox, ry - oy)]) || (till && till.d[sida(ox - rx, oy - ry)]));
   }
 
   // egenRing ger den egna vandraren en ring i sin färg, eller tar bort den.
@@ -1171,7 +1197,8 @@ float puls() {
     const p = 1 + 0.12 * Math.sin(t / 260);
     this.aktorer.forEach((a) => {
       let gar = false;
-      let kvar = (FART * dt) / 1000;
+      // Har figuren mer än ett rum kvar att gå, går den fortare och hinner ikapp.
+      let kvar = (FART * dt * (a.vag.length > 4 ? 2 : 1)) / 1000;
       while (a.vag.length && kvar > 0) {
         const mal = a.vag[0];
         const d = mal.clone().sub(a.hall.position);
