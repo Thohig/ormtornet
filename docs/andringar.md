@@ -6,11 +6,16 @@ spelar.
 
 ## 2026-12-14
 
-### Beskedet på slutskärmen
+### Beskeden och slutskärmen
 
 - På krönikan står beskeden nederst i stället för överst, där de låg
   över rubriken (till exempel "Solen sjunker under horisonten" över
   SOLEN HAR GÅTT NER).
+- Ett långt besked står längre, upp till 20 sekunder, så att det hinner
+  läsas. Den som har dött när tornet når sin sista nivå får förklaringen
+  av det hen har varit med om som ett besked, och den hann man inte läsa
+  på fem sekunder.
+- Fröets rad på slutskärmen står centrerad, med luft mot knapparna.
 - Provspelet: docs/provspel/provspel-2026-12-14.md.
 
 ### En knapp i slutet: Till salen

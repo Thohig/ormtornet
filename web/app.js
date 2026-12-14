@@ -2349,7 +2349,12 @@ function lobbyScene(folk) {
 // överst på sidan och tonar bort; ett besked som ska stå kvar (kvar) står
 // tills nästa, och ett tomt tar bort det (noticeMsg i game.go).
 const Besked = (() => {
+  // Ett besked står minst fem sekunder, och ett långt längre, så att det
+  // hinner läsas: förklaringen på nivå 4 till den som har dött är flera
+  // meningar (explainAll i reveal.go).
   const BESKED_MS = 5000;
+  const BESKED_MAX_MS = 20000;
+  const tid = (text) => Math.min(BESKED_MAX_MS, Math.max(BESKED_MS, 2000 + String(text).length * 55));
   const queue = [];
   let timer = 0;
   let stay = null;
@@ -2365,7 +2370,7 @@ const Besked = (() => {
     const item = queue.shift();
     if (item) {
       paint(item);
-      timer = setTimeout(next, BESKED_MS);
+      timer = setTimeout(next, tid(item.text));
     } else if (stay) {
       paint(stay);
     } else {
