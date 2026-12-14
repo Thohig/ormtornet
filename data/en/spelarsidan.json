@@ -241,10 +241,6 @@
     "drag_anfall": "attack",
     "drag_vila": "rest",
 
-    "knapp_vanta": "Wait",
-    "knapp_sok": "Search",
-    "knapp_drick": "Drink",
-    "knapp_anfall": "Attack",
     "knapp_redo": "Ready",
     "knapp_redo_klar": "Ready ✓",
     "knapp_nytt_torn": "Back to the lobby",

@@ -1718,8 +1718,8 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 #chronResults #chronRest { grid-column: 1 / -1; }
 
 /* Bordet (docs/panelen-som-kort.md, web/bordet.js): det som gäller just
-   nu som kort, nere till vänster på kartan. Över raden står handen med dragen och, när högen är
-   utbredd, de tidigare rundorna. */
+   nu som kort, nere till vänster på kartan. Över raden står de tidigare
+   rundorna när högen är utbredd. */
 #bordet { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 0; max-height: 100%; text-shadow: none; }
 #bordet[hidden], #bordet [hidden] { display: none !important; }
 #bordrad { display: flex; align-items: flex-end; gap: 8px; padding: 8px; border-radius: 8px; background: rgba(12, 13, 15, 0.55); pointer-events: auto; max-width: 100%; }
@@ -1788,20 +1788,7 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 #logToggle.hog:hover .hog-bak:nth-child(3), #logToggle.hog:focus-visible .hog-bak:nth-child(3) { outline-color: var(--hi); }
 #logToggle.hog:focus-visible { outline: none; }
 
-/* Handen: dragen som små kort över bordet, på datorn. */
-#hand { display: flex; padding: 0 0 0 14px; pointer-events: auto; }
-.handkort { position: relative; flex: 0 0 auto; width: 58px; margin-left: -6px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 800px; font: inherit; color: inherit; text-align: inherit; transform: rotate(calc(var(--plats, 0) * 5deg)); transition: transform 0.15s; }
-.handkort .ok-front { padding: 4px 4px 3px; }
-.handkort .ok-namn { font-size: 6.5px; letter-spacing: 0.06em; padding-bottom: 2px; }
-.handkort .ok-bild { width: 44px; height: 38px; margin: 2px auto 0; }
-.handkort .ok-hornet { transform: scale(0.7); top: 0; right: 0; }
-.handkort .ok-inner { transition: none; }
-.handkort:hover, .handkort:focus-visible { transform: rotate(calc(var(--plats, 0) * 5deg)) translateY(-8px); outline: none; z-index: 1; }
-.handkort.vald { transform: rotate(calc(var(--plats, 0) * 5deg)) translateY(-12px); z-index: 2; }
-.handkort.vald .ok-front { box-shadow: 0 0 0 2px #c9a24f, 0 6px 22px rgba(0, 0, 0, 0.75); }
-
 /* De tidigare rundorna utbredda: ovanför bordet på kartan. */
 body.loggenoppen #mapbox > #side { top: 8px; z-index: 15; }
 #mapbox > #side #logJourney { pointer-events: auto; width: min(56ch, 60vw); max-width: 100%; padding: 10px 12px; border: 1px solid var(--faint); border-radius: 8px; background: rgba(12, 13, 15, 0.94); color: var(--fg); text-shadow: none; }
-body.loggenoppen #mapbox > #side #hand { display: none; }
 

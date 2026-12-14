@@ -1,8 +1,7 @@
 // Bordet (docs/panelen-som-kort.md): det som gäller just nu ligger som kort
 // nere till vänster på kartan.
 // Draget, rummet, motståndaren, läget (kammaren, kistan, Dra tillbaka och
-// de andra i rummet) och högen med tidigare rundor. Över dem står handen
-// med dragen som kort på datorn. Korten vänds upp när de kommer och byter
+// de andra i rummet) och högen med tidigare rundor. Korten vänds upp när de kommer och byter
 // innehåll utan att vändas så länge de ligger kvar.
 //
 // Filen laddas efter app.js och använder dess funktioner (buildCard, t,
@@ -34,7 +33,7 @@ function liftCard(el) {
 }
 
 // Ett klick på ett kort på bordet visar det stort, utom på de kort som är
-// knappar (Dra tillbaka, krönikan, handen och högen).
+// knappar (Dra tillbaka, krönikan och högen).
 document.addEventListener("click", (e) => {
   const el = e.target.closest && e.target.closest("#bordet .okort[data-kort]");
   if (!el || el.dataset.knapp) return;
@@ -147,7 +146,6 @@ function renderNow(me) {
     liftCard(drag);
     renderFoeCard(null);
     renderLage([]);
-    renderHand(me);
     updatePanel();
     return;
   }
@@ -242,7 +240,6 @@ function renderNow(me) {
   }
   renderFoeCard(play ? foeCard : null);
   renderLage(lage);
-  renderHand(me);
   updatePanel();
 }
 
@@ -278,53 +275,11 @@ $("dragkort").addEventListener("click", () => {
   if ($("dragkort").dataset.knapp === "kronika") showChron();
 });
 
-// Handen (docs/panelen-som-kort.md, E): dragen man kan göra som små kort
-// över bordet, på datorn. Ett klick gör samma sak som tangenten; draget man
-// har valt står upplyft. Att gå gör man med tangenterna vid dörrarna.
-const HAND = [
-  { a: "anfall", key: "a", tangent: "A", lage: "strid", bild: "svard", rubrik: "knapp_anfall" },
-  { a: "vanta", key: " ", tangent: "␣", lage: "strid", bild: "skold", rubrik: "bord_garden" },
-  { a: "sok", key: "s", tangent: "S", lage: "fri strid", bild: "fackla", rubrik: "knapp_sok" },
-  { a: "vanta", key: " ", tangent: "␣", lage: "fri", bild: "timglas", rubrik: "knapp_vanta" },
-  { a: "drick", key: "d", tangent: "D", lage: "fri strid", bild: "dryck", rubrik: "knapp_drick", dryck: true },
-];
-let handKey = "";
-function renderHand(me) {
-  const box = $("hand");
-  const modes = padModes(me);
-  const show = !!state && state.phase === "spel" && me && me.status === "inne" && !me.ai && (modes.has("fri") || modes.has("strid"));
-  const cards = show ? HAND.filter((h) => h.lage.split(" ").some((m) => modes.has(m)) && (!h.dryck || state.potions > 0)) : [];
-  const key = cards.map((h) => h.bild).join(",") + "|" + UI.sprak;
-  if (key !== handKey) {
-    handKey = key;
-    box.innerHTML = "";
-    cards.forEach((h, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "okort handkort vand";
-      b.dataset.key = h.key;
-      b.dataset.a = h.a;
-      b.style.setProperty("--plats", i - (cards.length - 1) / 2);
-      buildCard(b, { bild: h.bild, rubrik: t(h.rubrik), hornet: h.tangent });
-      b.setAttribute("aria-label", t(h.rubrik) + " (" + h.tangent + ")");
-      box.appendChild(b);
-    });
-  }
-  box.hidden = !cards.length;
-  box.querySelectorAll(".handkort").forEach((b) => b.classList.toggle("vald", !!state && state.action === b.dataset.a));
-}
-$("hand").addEventListener("click", (e) => {
-  const b = e.target.closest(".handkort");
-  if (!b) return;
-  b.blur();
-  pressKey(b.dataset.key);
-});
-
 // updatePanel visar bordet när något kort ligger på det.
 function updatePanel() {
   const bord = $("bordet");
   const any = [...bord.querySelectorAll("#bordrad .okort, #bordrad #logToggle")].some((el) => !el.hidden);
-  bord.hidden = !any && $("hand").hidden;
+  bord.hidden = !any;
   measureBars();
 }
 

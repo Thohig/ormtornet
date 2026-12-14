@@ -344,8 +344,7 @@ function actionWord(a) {
   return ACTION_WORDS[a] ? t(ACTION_WORDS[a]) : a;
 }
 
-// padModes säger vilka lägen som gäller just nu, för handen och
-// styrningen bakom ?: fri utanför strid, strid när en varelse eller en
+// padModes säger vilka lägen som gäller just nu, för styrningen bakom ?: fri utanför strid, strid när en varelse eller en
 // vandrare man kan slåss mot står i rummet, redo i lobbyn och slutet, och
 // annat när man inte kan göra något drag (död, ute eller i källaren).
 function padModes(me) {
