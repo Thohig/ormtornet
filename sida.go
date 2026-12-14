@@ -67,7 +67,7 @@ func writeSite(dir string, data *Data, other ...*Data) error {
 			return "", nil
 		}
 		b, err := json.Marshal(introInfo{Sprak: d.Lang, Rykten: d.Texter["rykten"], Vanta: d.Intro.Vanta,
-			Ljud: d.Text("intro_ljud"), LjudTryck: d.Text("intro_ljud_tryck"), Version: version, Protokoll: protocol})
+			Ljud: d.Text("intro_ljud"), Version: version, Protokoll: protocol})
 		if err != nil {
 			return "", err
 		}

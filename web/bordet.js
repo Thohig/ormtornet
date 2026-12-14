@@ -1,5 +1,5 @@
 // Bordet (docs/panelen-som-kort.md): det som gäller just nu ligger som kort
-// nere till vänster på kartan, och på telefonen i en rad under kartan.
+// nere till vänster på kartan.
 // Draget, rummet, motståndaren, läget (kammaren, kistan, Dra tillbaka och
 // de andra i rummet) och högen med tidigare rundor. Över dem står handen
 // med dragen som kort på datorn. Korten vänds upp när de kommer och byter
@@ -222,21 +222,21 @@ function renderNow(me) {
         bild: level >= 2 ? "ror_sig" : "sover",
         rubrik: t("bord_kammaren"),
         prickar: { n: 3 - level, max: 3, slag: "somn", text: t("nu_ormen") },
-        text: state.sleepText + (kammare ? ". " + t("nu_kammare", { tryck: pressWord("knapp_sok", "S") }) : ""),
+        text: state.sleepText + (kammare ? ". " + t("nu_kammare", { tryck: pressWord("S") }) : ""),
       };
       if (typeof state.vaknaKort === "number") k.marken = [t("nu_vaknakort", { antal: state.vaknaKort })];
       lage.push({ key: "kammare", c: k });
     } else if (kammare) {
-      lage.push({ key: "kammare", c: { bild: "sover", rubrik: t("bord_kammaren"), text: t("nu_kammare", { tryck: pressWord("knapp_sok", "S") }) } });
+      lage.push({ key: "kammare", c: { bild: "sover", rubrik: t("bord_kammaren"), text: t("nu_kammare", { tryck: pressWord("S") }) } });
     }
     if (!foe && state.cellar === 0 && here && here.kista) {
-      lage.push({ key: "kista", c: { bild: "kista", rubrik: t("bord_kistan"), text: t("nu_kista", { tryck: pressWord("knapp_sok", "S") }) } });
+      lage.push({ key: "kista", c: { bild: "kista", rubrik: t("bord_kistan"), text: t("nu_kista", { tryck: pressWord("S") }) } });
     }
     // Tornet drar tillbaka: den som ligger sist kan dra in den som gick ut
     // med mest (vandrarhandelser.go). Kortet är knappen.
     if (state.dra) {
       const k = { bild: "tillbaka", rubrik: t("knapp_dra"), text: t("nu_dra", { namn: state.dra }) };
-      if (!touch) k.hornet = "T";
+      k.hornet = "T";
       lage.push({ key: "dra", c: k, knapp: "dra" });
     }
   }
@@ -292,7 +292,7 @@ let handKey = "";
 function renderHand(me) {
   const box = $("hand");
   const modes = padModes(me);
-  const show = !touch && state && state.phase === "spel" && me && me.status === "inne" && !me.ai && (modes.has("fri") || modes.has("strid"));
+  const show = !!state && state.phase === "spel" && me && me.status === "inne" && !me.ai && (modes.has("fri") || modes.has("strid"));
   const cards = show ? HAND.filter((h) => h.lage.split(" ").some((m) => modes.has(m)) && (!h.dryck || state.potions > 0)) : [];
   const key = cards.map((h) => h.bild).join(",") + "|" + UI.sprak;
   if (key !== handKey) {
@@ -352,12 +352,10 @@ function renderHog(open) {
   const namn = document.createElement("span");
   namn.className = "hog-namn";
   namn.textContent = label;
-  if (!touch) {
-    const k = document.createElement("span");
-    k.className = "key";
-    k.textContent = "L";
-    namn.append(" ", k);
-  }
+  const k = document.createElement("span");
+  k.className = "key";
+  k.textContent = "L";
+  namn.append(" ", k);
   b.appendChild(namn);
 }
 
@@ -480,8 +478,7 @@ function layOn(cards) {
 // namnet med en rand i ens färg, livet som prickar, guldet, Kraft och
 // Försvar som märken och dryckerna. Föremålen ligger instoppade under
 // kortet som remsor (F), och tillstånden ligger snett över det så länge
-// de varar (G). Varje del har en förklaring när musen är över den, eller
-// efter ett tryck på en pekskärm. Ett klick på kortet visar klasskortet
+// de varar (G). Varje del har en förklaring när musen är över den. Ett klick på kortet visar klasskortet
 // stort, och ett klick på en remsa eller ett tillstånd visar det kortet.
 function renderHud(me) {
   const box = $("status");
@@ -551,7 +548,7 @@ function renderHud(me) {
   }
   const extra = el("div", "vk-rad");
   if (state.potions > 0) {
-    const tryck = pressWord("knapp_drick", "D");
+    const tryck = pressWord("D");
     extra.appendChild(tipped(el("span", "vk-flaskor", "⚱".repeat(Math.min(state.potions, 5))), state.potions === 1 ? t("tecken_dryck_en", { tryck }) : t("tecken_dryck_flera", { n: state.potions, tryck }), "dryck"));
   }
   if (state.kompass) extra.appendChild(tipped(el("span", "vk-tecken", "✧"), state.kompass, "kompass"));

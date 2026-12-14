@@ -66,54 +66,31 @@ function paintNames(line, text) {
   if (at < text.length) line.appendChild(document.createTextNode(text.slice(at)));
 }
 
-// placeSide: på en bred skärm står rumskortet och Din vandring (och
-// knapparna på en pekskärm) på kartan, och kartan får hela bredden. På en
-// smal skärm står de under kartan som förut.
-const wideScreen = window.matchMedia("(min-width: 701px)");
+// placeSide ställer bordet och vandrarkortet på kartan, så att kartan får
+// hela bredden.
 function placeSide() {
   const side = $("side");
-  const home = wideScreen.matches ? $("mapbox") : $("main");
-  if (side.parentElement !== home) home.appendChild(side);
-  // Tecknen står på kartan på en bred skärm, och på telefonen som en rad i
-  // översta raden, så att kartan blir fri.
+  if (side.parentElement !== $("mapbox")) $("mapbox").appendChild(side);
   const hud = $("hud");
-  if (wideScreen.matches && hud.parentElement !== $("mapbox")) $("mapbox").insertBefore(hud, $("helpbox"));
-  if (!wideScreen.matches && hud.parentElement !== $("top")) $("top").appendChild(hud);
-  document.body.classList.toggle("logpakartan", wideScreen.matches);
+  if (hud.parentElement !== $("mapbox")) $("mapbox").insertBefore(hud, $("helpbox"));
+  document.body.classList.add("logpakartan");
   MapView.resize();
 }
-wideScreen.addEventListener("change", () => {
-  toggleLog(false);
-  placeSide();
-});
 placeSide();
 
-// measureBars mäter översta raden, bordet och knapparna längst ned på
-// telefonen (--topp, --nu och --nere), så att kartan fyller höjden mellan
-// dem och hela bordet syns ovanför knapparna (docs/panelen-som-kort.md).
+// measureBars mäter översta raden (--topp), så att kartan fyller höjden
+// under den.
 function measureBars() {
-  const root = document.documentElement.style;
-  root.setProperty("--topp", $("top").offsetHeight + "px");
-  const bord = $("bordet");
-  root.setProperty("--nu", (!bord.hidden && !wideScreen.matches ? bord.offsetHeight : 0) + "px");
-  const pad = $("pad");
-  const fixed = pad.offsetHeight > 0 && getComputedStyle(pad).position === "fixed";
-  root.setProperty("--nere", (fixed ? pad.offsetHeight : 0) + "px");
+  document.documentElement.style.setProperty("--topp", $("top").offsetHeight + "px");
 }
-if (window.ResizeObserver) {
-  const bars = new ResizeObserver(measureBars);
-  bars.observe($("top"));
-  bars.observe($("pad"));
-  bars.observe($("bordet"));
-}
+if (window.ResizeObserver) new ResizeObserver(measureBars).observe($("top"));
 window.addEventListener("resize", measureBars);
 measureBars();
 
 // toggleLog breder ut och lägger ihop högen med de tidigare rundorna på
 // bordet, Din vandring runda för runda (högen, L, Esc). De finns bara under
-// vandringen för den som är kvar i tornet (docs/panelen-som-kort.md). På
-// en bred skärm står rundorna ovanför bordet på kartan, på telefonen
-// täcker de skärmen mellan översta raden och knapparna.
+// vandringen för den som är kvar i tornet (docs/panelen-som-kort.md), och
+// står ovanför bordet på kartan.
 function toggleLog(open) {
   const was = document.body.classList.contains("loggenoppen");
   if (open === undefined) open = !was;
@@ -241,7 +218,6 @@ function handle(msg) {
         mapSize = msg.size;
       }
       MapView.draw(state);
-      padArrows();
       Sound.breath(state.phase === "spel" ? state.sleep : -1);
       Sound.level(state.phase === "slut" ? 0 : state.level); // inget dunk på slutskärmen
       document.body.dataset.niva = String(state.level);
@@ -368,7 +344,7 @@ function actionWord(a) {
   return ACTION_WORDS[a] ? t(ACTION_WORDS[a]) : a;
 }
 
-// padModes säger vilka lägen som gäller just nu, för knapparna och
+// padModes säger vilka lägen som gäller just nu, för handen och
 // styrningen bakom ?: fri utanför strid, strid när en varelse eller en
 // vandrare man kan slåss mot står i rummet, redo i lobbyn och slutet, och
 // annat när man inte kan göra något drag (död, ute eller i källaren).
@@ -391,10 +367,10 @@ function padModes(me) {
   return modes;
 }
 
-// renderPad visar bara de knappar och rader i styrningen som gäller nu.
+// renderPad visar bara de rader i styrningen som gäller nu.
 function renderPad(me) {
   const modes = padModes(me);
-  document.querySelectorAll("#pad [data-lage], #help [data-lage]").forEach((el) => {
+  document.querySelectorAll("#help [data-lage]").forEach((el) => {
     el.hidden = !el.dataset.lage.split(" ").some((m) => modes.has(m));
     // Drick bara med en dryck i väskan.
     if (el.hasAttribute("data-dryck") && !(state.potions > 0)) el.hidden = true;
@@ -626,7 +602,7 @@ function renderChron() {
   v.rundor.forEach((r) => box.appendChild(journeyRound(r)));
   $("chronStats").textContent = end ? "" : v.siffror;
   if (!end && v.kort && v.kort.length) $("chronStats").appendChild(cardRow(v.kort));
-  $("chronWait").textContent = end ? t(touch ? "slut_nytt_torn_tryck" : "slut_nytt_torn") : t("vandring_vantar");
+  $("chronWait").textContent = end ? t("slut_nytt_torn") : t("vandring_vantar");
 }
 // journeyRound bygger en runda i Din vandring: rubriken, rundans kort,
 // rummet och rundans rader. Den används i krönikan och i lådan under
@@ -1042,7 +1018,6 @@ function updateChooseStatus() {
   const waiting = state.players.filter((p) => p.online && !p.klass && p.id !== state.you).map((p) => p.name);
   const parts = [];
   if (mine) parts.push(t("klassval_du_ar", { klass: mine.namn.toLowerCase() }));
-  else if (touch) parts.push(t("klassval_tryck_kort"));
   else parts.push(t("klassval_tryck_siffra", { antal: Math.min(9, state.erbjudande.length) })); // bara 1–9 har en tangent
   if (mine && waiting.length) parts.push(t("klassval_vantar", { namn: waiting.join(", ") }));
   el.textContent = parts.join(" ") + " ";
@@ -1204,8 +1179,7 @@ $("motstand").addEventListener("keydown", (e) => {
 // På datorn står rundans kort i en rad, lika stora och alla med sin text:
 // det viktigaste längst till höger med rundans rader, och högst ROW till
 // till vänster om det. De vänds upp ett i taget och står längre ju fler de
-// är. Fler kort, och alla utom det första på telefonen, står som minikort
-// på kortet. Ett klick på något av korten låter raden glida undan.
+// är. Fler kort står som minikort på kortet. Ett klick på något av korten låter raden glida undan.
 // Ett kort som kommer medan ett annat står uppe väntar i kön: ett
 // spelkort på de stora korten, och ett stort kort på ett annat stort. Ett
 // stort kort väntar inte på spelkortet. Ett ensamt kort mellan rundorna
@@ -1213,10 +1187,9 @@ $("motstand").addEventListener("keydown", (e) => {
 const CARD_MS = 8000;
 const CARD_MORE_MS = 4000; // för varje kort till i raden
 const ROW = 2;
-const rowMode = () => !touch && !(window.matchMedia && matchMedia("(max-width: 700px)").matches);
 let shownMsg = null;
 // cardTime är hur länge raden står: längre ju fler kort den har.
-const cardTime = (cards) => CARD_MS + CARD_MORE_MS * (rowMode() ? Math.min(ROW, Math.max(0, cards.length - 1)) : 0);
+const cardTime = (cards) => CARD_MS + CARD_MORE_MS * Math.min(ROW, Math.max(0, cards.length - 1));
 const BIG_MS = 5000;
 let cardTimer = null;
 let bigTimer = null;
@@ -1264,7 +1237,7 @@ function showRoundCard(msg, now) {
 function joinRow(msg) {
   const cards = msg.kort || [];
   const el = $("spelkort");
-  if (!rowMode() || !shownMsg || !busy(el) || cardQueue.length) return false;
+  if (!shownMsg || !busy(el) || cardQueue.length) return false;
   if (cards.length !== 1 || cards[0].stor || (msg.lines || []).length) return false;
   const from = shownMsg.kort.length;
   shownMsg.kort.push(cards[0]);
@@ -1324,7 +1297,7 @@ function renderRoundCard(msg) {
 // minikort på framsidan. mini: korten som ska stå som minikort, för det
 // stora kortet.
 function renderRow(el, front, cards, from, mini) {
-  const row = rowMode() ? cards.slice(1, 1 + ROW) : [];
+  const row = cards.slice(1, 1 + ROW);
   row.forEach((c, i) => {
     if (i + 1 < from) return;
     const b = document.createElement("div");
@@ -1387,23 +1360,6 @@ function checkRoundCard() {
   cardAction = state.action || "";
 }
 $("spelkort").addEventListener("click", hideRoundCard);
-
-// På telefonen ligger tangenterna vid dörrarna över korten, så att de alltid
-// går att trycka på. En tangent som står över spelkortet eller det stora
-// kortet blir svag medan kortet syns, så att man kan läsa kortet; den går
-// att trycka på ändå.
-function dimKeysOverCards() {
-  const cards = ["spelkort", "storkort"].map((id) => $(id)).filter((el) => el && !el.hidden && !el.classList.contains("leaving"));
-  const rects = cards.map((el) => el.getBoundingClientRect());
-  document.querySelectorAll(".isotangenter span[data-key]").forEach((k) => {
-    const r = k.getBoundingClientRect();
-    const over = rects.some((c) => r.left < c.right && c.left < r.right && r.top < c.bottom && c.top < r.bottom);
-    k.classList.toggle("over-kort", over);
-  });
-}
-setInterval(() => {
-  if (document.body.classList.contains("touch")) dimKeysOverCards();
-}, 200);
 
 // miniCard är ett litet kort bredvid en rad i Din vandring och krönikan.
 function miniCard(motiv) {
@@ -1665,31 +1621,26 @@ function hideTip() {
 for (const id of ["hud", "crew"]) {
   const area = $(id);
   area.addEventListener("mouseover", (e) => {
-    if (touch) return; // på en pekskärm är det trycket som räknas
     const el = e.target.closest("[data-tip]");
     if (el) showTip(el);
   });
   area.addEventListener("mouseout", (e) => {
-    if (touch) return;
     if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("[data-tip]")) hideTip();
   });
   area.addEventListener("focusin", (e) => {
-    if (touch) return;
     const el = e.target.closest("[data-tip]");
     if (el) showTip(el);
   });
   area.addEventListener("focusout", () => {
-    if (!touch) hideTip();
+    hideTip();
   });
   area.addEventListener("click", (e) => {
-    // På en pekskärm visar ett tryck förklaringen, och ett tryck till döljer den.
+    // Förklaringen syns redan när musen är över tecknet, så ett klick
+    // visar den bara.
     const el = e.target.closest("[data-tip]:not(button)");
     if (!el) return;
     e.stopPropagation();
-    // Med en mus visas den redan när musen är över tecknet, så där
-    // visar ett klick den bara.
-    if (touch && !$("tip").hidden && tipKey === keyOf(el)) hideTip();
-    else showTip(el);
+    showTip(el);
   });
 }
 // Ett tryck någon annanstans döljer förklaringen.
@@ -1742,36 +1693,22 @@ $("helpSprak").addEventListener("keydown", (e) => {
     switchLanguage();
   }
 });
-// På en pekskärm, där styrningen inte syns, står Boken i översta raden.
-$("bokBtn").addEventListener("click", () => Bok.open());
 $("introBok").addEventListener("click", (e) => {
   e.stopPropagation();
   Bok.open();
 });
 let helpOffered = false;
 function firstHelp() {
-  if (touch || helpOffered || state.phase !== "spel") return;
+  if (helpOffered || state.phase !== "spel") return;
   helpOffered = true;
   let seen = false;
   try { seen = localStorage.getItem("ormtornet-styrning") === "1"; } catch {}
   if (!seen) toggleHelp(true);
 }
 
-// Namnet på en tangent så som spelaren ser den: tangenten på en dator,
-// knappen på en pekskärm.
-const TOUCH_NAMES = { Enter: "knapp_redo" };
-function keyName(k) {
-  return touch && TOUCH_NAMES[k] ? t(TOUCH_NAMES[k]) : k;
-}
-
-// pressWord säger "Tryck" och knappen på en pekskärm, och annars tangenten.
-function pressWord(button, key) {
-  return touch ? t("tryck_knapp", { knapp: t(button) }) : t("tryck_tangent", { tangent: key });
-}
-
-// newTowerWord säger hur man går vidare till ett nytt torn i slutet.
-function newTowerWord() {
-  return touch ? t("tryck_knapp", { knapp: t("knapp_nytt_torn") }) : t("slut_nytt_torn");
+// pressWord säger vilken tangent man trycker på.
+function pressWord(key) {
+  return t("tryck_tangent", { tangent: key });
 }
 
 // playerName ger vandrarens namn och om det är du, en AI eller datorn.
@@ -1782,20 +1719,13 @@ function playerName(p, aiKey) {
   return p.name;
 }
 
-// Pekknappen för Enter heter olika saker beroende på vad den gör.
-function setEnterLabel(text) {
-  const b = $("padEnter");
-  if (b.textContent !== text) b.textContent = text;
-}
-
 // Knappen Redo i översta raden, i lobbyn och slutet (Nytt torn). Enter gör
-// samma sak. På en pekskärm är det knappen längst ner som gäller.
+// samma sak.
 function renderReady() {
   const me = myPlayer();
   const waiting = state.phase === "lobby" || state.phase === "slut";
   const done = !!(me && me.ready);
   const label = done ? t("knapp_redo_klar") : t(state.phase === "slut" ? "knapp_nytt_torn" : "knapp_redo");
-  setEnterLabel(waiting ? label : t("knapp_redo"));
   const b = $("readyBtn");
   b.hidden = !waiting || !me;
   b.disabled = done;
@@ -2285,7 +2215,7 @@ function renderOverlay() {
     lines.push({ text: row, cls: r.winner ? "win" : r.status !== "ute" ? "lost" : "" });
   });
   if (state.results.some((r) => r.ai)) lines.push({ text: "" }, { text: t("slut_ai") });
-  lines.push({ text: "" }, { text: newTowerWord() });
+  lines.push({ text: "" }, { text: t("slut_nytt_torn") });
   el.innerHTML = "";
   frame(lines, 32).forEach((l) => {
     const d = document.createElement("div");
@@ -2572,7 +2502,7 @@ const Intro = (() => {
         next = 0;
         $("rumor").textContent = rumors[0] || "";
         next = 1;
-        $("listen").textContent = (touch && info.ljudTryck) || info.ljud || "";
+        $("listen").textContent = info.ljud || "";
         renderChoice();
       });
       return PageLang.load(PageLang.chosen()).then(() => {
@@ -2600,7 +2530,7 @@ const Intro = (() => {
         finish();
         return;
       }
-      $("listen").textContent = (touch && info.ljudTryck) || info.ljud || "";
+      $("listen").textContent = info.ljud || "";
       if (state && mapReady) MapView.draw(state);
       rumors = (info.rykten || []).slice().sort(() => Math.random() - 0.5);
       showRumor();
@@ -2693,28 +2623,14 @@ const Intro = (() => {
   };
 })();
 
-// padArrows visar pilarna på pekskärmens knappar åt det håll figuren går.
-// Snett ovanifrån pekar norr upp åt höger, så pilarna blir sneda.
-function padArrows() {
-  const glyphs = { n: "↗", e: "↘", s: "↙", w: "↖" };
-  Object.entries(glyphs).forEach(([c, ch]) => {
-    const b = document.querySelector("#pad .dirs ." + c);
-    if (b && b.textContent !== ch) b.textContent = ch;
-  });
-}
-
 // Zoomen: knapparna i kartans hörn och Z på tangentbordet (genom pressKey)
-// går en hel nivå i taget, medan scrollhjulet och två fingrar zoomar
-// gradvis.
+// går en hel nivå i taget, medan scrollhjulet zoomar gradvis.
 let zoomKey = ""; // nyckeln till zoomnivåns namn
 MapView.setZoomListener((name, n, min) => {
   zoomKey = name;
   $("zoomName").textContent = t(name);
   $("zoomIn").disabled = n <= min;
   $("zoomOut").disabled = n >= 3;
-  // Långt ut blir tangenterna vid dörrarna små, och telefonen visar
-  // pilknapparna igen (style.css).
-  document.body.classList.toggle("langtut", n >= 1.5);
 });
 $("zoomIn").addEventListener("click", () => MapView.zoom(-1));
 $("zoomOut").addEventListener("click", () => MapView.zoom(1));
@@ -2729,23 +2645,6 @@ $("zoomName").addEventListener("click", () => MapView.toggleWhole());
     const px = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
     MapView.zoomBy(Math.max(-0.5, Math.min(0.5, px / 300)));
   }, { passive: false });
-  // Två fingrar: isär går närmare, ihop går längre ut. Att dra isär
-  // fingrarna till dubbla avståndet är ungefär en och en halv nivå.
-  let pinch = 0;
-  const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-  $("mapbox").addEventListener("touchstart", (e) => {
-    if (e.touches.length === 2 && !e.target.closest("#side")) pinch = dist(e.touches);
-  }, { passive: true });
-  $("mapbox").addEventListener("touchmove", (e) => {
-    if (e.touches.length !== 2 || !pinch) return;
-    e.preventDefault();
-    const d = dist(e.touches);
-    if (d > 0) {
-      MapView.zoomBy(-Math.log(d / pinch) * 2);
-      pinch = d;
-    }
-  }, { passive: false });
-  $("mapbox").addEventListener("touchend", () => (pinch = 0));
 }
 
 $("enter").addEventListener("click", (e) => {
@@ -2794,7 +2693,7 @@ function pressKey(key) {
     toggleHelp(false);
     return true;
   }
-  if ((key === "l" || key === "L") && wideScreen.matches) {
+  if (key === "l" || key === "L") {
     toggleLog();
     return true;
   }
@@ -2811,7 +2710,6 @@ function pressKey(key) {
       Minikarta.toggle();
       return true;
     }
-    if (key === "Escape" && Minikarta.close()) return true;
   }
   if (state && state.phase === "klassval") {
     // Siffrorna väljer kort. Tab och Enter får göra som vanligt bland knapparna.
@@ -2836,15 +2734,8 @@ function pressKey(key) {
   return true;
 }
 
-// Pekknapparna: varje knapp står för en tangent (data-key).
-$("pad").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-key]");
-  if (!b) return;
-  pressKey(b.dataset.key);
-});
-
-// Tecknen vid dörrarna på kartan snett ovanifrån går att trycka på, och
-// att klicka på med musen (se .isotangenter i style.css).
+// Tecknen vid dörrarna på kartan snett ovanifrån går att klicka på med
+// musen (se .isotangenter i style.css).
 document.addEventListener("click", (e) => {
   const s = e.target.closest && e.target.closest(".isotangenter span[data-key]");
   if (!s) return;
@@ -2852,22 +2743,11 @@ document.addEventListener("click", (e) => {
   pressKey(s.dataset.key);
 }, true);
 
-// Pekskärm: knapparna visas från början på en telefon, och annars så fort
-// någon rör vid skärmen.
-let touch = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
-function setTouch() {
-  document.body.classList.toggle("touch", touch);
-  if (state) {
-    renderSide();
-    renderOverlay();
-  }
+// Spelet görs för en dator. Den som öppnar det på en telefon eller en
+// annan pekskärm får veta det på introt och i salen.
+if (window.matchMedia && matchMedia("(pointer: coarse)").matches) {
+  document.querySelectorAll(".telefonvarning").forEach((el) => (el.hidden = false));
 }
-window.addEventListener("touchstart", () => {
-  if (touch) return;
-  touch = true;
-  setTouch();
-}, { passive: true });
-setTouch();
 
 // Säg till tornet då och då att sidan syns, så att det inte stänger av sig
 // självt medan någon sitter och tittar. En gömd flik säger ingenting.

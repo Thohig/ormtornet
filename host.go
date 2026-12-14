@@ -17,7 +17,6 @@ type introInfo struct {
 	Rykten    []string `json:"rykten"`
 	Vanta     int      `json:"vanta"`     // sekunder innan knappen visas
 	Ljud      string   `json:"ljud"`      // uppmaningen att klicka för att höra stormen
-	LjudTryck string   `json:"ljudTryck"` // samma uppmaning på en pekskärm
 	Version   string   `json:"version"`   // tornets version (version.go)
 	Protokoll int      `json:"protokoll"` // tornets protokoll (version.go)
 }
@@ -27,7 +26,7 @@ func (g *Game) Intro() introInfo {
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	return introInfo{Sprak: g.base.Lang, Rykten: g.data.Texter["rykten"],
-		Vanta: g.data.Intro.Vanta, Ljud: g.data.Text("intro_ljud"), LjudTryck: g.data.Text("intro_ljud_tryck"),
+		Vanta: g.data.Intro.Vanta, Ljud: g.data.Text("intro_ljud"),
 		Version: version, Protokoll: protocol}
 }
 

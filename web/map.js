@@ -16,12 +16,12 @@ const MapView = (() => {
   // många rum åt varje håll. Vandraren väljer själv hur nära kartan går,
   // eller att den visar allt man känner till. Nivåernas namn är nycklar
   // till spelarsidans texter. Zoomen är ett tal från 0 (Nära) till 3
-  // (Allt): knapparna och Z går hela steg, medan hjulet och två fingrar
-  // glider gradvis mellan nivåerna.
+  // (Allt): knapparna och Z går hela steg, medan hjulet glider gradvis
+  // mellan nivåerna.
   const MIN_SPAN = 3; // så nära går kartan som mest, i rum
   const ZOOM_MS = 1100; // en ny nivå: en lång, mjuk zoom
   const PAN_MS = 400; // samma nivå i ett nytt rum: kartan glider snabbt efter
-  const GLIDE_MS = 160; // hjulet och fingrarna: kartan följer med direkt
+  const GLIDE_MS = 160; // hjulet: kartan följer med direkt
   const LEVELS = [
     { name: "zoom_nara", span: 3 },
     { name: "zoom_mellan", span: 5 },
@@ -29,17 +29,11 @@ const MapView = (() => {
     { name: "zoom_allt", span: 0 },
   ];
   const ALL = LEVELS.length - 1;
-  // Rummet är en nivå närmare än Nära, bara på en smal skärm: rummet man
-  // står i fyller bredden och grannrummens kanter syns. Den har nummer -1,
-  // så att nivåerna som redan är sparade betyder samma sak.
-  const ROOM = { name: "zoom_rummet", span: 2 };
-  const narrow = window.matchMedia("(max-width: 700px)");
   function minLevel() {
-    return narrow.matches ? -1 : 0;
+    return 0;
   }
   function levelAt(n) {
-    const i = Math.round(n);
-    return i < 0 ? ROOM : LEVELS[i];
+    return LEVELS[Math.max(0, Math.round(n))];
   }
   const ZOOM_KEY = "ormtornet.zoom";
   let level = loadLevel();
@@ -52,18 +46,17 @@ const MapView = (() => {
   let nextGlide = false; // nästa nya ruta nås med en kort glidning
 
   // loadLevel ger nivån som valdes senast på den här enheten, annars
-  // Rummet på en smal skärm och Mellan på en större, så att tecknen går att
-  // läsa.
+  // Mellan, så att tecknen går att läsa.
   function loadLevel() {
     try {
       const n = parseFloat(localStorage.getItem(ZOOM_KEY));
       if (n >= minLevel() && n <= ALL) return n;
     } catch {}
-    return narrow.matches ? -1 : 1;
+    return 1;
   }
 
-  // setLevel sätter zoomen. smooth betyder att den kommer från hjulet eller
-  // fingrarna, så att kartan följer med direkt i stället för en lång zoom.
+  // setLevel sätter zoomen. smooth betyder att den kommer från hjulet, så
+  // att kartan följer med direkt i stället för en lång zoom.
   function setLevel(n, smooth) {
     n = Math.max(minLevel(), Math.min(ALL, n));
     if (Math.abs(n - Math.round(n)) < 0.02) n = Math.round(n);
@@ -85,7 +78,7 @@ const MapView = (() => {
   }
 
   // zoomBy glider närmare (d < 0) eller längre ut (d > 0) en bit av en
-  // nivå, för hjulet och två fingrar.
+  // nivå, för hjulet.
   function zoomBy(d) {
     setLevel(level + d, true);
   }
@@ -105,13 +98,6 @@ const MapView = (() => {
     onZoom = fn;
     fn(levelAt(level).name, level, minLevel());
   }
-
-  // Blir skärmen bredare (telefonen på bredden) finns inte Rummet längre,
-  // och kartan går till Nära.
-  narrow.addEventListener("change", () => {
-    if (level < minLevel()) setLevel(minLevel());
-    else if (onZoom) onZoom(levelAt(level).name, level, minLevel());
-  });
 
   // focus ger den egna vandraren, så länge den är inne och syns.
   function focus(state) {
@@ -153,7 +139,6 @@ const MapView = (() => {
   // spanAt ger hur många rum som syns vid zoomen z mellan Nära och Långt,
   // med lika stora steg i förstoring mellan nivåerna.
   function spanAt(z) {
-    if (z < 0) return ROOM.span * Math.pow(LEVELS[0].span / ROOM.span, z + 1);
     const i = Math.min(ALL - 2, Math.floor(z));
     const a = LEVELS[i].span, b = LEVELS[i + 1].span;
     return a * Math.pow(b / a, z - i);
@@ -285,15 +270,10 @@ const MapView = (() => {
   }
 
   // freeBand är den del av fönstrets höjd där kartan syns: under översta
-  // raden (som står kvar överst på telefonen) och ovanför knapparna längst
-  // ned när de står fast. Tangenterna vid dörrarna hålls där.
+  // raden. Tangenterna vid dörrarna hålls där.
   function freeBand() {
     const top = document.getElementById("top");
-    const pad = document.getElementById("pad");
-    return {
-      topp: top ? top.getBoundingClientRect().bottom : 0,
-      botten: pad && pad.offsetHeight && getComputedStyle(pad).position === "fixed" ? pad.getBoundingClientRect().top : window.innerHeight,
-    };
+    return { topp: top ? top.getBoundingClientRect().bottom : 0, botten: window.innerHeight };
   }
 
   function resize() {

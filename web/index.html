@@ -71,6 +71,7 @@
       <p id="choiceNote"></p>
       <p id="listen"></p>
       <button id="introBok" type="button" data-t="intro_bok"></button>
+      <p class="telefonvarning" data-t="telefon_varning" hidden></p>
     </div>
   </section>
 
@@ -84,6 +85,7 @@
     <div id="salenBox">
       <h1 data-t="salen_rubrik"></h1>
       <p class="salenText" data-t="salen_text"></p>
+      <p class="telefonvarning" data-t="telefon_varning" hidden></p>
       <div class="salenKnappar">
         <button id="salenNytt" class="main" type="button" data-t="salen_nytt"></button>
         <button id="salenKlivIn" type="button" data-t="intro_kliv_in"></button>
@@ -186,7 +188,6 @@
       <span id="solmatare"></span>
       <span id="crew" data-t-aria="topp_vandrarna"></span>
       <span id="turn"></span>
-      <button type="button" id="bokBtn" class="touchonly" data-t="bok_knapp"></button>
       <button type="button" id="readyBtn" class="keys" hidden></button>
       <span id="conn"></span>
     </header>
@@ -236,26 +237,9 @@
         </div>
       </div>
       <aside id="side">
-        <!-- Knapparna följer läget (data-lage, renderPad i app.js). -->
-        <div id="pad" class="touchonly" data-t-aria="knappar">
-          <div class="dirs" data-lage="fri strid">
-            <button type="button" data-key="ArrowUp" class="n" data-t-aria="knapp_norrut">↑</button>
-            <button type="button" data-key="ArrowLeft" class="w" data-t-aria="knapp_vasterut">←</button>
-            <button type="button" data-key=" " class="c" data-t-aria="knapp_vanta">·</button>
-            <button type="button" data-key="ArrowRight" class="e" data-t-aria="knapp_osterut">→</button>
-            <button type="button" data-key="ArrowDown" class="s" data-t-aria="knapp_soderut">↓</button>
-          </div>
-          <div class="acts">
-            <button type="button" data-key=" " class="vanta" data-lage="fri strid" data-t="knapp_vanta"></button>
-            <button type="button" data-key="a" data-lage="strid" data-t="knapp_anfall"></button>
-            <button type="button" data-key="s" data-lage="fri strid" data-t="knapp_sok"></button>
-            <button type="button" data-key="d" data-lage="fri strid" data-dryck data-t="knapp_drick"></button>
-            <button type="button" data-key="Enter" id="padEnter" class="wide" data-lage="redo" data-t="knapp_redo"></button>
-          </div>
-        </div>
         <!-- Bordet (docs/panelen-som-kort.md): det som gäller just nu som
-             kort, i bordet.js. Över raden står handen med dragen på datorn
-             och de tidigare rundorna när högen är utbredd. -->
+             kort, i bordet.js. Över raden står handen med dragen och de
+             tidigare rundorna när högen är utbredd. -->
         <section id="bordet" data-t-aria="bord_rubrik" hidden>
           <div id="logJourney" hidden></div>
           <div id="hand" hidden></div>

@@ -80,14 +80,12 @@ const LUGN = typeof matchMedia === "function" && matchMedia("(prefers-reduced-mo
 const FART = 3.4; // så fort figurerna går, i världens enheter per sekund
 const VAKEN_MS = 3500;
 
-// Telefoner och svaga enheter: på en pekskärm ritas högst 30 bilder i
-// sekunden, för batteriets skull. Går det för trögt ändå slår kartan av
-// skuggorna och figurernas kontur och ritar med lägre upplösning
-// (sankKvalitet). Adressen kan
-// tvinga fram det med ?kvalitet=lag, för att prova.
-const PEK = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
-const MAX_BILDER = PEK ? 30 : 60;
-const TROGT_MS = PEK ? 45 : 30; // medianen för en bildruta som räknas som trög
+// Svaga datorer: kartan ritar högst 60 bilder i sekunden, och går det för
+// trögt slår den av skuggorna och figurernas kontur och ritar med lägre
+// upplösning (sankKvalitet). Adressen kan tvinga fram det med
+// ?kvalitet=lag, för att prova.
+const MAX_BILDER = 60;
+const TROGT_MS = 30; // medianen för en bildruta som räknas som trög
 const MATT_RUTOR = 90; // så många bildrutor mäts innan kartan bestämmer sig
 
 // Kameran tittar från sydost, snett uppifrån.
@@ -393,17 +391,14 @@ export class IsoKarta {
     this.kant.hidden = true;
     this.tangenter = document.createElement("div");
     this.tangenter.className = "isotangenter";
-    this.tangenter.setAttribute("aria-hidden", "true"); // pekknapparna har samma val med namn
+    this.tangenter.setAttribute("aria-hidden", "true"); // piltangenterna gör samma sak
     this.tangenter.hidden = true;
-    // Pilen ritas av stilen: tangentbordets pil (data-pil), eller på en
-    // pekskärm samma snedställda pil som knapparna (data-pek). data-key är
-    // tangenten, så att ett tryck på tecknet går åt det hållet.
-    const pek = ["↗", "↘", "↙", "↖"];
+    // Pilen ritas av stilen (data-pil). data-key är tangenten, så att ett
+    // klick på tecknet går åt det hållet.
     const tangent = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"];
     ["↑", "→", "↓", "←"].forEach((pil, d) => {
       const t = document.createElement("span");
       t.dataset.pil = pil;
-      t.dataset.pek = pek[d];
       t.dataset.key = tangent[d];
       t.hidden = true;
       this.tangenter.appendChild(t);
@@ -1510,7 +1505,7 @@ float puls() {
       el.style.borderColor = vald ? r.farg : "";
     });
     // Är rummet litet på skärmen krymper tangenterna, så att de inte hamnar
-    // över varandra (på telefonen, och när kartan är utzoomad).
+    // över varandra när kartan är utzoomad.
     let narmast = Infinity;
     for (let a = 0; a < pos.length; a++) {
       for (let b = a + 1; b < pos.length; b++) {

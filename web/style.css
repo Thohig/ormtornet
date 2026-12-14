@@ -548,7 +548,6 @@ body.logpakartan .isokompass { left: auto; right: 12px; bottom: 50px; }
 #zoom button:hover:not(:disabled), #zoom button:focus-visible { color: var(--hi); border-color: var(--fg); outline: none; }
 #zoom button:disabled { opacity: 0.4; cursor: default; }
 #zoomName { min-width: 8ch; }
-#map { touch-action: pan-x pan-y; }
 #map[hidden], #mapNone[hidden] { display: none; }
 /* Kartan snett ovanifrån: kompassen nere till vänster och pilarna vid
    kanten för det som ligger utanför bilden (klient/src/karta.ts). */
@@ -842,8 +841,6 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
   font: inherit;
   text-shadow: inherit;
   cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -1198,7 +1195,7 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 /* Raden på datorn (renderRow i app.js): rundans andra och tredje kort
    till vänster om spelkortet, lika stora och med sin text. Spelkortet är
    lite smalare där, så att tre kort ryms. */
-body:not(.touch) #spelkort { width: 165px; }
+#spelkort { width: 165px; }
 #spelkort .ok-rad {
   position: absolute;
   top: 0;
@@ -1875,3 +1872,7 @@ body.loggenoppen #mapbox > #side #hand { display: none; }
 .vk-tillstand:hover, .vk-tillstand:focus-visible { z-index: 4; transform: rotate(0deg) scale(1.08); outline: none; }
 @media (prefers-reduced-motion: reduce) { .vk-remsa.fresh { animation: none; } }
 
+
+/* Varningen för den som öppnar spelet på en telefon (app.js). */
+.telefonvarning { max-width: 34ch; margin: 10px auto 0; padding: 8px 12px; border: 1px solid #8a6a3a; border-radius: 6px; background: rgba(40, 28, 14, 0.85); color: #f0d890; font-size: 13px; line-height: 1.4; text-align: center; }
+.telefonvarning[hidden] { display: none; }

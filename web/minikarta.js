@@ -2,10 +2,8 @@
 // kartan snett ovanifrån, så att norr pekar snett uppåt höger (↗) och
 // tangenterna vid dörrarna pekar åt samma håll som på minikartan.
 //
-// På datorn står den uppe till vänster på kartan; ett klick växlar till
-// zoomen Allt och tillbaka, och K döljer och visar den. På telefonen står
-// den nere till vänster i kompassens ställe, och ett tryck gör den stor
-// över kartan tills man trycker igen.
+// Den står uppe till vänster på kartan; ett klick växlar till zoomen Allt
+// och tillbaka, och K döljer och visar den.
 //
 // Den visar bara det vandraren själv vet: rummen på den egna kartan
 // (state.rooms), dörrarna, portarna, kammaren och var man själv står.
@@ -20,12 +18,10 @@ const Minikarta = (() => {
   const MIN_SPAN = 3; // så nära går minikartan som mest, i rum
   const DX = [0, 1, 0, -1]; // N, Ö, S, V
   const DY = [-1, 0, 1, 0];
-  const narrow = window.matchMedia("(max-width: 700px)");
 
   let box = null; // #minikarta
   let svg = null;
   let on = load();
-  let big = false; // stor över kartan, på telefonen
   let lastState = null, lastView = null, lastColor = "";
 
   function load() {
@@ -56,14 +52,7 @@ const Minikarta = (() => {
     texts();
     box.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (narrow.matches) {
-        big = !big;
-        redraw();
-      } else MapView.toggleWhole();
-    });
-    narrow.addEventListener("change", () => {
-      big = false;
-      redraw();
+      MapView.toggleWhole();
     });
     window.addEventListener("resize", () => redraw());
   }
@@ -71,29 +60,17 @@ const Minikarta = (() => {
   function texts() {
     if (!box || typeof t !== "function") return;
     box.setAttribute("aria-label", t("minikarta_namn"));
-    box.title = narrow.matches ? "" : t("minikarta_titel");
+    box.title = t("minikarta_titel");
   }
 
-  // toggle döljer och visar minikartan på datorn (tangenten K) och
-  // kommer ihåg valet på den här enheten. På telefonen stänger den bara
-  // den stora minikartan.
+  // toggle döljer och visar minikartan (tangenten K) och kommer ihåg
+  // valet på den här enheten.
   function toggle() {
-    if (narrow.matches) {
-      big = false;
-    } else {
-      on = !on;
-      try {
-        localStorage.setItem(KEY, on ? "pa" : "av");
-      } catch {}
-    }
+    on = !on;
+    try {
+      localStorage.setItem(KEY, on ? "pa" : "av");
+    } catch {}
     redraw();
-  }
-
-  function close() {
-    if (!big) return false;
-    big = false;
-    redraw();
-    return true;
   }
 
   // draw ritar minikartan för tillståndet state. view är rutan kartan
@@ -110,10 +87,8 @@ const Minikarta = (() => {
     if (!box) return;
     const state = lastState;
     const me = state && state.you && state.players.find((p) => p.id === state.you);
-    const show = !!(state && state.phase === "spel" && me && me.status === "inne" && (on || narrow.matches));
+    const show = !!(state && state.phase === "spel" && me && me.status === "inne" && on);
     box.hidden = !show;
-    if (!show) big = false;
-    box.classList.toggle("stor", big);
     document.body.classList.toggle("minikarta", show);
     if (!show) return;
     texts();
@@ -152,9 +127,9 @@ const Minikarta = (() => {
     [y0, y1] = grow(y0, y1);
 
     // Rombens bredd är (bredd + höjd) · a och dess höjd samma gånger SQUASH.
-    const m = big ? 18 : 8;
+    const m = 8;
     const span = x1 - x0 + (y1 - y0);
-    const a = Math.min((W - 2 * m) / span, (H - 2 * m) / (span * SQUASH), big ? 64 : 20);
+    const a = Math.min((W - 2 * m) / span, (H - 2 * m) / (span * SQUASH), 20);
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     const P = (x, y) => [W / 2 + (x - cx - (y - cy)) * a, H / 2 + (x - cx + (y - cy)) * a * SQUASH];
     const pts = (list) => list.map(([x, y]) => P(x, y).map((n) => n.toFixed(1)).join(",")).join(" ");
@@ -164,7 +139,7 @@ const Minikarta = (() => {
     };
 
     // Rutan kartan visar, som en streckad ram under rummen.
-    if (lastView && !big) {
+    if (lastView) {
       const v = lastView;
       const vx0 = Math.max(v.x, x0), vy0 = Math.max(v.y, y0);
       const vx1 = Math.min(v.x + v.w, x1), vy1 = Math.min(v.y + v.h, y1);
@@ -213,7 +188,7 @@ const Minikarta = (() => {
     }
 
     // N i hörnet åt det håll norr ligger.
-    const nx = W - (big ? 18 : 9), ny = big ? 20 : 11;
+    const nx = W - 9, ny = 11;
     const n = el("text", { x: nx, y: ny, class: "mk-n", "text-anchor": "middle" }, svg);
     n.textContent = "N";
     const ul = Math.hypot(1, SQUASH), ux = 1 / ul, uy = -SQUASH / ul;
@@ -224,5 +199,5 @@ const Minikarta = (() => {
     el("path", { d: `M${f(bx)} ${f(by)}L${f(tx)} ${f(ty)}M${f(h1[0])} ${f(h1[1])}L${f(tx)} ${f(ty)}L${f(h2[0])} ${f(h2[1])}`, class: "mk-npil" }, svg);
   }
 
-  return { setup, draw, toggle, close };
+  return { setup, draw, toggle };
 })();
