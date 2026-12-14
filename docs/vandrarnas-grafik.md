@@ -9,6 +9,26 @@ det går för henom. Det kommer från provspelen 2026-12-14
 (docs/provspel/provspel-2026-12-14-2.md) och en närbild av en vandrare från
 webbläsarprovet.
 
+## Sammanfattning
+
+| Steg | Förslaget | Rör servern | Skiss |
+|---|---|---|---|
+| 1. Synas mot golvet | svalt kantljus bara på figurerna, tjockare kontur, mättare mantelfärger, ljuspöl kring den egna vandraren som rodnar med avslöjandet | nej | avsnitt 1 |
+| 2. Klassen i siluetten | kännetecknen 1,1–1,4 gånger större, huvudet något större, samma motiv som klasskorten | nej | avsnitt 2 |
+| 3. Rörelserna | armen svingar vapnet i anfallet, egna rörelser för garden och att sitta fast, handen i sök och dryck, rött sken vid träff | nej | avsnitt 3 |
+| 4. Tillstånden | gift, mörker, ormens blick, klingande guld och lågt liv syns på figuren | ja, de andras tillstånd i rummet | avsnitt 4 |
+| 5. Säcken | säcken växer i tre steg med guldet; en regelfråga | ja, steget | avsnitt 5 |
+| 6. Städningen | de fem borttagna klasserna och parera och undan bort ur koden | nej | avsnitt 6 |
+| 7. Varelserna och ormen | varje varelse dyker upp, vilar, anfaller, träffas och tröttnar på sitt eget sätt; ormens öga, tunga och uppvaknande | ja, att varelsen är ny i rummet | avsnitt 7 och 8 |
+| 8. Egna figurer | klasserna och varelserna omritade med spelets teknik, med större kännetecken, och en mörkare variant: längre, smalare, blekare, trasigare, och varelserna med tänder, taggar och klor | nej | avsnitt 10–12 |
+
+De fria modellerna (docs/fria-modeller.md, avsnitt 9) är för gulliga;
+steg 8 är mellantinget. Steg 2 och 8 är två sätt att göra samma sak.
+Blender och GIMP behövs inte för något av stegen. Ordningen och frågorna
+står sist.
+
+## Skisserna
+
 Skisserna står i
 [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html): spelets
 egna figurer i kartans vinkel och fackelljus, i dag och med förslaget
