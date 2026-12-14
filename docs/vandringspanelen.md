@@ -74,7 +74,8 @@ tidigare rundorna i stället.
 - Spelkorten, raden och det stora kortet står kvar på kartan. Panelen
   ersätter dem inte: korten är rundans händelse, panelen är läget.
 - Tecknen, väskan, minikartan och beskeden står kvar.
-- I slutet och för den som har dött står Din vandring i krönikan, som i
+- I slutet står Din vandring i krönikan (den som har dött väntar sedan
+  2026-12-14 på slutet utan den), som i
   dag (Hela vandringen i den egna boken).
 - Lobbyn har sina egna rader.
 

@@ -117,7 +117,7 @@ solen inte hinner gå ner medan AI:n spelar ensam.
 
 En spelare som ansluter från en annan dator eller telefon ser bara
 spelarsidan (`/`), med två vyer i tur och ordning, och krönikans skärm för
-den som dör och för alla i slutet (se slutet nedan och Strider):
+alla i slutet (se slutet nedan och Strider):
 
 1. **Introt**: tornet i stormen, ryktena och, efter en stund, "Gå in i
    tornet", som leder till salen. Hela övergången in genom porten visas
@@ -443,8 +443,7 @@ efteråt. Det finns ingen gemensam berättelse om vandringen; man läser
 var och ens vandring i hens bok.
 
 Den egna boken har också knappen **Hela vandringen**, som under boken
-visar den egna vandringen runda för runda, samma som den som dör ser
-under vandringen. Under placeringen står epilogen. Vilka
+visar den egna vandringen runda för runda. Under placeringen står epilogen. Vilka
 händelser som räknas, hur mycket de väger och hur många som står i en
 bok står under `spelkort.berattelse` i `data/texter.json`, texterna under
 `ber_*` och böckernas under `gb_*`.
@@ -621,8 +620,8 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
 - **Minikorten**: varje runda i Din vandring har rundans kort som
   små spelkort med bilden och rubriken. Ett klick på ett minikort, eller Enter,
   visar kortet stort med sin text; ett klick till eller Escape stänger
-  det. På raden med siffror i Din vandring, för den som har dött, står
-  ormkorten ihopslagna, "Ormen sover ×3".
+  det. På raden med siffror i Din vandring står ormkorten ihopslagna,
+  "Ormen sover ×3".
 
 ### Tornets händelser
 
@@ -751,17 +750,15 @@ gallgasten ofta).
 
 Varelserna sköts alltid av tornet. Den som dör väntar rundan inte på.
 
-Den som dör får en egen skärm, **Din vandring**, med vandringens sista
-kort överst: rundans kort runda för
-runda, med rummet: beskrivningen, det hen såg och det hen
-hörde, hur hen dog och sina siffror, och hur många som är kvar i tornet och
-har gått ut. Där kortet bara säger "−2 liv" säger Din vandring vad det kom
-av ("Pilar ur små hål i väggen: −2 liv"), och vad som dödade en och
-vilken varelse man fällde står med. Rundor där man bara stod kvar slås
-ihop ("Runda 10–12"), och en runda då man satt fast i en grop eller
-bakom ett galler säger "Du satt fast", och det står när tornet styrde vandraren. Var de andra är och vad de gör står inte där, så att den döda
-inte kan avslöja något för de levande. Visa kartan går tillbaka till
-spelet, och Din vandring i vandringspanelen hit igen.
+Den som dör stannar på kartan och väntar på slutskärmen (sedan
+2026-12-14): Nu säger "Du är död och väntar på slutet", och tidigare
+rundor går inte att fälla ut. Den döda ser inget om var de andra är och
+kan inte avslöja något för de levande. **Din vandring**, rundans kort
+runda för runda, står i slutet i den egna boken (Hela vandringen): där
+kortet bara säger "−2 liv" säger den vad det kom av ("Pilar ur små hål i
+väggen: −2 liv"), vad som dödade en och vilken varelse man fällde. Rundor
+där man bara stod kvar slås ihop ("Runda 10–12"), en runda då man satt
+fast säger "Du satt fast", och det står när tornet styrde vandraren.
 
 ### Rum och fällor
 

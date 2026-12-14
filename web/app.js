@@ -223,7 +223,7 @@ measureBars();
 function toggleLog(open) {
   const was = document.body.classList.contains("loggenoppen");
   if (open === undefined) open = !was;
-  if (!state || state.phase !== "spel") open = false;
+  if (!state || state.phase !== "spel" || !myPlayer() || myPlayer().status === "dod") open = false;
   document.body.classList.toggle("loggenoppen", open);
   const b = $("logToggle");
   b.setAttribute("aria-expanded", open ? "true" : "false");
@@ -655,19 +655,17 @@ function showEpilogCard() {
   showCardPopup({ bild: "vaknar", rubrik: t("epilog_rubrik"), text: lines.join(" ") }, "epilog");
 }
 
-// Krönikan på egen skärm. Den som har dött ser sin egen vandring: rundans
-// kort runda för runda, hur hen dog och sina siffror, men inget om var de
-// andra är. Knappen Visa kartan går tillbaka till spelet, och Din vandring
-// i panelen Nu hit igen.
-// När vandringen är slut får alla skärmen, med resultaten, epilogen, hela
-// krönikan och sin egen vandring under.
+// Krönikan på egen skärm, när vandringen är slut: alla får den, med
+// resultaten, epilogen och sin egen vandring under. Den som har dött
+// väntar på kartan tills dess, utan Din vandring.
 let chronMap = false; // kartan visas i stället för krönikan
 let chronWas = "";
 function wantsChron() {
   const me = myPlayer();
   if (!state || !state.vandring || !me) return "";
-  if (state.phase === "slut") return "slut";
-  return state.phase === "spel" && me.status === "dod" ? "dod" : "";
+  // Den som har dött väntar på slutskärmen på kartan; Din vandring står i
+  // hens bok i slutet (Hela vandringen).
+  return state.phase === "slut" ? "slut" : "";
 }
 function renderChron() {
   const v = state && state.vandring;
@@ -1167,7 +1165,7 @@ function renderSide() {
   renderReady();
   Rumskort.render();
   // Knappen Tidigare rundor finns bara under vandringen.
-  $("logToggle").hidden = !state || state.phase !== "spel";
+  $("logToggle").hidden = !state || state.phase !== "spel" || !myPlayer() || myPlayer().status === "dod";
   if ($("logToggle").hidden && document.body.classList.contains("loggenoppen")) toggleLog(false);
   refreshJourney();
   const me = myPlayer();

@@ -4,6 +4,15 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som
 spelar.
 
+## 2026-12-14
+
+### Den som dör väntar på slutet
+
+- Den som dör får inte längre skärmen Din vandring. Hen stannar på kartan
+  och väntar på slutskärmen: Nu säger "Du är död och väntar på slutet", och
+  tidigare rundor (L) går inte att fälla ut (`wantsChron` och `toggleLog`
+  i `web/app.js`). Din vandring står kvar i den egna boken i slutet.
+
 ## 2026-12-13
 
 ### Nya kortsorter, steg 5: vandrarna som kort i placeringen, och docs

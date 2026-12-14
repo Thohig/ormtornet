@@ -146,7 +146,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   [docs/synlighet.md](docs/synlighet.md).
 - **stormen**: introts moln, regn, blixtar, åska och musik.
 - **krönikan** (skärmen): vyn `chronscreen` på spelarsidan (`renderChron` i
-  `web/app.js`). Den som dör ser **Din vandring**, rundans kort runda för
+  `web/app.js`), som alla ser i slutet; den som dör väntar på kartan
+  till dess. **Din vandring** är rundans kort runda för
   runda (`vandring` i tillståndet, `journeyOf` i `chronicle.go`,
   `addJourney` i `summary.go`), med vandringens sista kort överst, vad
   skadan kom av, tysta rundor
