@@ -15,6 +15,9 @@ senare ändringar står i [andringar.md](andringar.md).
   2026-11-25. Inget är bestämt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
+- [salen-och-lobbyn.md](salen-och-lobbyn.md): förslaget att slå ihop
+  salen och lobbyn till en vy, med listan till vänster och det valda
+  tornet till höger. Inget är byggt eller bestämt.
 - [panelen-som-kort.md](panelen-som-kort.md): förslaget att ersätta
   vandringspanelen med kort på ett bord, och att kombinera spelkort, med
   skisser i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html)
