@@ -497,13 +497,382 @@ TILLSTAND.forEach(([slag, klass, farg], i) => {
   v.rita = (t) => b.figur.steg(t + steg * 300, false);
 });
 
+// ---- 7. Varelserna ----
+
+// En varelse visas i en slinga: den dyker upp, vilar, anfaller, blir
+// träffad och blir trött. "I dag" är kartans rörelser (rorelse ovan);
+// förslaget har en egen rörelse för varje varelse.
+const FASER: [string, number][] = [
+  ["dyker upp", 1300],
+  ["vilar", 1100],
+  ["anfaller", 950],
+  ["vilar", 600],
+  ["träffad", 750],
+  ["trött", 1700],
+];
+const SLINGA = FASER.reduce((a, [, ms]) => a + ms, 0);
+function fas(t: number): { namn: string; f: number } {
+  let x = t % SLINGA;
+  for (const [namn, ms] of FASER) {
+    if (x < ms) return { namn, f: x / ms };
+    x -= ms;
+  }
+  return { namn: "vilar", f: 0 };
+}
+
+const del = (rot: THREE.Object3D, nm: string): THREE.Mesh[] => {
+  const ut: THREE.Mesh[] = [];
+  rot.traverse((o) => {
+    if (namn(o) === nm) ut.push(o as THREE.Mesh);
+  });
+  return ut;
+};
+const forälder = (rot: THREE.Object3D, nm: string): THREE.Object3D => del(rot, nm)[0].parent!;
+
+interface Varelse {
+  rot: THREE.Group;
+  modell: THREE.Group;
+  figur: M.Figur;
+  material: THREE.MeshLambertMaterial[];
+}
+
+function byggVarelse(typ: string): Varelse {
+  const figur = M.miniatyr(M.varelse(typ)!, "#7a2418");
+  const rot = figur.grupp;
+  rot.rotation.y = 0.55;
+  const mats: THREE.MeshLambertMaterial[] = [];
+  const egna = new Map<THREE.Material, THREE.MeshLambertMaterial>();
+  rot.traverse((o) => {
+    if (!(o instanceof THREE.Mesh) || o.userData.kontur || !(o.material instanceof THREE.MeshLambertMaterial)) return;
+    let n = egna.get(o.material);
+    if (!n) {
+      n = medKantljus(o.material, false);
+      egna.set(o.material, n);
+      mats.push(n);
+    }
+    o.material = n;
+  });
+  return { rot, modell: rot.userData.modell as THREE.Group, figur, material: mats };
+}
+
+// forslag ger varje varelse sina rörelser: fram när den dyker upp, och
+// annars en funktion som får fasen och tiden efter figurens egen steg.
+type Rorelse = (namn: string, f: number, t: number) => void;
+function forslag(typ: string, v: Varelse): Rorelse {
+  const s = (f: number) => Math.sin(Math.PI * f);
+  const e = (f: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, f)), 3);
+  const trott = (on: boolean, kropp: THREE.Object3D) => {
+    if (on) kropp.rotation.x += 0.18;
+  };
+  switch (typ) {
+    case "krypare": {
+      // Kryper fram ur golvet, lyssnar efter en med huvudet, reser sig och
+      // hugger med frambenen, och drar ihop sig när den blir träffad.
+      const kropp = del(v.rot, "kryparkropp")[0];
+      const huvud = del(v.rot, "kryparhuvud")[0];
+      const ben = del(v.rot, "kryparben");
+      const fram = ben.filter((b) => b.position.z > 0.1);
+      return (namn, f, t) => {
+        if (namn === "dyker upp") {
+          v.figur.dor!(1 - e(f));
+          v.modell.position.y = M.SOCKEL - 0.25 * (1 - e(f));
+          return;
+        }
+        huvud.rotation.y = Math.sin(t / 700) * 0.35; // lyssnar, utan ögon
+        if (namn === "anfaller") {
+          const upp = s(f);
+          v.modell.rotation.x -= 0.55 * upp;
+          v.modell.position.z += 0.25 * Math.max(0, Math.sin(Math.PI * (f - 0.3) / 0.7));
+          fram.forEach((b) => (b.rotation.x = -1.6 * upp + (f > 0.55 ? 0.9 * s((f - 0.55) / 0.45) : 0)));
+        }
+        if (namn === "träffad") {
+          kropp.scale.set(0.75, 0.38 * (1 - 0.35 * s(f)), 1);
+          ben.forEach((b) => (b.rotation.z = Math.sign(b.position.x) * (0.95 + 0.8 * s(f))));
+        } else {
+          kropp.scale.set(0.75, 0.38, 1);
+          ben.forEach((b) => (b.rotation.z = Math.sign(b.position.x) * 0.95));
+        }
+        trott(namn.startsWith("trött"), v.modell);
+      };
+    }
+    case "yngel": {
+      // Reser sig ur dammet, smakar luften med tungan, drar huvudet bakåt
+      // och slår, och vrider sig när den blir träffad.
+      const huvud = forälder(v.rot, "yngelhuvud");
+      const kropp = huvud.parent!;
+      const tunga = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.01, 0.18), new THREE.MeshBasicMaterial({ color: 0xb02a2a }));
+      tunga.position.set(0, -0.03, 0.27);
+      huvud.add(tunga);
+      const damm = partiklar(16, 0xb8a888, 0.22);
+      v.modell.add(damm);
+      return (namn, f, t) => {
+        tunga.visible = namn !== "dyker upp" && Math.floor(t / 130) % 7 < 2;
+        damm.visible = namn === "dyker upp";
+        if (namn === "dyker upp") {
+          v.figur.dor!(1 - e(f));
+          const a = damm.geometry.getAttribute("position") as THREE.BufferAttribute;
+          for (let j = 0; j < a.count; j++) {
+            const r = 0.2 + f * 0.6 + (j % 3) * 0.08;
+            a.setXYZ(j, Math.cos(j * 2.4) * r, 0.05 + Math.sin(f * Math.PI) * 0.25 * ((j % 4) / 4), Math.sin(j * 2.4) * r);
+          }
+          a.needsUpdate = true;
+          (damm.material as THREE.PointsMaterial).opacity = 0.7 * (1 - f);
+          return;
+        }
+        v.figur.dor!(0);
+        if (namn === "anfaller") {
+          const bak = f < 0.45 ? e(f / 0.45) : 1 - e((f - 0.45) / 0.25);
+          const slag = f < 0.45 ? 0 : s(Math.min(1, (f - 0.45) / 0.55));
+          huvud.position.set(0.1, 1.1 + 0.1 * bak - 0.35 * slag, 0.2 - 0.3 * bak + 0.6 * slag);
+          huvud.rotation.x = -0.4 * bak + 0.5 * slag;
+          kropp.rotation.x = -0.15 * bak + 0.25 * slag;
+        } else {
+          huvud.rotation.x = namn.startsWith("trött") ? 0.35 : 0;
+          kropp.rotation.x = 0;
+        }
+        if (namn === "träffad") kropp.rotation.y += Math.sin(t / 30) * 0.3 * s(f);
+      };
+    }
+    case "fjallvakt": {
+      // Kliver fram med två tunga steg, väntar bakom skölden med fjällen
+      // som andas, stöter med spjutet över skölden, och tar emot slaget
+      // med skölden.
+      const kropp = forälder(v.rot, "vakttorso");
+      const skold = del(v.rot, "vaktsköld")[0];
+      const spjut = del(v.rot, "spjut")[0];
+      const udd = del(v.rot, "udd")[0];
+      const fjall = del(v.rot, "fjäll");
+      const ben = del(v.rot, "vaktben");
+      const pivot = new THREE.Group();
+      pivot.position.set(0.4, 1.05, 0.15);
+      kropp.add(pivot);
+      spjut.position.set(0, -0.05, 0);
+      udd.position.set(0, 1.05, 0);
+      pivot.add(spjut, udd);
+      return (namn, f, t) => {
+        fjall.forEach((p, i) => (p.rotation.x = Math.PI - 0.25 - 0.25 * Math.sin(t / 500 + i * 0.5)));
+        pivot.rotation.x = 0;
+        pivot.position.z = 0.15;
+        kropp.rotation.x = 0;
+        kropp.position.z = 0;
+        if (namn === "dyker upp") {
+          const steg = Math.floor(f * 2);
+          const g = (f * 2) % 1;
+          v.modell.position.z -= 0.9 * (1 - e(f));
+          ben[steg % 2].rotation.x = -0.6 * s(g);
+          v.modell.position.y += 0.06 * s(g);
+          return;
+        }
+        if (namn === "anfaller") {
+          const lyft = f < 0.35 ? e(f / 0.35) : 1;
+          const stot = f < 0.35 ? 0 : s((f - 0.35) / 0.65);
+          pivot.rotation.x = 1.35 * lyft;
+          pivot.position.z = 0.15 - 0.25 * lyft + 0.7 * stot;
+          kropp.position.z = 0.12 * stot;
+        }
+        if (namn === "träffad") {
+          skold.position.z = 0.42 - 0.12 * s(f);
+          skold.rotation.x = -0.25 * s(f);
+          v.modell.position.z -= 0.12 * s(f);
+        } else skold.rotation.x = 0;
+        trott(namn.startsWith("trött"), kropp);
+        if (namn.startsWith("trött")) skold.position.y = 0.8;
+        else skold.position.y = 0.92;
+      };
+    }
+    case "gallgast": {
+      // Tonar fram ur luften, trasorna fladdrar, glider genom en med
+      // armarna framsträckta, och flimrar när den blir träffad.
+      const kropp = forälder(v.rot, "gastkåpa");
+      const armar = del(v.rot, "gastarm");
+      const trasor = del(v.rot, "trasa");
+      const dimma = v.material.find((m) => m.transparent)!;
+      return (namn, f, t) => {
+        trasor.forEach((tr, i) => (tr.rotation.x = Math.sin(t / 180 + i * 1.3) * 0.45));
+        dimma.opacity = 0.72;
+        kropp.scale.set(1, 1, 1);
+        if (namn === "dyker upp") {
+          dimma.opacity = 0.72 * e(f);
+          kropp.scale.set(1, 0.3 + 0.7 * e(f), 1);
+          kropp.position.y = 0.12 + 0.5 * (1 - e(f));
+          return;
+        }
+        if (namn === "anfaller") {
+          const r = s(f);
+          armar.forEach((a) => (a.rotation.x = -0.9 - 0.75 * r));
+          v.modell.position.z += 0.55 * r;
+          kropp.scale.set(1 - 0.15 * r, 1, 1 + 0.35 * r);
+          dimma.opacity = 0.72 - 0.25 * r;
+        }
+        if (namn === "träffad") {
+          dimma.opacity = Math.floor(t / 60) % 2 ? 0.2 : 0.72;
+          kropp.position.x = Math.sin(t / 25) * 0.08 * s(f);
+        } else kropp.position.x = 0;
+        if (namn.startsWith("trött")) {
+          kropp.position.y -= 0.08;
+          dimma.opacity = 0.55;
+        }
+      };
+    }
+    case "benvaktare": {
+      // Reser sig ur en hög ben, käken klapprar och kotorna rör sig var för
+      // sig, slår ner med båda armarna, och tappar ben när den blir
+      // träffad, som drar sig tillbaka.
+      const kropp = forälder(v.rot, "skalle");
+      const kake = del(v.rot, "käke")[0];
+      const kotor = del(v.rot, "kota");
+      const armar = del(v.rot, "benarm");
+      return (namn, f, t) => {
+        if (namn === "dyker upp") {
+          v.figur.dor!(1 - e(f * 1.1));
+          return;
+        }
+        v.figur.dor!(0);
+        kake.position.y = 1.44 - 0.035 * Math.max(0, Math.sin(t / 70)) * (namn === "vilar" ? 1 : 0.3);
+        kotor.forEach((k, i) => (k.position.x = Math.sin(t / 400 + i * 0.7) * 0.03));
+        if (namn === "anfaller") {
+          const upp = f < 0.5 ? e(f / 0.5) : 1 - e((f - 0.5) / 0.3);
+          armar.forEach((a) => (a.rotation.x = -0.3 - 2.6 * upp + (f > 0.5 ? 0.6 * s((f - 0.5) / 0.5) : 0)));
+          kropp.rotation.x = 0.2 * (f > 0.5 ? s((f - 0.5) / 0.5) : 0) - 0.1 * upp;
+        } else kropp.rotation.x = 0;
+        if (namn === "träffad") {
+          kotor.forEach((k, i) => {
+            const v2 = i * 2.39;
+            k.position.x += Math.cos(v2) * 0.25 * s(f);
+            k.position.z = -0.08 + Math.sin(v2) * 0.25 * s(f);
+          });
+        } else kotor.forEach((k) => (k.position.z = -0.08));
+        trott(namn.startsWith("trött"), kropp);
+      };
+    }
+  }
+  return () => {};
+}
+
+const VARELSER: [string, string][] = [
+  ["krypare", "Det bleka mångbenta"],
+  ["yngel", "Det långa väsande"],
+  ["fjallvakt", "Gestalten i fjällrustning"],
+  ["gallgast", "Den grönaktiga skepnaden"],
+  ["benvaktare", "Väsenet av vita ben"],
+];
+VARELSER.forEach(([typ]) => {
+  for (const efter of [false, true]) {
+    const el = $("s7" + (efter ? "efter" : "fore") + "-" + typ);
+    const v = vy(el, 170, 170, KARTA_PPU * 1.95, new THREE.Vector3(0, 0.85, 0));
+    const vr = byggVarelse(typ);
+    v.scen.add(vr.rot);
+    const etikett = document.getElementById(el.id + "-fas");
+    const rorelseF = efter ? forslag(typ, vr) : null;
+    v.rita = (t) => {
+      const { namn: n, f } = fas(t);
+      if (etikett && etikett.textContent !== n) etikett.textContent = n;
+      vr.modell.position.set(0, M.SOCKEL, 0);
+      vr.modell.rotation.set(0, 0, 0);
+      const trott = n.startsWith("trött");
+      vr.figur.steg(efter && trott ? t * 0.45 : t, false);
+      if (!efter) {
+        // I dag: varelsen står där direkt, och utfallet och rycket är
+        // hela figurens.
+        if (n === "anfaller") rorelse(vr.modell, "anfall", f, t);
+        if (n === "träffad") rorelse(vr.modell, "traffad", f, t);
+        return;
+      }
+      rorelseF!(n, f, t);
+    };
+  }
+});
+
+// ---- 8. Ormen ----
+
+// Ormen på guldhögen: i dag andas den, rör sig oroligt när den nästan är
+// vaken och reser sig när den vaknar. Förslaget: ett öga glipar när den
+// sover lätt, tungan smakar luften när någon tar en näve, och när den
+// vaknar drar ringarna ihop sig och huvudet sveper över rummet.
+const ORMFASER: [string, number, number][] = [
+  ["sover djupt", 2600, 0],
+  ["sover lätt", 2600, 2],
+  ["någon tar en näve", 1400, 2],
+  ["vaknar", 3500, -2],
+];
+const ORMSLINGA = ORMFASER.reduce((a, [, ms]) => a + ms, 0);
+function guldhog(): THREE.Group {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshLambertMaterial({ color: 0xe8b84a, emissive: 0x2a1c00 });
+  let s = 3;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let lager = 0; lager < 5; lager++) {
+    const rad = 0.9 - lager * 0.17;
+    for (let i = 0; i < 12 - lager * 2; i++) {
+      const a = rnd() * Math.PI * 2, d = rnd() * rad;
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 10), mat);
+      m.rotation.set((rnd() - 0.5) * 0.6, 0, (rnd() - 0.5) * 0.6);
+      m.position.set(Math.cos(a) * d, 0.03 + lager * 0.08 + rnd() * 0.03, Math.sin(a) * d);
+      g.add(m);
+    }
+  }
+  return g;
+}
+for (const efter of [false, true]) {
+  const el = $("s8" + (efter ? "efter" : "fore"));
+  const v = vy(el, 340, 220, KARTA_PPU * 3.8, new THREE.Vector3(0, 0.6, 0));
+  v.scen.add(guldhog());
+  const orm = M.orm();
+  v.scen.add(orm.grupp);
+  const etikett = document.getElementById(el.id + "-fas");
+  const huvud = forälder(orm.grupp, "ormskalle");
+  const ringar = forälder(orm.grupp, "ormkropp");
+  const lock = del(orm.grupp, "ormlock");
+  const ogon = del(orm.grupp, "ormöga");
+  const tunga = del(orm.grupp, "ormtunga")[0];
+  v.rita = (t) => {
+    let x = t % ORMSLINGA;
+    let namnF = "", f = 0, sov = 0;
+    for (const [n, ms, sv] of ORMFASER) {
+      if (x < ms) {
+        namnF = n;
+        f = x / ms;
+        sov = sv;
+        break;
+      }
+      x -= ms;
+    }
+    if (etikett && etikett.textContent !== namnF) etikett.textContent = namnF;
+    const vaken = sov === -2 ? f * 3500 : Infinity;
+    orm.steg(t, sov === -2 ? 2 : sov, vaken);
+    if (!efter) return;
+    if (namnF === "sover lätt" && Math.sin(t / 900) > 0.6) {
+      // Ett öga glipar.
+      lock[0].visible = false;
+      ogon[0].visible = true;
+      ogon[0].scale.set(1, 0.25, 1);
+    } else ogon.forEach((o) => o.scale.set(1, 0.7, 1));
+    if (namnF === "någon tar en näve") {
+      tunga.visible = Math.floor(t / 110) % 2 === 0;
+      huvud.rotation.y += Math.sin(f * Math.PI) * 0.35;
+    }
+    if (namnF === "vaknar") {
+      const dra = Math.sin(Math.PI * Math.min(1, f * 1.4));
+      ringar.scale.multiplyScalar(1 - 0.06 * dra);
+      if (f > 0.3 && f < 0.75) huvud.rotation.y += Math.sin(((f - 0.3) / 0.45) * Math.PI * 2) * 0.7;
+    }
+  };
+}
+
 // ---- Ritningen ----
 
+// #t=1500 i adressen fryser tiden, för att granska en fas i taget.
+const fryst = () => {
+  const m = /t=(\d+)/.exec(location.hash);
+  return m ? Number(m[1]) : null;
+};
 let sist = 0;
 function ruta(t: number): void {
   requestAnimationFrame(ruta);
   if (t - sist < 30) return; // högst 33 bilder i sekunden räcker för skisser
   sist = t;
+  const f = fryst();
+  if (f !== null) t = f;
   for (const v of vyer) {
     if (!synlig(v.ut)) continue;
     v.rita(t);

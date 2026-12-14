@@ -12,7 +12,7 @@ webbläsarprovet.
 Skisserna står i
 [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html): spelets
 egna figurer i kartans vinkel och fackelljus, i dag och med förslaget
-sida vid sida, för alla sex stegen. Förslaget är ändrat ovanpå figurerna
+sida vid sida, för alla stegen och för varelserna och ormen. Förslaget är ändrat ovanpå figurerna
 i skissens skript (`klient/skiss/vandrarnas-grafik.ts`, byggt med
 `npx vite build -c vite.skiss.config.ts` i `klient/`), så att spelet
 inte ändras. Öppna sidan med en enkel webbserver från repots rot, som
@@ -173,6 +173,72 @@ Det som togs bort ur spelet tas bort ur figurernas kod: de fem klasserna i
 Görs det inte i de stegen kan det göras för sig, först av allt, eftersom
 det inte ändrar något som syns.
 
+### 7. Varelserna och ormen
+
+Varelserna och ormen byggs i samma fil som vandrarna
+(`varelse` och `orm` i `klient/src/modeller.ts`) och står på socklar med
+en mörkröd kant. Steg 1 (kantljuset och konturen) gäller dem också.
+
+**I dag:**
+
+| Varelse | Vilar | Anfaller och blir träffad | Dör |
+|---|---|---|---|
+| Det bleka mångbenta (`krypare`) | benen rör sig | hela figurens utfall och ryck | sjunker ihop, viker in benen |
+| Det långa väsande (`yngel`) | vaggar, huvudet gungar | samma | sjunker ner, huvudet faller fram |
+| Gestalten i fjällrustning (`fjallvakt`) | skölden andas | samma | faller baklänges, skölden glider av |
+| Den grönaktiga skepnaden (`gallgast`) | svävar, armarna rör sig | samma | stiger och bleknar bort |
+| Väsenet av vita ben (`benvaktare`) | svajar, armarna rör sig | samma | rasar ihop till en hög ben |
+
+Döden är varelsernas egen och bra. Men en varelse står där direkt när
+man kommer in, fast texterna säger att den kryper fram, reser sig ur
+dammet eller kliver fram; anfallet och träffen är samma utfall och ryck
+för alla; och tröttheten efter fyra rundor syns bara på
+motståndarkortet. Tornet skickar redan vad varelsen gjorde under rundan
+(`gjorde` och `traffad` i `monsterView`), så rörelserna nedan behöver
+inget nytt från servern utom att den dyker upp och att den är trött.
+
+**Förslaget**, efter hur texterna beskriver varje varelse:
+
+| Varelse | Dyker upp | Vilar | Anfaller | Blir träffad | Trött |
+|---|---|---|---|---|---|
+| Det bleka mångbenta | kryper upp ur golvet (döden baklänges) | huvudet vänds som om det lyssnar, den har inga ögon | reser sig och hugger med frambenen | drar ihop sig, benen in | sänker framkroppen, benen långsammare |
+| Det långa väsande | reser sig ur en virvel av damm | tungan smakar luften | drar huvudet bakåt och slår | vrider sig | huvudet sjunker |
+| Gestalten i fjällrustning | kliver fram med två tunga steg | fjällen på bröstet reser sig och lägger sig | stöter med spjutet över skölden | tar emot slaget med skölden och glider bakåt | skölden sjunker, den lutar sig fram |
+| Den grönaktiga skepnaden | tonar fram ur luften | trasorna fladdrar | glider genom en med armarna framsträckta, tunnare | flimrar och skakar | sjunker och blir blekare |
+| Väsenet av vita ben | reser sig ur högen av ben (döden baklänges) | käken klapprar, kotorna rör sig var för sig | höjer båda armarna och slår ner | kotorna far isär och dras tillbaka | lutar sig fram |
+
+**Ormen** andas, rör huvudet oroligt när den sover lätt och reser sig när
+den vaknar. Förslaget lägger till:
+
+- ett öga som glipar ibland när den sover lätt,
+- att tungan smakar luften och huvudet vänds mot den som tar en näve,
+- att ringarna drar ihop sig och huvudet sveper över kammaren när den
+  vaknar.
+
+Skisserna (avsnitt 7 och 8) visar varelserna i en slinga med fasen
+utskriven under, och ormen i fyra faser. `#t=2900` i adressen fryser
+tiden, så att en fas kan granskas.
+
+Det skisserna visade:
+
+- Att dyka upp och dö kan vara samma rörelse åt två håll för kryparen,
+  ynglet och benväsenet. Det är billigt och ser rätt ut.
+- Ögat och tungan på ormen är för små för att synas i kartans skala. De
+  måste bli större, eller lysa, för att märkas.
+- Skillnaden mellan i dag och förslaget syns mest i anfallet och när
+  varelsen dyker upp. Vilan och tröttheten är små skillnader.
+
+**Det tornet behöver skicka:** att varelsen är ny i rummet den här
+rundan (för att dyka upp), och att striden är lång (`weary`, som redan
+skickas till motståndarkortet som `trott`). Båda är synliga för den som
+står i rummet och avslöjar inget nytt.
+
+**Blender:** varelserna är, mer än vandrarna, det som skulle vinna på
+modeller: fjällen, benen och trasorna är svåra med cylindrar. Men de har
+också sina egna dödsrörelser som bygger på delarna, och en modell från
+Blender behöver ett skelett och animationer för att göra samma sak. Se
+docs/blender.md.
+
 ## Blender och GIMP
 
 Det finns verktyg för båda i den här miljön. Bedömningen:
@@ -228,6 +294,9 @@ något som checkas in i spelet.
 4. Rörelserna (3).
 5. Tillstånden (4).
 6. Säcken (5), bara om användaren vill.
+7. Varelserna och ormen (7), efter steg 1. De kan också göras före steg
+   3, eftersom de inte behöver något nytt från servern utom att varelsen
+   är ny i rummet.
 
 Steg 1 och 2 ger mest för minst kod. Efter varje steg körs
 webbläsarprovet, och en närbild visas.
@@ -242,3 +311,5 @@ webbläsarprovet, och en närbild visas.
    hela vandringen?
 5. Blender: vänta tills steg 2 är provat (förslaget), eller pröva
    modellerade kännetecken direkt, tillsammans med docs/blender.md?
+6. Steg 7: ska alla fem varelserna få sina rörelser, och ormen sina tre
+   tillägg, eller bara anfallet och att dyka upp först?

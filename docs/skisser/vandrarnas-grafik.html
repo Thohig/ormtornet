@@ -32,6 +32,9 @@
   td, th { border-bottom: 1px solid #2a2620; padding: 5px 12px 5px 0; text-align: left; vertical-align: top; }
   th { color: #f0d890; font-weight: normal; }
   code { color: #e8d8b0; }
+  .varelse { border: 1px solid #2a2620; border-radius: 6px; padding: 10px; background: #12100d; }
+  .par { display: flex; gap: 8px; }
+  .fas { font-size: 11px; color: #a89c88; margin: 4px 0 0; min-height: 1.5em; }
 </style>
 </head>
 <body>
@@ -93,6 +96,53 @@
   <tr><td><code>FORM</code> och <code>switch</code> i <code>vandrare</code> (<code>modeller.ts</code>)</td><td>sparfinnare, lyktbarare, gravplundrare, lyssnare, prast</td><td>2026-12-13</td></tr>
   <tr><td><code>rorelse</code> och <code>RORELSE_MS</code> (<code>karta.ts</code>)</td><td>parera, undan</td><td>2026-11-24</td></tr>
 </table>
+
+<h2>7. Varelserna</h2>
+<p class="om">De fem varelserna på sina socklar, i en slinga: de dyker upp, vilar, anfaller, blir träffade och blir trötta efter fyra rundor. I dag står en varelse där direkt när man kommer in, och utfallet och rycket bakåt är hela figurens; tröttheten syns bara på motståndarkortet. Förslaget ger varje varelse sina egna rörelser, efter hur texterna beskriver den.</p>
+<div class="rad">
+  <div class="varelse">
+    <p class="etikett"><b>Det bleka mångbenta</b></p>
+    <div class="par">
+      <div><canvas id="s7fore-krypare"></canvas><p class="fas">i dag · <span id="s7fore-krypare-fas"></span></p></div>
+      <div><canvas id="s7efter-krypare"></canvas><p class="fas">förslaget · <span id="s7efter-krypare-fas"></span></p></div>
+    </div>
+  </div>
+  <div class="varelse">
+    <p class="etikett"><b>Det långa väsande</b></p>
+    <div class="par">
+      <div><canvas id="s7fore-yngel"></canvas><p class="fas">i dag · <span id="s7fore-yngel-fas"></span></p></div>
+      <div><canvas id="s7efter-yngel"></canvas><p class="fas">förslaget · <span id="s7efter-yngel-fas"></span></p></div>
+    </div>
+  </div>
+  <div class="varelse">
+    <p class="etikett"><b>Gestalten i fjällrustning</b></p>
+    <div class="par">
+      <div><canvas id="s7fore-fjallvakt"></canvas><p class="fas">i dag · <span id="s7fore-fjallvakt-fas"></span></p></div>
+      <div><canvas id="s7efter-fjallvakt"></canvas><p class="fas">förslaget · <span id="s7efter-fjallvakt-fas"></span></p></div>
+    </div>
+  </div>
+  <div class="varelse">
+    <p class="etikett"><b>Den grönaktiga skepnaden</b></p>
+    <div class="par">
+      <div><canvas id="s7fore-gallgast"></canvas><p class="fas">i dag · <span id="s7fore-gallgast-fas"></span></p></div>
+      <div><canvas id="s7efter-gallgast"></canvas><p class="fas">förslaget · <span id="s7efter-gallgast-fas"></span></p></div>
+    </div>
+  </div>
+  <div class="varelse">
+    <p class="etikett"><b>Väsenet av vita ben</b></p>
+    <div class="par">
+      <div><canvas id="s7fore-benvaktare"></canvas><p class="fas">i dag · <span id="s7fore-benvaktare-fas"></span></p></div>
+      <div><canvas id="s7efter-benvaktare"></canvas><p class="fas">förslaget · <span id="s7efter-benvaktare-fas"></span></p></div>
+    </div>
+  </div>
+</div>
+
+<h2>8. Ormen</h2>
+<p class="om">Ormen på guldhögen. I dag andas den, rör huvudet oroligt när den sover lätt och reser sig när den vaknar. Förslaget: ett öga glipar när den sover lätt, tungan smakar luften och huvudet vänds mot den som tar en näve, och när den vaknar drar ringarna ihop sig och huvudet sveper över kammaren.</p>
+<div class="rad">
+  <div class="ruta"><p class="etikett"><b>I dag</b> · <span id="s8fore-fas"></span></p><canvas id="s8fore"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Förslaget</b> · <span id="s8efter-fas"></span></p><canvas id="s8efter"></canvas></div>
+</div>
 
 <script src="vandrarnas-grafik/skiss.js"></script>
 </body>

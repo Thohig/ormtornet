@@ -17,7 +17,8 @@ senare ändringar står i [andringar.md](andringar.md).
   Inget är byggt; det vilar.
 - [vandrarnas-grafik.md](vandrarnas-grafik.md): förslaget att göra
   vandrarna på kartan lättare att se och läsa: ljuset och färgen, klassen
-  i siluetten, rörelserna, tillstånden och säcken, med en bedömning av
+  i siluetten, rörelserna, tillstånden och säcken, och varelsernas och
+  ormens rörelser, med en bedömning av
   Blender och GIMP, och skisser i
   [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html). Inget
   är byggt.
