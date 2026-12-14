@@ -242,4 +242,4 @@ Efter varje steg görs en commit, och användaren provar innan nästa steg.
 | Vem modellerar? | Claude gör utkasten genom verktygen, användaren formar dem |
 | `BLENDER_PATH` för bakgrundsverktygen? | Sätts i MCP-serverns inställningar, av användaren |
 | Spelkortens bilder? | SVG:erna står kvar; bara ett prov med några motiv |
-| Tornet i lobbyn? | SVG:n står kvar |
+| Tornet i lobbyn? | SVG:n står kvar (ändrat 2026-12-14: introts och salens torn är renderade i Blender, docs/introt-i-blender.md) |

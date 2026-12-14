@@ -6,6 +6,23 @@ spelar.
 
 ## 2026-12-14
 
+### Introts torn i Blender
+
+- **Tornet i introt** är renderat i Blender: ett fyrkantigt torn av
+  sandsten med tinnar, skottgluggar och en port, i skymningen med ljus på
+  ena sidan och skugga på den andra. Molnen, regnet, solen och åskan är
+  som förut.
+- I **blixten** syns tornet i ett kallt, hårt ljus i stället för som en
+  svart siluett, och **fjällen** på muren, som annars nästan inte syns,
+  framträder en kort stund.
+- **Ögat** sitter mitt på framsidan där den översta gluggen skulle ha
+  suttit, och blinkar och glöder som förut. Porten glimmar när Gå in i
+  tornet visas, och övergången går in genom den.
+- **Salen** har samma torn bakom tornlistan, med lyktorna framför.
+- Bilderna är små (8–18 kB) och laddas i bakgrunden; till dess står det
+  gamla tornet kvar.
+- Docs: docs/introt-i-blender.md.
+
 ### Klassen önskas i lobbyn
 
 - **Klassvalet** är borta. I lobbyn står klasskorten i en rad, och var och

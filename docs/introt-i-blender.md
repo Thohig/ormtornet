@@ -1,7 +1,6 @@
 # Introt i Blender
 
-Förslag 2026-12-14. Inget i spelet är byggt eller bestämt; provet i steg 1
-är gjort (Provet, sist).
+Förslag 2026-12-14, byggt samma dag i fem steg. Se Så blev det sist.
 
 Användaren frågade om introt går att förbättra med Blender. Det här är ett
 eget, litet förslag bredvid [blender.md](blender.md), som gäller kartans
@@ -155,9 +154,48 @@ behövdes inte.
 - **Blixten:** ljus, kall himmel, ingen sol, och ett hårt ljus snett
   framifrån.
 - Bilderna renderas i 1360 × 600 på ett par sekunder. Som PNG är de
-  omkring 770 kB var; i WebP blir de mycket mindre. De checkas inte in
-  förrän steg 2.
+  omkring 770 kB var; i WebP blir de mycket mindre.
 
-Det som återstår att avgöra: om stilen passar introt, om tornet ska ha en
-annan form än SVG:ns raka torn, och om porten ska vara mörk.
+Användaren tyckte att stilen passade och bad om steg 2.
 
+## Så blev det
+
+- **Bilderna** är bara tornet, utan himmel och mark, som WebP med
+  genomskinlighet i `web/bilder/`: `intro-skymning.webp` och
+  `intro-blixt.webp` (8 kB var) och `intro-fjall.webp` (18 kB). Solen,
+  stjärnorna, horisonten, skuggan, molnen, regnet och blixtens himmel är
+  kvar i SVG:n och koden. Det var enklare än att rendera hela scenen, och
+  bilderna blev en hundradel så stora som i förslaget.
+- **Tornet** är högre än i provet (12 m) och står lägre, så att det har
+  ungefär SVG:ns mått och står på horisonten (y = 248 av 300). Stenarna
+  är större och fogarna ljusare än i provet: på sidan är tornet runt 100
+  punkter brett, och mörka fogar gjorde hela muren grå.
+- **Laddningen:** bilderna laddas i bakgrunden när sidan öppnas
+  (`TORNBILDER` i `Intro`, `web/app.js`), och när alla finns får scenen
+  klassen `renderad` och tonas över till dem. Till dess, och om de inte
+  går att ladda, står SVG:ns torn kvar.
+- **Blixten** byter skymningen mot tornet i blixtens ljus i stället för
+  SVG:ns svarta siluett; med mindre rörelse tonas bytet.
+- **Fjällen** är bågar i rader som i SVG:n, bara linjerna, på tornets
+  mitt. De står med 22 % täckning och framträder med 75 % i blixten.
+- **Ögat** är kvar i SVG, så att det blinkar och glöder, men sitter där
+  tornets översta glugg mitt på framsidan skulle ha suttit; den gluggen
+  finns inte i modellen. Skriptet skriver ut platsen (`OGAT`).
+- **Porten** i SVG flyttas till den renderade porten, så att den glimmar
+  när Gå in i tornet visas, och övergången in i tornet går in genom den.
+- **Salen** visar samma skymningsbild bakom tornlistan (`lobbyScene`),
+  med lyktorna framför. En egen mörkare rendering provades, men med
+  skuggningen i steg blev tornet jämnbrunt och försvann nästan bakom
+  salens låga täckning (22 %).
+- Allt i scenen står i `verktyg/rendera-introt.py`. Efter en ändring där
+  renderas bilderna om med kommandot under Filerna, och bilderna och
+  `modeller/intro/tornet.blend` checkas in. Med `-- <mapp> hela`
+  renderas hela scenen med himmel och sol som i provet.
+
+### Att prova
+
+- Om ljuset från vänster stör, när solen står bakom tornet.
+- Om fjällen syns lagom: nästan inte i skymningen, och tydligt men kort
+  i blixten.
+- Hur tornet ser ut på en stor skärm, där bilderna (1360 punkter breda)
+  kan bli mjuka.

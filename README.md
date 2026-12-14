@@ -124,7 +124,9 @@ spelarsidan (`/`), med två vyer i tur och ordning, och krönikans skärm för
 alla i slutet (se slutet nedan och Strider):
 
 1. **Introt**: tornet i stormen, ryktena och, efter en stund, "Gå in i
-   tornet", som leder till salen. Hela övergången in genom porten visas
+   tornet", som leder till salen. Tornet är renderat i Blender, i
+   skymningen och i blixten, med fjällen som ett svagt lager som syns
+   tydligare i blixten (docs/introt-i-blender.md). Hela övergången in genom porten visas
    bara första gången i fliken. När man går in i ett torn från salen, och
    när sidan laddas om i ett torn, går den direkt in utan introt. Sidan
    laddas inte om när man går in i ett torn eller ut ur det.
@@ -1139,6 +1141,11 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `ws.go` en liten websocket-implementation utan beroenden
 - `sida.go` skriver sidorna för GitHub Pages (`-sida`)
 - `verktyg/bygg-sida.sh` bygger allt för GitHub Pages till `sida/`
+- `verktyg/rendera-introt.py` bygger introts torn i Blender, sparar det i
+  `modeller/intro/tornet.blend` och renderar bilderna i `web/bilder/`:
+  `/Applications/Blender.app/Contents/MacOS/Blender --background
+  --factory-startup --python verktyg/rendera-introt.py`
+  (docs/introt-i-blender.md)
 - `.github/workflows/kontroll.yml` kontrollerar formateringen, testerna och
   skripten vid varje push, och `sida.yml` publicerar på GitHub Pages vid
   varje push till `main`
@@ -1159,6 +1166,8 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
   - `audio.js` allt ljud, skapat med Web Audio API, även stormen i introt
   - `kort.js` spelkortens och klasskortens bilder, ritade som SVG, och
     minikorten
+  - `bilder/` tornet i introt och bakom salen, renderat i Blender av
+    `verktyg/rendera-introt.py` (rör dem inte för hand)
   - `style.css` utseendet
   - `ikon.svg`, `ikon.png`, `ikon-32.png` och `favicon.ico` tornets ikon
     i flikarna och på hemskärmen. De små ritas av `verktyg/appikon`

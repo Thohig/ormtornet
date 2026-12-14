@@ -15,9 +15,9 @@ senare ändringar står i [andringar.md](andringar.md).
   2026-11-25. Inget är bestämt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
-- [introt-i-blender.md](introt-i-blender.md): förslaget att rendera
-  introts torn i Blender, som lager under molnen och regnet. Inget är
-  byggt eller bestämt.
+- [introt-i-blender.md](introt-i-blender.md): introts torn renderat i
+  Blender, som lager under molnen och regnet, och samma torn bakom salen.
+  Byggt 2026-12-14.
 - [klassen-i-lobbyn.md](klassen-i-lobbyn.md): förslaget att välja klass
   i lobbyn som en önskan, som tornet fördelar när vandringen börjar. Byggt
   2026-12-14.

@@ -147,7 +147,10 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   Det är spelets enda läge; det går inte att välja något annat. Spåren och
   ljuden från grannrummen hör till den (`sounds.go`). Se
   [docs/synlighet.md](docs/synlighet.md).
-- **stormen**: introts moln, regn, blixtar, åska och musik.
+- **stormen**: introts moln, regn, blixtar, åska och musik. Tornet i
+  introt och bakom salen är renderat i Blender (`web/bilder/`,
+  `verktyg/rendera-introt.py`, docs/introt-i-blender.md); ändra det i
+  skriptet och rendera om.
 - **krönikan** (skärmen): vyn `chronscreen` på spelarsidan (`renderChron` i
   `web/app.js`), som alla ser i slutet; den som dör väntar på kartan
   till dess. **Din vandring** är rundans kort runda för
