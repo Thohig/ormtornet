@@ -5,7 +5,9 @@ dag. Byggt: städningen (steg 6) och de sex klasserna i väg C, med
 kantljuset. Kvar: resten av steg 1 (ljuspölen), varelserna i väg C,
 rörelserna (3), tillstånden (4) och varelsernas rörelser (7). Skisserna
 visar figurerna från före väg C ur en kopia
-(`klient/skiss/modeller-forr.ts`).
+(`klient/skiss/modeller-forr.ts`). Det som är valt och byggt visas på
+[skisser/valt.html](skisser/valt.html), med klasserna ritade med
+spelets egen kod.
 
 Förslaget handlar om hur vandrarna på kartan kan bli lättare att se, känna
 igen och läsa: vem som är vem, vilken klass hen har, vad hen gör och hur

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vandrarnas grafik: det vi har valt</title>
+<!--
+  Det som är valt för vandrarnas grafik (docs/vandrarnas-grafik.md).
+  Klasserna ritas med spelets egen kod, varelserna ur skisserna.
+  Skriptet byggs med de andra skisserna:
+    cd klient && npx vite build -c vite.skiss.config.ts
+  Öppna från repots rot med en enkel webbserver:
+    python3 -m http.server 8095
+  och gå till http://localhost:8095/docs/skisser/valt.html
+-->
+<style>
+  body { margin: 0; padding: 28px 32px 60px; background: #0b0c0e; color: #d8cfbf; font: 13px/1.55 Menlo, Monaco, monospace; }
+  h1 { font-size: 17px; letter-spacing: 0.3em; text-transform: uppercase; color: #f0d890; margin: 0 0 6px; }
+  h2 { font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #f0d890; margin: 38px 0 8px; }
+  p.om { max-width: 92ch; margin: 0 0 14px; color: #a89c88; }
+  a { color: #f0d890; }
+  code { color: #e8d8b0; }
+  canvas { display: block; border-radius: 4px; }
+  .valet { display: flex; gap: 22px; align-items: center; max-width: 1000px; border: 2px solid #f0d890; border-radius: 10px; background: #1d1810; padding: 18px 22px; margin: 18px 0 6px; }
+  .valet .bokstav { font-size: 64px; line-height: 1; color: #f0d890; }
+  .valet .rubrik { font-size: 18px; color: #f0e6d0; margin: 0 0 6px; }
+  .valet p { margin: 0; color: #c8bca8; max-width: 80ch; }
+  .ruta { display: inline-block; border: 1px solid #2a2620; border-radius: 6px; padding: 10px; background: #12100d; margin: 4px 0; }
+  .etikett { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #a89c88; margin: 0 0 6px; }
+  .etikett b { color: #f0d890; font-weight: normal; }
+  .rad { display: flex; flex-wrap: wrap; gap: 14px; }
+  .steg { width: 100%; max-width: 1000px; border-collapse: collapse; }
+  .steg td, .steg th { border-bottom: 1px solid #2a2620; padding: 8px 14px 8px 0; text-align: left; vertical-align: top; }
+  .steg th { color: #f0d890; font-weight: normal; }
+  .steg td:first-child { white-space: nowrap; }
+  .chip { display: inline-block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+  .byggt { background: #3f6a34; color: #e8f4dc; }
+  .nasta { background: #f0d890; color: #15120e; }
+  .senare { background: #3a3428; color: #d8cfbf; }
+  .inte { background: #5a2a22; color: #f0d4c8; }
+  .valt { background: #f0d890; color: #15120e; }
+  .forslag { background: #2a3440; color: #c8d8ec; }
+  ol.fragor { max-width: 100ch; padding-left: 2.2em; }
+  ol.fragor li { margin-bottom: 12px; }
+  ol.fragor .svar { color: #f0d890; }
+  .not { font-size: 12px; color: #8a8070; }
+</style>
+</head>
+<body>
+<h1>Vandrarnas grafik: det vi har valt</h1>
+<p class="om">Läget 2026-12-14. Förslaget står i <code>docs/vandrarnas-grafik.md</code>, och alla skisser och de andra vägarna på <a href="vandrarnas-grafik.html">vandrarnas-grafik.html</a>.</p>
+
+<div class="valet">
+  <div class="bokstav">C</div>
+  <div>
+    <p class="rubrik">Egna figurer, mörkare <span class="chip valt">valt</span></p>
+    <p>Klasserna och varelserna ritas om med spelets egen teknik, utan modellfiler eller licenser: längre och smalare, med små huvuden, blek hud, matta färger och trasiga fållar. Vandrarens färg sitter på det största, kåpan, rocken, kjolen eller capen, och klassens kännetecken är stora. Varelserna blir större och mörkare, med tänder, taggar och klor. Ett svalt kantljus skiljer figurerna från golvet. Det är mellantinget mellan de gamla figurerna och de fria modellerna, som var för gulliga.</p>
+  </div>
+</div>
+
+<h2>I spelet nu</h2>
+<p class="om">De sex klasserna som de ser ut i spelet, ritade med spelets egen kod i kartans vinkel och ljus, i Mellan. De står still en stund och går en stund.</p>
+<div class="ruta"><p class="etikett"><b>Klasserna</b> · Mellan</p><canvas id="v-klasser"></canvas></div>
+<div class="rad">
+  <div class="ruta"><p class="etikett"><b>Legoknekten</b> · Nära</p><canvas id="v-legoknekt"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Tjuven</b> · Nära</p><canvas id="v-tjuv"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Örtkvinnan</b> · Nära</p><canvas id="v-ortkvinna"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Kartritaren</b> · Nära</p><canvas id="v-kartritare"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Ormtjusaren</b> · Nära</p><canvas id="v-ormtjusare"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Pilgrimen</b> · Nära</p><canvas id="v-pilgrim"></canvas></div>
+</div>
+
+<h2>Nästa: varelserna</h2>
+<p class="om">De fem varelserna i väg C, som de ska bli. De är bara skisser än; i spelet ser varelserna ut som förut.</p>
+<div class="ruta"><p class="etikett"><b>Det bleka mångbenta · Det långa väsande · Gestalten i fjällrustning · Den grönaktiga skepnaden · Väsenet av vita ben</b></p><canvas id="v-varelser"></canvas></div>
+
+<h2>Stegen</h2>
+<table class="steg">
+  <tr><th>Steg</th><th>Vad</th><th>Läge</th></tr>
+  <tr><td>6. Städningen</td><td>De borttagna klasserna och parera och undan bort ur figurernas kod.</td><td><span class="chip byggt">byggt</span></td></tr>
+  <tr><td>8. Klasserna i väg C</td><td>De sex klasserna omritade, med kantljuset. Ersätter steg 2.</td><td><span class="chip byggt">byggt</span></td></tr>
+  <tr><td>8. Varelserna i väg C</td><td>De fem varelserna omritade, med nya rörelser när de dör. Benväsenet och kryparen får smutsigare färger så att de är mörka även nära facklan.</td><td><span class="chip nasta">nästa</span></td></tr>
+  <tr><td>1. Ljuspölen</td><td>En ljusfläck under den egna vandraren, som blir svagt rödare på nivå 3 och 4.</td><td><span class="chip senare">senare</span></td></tr>
+  <tr><td>3. Rörelserna</td><td>Armen svingar vapnet i anfallet, egna rörelser för garden och att sitta fast, handen i sök och dryck, rött sken vid träff.</td><td><span class="chip senare">senare</span></td></tr>
+  <tr><td>4. Tillstånden</td><td>Gift, mörker, ormens blick och klingande guld syns på figuren.</td><td><span class="chip senare">senare</span></td></tr>
+  <tr><td>7. Varelsernas rörelser</td><td>Först anfallet och att de dyker upp, sedan vilan, tröttheten och ormens öga och tunga.</td><td><span class="chip senare">senare</span></td></tr>
+  <tr><td>5. Säcken</td><td>Säcken växer med guldet.</td><td><span class="chip inte">inte nu</span></td></tr>
+  <tr><td>2. Klassen i siluetten</td><td>Större kännetecken på de gamla figurerna.</td><td><span class="chip inte">ersatt av väg C</span></td></tr>
+</table>
+
+<h2>Frågorna</h2>
+<p class="om">Väg C är valt. Svaren på de andra frågorna är mina förslag och gäller tills du säger något annat.</p>
+<ol class="fragor">
+  <li>Vilken väg ska figurerna gå?<br><span class="chip valt">valt</span> <span class="svar">Väg C, egna figurer, mörkare.</span></li>
+  <li>Ska alla stegen byggas?<br><span class="chip forslag">förslag</span> <span class="svar">Alla utom säcken, ett i taget med ett stopp efter varje.</span></li>
+  <li>Får tornet skicka de andras gift, blick och klingande guld till den som står i samma rum?<br><span class="chip forslag">förslag</span> <span class="svar">Ja, men inte lågt liv, som säger för mycket om den man kanske ska slåss mot.</span></li>
+  <li>Ska säcken visa guldet?<br><span class="chip forslag">förslag</span> <span class="svar">Nej, inte nu. Vinken säger redan om den andra bär mer, och en säck som syns på håll gör jakten för lätt.</span></li>
+  <li>Ska den egna ljuspölen bli rödare med avslöjandet?<br><span class="chip forslag">förslag</span> <span class="svar">Ja, svagt och först på nivå 3 och 4.</span></li>
+  <li>Blender?<br><span class="chip forslag">förslag</span> <span class="svar">Nej. Väg C görs i kod, och docs/blender.md vilar som förut.</span></li>
+  <li>Varelsernas rörelser?<br><span class="chip forslag">förslag</span> <span class="svar">Anfallet och att de dyker upp först, för alla fem. Vilan, tröttheten och ormens tillägg sist.</span></li>
+</ol>
+<p class="not">Klasserna ritas med <code>klient/src/modeller.ts</code>, varelserna med <code>klient/skiss/egna.ts</code>.</p>
+
+<script type="module" src="vandrarnas-grafik/valt.js"></script>
+</body>
+</html>
