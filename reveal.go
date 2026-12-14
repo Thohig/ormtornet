@@ -188,7 +188,15 @@ func (g *Game) explainAll(p *Player) {
 		return
 	}
 	g.rng.Shuffle(len(lines), func(i, j int) { lines[i], lines[j] = lines[j], lines[i] })
-	g.lineCard(p, "nivabyte", "andas", g.data.Text("kort_forklaring"), g.data.Avslojande.ForklaringRubrik+" "+strings.Join(lines, " "), "syn", false)
+	text := g.data.Avslojande.ForklaringRubrik + " " + strings.Join(lines, " ")
+	if p.Status == statusDead {
+		// Den som har dött får också kortet Du förstår, genast och i Din
+		// vandring, och inte bara ett besked: den är inte med i rundans
+		// kort (snapshot i summary.go).
+		g.nowCard(p, gameCard{Slag: "nivabyte", Bild: "andas", Rubrik: g.data.Text("kort_forklaring"), Text: text})
+		return
+	}
+	g.lineCard(p, "nivabyte", "andas", g.data.Text("kort_forklaring"), text, "syn", false)
 }
 
 // epilogue säger hemligheten rakt ut när spelet är slut.

@@ -94,6 +94,9 @@ func (g *Game) summarize(snap map[*Player]before, wakesBefore int) {
 		}
 		cards := g.roundCardsOf(p)
 		p.roundCards = nil
+		// Det som inte fick något kort i rundan glöms (prefaceCard), också
+		// för den som dog i den och inte är med i nästa runda.
+		p.preface = ""
 		g.addJourney(p, lines, room, b.tower, b.stuck > 0, cards...)
 		var card []summaryLine
 		for _, l := range lines {

@@ -16,6 +16,11 @@ spelar.
   av det hen har varit med om som ett besked, och den hann man inte läsa
   på fem sekunder.
 - Fröets rad på slutskärmen står centrerad, med luft mot knapparna.
+- Den som har dött när tornet når sin sista nivå får förklaringen som
+  kortet **Du förstår**, som de levande, och den står i Din vandring.
+  Förut kom den som ett besked.
+- En rad från rundan man dog i, som "Ni träffar varandra samtidigt",
+  kunde hamna först på ett senare kort. Nu glöms den när rundan är slut.
 - Provspelet: docs/provspel/provspel-2026-12-14.md.
 
 ### En knapp i slutet: Till salen
