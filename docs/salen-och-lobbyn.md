@@ -1,6 +1,6 @@
 # Salen och lobbyn i en vy
 
-Förslag 2026-12-14. Inget är byggt eller bestämt.
+Förslag 2026-12-14, beslutat samma dag (se Beslut). Inget är byggt.
 
 Användaren frågade om salen och lobbyn kan slås ihop.
 
@@ -127,17 +127,16 @@ plats med tornet i skymningen (docs/lobbyn.md); i salen blir den en ruta
 bredvid en lista. Och omladdningen är i dag ett enkelt sätt att börja om
 rent: utan den måste sidan själv städa bort allt från förra tornet.
 
-## Att bestämma
+## Beslut
 
-- **A eller B**: titta först eller gå in direkt. Förslaget är A.
-- **Tornets bild**: en remsa överst på högersidan, eller bakgrund bakom
-  hela salen.
-- **Namnet**: vyn heter salen även när man står i ett torn, och lobbyn är
-  fasen och högersidan. Eller får vyn ett nytt namn?
-- **Utan omladdning eller med**: ett enklare första steg är att behålla
-  omladdningen och bara visa salens lista i lobbyn (till vänster om
-  lyktorna). Då går det att se de andra tornen medan man väntar, men att
-  byta torn laddar om sidan som i dag.
+Användaren bestämde 2026-12-14:
+
+| Fråga | Beslut |
+| --- | --- |
+| A eller B | **A, titta först**: ett klick visar tornet, och Kliv in går in i det. |
+| Omladdning | **Utan omladdning**: salen byter torn medan sidan står kvar. |
+| Tornets bild | **Bakgrund**: tornet i skymningen bakom hela salen. |
+| Namnet | **Salen**: vyn heter salen också när man står i ett torn; lobbyn är fasen och högersidan. |
 
 ## Stegen
 
