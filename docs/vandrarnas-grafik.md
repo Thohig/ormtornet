@@ -12,7 +12,8 @@ webbläsarprovet.
 Skisserna står i
 [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html): spelets
 egna figurer i kartans vinkel och fackelljus, i dag och med förslaget
-sida vid sida, för alla stegen och för varelserna och ormen. Förslaget är ändrat ovanpå figurerna
+sida vid sida, för alla stegen och för varelserna och ormen, och egna
+nya figurer för de sex klasserna (avsnitt 10). Förslaget är ändrat ovanpå figurerna
 i skissens skript (`klient/skiss/vandrarnas-grafik.ts`, byggt med
 `npx vite build -c vite.skiss.config.ts` i `klient/`), så att spelet
 inte ändras. Öppna sidan med en enkel webbserver från repots rot, som
@@ -239,6 +240,41 @@ också sina egna dödsrörelser som bygger på delarna, och en modell från
 Blender behöver ett skelett och animationer för att göra samma sak. Se
 docs/blender.md.
 
+### 8. Egna figurer (skiss)
+
+I stället för fria modeller (docs/fria-modeller.md) kan klasserna ritas
+om med spelets egen teknik: enkla former, den målade ytan, konturen och
+sockeln. De byggs då direkt i `modeller.ts`, utan modellfiler, laddare
+eller licens, och behåller dagens rörelser. Avsnitt 10 på skissidan
+visar ett förslag för alla sex bredvid dagens, i Mellan och Nära:
+
+| Klass | Kännetecken | Vandrarens färg |
+|---|---|---|
+| Legoknekten | järnhatt med brett brätte, kort svärd | vapenrocken (med ett ljust kors) och den runda skölden |
+| Tjuven | spetsig huva, framåtlutad, en dolk i varje hand, pung | capen och huvan |
+| Örtkvinnan | ljus sjal, korg med örter, krokig stav med en knippa | kjolen och huvudduken |
+| Kartritaren | platt mössa med lång fjäder, kartor under armen, kartrulle på ryggen, fjäderpenna | rocken |
+| Ormtjusaren | stor turban med en sten, flöjten mot munnen, korgen med ormen vid fötterna | västen och turbanen |
+| Pilgrimen | bred hatt med en pilgrimsmussla, hög stav med kalebass, väska | kåpan |
+
+Det skissen lärde:
+
+- **Ljuset kräver lutande former.** Facklan lyser uppifrån och månen
+  bakifrån, så en lodrät yta som vetter mot kameran blir nästan svart. De
+  första försöken med raka kåpor i mörka färger syntes inte alls. Kläderna
+  måste vara koner som vidgar sig nedåt, och neutrala färger ljusa, som i
+  dag.
+- **Färgen måste vara det största.** Det som bär vandrarens färg ska vara
+  kroppens största del (kjolen, kåpan, rocken), inte en detalj.
+  Kännetecknen kan ha egna färger, men de ska vara mindre.
+- **Kännetecknen läses i Mellan:** hattarna, turbanen, huvan, skölden och
+  staven syns tydligare än i dag. Korgen med ormen och kartrullen är för
+  små, men de syns i Nära.
+
+Steg 2 (klassen i siluetten) och steg 8 är samma sak på två sätt: steg 2
+förstorar dagens delar, steg 8 ritar om figurerna. Steg 8 ger mer och tar
+längre tid, men kräver inget nytt utom koden i `modeller.ts`.
+
 ## Blender och GIMP
 
 Fria modeller som kunde ersätta figurerna, och vad Blender och GIMP kan
@@ -316,3 +352,5 @@ webbläsarprovet, och en närbild visas.
    modellerade kännetecken direkt, tillsammans med docs/blender.md?
 6. Steg 7: ska alla fem varelserna få sina rörelser, och ormen sina tre
    tillägg, eller bara anfallet och att dyka upp först?
+7. Steg 8: ska klasserna ritas om som i avsnitt 10 (i stället för steg 2),
+   och ska varelserna få samma behandling?
