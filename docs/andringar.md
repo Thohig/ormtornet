@@ -17,7 +17,20 @@ spelar.
   kartrulle, Ormtjusarens turban, flöjt och orm i korgen, och Pilgrimens
   breda hatt och stav.
 - Ett svalt kantljus snett bakifrån skiljer figurerna från golvet.
-- Varelserna är som förut; de kommer i ett senare steg.
+- De fem varelserna har också nya figurer i samma stil: större,
+  framåtlutade och mörka, med ögon som glöder åt rött. Det bleka
+  mångbenta har åtta långa ben, ett gap med tänder och borst längs
+  ryggen; det långa väsande reser sig i ett S ur en ring i dammet, med
+  bred nacke och huggtänder; gestalten i fjällrustning har en lång hjälm
+  med kam, taggar på axlarna, en hög sköld och ett spjut; den grönaktiga
+  skepnaden har en huva utan ansikte, klor ur ärmarna och ett avbrutet
+  svärd; väsenet av vita ben har en stor bröstkorg, taggar längs
+  ryggraden och klor. Benen och kryparen är smutsigare, så att de är
+  mörka även nära facklan. Var och en dör på sitt sätt: kryparen viker
+  in benen, ynglet sjunker ner i dammet, gestalten faller baklänges och
+  tappar skölden, skepnaden stiger och bleknar och benväsenet rasar ihop.
+- Vapen, sköldar och armar sticker inte längre ut framför figurerna, så
+  att de inte når in i murarna när de går.
 
 ### Rumskortet utan dubbla meningar
 
