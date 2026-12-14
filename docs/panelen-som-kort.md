@@ -9,6 +9,8 @@ enkel webbserver (konfigurationen `kortbilder` i `.claude/launch.json`):
     python3 -m http.server 8095
 
 och gå till <http://localhost:8095/docs/skisser/panelen-som-kort.html>.
+Alternativet, där också minikartan och tecknen blir kort, står i
+[skisser/allt-som-kort.html](skisser/allt-som-kort.html).
 
 Användaren vill ersätta hela vandringspanelen och allt den gör med
 spelkort, och undersöka om spelkort kan kombineras på något sätt.
@@ -200,10 +202,92 @@ att spela, som Drick utan dryck, är utgråat. Det ersätter mycket av
 frågetecknet, men det tar plats och gör telefonen trängre. Tangenterna
 vid dörrarna står kvar för att gå.
 
+## Alternativet: allt som kort
+
+Ett större alternativ, skissat i
+[skisser/allt-som-kort.html](skisser/allt-som-kort.html): också
+minikartan och tecknen blir spelkort. På spelskärmen finns sedan bara
+översta raden, kartan och kort. Bordet, rundans spelkort och
+kombinationerna A–E är desamma som ovan.
+
+### Vandrarkortet
+
+Klasskortet bland tecknen blir vandrarens eget kort uppe till höger, i
+tecknens ställe:
+
+- klassen som rubrik och klassens bild,
+- namnet med en rand i vandrarens färg,
+- **livet** som prickar, som motståndarkortets,
+- **guldet** under bilden,
+- **Kraft** och **Försvar** som märken, guldiga när ett föremål höjer dem,
+- **dryckerna** som små flaskor.
+
+Ett klick visar kortet stort med förklaringarna som tecknen har i dag
+(`tecken_*` i `data/spelarsidan.json`). En död vandrare har krysset över
+bilden, som i placeringen.
+
+### Föremålen instoppade under
+
+Väskan försvinner. Föremålen ligger **instoppade under** vandrarkortet,
+så att bara en remsa med bilden, namnet och vad det ger sticker fram, som
+utrustning under ett rollkort i ett brädspel. En tom plats är en streckad
+remsa. Förbannade föremål har en mörk remsa, och föremål med två sidor
+har rundorna kvar. Ett klick på en remsa visar föremålskortet stort. Två
+som fogas ihop glider ihop till en remsa.
+
+### Tillstånden lagda över
+
+Tillståndskorten **läggs snett över** vandrarkortets kant så länge de
+varar, med rundorna kvar i hörnet. Giftet färgar livets prickar gröna.
+Mörkret läggs också över kartkortet, som blir svart.
+
+### Kartkortet
+
+Minikartan blir ett kort uppe till vänster, med kartan ritad i bläck på
+pergamentet: rummen, dörrarna, portarna, kammaren i guld och ens egen
+prick, och norr i hörnet, så att kompassen behövs inte. Under kartan står
+hur många rum man har sett. Ett klick visar det stort, som minikartan som
+växer i dag. Kartritaren ser andras rum streckade och kryss där någon har
+dött, och på nivå 3 och 4 rodnar bläcket som kritan gör i dag
+(docs/minikartan.md). Kartan ritas som i dag av `web/minikarta.js`, bara i
+bläckets färger och på kortet.
+
+### På telefonen
+
+Raden med tecknen under översta raden försvinner. Vandrarkortet och
+kartkortet står först i raden med kort ovanför knapparna, före bordet.
+Kartan vinner raden med tecknen, men raden med kort är högre än panelens
+rader, så kartan blir bara lite högre (i skissen 16 punkter). Vinsten är
+att allt står på ett ställe, inte utrymmet.
+
+### Fler kombinationer
+
+Alternativet ger tre sätt till, utöver A–E:
+
+- **F. Stoppa under**: föremålen under vandrarkortet, som ovan. Det
+  föremålet ger syns på kortet ovanför (märkena blir guldiga).
+- **G. Lägga över**: tillstånden över vandrarkortet och mörkret över
+  kartkortet, som ovan.
+- **H. Lägga på kartan**: ett varsel glider in i kartkortet och lämnar
+  ett märke på rummet det gäller, och ett ljud med väderstreck lämnar en
+  pil vid kanten en runda. Det ändrar inte vad man vet, bara var det står.
+
+### Vad det kostar
+
+- Tecknen och väskan försvinner, och med dem förklaringen när man håller
+  musen över ett tecken. Den måste stå på vandrarkortet i stället
+  (förklaringen när man håller över ett märke eller en remsa).
+- Vandrarkortet är högre än tecknen i dag, och med tre remsor under och
+  ett tillstånd över tar det mer av kartans högra hörn. Spelkortet får
+  flytta något åt vänster.
+- På telefonen blir kartan nästan lika stor som i dag, och raden med kort
+  måste rullas för att man ska se allt.
+
 ## Det som inte ändras
 
 - Rundans spelkort, raden, minikorten och det stora kortet.
-- Tecknen, tillståndskorten, väskan, minikartan och beskeden.
+- Tecknen, tillståndskorten, väskan, minikartan och beskeden (utom i
+  alternativet).
 - Krönikan: Din vandring och guldboken i slutet.
 - Tornet: allt bordet visar skickar tornet redan. Bara A (fältet `pa`)
   och B (`mot` som lista) behöver något nytt i meddelandena.
@@ -213,6 +297,10 @@ vid dörrarna står kvar för att gå.
   sömnmätaren redan gör.
 
 ## Att bestämma
+
+- **Förslaget eller alternativet**: bara panelen som kort, eller också
+  minikartan och tecknen? Förslaget är att börja med panelen och ta
+  ställning till alternativet efteråt, eftersom bordet behövs i båda.
 
 - **Rummet som kort**: textkort utan bild som föreslås, eller ett motiv
   för rummets sort (det beslutades nej i utan-loggen.md)?
@@ -239,3 +327,7 @@ vid dörrarna står kvar för att gå.
 4. **Kombinationerna** som väljs (A, B, C), en i taget.
 5. **Docs**: README, CLAUDE.md (vandringspanelen och rumskortet blir
    bordet), vandringspanelen.md och utan-loggen.md, och provet.
+
+Väljs alternativet kommer tre steg till efter steg 3: vandrarkortet i
+tecknens ställe, föremålen och tillstånden under och över det, och
+kartkortet i minikartans ställe. Skisserna gjordes 2026-12-14.

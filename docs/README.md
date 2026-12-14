@@ -17,7 +17,9 @@ senare ändringar står i [andringar.md](andringar.md).
   Inget är byggt; det vilar.
 - [panelen-som-kort.md](panelen-som-kort.md): förslaget att ersätta
   vandringspanelen med kort på ett bord, och att kombinera spelkort, med
-  skisser i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html).
+  skisser i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html)
+  och alternativet att också minikartan och tecknen blir kort i
+  [skisser/allt-som-kort.html](skisser/allt-som-kort.html).
   Inget är byggt.
 
 ## Tornen i molnet
