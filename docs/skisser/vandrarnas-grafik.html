@@ -55,6 +55,14 @@
   .fragor { max-width: 110ch; }
   .fragor li { margin-bottom: 10px; color: #d8cfbf; }
   .svar { color: #f0d890; }
+  .vag { cursor: pointer; transition: border-color .15s; }
+  .vag:hover { border-color: #8a7a50; }
+  .vag.aktiv { outline: 3px solid #e8e0c8; outline-offset: 2px; }
+  .vagscen { display: inline-block; margin: 6px 0 10px; }
+  .knappar { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .knappar button { font: 13px Menlo, monospace; background: #1d1810; color: #d8cfbf; border: 1px solid #3a3428; border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+  .knappar button.aktiv { background: #f0d890; color: #15120e; border-color: #f0d890; }
+  .vagtext { margin-left: 10px; font-size: 12px; color: #c8bca8; max-width: 70ch; }
 </style>
 </head>
 <body>
@@ -64,23 +72,23 @@
 
 
 <h2 id="vagar" style="font-size:15px">Vägarna framåt</h2>
-<p class="om">Figurernas utseende kan gå fyra vägar. Välj en.</p>
+<p class="om">Figurernas utseende kan gå fyra vägar. Klicka på en väg för att se den i scenen under korten.</p>
 <div class="vagar">
-  <div class="vag">
+  <div data-vag="A" class="vag">
     <h3>A</h3><p class="rubrik">Dagens figurer, tydligare</p>
     <p>Kantljus, kontur och färg, och större kännetecken på dagens kroppar (steg 1 och 2).</p>
     <p class="plus">+ minst kod, rörelserna som förut</p>
     <p class="minus">− ser ungefär ut som i dag</p>
     <p>Skiss: <a href="#a1">1</a>, <a href="#a2">2</a></p>
   </div>
-  <div class="vag">
+  <div data-vag="B" class="vag">
     <h3>B</h3><p class="rubrik">Egna figurer</p>
     <p>Klasserna och varelserna omritade med spelets egen teknik (steg 8).</p>
     <p class="plus">+ tydligast i Mellan, ingen modellfil eller licens</p>
     <p class="minus">− mer kod, nya dödsrörelser för varelserna</p>
     <p>Skiss: <a href="#a10">10</a>, <a href="#a11">11</a></p>
   </div>
-  <div class="vag val">
+  <div data-vag="C" class="vag val">
     <span class="markor">Mitt förslag</span>
     <h3>C</h3><p class="rubrik">Egna figurer, mörkare</p>
     <p>Väg B men längre, smalare, blekare, trasigare; varelser med tänder, taggar och klor.</p>
@@ -88,13 +96,20 @@
     <p class="minus">− som B; benen ljusa nära facklan</p>
     <p>Skiss: <a href="#a12">12</a></p>
   </div>
-  <div class="vag">
+  <div data-vag="D" class="vag">
     <h3>D</h3><p class="rubrik">Fria modeller i Blender</p>
     <p>KayKit anpassade med ett skript: färgen på bålen, tonad atlas, sex klipp.</p>
     <p class="plus">+ färdiga rörelser och skelett</p>
     <p class="minus">− för gulliga, 500 kB per figur, en laddare</p>
     <p>Skiss: <a href="#a9">9</a></p>
   </div>
+</div>
+<div class="ruta vagscen">
+  <div class="knappar">
+    <button data-vag="idag">I dag</button><button data-vag="A">A</button><button data-vag="B">B</button><button data-vag="C">C</button><button data-vag="D">D</button>
+    <span id="s0vagtext" class="vagtext"></span>
+  </div>
+  <canvas id="s0vag"></canvas>
 </div>
 <p class="gemensamt">Gäller alla fyra vägarna: städningen (steg 6) först, sedan ljuset (1), rörelserna (3), tillstånden (4) och varelsernas rörelser (7). Säcken (5) bara om ni vill.</p>
 

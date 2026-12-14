@@ -1839,6 +1839,123 @@ NYA_VARELSER.forEach(([typ, , gor]) => {
   v.rita = (t) => f.steg(t, false);
 });
 
+// ---- Vägarna framåt: en scen som byter väg ----
+
+// Ett klick på A, B, C eller D (eller I dag) bygger om scenen: de sex
+// klasserna framför och de fem varelserna bakom, i den valda vägen.
+function kantljusPa(rot: THREE.Object3D): void {
+  rot.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    if (o.userData.kontur) o.material = tjockKontur;
+    else if (o.material instanceof THREE.MeshLambertMaterial) o.material = medKantljus(o.material, true);
+  });
+}
+type Stalld = { grupp: THREE.Object3D; steg: (t: number) => void };
+const VAG_TEXT: Record<string, string> = {
+  idag: "I dag: figurerna som de är i spelet.",
+  A: "A: dagens figurer med kantljus, tjockare kontur, mättare färg och större kännetecken. Den egna vandraren (längst till vänster) har ljuspölen.",
+  B: "B: egna figurer, omritade med spelets teknik.",
+  C: "C: egna figurer, mörkare: längre, smalare, blekare och trasigare, och varelserna med tänder, taggar och klor.",
+  D: "D: fria modeller (KayKit och Quaternius) med spelets stil. Bara Legoknekten, Tjuven, Ormtjusaren och det långa väsande finns som modeller; de andra står som i dag, gråa. Modellerna har inte vandrarens färg utom Legoknekten.",
+};
+const D_MODELL: Record<string, string> = { legoknekt: "knightA", tjuv: "rogue", ormtjusare: "mage", yngel: "snake" };
+const vagEl = document.getElementById("s0vag") as HTMLCanvasElement | null;
+if (vagEl) {
+  const v = vy(vagEl, 1000, 380, KARTA_PPU * 1.5, new THREE.Vector3(-0.3, 0.7, -0.3));
+  const lager = new THREE.Group();
+  v.scen.add(lager);
+  let stallda: Stalld[] = [];
+  let gen = 0;
+  const klassPlats = (i: number) => new THREE.Vector3((i - 2.5) * 2.1 + 1.6, 0, -(i - 2.5) * 2.1 + 1.6);
+  const varPlats = (i: number) => new THREE.Vector3((i - 2) * 2.6 - 2.2, 0, -(i - 2) * 2.6 - 2.2);
+  const gra = (rot: THREE.Object3D) =>
+    rot.traverse((o) => {
+      if (o instanceof THREE.Mesh && o.material instanceof THREE.MeshLambertMaterial) {
+        const m = o.material.clone();
+        const l = m.color.getHSL({ h: 0, s: 0, l: 0 }).l;
+        m.color.setHSL(0, 0, l * 0.7);
+        m.transparent = true;
+        m.opacity = 0.55;
+        o.material = m;
+      }
+    });
+  const stall = (st: Stalld, plats: THREE.Vector3) => {
+    st.grupp.position.copy(plats);
+    st.grupp.rotation.y = 0.45;
+    lager.add(st.grupp);
+    stallda.push(st);
+  };
+  const valj = (vag: string) => {
+    gen++;
+    const min = gen;
+    lager.clear();
+    stallda = [];
+    document.querySelectorAll("[data-vag]").forEach((e) => e.classList.toggle("aktiv", (e as HTMLElement).dataset.vag === vag));
+    const text = document.getElementById("s0vagtext");
+    if (text) text.textContent = VAG_TEXT[vag];
+    NYA.forEach(([klass, , gor], i) => {
+      const farg = NYFARGER[i];
+      let st: Stalld | null = null;
+      if (vag === "idag") {
+        const f = M.miniatyr(M.vandrare(klass, farg), farg);
+        st = { grupp: f.grupp, steg: (t) => f.steg(t + i * 300, false) };
+      } else if (vag === "A") {
+        const b = bygg(klass, farg, { efter: true, egen: i === 0 ? 1 : undefined });
+        st = { grupp: b.rot, steg: (t) => b.figur.steg(t + i * 300, false) };
+      } else if (vag === "B") {
+        const f = nyFigur(gor, farg);
+        st = { grupp: f.grupp, steg: (t) => f.steg(t, false) };
+      } else if (vag === "C") {
+        const f = morkKlass(gor, farg);
+        st = { grupp: f.grupp, steg: (t) => f.steg(t, false) };
+      } else if (vag === "D") {
+        const namn = D_MODELL[klass];
+        if (namn) {
+          provmodell(namn, true).then((r) => {
+            if (!r || min !== gen) return;
+            stall({ grupp: r.rot, steg: (t) => r.spela("vilar", t) }, klassPlats(i));
+          });
+        } else {
+          const f = M.miniatyr(M.vandrare(klass, farg), farg);
+          gra(f.grupp);
+          st = { grupp: f.grupp, steg: (t) => f.steg(t + i * 300, false) };
+        }
+      }
+      if (st) stall(st, klassPlats(i));
+    });
+    NYA_VARELSER.forEach(([typ, , gor], i) => {
+      let st: Stalld | null = null;
+      if (vag === "idag" || vag === "A" || (vag === "D" && !D_MODELL[typ])) {
+        const f = M.miniatyr(M.varelse(typ)!, "#7a2418");
+        if (vag === "A") kantljusPa(f.grupp);
+        if (vag === "D") gra(f.grupp);
+        st = { grupp: f.grupp, steg: (t) => f.steg(t + i * 400, false) };
+      } else if (vag === "B") {
+        const f = nyVarelse(gor);
+        st = { grupp: f.grupp, steg: (t) => f.steg(t, false) };
+      } else if (vag === "C") {
+        const f = morkVarelse(typ, gor);
+        st = { grupp: f.grupp, steg: (t) => f.steg(t, false) };
+      } else if (vag === "D") {
+        provmodell(D_MODELL[typ], true).then((r) => {
+          if (!r || min !== gen) return;
+          stall({ grupp: r.rot, steg: (t) => r.spela("vilar", t) }, varPlats(i));
+        });
+      }
+      if (st) stall(st, varPlats(i));
+    });
+  };
+  v.rita = (t) => stallda.forEach((s) => s.steg(t));
+  document.querySelectorAll("[data-vag]").forEach((e) =>
+    e.addEventListener("click", (ev) => {
+      if ((ev.target as HTMLElement).tagName === "A") return;
+      valj((e as HTMLElement).dataset.vag!);
+      if ((e as HTMLElement).classList.contains("vag")) document.getElementById("s0vag")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }),
+  );
+  valj("C");
+}
+
 // ---- Ritningen ----
 
 // #t=1500 i adressen fryser tiden, för att granska en fas i taget.
