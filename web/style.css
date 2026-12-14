@@ -2097,3 +2097,65 @@ body.loggenoppen #mapbox > #side #hand { display: none; }
 .ok-par .ok-bild { width: 42px; height: 36px; margin: 2px auto 0; }
 .ok-par .ok-pil { font-size: 11px; }
 #chron .kortlek figure.par, #logJourney .kortlek figure.par { transform: rotate(-5deg); opacity: 0.92; }
+
+/* Vandrarkortet uppe till höger på kartan (renderHud i bordet.js,
+   docs/panelen-som-kort.md): klasskortet med namnet, livet, guldet,
+   Kraft och Försvar och dryckerna. Föremålen ligger instoppade under som
+   remsor, och tillstånden ligger snett över det. */
+#hud #status:not(:empty) { padding: 0; background: none; }
+#hud #bag { display: none; }
+.vandrarkort { position: relative; display: flex; flex-direction: column; align-items: flex-end; width: 128px; perspective: 800px; }
+.vandrarkort .vk-kort { width: 128px; position: relative; z-index: 2; }
+.vandrarkort .vk-kort .ok-inner { transition: none; }
+.vk-kort .ok-front { padding: 5px 6px 6px; gap: 3px; }
+.vk-kort .vk-klass { all: unset; display: block; font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; color: #3a2414; border-bottom: 1px solid #8a6a3a; padding-bottom: 2px; cursor: pointer; }
+.vk-kort .vk-namn { font-size: 10px; text-align: center; color: #2a1a0c; border-left: 4px solid; border-right: 4px solid; border-radius: 2px; margin: 1px 6px 0; }
+.vk-kort .vk-bild { all: unset; display: block; height: 54px; cursor: pointer; overflow: hidden; }
+.vk-kort .vk-bild svg { width: 100%; height: 100%; }
+.vk-kort .vk-liv { justify-content: center; flex-wrap: wrap; }
+.vk-kort .vk-liv.lagt i:not(.tom) { background: #c0301c; }
+.vandrarkort.gift .vk-liv i:not(.tom) { background: #5c8a2a; border-color: #2e4a14; }
+.vk-kort .vk-guld { font-size: 11px; text-align: center; color: #7a5410; font-weight: bold; }
+.vk-kort .vk-marken { display: flex; justify-content: center; gap: 3px; flex-wrap: wrap; }
+.vk-kort .vk-marken span { font-size: 8px; padding: 1px 4px; border: 1px solid #8a6a3a; border-radius: 3px; color: #3a2414; }
+.vk-kort .vk-marken span.plus { background: #e8c560; border-color: #8a5a10; }
+.vk-kort .vk-rad { display: flex; justify-content: center; gap: 5px; font-size: 11px; color: #5a3a1a; }
+.vk-kort .vk-rad.varn { color: #8a2a18; font-size: 16px; }
+.vk-kort [data-tip]:focus-visible { outline: 2px solid #c9a24f; outline-offset: 1px; }
+/* F. Remsorna: föremålen instoppade under kortet, en bit av var och en syns. */
+.vk-under { display: flex; flex-direction: column; width: 120px; margin-top: -6px; z-index: 1; }
+.vk-remsa { position: relative; display: flex; align-items: center; gap: 4px; height: 22px; margin-top: -2px; padding: 4px 5px 2px; border: 1.5px solid #3a2414; border-top: none; border-radius: 0 0 5px 5px; background: linear-gradient(#cdb98c, #e3d4ae); color: #2a1a0c; font-size: 9px; cursor: pointer; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5); }
+.vk-remsa:nth-child(2) { width: 96%; align-self: center; }
+.vk-remsa:nth-child(3) { width: 92%; align-self: center; }
+.vk-remsa.mork { background: linear-gradient(#8a5a48, #b88a74); border-color: #6a1408; color: #2a0804; }
+.vk-remsa.tom { background: rgba(16, 17, 20, 0.6); border: 1.5px dashed #6a5a40; border-top: none; color: #8a7a60; justify-content: center; cursor: default; font-style: italic; }
+.vk-remsa-bild { width: 14px; height: 16px; flex: none; overflow: hidden; }
+.vk-remsa-bild svg { width: 100%; height: 100%; }
+.vk-remsa-namn { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vk-remsa .vk-ger { font-size: 8px; opacity: 0.8; white-space: nowrap; }
+.vk-rakna { min-width: 13px; height: 13px; padding: 0 3px; border-radius: 7px; background: #3a2414; border: 1px solid #c9a24f; color: #f0d890; font-size: 8px; line-height: 12px; text-align: center; }
+.vk-remsa.fresh { animation: bagNew 2.6s ease-out both; }
+/* G. Tillstånden snett över kortet, så länge de varar. */
+.vk-over { position: absolute; left: -22px; top: 26px; z-index: 3; display: flex; flex-direction: column; gap: 0; pointer-events: none; }
+.vk-tillstand { position: relative; width: 34px; height: 46px; margin-top: calc(var(--i) * -18px); padding: 2px; border: 2px solid #c9a24f; border-radius: 4px; background: #1a1410; transform: rotate(calc(-10deg + var(--i) * 7deg)); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7); cursor: pointer; pointer-events: auto; }
+.vk-tillstand svg { width: 100%; height: 100%; filter: brightness(0.75) sepia(0.4); }
+.vk-tillstand .vk-rakna { position: absolute; right: -6px; bottom: -6px; }
+.vk-tillstand:hover, .vk-tillstand:focus-visible { z-index: 4; transform: rotate(0deg) scale(1.08); outline: none; }
+@media (prefers-reduced-motion: reduce) { .vk-remsa.fresh { animation: none; } }
+/* På telefonen står vandrarkortet först i översta raden som ett band:
+   klassen, livet och guldet i rad, remsorna som små kort och tillstånden
+   efter dem. */
+@media (max-width: 700px) {
+  #top .vandrarkort { flex-direction: row; align-items: center; width: auto; gap: 4px; }
+  #top .vandrarkort .vk-kort { width: auto; }
+  #top .vk-kort .ok-front { flex-direction: row; align-items: center; gap: 5px; padding: 2px 6px; }
+  #top .vk-kort .vk-bild, #top .vk-kort .vk-namn { display: none; }
+  #top .vk-kort .vk-klass { border: none; padding: 0; font-size: 8px; }
+  #top .vk-kort .vk-liv i { width: 6px; height: 6px; }
+  #top .vk-under { flex-direction: row; width: auto; margin: 0; gap: 3px; }
+  #top .vk-remsa, #top .vk-remsa:nth-child(n) { width: auto; height: 20px; margin: 0; border-top: 1.5px solid; border-radius: 4px; align-self: auto; }
+  #top .vk-remsa.tom { border-top-style: dashed; min-width: 16px; }
+  #top .vk-remsa .vk-ger, #top .vk-remsa-namn { display: none; }
+  #top .vk-over { position: static; flex-direction: row; gap: 3px; }
+  #top .vk-tillstand { width: 18px; height: 24px; margin: 0; transform: none; }
+}
