@@ -13,7 +13,8 @@ Skisserna står i
 [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html): spelets
 egna figurer i kartans vinkel och fackelljus, i dag och med förslaget
 sida vid sida, för alla stegen och för varelserna och ormen, och egna
-nya figurer för de sex klasserna och de fem varelserna (avsnitt 10 och 11). Förslaget är ändrat ovanpå figurerna
+nya figurer för de sex klasserna och de fem varelserna (avsnitt 10 och 11)
+och en mörkare variant av dem (avsnitt 12). Förslaget är ändrat ovanpå figurerna
 i skissens skript (`klient/skiss/vandrarnas-grafik.ts`, byggt med
 `npx vite build -c vite.skiss.config.ts` i `klient/`), så att spelet
 inte ändras. Öppna sidan med en enkel webbserver från repots rot, som
@@ -287,6 +288,31 @@ figurerna behöver nya, byggda på samma sätt (benen som viks in, dammet
 som sjunker, fjällen och skölden som faller, kåpan som bleknar, benen som
 rasar).
 
+**Mörkare mellanting.** De fria modellerna (KayKit) är för gulliga för
+spelet. Avsnitt 12 visar ett mellanting mellan dagens figurer och KayKit,
+men mörkare och mer skräckinjagande. KayKits tydliga kännetecken finns
+redan i figurerna ovan, och resten ändras:
+
+- **Vandrarna:** längre och smalare (en tiondel), mindre huvuden, en lätt
+  framåtlutning, mattare och mörkare färger, blek och gråaktig hud, och
+  trasiga fållar på kläderna i vandrarens färg. Färgen behålls men blir
+  smutsigare.
+- **Varelserna:** en femtedel större och mer framåtlutade, mycket mörkare,
+  med argare ögon som drar åt rött. De får också tänder, taggar och klor:
+  - kryparen ett gap med tänder och borst längs ryggen,
+  - ynglet ett öppet gap med huggtänder,
+  - gestalten taggar på axlarna och längs kammen,
+  - skepnaden klor ur ärmarna,
+  - benväsenet taggar ur ryggraden och ett gap med tänder.
+- **Kantljuset** från steg 1 håller dem synliga mot golvet trots att de är
+  mörka.
+
+I Mellan blir vandrarna mörkare men går fortfarande att skilja på
+färgen. Varelserna ser hotfullare ut och skiljer sig tydligare från
+vandrarna än i dag. I Nära, nära facklan, blir benen och den bleka
+kryparen fortfarande ljusa; de behöver smutsigare färger om de ska vara
+mörka även där.
+
 Steg 2 (klassen i siluetten) och steg 8 är samma sak på två sätt: steg 2
 förstorar dagens delar, steg 8 ritar om figurerna. Steg 8 ger mer och tar
 längre tid, men kräver inget nytt utom koden i `modeller.ts`.
@@ -369,4 +395,5 @@ webbläsarprovet, och en närbild visas.
 6. Steg 7: ska alla fem varelserna få sina rörelser, och ormen sina tre
    tillägg, eller bara anfallet och att dyka upp först?
 7. Steg 8: ska klasserna ritas om som i avsnitt 10 (i stället för steg 2),
-   och varelserna som i avsnitt 11?
+   och varelserna som i avsnitt 11, och i så fall i den mörkare varianten
+   i avsnitt 12?

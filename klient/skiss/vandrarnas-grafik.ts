@@ -1171,6 +1171,7 @@ function arm(farg: THREE.ColorRepresentation, sida: number, fram: number, ut = 0
 }
 function huvud(): THREE.Group {
   const h = new THREE.Group();
+  h.name = "huvud";
   h.position.y = 1.36;
   h.add(d(klot(0.17), NY.hud));
   h.add(d(klot(0.028, 5), NY.morkt, -0.06, 0.02, 0.15), d(klot(0.028, 5), NY.morkt, 0.06, 0.02, 0.15));
@@ -1487,6 +1488,7 @@ function nyYngel(): THREE.Group {
   const bukKurva = new THREE.CatmullRomCurve3([V(0.36, 0.3, 0.12), V(0.2, 0.62, 0.22), V(0.06, 0.95, 0.07), V(0.07, 1.15, 0.12)]);
   g.add(d(new THREE.TubeGeometry(bukKurva, 16, 0.05, 6), buk));
   const huvud = new THREE.Group();
+  huvud.name = "huvud";
   huvud.position.set(0.05, 1.28, 0.1);
   huvud.rotation.x = 0.35;
   // Nacken: en bred, platt skärm bakom huvudet.
@@ -1651,6 +1653,190 @@ NYA_VARELSER.forEach(([typ, , gor]) => {
     v.scen.add(f.grupp);
     v.rita = (t) => f.steg(t, false);
   }
+});
+
+// ---- 12. Mörkare mellanting ----
+
+// Ett mellanting mellan dagens figurer och KayKit, men mörkare: KayKits
+// tydliga kännetecken (figurerna i avsnitt 10 och 11), med längre och
+// smalare kroppar, mindre huvuden, en framåtlutning, mattare och mörkare
+// färger, blek hud, trasiga fållar, och varelserna större, med tänder,
+// taggar och klor. Kantljuset från steg 1 håller dem synliga.
+function dyster(c: THREE.Color, mork: number, matt: number): void {
+  const hsl = { h: 0, s: 0, l: 0 };
+  c.getHSL(hsl);
+  c.setHSL(hsl.h, hsl.s * matt, hsl.l * mork);
+}
+const ARGT = new THREE.Color(0xff3a1a);
+
+// morkna gör en figur ur avsnitt 10 eller 11 mörkare. farg är vandrarens
+// färg, eller null för en varelse.
+function morkna(inre: THREE.Group, farg: string | null): void {
+  const egen = farg ? new THREE.Color(farg) : null;
+  const hud = new THREE.Color(NY.hud);
+  const glod: THREE.Mesh[] = [];
+  inre.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    if (o.material instanceof THREE.MeshBasicMaterial) {
+      glod.push(o);
+      return;
+    }
+    const m = o.material as THREE.MeshLambertMaterial;
+    const c = m.color;
+    if (egen && c.equals(egen)) dyster(c, 0.72, 0.8);
+    else if (c.equals(hud)) c.set(0xb4ad9c); // blek, gråaktig hud
+    else dyster(c, farg ? 0.62 : 0.45, 0.5);
+    // Trasiga fållar: den nedersta kanten på kläder i ens färg hackas.
+    if (egen && c.getHex() !== 0 && o.geometry instanceof THREE.LatheGeometry && m.color.getHSL({ h: 0, s: 0, l: 0 }).s > 0.2) {
+      const p = o.geometry.attributes.position;
+      let lag = Infinity;
+      for (let i = 0; i < p.count; i++) lag = Math.min(lag, p.getY(i));
+      const geo = o.geometry.clone();
+      const q = geo.attributes.position;
+      for (let i = 0; i < q.count; i++) {
+        if (q.getY(i) > lag + 0.001) continue;
+        const a = Math.atan2(q.getX(i), q.getZ(i));
+        q.setY(i, q.getY(i) + ((Math.floor((a + Math.PI) * 6) % 3) * 0.05));
+      }
+      geo.computeVertexNormals();
+      o.geometry = geo;
+    }
+    o.material = medKantljus(m, true);
+  });
+  if (farg) {
+    // Längre och smalare, mindre huvud, lätt framåtlutad.
+    inre.scale.set(0.9, 1.1, 0.9);
+    inre.rotation.x = 0.07;
+    const h = inre.getObjectByName("huvud");
+    if (h) h.scale.setScalar(0.82);
+  } else {
+    // Varelserna: större, mer framåtlutade, med argare ögon.
+    inre.scale.setScalar(1.22);
+    inre.rotation.x = 0.1;
+    glod.forEach((o) => {
+      const m = (o.material as THREE.MeshBasicMaterial).clone();
+      const l = m.color.getHSL({ h: 0, s: 0, l: 0 }).l;
+      if (l < 0.3) return; // gapen och ansiktet är mörka, inte glöd
+      m.color.lerp(ARGT, 0.35);
+      o.material = m;
+      o.scale.multiplyScalar(1.3);
+    });
+  }
+}
+
+// Det som läggs till varelserna: tänder, taggar och klor.
+const TAND = 0xe8e0c8;
+function tagg(x: number, y: number, z: number, rx: number, rz: number, h = 0.16, r = 0.035, c: number = 0x2a2420): THREE.Mesh {
+  const o = d(new THREE.ConeGeometry(r, h, 4), c, x, y, z);
+  o.rotation.set(rx, 0, rz);
+  return o;
+}
+const TILLAGG: Record<string, (g: THREE.Group) => void> = {
+  krypare(g) {
+    // Ett öppet gap med tänder under huvudet, och borst längs ryggen.
+    g.add(d(klot(0.09, 8).scale(1, 0.6, 0.6), 0x2a0a08, 0, 0.24, 0.47));
+    for (let i = -2; i <= 2; i++) g.add(tagg(i * 0.035, 0.27, 0.5, Math.PI, 0, 0.07, 0.014, TAND));
+    for (let i = 0; i < 6; i++) g.add(tagg(0, 0.5, -0.38 + i * 0.13, -0.3, 0, 0.12, 0.02, 0x8a8070));
+  },
+  yngel(g) {
+    const h = g.getObjectByName("huvud");
+    if (!h) return;
+    // Gapet öppet, med två huggtänder.
+    h.add(d(new THREE.BoxGeometry(0.16, 0.03, 0.2), 0x3a0a08, 0, -0.06, 0.14));
+    [-1, 1].forEach((s) => h.add(tagg(s * 0.05, -0.08, 0.2, Math.PI, 0, 0.1, 0.018, TAND)));
+  },
+  fjallvakt(g) {
+    // Taggar på axlarna och längs hjälmens kam.
+    [-1, 1].forEach((s) => {
+      for (let i = 0; i < 3; i++) g.add(tagg(s * (0.22 + i * 0.06), 1.2 - i * 0.03, -0.02, 0, -s * (0.5 + i * 0.25)));
+    });
+    for (let i = 0; i < 4; i++) g.add(tagg(0, 1.56, -0.15 + i * 0.1, -0.2, 0, 0.12, 0.025));
+  },
+  gallgast(g) {
+    // Klor ur ärmarna.
+    [-1, 1].forEach((s) => {
+      for (let k = -1; k <= 1; k++) g.add(tagg(s * 0.24 + k * 0.04, 1.1, 0.56, Math.PI / 2 + 0.5, 0, 0.18, 0.016, 0xc8e0b8));
+    });
+  },
+  benvaktare(g) {
+    // Taggar ur ryggraden och ett gap med tänder.
+    for (let i = 0; i < 7; i++) g.add(tagg(0, 0.78 + i * 0.1, -0.24, -1.2, 0, 0.16, 0.025, 0xe0d4b8));
+    for (let i = -2; i <= 2; i++) g.add(tagg(i * 0.035, 1.3, 0.2, Math.PI + 0.25, 0, 0.07, 0.013, TAND));
+  },
+};
+
+function morkKlass(gor: (f: string) => THREE.Group, farg: string): M.Figur {
+  const inre = gor(farg);
+  morkna(inre, farg);
+  const fig = M.miniatyr({ grupp: inre, steg: () => {} }, farg);
+  return {
+    grupp: fig.grupp,
+    steg(t) {
+      inre.scale.y = 1.1 * (1 + Math.sin(t / 800) * 0.01);
+    },
+  };
+}
+function morkVarelse(typ: string, gor: () => THREE.Group): M.Figur {
+  const inre = gor();
+  TILLAGG[typ]?.(inre);
+  morkna(inre, null);
+  const fig = M.miniatyr({ grupp: inre, steg: () => {} }, "#7a2418", 1.2);
+  return {
+    grupp: fig.grupp,
+    steg(t) {
+      inre.scale.y = 1.22 * (1 + Math.sin(t / 600) * 0.02);
+      if (typ === "gallgast") inre.position.y = Math.sin(t / 500) * 0.05;
+    },
+  };
+}
+
+// Raderna i Mellan: i dag, egna (avsnitt 10 och 11) och mörkare.
+for (const [id, slag] of [["s12klass-idag", 0], ["s12klass-egna", 1], ["s12klass-mork", 2]] as const) {
+  const el = document.getElementById(id) as HTMLCanvasElement | null;
+  if (!el) continue;
+  const v = vy(el, 640, 150, KARTA_PPU * 1.15, new THREE.Vector3(0, 0.6, 0));
+  const figs: M.Figur[] = [];
+  NYA.forEach(([klass, , gor], i) => {
+    const f = slag === 0 ? M.miniatyr(M.vandrare(klass, NYFARGER[i]), NYFARGER[i]) : slag === 1 ? nyFigur(gor, NYFARGER[i]) : morkKlass(gor, NYFARGER[i]);
+    f.grupp.position.set((i - 2.5) * 1.25, 0, -(i - 2.5) * 1.25);
+    f.grupp.rotation.y = 0.45;
+    v.scen.add(f.grupp);
+    figs.push(f);
+  });
+  v.rita = (t) => figs.forEach((f) => f.steg(t, false));
+}
+for (const [id, slag] of [["s12var-idag", 0], ["s12var-egna", 1], ["s12var-mork", 2]] as const) {
+  const el = document.getElementById(id) as HTMLCanvasElement | null;
+  if (!el) continue;
+  const v = vy(el, 640, 170, KARTA_PPU * 1.15, new THREE.Vector3(0, 0.7, 0));
+  const figs: M.Figur[] = [];
+  NYA_VARELSER.forEach(([typ, , gor], i) => {
+    const f = slag === 0 ? M.miniatyr(M.varelse(typ)!, "#7a2418") : slag === 1 ? nyVarelse(gor) : morkVarelse(typ, gor);
+    f.grupp.position.set((i - 2) * 1.5, 0, -(i - 2) * 1.5);
+    f.grupp.rotation.y = 0.45;
+    v.scen.add(f.grupp);
+    figs.push(f);
+  });
+  v.rita = (t) => figs.forEach((f) => f.steg(t, false));
+}
+// Var och en i Nära, mörkare.
+NYA.forEach(([klass, , gor], i) => {
+  const el = document.getElementById(`s12-${klass}`) as HTMLCanvasElement | null;
+  if (!el) return;
+  const v = vy(el, 150, 180, KARTA_PPU * 2.4, new THREE.Vector3(0, 0.85, 0));
+  const f = morkKlass(gor, NYFARGER[i]);
+  f.grupp.rotation.y = 0.45;
+  v.scen.add(f.grupp);
+  v.rita = (t) => f.steg(t, false);
+});
+NYA_VARELSER.forEach(([typ, , gor]) => {
+  const el = document.getElementById(`s12-${typ}`) as HTMLCanvasElement | null;
+  if (!el) return;
+  const v = vy(el, 150, 180, KARTA_PPU * 2.0, new THREE.Vector3(0, 0.95, 0));
+  const f = morkVarelse(typ, gor);
+  f.grupp.rotation.y = 0.45;
+  v.scen.add(f.grupp);
+  v.rita = (t) => f.steg(t, false);
 });
 
 // ---- Ritningen ----
