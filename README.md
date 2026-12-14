@@ -128,26 +128,21 @@ alla i slutet (se slutet nedan och Strider):
    bara första gången i fliken. När man går in i ett torn från salen, och
    när sidan laddas om i ett torn, går den direkt in utan introt. Sidan
    laddas inte om när man går in i ett torn eller ut ur det.
-2. **Spelet**, där spelaren stannar resten av kvällen. Det går igenom fyra faser:
+2. **Spelet**, där spelaren stannar resten av kvällen. Det går igenom tre faser:
    - **lobbyn**, vid tornets fot: till höger i salen och inte ett rum i
      tornet (docs/lobbyn.md, docs/salen-och-lobbyn.md, `renderLobby` i
      `web/app.js`). Bakom salen står tornet i skymningen med en lykta för
      varje vandrare i hens färg, som tänds när vandraren är redo;
      AI-spelarna har mindre lyktor, och tomma krokar visar platserna upp
      till fyra. I lobbyn står tornets namn, storleken, svårigheten och ungefär hur många rundor solen
-     räcker, vandrarnas namn, läget ("2 av 3 är redo", "vandringen börjar
+     räcker, vandrarnas namn med vad de önskar, klasskorten att önska (se
+     Klasser), läget ("2 av 3 är redo", "vandringen börjar
      om 12 s") och en stor Redo (Enter). Under Redo står välkomsten och
      de som kommer och går, och efter Tillbaka till lobbyn vem som vann förra
      vandringen. Längst ner Lämna tornet, som lämnar tornet men står kvar
      i salen; Vandrarens bok och språkvalet står i salen. Den som väljer ett
      annat torn i listan står kvar i sitt tills hen trycker Kliv in där.
      Kartan, tecknen och rumskortet visas först när vandringen börjar,
-   - **klassvalet**: en egen skärm med ett kort för varje klass, i samma
-     stil som spelkorten, med bild, styrka och svaghet. Korten ligger på
-     baksidan och vänds upp ett i taget. Välj med 1–9 eller ett klick. Ett
-     kort som någon annan har tagit vänds tillbaka och visar baksidan med
-     namnet; när du har valt tonas de andra ned. Den som inte har valt när
-     tiden är slut får ett av de lediga korten,
    - **vandringen**: kartan, solmätaren, vandrarna som prickar i sin färg
      i översta raden, och **vandringspanelen** med nuet, rummet och de
      tidigare rundorna (docs/vandringspanelen.md). Det finns ingen logg
@@ -249,7 +244,7 @@ alla i slutet (se slutet nedan och Strider):
      någon repris.
      Enter eller Tillbaka till lobbyn är en röst: tornet går tillbaka till
      lobbyn med ett nytt torn när alla vill, eller tio sekunder efter att
-     fler än hälften vill. Därefter kommer ett nytt klassval. Till salen
+     fler än hälften vill, och man kan önska en klass igen. Till salen
      lämnar tornet och visar salen med tornet man lämnade till höger.
 
 Under spelet kan spelaren också se "tornet är stängt" när tornet stänger och "förbindelsen bröts,
@@ -447,18 +442,19 @@ på skärmen sedan 2026-11-24.
 
 ### Klasser
 
-När lobbyn har röstat kommer klassvalet: en skärm med ett spelkort
-för varje klass. Var och en väljer ett kort med 1–6, ett klick eller ett
-tryck. Ingen klass finns två gånger i samma torn förrän alla sex är
-tagna, så kort som andra har tagit går inte att välja; med sju eller åtta
-vandrare väljer de sista fritt bland alla sex. Vandringen börjar när alla
-har valt, eller när tiden är slut (`klassval_sekunder` i
-`data/klasser.json`, förval 30, och `klassval_extra_per_kort` sekunder
-till för varje kort utöver åtta). Den
-som inte har valt får då ett slumpat ledigt kort. Klassen står i listan
-över vandrare. AI-spelarna väljer efter sin
-personlighet, men först när alla människor har valt, så att människorna
-får de klasser de vill ha. Klassen gäller en vandring: efter Tillbaka till lobbyn väljer alla
+I lobbyn står klasskorten i en rad (docs/klassen-i-lobbyn.md). Ett klick
+på ett kort visar det stort, och Önska under kortet gör det till ens
+önskan; ett klick till tar bort den. Korten visar hur många som önskar
+dem, och vid varje namn står vad vandraren önskar, så att en krock syns i
+tid. När vandringen börjar fördelar tornet klasserna (`onskan.go`): den
+som ensam önskade en klass får den, och önskar flera samma klass avgör en
+lott ur vandringens frö, så att samma frö och samma önskningar ger samma
+klasser. Den som förlorade lotten eller inte önskade något får en klass
+som ingen annan har, och inträdeskortet säger vem som fick ens önskan.
+Ingen klass finns två gånger i samma torn förrän alla sex är tagna; med
+sju eller åtta vandrare kommer klasserna igen. AI-spelarna får sina
+klasser sist, efter sin personlighet. Klassen står i listan över
+vandrare och gäller en vandring: efter Tillbaka till lobbyn önskar alla
 igen.
 
 | Klass | Kraft / Försvar | Styrka | Svaghet |
@@ -826,9 +822,6 @@ Namn, texter, hur ofta de dyker upp och hur länge de håller står i
 Om du laddar om sidan får du tillbaka din vandrare: sidan kommer ihåg namnet
 tornet gav dig, i fliken och i webbläsaren. Efter 12 timmar utan spel glöms
 namnet, så att varje kväll ger ett nytt.
-Det gäller också under klassvalet: tornet väntar på dig tills tiden är slut,
-och är du inte tillbaka då följer du med som frånvarande och kan komma in
-under vandringen.
 I lobbyn startar vandringen inte förrän tio sekunder efter att någon har
 gått, så att den som laddar om sidan hinner tillbaka.
 
@@ -1003,7 +996,7 @@ Föremålen och klasserna visas med sina beskrivningar och behöver inget
 - `avslojande.json` nivågränser, ledtrådar, texter vid nivåbyte, ekona, nya
   förklaringar till fällorna, epilogen, varslen och hur tornet förändras. Rumsbeskrivningarna för varje
   nivå (`"1"` till `"4"`) ligger i `texter.json`.
-- `spelarsidan.json` spelarsidans egna texter: introt, klassvalet, styrningen, panelerna och knapparna, och Vandrarens bok (`bok_*`, med Grundernas avsnitt i ordningen under `bok_grunder`)
+- `spelarsidan.json` spelarsidans egna texter: introt, salen och lobbyn, styrningen, panelerna och knapparna, och Vandrarens bok (`bok_*`, med Grundernas avsnitt i ordningen under `bok_grunder`)
 - `en/` översättningarna till engelska (se Språk nedan)
 
 ### Språk
@@ -1150,7 +1143,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
   skripten vid varje push, och `sida.yml` publicerar på GitHub Pages vid
   varje push till `main`
 - `web/` klienten: HTML, CSS och JavaScript utan ramverk
-  - `index.html` och `app.js` spelarsidan: introt, klassvalet
+  - `index.html` och `app.js` spelarsidan: introt, salen med lobbyn
     och spelet
   - `natet.js` vägen till tornet i molnet från GitHub Pages och från
     tornväktaren på den egna datorn
@@ -1271,7 +1264,7 @@ fortfarande efter sin personlighet.
 ### Provspela med robotar
 
 Simuleringen spelar inne i Go-koden. För att prova det en människa möter,
-med anslutningen, lobbyn, klassvalet, slutet och alla texter, finns en
+med anslutningen, lobbyn med önskan, slutet och alla texter, finns en
 robot som ansluter som en människa över websocketen:
 
 ```bash
@@ -1392,7 +1385,7 @@ på tangenterna vid dörrarna. Under vägen letar det efter
 - och vandrare som saknas i resultatet.
 
 Det tar en bild av varje fas i båda webbläsarna (introt, salen, lobbyn,
-klassvalet, vandringen, kortvisningen, omladdningen och slutet) och
+vandringen, kortvisningen, omladdningen och slutet) och
 skriver allt det hittade till `rapport.txt` i mappen (`webbprov/` om
 ingen anges; den checkas inte in). Går något inte att klicka på för den
 lilla datorn, för att till exempel spelkortet ligger över, står det på en

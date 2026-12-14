@@ -43,10 +43,11 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   laddas om (`byt` och `lamna` i `web/natet.js`, `enterTower` och
   `toHall` i `web/app.js`). Alla torn är öppna.
 - **spelarsidan**: sidan på `/` som spelarna öppnar, med vyerna introt,
-  klassvalet, spelet och krönikan. Tornet ger varje vandrare ett namn (`names.go`, `data/namn.json`). Spelet har faserna lobbyn,
-  klassvalet, vandringen och slutet (`lobby`, `klassval`, `spel`, `slut`). README beskriver under "Vad en spelare ser"
+  salen, spelet och krönikan. Tornet ger varje vandrare ett namn (`names.go`, `data/namn.json`). Spelet har faserna lobbyn,
+  vandringen och slutet (`lobby`, `spel`, `slut`). README beskriver under "Vad en spelare ser"
   vad en spelare möter. **Lobbyn** står till höger i salen, med tornets
-  namn, vandrarna, rösterna, läget, Redo och Lämna tornet, och en
+  namn, vandrarna, klasskorten att önska, rösterna, läget, Redo och
+  Lämna tornet, och en
   **lykta** för varje vandrare vid tornets fot bakom salen som tänds när
   hen är redo (`#lobbyBox`, `renderLobby` och `lobbyScene` i
   `web/app.js`, `lobbyn.go`, docs/lobbyn.md, docs/salen-och-lobbyn.md);
@@ -190,15 +191,18 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 - **väskan**: föremålen under tecknen som **föremålskort**, med en plats
   för varje föremål man kan bära; ett klick visar kortet stort (`itemCard`
   i `web/app.js`, docs/nya-kortsorter.md).
-- **klassvalet**: skärmen efter lobbyn med ett **klasskort** för varje
-  klass och en tidsgräns (`klassval_sekunder` i `data/klasser.json`).
-  Klasskorten är spelkort med bild och baksida, som vänds upp ett i taget
-  (`renderChoose` och `buildClassCard` i `web/app.js`). Under vandringen
-  står klassen bland tecknen som ett litet klasskort; ett klick visar det
+- **önskan**: klassen man önskar i lobbyn, bland **klasskorten** i en rad
+  med hur många som önskar varje klass (`renderLobbyClasses` i
+  `web/app.js`, `onskan.go`, docs/klassen-i-lobbyn.md). Allas önskningar
+  syns vid namnen. När vandringen börjar fördelar tornet klasserna: den
+  som ensam önskade en klass får den, en krock avgörs med lott ur fröet,
+  och den som förlorade eller inte önskade får en klass som ingen har.
+  Inträdeskortet säger vem som fick ens önskan. Under vandringen står
+  klassen bland tecknen som ett litet klasskort; ett klick visar det
   stort (`showClassCard`).
-- **klasser**: det vandrarna väljer i klassvalet (`classes.go`,
+- **klasser**: det vandrarna önskar i lobbyn (`classes.go`,
   `data/klasser.json`). De är sex (docs/utan-hemligheten.md): Legoknekten, Tjuven, Örtkvinnan,
-  Kartritaren, Ormtjusaren och Pilgrimen. Var och en tas en gång tills
+  Kartritaren, Ormtjusaren och Pilgrimen. Var och en finns en gång tills
   alla är tagna.
 - **föremål**: det vandrarna hittar och bär, högst tre (`items.go`,
   `data/foremal.json`). Alla verkar av sig själva; inget används med
@@ -254,6 +258,9 @@ Det här finns inte längre. Spelarna ser inte orden, och ingenting ska
 byggas tillbaka utan att användaren ber om det. Förslagen ligger i
 `docs/historik/`.
 
+- **klassvalet**, skärmen efter lobbyn där var och en valde ett klasskort
+  inom en tidsgräns, 2026-12-14: man önskar en klass i lobbyn i stället
+  (docs/klassen-i-lobbyn.md).
 - **spelledaren** och **värdsidan**, 2026-12-13 (docs/utan-spelledare.md).
 - **loggen**, 2026-12-13 (docs/utan-loggen.md), och teckenförklaringen
   och panelen Vandrare, 2026-11-22.

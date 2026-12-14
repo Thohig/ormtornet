@@ -93,7 +93,7 @@ Varje steg får en commit, och README (Vad en spelare ser), CLAUDE.md
 | Lyktor vid tornets fot, eller en lista med namn? | Lyktor |
 | Visa AI-spelarna i lobbyn? | Ja, med en mindre lykta och (dator) |
 | Raden om förra vandringen i En vandring till? | Ja, en rad |
-| Ska man kunna läsa om klasserna i lobbyn? | Nej, de vänds upp i klassvalet, och boken finns |
+| Ska man kunna läsa om klasserna i lobbyn? | Nej, de vänds upp i klassvalet, och boken finns (ändrat 2026-12-14: klasskorten står i lobbyn att önska, docs/klassen-i-lobbyn.md) |
 
 ## Stegen som byggdes
 

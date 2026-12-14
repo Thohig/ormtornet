@@ -6,6 +6,19 @@ spelar.
 
 ## 2026-12-14
 
+### Klassen önskas i lobbyn
+
+- **Klassvalet** är borta. I lobbyn står klasskorten i en rad, och var och
+  en kan **önska** en klass; ett klick på kortet visar det stort. Allas
+  önskningar syns vid namnen, och korten visar hur många som önskar dem.
+- När vandringen börjar fördelar tornet klasserna: den som ensam önskade
+  en klass får den, och önskar flera samma avgör lotten. Den som förlorade
+  eller inte önskade får en klass som ingen annan har, och inträdeskortet
+  säger vem som fick ens önskan.
+- Vandringen börjar direkt när alla är redo, utan skärmen och tidsgränsen
+  för klassvalet.
+- Docs: docs/klassen-i-lobbyn.md.
+
 ### Salen och lobbyn i en vy
 
 - **Salen** har tornen till vänster och det valda tornet till höger. Ett

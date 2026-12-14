@@ -1,7 +1,8 @@
 # Klassen i lobbyn
 
-Förslag 2026-12-14, beslutat samma dag: A, med förslagets svar under Att
-bestämma (önskningarna syns, lott vid krock, ett val).
+Förslag 2026-12-14, beslutat och byggt samma dag: A, med förslagets svar
+under Att bestämma (önskningarna syns, lott vid krock, ett val). Se Så
+blev det sist.
 
 Användaren vill att vandrarna väljer klass medan de väntar i lobbyn, i
 stället för på en egen skärm efter den, och frågade hur det går ihop med
@@ -128,3 +129,31 @@ En commit för varje, med test:
    robotarna och webbläsarprovet önskar i lobbyn.
 4. **Docs.** README, CLAUDE.md (klassvalet och klasser under Ord, där
    klassvalet flyttar till Borttaget), docs/lobbyn.md och andringar.md.
+
+## Så blev det
+
+Byggt 2026-12-14 i de fyra stegen.
+
+- Lobbyn har en rad med de sex klasskorten under vandrarna
+  (`renderLobbyClasses` i `web/app.js`). Ett klick på kortet visar det
+  stort i kortvisningen; Önska under kortet gör det till ens önskan, och
+  ett klick till tar bort den. Korten visar hur många som önskar dem, och
+  vid namnen står vad var och en önskar.
+- Tornet tar emot `onska` bara i lobbyn och bara från människor
+  (`onskan.go`). När vandringen börjar ger `grantWishes` klasserna efter
+  vandringens frö, före `ensureClasses` och AI-spelarnas val.
+- Den som förlorade lotten får på inträdeskortet "Tjuven gick till Nanna."
+  (`klass_onskan_tagen` i `data/klasser.json`), och den som inte önskade
+  något "Du önskade ingen klass. Tornet bestämmer vem du är."
+- Fasen `klassval`, `#classscreen`, `klassval_sekunder`,
+  `klassval_extra_per_kort` och texterna för klassvalet är borta.
+- Robotarna önskar en klass på måfå i lobbyn, och ibland ingen; i
+  människotakt står det `KLASS ingen önskan`. Webbläsarprovet låter båda
+  önska samma klass, så att lotten avgör.
+
+### Att prova
+
+- Om raden med sex kort är lätt att läsa bredvid rösterna, och om
+  önskan vid namnen syns.
+- Om lotten känns rättvis när två vill ha samma klass, och om
+  inträdeskortets rad räcker för att förstå vad som hände.
