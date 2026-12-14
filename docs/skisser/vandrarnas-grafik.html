@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skisser: vandrarnas grafik</title>
+<!--
+  Skisser till docs/vandrarnas-grafik.md. Vandrarna byggs med spelets egen
+  kod (klient/src/modeller.ts) i kartans vinkel och fackelljus, och
+  ändras efteråt för förslaget (klient/skiss/vandrarnas-grafik.ts). Inget
+  här är byggt i spelet. Bygg om skriptet efter en ändring:
+    cd klient && npx vite build -c vite.skiss.config.ts
+  Öppna från repots rot med en enkel webbserver (konfigurationen
+  kortbilder i .claude/launch.json):
+    python3 -m http.server 8095
+  och gå till http://localhost:8095/docs/skisser/vandrarnas-grafik.html
+-->
+<style>
+  body { margin: 0; padding: 24px; background: #0b0c0e; color: #d8cfbf; font: 13px/1.5 Menlo, Monaco, monospace; }
+  h1 { font-size: 15px; letter-spacing: 0.3em; text-transform: uppercase; color: #f0d890; margin: 0 0 4px; }
+  h2 { font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: #f0d890; margin: 40px 0 6px; }
+  p.om { max-width: 86ch; margin: 0 0 14px; color: #a89c88; }
+  .rad { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  .ruta { border: 1px solid #2a2620; border-radius: 6px; padding: 10px; background: #12100d; }
+  .etikett { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #a89c88; margin: 0 0 6px; }
+  .etikett b { color: #f0d890; font-weight: normal; }
+  .not { max-width: 30ch; font-size: 12px; color: #a89c88; margin-top: 6px; }
+  canvas { display: block; border-radius: 3px; }
+  .drag { display: grid; grid-template-columns: 70px repeat(6, 150px); gap: 8px 10px; align-items: center; }
+  .drag .namn { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #a89c88; text-align: center; }
+  table { border-collapse: collapse; margin-top: 6px; }
+  td, th { border-bottom: 1px solid #2a2620; padding: 5px 12px 5px 0; text-align: left; vertical-align: top; }
+  th { color: #f0d890; font-weight: normal; }
+  code { color: #e8d8b0; }
+</style>
+</head>
+<body>
+<h1>Skisser: vandrarnas grafik</h1>
+<p class="om">Till <code>docs/vandrarnas-grafik.md</code>. Figurerna är spelets egna, i kartans vinkel, med golvet, facklan och månljuset från kartan. Förslaget är ändrat ovanpå dem; spelet är inte ändrat. Rörelserna går runt av sig själva.</p>
+
+<h2>1. Synas mot golvet</h2>
+<p class="om">De åtta färgerna på zoomen Mellan, något förstorat. Förslaget: ett svalt kantljus snett bakifrån bara på figurerna, en tjockare kontur, mörkare och mättare mantel, och en ljuspöl kring den egna vandraren (längst till vänster), som blir röd på nivå 4. Klasserna är som i dag, så att bara ljuset och färgen skiljer.</p>
+<div class="rad">
+  <div class="ruta"><p class="etikett"><b>I dag</b> · nivå 1</p><canvas id="s1fore1"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Förslaget</b> · nivå 1</p><canvas id="s1efter1"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>I dag</b> · nivå 4</p><canvas id="s1fore4"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Förslaget</b> · nivå 4</p><canvas id="s1efter4"></canvas></div>
+</div>
+
+<h2>2. Klassen i siluetten</h2>
+<p class="om">Legoknekten, Tjuven, Örtkvinnan, Kartritaren, Ormtjusaren och Pilgrimen. Förslaget: kännetecknen 1,4 gånger större, huvudet 1,2 gånger, stavarna tjockare; kroppen är densamma, så att rörelserna fungerar som förut. Överst i kartans storlek på Mellan, under på Nära. Ljuset är som i dag.</p>
+<div class="rad">
+  <div class="ruta"><p class="etikett"><b>I dag</b> · Mellan</p><canvas id="s2fore"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Förslaget</b> · Mellan</p><canvas id="s2efter"></canvas></div>
+</div>
+<div class="rad" style="margin-top:18px">
+  <div class="ruta"><p class="etikett"><b>I dag</b> · nära</p><canvas id="s2foreN"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Förslaget</b> · nära</p><canvas id="s2efterN"></canvas></div>
+</div>
+
+<h2>3. Rörelser för dragen</h2>
+<p class="om">I dag rör sig hela figuren: ett utfall, ett ryck bakåt, ner på knä, huvudet bakåt. Garden och att sitta fast har ingen rörelse. Förslaget behåller kroppens rörelse och låter armarna och benen följa med: ett hugg med vapnet, vapnet framför kroppen, handen mot golvet, flaskan till munnen, ett rött sken vid träffen och benen som sliter. Förslaget har också steg 1 och 2.</p>
+<div class="ruta drag">
+  <span></span><span class="namn">Anfall</span><span class="namn">Garden</span><span class="namn">Sök</span><span class="namn">Dryck</span><span class="namn">Träffad</span><span class="namn">Fast</span>
+  <span class="etikett"><b>I dag</b></span>
+  <canvas id="s3fore-anfall"></canvas><canvas id="s3fore-garden"></canvas><canvas id="s3fore-sok"></canvas><canvas id="s3fore-drick"></canvas><canvas id="s3fore-traffad"></canvas><canvas id="s3fore-fast"></canvas>
+  <span class="etikett"><b>Förslaget</b></span>
+  <canvas id="s3efter-anfall"></canvas><canvas id="s3efter-garden"></canvas><canvas id="s3efter-sok"></canvas><canvas id="s3efter-drick"></canvas><canvas id="s3efter-traffad"></canvas><canvas id="s3efter-fast"></canvas>
+</div>
+
+<h2>4. Tillstånden på figuren</h2>
+<p class="om">I dag står tillstånden bara på tillståndskorten. Förslaget visar dem på figuren, för en själv och för den man möter i rummet. Med steg 1 och 2.</p>
+<div class="rad">
+  <div class="ruta"><p class="etikett"><b>Gift</b></p><canvas id="s4-gift"></canvas><p class="not">Grön hud och bubblor som stiger.</p></div>
+  <div class="ruta"><p class="etikett"><b>Mörker</b></p><canvas id="s4-morker"></canvas><p class="not">Ingen ljuspöl, och figuren mörkare.</p></div>
+  <div class="ruta"><p class="etikett"><b>Ormens blick</b></p><canvas id="s4-blick"></canvas><p class="not">Ett gult öga ovanför huvudet, som pulserar.</p></div>
+  <div class="ruta"><p class="etikett"><b>Klingande guld</b></p><canvas id="s4-guld"></canvas><p class="not">Gnistor kring bältet.</p></div>
+  <div class="ruta"><p class="etikett"><b>Lågt liv</b></p><canvas id="s4-lagt"></canvas><p class="not">Figuren lutar och andas långsamt.</p></div>
+</div>
+
+<h2>5. Säcken och guldet</h2>
+<p class="om">En regelfråga: säcken på ryggen växer i tre steg med guldet man bär. Tornet skickar bara steget, aldrig guldet. Sedd bakifrån.</p>
+<div class="rad">
+  <div class="ruta"><p class="etikett"><b>Inget</b> · under 30 guld</p><canvas id="s5-0"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Liten</b> · 30–79 guld</p><canvas id="s5-1"></canvas></div>
+  <div class="ruta"><p class="etikett"><b>Stor</b> · 80 guld eller mer</p><canvas id="s5-2"></canvas></div>
+</div>
+
+<h2>6. Städningen</h2>
+<p class="om">Inget som syns. Det här tas bort ur figurernas kod:</p>
+<table>
+  <tr><th>Var</th><th>Vad</th><th>Borta ur spelet</th></tr>
+  <tr><td><code>FORM</code> och <code>switch</code> i <code>vandrare</code> (<code>modeller.ts</code>)</td><td>sparfinnare, lyktbarare, gravplundrare, lyssnare, prast</td><td>2026-12-13</td></tr>
+  <tr><td><code>rorelse</code> och <code>RORELSE_MS</code> (<code>karta.ts</code>)</td><td>parera, undan</td><td>2026-11-24</td></tr>
+</table>
+
+<script src="vandrarnas-grafik/skiss.js"></script>
+</body>
+</html>

@@ -9,6 +9,28 @@ det går för henom. Det kommer från provspelen 2026-12-14
 (docs/provspel/provspel-2026-12-14-2.md) och en närbild av en vandrare från
 webbläsarprovet.
 
+Skisserna står i
+[skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html): spelets
+egna figurer i kartans vinkel och fackelljus, i dag och med förslaget
+sida vid sida, för alla sex stegen. Förslaget är ändrat ovanpå figurerna
+i skissens skript (`klient/skiss/vandrarnas-grafik.ts`, byggt med
+`npx vite build -c vite.skiss.config.ts` i `klient/`), så att spelet
+inte ändras. Öppna sidan med en enkel webbserver från repots rot, som
+de andra skisserna.
+
+Det skisserna visade:
+
+- **Steg 1:** kantljuset och den tjockare konturen skiljer figurerna från
+  golvet, också på nivå 4. Ljuspölen måste vara stark (nästan full
+  opacitet) för att synas mot det varma golvet.
+- **Steg 2:** kännetecknen kan inte alla bli 1,4 gånger större. Huvan,
+  turbanen, hjälmen och Pilgrimens brätte sitter på det större huvudet
+  och blir för stora; de växer 1,1–1,2 gånger. Konturen växer med
+  delarna och blir en mörk kant kring hattarna.
+- **Steg 5:** säcken syns bara bakifrån och på dem som inte har en kappa
+  eller något annat på ryggen. Med kappan (Legoknekten, Tjuven,
+  Örtkvinnan, Ormtjusaren) måste den sitta på sidan eller vid bältet.
+
 ## Så ser vandrarna ut i dag
 
 Allt ritas i kod i `klient/src/` och byggs till `web/iso/iso.js`.

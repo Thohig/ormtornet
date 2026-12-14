@@ -18,7 +18,9 @@ senare ändringar står i [andringar.md](andringar.md).
 - [vandrarnas-grafik.md](vandrarnas-grafik.md): förslaget att göra
   vandrarna på kartan lättare att se och läsa: ljuset och färgen, klassen
   i siluetten, rörelserna, tillstånden och säcken, med en bedömning av
-  Blender och GIMP. Inget är byggt.
+  Blender och GIMP, och skisser i
+  [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html). Inget
+  är byggt.
 - [introt-i-blender.md](introt-i-blender.md): introts torn renderat i
   Blender, som lager under molnen och regnet, och samma torn bakom salen.
   Byggt 2026-12-14.
