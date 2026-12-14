@@ -354,6 +354,7 @@ type Player struct {
 	Treasure     int
 	Status       string
 	Seen         map[string]bool // fällor och varelser spelaren har mött
+	seenOrder    []string        // samma sak i den ordning hen mötte dem (see)
 	told         told            // vad vandraren senast fick veta om sitt rum (here.go)
 	roundRoom    *roomMsg        // rumsblocket den här rundan, för Din vandring
 	heard        []string        // det vandraren har hört under rundan (sounds.go)
@@ -1254,7 +1255,7 @@ func (g *Game) placeAtCorner(p *Player) {
 	p.Action = ""
 	p.Ready = p.bot != nil // datorspelare är alltid redo
 	p.HP = g.maxHP(p)
-	p.Seen = map[string]bool{}
+	p.Seen, p.seenOrder = map[string]bool{}, nil
 	p.Potions, p.Stuck, p.Cellar, p.Poison, p.Dark = 0, 0, 0, 0, 0
 	p.known = newGrid[bool](g.size)
 	p.items = nil

@@ -27,7 +27,7 @@ senare ändringar står i [andringar.md](andringar.md).
   Blender och GIMP kan göra för att de ska passa. Inget är nedladdat.
 - [du-forstar-och-sanningen.md](du-forstar-och-sanningen.md): förslaget
   att lägga kortet Du förstår i kortet Sanningen i slutet, för alla, i
-  stället för på nivå 4. Inget är byggt.
+  stället för på nivå 4. Byggt 2026-12-15.
 - [introt-i-blender.md](introt-i-blender.md): introts torn renderat i
   Blender, som lager under molnen och regnet, och samma torn bakom salen.
   Byggt 2026-12-14.

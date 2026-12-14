@@ -395,8 +395,11 @@ Förut gick det att välja att alla syns hela tiden, eller att kartan är
 gemensam. De valen är borttagna; se [docs/synlighet.md](docs/synlighet.md).
 
 När vandringen är slut vänds epilogen upp som ett stort kort, med ormens
-ögon och rubriken Sanningen; ett klick låter det glida undan
-(`showEpilogCard` i `web/app.js`). Sedan står krönikan på en egen skärm.
+ögon och rubriken Sanningen: vad tornet var, upp till fyra förklaringar av
+det man själv har mött och ens egen mening. Ett klick låter det glida
+undan (`showEpilogCard` i `web/app.js`), och alla förklaringarna står i
+krönikan och på kortet Sanningen sist i Din vandring
+(docs/du-forstar-och-sanningen.md). Sedan står krönikan på en egen skärm.
 Överst står **placeringen**, vandrarna som sina klasskort i placeringens
 ordning, vända upp ett i taget från sista plats: platsen i hörnet (★ för
 vinnaren, vars kort är guldigt och har en större bild), klassens bild med
@@ -862,10 +865,12 @@ gradvis, i fyra nivåer som följer solen:
   (`kort_eko` och `kort_forandras`).
 - Solmätaren har en skåra vid var och en av gränserna (`granser`), och
   skåran tänds när solen har passerat den och tornet har förändrats.
-- På nivå 4 får varje spelare nya förklaringar till de fällor och varelser
-  hen har mött (gallret som rasade ner var tänderna, de roterande rummen tarmarna ...).
 - När spelet är slut säger epilogen rakt ut vad tornet var, och porten
-  stängs.
+  stängs. Epilogen förklarar också för var och en de fällor och varelser
+  hen har mött (gallret som rasade ner var tänderna, de roterande rummen
+  tarmarna ...), ormen först och resten i den ordning hen mötte dem
+  (`explanations` i `reveal.go`). Det gäller alla, också den som gick ut
+  tidigt.
 
 Tornet hade förut en hemlighet att tävla om: ormens namn i tre delar, som
 man hittade i tornet och viskade med V för att bli invigd. Den togs bort

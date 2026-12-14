@@ -200,9 +200,8 @@ func (g *Game) take(p *Player) {
 		g.chronicle("kronika_vaknade", "namn", p.Name)
 		// Näven står först på uppvaknandet (docs/utan-loggen.md).
 		g.prefaceCard(p, pick(c.Texter))
-		p.Seen["ormen"] = true
+		p.see("ormen")
 		g.wakeSerpent()
-		g.explainNow(p, "ormen")
 		return
 	}
 	g.deck = append(g.deck[:i], g.deck[i+1:]...)

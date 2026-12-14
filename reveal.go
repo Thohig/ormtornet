@@ -72,13 +72,6 @@ func (g *Game) onLevelUp() {
 			g.lineCard(p, "dryck", "dryck", g.data.Text("kort_dryck_hittad"), g.data.Text("klass_pilgrim_dryck"), "syn", false)
 		}
 	}
-	if g.level == 4 {
-		for _, p := range g.players {
-			if p != nil && p.Status != statusOut {
-				g.explainAll(p)
-			}
-		}
-	}
 }
 
 // dealClues ger varje spelare i tornet en text för nivån. Alla drar ur
@@ -166,37 +159,32 @@ func (g *Game) dealEchoes(changed map[*Player]string) {
 	}
 }
 
-// explainNow ger den nya förklaringen direkt när något händer på nivå 4.
-func (g *Game) explainNow(p *Player, id string) {
-	if g.level < 4 {
+// see minns att p har mött id (en fälla, en varelse eller ormen), i den
+// ordning hen mötte dem, för förklaringarna i slutet.
+func (p *Player) see(id string) {
+	if p.Seen[id] {
 		return
 	}
-	if text := g.data.Avslojande.Forklaringar[id]; text != "" {
-		g.lineCard(p, "nivabyte", "andas", g.data.Text("kort_forklaring"), text, "syn", false)
-	}
+	p.Seen[id] = true
+	p.seenOrder = append(p.seenOrder, id)
 }
 
-// explainAll förklarar allt spelaren har varit med om, när nivå 4 nås.
-func (g *Game) explainAll(p *Player) {
+// explanations är förklaringarna av det p har mött: ormen först, sedan
+// varelserna och fällorna i den ordning hen mötte dem. De står i
+// epilogen, på kortet Sanningen (docs/du-forstar-och-sanningen.md).
+func (g *Game) explanations(p *Player) []string {
 	var lines []string
-	for id, seen := range p.Seen {
-		if text := g.data.Avslojande.Forklaringar[id]; seen && text != "" {
+	if p.Seen["ormen"] {
+		if text := g.data.Avslojande.Forklaringar["ormen"]; text != "" {
 			lines = append(lines, text)
 		}
 	}
-	if len(lines) == 0 {
-		return
+	for _, id := range p.seenOrder {
+		if text := g.data.Avslojande.Forklaringar[id]; id != "ormen" && text != "" {
+			lines = append(lines, text)
+		}
 	}
-	g.rng.Shuffle(len(lines), func(i, j int) { lines[i], lines[j] = lines[j], lines[i] })
-	text := g.data.Avslojande.ForklaringRubrik + " " + strings.Join(lines, " ")
-	if p.Status == statusDead {
-		// Den som har dött får också kortet Du förstår, genast och i Din
-		// vandring, och inte bara ett besked: den är inte med i rundans
-		// kort (snapshot i summary.go).
-		g.nowCard(p, gameCard{Slag: "nivabyte", Bild: "andas", Rubrik: g.data.Text("kort_forklaring"), Text: text})
-		return
-	}
-	g.lineCard(p, "nivabyte", "andas", g.data.Text("kort_forklaring"), text, "syn", false)
+	return lines
 }
 
 // epilogue säger hemligheten rakt ut när spelet är slut.
@@ -211,18 +199,39 @@ func (g *Game) epilogue() {
 	to := func(p *Player, text, class string) {
 		p.epilog = append(p.epilog, chronLine{Text: text, Class: class})
 	}
-	all(pick(a.Epilog), "syn")
+	truth := pick(a.Epilog)
+	all(truth, "syn")
 	for _, p := range g.players {
 		if p == nil {
 			continue
 		}
+		// Det vandraren har mött, förklarat: raderna med klassen forstar,
+		// som sidan lägger på kortet Sanningen (högst fyra) och i krönikan.
+		text := truth
+		if lines := g.explanations(p); len(lines) > 0 {
+			to(p, a.ForklaringRubrik, "forstar")
+			for _, l := range lines {
+				to(p, l, "forstar")
+			}
+			text += "\n\n" + a.ForklaringRubrik + " " + strings.Join(lines, " ")
+		}
+		own := ""
 		switch p.Status {
 		case statusOut:
-			to(p, pick(a.EpilogUte), "info")
+			own = pick(a.EpilogUte)
+			to(p, own, "info")
 		case statusLost:
-			to(p, pick(a.EpilogForlorad), "varn")
+			own = pick(a.EpilogForlorad)
+			to(p, own, "varn")
 		case statusDead:
-			to(p, pick(a.EpilogDod), "varn")
+			own = pick(a.EpilogDod)
+			to(p, own, "varn")
 		}
+		if own != "" {
+			text += "\n\n" + own
+		}
+		// Kortet Sanningen står också sist i Din vandring, med alla
+		// förklaringarna.
+		g.journeyCard(p, gameCard{Slag: "epilog", Bild: "vaknar", Rubrik: g.data.Text("kort_sanningen"), Text: text})
 	}
 }

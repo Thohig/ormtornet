@@ -63,7 +63,7 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 		g.trapCard(p, t, saved, true)
 		return
 	}
-	p.Seen[t.ID] = true
+	p.see(t.ID)
 	p.trapNow = t.ID
 	p.stats.traps++
 	p.hurt("falla", t.Kort)
@@ -140,7 +140,6 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 			}
 		}
 	}
-	g.explainNow(p, t.ID)
 }
 
 // trapCard lägger fällans spelkort, med den korta beskrivningen som

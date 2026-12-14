@@ -4,6 +4,22 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som
 spelar.
 
+## 2026-12-15
+
+### Du förstår i kortet Sanningen
+
+- Kortet Du förstår på nivå 4 är borta. Förklaringarna av det man har
+  mött står i stället på kortet Sanningen i slutet, mellan "Tornet var
+  ormen …" och ens egen mening: ormen först och sedan fällorna och
+  varelserna i den ordning man mötte dem, högst fyra på kortet.
+- Alla får sina förklaringar, också den som gick ut före nivå 4, som
+  förut aldrig fick dem.
+- Alla förklaringarna står i krönikan under epilogen, och kortet
+  Sanningen står sist i Din vandring.
+- Guldets rader (vem som tog ens guld) står bara i krönikan, inte på
+  kortet.
+- Förslaget: docs/du-forstar-och-sanningen.md.
+
 ## 2026-12-14
 
 ### Provspel: knapparna på engelska och beskedet på krönikan

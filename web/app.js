@@ -619,19 +619,36 @@ function showPhase() {
 
 // showEpilogCard vänder upp epilogen som det sista stora kortet när
 // vandringen är slut, innan krönikan (docs/nya-kortsorter.md): ormens ögon,
-// det tornet var och ens egen mening. Ett klick låter det glida undan, och
-// epilogen står kvar i krönikan. Kortet kommer en gång för varje vandring,
-// också efter en omladdning.
+// det tornet var, det man har mött förklarat och ens egen mening
+// (docs/du-forstar-och-sanningen.md). Ett klick låter det glida undan, och
+// epilogen står kvar i krönikan med alla förklaringarna. Kortet kommer en
+// gång för varje vandring, också efter en omladdning.
+const EPILOG_FORKLARINGAR = 4; // högst så många förklaringar på kortet
+function epilogText(epilog) {
+  const parts = [];
+  let forstar = null;
+  for (const l of epilog || []) {
+    if (!l.text || l.c === "dim") continue; // guldets rader står bara i krönikan
+    if (l.c === "forstar") {
+      // Den första raden är rubriken, "Du minns …", och resten förklaringar.
+      if (!forstar) parts.push((forstar = []));
+      if (forstar.length <= EPILOG_FORKLARINGAR) forstar.push(l.text);
+      continue;
+    }
+    parts.push([l.text]);
+  }
+  return parts.map((p) => p.join(" ")).join("\n\n");
+}
 function showEpilogCard() {
-  const lines = (state.epilog || []).map((l) => l.text).filter(Boolean);
-  if (!lines.length) return;
-  const key = "ormtornet-epilog:" + (state.repris_id || "") + ":" + state.round + ":" + lines.join(" ");
+  const text = epilogText(state.epilog);
+  if (!text) return;
+  const key = "ormtornet-epilog:" + (state.repris_id || "") + ":" + state.round + ":" + text;
   try {
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, "1");
   } catch {}
   hideTip();
-  showCardPopup({ bild: "vaknar", rubrik: t("epilog_rubrik"), text: lines.join(" ") }, "epilog");
+  showCardPopup({ bild: "vaknar", rubrik: t("epilog_rubrik"), text }, "epilog");
 }
 
 // Krönikan på egen skärm, när vandringen är slut: alla får den, med
@@ -2360,8 +2377,7 @@ function lobbyScene(folk) {
 // tills nästa, och ett tomt tar bort det (noticeMsg i game.go).
 const Besked = (() => {
   // Ett besked står minst fem sekunder, och ett långt längre, så att det
-  // hinner läsas: förklaringen på nivå 4 till den som har dött är flera
-  // meningar (explainAll i reveal.go).
+  // hinner läsas.
   const BESKED_MS = 5000;
   const BESKED_MAX_MS = 20000;
   const tid = (text) => Math.min(BESKED_MAX_MS, Math.max(BESKED_MS, 2000 + String(text).length * 55));

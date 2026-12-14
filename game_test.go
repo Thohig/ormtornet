@@ -664,9 +664,8 @@ func TestStateHasLevelLimits(t *testing.T) {
 	}
 }
 
-func TestRevealCluesAndExplanations(t *testing.T) {
+func TestRevealClues(t *testing.T) {
 	g, a, b := startTwo(t)
-	a.player.Seen["fallgaller"] = true
 	logs(a)
 	logs(b)
 	// Solen sjunker under alla gränser: nivå 4 på en gång.
@@ -688,11 +687,6 @@ func TestRevealCluesAndExplanations(t *testing.T) {
 	}
 	if ca == "" || cb == "" {
 		t.Fatalf("båda ska få en ledtråd: %q och %q", ca, cb)
-	}
-	expl := g.data.Avslojande.Forklaringar["fallgaller"]
-	// Förklaringarna står på ett kort, med rubriken först.
-	if !containsPart(la, expl) || containsPart(lb, expl) {
-		t.Fatal("bara den som mött fallgallret ska få dess förklaring")
 	}
 	// Beskrivningarna följer nivån.
 	room := g.reveal(g.center(), g.center())

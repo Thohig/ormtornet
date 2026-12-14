@@ -279,7 +279,7 @@ func (g *Game) announceMonster(p *Player) {
 	if m == nil || p.Status != statusIn {
 		return
 	}
-	p.Seen[m.Type] = true
+	p.see(m.Type)
 	g.soundTo(p, "monster")
 	// Spelkortet: det man ser när varelsen dyker upp, samma text som i
 	// rumsblocket. I mörkret ser man den inte.
@@ -292,7 +292,6 @@ func (g *Game) announceMonster(p *Player) {
 	}
 	// Varelsen beskrivs i rumsblocket i slutet av rundan (here.go), med sin
 	// egen text och utan utrop.
-	g.explainNow(p, m.Type)
 	g.knife(p, m)
 }
 

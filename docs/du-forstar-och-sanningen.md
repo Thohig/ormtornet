@@ -1,6 +1,8 @@
 # Du förstår och Sanningen som ett kort
 
-Förslag 2026-12-15. Inget är byggt.
+Förslag 2026-12-15. Byggt samma dag som det står, med svaren: nivå 4
+förklarar inget längre, kortet visar högst fyra förklaringar, och
+guldets rader står bara i krönikan.
 
 ## Så är det nu
 
