@@ -813,6 +813,43 @@ body.minikarta #mapbox > #side { top: 132px; }
 }
 .hudicon:hover, .hudicon:focus-visible { border-color: var(--chalkline); outline: none; }
 .hudicon .glyph { font-size: 15px; }
+/* Ikonerna ur spelkortens motiv (Kort.ikon i kort.js), med en mörk kant
+   som håller dem mot kartan. */
+.hudicon .ikon { display: inline-block; width: 18px; height: 18px; flex: none; filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.9)); }
+.hudicon .ikon svg { display: block; width: 100%; height: 100%; }
+.hudicon.strid.plus .ikon { filter: drop-shadow(0 0 3px rgba(159, 224, 160, 0.8)); }
+.hudicon.warn .ikon { animation: ikonVarnar 1.4s ease-in-out infinite; }
+/* Märket när ett värde ändras (hudMarke i app.js): under tecknet, och det
+   glider nedåt och tonas bort. */
+.hudicon { position: relative; }
+.hudicon .andring {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(16, 17, 20, 0.85);
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: andring 1.8s ease-out both;
+}
+.hudicon .andring.upp { color: #9fe0a0; }
+.hudicon .andring.ned { color: #ff8a70; }
+.hudicon.gold .andring.upp { color: #ffd36b; }
+@keyframes andring {
+  0% { opacity: 0; transform: translate(-50%, -4px); }
+  12% { opacity: 1; transform: translate(-50%, 2px); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hudicon .andring { animation-name: andringTyst; }
+  @keyframes andringTyst { 0%, 100% { opacity: 0; transform: translate(-50%, 2px); } 12%, 70% { opacity: 1; transform: translate(-50%, 2px); } }
+}
+@keyframes ikonVarnar { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .hudicon.warn .ikon { animation: none; } }
 /* Klassen som ett litet klasskort (showClassCard i app.js). */
 button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 .hudicon.klass .minikort { width: 14px; height: 19px; margin: 0; vertical-align: middle; }

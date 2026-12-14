@@ -26,7 +26,7 @@ senare ändringar står i [andringar.md](andringar.md).
   tornet till höger. Byggt 2026-12-14.
 - [tecknen-som-ikoner.md](tecknen-som-ikoner.md): förslaget att ge
   tecknen ikoner från spelkortens motiv och ett märke när ett värde
-  ändras. Inget är byggt.
+  ändras. Byggt 2026-12-14.
 - [panelen-som-kort.md](panelen-som-kort.md): förslaget att ersätta
   vandringspanelen med kort på ett bord, och att kombinera spelkort, med
   skisser i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html)

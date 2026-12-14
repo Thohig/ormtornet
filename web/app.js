@@ -1084,6 +1084,46 @@ function renderSide() {
   renderNow(me);
 }
 
+// Märket när ett värde bland tecknen ändras (docs/tecknen-som-ikoner.md):
+// "+12" vid guldet eller "−2" vid livet en stund under tecknet. Värdena
+// från förra gången tecknen ritades står i hudForra, och märkena i
+// hudMarken med när de kom, så att ett märke står kvar när tecknen ritas
+// om. Efter en omladdning, eller utanför vandringen, finns inget att
+// jämföra med.
+const HUD_MARKE_MS = 1800;
+let hudForra = null;
+const hudMarken = {};
+function hudAndringar(me) {
+  const nu = state.phase === "spel" && me.status === "inne"
+    ? { liv: state.hp, guld: me.treasure, svard: state.kraft, skold: state.forsvar, dryck: state.potions || 0 }
+    : null;
+  const forra = hudForra;
+  hudForra = nu;
+  if (!nu || !forra) return;
+  const at = performance.now();
+  for (const k of Object.keys(nu)) {
+    if (nu[k] === undefined || forra[k] === undefined || nu[k] === forra[k]) continue;
+    const d = nu[k] - forra[k];
+    hudMarken[k] = { text: (d > 0 ? "+" : "−") + Math.abs(d), cls: d > 0 ? "upp" : "ned", at };
+  }
+}
+// hudMarke sätter märket på tecknet för motivet, om det kom nyss.
+function hudMarke(d, motiv) {
+  const m = hudMarken[motiv];
+  if (!m) return;
+  const gatt = performance.now() - m.at;
+  if (gatt >= HUD_MARKE_MS) {
+    delete hudMarken[motiv];
+    return;
+  }
+  const s = document.createElement("span");
+  s.className = "andring " + m.cls;
+  s.setAttribute("aria-hidden", "true");
+  s.textContent = m.text;
+  s.style.animationDelay = -Math.round(gatt) + "ms";
+  d.appendChild(s);
+}
+
 // Statusen står som tecken uppe till höger på kartan: klassen, liv, skatt,
 // drycker, tillstånd och föremålen. Varje tecken har en förklaring som syns
 // när musen är över det, eller efter ett tryck på en pekskärm.
@@ -1092,16 +1132,25 @@ function renderHud(me) {
   const bag = $("bag");
   box.innerHTML = "";
   bag.innerHTML = "";
-  if (!me) return;
-  const icon = (glyph, value, tip, cls) => {
+  if (!me) {
+    hudForra = null;
+    return;
+  }
+  hudAndringar(me);
+  // Ett tecken är en ikon ur spelkortens motiv (Kort.ikon i web/kort.js,
+  // docs/tecknen-som-ikoner.md) och ett värde.
+  const icon = (motiv, value, tip, cls) => {
     const d = document.createElement("span");
     d.className = "hudicon" + (cls ? " " + cls : "");
     d.dataset.tip = tip;
     d.tabIndex = 0;
-    const g = document.createElement("span");
-    g.className = "glyph";
-    g.textContent = glyph;
-    d.appendChild(g);
+    if (motiv) {
+      d.dataset.slot = "i" + motiv; // så att förklaringen står kvar när tecknen ritas om
+      const g = document.createElement("span");
+      g.className = "ikon";
+      g.innerHTML = Kort.ikon(motiv);
+      d.appendChild(g);
+    }
     if (value !== "") {
       const v = document.createElement("span");
       v.className = "val";
@@ -1109,6 +1158,7 @@ function renderHud(me) {
       d.appendChild(v);
     }
     d.setAttribute("aria-label", tip);
+    if (motiv) hudMarke(d, motiv);
     box.appendChild(d);
     return d;
   };
@@ -1127,25 +1177,25 @@ function renderHud(me) {
     old.replaceWith(b);
   }
   if (me.status === "dod") {
-    icon("✕", "", t("tecken_dod"), "warn");
+    icon("dod", "", t("tecken_dod"), "warn");
   } else {
     const low = state.hp <= Math.max(1, Math.floor(state.maxHp / 3));
-    icon("♥", state.hp + "/" + state.maxHp, t("tecken_liv", { liv: state.hp, max: state.maxHp }), low ? "warn" : "hp");
+    icon("liv", state.hp + "/" + state.maxHp, t("tecken_liv", { liv: state.hp, max: state.maxHp }), low ? "warn" : "hp");
   }
-  icon("¤", String(me.treasure), t("tecken_skatt", { guld: me.treasure }), "gold");
+  icon("guld", String(me.treasure), t("tecken_skatt", { guld: me.treasure }), "gold");
   // Kraft och Försvar. Ett föremål som höjer värdet får det att lysa.
-  const strid = (glyph, n, plus, key) => {
+  const strid = (motiv, n, plus, key) => {
     let tip = t(key, { n });
     if (plus) tip = t("tecken_plus", { text: tip, plus: (plus > 0 ? "+" : "−") + Math.abs(plus) });
-    icon(glyph, String(n), tip, plus > 0 ? "strid plus" : "strid");
+    icon(motiv, String(n), tip, plus > 0 ? "strid plus" : "strid");
   };
   if (state.kraft !== undefined) {
-    strid("⚔", state.kraft, state.kraftPlus || 0, "tecken_kraft");
-    strid("◆", state.forsvar, state.forsvarPlus || 0, "tecken_forsvar");
+    strid("svard", state.kraft, state.kraftPlus || 0, "tecken_kraft");
+    strid("skold", state.forsvar, state.forsvarPlus || 0, "tecken_forsvar");
   }
   if (state.potions > 0) {
     const tryck = pressWord("D");
-    icon("⚱", String(state.potions), state.potions === 1 ? t("tecken_dryck_en", { tryck }) : t("tecken_dryck_flera", { n: state.potions, tryck }), "");
+    icon("dryck", String(state.potions), state.potions === 1 ? t("tecken_dryck_en", { tryck }) : t("tecken_dryck_flera", { n: state.potions, tryck }), "");
   }
   // Tillstånden är små mörka kort först i väskans rad, så länge de varar,
   // med rundorna kvar i hörnet (docs/nya-kortsorter.md). Ett klick visar
@@ -1159,9 +1209,9 @@ function renderHud(me) {
     if (state.blick > 0) conds.push({ id: "blick", bild: "blick", n: state.blick, text: t("tecken_blick", { n: state.blick }) });
     if (state.skottpeng > 0) conds.push({ id: "skottpeng", bild: "skottpeng", n: state.skottpeng, text: t("tecken_skottpeng", { n: state.skottpeng }) });
   }
-  if (state.kompass) icon("✧", "", state.kompass, "");
-  if (state.pendel) icon("♁", "", state.pendel, "");
-  if (state.oga) icon("◉", "", state.oga, "");
+  if (state.kompass) icon("kompass", "", state.kompass, "");
+  if (state.pendel) icon("pendel", "", state.pendel, "");
+  if (state.oga) icon("ormens_oga", "", state.oga, "");
   renderPad(me);
 
   // Väskan: en plats för varje föremål man kan bära, med föremålets tecken
@@ -1256,7 +1306,8 @@ const BAG_NEW_MS = 2600;
 const bagIds = [];
 const bagNewAt = [];
 
-// Ett tecken känns igen på sitt glyftecken, eller på platsen i väskan.
+// Ett tecken känns igen på sitt motiv, sitt glyftecken eller sin plats i
+// väskan.
 let tipKey = "";
 function keyOf(el) {
   return el.dataset.slot || (el.querySelector(".glyph") || el).textContent;

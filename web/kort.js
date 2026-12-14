@@ -6,6 +6,7 @@
 //
 //   Kort.bild(motiv, { svag, fallen, forbannad })  SVG-text för kortets bild
 //   Kort.mini(motiv, { svag, fallen, forbannad })  ett litet kort framför en rad
+//   Kort.ikon(motiv)                               bara motivet, som ikon bland tecknen
 
 const Kort = (() => {
   const f = (n) => n.toFixed(1);
@@ -848,7 +849,47 @@ ${[[34, 54, -30], [42, 50, -10], [48, 52, 20], [38, 46, -40]].map(([x, y, a]) =>
 
   const ORM = ["sover", "ror_sig", "vaknar"];
 
+  // ---- Ikonerna bland tecknen (docs/tecknen-som-ikoner.md) ----
+
+  // En ikon är bara motivet, utan pergament och ljus, med grova linjer som
+  // går att läsa i 18 punkter. Motiv utan egen ikon ritas som på kortet,
+  // utan ljuset bakom.
+  const IKONER = {};
+  const KANT = `stroke="${BLAECK}" stroke-width="5" stroke-linejoin="round"`;
+  // Livet: ett hjärta.
+  IKONER.liv = () => `<path d="M50 86C22 66 10 50 12 34C14 18 32 12 42 20C46 23 49 27 50 31C51 27 54 23 58 20C68 12 86 18 88 34C90 50 78 66 50 86Z" fill="#b8282a" ${KANT}/>
+<path d="M26 32q3 -9 12 -8" fill="none" stroke="#f0a8a0" stroke-width="5" stroke-linecap="round"/>`;
+  // Guldet: tre mynt i en stapel.
+  IKONER.guld = () => [74, 58, 42].map((y) => `<path d="M20 ${y - 8}v8a30 11 0 0 0 60 0v-8" fill="#a87a22" ${KANT}/>
+<ellipse cx="50" cy="${y - 8}" rx="30" ry="11" fill="${GULD}" ${KANT}/>`).join("") +
+    `<path d="M72 18l3 -7 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3z" fill="#fff0b0"/>`;
+  // Kraften: ett svärd.
+  IKONER.svard = () => `<path d="M32 68L84 16" stroke="${BLAECK}" stroke-width="16" stroke-linecap="round"/>
+<path d="M32 68L84 16" stroke="#c8c0b4" stroke-width="8" stroke-linecap="round"/>
+<path d="M20 56L44 80" stroke="${BLAECK}" stroke-width="13" stroke-linecap="round"/>
+<path d="M20 56L44 80" stroke="#7a7670" stroke-width="6" stroke-linecap="round"/>
+<path d="M30 70L16 84" stroke="${BLAECK}" stroke-width="13" stroke-linecap="round"/>
+<path d="M30 70L16 84" stroke="#8a5a2a" stroke-width="6" stroke-linecap="round"/>`;
+  // Försvaret: en sköld.
+  IKONER.skold = () => `<path d="M50 10l36 12q0 46 -36 70q-36 -24 -36 -70z" fill="#a8946a" ${KANT}/>
+<path d="M50 18v66M22 40h56" stroke="${BRUN}" stroke-width="6"/>`;
+  // Drycken: en flaska med röd dryck.
+  IKONER.dryck = () => `<path d="M41 8h18v12h-18z" fill="#8a6a40" ${KANT}/>
+<path d="M44 20h12v14q22 8 22 30a28 28 0 0 1 -56 0q0 -22 22 -30z" fill="#e6eef0" ${KANT}/>
+<path d="M27 64a23 23 0 0 0 46 0q-23 -8 -46 0z" fill="#b8282a"/>`;
+  // Döden: en dödskalle.
+  IKONER.dod = () => `<path d="M50 12c-22 0-36 15-36 34 0 13 6 21 14 26v14h44v-14c8-5 14-13 14-26 0-19-14-34-36-34z" fill="#e6dcc4" ${KANT}/>
+<circle cx="37" cy="48" r="9" fill="${BLAECK}"/><circle cx="63" cy="48" r="9" fill="${BLAECK}"/>
+<path d="M50 60l-5 8h10z" fill="${BLAECK}"/>
+<path d="M42 86v-10M50 86v-10M58 86v-10" stroke="${BLAECK}" stroke-width="4"/>`;
+
   return {
+    // ikon ger SVG-texten för ett motiv som ikon bland tecknen.
+    ikon(motiv) {
+      const egen = IKONER[motiv];
+      const inner = egen ? egen() : (BILDER[motiv] || BILDER.fackla)().replace(ljus, "");
+      return `<svg viewBox="4 4 92 92" aria-hidden="true">${inner}</svg>`;
+    },
     bild(motiv, opt = {}) {
       const rita = BILDER[motiv] || BILDER.fackla;
       let inner = rita();

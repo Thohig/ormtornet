@@ -1,6 +1,6 @@
 # Tecknen som ikoner
 
-Förslag 2026-12-14. Inget är byggt eller bestämt.
+Förslag 2026-12-14, byggt samma dag (Så blev det, sist).
 
 ## Varför
 
@@ -85,3 +85,20 @@ lär sig vad siffrorna betyder utan att läsa förklaringen.
 - Om märket ska finnas. Förslaget: ja.
 - Om siffran ska stå kvar i samma färg som i dag eller i ikonens färg.
   Förslaget: som i dag.
+
+## Så blev det
+
+Byggt 2026-12-14 i två steg, som förslaget.
+
+- Livet är ett hjärta, och döden en dödskalle i stället för kortets
+  släckta fackla, som inte gick att läsa i 18 punkter. Hjärtat blinkar
+  när livet är lågt, utom för den som har valt mindre rörelse.
+- Guldet, svärdet, skölden och drycken har egna ikoner i `IKONER` i
+  `web/kort.js` med grova linjer; kortens bilder hade för tunna linjer.
+  Kompassen, pendeln och ögat ritas som på korten, utan ljuset bakom.
+  Pendeln är svag i liten storlek.
+- Märket står under tecknet och glider nedåt, eftersom tecknen sitter
+  överst på kartan och ett märke som steg uppåt skulle gå ut ur kartan.
+  Det kommer bara när ett värde ändras medan man vandrar, och står kvar
+  när tecknen ritas om (`hudMarken` i `web/app.js`).
+- Webbläsarprovet ser efter att tecknen har ikoner.

@@ -221,7 +221,10 @@ alla i slutet (se slutet nedan och Strider):
      bred skärm (minst 760 punkter) håller den också spelkortets plats
      till höger fri, så att kortet inte ligger över ens egen figur.
      Tecknen uppe till höger har en mörk botten, så att facklorna inte
-     syns igenom. Knappen Tidigare rundor sist i panelen, eller L, fäller
+     syns igenom. De är små bilder ur spelkorten: hjärtat för livet,
+     myntstapeln för guldet, svärdet för Kraft, skölden för Försvar och
+     flaskan för dryckerna. När ett värde ändras står ändringen, som +12
+     eller −2, en stund under tecknet. Knappen Tidigare rundor sist i panelen, eller L, fäller
      ut Din vandring under nuet: rundans kort runda för runda, med den
      senaste överst och inträdeskortet under Vandringen börjar. Panelen
      växer uppåt och rundorna rullar i den. De fälls ihop med L, Esc eller ett klick utanför. Efter varje
@@ -681,7 +684,8 @@ Chansen kommer av två värden. **Kraft** är hur lätt man träffar och
 motståndarens Försvar)` inom `min` och `max` (`traff` i
 `data/monster.json`). Föremål som svärdet, skölden och brynjan lägger
 till sitt (`kraft` och `forsvar` i `data/foremal.json`). Dina egna värden
-står bland tecknen (⚔ Kraft, ◆ Försvar, grönt när ett föremål höjer dem)
+står bland tecknen (svärdet för Kraft och skölden för Försvar, gröna när
+ett föremål höjer dem)
 och på klasskorten; varelsernas ser du aldrig. Panelen Nu säger i ord hur
 striden ser ut: "Du träffar lätt · den träffar ibland".
 

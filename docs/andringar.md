@@ -17,6 +17,18 @@ spelar.
   fler än hälften vill står nästa torns lobby på samma plats.
 - Docs: docs/salen-och-lobbyn.md.
 
+### Tecknen som ikoner
+
+- **Tecknen** uppe till höger på kartan är små bilder ur spelkorten i
+  stället för tecken ur typsnittet: ett hjärta för livet, en myntstapel
+  för guldet, svärdet för Kraft, skölden för Försvar, flaskan för
+  dryckerna och en dödskalle när man är död. Kompassen, pendeln och ögat
+  har sina föremåls bilder. Livet blinkar när det är lågt.
+- **Ett märke** står en stund under ett tecken när värdet ändras: +12 i
+  guld när man tar guld, −2 i rött när man blir träffad, +1 när ett
+  föremål höjer Kraft. För den som har valt mindre rörelse tonas det bara.
+- Docs: docs/tecknen-som-ikoner.md.
+
 ### Introts torn i Blender
 
 - **Tornet i introt** är renderat i Blender: ett fyrkantigt torn av

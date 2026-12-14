@@ -57,7 +57,9 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
     slutet), tiden och knappen Redo (Till salen i slutet),
   - **tecknen**: statusen uppe till höger på kartan (klass, liv, skatt,
-    Kraft, Försvar, drycker) och under dem **tillståndskorten** (fast,
+    Kraft, Försvar, drycker), med ikoner ur spelkortens motiv
+    (`Kort.ikon` i `web/kort.js`) och ett **märke** som +12 eller −2 en
+    stund under ett värde som ändras (docs/tecknen-som-ikoner.md), och under dem **tillståndskorten** (fast,
     källarvalven, gift, mörker, ormens blick och det klingande guldet,
     små mörka kort med rundorna kvar) och väskan, med förklaringar
     (docs/nya-kortsorter.md),
