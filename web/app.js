@@ -135,7 +135,9 @@ const Rumskort = (() => {
     if (msg.kvar) {
       // Samma rum: allt man ser nu, och det som ändrades en stund.
       har = msg.nu || har;
-      change = msg.har || "";
+      // Är allt man ser nytt, som ett galler som slår igen i ett tomt rum,
+      // är ändringen samma mening som det man ser: då står den en gång.
+      change = msg.har && msg.har !== msg.nu ? msg.har : "";
       clearTimeout(changeTimer);
       changeTimer = setTimeout(() => {
         change = "";

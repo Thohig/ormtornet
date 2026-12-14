@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-14
 
+### Rumskortet utan dubbla meningar
+
+- Står man kvar och allt i rummet är nytt, som ett galler som slår igen i
+  ett tomt rum, står det en gång på rumskortet. Förut stod samma mening
+  också på raden för ändringen under.
+- Provspelet: docs/provspel/provspel-2026-12-14-2.md.
+
 ### Beskeden och slutskärmen
 
 - På krönikan står beskeden nederst i stället för överst, där de låg

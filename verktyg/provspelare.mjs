@@ -412,7 +412,9 @@ function tag(msg) {
   if (msg.t === "svar") rad(msg.text && `… ${msg.text}`, msg.text);
   if (msg.t === "rum") {
     const text = [msg.text, msg.kvar ? msg.nu : msg.har].filter(Boolean).join(" ");
-    rad(text && `▢ ${text}${msg.kvar && msg.har ? ` (${msg.har})` : ""}`, text);
+    // Ändringen i parentes, som spelarsidan visar den under: inte när den
+    // är samma som allt man ser (Rumskort i web/app.js).
+    rad(text && `▢ ${text}${msg.kvar && msg.har && msg.har !== msg.nu ? ` (${msg.har})` : ""}`, text);
   }
   if (msg.t === "kort" || msg.t === "storkort") kort(msg.kort);
   if (msg.t === "intrade") kort(msg.kort);
