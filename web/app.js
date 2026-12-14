@@ -2378,7 +2378,8 @@ function dropTower() {
   $("overlay").hidden = true;
   $("lobbyRader").innerHTML = "";
   $("lobbyFroText").value = "";
-  document.body.classList.remove("loggenoppen");
+  document.body.classList.remove("loggenoppen", "minikarta");
+  delete document.body.dataset.niva; // tornets avslöjande hör till tornet
   Rumskort.clear();
   renderFoeCard(null);
   Sound.breath(-1);

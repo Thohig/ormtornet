@@ -294,7 +294,27 @@ async function utOchIn(s) {
     .catch(() => fynna(s.namn, "kom inte in i tornet igen från salen"));
   if (!(await s.page.evaluate(() => location.hash.includes("torn=")))) fynna(s.namn, "länken saknas i tornet");
   if (!(await s.page.evaluate(() => window.provLaddning === 1))) fynna(s.namn, "sidan laddades om mellan salen och tornet");
+  // Länken öppnar salen med lobbyn till höger.
+  await s.page.reload();
+  await s.page.waitForFunction(() => typeof joined !== "undefined" && joined && state && state.phase === "lobby" &&
+    document.getElementById("salen").classList.contains("active") && !document.getElementById("lobbyBox").hidden, null, { timeout: 20000 })
+    .catch(() => fynna(s.namn, "länken öppnade inte salen med lobbyn"));
   logga(`${s.namn} gick till salen och in igen`);
+}
+
+// tillSalen går från slutet till salen, utan att sidan laddas om, och
+// tornet man lämnade står till höger.
+async function tillSalen(s) {
+  await s.page.evaluate(() => (window.provLaddning = 2));
+  if (!(await klicka(s, s.page.locator("#chronHall"), "Till salen"))) return;
+  await s.page.waitForFunction(() => !joined && document.getElementById("salen").classList.contains("active"), null, { timeout: 15000 })
+    .then(() => true, () => false)
+    .then(async (ok) => {
+      if (!ok) return fynna(s.namn, "Till salen i slutet ledde inte till salen");
+      if (!(await s.page.evaluate(() => window.provLaddning === 2))) fynna(s.namn, "sidan laddades om på väg till salen");
+      await bild(s, "9-salen-efter");
+      logga(`${s.namn} gick från slutet till salen`);
+    });
 }
 
 // draget för en spelare: datorn trycker en pil mot en öppen dörr, och den
@@ -500,6 +520,7 @@ try {
     await vanta(300);
   }
   if (!gjort.minikort) logga("minikorten provades inte: inget minikort syntes när rundan hade tid kvar");
+  await tillSalen(lilla);
 } catch (e) {
   fynna("provet", `stannade: ${e.message.split("\n")[0]}`);
   for (const s of alla) await s.page.screenshot({ path: path.join(mapp, `${s.namn}-fel.png`) }).catch(() => {});
