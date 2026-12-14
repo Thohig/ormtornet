@@ -362,3 +362,115 @@ function renderHog(open) {
 }
 
 toggleLog(false);
+
+// Kombinationerna (docs/panelen-som-kort.md).
+
+// B. Stapla: kort av samma slag i samma runda blir en hög med antalet i
+// hörnet, och ljuden från olika håll ett kort med en pil för varje håll.
+const STAPLA = ["ljud", "nave", "skrik", "andetag", "sok"];
+function stackCards(cards) {
+  const out = [];
+  for (const c of cards || []) {
+    const g = STAPLA.includes(c.slag) && out.find((x) => x.slag === c.slag && x.antal);
+    if (g) {
+      g.antal++;
+      if (c.text && !g.text.includes(c.text)) g.text = [g.text, c.text].filter(Boolean).join(" ");
+      if (c.mot && !g.motlista.includes(c.mot)) g.motlista.push(c.mot);
+    } else if (STAPLA.includes(c.slag)) {
+      out.push(Object.assign({}, c, { text: c.text || "", antal: 1, motlista: c.mot ? [c.mot] : [] }));
+    } else {
+      out.push(c);
+    }
+  }
+  for (const c of out) {
+    if (!c.antal) continue;
+    if (c.antal > 1) {
+      c.hornet = "×" + c.antal;
+      if (c.motlista.length > 1) delete c.mot;
+      else delete c.motlista;
+    } else {
+      delete c.antal;
+      delete c.motlista;
+    }
+  }
+  return out;
+}
+
+// C. Para: draget man gjorde ligger bredvid rundans kort, litet och snett
+// i hörnet av spelkortet.
+function parCard(el, drag) {
+  const old = el.querySelector(":scope > .ok-par");
+  if (old) old.remove();
+  if (!drag) return;
+  const p = document.createElement("div");
+  p.className = "okort ok-par";
+  const c = dragCard(drag, false);
+  buildCard(p, c);
+  p.setAttribute("aria-label", c.rubrik);
+  el.appendChild(p);
+}
+
+// A. Lägga på: ett kort från rundan som ändrar ett kort på bordet glider
+// upp på det kortet innan det läggs i högen, och kortet under lyser till.
+// En fälla, mörkret och guldet hör till rummet, en varelse och en vandrare
+// till motståndaren, ormkortet till kammaren, och giftet, föremålen och
+// drycken till vandraren uppe till höger.
+const PA = {
+  falla: "rum", morker: "rum", guld: "rum", gang: "rum",
+  varelse: "motstand", vandrare: "motstand",
+  ormen: "kammare",
+  gift: "vandrare", foremal: "vandrare", forbannelse: "vandrare", dryck: "vandrare",
+};
+function paTarget(slag) {
+  const vis = (el) => (el && !el.hidden && el.offsetParent ? el : null);
+  switch (PA[slag]) {
+    case "rum":
+      return vis($("rumskort"));
+    case "motstand":
+      return vis($("motstand")) || vis($("rumskort"));
+    case "kammare":
+      return vis(document.querySelector('#lagekort [data-key="kammare"]'));
+    case "vandrare":
+      return vis($("vandrarkort")) || vis($("hud"));
+  }
+  return null;
+}
+const stilla = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function layOn(cards) {
+  const from = $("spelkort");
+  (cards || []).forEach((c, i) => {
+    if (!PA[c.slag] || c.stor) return;
+    setTimeout(() => {
+      const to = paTarget(c.slag);
+      if (!to) return;
+      const glow = () => {
+        to.classList.remove("palagd");
+        void to.offsetWidth;
+        to.classList.add("palagd");
+      };
+      if (stilla() || from.hidden) {
+        glow();
+        return;
+      }
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      const ghost = document.createElement("div");
+      ghost.className = "okort vand flygande";
+      buildCard(ghost, Object.assign({}, c, { text: "" }));
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.style.left = a.left + "px";
+      ghost.style.top = a.top + "px";
+      ghost.style.width = Math.min(a.width, 140) + "px";
+      document.body.appendChild(ghost);
+      const scale = Math.max(0.3, Math.min(1, (b.width * 0.7) / ghost.offsetWidth));
+      const dx = b.left + b.width / 2 - (a.left + ghost.offsetWidth / 2);
+      const dy = b.top + b.height / 3 - (a.top + ghost.offsetHeight / 2);
+      requestAnimationFrame(() => {
+        ghost.style.transform = `translate(${dx}px, ${dy}px) scale(${scale}) rotate(-6deg)`;
+        ghost.style.opacity = "0";
+      });
+      setTimeout(glow, 650);
+      setTimeout(() => ghost.remove(), 1100);
+    }, 1500 + i * 350);
+  });
+}

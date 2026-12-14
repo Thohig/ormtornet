@@ -648,15 +648,20 @@ function journeyRound(r) {
   d.appendChild(h);
   // Rundans spelkort, stora nog att se, med rubriken under. Ett klick
   // visar kortet stort med sin text.
-  if (r.kort && r.kort.length) {
+  if ((r.kort && r.kort.length) || r.drag) {
     const row = document.createElement("div");
     row.className = "kortlek";
-    r.kort.forEach((c) => {
+    // Draget först, som ett par med rundans kort (docs/panelen-som-kort.md).
+    const lek = stackCards(r.kort);
+    if (r.drag) lek.unshift(Object.assign(dragCard(r.drag, false), { par: true }));
+    lek.forEach((c) => {
       // Ett litet spelkort: pergament, bilden och rubriken. Hela kortet
       // går att klicka på.
       const f = document.createElement("figure");
+      if (c.par) f.className = "par";
+      if (c.antal > 1) f.classList.add("stapel");
       const cap = document.createElement("figcaption");
-      cap.textContent = c.rubrik;
+      cap.textContent = c.rubrik + (c.antal > 1 ? " ×" + c.antal : "");
       const m = Kort.mini(c.bild, c);
       f.append(m, cap);
       f.addEventListener("click", (e) => {
@@ -1382,6 +1387,8 @@ function canShow(msg) {
 // före kort som väntar i kön.
 function showRoundCard(msg, now) {
   if (!(msg.lines || []).length && !(msg.kort || []).length) return;
+  // Kort av samma slag staplas (docs/panelen-som-kort.md, B).
+  msg = Object.assign({}, msg, { kort: stackCards(msg.kort) });
   if (now) {
     const spel = $("spelkort");
     clearTimeout(cardTimer);
@@ -1447,6 +1454,10 @@ function renderRoundCard(msg) {
     front.appendChild(rows);
   }
   renderRow(el, front, big ? [] : cards, 1, big ? cards.slice(1) : null);
+  // Draget bredvid rundans kort, och korten som läggs på bordet
+  // (docs/panelen-som-kort.md, C och A).
+  if (!big) parCard(el, msg.drag);
+  if (msg.ny) layOn(cards);
   if (big) {
     clearTimeout(bigTimer);
     bigTimer = setTimeout(hideBigCard, BIG_MS);
@@ -1601,6 +1612,15 @@ function buildCard(el, c, extra) {
   // Riktningen det man hör kommer ifrån, som en pil vriden som kartan,
   // där norr pekar snett uppåt höger (docs/ljuden-som-kort.md).
   const PIL = { n: "↗", no: "→", o: "↘", so: "↓", s: "↙", sv: "←", v: "↖", nv: "↑" };
+  (c.motlista || []).forEach((m) => {
+    if (!PIL[m]) return;
+    const pil = document.createElement("div");
+    pil.className = "ok-mot ok-mot-" + m;
+    pil.textContent = PIL[m];
+    pil.title = t("kort_mot_" + m);
+    art.appendChild(pil);
+  });
+  el.classList.toggle("stapel", c.antal > 1);
   if (PIL[c.mot]) {
     const pil = document.createElement("div");
     pil.className = "ok-mot";
