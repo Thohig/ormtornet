@@ -37,13 +37,102 @@
   .prov { margin-top: 6px; }
   .saknas { font-size: 11px; color: #c08060; width: 110px; }
   .fas { font-size: 11px; color: #a89c88; margin: 4px 0 0; min-height: 1.5em; }
+  .fs td:first-child { white-space: nowrap; }
+  .fs a, .om a, .vag a { color: #f0d890; }
+  ol.om { padding-left: 2.2em; }
+  ol.om li { margin-bottom: 4px; }
+  .vagar { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 14px; max-width: 1180px; margin: 10px 0 8px; }
+  .vag { border: 1px solid #3a3428; border-radius: 8px; padding: 14px 16px; background: #15120e; }
+  .vag.val { border: 2px solid #f0d890; background: #1d1810; }
+  .vag h3 { margin: 0 0 2px; font-size: 22px; color: #f0d890; font-weight: normal; }
+  .vag .rubrik { font-size: 14px; color: #f0e6d0; margin: 0 0 10px; }
+  .vag p { margin: 0 0 8px; font-size: 12px; color: #c8bca8; }
+  .vag .plus { color: #9fc88a; }
+  .vag .minus { color: #d8907a; }
+  .vag .markor { display: inline-block; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; background: #f0d890; color: #15120e; padding: 2px 6px; border-radius: 3px; margin-bottom: 8px; }
+  .gemensamt { max-width: 1180px; font-size: 13px; color: #d8cfbf; border-left: 3px solid #f0d890; padding: 6px 12px; margin: 6px 0 18px; background: #12100d; }
+  .fs { max-width: 1180px; }
 </style>
 </head>
 <body>
 <h1>Skisser: vandrarnas grafik</h1>
-<p class="om">Till <code>docs/vandrarnas-grafik.md</code>. Figurerna är spelets egna, i kartans vinkel, med golvet, facklan och månljuset från kartan. Förslaget är ändrat ovanpå dem; spelet är inte ändrat. Rörelserna går runt av sig själva.</p>
+<p class="om">Till <code>docs/vandrarnas-grafik.md</code>. Figurerna är spelets egna, i kartans vinkel, med golvet, facklan och månljuset från kartan. Förslaget är ändrat ovanpå dem; spelet är inte ändrat. Rörelserna går runt av sig själva. Förslaget står först, sedan skisserna i avsnitt 1–12.</p>
 
-<h2>1. Synas mot golvet</h2>
+
+
+<h2 id="vagar" style="font-size:15px">Vägarna framåt</h2>
+<p class="om">Figurernas utseende kan gå fyra vägar. Välj en.</p>
+<div class="vagar">
+  <div class="vag">
+    <h3>A</h3><p class="rubrik">Dagens figurer, tydligare</p>
+    <p>Kantljus, kontur och färg, och större kännetecken på dagens kroppar (steg 1 och 2).</p>
+    <p class="plus">+ minst kod, rörelserna som förut</p>
+    <p class="minus">− ser ungefär ut som i dag</p>
+    <p>Skiss: <a href="#a1">1</a>, <a href="#a2">2</a></p>
+  </div>
+  <div class="vag">
+    <h3>B</h3><p class="rubrik">Egna figurer</p>
+    <p>Klasserna och varelserna omritade med spelets egen teknik (steg 8).</p>
+    <p class="plus">+ tydligast i Mellan, ingen modellfil eller licens</p>
+    <p class="minus">− mer kod, nya dödsrörelser för varelserna</p>
+    <p>Skiss: <a href="#a10">10</a>, <a href="#a11">11</a></p>
+  </div>
+  <div class="vag val">
+    <span class="markor">Mitt förslag</span>
+    <h3>C</h3><p class="rubrik">Egna figurer, mörkare</p>
+    <p>Väg B men längre, smalare, blekare, trasigare; varelser med tänder, taggar och klor.</p>
+    <p class="plus">+ mellantinget mellan dagens och KayKit, mest skräckinjagande</p>
+    <p class="minus">− som B; benen ljusa nära facklan</p>
+    <p>Skiss: <a href="#a12">12</a></p>
+  </div>
+  <div class="vag">
+    <h3>D</h3><p class="rubrik">Fria modeller i Blender</p>
+    <p>KayKit anpassade med ett skript: färgen på bålen, tonad atlas, sex klipp.</p>
+    <p class="plus">+ färdiga rörelser och skelett</p>
+    <p class="minus">− för gulliga, 500 kB per figur, en laddare</p>
+    <p>Skiss: <a href="#a9">9</a></p>
+  </div>
+</div>
+<p class="gemensamt">Gäller alla fyra vägarna: städningen (steg 6) först, sedan ljuset (1), rörelserna (3), tillstånden (4) och varelsernas rörelser (7). Säcken (5) bara om ni vill.</p>
+
+<h2 id="forslaget">Stegen</h2>
+<p class="om">Inget är byggt. Varje steg är en commit för sig, med ett stopp efteråt. Hela texten står i <code>docs/vandrarnas-grafik.md</code>.</p>
+<table class="fs">
+  <tr><th>Steg</th><th>Förslaget</th><th>Rör servern</th><th>Skiss</th></tr>
+  <tr><td>1. Synas mot golvet</td><td>Ett svalt kantljus bara på figurerna, en tjockare kontur, mättare mantelfärger och en ljuspöl kring den egna vandraren som rodnar med avslöjandet.</td><td>nej</td><td><a href="#a1">1</a></td></tr>
+  <tr><td>2. Klassen i siluetten</td><td>Kännetecknen 1,1–1,4 gånger större, huvudet något större, och samma motiv som klasskorten.</td><td>nej</td><td><a href="#a2">2</a></td></tr>
+  <tr><td>3. Rörelserna</td><td>Armen svingar vapnet i anfallet, egna rörelser för garden och att sitta fast, handen i sök och dryck, och ett rött sken vid träff.</td><td>nej</td><td><a href="#a3">3</a></td></tr>
+  <tr><td>4. Tillstånden</td><td>Gift, mörker, ormens blick, klingande guld och lågt liv syns på figuren.</td><td>ja, de andras tillstånd i rummet</td><td><a href="#a4">4</a></td></tr>
+  <tr><td>5. Säcken</td><td>Säcken växer i tre steg med guldet. En regelfråga.</td><td>ja, säckens storlek</td><td><a href="#a5">5</a></td></tr>
+  <tr><td>6. Städningen</td><td>De fem borttagna klasserna och parera och undan bort ur figurernas kod.</td><td>nej</td><td><a href="#a6">6</a></td></tr>
+  <tr><td>7. Varelserna och ormen</td><td>Varje varelse dyker upp, vilar, anfaller, blir träffad och tröttnar på sitt eget sätt. Ormen får öga, tunga och ett tydligare uppvaknande.</td><td>ja, att varelsen är ny i rummet</td><td><a href="#a7">7</a> och <a href="#a8">8</a></td></tr>
+  <tr><td>8. Egna figurer</td><td>Klasserna och varelserna omritade med spelets egen teknik, och en mörkare variant: längre, smalare, blekare och trasigare vandrare, och varelser med tänder, taggar och klor. Ett mellanting mellan dagens figurer och de fria modellerna, som är för gulliga.</td><td>nej</td><td><a href="#a10">10</a>, <a href="#a11">11</a> och <a href="#a12">12</a></td></tr>
+</table>
+<p class="om" style="margin-top:14px">Steg 2 och 8 är två sätt att göra samma sak: steg 2 förstorar dagens delar, steg 8 ritar om figurerna. De fria modellerna (avsnitt <a href="#a9">9</a>) är för gulliga. Blender och GIMP behövs inte för något av stegen.</p>
+
+<p class="etikett"><b>Ordningen</b></p>
+<ol class="om">
+  <li>Städningen (6), utan att något syns.</li>
+  <li>Synas mot golvet (1).</li>
+  <li>Klassen i siluetten (2), eller egna figurer (8).</li>
+  <li>Rörelserna (3).</li>
+  <li>Tillstånden (4).</li>
+  <li>Varelserna och ormen (7), efter steg 1.</li>
+  <li>Säcken (5), bara om ni vill.</li>
+</ol>
+
+<p class="etikett"><b>Att bestämma</b></p>
+<ol class="om">
+  <li>Ska alla stegen byggas, eller bara 1 och 2 först?</li>
+  <li>Steg 4: får tornet skicka de andras gift, blick och klingande guld till den som står i samma rum?</li>
+  <li>Steg 5: ska säcken visa guldet, och i så fall med vilka gränser?</li>
+  <li>Ska den egna ljuspölen bli rödare med avslöjandet, eller vara lika hela vandringen?</li>
+  <li>Blender: vänta tills steg 2 är provat, eller pröva modellerade kännetecken direkt?</li>
+  <li>Steg 7: ska alla fem varelserna få sina rörelser, och ormen sina tre tillägg, eller bara anfallet och att dyka upp först?</li>
+  <li>Steg 8: ska klasserna och varelserna ritas om (i stället för steg 2), och i så fall i den mörkare varianten?</li>
+</ol>
+
+<h2 id="a1">1. Synas mot golvet</h2>
 <p class="om">De åtta färgerna på zoomen Mellan, något förstorat. Förslaget: ett svalt kantljus snett bakifrån bara på figurerna, en tjockare kontur, mörkare och mättare mantel, och en ljuspöl kring den egna vandraren (längst till vänster), som blir röd på nivå 4. Klasserna är som i dag, så att bara ljuset och färgen skiljer.</p>
 <div class="rad">
   <div class="ruta"><p class="etikett"><b>I dag</b> · nivå 1</p><canvas id="s1fore1"></canvas></div>
@@ -52,7 +141,7 @@
   <div class="ruta"><p class="etikett"><b>Förslaget</b> · nivå 4</p><canvas id="s1efter4"></canvas></div>
 </div>
 
-<h2>2. Klassen i siluetten</h2>
+<h2 id="a2">2. Klassen i siluetten</h2>
 <p class="om">Legoknekten, Tjuven, Örtkvinnan, Kartritaren, Ormtjusaren och Pilgrimen. Förslaget: kännetecknen 1,4 gånger större, huvudet 1,2 gånger, stavarna tjockare; kroppen är densamma, så att rörelserna fungerar som förut. Överst i kartans storlek på Mellan, under på Nära. Ljuset är som i dag.</p>
 <div class="rad">
   <div class="ruta"><p class="etikett"><b>I dag</b> · Mellan</p><canvas id="s2fore"></canvas></div>
@@ -63,7 +152,7 @@
   <div class="ruta"><p class="etikett"><b>Förslaget</b> · nära</p><canvas id="s2efterN"></canvas></div>
 </div>
 
-<h2>3. Rörelser för dragen</h2>
+<h2 id="a3">3. Rörelser för dragen</h2>
 <p class="om">I dag rör sig hela figuren: ett utfall, ett ryck bakåt, ner på knä, huvudet bakåt. Garden och att sitta fast har ingen rörelse. Förslaget behåller kroppens rörelse och låter armarna och benen följa med: ett hugg med vapnet, vapnet framför kroppen, handen mot golvet, flaskan till munnen, ett rött sken vid träffen och benen som sliter. Förslaget har också steg 1 och 2.</p>
 <div class="ruta drag">
   <span></span><span class="namn">Anfall</span><span class="namn">Garden</span><span class="namn">Sök</span><span class="namn">Dryck</span><span class="namn">Träffad</span><span class="namn">Fast</span>
@@ -73,7 +162,7 @@
   <canvas id="s3efter-anfall"></canvas><canvas id="s3efter-garden"></canvas><canvas id="s3efter-sok"></canvas><canvas id="s3efter-drick"></canvas><canvas id="s3efter-traffad"></canvas><canvas id="s3efter-fast"></canvas>
 </div>
 
-<h2>4. Tillstånden på figuren</h2>
+<h2 id="a4">4. Tillstånden på figuren</h2>
 <p class="om">I dag står tillstånden bara på tillståndskorten. Förslaget visar dem på figuren, för en själv och för den man möter i rummet. Med steg 1 och 2.</p>
 <div class="rad">
   <div class="ruta"><p class="etikett"><b>Gift</b></p><canvas id="s4-gift"></canvas><p class="not">Grön hud och bubblor som stiger.</p></div>
@@ -83,7 +172,7 @@
   <div class="ruta"><p class="etikett"><b>Lågt liv</b></p><canvas id="s4-lagt"></canvas><p class="not">Figuren lutar och andas långsamt.</p></div>
 </div>
 
-<h2>5. Säcken och guldet</h2>
+<h2 id="a5">5. Säcken och guldet</h2>
 <p class="om">En regelfråga: säcken på ryggen växer i tre steg med guldet man bär. Tornet skickar bara steget, aldrig guldet. Sedd bakifrån.</p>
 <div class="rad">
   <div class="ruta"><p class="etikett"><b>Inget</b> · under 30 guld</p><canvas id="s5-0"></canvas></div>
@@ -91,7 +180,7 @@
   <div class="ruta"><p class="etikett"><b>Stor</b> · 80 guld eller mer</p><canvas id="s5-2"></canvas></div>
 </div>
 
-<h2>6. Städningen</h2>
+<h2 id="a6">6. Städningen</h2>
 <p class="om">Inget som syns. Det här tas bort ur figurernas kod:</p>
 <table>
   <tr><th>Var</th><th>Vad</th><th>Borta ur spelet</th></tr>
@@ -99,7 +188,7 @@
   <tr><td><code>rorelse</code> och <code>RORELSE_MS</code> (<code>karta.ts</code>)</td><td>parera, undan</td><td>2026-11-24</td></tr>
 </table>
 
-<h2>7. Varelserna</h2>
+<h2 id="a7">7. Varelserna</h2>
 <p class="om">De fem varelserna på sina socklar, i en slinga: de dyker upp, vilar, anfaller, blir träffade och blir trötta efter fyra rundor. I dag står en varelse där direkt när man kommer in, och utfallet och rycket bakåt är hela figurens; tröttheten syns bara på motståndarkortet. Förslaget ger varje varelse sina egna rörelser, efter hur texterna beskriver den.</p>
 <div class="rad">
   <div class="varelse">
@@ -139,14 +228,14 @@
   </div>
 </div>
 
-<h2>8. Ormen</h2>
+<h2 id="a8">8. Ormen</h2>
 <p class="om">Ormen på guldhögen. I dag andas den, rör huvudet oroligt när den sover lätt och reser sig när den vaknar. Förslaget: ett öga glipar när den sover lätt, tungan smakar luften och huvudet vänds mot den som tar en näve, och när den vaknar drar ringarna ihop sig och huvudet sveper över kammaren.</p>
 <div class="rad">
   <div class="ruta"><p class="etikett"><b>I dag</b> · <span id="s8fore-fas"></span></p><canvas id="s8fore"></canvas></div>
   <div class="ruta"><p class="etikett"><b>Förslaget</b> · <span id="s8efter-fas"></span></p><canvas id="s8efter"></canvas></div>
 </div>
 
-<h2>9. Fria modeller</h2>
+<h2 id="a9">9. Fria modeller</h2>
 <p class="om">KayKit Adventurers och Quaternius Snake (CC0, se <code>docs/fria-modeller.md</code>) bredvid dagens figurer, i samma ljus och på samma sockel, lika höga. "Som den är" har modellens egna material; "med spelets stil" har platt ljus, den målade ytan, konturen, kantljuset och manteln i vandrarens färg. Rörelserna är modellernas egna klipp. Modellerna ligger inte i repot utan hämtas från <code>docs/skisser/modeller-prov</code>.</p>
 <div class="rad">
   <div class="varelse">
@@ -177,7 +266,7 @@
   </div>
 </div>
 
-<h2>10. Egna förslag</h2>
+<h2 id="a10">10. Egna förslag</h2>
 <p class="om">Nya figurer ritade med spelets egen teknik: enkla former, den målade ytan, konturen och sockeln, så att de kan byggas direkt i <code>modeller.ts</code> utan modellfiler. Tennfigurens proportioner, klassens kännetecken stora, och vandrarens färg på det som syns mest uppifrån: vapenrocken och skölden, capen och huvan, sjalen och huvudduken, rocken, turbanen, axelkragen.</p>
 <div class="ruta"><p class="etikett"><b>I dag</b> · Mellan</p><canvas id="s10fore"></canvas></div>
 <div class="ruta"><p class="etikett"><b>Förslaget</b> · Mellan</p><canvas id="s10efter"></canvas></div>
@@ -226,7 +315,7 @@
   </div>
 </div>
 
-<h2>11. Egna varelser</h2>
+<h2 id="a11">11. Egna varelser</h2>
 <p class="om">De fem varelserna omritade efter samma regler som klasserna: former som lutar uppåt och fångar facklan, ljusa färger, och det texterna säger om varelsen stort. Det bleka mångbenta får åtta ben med knäna högt och käkar i stället för ögon; det långa väsande reser sig ur en hög av damm med en bred nacke; gestalten får rustning i varv av fjäll, en hjälm som en nos, en hög sköld och ett spjut; skepnaden en kåpa med taggig fåll, en huva utan ansikte och resterna av en äventyrare; väsenet en stor bröstkorg, en lång skalle och klor.</p>
 <div class="ruta"><p class="etikett"><b>I dag</b> · Mellan</p><canvas id="s11fore"></canvas></div>
 <div class="ruta"><p class="etikett"><b>Förslaget</b> · Mellan</p><canvas id="s11efter"></canvas></div>
@@ -268,7 +357,7 @@
   </div>
 </div>
 
-<h2>12. Mörkare mellanting</h2>
+<h2 id="a12">12. Mörkare mellanting</h2>
 <p class="om">Ett mellanting mellan dagens figurer och KayKit, men mörkare och mer skräckinjagande. KayKits tydliga kännetecken (figurerna i avsnitt 10 och 11) behålls, men kropparna blir längre och smalare med mindre huvuden och en lätt framåtlutning, färgerna mattare och mörkare, huden blek och gråaktig, och fållarna på kläderna i vandrarens färg trasiga. Varelserna blir större och mer framåtlutade, med argare ögon, och får tänder, taggar och klor. Kantljuset från steg 1 håller dem synliga mot golvet.</p>
 <div class="ruta"><p class="etikett"><b>I dag</b> · Mellan</p><canvas id="s12klass-idag"></canvas></div>
 <div class="ruta"><p class="etikett"><b>Egna, avsnitt 10</b> · Mellan</p><canvas id="s12klass-egna"></canvas></div>
