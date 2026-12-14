@@ -912,6 +912,7 @@ interface Prov {
   fil: string;
   behall: RegExp; // delarna som hör till klassen; resten döljs
   mantel?: RegExp; // delen som får vandrarens färg
+  mantelMaterial?: string; // eller materialet som får den
   farger?: Record<string, string>; // nya färger på namngivna material
   klipp: Record<string, string>; // fasen till klippet
   jamfor: string; // dagens klass eller varelse
@@ -940,6 +941,14 @@ const PROVEN: Record<string, Prov> = {
     mantel: /Cape/,
     klipp: { vilar: "Idle", anfaller: "Spellcast_Shoot", "träffad": "Hit_A", "söker": "PickUp", "dör": "Death_A" },
     jamfor: "ormtjusare",
+    hojd: "hojd",
+  },
+  knightA: {
+    fil: "anpassad/Knight_ormtornet.glb",
+    behall: /./,
+    mantelMaterial: "mantel",
+    klipp: { vilar: "Idle", anfaller: "1H_Melee_Attack_Chop", "träffad": "Hit_A", "söker": "PickUp", "dör": "Death_A" },
+    jamfor: "legoknekt",
     hojd: "hojd",
   },
   snake: {
@@ -1013,13 +1022,13 @@ async function provmodell(namn: string, stil: boolean): Promise<{ rot: THREE.Gro
     modell.traverse((o) => {
       if (!(o instanceof THREE.Mesh) || !o.visible) return;
       const gammal = o.material as THREE.MeshStandardMaterial;
-      const mantel = p.mantel && p.mantel.test(o.name);
+      const mantel = (p.mantel && p.mantel.test(o.name)) || (!!p.mantelMaterial && gammal.name === p.mantelMaterial);
       const nyckel = mantel ? null : gammal;
       let n = nyckel ? nya.get(nyckel) : undefined;
       if (!n) {
         const lam = new THREE.MeshLambertMaterial({ map: gammal.map, color: gammal.color.clone() });
         if (p.farger && p.farger[gammal.name]) lam.color.set(p.farger[gammal.name]);
-        if (mantel) lam.color.copy(mattad(PROVFARG)).multiplyScalar(1.6);
+        if (mantel) lam.color.copy(p.mantelMaterial ? new THREE.Color(PROVFARG) : mattad(PROVFARG).multiplyScalar(1.6));
         maladKopia(lam);
         n = medKantljus(lam, true);
         if (nyckel) nya.set(nyckel, n);

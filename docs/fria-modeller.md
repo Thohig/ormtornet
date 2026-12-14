@@ -145,14 +145,47 @@ Fynden:
 - **Konturen** fungerar på skinnade modeller, men måste räknas i varje
   dels egen skala (Snakes nod är skalad).
 
+## Provet i Blender
+
+KayKit Knight är anpassad i Blender med `verktyg/anpassa-kaykit.py`
+(Blender 5.3 i bakgrunden; GIMP och Blenders MCP-server var inte igång,
+så atlasen tonas i samma skript):
+
+- **Delarna:** bara klassens; tre sköldar och två svärd är borttagna.
+- **Färgen:** bålens grå och mörka ytor mellan höften och huvudet (760
+  ytor) och capen flyttas till den vita rutan i atlasen och får ett eget
+  material, `mantel`, som koden färgar i vandrarens färg.
+- **Atlasen:** 30 procent mattare och 20 procent mörkare, nedskalad från
+  1024 till 128 punkter (4,5 kB).
+- **Klippen:** sex av 76: `Idle`, `Walking_A`, `1H_Melee_Attack_Chop`,
+  `Hit_A`, `PickUp` och `Death_A`.
+- **Filen:** 500 kB i stället för 3,7 MB, med 5 296 trianglar. Utan Draco
+  eller meshopt; med dem bör den bli under 200 kB.
+
+Den står som KayKit Knight, anpassad, i avsnitt 9 på skissidan.
+
+Det provet visade:
+
+- **Färgen fungerar:** i Nära har den anpassade Knight ett tydligt rött
+  bröst. I Mellan är färgen svagare än på dagens Legoknekt, som är röd
+  över hela kroppen, eftersom armarna, benen och hjälmen är grå rustning.
+  För att färgen ska bära i Mellan behöver också axlarna eller en plym på
+  hjälmen få den. Det är enkelt i samma skript.
+- **Tonen räcker inte:** atlasen är mattare, men hjälmen och ansiktet är
+  fortfarande ljusa i fackelljuset. Figuren ser fortfarande mer ut som en
+  leksak än en tennfigur. Proportionerna (det stora huvudet) går inte att
+  ändra med färg.
+- **Arbetet per klass:** delarna, färgen, tonen och klippen går att göra
+  med ett skript. Kännetecknen som saknas (turbanen, hattarna, korgen,
+  kartrullen) måste modelleras för hand.
+
 ## Förslaget
 
 1. **Provat** (se Provet): KayKit läser bättre än dagens figurer men är
    för ljus och gullig, och saknar vandrarens färg framifrån.
-2. **Nästa prov, om det ska vidare:** en KayKit-figur i Blender med
-   färgen flyttad till bålen, tillbehören borttagna, klippen sex till
-   (vila, gång, anfall, träff, sök, död) och atlasen tonad i GIMP. Visa
-   den bredvid de andra i avsnitt 9 och mät filen.
+2. **Provat i Blender** (se Provet i Blender): färgen, delarna, klippen
+   och storleken går att lösa med ett skript; stilen, det stora huvudet
+   och kännetecknen gör det inte.
 3. Om den håller: KayKit för vandrarna, skelettet och fjällvakten.
    Varelserna utan KayKit-motsvarighet (kryparen, ynglet, skepnaden)
    behåller sin kod, eftersom Quaternius stil skiljer sig för mycket.

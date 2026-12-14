@@ -1152,6 +1152,8 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
   `/Applications/Blender.app/Contents/MacOS/Blender --background
   --factory-startup --python verktyg/rendera-introt.py`
   (docs/introt-i-blender.md)
+- `verktyg/anpassa-kaykit.py` anpassar KayKit Knight (CC0) till spelets stil
+  i Blender, som ett prov; modellen ligger inte i repot (docs/fria-modeller.md)
 - `.github/workflows/kontroll.yml` kontrollerar formateringen, testerna och
   skripten vid varje push, och `sida.yml` publicerar på GitHub Pages vid
   varje push till `main`
