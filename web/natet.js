@@ -9,6 +9,10 @@
 //   skillnad. Tornen har ingen spelledare (docs/utan-spelledare.md).
 // - Utan länk visar introt salen med alla torn (web/salen.js), och
 //   skriptet ger det som salen behöver (molnet).
+// - Salen byter torn utan att sidan laddas om (byt och lamna,
+//   docs/salen-och-lobbyn.md): skriptet byter då tornet som fetch och
+//   WebSocket går till, och länken i adressfältet följer med, så att en
+//   omladdning hamnar i samma torn.
 //
 // Tornet i spelledarens flik, med WebRTC, togs bort 2026-12-12. När
 // sidorna kommer från tornets program (main.go) gör skriptet ingenting.
@@ -24,7 +28,11 @@ window.Natet = (() => {
   const link = new URLSearchParams(location.hash.slice(1));
   const LAST_KEY = "ormtornet-senaste"; // tornet man senast gick in i (senaste)
   const remote = !!(link.get("torn") && link.get("nyckel"));
-  if (remote && window.ORMTORNET_MOLN && link.get("moln") === "1") return cloud();
+  if (window.ORMTORNET_MOLN) {
+    const old = remote && link.get("moln") !== "1";
+    if (old) history.replaceState(history.state, "", location.pathname + location.search);
+    return cloud(remote && !old ? { kod: link.get("torn"), nyckel: link.get("nyckel") } : null, old);
+  }
 
   // En länk utan moln=1 är från ett torn i en flik, som inte finns sedan
   // 2026-12-12. Den tas bort ur adressfältet, och introt säger det.
@@ -33,7 +41,7 @@ window.Natet = (() => {
   return {
     base, remote: false, moln: false, href: (path) => path,
     gammalLank: remote,
-    molnet: window.ORMTORNET_MOLN ? cloudApi() : null,
+    molnet: null,
   };
 
   // Medan tornet inte går att nå syns en rad längst ned.
@@ -97,14 +105,11 @@ window.Natet = (() => {
           return null;
         }
       },
-      // spela går in i ett torn som spelare, med länken. Tornet sparas, så
-      // att salen kan låta en gå tillbaka in i det (senaste).
+      // spela går in i ett torn som spelare utan att sidan laddas om
+      // (byt), och spelarsidan ansluter till det (enterTower i app.js).
       spela(t) {
-        try {
-          localStorage.setItem(LAST_KEY, JSON.stringify({ kod: t.kod, tid: Date.now() }));
-        } catch {}
-        location.hash = "torn=" + encodeURIComponent(t.kod) + "&nyckel=" + encodeURIComponent(t.nyckel) + "&moln=1";
-        location.reload();
+        window.Natet.byt(t);
+        if (typeof enterTower === "function") enterTower();
       },
       // senaste är koden för tornet man senast gick in i, i 12 timmar som
       // namnet (NAME_MS i app.js), eller "". Tornet känner igen ens vandrare
@@ -138,15 +143,28 @@ window.Natet = (() => {
   }
 
   // cloud är vägen till ett torn i molnet. Spelarnyckeln går med varje
-  // förfrågan.
-  function cloud() {
-    const code = link.get("torn");
-    const key = link.get("nyckel");
-    const hash = "torn=" + encodeURIComponent(code) + "&nyckel=" + encodeURIComponent(key) + "&moln=1";
-    const tower = String(window.ORMTORNET_MOLN).replace(/\/+$/, "") + "/" + encodeURIComponent(code);
+  // förfrågan. first är tornet i länken, eller null i salen; old är en
+  // gammal länk från ett torn i en flik.
+  function cloud(first, old) {
+    const server = String(window.ORMTORNET_MOLN).replace(/\/+$/, "");
     const realFetch = window.fetch.bind(window);
     const RealWebSocket = window.WebSocket;
+    let code = "";
+    let key = "";
+    let hash = "";
+    let tower = "";
     let gone = null; // varför tornet inte går att nå längre
+
+    // use sätter tornet som fetch och WebSocket går till, eller inget.
+    function use(t) {
+      code = t ? t.kod : "";
+      key = t ? t.nyckel : "";
+      hash = t ? "torn=" + encodeURIComponent(code) + "&nyckel=" + encodeURIComponent(key) + "&moln=1" : "";
+      tower = t ? server + "/" + encodeURIComponent(code) : "";
+      gone = null;
+      status(null);
+    }
+    use(first);
 
     function stop(why) {
       gone = why;
@@ -164,7 +182,7 @@ window.Natet = (() => {
     }
 
     window.fetch = function (input, init) {
-      if (!isTowerPath(input)) return realFetch(input, init);
+      if (!tower || !isTowerPath(input)) return realFetch(input, init);
       // Ett torn som har stängt eller inte finns svarar sidan själv på, så
       // att en sida som står kvar inte frågar servern varje sekund.
       if (gone) {
@@ -211,26 +229,53 @@ window.Natet = (() => {
     }
 
     window.WebSocket = function (url, protocols) {
-      if (new URL(url, location.href).pathname !== "/ws") return new RealWebSocket(url, protocols);
+      if (!tower || new URL(url, location.href).pathname !== "/ws") return new RealWebSocket(url, protocols);
       if (gone) return new ClosedSocket();
       const u = new URL(tower + "/ws");
       u.protocol = u.protocol === "https:" ? "wss:" : "ws:";
       u.searchParams.set("nyckel", key);
       const s = new RealWebSocket(u.href, protocols);
-      s.addEventListener("open", () => !gone && status(null));
-      s.addEventListener("close", () => !gone && probe());
+      const mine = tower;
+      s.addEventListener("open", () => mine === tower && !gone && status(null));
+      s.addEventListener("close", () => mine === tower && !gone && probe());
       return s;
     };
     Object.assign(window.WebSocket, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });
 
     return {
       base,
-      remote: true,
-      moln: true,
+      // remote och moln: sidan står i ett torn i molnet.
+      get remote() {
+        return !!tower;
+      },
+      get moln() {
+        return !!tower;
+      },
+      // kod är tornet man står i, eller "".
+      get kod() {
+        return code;
+      },
+      gammalLank: !!old,
       towerSeen: () => !gone,
       // href ger en adress till en annan av tornets sidor, med länken.
-      href: (path) => path.split("#")[0] + "#" + hash,
-      // molnet: annalerna och det andra från tornväktaren också i ett torn.
+      href: (path) => (hash ? path.split("#")[0] + "#" + hash : path),
+      // byt går in i tornet t ({kod, nyckel}): fetch och WebSocket går dit,
+      // länken står i adressfältet och tornet sparas, så att salen kan låta
+      // en gå tillbaka in i det (senaste).
+      byt(t) {
+        use(t);
+        history.replaceState(history.state, "", location.pathname + location.search + "#" + hash);
+        try {
+          localStorage.setItem(LAST_KEY, JSON.stringify({ kod: t.kod, tid: Date.now() }));
+        } catch {}
+      },
+      // lamna lämnar tornet: ingen länk, och fetch och WebSocket går inte
+      // längre till något torn.
+      lamna() {
+        use(null);
+        history.replaceState(history.state, "", location.pathname + location.search);
+      },
+      // molnet: salen, annalerna och det andra från tornväktaren.
       molnet: cloudApi(),
     };
   }

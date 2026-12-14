@@ -30,7 +30,10 @@ const Salen = (() => {
     el("salenNytt").focus();
   }
 
+  // here: salen syns, så att listan bara frågas om och ritas då.
+  const here = () => el("salen").classList.contains("active");
   async function ask() {
+    if (!here()) return;
     const r = await window.Natet.molnet.salen();
     failed = !r;
     if (r) {
@@ -124,6 +127,7 @@ const Salen = (() => {
   }
 
   function render() {
+    if (!here()) return;
     if (!chosenTower()) chosen = null;
     const list = el("salenLista");
     const keep = new Set(towers.map((tw) => tw.kod));
@@ -161,6 +165,7 @@ const Salen = (() => {
     try {
       // Den som öppnar ett torn går in i det (docs/utan-spelledare.md).
       window.Natet.molnet.spela(await window.Natet.molnet.nytt(UI.sprak));
+      busy = false;
     } catch (e) {
       fail(e, "salen_fullt", "intro_moln_fel");
     }

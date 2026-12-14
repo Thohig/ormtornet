@@ -2325,14 +2325,54 @@ $("salenBok").addEventListener("click", () => Bok.open());
 $("lobbySprak").addEventListener("click", switchLanguage);
 $("lobbySalen").addEventListener("click", toHall);
 
-// toHall lämnar tornet och går till salen, förbi introts storm. Den som
-// går räknas inte längre i rösten om en vandring till.
+// toHall lämnar tornet och går till salen, utan att sidan laddas om
+// (docs/salen-och-lobbyn.md). Den som går räknas inte längre i rösten om
+// en vandring till.
 function toHall() {
+  dropTower();
+  if (window.Natet && window.Natet.lamna) window.Natet.lamna();
+  Salen.open();
+}
+
+// enterTower ansluter till tornet som salen just valde (byt i
+// web/natet.js), utan att sidan laddas om. Står man redan i ett torn
+// lämnar man det först.
+function enterTower() {
+  dropTower();
   try {
-    sessionStorage.setItem("ormtornet-salen", "1");
     sessionStorage.setItem("ormtornet-intro", "1");
   } catch {}
-  location.href = location.pathname + location.search;
+  myName = loadName();
+  connect();
+}
+
+// dropTower stänger förbindelsen till tornet och glömmer det sidan visste
+// om det, så att nästa torn börjar rent.
+function dropTower() {
+  if (ws) {
+    ws.onclose = null;
+    ws.onmessage = null;
+    ws.close();
+    ws = null;
+  }
+  joined = false;
+  state = null;
+  towerClosed = false;
+  lobbyForra = null;
+  lobbyLyktorNyckel = "";
+  nowAnswer = null;
+  chronWas = "";
+  chronMap = false;
+  mapReady = false;
+  $("conn").textContent = "";
+  $("overlay").hidden = true;
+  $("lobbyRader").innerHTML = "";
+  $("lobbyFroText").value = "";
+  document.body.classList.remove("loggenoppen");
+  Rumskort.clear();
+  renderFoeCard(null);
+  Sound.breath(-1);
+  Sound.level(0);
 }
 
 // Vandrarna som prickar i sin färg i översta raden. Under vandringen är
@@ -2442,6 +2482,12 @@ function frame(lines, width) {
 // backToStart går tillbaka till startsidan med tornet i solnedgången, som
 // när sidan just har öppnats.
 function backToStart() {
+  // I molnet går man tillbaka till salen, där tornen står.
+  if (window.Natet && window.Natet.lamna) {
+    $("nameerr").textContent = "";
+    toHall();
+    return;
+  }
   if (ws) {
     ws.onclose = null;
     ws.close();

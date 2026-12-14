@@ -275,6 +275,27 @@ async function gaIn(s) {
   fynna(s.namn, "kom inte in i tornet efter introt och salen");
 }
 
+// utOchIn går från lobbyn till salen och in i samma torn igen, utan att
+// sidan laddas om (docs/salen-och-lobbyn.md). Länken står i adressfältet
+// när man är inne och inte i salen.
+async function utOchIn(s) {
+  await s.page.waitForFunction(() => joined && state && state.phase === "lobby", null, { timeout: 20000 });
+  await s.page.evaluate(() => (window.provLaddning = 1));
+  await klicka(s, s.page.locator("#lobbySalen"), "Till salen");
+  await s.page.waitForFunction(() => !joined && document.getElementById("salen").classList.contains("active"), null, { timeout: 15000 })
+    .catch(() => fynna(s.namn, "Till salen ledde inte till salen"));
+  if (await s.page.evaluate(() => location.hash.includes("torn="))) fynna(s.namn, "länken står kvar i salen");
+  const rad = s.page.locator("#salenLista .salenRad:not([disabled])").first();
+  await rad.waitFor({ timeout: 15000 });
+  await tryck(s, rad, "tornet i salen");
+  await tryck(s, s.page.locator("#salenKlivIn:not([disabled])"), "Kliv in");
+  await s.page.waitForFunction(() => joined && state && state.phase === "lobby", null, { timeout: 20000 })
+    .catch(() => fynna(s.namn, "kom inte in i tornet igen från salen"));
+  if (!(await s.page.evaluate(() => location.hash.includes("torn=")))) fynna(s.namn, "länken saknas i tornet");
+  if (!(await s.page.evaluate(() => window.provLaddning === 1))) fynna(s.namn, "sidan laddades om mellan salen och tornet");
+  logga(`${s.namn} gick till salen och in igen`);
+}
+
 // draget för en spelare: datorn trycker en pil mot en öppen dörr, och den
 // lilla datorn klickar på tangenten vid en dörr.
 async function spela(s) {
@@ -351,6 +372,7 @@ try {
   await gaIn(dator);
   await gaIn(lilla);
   logga("båda är inne i tornet");
+  await utOchIn(lilla);
   const gjort = { minikort: false, omladdning: false };
   const runda = new Map();
   while (!klar) {
