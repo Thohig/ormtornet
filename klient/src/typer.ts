@@ -31,6 +31,7 @@ export interface Vandrare {
   klassModell?: Modell; // modell i klasser.json
   gjorde?: string; // det vandraren gjorde under rundan: anfall, ta, sok, drick, garden eller fast
   traffad?: boolean; // vandraren blev skadad under rundan
+  tillstand?: string[]; // det som syns på figuren: gift, morker, blick, guld
 }
 
 // Modell är färgen och storleken på en modell, från modell i klasser.json

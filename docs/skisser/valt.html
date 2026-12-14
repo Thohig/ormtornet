@@ -73,6 +73,8 @@
 <p class="om" style="margin-top:18px">De fem varelserna som de ser ut i spelet. De dyker upp, står, anfaller, blir träffade, är trötta efter en lång strid och dör, var och en på sitt sätt.</p>
 <div class="ruta"><p class="etikett"><b>Rörelserna</b> · anfall, garden, sök, dryck, träffad, fast · <span id="v-rorelser-fas"></span></p><canvas id="v-rorelser"></canvas></div>
 
+<div class="ruta"><p class="etikett"><b>Tillstånden</b> · gift, ormens blick, det klingande guldet, alla tre</p><canvas id="v-tillstand"></canvas></div>
+
 <div class="ruta"><p class="etikett"><b>Det bleka mångbenta · Det långa väsande · Gestalten i fjällrustning · Den grönaktiga skepnaden · Väsenet av vita ben</b> · <span id="v-varelser-fas"></span></p><canvas id="v-varelser"></canvas></div>
 
 <h2>Stegen</h2>
@@ -81,10 +83,10 @@
   <tr><td>6. Städningen</td><td>De borttagna klasserna och parera och undan bort ur figurernas kod.</td><td><span class="chip byggt">byggt</span></td></tr>
   <tr><td>8. Klasserna i väg C</td><td>De sex klasserna omritade, med kantljuset. Ersätter steg 2.</td><td><span class="chip byggt">byggt</span></td></tr>
   <tr><td>8. Varelserna i väg C</td><td>De fem varelserna omritade, med nya rörelser när de dör. Benväsenet och kryparen har smutsigare färger, så att de är mörka även nära facklan.</td><td><span class="chip byggt">byggt</span></td></tr>
-  <tr><td>1. Ljuspölen</td><td>En ljusfläck under den egna vandraren, som blir svagt rödare på nivå 3 och 4.</td><td><span class="chip nasta">nästa</span></td></tr>
-  <tr><td>3. Rörelserna</td><td>Armen svingar vapnet i anfallet, egna rörelser för garden och att sitta fast, handen i sök och dryck, rött sken vid träff.</td><td><span class="chip senare">senare</span></td></tr>
-  <tr><td>4. Tillstånden</td><td>Gift, mörker, ormens blick och klingande guld syns på figuren.</td><td><span class="chip senare">senare</span></td></tr>
-  <tr><td>7. Varelsernas rörelser</td><td>Först anfallet och att de dyker upp, sedan vilan, tröttheten och ormens öga och tunga.</td><td><span class="chip senare">senare</span></td></tr>
+  <tr><td>1. Ljuspölen</td><td>En ljusfläck under den egna vandraren, som blir svagt rödare på nivå 3 och 4.</td><td><span class="chip byggt">byggt</span></td></tr>
+  <tr><td>3. Rörelserna</td><td>Armen svingar vapnet i anfallet, egna rörelser för garden och att sitta fast, handen i sök och dryck, den röda ringen vid träff som förut.</td><td><span class="chip byggt">byggt</span></td></tr>
+  <tr><td>4. Tillstånden</td><td>Gift, ormens blick och klingande guld syns på figuren, för en själv och den man möter; i mörkret har man ingen ljuspöl. Lågt liv syns inte.</td><td><span class="chip byggt">byggt</span></td></tr>
+  <tr><td>7. Varelsernas rörelser</td><td>De dyker upp, anfaller och tar emot slag på sitt sätt och lutar sig fram när striden är lång. Ormen smakar luften, glipar med ett öga och sveper med huvudet när den vaknar.</td><td><span class="chip byggt">byggt</span></td></tr>
   <tr><td>5. Säcken</td><td>Säcken växer med guldet.</td><td><span class="chip inte">inte nu</span></td></tr>
   <tr><td>2. Klassen i siluetten</td><td>Större kännetecken på de gamla figurerna.</td><td><span class="chip inte">ersatt av väg C</span></td></tr>
 </table>
@@ -93,12 +95,12 @@
 <p class="om">Väg C är valt. Svaren på de andra frågorna är mina förslag och gäller tills du säger något annat.</p>
 <ol class="fragor">
   <li>Vilken väg ska figurerna gå?<br><span class="chip valt">valt</span> <span class="svar">Väg C, egna figurer, mörkare.</span></li>
-  <li>Ska alla stegen byggas?<br><span class="chip forslag">förslag</span> <span class="svar">Alla utom säcken, ett i taget med ett stopp efter varje.</span></li>
-  <li>Får tornet skicka de andras gift, blick och klingande guld till den som står i samma rum?<br><span class="chip forslag">förslag</span> <span class="svar">Ja, men inte lågt liv, som säger för mycket om den man kanske ska slåss mot.</span></li>
-  <li>Ska säcken visa guldet?<br><span class="chip forslag">förslag</span> <span class="svar">Nej, inte nu. Vinken säger redan om den andra bär mer, och en säck som syns på håll gör jakten för lätt.</span></li>
-  <li>Ska den egna ljuspölen bli rödare med avslöjandet?<br><span class="chip forslag">förslag</span> <span class="svar">Ja, svagt och först på nivå 3 och 4.</span></li>
-  <li>Blender?<br><span class="chip forslag">förslag</span> <span class="svar">Nej. Väg C görs i kod, och docs/blender.md vilar som förut.</span></li>
-  <li>Varelsernas rörelser?<br><span class="chip forslag">förslag</span> <span class="svar">Anfallet och att de dyker upp först, för alla fem. Vilan, tröttheten och ormens tillägg sist.</span></li>
+  <li>Ska alla stegen byggas?<br><span class="chip valt">valt</span> <span class="svar">Alla utom säcken, ett i taget med ett stopp efter varje.</span></li>
+  <li>Får tornet skicka de andras gift, blick och klingande guld till den som står i samma rum?<br><span class="chip valt">valt</span> <span class="svar">Ja, men inte lågt liv, som säger för mycket om den man kanske ska slåss mot.</span></li>
+  <li>Ska säcken visa guldet?<br><span class="chip valt">valt</span> <span class="svar">Nej, inte nu. Vinken säger redan om den andra bär mer, och en säck som syns på håll gör jakten för lätt.</span></li>
+  <li>Ska den egna ljuspölen bli rödare med avslöjandet?<br><span class="chip valt">valt</span> <span class="svar">Ja, svagt och först på nivå 3 och 4.</span></li>
+  <li>Blender?<br><span class="chip valt">valt</span> <span class="svar">Nej. Väg C görs i kod, och docs/blender.md vilar som förut.</span></li>
+  <li>Varelsernas rörelser?<br><span class="chip valt">valt</span> <span class="svar">Anfallet och att de dyker upp först, för alla fem. Vilan, tröttheten och ormens tillägg sist.</span></li>
 </ol>
 <p class="not">Klasserna och varelserna ritas med <code>klient/src/modeller.ts</code>, samma kod som spelet.</p>
 

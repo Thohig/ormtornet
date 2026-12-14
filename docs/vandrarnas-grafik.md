@@ -1,10 +1,11 @@
 # Vandrarnas grafik
 
 Förslag 2026-12-14. Användaren valde väg C (egna figurer, mörkare) samma
-dag. Byggt: städningen (steg 6), de sex klasserna och de fem varelserna
-i väg C, med kantljuset och varelsernas nya dödsrörelser. Kvar: resten
-av steg 1 (ljuspölen), rörelserna (3), tillstånden (4) och resten av
-varelsernas rörelser (7). Skisserna
+dag och bad sedan om alla stegen utom säcken. Byggt: städningen (steg
+6), de sex klasserna och de fem varelserna i väg C med kantljuset och
+nya dödsrörelser, ljuspölen (1), rörelserna (3), tillstånden (4) och
+varelsernas och ormens rörelser (7). Säcken (5) byggs inte nu, och steg
+2 ersattes av väg C. Skisserna
 visar figurerna från före väg C ur en kopia
 (`klient/skiss/modeller-forr.ts`). Det som är valt och byggt visas på
 [skisser/valt.html](skisser/valt.html), med klasserna och varelserna

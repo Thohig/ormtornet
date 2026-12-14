@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import * as G from "../src/modeller";
 import { KARTA_PPU, vy, starta } from "./scen";
-import { RORELSE_MS, rorelse } from "../src/rorelser";
+import { RORELSE_MS, rorelse, tillstandEffekter } from "../src/rorelser";
 
 const KLASSER = ["legoknekt", "tjuv", "ortkvinna", "kartritare", "ormtjusare", "pilgrim"];
 const FARGER = ["#ffcc66", "#66e0ff", "#ff7a9a", "#9dff7a", "#c9a0ff", "#ff9a3c", "#3fd0b0", "#f2f2f2"]; // PLAYER_COLORS i web/map.js
@@ -82,6 +82,27 @@ if (rrad) {
       }
     });
   };
+}
+
+// Tillstånden på figuren: gift, ormens blick, det klingande guldet och
+// alla tre.
+const TILLSTAND = [["gift"], ["blick"], ["guld"], ["gift", "blick", "guld"]];
+const trad = $("v-tillstand");
+if (trad) {
+  const v = vy(trad, 900, 260, KARTA_PPU * 1.9, new THREE.Vector3(0, 1.1, 0));
+  const figs = TILLSTAND.map((vis, i) => {
+    const k = KLASSER[i + 1];
+    const f = G.miniatyr(G.vandrare(k, FARGER[i + 1]), FARGER[i + 1]);
+    f.grupp.position.set((i - 1.5) * 2.0, 0, -(i - 1.5) * 2.0);
+    f.grupp.rotation.y = 0.45;
+    v.scen.add(f.grupp);
+    return { f, vis, eff: undefined as THREE.Group | undefined };
+  });
+  v.rita = (t) =>
+    figs.forEach((x) => {
+      x.f.steg(t, false);
+      x.eff = tillstandEffekter(x.f.grupp, x.eff, x.vis, t);
+    });
 }
 
 // Varelserna i spelet nu. De står en stund, går en stund och dör, så att

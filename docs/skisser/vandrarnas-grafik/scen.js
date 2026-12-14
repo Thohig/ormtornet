@@ -14406,9 +14406,15 @@ function xd() {
 		return r.addColorStop(0, "rgba(0,0,0,0)"), r.addColorStop(1, "rgba(0,0,0,0.45)"), t.fillStyle = r, t.fillRect(0, 0, 512, 512), gd(e);
 	});
 }
+function Sd() {
+	return vd("sken", () => {
+		let [e, t] = hd(128, 128), n = t.createRadialGradient(64, 64, 0, 64, 64, 62);
+		return n.addColorStop(0, "rgba(255,255,255,0.9)"), n.addColorStop(.35, "rgba(255,255,255,0.4)"), n.addColorStop(1, "rgba(255,255,255,0)"), t.fillStyle = n, t.fillRect(0, 0, 128, 128), gd(e);
+	});
+}
 // skiss/scen.ts
-var Sd = new K(30, 26, 30).normalize(), Cd = [];
-function wd(e, t, n, r, i, a = () => {}) {
+var Cd = new K(30, 26, 30).normalize(), wd = [];
+function Td(e, t, n, r, i, a = () => {}) {
 	let o = new Jt(), s = xd().clone();
 	s.wrapS = s.wrapT = l, s.repeat.set(40 / 6, 40 / 6), s.needsUpdate = !0;
 	let c = new Eo({ map: s }), u = new Mr(new so(40, 40), c);
@@ -14420,7 +14426,7 @@ function wd(e, t, n, r, i, a = () => {}) {
 	let p = new Os(16754250, 34, 12, 1.5);
 	p.position.set(i.x, 2.6, i.z), o.add(p);
 	let m = new ks(-t / 2 / r, t / 2 / r, n / 2 / r, -n / 2 / r, 1, 400);
-	m.position.copy(i).addScaledVector(Sd, 150), m.lookAt(i), e.width = t * Ed, e.height = n * Ed, e.style.width = t + "px", e.style.height = n + "px";
+	m.position.copy(i).addScaledVector(Cd, 150), m.lookAt(i), e.width = t * Dd, e.height = n * Dd, e.style.width = t + "px", e.style.height = n + "px";
 	let h = {
 		scen: o,
 		kam: m,
@@ -14431,36 +14437,36 @@ function wd(e, t, n, r, i, a = () => {}) {
 		golv: c,
 		rita: a
 	};
-	return Cd.push(h), h;
+	return wd.push(h), h;
 }
-function Td(e, t) {
+function Ed(e, t) {
 	e.fackla.color.set(t >= 4 ? 16734778 : 16754250), e.golv.color.set(t >= 4 ? 13666424 : 16777215);
 }
-var Ed = Math.min(window.devicePixelRatio || 1, 2), Dd = new fd({ antialias: !0 });
-Dd.setPixelRatio(Ed), Dd.setClearColor(986121), Dd.shadowMap.enabled = !0, Dd.shadowMap.type = 1, Dd.setSize(1400, 700);
-var Od = () => {
+var Dd = Math.min(window.devicePixelRatio || 1, 2), Od = new fd({ antialias: !0 });
+Od.setPixelRatio(Dd), Od.setClearColor(986121), Od.shadowMap.enabled = !0, Od.shadowMap.type = 1, Od.setSize(1400, 700);
+var kd = () => {
 	let e = /t=(\d+)/.exec(location.hash);
 	return e ? Number(e[1]) : null;
-}, kd = 0;
-function Ad(e) {
-	if (requestAnimationFrame(Ad), e - kd < 30) return;
-	kd = e;
-	let t = Od();
+}, Ad = 0;
+function jd(e) {
+	if (requestAnimationFrame(jd), e - Ad < 30) return;
+	Ad = e;
+	let t = kd();
 	t !== null && (e = t);
-	for (let t of Cd) {
-		if (!jd(t.ut)) continue;
-		t.rita(e), Dd.setViewport(0, 0, t.w, t.h), Dd.setScissor(0, 0, t.w, t.h), Dd.setScissorTest(!0), Dd.render(t.scen, t.kam);
+	for (let t of wd) {
+		if (!Md(t.ut)) continue;
+		t.rita(e), Od.setViewport(0, 0, t.w, t.h), Od.setScissor(0, 0, t.w, t.h), Od.setScissorTest(!0), Od.render(t.scen, t.kam);
 		let n = t.ut.getContext("2d");
 		n.clearRect(0, 0, t.ut.width, t.ut.height);
-		let r = Dd.domElement.height;
-		n.drawImage(Dd.domElement, 0, r - t.h * Ed, t.w * Ed, t.h * Ed, 0, 0, t.ut.width, t.ut.height);
+		let r = Od.domElement.height;
+		n.drawImage(Od.domElement, 0, r - t.h * Dd, t.w * Dd, t.h * Dd, 0, 0, t.ut.width, t.ut.height);
 	}
 }
-function jd(e) {
+function Md(e) {
 	let t = e.getBoundingClientRect();
 	return t.bottom > -50 && t.top < window.innerHeight + 50;
 }
-function Md() {
-	requestAnimationFrame(Ad);
+function Nd() {
+	requestAnimationFrame(jd);
 }
-export { p as $, N as A, Zo as At, is as B, Ps as C, uo as Ct, Kn as D, po as Dt, Un as E, fo as Et, Ci as F, Mr as G, Qn as H, h as I, To as J, br as K, _ as L, yi as M, di as N, Po as O, G as Ot, wi as P, m as Q, g as R, io as S, $n as St, ii as T, us as Tt, We as U, Ms as V, Y as W, d as X, wo as Y, f as Z, Ri as _, Wr as _t, ec as a, so as at, ss as b, Es as bt, Li as c, Ti as ct, Ni as d, Yo as dt, qo as et, Xi as f, l as ft, zi as g, Yr as gt, J as h, _a as ht, Qo as i, ws as it, ao as j, M as k, K as kt, On as l, Zs as lt, X as m, oe as mt, Md as n, oo as nt, Gr as o, Os as ot, u as p, co as pt, Eo as q, wd as r, ks as rt, un as s, Ai as st, Td as t, zt as tt, Hn as u, Ge as ut, js as v, Pn as vt, Xr as w, st as wt, Bt as x, pr as xt, to as y, lo as yt, se as z };
+export { m as $, M as A, K as At, se as B, io as C, $n as Ct, Un as D, fo as Dt, ii as E, us as Et, wi as F, Y as G, Ms as H, Ci as I, Eo as J, Mr as K, h as L, ao as M, yi as N, Kn as O, po as Ot, di as P, f as Q, _ as R, Bt as S, pr as St, Xr as T, st as Tt, Qn as U, is as V, We as W, wo as X, To as Y, d as Z, zi as _, Yr as _t, Qo as a, ws as at, to as b, lo as bt, un as c, Ai as ct, Hn as d, Ge as dt, p as et, Ni as f, Yo as ft, J as g, _a as gt, X as h, oe as ht, Sd as i, ks as it, N as j, Zo as jt, Po as k, G as kt, Li as l, Ti as lt, u as m, co as mt, Nd as n, zt as nt, ec as o, so as ot, Xi as p, l as pt, br as q, Td as r, oo as rt, Gr as s, Os as st, Ed as t, qo as tt, On as u, Zs as ut, Ri as v, Wr as vt, Ps as w, uo as wt, ss as x, Es as xt, js as y, Pn as yt, g as z };

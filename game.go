@@ -830,6 +830,9 @@ type playerView struct {
 	ClassModel *ModelLook `json:"klassModell,omitempty"` // färg och storlek på figuren
 	Did        string     `json:"gjorde,omitempty"`      // det vandraren gjorde under rundan, för figuren
 	Hit        bool       `json:"traffad,omitempty"`     // vandraren blev skadad under rundan
+	// Marks är tillstånden som syns på figuren: gift, mörker, ormens blick
+	// och det klingande guldet (figureMarks). Bara för den som syns.
+	Marks []string `json:"tillstand,omitempty"`
 }
 
 type roomView struct {
@@ -1092,7 +1095,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 			Online: p.present(), Bot: p.bot != nil, Status: p.Status, Ready: p.Ready,
 			AIRost: g.aiVoteOf(p), FroRost: g.seedVoteOf(p), Onskan: g.wishOf(p),
 			Chosen: p.Action != "", Treasure: -1, AI: p.takenOver, Class: g.classLabel(p), ClassID: g.classID(p), ClassModel: g.classModel(p),
-			Did: p.did, Hit: p.hit,
+			Did: p.did, Hit: p.hit, Marks: g.figureMarks(p),
 		}
 		if p == me || g.phase == phaseEnd {
 			pv.Treasure = p.Treasure
@@ -1100,7 +1103,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		if p.Cellar > 0 || (blind && p != me) || (p != me && !g.sees(me, p)) {
 			pv.Hidden = true
 			pv.X, pv.Y = -1, -1
-			pv.Did, pv.Hit = "", false
+			pv.Did, pv.Hit, pv.Marks = "", false, nil
 		}
 		st.Players = append(st.Players, pv)
 	}
@@ -2300,4 +2303,27 @@ func (g *Game) visibilityKey(p *Player) string {
 		return "synlighet_kartritare"
 	}
 	return "synlighet_egen"
+}
+
+// figureMarks är tillstånden som syns på vandrarens figur på kartan (steg 4
+// i docs/vandrarnas-grafik.md): gift, mörker, ormens blick och det
+// klingande guldet. Livet syns aldrig.
+func (g *Game) figureMarks(p *Player) []string {
+	if g.phase != phasePlay || p.Status != statusIn {
+		return nil
+	}
+	var out []string
+	if p.Poison > 0 {
+		out = append(out, "gift")
+	}
+	if p.Dark > 0 {
+		out = append(out, "morker")
+	}
+	if g.gazeOn == p.ID && g.gazeRounds > 0 {
+		out = append(out, "blick")
+	}
+	if g.bountyOn == p.ID && g.bountyRounds > 0 {
+		out = append(out, "guld")
+	}
+	return out
 }

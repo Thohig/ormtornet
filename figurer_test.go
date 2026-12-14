@@ -99,3 +99,26 @@ func TestNewMonsterForTheMap(t *testing.T) {
 		t.Fatal("varelsen är fortfarande ny")
 	}
 }
+
+// Kartan får se gift, mörker, blicken och det klingande guldet på
+// vandraren, men inte på den som inte syns.
+func TestFigureMarks(t *testing.T) {
+	g, a, b := startTwo(t)
+	p, q := a.player, b.player
+	p.Poison, p.Dark = 2, 1
+	g.gazeOn, g.gazeRounds = p.ID, 3
+	g.bountyOn, g.bountyRounds = p.ID, 3
+	got := viewOf(g.stateFor(p), p).Marks
+	want := []string{"gift", "morker", "blick", "guld"}
+	if len(got) != len(want) {
+		t.Fatalf("tillstånd = %v", got)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("tillstånd = %v", got)
+		}
+	}
+	if v := viewOf(g.stateFor(q), p); v.Hidden && len(v.Marks) > 0 {
+		t.Fatalf("den dolda visar %v", v.Marks)
+	}
+}

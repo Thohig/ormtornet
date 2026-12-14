@@ -7,7 +7,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import * as I from "./inredning";
 import * as K from "./krita";
 import * as M from "./modeller";
-import { RORELSE_MS, rorelse } from "./rorelser";
+import { RORELSE_MS, rorelse, tillstandEffekter } from "./rorelser";
 import type { Figur } from "./modeller";
 import type { Rum, Tillstand, Utsnitt, Val } from "./typer";
 
@@ -136,6 +136,8 @@ interface Aktor {
   ring?: THREE.Mesh; // den egna vandrarens ring
   pol?: THREE.Mesh; // ljuspölen kring den egna vandraren
   trott?: boolean; // varelsen är trött efter en lång strid och lutar sig fram
+  tillstand?: string[]; // det som syns på figuren (gift, morker, blick, guld)
+  effekter?: THREE.Group; // bubblorna, blicken och gnistorna
 }
 
 const DOD_MS = 1300;
@@ -1022,7 +1024,9 @@ float puls() {
         p.x, p.y, x, z,
       );
       a.dod = dod;
-      this.egenRing(a, p.id === state.you && !dod ? farg : "");
+      a.tillstand = p.tillstand || [];
+      // I mörkret har man ingen ljuspöl: ens lykta har slocknat.
+      this.egenRing(a, p.id === state.you && !dod && !a.tillstand.includes("morker") ? farg : "");
       sedda.add("v" + p.id);
     });
     (state.monsters || []).forEach((m) => {
@@ -1132,6 +1136,12 @@ float puls() {
     return a;
   }
 
+  // figurTillstand visar tillstånden på figuren (tillstandEffekter i
+  // rorelser.ts).
+  private figurTillstand(a: Aktor, t: number): void {
+    a.effekter = tillstandEffekter(a.hall, a.effekter, a.dod ? [] : a.tillstand || [], t);
+  }
+
   // dorrMellan säger om det finns en dörr mellan grannrummen (ox, oy) och
   // (rx, ry), sett från något av dem.
   private dorrMellan(ox: number, oy: number, rx: number, ry: number): boolean {
@@ -1218,6 +1228,7 @@ float puls() {
       modell.rotation.set(0, 0, 0);
       if (!a.dod || a.dodStart !== -Infinity) a.fig.steg(t, gar);
       this.gorRorelse(a, modell, t, gar);
+      this.figurTillstand(a, t);
       if (a.trott && !a.dod) {
         // Trött efter en lång strid: lutar sig fram och sjunker lite.
         modell.rotation.x += 0.16;

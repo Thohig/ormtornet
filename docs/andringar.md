@@ -6,6 +6,18 @@ spelar.
 
 ## 2026-12-14
 
+### Tillstånden på figurerna
+
+- Det som står på tillståndskorten syns också på figuren på kartan, för
+  en själv och för den man möter i rummet (steg 4 i
+  docs/vandrarnas-grafik.md): gift som gröna bubblor som stiger, ormens
+  blick som ett gult öga som svävar ovanför huvudet och det klingande
+  guldet som gnistor vid bältet. I mörkret har man ingen ljuspöl. Livet
+  syns inte.
+- Tornet skickar tillstånden (`tillstand`) bara för vandrare som syns.
+- Sidan med det vi valt (docs/skisser/valt.html) visar tillstånden, och
+  alla steg i förslaget står där som byggda utom säcken.
+
 ### Varelsernas och ormens rörelser
 
 - En varelse som dyker upp när man kommer in gör det på sitt sätt:
