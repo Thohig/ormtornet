@@ -140,7 +140,7 @@
     "hjalp_logg": "<b>L</b>earlier rounds",
     "hjalp_redo": "<b>Enter</b>ready",
     "hjalp_visa": "<b>?</b>show and hide the controls",
-    "hjalp_tips": "Hold the mouse over your wanderer card at the top right, or click a card, to see what it means.",
+    "hjalp_tips": "Hold the mouse over the signs at the top right to see what they mean.",
 
     "zoom_rad": "Zoom",
     "zoom_ut": "Further out",
@@ -178,9 +178,6 @@
     "slut_ai": "~ AI played part of the way",
     "slut_nytt_torn": "Enter: back to the lobby. When more than half want to, you all go there together and vote on the next wandering.",
 
-    "vk_kraft": "Might",
-    "vk_forsvar": "Defence",
-    "vk_tom": "empty slot",
     "bord_rubrik": "The table",
     "bord_ai": "The tower walks",
     "bord_ute": "Out",

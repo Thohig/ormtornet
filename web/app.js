@@ -1046,6 +1046,156 @@ function renderSide() {
   renderNow(me);
 }
 
+// Statusen står som tecken uppe till höger på kartan: klassen, liv, skatt,
+// drycker, tillstånd och föremålen. Varje tecken har en förklaring som syns
+// när musen är över det, eller efter ett tryck på en pekskärm.
+function renderHud(me) {
+  const box = $("status");
+  const bag = $("bag");
+  box.innerHTML = "";
+  bag.innerHTML = "";
+  if (!me) return;
+  const icon = (glyph, value, tip, cls) => {
+    const d = document.createElement("span");
+    d.className = "hudicon" + (cls ? " " + cls : "");
+    d.dataset.tip = tip;
+    d.tabIndex = 0;
+    const g = document.createElement("span");
+    g.className = "glyph";
+    g.textContent = glyph;
+    d.appendChild(g);
+    if (value !== "") {
+      const v = document.createElement("span");
+      v.className = "val";
+      v.textContent = value;
+      d.appendChild(v);
+    }
+    d.setAttribute("aria-label", tip);
+    box.appendChild(d);
+    return d;
+  };
+  const c = state.klass;
+  if (c) {
+    // Klassen står som ett litet klasskort; ett klick visar kortet stort.
+    const tip = t("tecken_klass", { namn: c.namn, beskrivning: c.beskrivning, styrka: c.styrka, svaghet: c.svaghet });
+    const old = icon("", "", tip, "klass");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = old.className;
+    b.dataset.tip = tip;
+    b.setAttribute("aria-label", tip);
+    b.appendChild(Kort.mini(c.bild));
+    b.addEventListener("click", () => showClassCard(c));
+    old.replaceWith(b);
+  }
+  if (me.status === "dod") {
+    icon("✕", "", t("tecken_dod"), "warn");
+  } else {
+    const low = state.hp <= Math.max(1, Math.floor(state.maxHp / 3));
+    icon("♥", state.hp + "/" + state.maxHp, t("tecken_liv", { liv: state.hp, max: state.maxHp }), low ? "warn" : "hp");
+  }
+  icon("¤", String(me.treasure), t("tecken_skatt", { guld: me.treasure }), "gold");
+  // Kraft och Försvar. Ett föremål som höjer värdet får det att lysa.
+  const strid = (glyph, n, plus, key) => {
+    let tip = t(key, { n });
+    if (plus) tip = t("tecken_plus", { text: tip, plus: (plus > 0 ? "+" : "−") + Math.abs(plus) });
+    icon(glyph, String(n), tip, plus > 0 ? "strid plus" : "strid");
+  };
+  if (state.kraft !== undefined) {
+    strid("⚔", state.kraft, state.kraftPlus || 0, "tecken_kraft");
+    strid("◆", state.forsvar, state.forsvarPlus || 0, "tecken_forsvar");
+  }
+  if (state.potions > 0) {
+    const tryck = pressWord("D");
+    icon("⚱", String(state.potions), state.potions === 1 ? t("tecken_dryck_en", { tryck }) : t("tecken_dryck_flera", { n: state.potions, tryck }), "");
+  }
+  // Tillstånden är små mörka kort först i väskans rad, så länge de varar,
+  // med rundorna kvar i hörnet (docs/nya-kortsorter.md). Ett klick visar
+  // kortet stort med förklaringen.
+  const conds = [];
+  if (me.status === "inne") {
+    if (state.cellar > 0) conds.push({ id: "kallare", bild: "kallare", text: t("tecken_kallare") });
+    if (state.stuck > 0) conds.push({ id: "fast", bild: "fallgaller", n: state.stuck, text: t(state.stuck === 1 ? "tecken_fast_en" : "tecken_fast_flera", { n: state.stuck }) });
+    if (state.poison > 0) conds.push({ id: "gift", bild: "dimma", text: t("tecken_gift") });
+    if (state.dark > 0) conds.push({ id: "morker", bild: "morker", text: t("tecken_morker") });
+    if (state.blick > 0) conds.push({ id: "blick", bild: "blick", n: state.blick, text: t("tecken_blick", { n: state.blick }) });
+    if (state.skottpeng > 0) conds.push({ id: "skottpeng", bild: "skottpeng", n: state.skottpeng, text: t("tecken_skottpeng", { n: state.skottpeng }) });
+  }
+  if (state.kompass) icon("✧", "", state.kompass, "");
+  if (state.pendel) icon("♁", "", state.pendel, "");
+  if (state.oga) icon("◉", "", state.oga, "");
+  renderPad(me);
+
+  // Väskan: en plats för varje föremål man kan bära, med föremålets tecken
+  // och namn. Under vandringen står de tomma platserna som en prick, så att
+  // man ser hur mycket det finns plats för. Ett nytt föremål lyser en stund.
+  for (const c of conds) {
+    const b = document.createElement("span");
+    b.dataset.slot = "t" + c.id;
+    b.className = "hudicon item kort mork tillstand";
+    const card = { bild: c.bild, rubrik: t("tillstand_" + c.id), text: c.text, mork: true };
+    if (c.n) card.hornet = String(c.n);
+    const mini = Kort.mini(card.bild, { rubrik: card.rubrik, text: card.text });
+    mini.dataset.kort = JSON.stringify(card);
+    mini.removeAttribute("title");
+    mini.setAttribute("aria-label", card.rubrik + ". " + c.text);
+    b.appendChild(mini);
+    if (c.n) {
+      const h = document.createElement("span");
+      h.className = "hornet";
+      h.textContent = String(c.n);
+      b.appendChild(h);
+    }
+    b.dataset.tip = c.text;
+    bag.appendChild(b);
+  }
+  const items = state.foremal || [];
+  const walking = state.phase === "spel" && me.status === "inne";
+  const slots = walking ? Math.max(items.length, state.maxForemal || 3) : items.length;
+  const now = performance.now();
+  for (let i = 0; i < slots; i++) {
+    const it = items[i];
+    const id = it ? it.id : "";
+    if (bagIds[i] !== id) {
+      if (id && bagIds[i] !== undefined) bagNewAt[i] = now;
+      bagIds[i] = id;
+    }
+    const b = document.createElement("span");
+    b.dataset.slot = "f" + i;
+    if (!it) {
+      b.className = "hudicon item empty";
+      b.textContent = "·";
+      b.tabIndex = 0;
+      b.dataset.tip = t("tecken_tom_plats", { max: state.maxForemal || 3 });
+      b.setAttribute("aria-label", b.dataset.tip);
+      bag.appendChild(b);
+      continue;
+    }
+    const fresh = now - (bagNewAt[i] || -Infinity);
+    b.className = "hudicon item kort" + (fresh < BAG_NEW_MS ? " fresh" : "") + (it.forbannad ? " mork" : "");
+    if (fresh < BAG_NEW_MS) b.style.animationDelay = -fresh + "ms";
+    // Föremålet står som ett litet kort med sin bild; ett klick visar det
+    // stort i kortvisningen (docs/nya-kortsorter.md). Förklaringen när man
+    // håller över det står kvar.
+    const card = itemCard(it);
+    const mini = Kort.mini(card.bild, { rubrik: card.rubrik, text: card.text });
+    mini.dataset.kort = JSON.stringify(card);
+    mini.removeAttribute("title");
+    b.appendChild(mini);
+    const hornet = it.rundor ? String(it.rundor) : it.kvar > 1 ? "×" + it.kvar : "";
+    if (hornet) {
+      const h = document.createElement("span");
+      h.className = "hornet";
+      h.textContent = hornet;
+      b.appendChild(h);
+    }
+    b.dataset.tip = it.namn + ". " + it.beskrivning + (it.rundor ? " " + t(it.rundor === 1 ? "foremal_vander_en" : "foremal_vander_flera", { n: it.rundor }) : "");
+    mini.setAttribute("aria-label", b.dataset.tip);
+    bag.appendChild(b);
+  }
+  if (!walking && !items.length) bagIds.length = 0;
+}
+
 // itemCard är föremålskortet: namnet, bilden, beskrivningen, Kraft och
 // Försvar som märken, och ordet förbannad när förbannelsen eller den andra
 // sidan har visat sig.

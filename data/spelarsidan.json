@@ -98,7 +98,7 @@
     "rum_kallarvalven": "Källarvalven",
     "rum_morker": "Mörker",
 
-    "_tecken": "Vandrarkortet uppe till höger på kartan och dess förklaringar. {tryck} är tryck_tangent.",
+    "_tecken": "Tecknen uppe till höger på kartan och deras förklaringar. {tryck} är tryck_tangent.",
     "tecken_du": "Du",
     "tecken_foremal": "Föremål",
     "tecken_klass": "{namn}\n{beskrivning}\n+ {styrka}\n− {svaghet}",
@@ -150,7 +150,7 @@
     "hjalp_logg": "<b>L</b>tidigare rundor",
     "hjalp_redo": "<b>Enter</b>redo",
     "hjalp_visa": "<b>?</b>visa och dölj styrningen",
-    "hjalp_tips": "Håll musen över vandrarkortet uppe till höger, eller klicka på ett kort, för att se vad det betyder.",
+    "hjalp_tips": "Håll musen över tecknen uppe till höger för att se vad de betyder.",
 
     "_zoom": "Zoomen i kartans hörn.",
     "zoom_rad": "Zoom",
@@ -192,9 +192,6 @@
     "slut_nytt_torn": "Enter: tillbaka till lobbyn. När fler än hälften vill går ni dit tillsammans och röstar om nästa vandring.",
 
     "_panel": "Panelerna Vandrare och Nu.",
-    "vk_kraft": "Kraft",
-    "vk_forsvar": "Försvar",
-    "vk_tom": "tom plats",
     "bord_rubrik": "Bordet",
     "bord_ai": "Tornet styr",
     "bord_ute": "Ute",
