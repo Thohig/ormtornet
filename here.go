@@ -206,6 +206,13 @@ type entryMsg struct {
 // står först i Din vandring, under Vandringen börjar.
 func (g *Game) entryCard(p *Player) {
 	parts := []string{}
+	if p.wishLost != "" {
+		// Någon annan fick klassen vandraren önskade (onskan.go).
+		if cl := g.data.class(p.wish); cl != nil {
+			parts = append(parts, g.data.Text("klass_onskan_tagen", "klass", upperFirst(cl.Kort), "namn", p.wishLost))
+		}
+		p.wishLost = ""
+	}
 	if p.classRandom {
 		parts = append(parts, g.data.Text("klass_slump"))
 		p.classRandom = false

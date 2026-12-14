@@ -332,6 +332,8 @@ type Player struct {
 	Corner      int     // porten vandraren börjar vid; lottas när vandrarna inte ser varandra
 	classID     string  // vald klass, tom om ingen
 	classRandom bool    // tornet valde klassen åt vandraren, för inträdeskortet
+	wish        string  // klassen vandraren önskar i lobbyn (onskan.go)
+	wishLost    string  // den som fick klassen vandraren önskade, för inträdeskortet
 	items       []*Item // föremål i väskan
 
 	lastDone     time.Time // senast människan gjorde något eller kom in (rosterna.go)
@@ -812,6 +814,7 @@ type playerView struct {
 	Ready      bool       `json:"ready"`
 	AIRost     *int       `json:"aiRost,omitempty"`  // hur många AI-spelare människan röstar på i lobbyn (klivin.go)
 	FroRost    uint64     `json:"froRost,omitempty"` // fröet människan röstar på i lobbyn (frovalet.go)
+	Onskan     string     `json:"onskan,omitempty"`  // klassen människan önskar i lobbyn (onskan.go)
 	Chosen     bool       `json:"chosen"`
 	Treasure   int        `json:"treasure"` // -1 om spelaren inte får veta
 	Bot        bool       `json:"bot"`
@@ -1065,6 +1068,9 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	if at := g.startAt(); !at.IsZero() {
 		st.DeadlineMs = max(0, time.Until(at).Milliseconds())
 	}
+	if g.phase == phaseLobby && g.cfg.Classes && me.bot == nil {
+		st.Offer = g.wishCards(me) // klasskorten att önska i lobbyn (onskan.go)
+	}
 	if g.phase == phaseChoose {
 		st.Offer = g.classCards(me)
 		st.DeadlineMs = max(0, time.Until(g.deadline).Milliseconds())
@@ -1083,7 +1089,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		pv := playerView{
 			ID: p.ID, Name: p.Name, Slot: p.Slot, X: p.X, Y: p.Y,
 			Online: p.present(), Bot: p.bot != nil, Status: p.Status, Ready: p.Ready,
-			AIRost: g.aiVoteOf(p), FroRost: g.seedVoteOf(p),
+			AIRost: g.aiVoteOf(p), FroRost: g.seedVoteOf(p), Onskan: g.wishOf(p),
 			Chosen: p.Action != "", Treasure: -1, AI: p.takenOver, Class: g.classLabel(p), ClassID: g.classID(p), ClassModel: g.classModel(p),
 			Did: p.did, Hit: p.hit,
 		}
@@ -1600,6 +1606,7 @@ func (g *Game) drawCorners() {
 func (g *Game) startGame() {
 	g.paused = false
 	g.seedWandering()
+	g.grantWishes() // önskningarna från lobbyn, efter fröet (onskan.go)
 	g.ensureClasses()
 	if g.towerSize() != g.size {
 		g.newTower() // fler eller färre vandrare än när tornet byggdes
@@ -2226,7 +2233,7 @@ func (g *Game) serve(conn msgConn) {
 		g.mu.Lock()
 		g.seen() // en spelare gör något, eller säger att sidan syns (puls)
 		switch m.T {
-		case "act", "ready", "klass", "ai", "fro":
+		case "act", "ready", "klass", "ai", "fro", "onska":
 			// En puls eller en ny förbindelse räknas inte (activity.go,
 			// rosterna.go).
 			g.lastDone = time.Now()
@@ -2258,6 +2265,8 @@ func (g *Game) serve(conn msgConn) {
 			g.SendJourney(c)
 		case "klass":
 			g.ChooseClass(c, m.Name)
+		case "onska":
+			g.Wish(c, m.Name)
 		}
 		g.mu.Unlock()
 	}

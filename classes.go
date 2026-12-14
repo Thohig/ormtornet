@@ -40,8 +40,9 @@ type classView struct {
 	Drycker     int    `json:"drycker,omitempty"`
 	Kraft       int    `json:"kraft"`
 	Forsvar     int    `json:"forsvar"`
-	Tagen       string `json:"tagen,omitempty"` // vem som har valt klassen, under klassvalet
-	Din         bool   `json:"din,omitempty"`   // klassen är den egna
+	Tagen       string `json:"tagen,omitempty"`  // vem som har valt klassen, under klassvalet
+	Din         bool   `json:"din,omitempty"`    // klassen är den egna, eller ens önskan i lobbyn
+	Onskas      int    `json:"onskas,omitempty"` // hur många som önskar klassen i lobbyn (onskan.go)
 }
 
 func viewOfClass(c *Class) *classView {
@@ -281,7 +282,7 @@ func (g *Game) ensureClasses() {
 		if len(free) == 0 {
 			continue
 		}
-		if p.bot == nil {
+		if p.bot == nil && p.wishLost == "" {
 			p.classRandom = true // står på inträdeskortet
 		}
 		g.chooseClass(p, free[g.rng.IntN(len(free))])
@@ -294,6 +295,7 @@ func (g *Game) resetClasses() {
 	for _, p := range g.players {
 		if p != nil {
 			p.classID = ""
+			p.wishLost = ""
 		}
 	}
 }

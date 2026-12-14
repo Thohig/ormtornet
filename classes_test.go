@@ -39,8 +39,9 @@ func withClass(t *testing.T, id string) (*Game, *Player, *Player) {
 func TestClassChoosing(t *testing.T) {
 	g, a, b := classGame(t)
 	pa, pb := a.player, b.player
-	if st := g.stateFor(pa); len(st.Offer) != 0 {
-		t.Fatal("korten syns redan i lobbyn")
+	// I lobbyn är korten till för att önska (onskan.go), inte för att välja.
+	if st := g.stateFor(pa); len(st.Offer) != len(g.data.Klasser) || st.Offer[0].Tagen != "" {
+		t.Fatalf("korten i lobbyn: %+v", st.Offer)
 	}
 	g.ChooseClass(a, "tjuv")
 	if pa.classID != "" {

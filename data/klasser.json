@@ -107,6 +107,9 @@
     "klass_slump": [
       "Du hann inte välja. Tornet bestämmer vem du är."
     ],
+    "klass_onskan_tagen": [
+      "{klass} gick till {namn}."
+    ],
     "klass_vald_ensam": [
       "Du är {klass}. Du går ensam."
     ],

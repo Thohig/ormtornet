@@ -55,6 +55,9 @@
     "klass_slump": [
       "You did not choose in time. The tower decides who you are."
     ],
+    "klass_onskan_tagen": [
+      "{klass} went to {namn}."
+    ],
     "klass_vald_ensam": [
       "You are {klass}. You go alone."
     ],

@@ -1,6 +1,7 @@
 # Klassen i lobbyn
 
-Förslag 2026-12-14. Inget är byggt eller bestämt.
+Förslag 2026-12-14, beslutat samma dag: A, med förslagets svar under Att
+bestämma (önskningarna syns, lott vid krock, ett val).
 
 Användaren vill att vandrarna väljer klass medan de väntar i lobbyn, i
 stället för på en egen skärm efter den, och frågade hur det går ihop med
