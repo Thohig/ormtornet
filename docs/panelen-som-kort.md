@@ -2,6 +2,14 @@
 
 Förslag 2026-12-14. Inget är byggt.
 
+Skisserna står i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html),
+byggda med spelets egna kort och bilder. Öppna dem från repots rot med en
+enkel webbserver (konfigurationen `kortbilder` i `.claude/launch.json`):
+
+    python3 -m http.server 8095
+
+och gå till <http://localhost:8095/docs/skisser/panelen-som-kort.html>.
+
 Användaren vill ersätta hela vandringspanelen och allt den gör med
 spelkort, och undersöka om spelkort kan kombineras på något sätt.
 
@@ -218,8 +226,9 @@ vid dörrarna står kvar för att gå.
 
 ## Stegen
 
-0. **Skisser** i `docs/skisser/panelen-som-kort.html` med spelets egna
-   kort, som skisserna för nya-kortsorter.md, på datorn och telefonen.
+0. **Skisser** (gjorda 2026-12-14) i `docs/skisser/panelen-som-kort.html`
+   med spelets egna kort, på datorn och telefonen, och kombinationerna
+   A–E.
 1. **Bordet med rummet och draget**: rumskortet och draget blir kort på
    bordet, svaret vänder draget. Panelen finns kvar för läget och
    rundorna.

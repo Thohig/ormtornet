@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skisser: panelen som kort</title>
+<!--
+  Skisser till docs/panelen-som-kort.md. Korten byggs med spelets egna
+  stilar (web/style.css) och bilder (web/kort.js), så att de ser ut som i
+  spelet. Inget här är byggt. Öppna från repots rot med en enkel
+  webbserver (konfigurationen kortbilder i .claude/launch.json):
+    python3 -m http.server 8095
+  och gå till http://localhost:8095/docs/skisser/panelen-som-kort.html
+-->
+<link rel="stylesheet" href="../../web/style.css">
+<style>
+  html, body { height: auto; overflow: auto; }
+  body { margin: 0; padding: 24px; background: #0b0c0e; color: var(--fg, #d8cfbf); font: 13px/1.5 Menlo, Monaco, monospace; }
+  h1 { font-size: 15px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--hi, #f0d890); margin: 0 0 4px; }
+  h2 { font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--hi, #f0d890); margin: 40px 0 6px; }
+  p.om { max-width: 80ch; margin: 0 0 14px; color: var(--chalk, #a89c88); }
+  .rad { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
+  .bord { position: relative; padding: 18px; border: 1px solid #2a2620; border-radius: 8px; background: radial-gradient(ellipse at 60% 40%, #2a2118, #0d0b09 75%); }
+  .etikett { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--chalk, #a89c88); margin: 0 0 8px; }
+  .not { max-width: 34ch; font-size: 12px; color: var(--chalk, #a89c88); margin-top: 8px; }
+  .pil { align-self: center; font-size: 28px; color: var(--hi, #f0d890); }
+
+  /* Korten: spelets .okort, uppvända. */
+  .skiss .okort { position: relative; perspective: 800px; display: block; flex: 0 0 auto; }
+  .skiss .okort .ok-inner { transform: rotateY(0deg); transition: none; }
+  .skiss .okort .ok-bild svg { display: block; width: 100%; height: 100%; }
+  .skiss .okort .ok-namn { text-align: center; }
+  .w64 { width: 64px; } .w78 { width: 78px; } .w96 { width: 96px; } .w120 { width: 120px; } .w150 { width: 150px; } .w170 { width: 170px; } .w190 { width: 190px; } .w220 { width: 220px; }
+  .w64 .ok-front, .w78 .ok-front { padding: 5px 5px 4px; }
+  .w64 .ok-namn, .w78 .ok-namn { font-size: 7px; letter-spacing: 0.08em; padding-bottom: 2px; }
+  .w64 .ok-bild { width: 48px; height: 42px; margin: 2px auto 0; }
+  .w78 .ok-bild { width: 60px; height: 52px; margin: 2px auto 0; }
+  .w64 .ok-text, .w78 .ok-text { font-size: 8px; }
+  .w96 .ok-front { padding: 6px 6px 5px; } .w96 .ok-namn { font-size: 8px; letter-spacing: 0.1em; } .w96 .ok-bild { width: 76px; height: 66px; } .w96 .ok-text { font-size: 9px; }
+  .w120 .ok-bild { width: 94px; height: 82px; } .w120 .ok-namn { font-size: 9px; letter-spacing: 0.12em; }
+  .w64 .ok-hornet, .w78 .ok-hornet { top: 3px; right: 3px; transform: scale(0.75); }
+
+  /* Baksidan upp, med en text på en remsa (draget som inte är valt, ett
+     känt rum, högen). */
+  .bak .ok-inner { transform: rotateY(180deg) !important; }
+  .bak .ok-front { visibility: hidden; }
+  .baktext { position: absolute; left: 8px; right: 8px; bottom: 10px; padding: 4px 5px; border-radius: 4px; background: rgba(241, 230, 200, 0.92); color: #2a1e12; font-size: 10px; line-height: 1.3; text-align: center; z-index: 2; }
+  .bakrubrik { font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: #6b4a24; display: block; }
+
+  /* Textkortet: rummet, utan bild. */
+  .textkort .ok-front { min-height: 150px; }
+  .textkort .ok-namn { font-size: 9px; letter-spacing: 0.1em; text-transform: none; font-style: italic; }
+  .textkort .ok-text { font-size: 10.5px; line-height: 1.45; margin-top: 6px; max-height: 108px; overflow: hidden; position: relative; }
+  .textkort .ok-text .ser { color: #5a3a14; }
+  .textkort .mer { text-align: right; font-size: 10px; color: #6b4a24; margin-top: 2px; }
+  .textkort.stort .ok-text { max-height: none; font-size: 12px; }
+  .textkort.mork .ok-front { background: radial-gradient(ellipse at 50% 40%, #2a2420, #0e0c0a); color: #a89c88; border-color: #000; }
+  .textkort.mork .ok-namn { border-color: #3a352c; }
+  .textkort.mork .ok-text { display: flex; align-items: center; justify-content: center; min-height: 100px; font-style: italic; }
+
+  /* Draget. */
+  .ok-pil { position: absolute; left: 50%; top: 50%; width: 1.5em; height: 1.5em; margin: -0.75em 0 0 -0.75em; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f1e4c6; border: 1.5px solid #8a6a3a; font-size: 24px; font-weight: bold; color: #2a1e12; }
+  .w64 .ok-pil, .w78 .ok-pil { font-size: 15px; }
+  .svagt .ok-bild { opacity: 0.45; filter: grayscale(1); }
+  .svagt .ok-text { font-style: italic; }
+  .markning { text-align: center; font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6a1408; margin-top: 2px; }
+
+  /* Prickar: livet, sömnen och låsen. */
+  .pips { display: flex; gap: 3px; justify-content: center; margin: 4px 0 2px; flex-wrap: wrap; }
+  .pips i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #6a1a08; background: #a8321a; }
+  .pips i.tom { background: transparent; }
+  .pips.somn i { border-color: #3a4a20; background: #5b6b34; }
+  .pips.somn i.tom { background: transparent; }
+  .pips.las i { border-radius: 2px; border-color: #3a3428; background: #6a6050; }
+  .pips.las i.tom { background: transparent; }
+  .utsikt { text-align: center; font-size: 9.5px; border-top: 1px solid #b89a68; padding-top: 3px; margin-top: 3px; }
+  .utsikt b { font-weight: normal; color: #6a1a08; }
+  .tangent { text-align: center; font-size: 10px; color: var(--chalk, #a89c88); margin-top: 5px; }
+  .tangent b { display: inline-block; min-width: 14px; padding: 0 3px; border: 1px solid #5a5040; border-radius: 3px; color: var(--fg, #d8cfbf); font-weight: normal; }
+  .knappkort { cursor: pointer; }
+  .knappkort .ok-front { box-shadow: 0 0 0 2px #c9a24f, 0 6px 22px rgba(0, 0, 0, 0.75); }
+
+  /* Bordet på kartan. */
+  .karta { position: relative; width: 900px; height: 470px; border: 1px solid #2a2620; border-radius: 8px; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 52% 46%, rgba(232, 168, 58, 0.18), transparent 34%),
+      repeating-linear-gradient(30deg, transparent 0 38px, rgba(138, 127, 110, 0.07) 38px 40px),
+      repeating-linear-gradient(-30deg, transparent 0 38px, rgba(138, 127, 110, 0.07) 38px 40px),
+      #0d0c0b; }
+  .karta .figur { position: absolute; left: 50%; top: 44%; width: 14px; height: 22px; margin-left: -7px; border-radius: 7px 7px 3px 3px; background: #e0b040; box-shadow: 0 0 14px #e8a83a; }
+  .karta .topp { position: absolute; left: 0; right: 0; top: 0; height: 30px; display: flex; align-items: center; gap: 14px; padding: 0 12px; background: rgba(12, 13, 15, 0.9); border-bottom: 1px solid #2a2620; font-size: 11px; color: var(--chalk, #a89c88); }
+  .karta .topp .sol { width: 120px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #e8a83a 62%, #3a352c 62%); }
+  .karta .topp .prick { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  .karta .tecknen { position: absolute; right: 12px; top: 40px; padding: 5px 8px; background: rgba(12, 13, 15, 0.85); border-radius: 6px; font-size: 12px; }
+  .karta .mini { position: absolute; left: 12px; top: 40px; width: 110px; height: 80px; border: 1px solid #3a352c; border-radius: 5px; background: rgba(12, 13, 15, 0.7); }
+  .karta .spelkort { position: absolute; right: 14px; top: 92px; }
+  .karta .bordet { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: flex-end; padding: 8px; border-radius: 8px; background: rgba(12, 13, 15, 0.55); }
+  .karta .bordet .lucka { width: 10px; }
+
+  /* Högen: korten i en hög med baksidan upp. */
+  .hog { position: relative; width: 64px; height: 92px; }
+  .hog .okort { position: absolute; left: 0; top: 0; }
+  .hog .okort:nth-child(1) { transform: translate(4px, 4px) rotate(4deg); }
+  .hog .okort:nth-child(2) { transform: translate(2px, 2px) rotate(-3deg); }
+  .hog .ok-front { min-height: 86px; }
+  .hogtal { position: absolute; right: -6px; top: -6px; z-index: 3; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #c9a24f; color: #2a1e12; font-size: 10px; line-height: 18px; text-align: center; }
+
+  /* Solfjädern: högen utbredd, runda för runda. */
+  .solfjader { display: flex; flex-direction: column; gap: 8px; width: 330px; max-height: 430px; overflow: auto; padding: 10px; border-radius: 8px; background: rgba(12, 13, 15, 0.85); border: 1px solid #3a352c; }
+  .runda { display: flex; gap: 6px; align-items: flex-start; }
+  .runda .nr { flex: 0 0 82px; font-size: 10px; letter-spacing: 0.1em; color: var(--chalk, #a89c88); padding-top: 4px; }
+  .runda .okort + .okort { margin-left: -18px; }
+
+  /* Telefonen. */
+  .telefon { width: 360px; height: 700px; border: 2px solid #3a352c; border-radius: 26px; overflow: hidden; position: relative; background: #0d0c0b; }
+  .telefon .topp { height: 54px; padding: 8px 12px; background: rgba(12, 13, 15, 0.95); border-bottom: 1px solid #2a2620; font-size: 11px; color: var(--chalk, #a89c88); }
+  .telefon .karta2 { position: absolute; left: 0; right: 0; top: 54px; bottom: 260px;
+    background: radial-gradient(ellipse at 50% 50%, rgba(232, 168, 58, 0.2), transparent 40%),
+      repeating-linear-gradient(30deg, transparent 0 30px, rgba(138, 127, 110, 0.08) 30px 32px), #0d0c0b; }
+  .telefon .karta2 .figur { position: absolute; left: 50%; top: 48%; width: 12px; height: 18px; margin-left: -6px; border-radius: 6px 6px 3px 3px; background: #e0b040; box-shadow: 0 0 12px #e8a83a; }
+  .telefon .bordrad { position: absolute; left: 0; right: 0; bottom: 120px; height: 140px; display: flex; gap: 6px; align-items: flex-end; padding: 6px 8px 8px; overflow-x: auto; background: rgba(12, 13, 15, 0.92); border-top: 1px solid #2a2620; }
+  .telefon .bordrad .textkort { flex: 0 0 150px; width: 150px; }
+  .telefon .bordrad .textkort .ok-front { min-height: 118px; }
+  .telefon .bordrad .textkort .ok-text { max-height: 66px; font-size: 9.5px; }
+  .telefon .knappar { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 34px); gap: 4px; justify-content: center; align-content: center; background: #0b0c0e; }
+  .telefon .knappar span { border: 1px solid #3a352c; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--chalk, #a89c88); }
+
+  /* Kombinationerna. */
+  .lagg { position: relative; width: 190px; height: 210px; }
+  .lagg .textkort { position: absolute; left: 0; top: 30px; }
+  .lagg .pa { position: absolute; left: 70px; top: 0; transform: rotate(7deg); z-index: 2; }
+  .andring { color: #8a2a18; }
+  .stapel { position: relative; }
+  .stapel::before, .stapel::after { content: ""; position: absolute; inset: 0; border-radius: 10px; background: #d9c79c; border: 3px solid #3a2414; z-index: -1; }
+  .stapel::before { transform: translate(5px, 5px) rotate(3deg); }
+  .stapel::after { transform: translate(9px, 9px) rotate(6deg); }
+  .flerpilar { position: absolute; inset: 0; }
+  .flerpilar span { position: absolute; width: 1.5em; height: 1.5em; line-height: 1.5em; text-align: center; border-radius: 50%; background: #f1e4c6; border: 1px solid #8a6a3a; color: #2a1e12; font-size: 11px; font-weight: bold; }
+  .par { display: flex; align-items: flex-end; gap: 0; }
+  .par .okort:first-child { transform: rotate(-6deg) translateX(14px); z-index: 0; }
+  .par .okort:last-child { z-index: 1; }
+  .hand { display: flex; gap: 0; padding: 26px 8px 12px; }
+  .hand .okort { margin-left: -14px; transition: transform 0.15s; }
+  .hand .okort:first-child { margin-left: 0; }
+  .hand .okort:nth-child(1) { transform: rotate(-12deg) translateY(10px); }
+  .hand .okort:nth-child(2) { transform: rotate(-6deg) translateY(3px); }
+  .hand .okort:nth-child(3) { transform: translateY(-12px); }
+  .hand .okort:nth-child(4) { transform: rotate(6deg) translateY(3px); }
+  .hand .okort:nth-child(5) { transform: rotate(12deg) translateY(10px); }
+  .hand .gra { opacity: 0.45; filter: grayscale(1); }
+  .gamla { opacity: 0.6; }
+  .panel-skiss { width: 300px; padding: 7px 11px 9px; border: 1px solid #3a352c; border-radius: 5px; background: rgba(12, 13, 15, 0.85); font-size: 12px; }
+  .panel-skiss h3 { margin: 0 0 4px; font-size: 11px; font-weight: normal; letter-spacing: 0.3em; color: var(--chalk, #a89c88); }
+  .panel-skiss .plan { color: var(--hi, #f0d890); }
+  .panel-skiss .del { border-top: 1px solid #2a2620; margin-top: 6px; padding-top: 6px; }
+  .panel-skiss .knapp { display: inline-block; margin-top: 6px; padding: 2px 8px; border: 1px solid #5a5040; border-radius: 4px; }
+</style>
+</head>
+<body class="skiss">
+<h1>Panelen som kort</h1>
+<p class="om">Skisser till docs/panelen-som-kort.md. Korten är spelets egna (ramen, pergamentet och bilderna); textkortet för rummet, prickarna för sömnen och låsen och högen är nya. Inget är byggt.</p>
+
+<h2>1. Bordet på kartan, på datorn</h2>
+<p class="om">Vandringspanelen nere till vänster blir ett bord med kort som varar: draget, rummet, det som gäller i rummet (här kammaren) och högen med tidigare rundor. Rundans spelkort vänds upp till höger som i dag och läggs i högen när det glider undan. Tecknen, tillståndskorten, väskan och minikartan står kvar.</p>
+<div class="rad">
+  <div class="karta" id="karta">
+    <div class="topp"><span class="sol"></span><span><i class="prick" style="background:#e0b040"></i><i class="prick" style="background:#40b0a0"></i><i class="prick" style="background:#60c0e8;opacity:.35"></i></span><span style="margin-left:auto">Runda 14 · 0:42</span><span style="border:1px solid #5a5040;border-radius:4px;padding:1px 8px">Redo</span></div>
+    <div class="mini"></div>
+    <div class="figur"></div>
+    <div class="tecknen">♥ 6/7 · ¤ 42 · ⚔ 2 · ⛨ 1 · ⚱ 1</div>
+    <div class="spelkort" id="kartaSpelkort"></div>
+    <div class="bordet" id="bordet"></div>
+  </div>
+  <div>
+    <div class="etikett">I dag: vandringspanelen</div>
+    <div class="panel-skiss">
+      <h3>NU</h3>
+      <div class="plan">Drag: norrut</div>
+      <div class="del">Ett rum med en brunn utan botten. Brunnskanten är blankpolerad. Ur djupet stiger en ljum, fuktig luft. Guld glimmar i en hög vid väggen.</div>
+      <div class="del">Ormen sover djupt ●●●○○<br>S för att ta skatt</div>
+      <div class="del"><span class="knapp">Tidigare rundor L</span></div>
+    </div>
+    <div class="not">Samma läge som bordet till vänster.</div>
+  </div>
+</div>
+
+<h2>2. Draget: kortet man lägger</h2>
+<p class="om">Draget ligger med baksidan upp tills man väljer, och vänds upp med draget. Ett drag som inte blev av vänder kortet tillbaka, svagt, med svaret. När AI:n styr har kortet märket. Den som har gått ut eller dött har sitt kort här i stället.</p>
+<div class="rad" id="dragen"></div>
+
+<h2>3. Rummet: ett textkort som varar</h2>
+<p class="om">Rumskortet blir ett kort utan bild. Rubriken är rummets korta beskrivning, aldrig namnet. Ett känt, tomt rum ligger med baksidan upp. Mörkret är ett svart kort, källarvalven bara Källarvalven. Ett klick visar hela texten stort.</p>
+<div class="rad" id="rummen"></div>
+
+<h2>4. Läget: kort så länge saken finns</h2>
+<p class="om">Kammaren med sömnmätaren som prickar, kistan med två lås, Dra tillbaka som ett kort som är knappen, motståndaren som flyttar ner på bordet och de andra vandrarna i rummet som små klasskort. Fast och källarvalven står redan som tillståndskort under tecknen.</p>
+<div class="rad" id="laget"></div>
+
+<h2>5. Högen och solfjädern</h2>
+<p class="om">Rundans kort läggs i högen. Ett klick eller L breder ut den runda för runda, den senaste överst, med draget först i varje runda (kombination C) och tysta rundor ihopslagna (B). Inträdeskortet ligger underst.</p>
+<div class="rad">
+  <div class="bord"><div class="etikett">Högen på bordet</div><div id="hogen"></div><div class="not">Talet är rundan som ligger överst.</div></div>
+  <div><div class="etikett">Utbredd (L)</div><div class="solfjader" id="solfjader"></div></div>
+</div>
+
+<h2>6. På telefonen</h2>
+<p class="om">Bordet är en rad under kartan, ovanför knapparna, som rullar i sidled. Rummet är bredare med de första raderna synliga; ett tryck visar hela. Rundans spelkort står som i dag, mindre, nere till höger på kartan.</p>
+<div class="rad">
+  <div class="telefon">
+    <div class="topp">☀ ▬▬▬▬▬▬▭▭ &nbsp; ● ● ○ &nbsp; Redo<br>♥ 6/7 · ¤ 42 · ⚔ 2 · ⛨ 1</div>
+    <div class="karta2"><div class="figur"></div></div>
+    <div class="bordrad" id="telbord"></div>
+    <div class="knappar"><span></span><span>↑</span><span></span><span>←</span><span>·</span><span>→</span><span>S</span><span>↓</span><span>D</span></div>
+  </div>
+  <div class="not" style="max-width:40ch">Raden rullar: draget, rummet, kammaren och högen ryms, en strid lägger motståndaren först. Kartan får samma höjd som i dag, eftersom bordet ersätter panelens rader.</div>
+</div>
+
+<h2>7. Kombinationer</h2>
+<p class="om"><b>A. Lägga på.</b> Ett kort från rundan glider upp på det kort det ändrar innan det läggs i högen, och kortet under ändras. Här slår en fälla till: rummet får spåret.</p>
+<div class="rad">
+  <div><div class="etikett">Fällan läggs på rummet</div><div class="lagg" id="laggA"></div></div>
+  <div class="pil">→</div>
+  <div><div class="etikett">Rummet efteråt</div><div id="laggA2"></div></div>
+  <div style="width:20px"></div>
+  <div><div class="etikett">Ett slag på motståndaren</div><div class="rad" id="laggSlag"></div></div>
+</div>
+
+<p class="om" style="margin-top:28px"><b>B. Stapla.</b> Kort av samma slag blir en hög med antalet: tre ljud från olika håll blir ett kort med tre pilar, tre tomma sök ett svagt kort med ×3.</p>
+<div class="rad" id="stapla"></div>
+
+<p class="om" style="margin-top:28px"><b>C. Para.</b> Draget man lade läggs bredvid rundans kort när rundan avgörs, så att man ser vad man gjorde och vad det ledde till.</p>
+<div class="rad" id="para"></div>
+
+<p class="om" style="margin-top:28px"><b>D. Fogning bortom föremålen</b> (ändrar spelet). Ett föremål i väskan läggs på ett tillstånd eller ett kort på bordet och blir något nytt. Här läggs veken på mörkret.</p>
+<div class="rad" id="foga"></div>
+
+<p class="om" style="margin-top:28px"><b>E. Handen</b> (ändrar spelet). Dragen som kort man spelar med ett klick eller tangenten. Ett drag som inte går, som Drick utan dryck, är utgrått.</p>
+<div class="bord" style="display:inline-block"><div class="hand" id="hand"></div></div>
+
+<script src="../../web/kort.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // kort bygger ett uppvänt spelkort som i buildCard (web/app.js).
+  function kort(motiv, rubrik, text, { bredd = "w150", extra = "", klass = "", opt = {}, hornet = "", pil = "", mot = "" } = {}) {
+    const d = document.createElement("div");
+    d.className = `okort vand ${bredd} ${klass}`;
+    d.innerHTML = `<div class="ok-inner"><div class="ok-back"></div><div class="ok-front">` +
+      (hornet ? `<span class="ok-hornet">${hornet}</span>` : "") +
+      `<div class="ok-namn">${rubrik}</div>` +
+      (motiv ? `<div class="ok-bild">${Kort.bild(motiv, opt)}${pil ? `<span class="ok-pil">${pil}</span>` : ""}${mot ? `<span class="ok-mot">${mot}</span>` : ""}</div>` : "") +
+      extra + (text ? `<div class="ok-text">${text}</div>` : "") + `</div></div>`;
+    return d;
+  }
+  // bak är ett kort med baksidan upp och en text på en remsa.
+  function bak(rubrik, text, bredd = "w96", hojd = 0) {
+    const d = kort("", "", "", { bredd, klass: "bak" });
+    if (hojd) d.querySelector(".ok-front").style.minHeight = hojd + "px";
+    if (rubrik || text) {
+      const s = document.createElement("div");
+      s.className = "baktext";
+      s.innerHTML = (rubrik ? `<span class="bakrubrik">${rubrik}</span>` : "") + text;
+      d.appendChild(s);
+    }
+    return d;
+  }
+  // rum är ett textkort för rummet.
+  function rum(rubrik, text, ser, { bredd = "w170", mer = true, klass = "" } = {}) {
+    const extra = `<div class="ok-text">${text}${ser ? ` <span class="ser">${ser}</span>` : ""}</div>` + (mer ? `<div class="mer">mer ↓</div>` : "");
+    return kort("", rubrik, "", { bredd, klass: "textkort " + klass, extra });
+  }
+  const pips = (n, max, klass = "") => `<div class="pips ${klass}">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? "" : "tom"}"></i>`).join("")}</div>`;
+  const med = (etikett, el, not) => {
+    const w = document.createElement("div");
+    w.innerHTML = `<div class="etikett">${etikett}</div>`;
+    w.append(el);
+    if (not) {
+      const n = document.createElement("div");
+      n.className = "not";
+      n.innerHTML = not;
+      w.append(n);
+    }
+    return w;
+  };
+  const tangent = (html) => {
+    const d = document.createElement("div");
+    d.className = "tangent";
+    d.innerHTML = html;
+    return d;
+  };
+
+  const BRUNN = "Ett rum med en brunn utan botten";
+  const BRUNN_TEXT = "En brunn utan synlig botten mitt i golvet. Långt därnere droppar vatten, med långa mellanrum. Brunnskanten är blankpolerad. Ur djupet stiger en ljum, fuktig luft.";
+
+  // 1. Bordet.
+  function hog(runda, bredd = "w64") {
+    const h = document.createElement("div");
+    h.className = "hog";
+    for (let i = 0; i < 3; i++) h.append(bak("", "", bredd, 86));
+    h.insertAdjacentHTML("beforeend", `<span class="hogtal">${runda}</span>`);
+    return h;
+  }
+  const lucka = () => Object.assign(document.createElement("div"), { className: "lucka" });
+  $("bordet").append(
+    kort("gang", "Norrut", "", { bredd: "w78", pil: "↑" }),
+    rum(BRUNN, "En brunn utan synlig botten mitt i golvet.", "Guld glimmar i en hög vid väggen.", { bredd: "w150" }),
+    kort("sover", "Skattkammaren", "", { bredd: "w78", extra: pips(3, 5, "somn") + `<div class="ok-text" style="text-align:center">S tar skatt</div>` }),
+    lucka(),
+    hog(13),
+  );
+  $("kartaSpelkort").append(kort("guld", "Guld i en hög", "Du tar en näve ur högen. Den rasslar som fjäll.", { bredd: "w170", extra: `<div class="ok-rader" style="font-size:10.5px;margin-top:4px"><div class="gold">+12 guld</div></div>` }));
+
+  // 2. Draget.
+  $("dragen").append(
+    med("Inte valt", bak("Runda 14", "Välj ditt drag", "w96", 128)),
+    med("Valt", kort("gang", "Norrut", "", { bredd: "w96", pil: "↑" })),
+    med("Anfall", kort("svard", "Anfall", "", { bredd: "w96" })),
+    med("Garden", kort("skold", "Håll garden", "", { bredd: "w96" })),
+    med("Inte av", kort("gang", "Västerut", "En vägg. Där går det inte.", { bredd: "w96", pil: "←", klass: "svagt" }), "Vänds tillbaka svagt, med svaret, tills man väljer igen."),
+    med("Tornet styr", kort("ai", "Tornet styr", "", { bredd: "w96", extra: `<div class="markning">tornet styr</div>` })),
+    med("Ute", kort("ut", "Ute", "Du bar ut 48 guld.", { bredd: "w96" })),
+    med("Död", kort("dod", "Död", "", { bredd: "w96", extra: `<div class="markning" style="text-transform:none;letter-spacing:0">Visa vandringen</div>` })),
+  );
+
+  // 3. Rummet.
+  $("rummen").append(
+    med("Nytt rum", rum(BRUNN, BRUNN_TEXT, "Guld glimmar i en hög vid väggen.")),
+    med("Stort, efter ett klick", rum(BRUNN, BRUNN_TEXT, "Guld glimmar i en hög vid väggen. Någon har lämnat ett rep vid brunnskanten.", { bredd: "w220", mer: false, klass: "stort" })),
+    med("Känt, tomt rum", bak("Du känner igen rummet", "en smal gång under låga valv", "w150", 150)),
+    med("Mörker", rum("Mörker", "Du ser inget.", "", { mer: false, klass: "mork", bredd: "w150" })),
+    med("Källarvalven", rum("Källarvalven", "Källarvalven.", "", { mer: false, klass: "mork", bredd: "w150" })),
+  );
+
+  // 4. Läget.
+  const strid = document.createElement("div");
+  strid.append(kort("fjallvakt", "Gestalten i fjällrustning", "", { bredd: "w120", extra: pips(3, 4) + `<div class="utsikt">Du träffar <b>sällan</b> · den <b>ibland</b></div>` }), tangent("<b>A</b> anfall · <b>␣</b> garden"));
+  const andra = document.createElement("div");
+  andra.className = "rad";
+  andra.style.gap = "6px";
+  andra.append(kort("tjuv", "Sigge", "", { bredd: "w64" }), kort("pilgrim", "Bertil", "", { bredd: "w64" }));
+  const dra = kort("tillbaka", "Dra tillbaka", "Porten viskar om Alva. Du kan dra hen tillbaka in och få en del av guldet.", { bredd: "w120", klass: "knappkort" });
+  $("laget").append(
+    med("Kammaren", kort("sover", "Skattkammaren", "", { bredd: "w120", extra: pips(3, 5, "somn") + `<div class="ok-text" style="text-align:center">Ormen sover djupt. S tar skatt.</div>` }), "Prickarna är sömnen; de slocknar för varje näve."),
+    med("Ormen rör sig", kort("ror_sig", "Skattkammaren", "", { bredd: "w120", extra: pips(1, 5, "somn") + `<div class="ok-text" style="text-align:center">Sömnen är tunn.</div>` })),
+    med("Kistan", kort("kista", "Kistan med två lås", "", { bredd: "w120", extra: pips(1, 2, "las") + `<div class="ok-text" style="text-align:center">S bänder. Det behövs två.</div>` }), "Ett lås är upp."),
+    med("Dra tillbaka", (() => { const w = document.createElement("div"); w.append(dra, tangent("klick eller <b>T</b>")); return w; })(), "Kortet är knappen."),
+    med("Striden", strid),
+    med("De andra i rummet", andra),
+  );
+
+  // 5. Högen och solfjädern.
+  $("hogen").append(hog(13, "w78"));
+  const rundor = [
+    ["Runda 13", [kort("gang", "Österut", "", { bredd: "w64", pil: "→" }), kort("guld", "Guld", "", { bredd: "w64" }), kort("ljud", "Ljud", "", { bredd: "w64", mot: "n" })]],
+    ["Runda 12", [kort("svard", "Anfall", "", { bredd: "w64" }), kort("krypare", "Det mångbenta", "", { bredd: "w64", opt: { fallen: true } })]],
+    ["Runda 9–11", [kort("gang", "Tysta", "", { bredd: "w64", klass: "stapel", hornet: "3" })]],
+    ["Runda 8", [kort("gang", "Söderut", "", { bredd: "w64", pil: "↓" }), kort("fallgaller", "Ett galler", "", { bredd: "w64" })]],
+    ["Vandringen börjar", [kort("ortkvinna", "Örtkvinnan", "", { bredd: "w64" }), kort("port", "Porten", "", { bredd: "w64" })]],
+  ];
+  rundor.forEach(([nr, korten]) => {
+    const r = document.createElement("div");
+    r.className = "runda";
+    r.innerHTML = `<div class="nr">${nr}</div>`;
+    r.append(...korten);
+    $("solfjader").append(r);
+  });
+
+  // 6. Telefonen.
+  $("telbord").append(
+    kort("gang", "Norrut", "", { bredd: "w64", pil: "↑" }),
+    rum(BRUNN, "En brunn utan synlig botten mitt i golvet.", "Guld glimmar i en hög vid väggen.", { bredd: "w150" }),
+    kort("sover", "Kammaren", "", { bredd: "w64", extra: pips(3, 5, "somn") }),
+    hog(13),
+  );
+
+  // 7A. Lägga på.
+  const fore = rum("En smal gång under låga valv", "En smal gång under låga valv. Stenen är fuktig och svagt ljum mot handflatan.", "", { bredd: "w150", mer: false });
+  fore.classList.add("gamla");
+  const falla = kort("pilar", "Pilar ur väggen", "", { bredd: "w96", klass: "pa" });
+  $("laggA").append(fore, falla);
+  $("laggA2").append(rum("En smal gång under låga valv", "En smal gång under låga valv. Stenen är fuktig och svagt ljum mot handflatan.", `<span class="andring">Små hål i väggen, och pilar på golvet.</span>`, { bredd: "w150", mer: false }));
+  $("laggSlag").append(
+    kort("svard", "Du träffar", "", { bredd: "w78" }),
+    Object.assign(document.createElement("div"), { className: "pil", textContent: "→" }),
+    kort("fjallvakt", "Gestalten i fjällrustning", "", { bredd: "w120", extra: pips(2, 4) }),
+  );
+
+  // 7B. Stapla.
+  const ljud = kort("ljud", "Ljud genom väggarna", "Steg i norr. Något släpar sig fram i öster. En dörr i sydväst.", { bredd: "w150", klass: "stapel", hornet: "3" });
+  ljud.querySelector(".ok-bild").insertAdjacentHTML("beforeend", `<div class="flerpilar"><span style="top:0;left:42%">N</span><span style="top:40%;right:0">Ö</span><span style="bottom:0;left:0">SV</span></div>`);
+  $("stapla").append(
+    med("Tre ljud", ljud),
+    med("Tre tomma sök", kort("fackla", "Ingenting", "Du letar i tre rundor och hittar inget.", { bredd: "w120", klass: "stapel svagt", hornet: "×3" })),
+    med("Tysta rundor", kort("gang", "Runda 9–11", "Inget händer.", { bredd: "w120", klass: "stapel", hornet: "3" })),
+  );
+
+  // 7C. Para.
+  const par = document.createElement("div");
+  par.className = "par";
+  par.append(kort("gang", "Söderut", "", { bredd: "w78", pil: "↓" }), kort("fallgaller", "Ett galler i golvet", "Gallret ger vika under dig. Du sitter fast.", { bredd: "w150", extra: `<div class="ok-rader" style="font-size:10px;margin-top:3px"><div class="bad">fast i 2 rundor</div></div>` }));
+  $("para").append(med("Draget och det som hände", par));
+
+  // 7D. Foga.
+  $("foga").append(
+    kort("veke", "Extra veke", "", { bredd: "w96" }),
+    Object.assign(document.createElement("div"), { className: "pil", textContent: "+" }),
+    rum("Mörker", "Du ser inget.", "", { mer: false, klass: "mork", bredd: "w120" }),
+    Object.assign(document.createElement("div"), { className: "pil", textContent: "→" }),
+    rum(BRUNN, BRUNN_TEXT, "", { bredd: "w150" }),
+  );
+
+  // 7E. Handen.
+  $("hand").append(
+    kort("gang", "Gå", "", { bredd: "w78", pil: "✥" }),
+    kort("fackla", "Sök", "", { bredd: "w78", hornet: "S" }),
+    kort("svard", "Anfall", "", { bredd: "w78", hornet: "A" }),
+    kort("skold", "Vänta", "", { bredd: "w78", hornet: "␣" }),
+    kort("dryck", "Drick", "", { bredd: "w78", hornet: "D", klass: "gra" }),
+  );
+</script>
+</body>
+</html>

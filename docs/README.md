@@ -16,7 +16,8 @@ senare ändringar står i [andringar.md](andringar.md).
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
 - [panelen-som-kort.md](panelen-som-kort.md): förslaget att ersätta
-  vandringspanelen med kort på ett bord, och att kombinera spelkort.
+  vandringspanelen med kort på ett bord, och att kombinera spelkort, med
+  skisser i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html).
   Inget är byggt.
 
 ## Tornen i molnet
