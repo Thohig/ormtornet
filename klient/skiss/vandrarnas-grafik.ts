@@ -1421,6 +1421,238 @@ NYA.forEach(([klass, , gor], i) => {
   }
 });
 
+// ---- 11. Egna varelser ----
+
+// Varelserna omritade efter samma regler som klasserna: former som lutar
+// uppåt och fångar facklan, ljusa färger, och det texterna säger om dem
+// stort: benen, att den reser sig ur dammet, fjällen och skölden,
+// trasorna, revbenen.
+function glod(farg: number, r = 0.035): THREE.Mesh {
+  return new THREE.Mesh(klot(r, 6), new THREE.MeshBasicMaterial({ color: farg }));
+}
+// led ger ett ben i två delar: från roten ut och upp till ett knä, och
+// ned till golvet.
+function led(fran: THREE.Vector3, kna: THREE.Vector3, fot: THREE.Vector3, r: number, c: THREE.ColorRepresentation): THREE.Group {
+  const g = new THREE.Group();
+  const stav = (a: THREE.Vector3, b: THREE.Vector3, ra: number, rb: number) => {
+    const l = a.distanceTo(b);
+    const o = d(cyl(rb, ra, l, 5), c);
+    o.position.copy(a).add(b).multiplyScalar(0.5);
+    o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+    return o;
+  };
+  g.add(stav(fran, kna, r, r * 0.8), stav(kna, fot, r * 0.8, r * 0.35), d(klot(r * 0.9, 5), c, kna.x, kna.y, kna.z));
+  return g;
+}
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+
+// Det bleka mångbenta: en ledad kropp i tre delar, åtta långa ben med
+// knäna högt, och käkar i stället för ögon.
+function nyKrypare(): THREE.Group {
+  const g = new THREE.Group();
+  const blek = 0xe8dfcb;
+  const delar: [number, number, number][] = [[0.3, 0.32, -0.32], [0.26, 0.34, 0.02], [0.18, 0.3, 0.3]];
+  delar.forEach(([r, y, z]) => g.add(d(klot(r, 10).scale(1, 0.62, 1.1), blek, 0, y, z)));
+  // Ränder över ryggen, som leder.
+  [-0.18, 0.12].forEach((z) => g.add(d(new THREE.TorusGeometry(0.22, 0.03, 4, 10, Math.PI), 0xcfc4ac, 0, 0.32, z)));
+  g.children.slice(-2).forEach((o) => (o.rotation.y = Math.PI / 2));
+  // Käkarna.
+  [-1, 1].forEach((s) => {
+    const k = d(new THREE.ConeGeometry(0.035, 0.2, 4), 0xb8a888, s * 0.07, 0.24, 0.48);
+    k.rotation.set(Math.PI / 2, 0, -s * 0.5);
+    g.add(k);
+  });
+  for (let i = 0; i < 4; i++) {
+    const z = -0.3 + i * 0.2;
+    [-1, 1].forEach((s) => {
+      const spridd = (i - 1.5) * 0.35;
+      g.add(led(V(s * 0.18, 0.34, z), V(s * 0.48, 0.62, z + spridd * 0.3), V(s * 0.72, 0.0, z + spridd * 0.6), 0.04, blek));
+    });
+  }
+  return g;
+}
+
+// Det långa väsande: en ring av kropp i en hög av damm, och halsen som
+// reser sig i ett S med en bred nacke och lysande ögon.
+function nyYngel(): THREE.Group {
+  const g = new THREE.Group();
+  const fjall = 0x8aa050, buk = 0xd8d090;
+  g.add(d(lathe([[0.62, 0.0], [0.5, 0.08], [0.25, 0.14], [0.0, 0.16]], 12), 0xa89878)); // dammet
+  const ring = d(new THREE.TorusGeometry(0.34, 0.11, 6, 16, Math.PI * 1.7), fjall, 0, 0.16, 0);
+  ring.rotation.x = Math.PI / 2;
+  g.add(ring);
+  const kurva = new THREE.CatmullRomCurve3([V(0.34, 0.16, 0.0), V(0.3, 0.45, 0.18), V(0.05, 0.75, 0.1), V(0.0, 1.0, -0.05), V(0.05, 1.22, 0.05)]);
+  g.add(d(new THREE.TubeGeometry(kurva, 24, 0.1, 8), fjall));
+  // Buken: en ljus rand fram på halsen.
+  const bukKurva = new THREE.CatmullRomCurve3([V(0.36, 0.3, 0.12), V(0.2, 0.62, 0.22), V(0.06, 0.95, 0.07), V(0.07, 1.15, 0.12)]);
+  g.add(d(new THREE.TubeGeometry(bukKurva, 16, 0.05, 6), buk));
+  const huvud = new THREE.Group();
+  huvud.position.set(0.05, 1.28, 0.1);
+  huvud.rotation.x = 0.35;
+  // Nacken: en bred, platt skärm bakom huvudet.
+  const skarm = d(klot(0.24, 10).scale(1, 1.15, 0.25), fjall, 0, -0.08, -0.08);
+  huvud.add(skarm);
+  huvud.add(d(klot(0.14, 8).scale(1, 0.6, 1.5), fjall, 0, 0, 0.08));
+  [-1, 1].forEach((s) => huvud.add(glod(0xffcc33, 0.035).translateX(s * 0.08).translateY(0.05).translateZ(0.17)));
+  const tunga = d(new THREE.BoxGeometry(0.02, 0.01, 0.16), 0xb02a2a, 0, -0.03, 0.3);
+  huvud.add(tunga);
+  g.add(huvud);
+  return g;
+}
+
+// Gestalten i fjällrustning: rustningen i varv av fjäll som lutar utåt,
+// en hjälm lång som en nos med en kam, en hög sköld och ett spjut med
+// bladformad udd.
+function nyFjallvakt(): THREE.Group {
+  const g = new THREE.Group();
+  const fjall = 0x7fae9c, mork = 0x4f7a6c, metall = 0xc0c4c0;
+  g.add(benpar(mork, 0.5));
+  // Varven: koner som vidgar sig nedåt, staplade som fjäll.
+  for (let i = 0; i < 5; i++) {
+    const y = 0.5 + i * 0.13, r = 0.34 - i * 0.035;
+    g.add(d(new THREE.ConeGeometry(r, 0.2, 10, 1, true), i % 2 ? fjall : mork, 0, y + 0.1, 0));
+  }
+  g.add(d(klot(0.2, 8).scale(1.2, 0.6, 1), fjall, 0, 1.12, 0)); // axlarna
+  const hjalm = new THREE.Group();
+  hjalm.position.y = 1.36;
+  hjalm.add(d(klot(0.17, 10).scale(1, 0.9, 1.45), metall, 0, 0, 0.05));
+  hjalm.add(d(new THREE.BoxGeometry(0.04, 0.16, 0.42), fjall, 0, 0.16, -0.02));
+  [-1, 1].forEach((s) => hjalm.add(glod(0xffcc44, 0.03).translateX(s * 0.08).translateY(0.0).translateZ(0.2)));
+  g.add(hjalm);
+  const sk = arm(mork, -1, 0.8, 0.25);
+  const skold = new THREE.Group();
+  skold.position.set(0.0, -0.4, 0.16);
+  skold.rotation.x = -0.15;
+  const form = new THREE.Shape();
+  form.moveTo(0, 0.45); form.lineTo(0.24, 0.3); form.lineTo(0.2, -0.2); form.lineTo(0, -0.42); form.lineTo(-0.2, -0.2); form.lineTo(-0.24, 0.3); form.closePath();
+  skold.add(d(new THREE.ExtrudeGeometry(form, { depth: 0.05, bevelEnabled: false }), mork));
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 3; i++) {
+    const f = d(new THREE.ConeGeometry(0.06, 0.1, 4), fjall, -0.11 + i * 0.11, 0.22 - r * 0.2, 0.07);
+    f.rotation.x = Math.PI;
+    skold.add(f);
+  }
+  sk.add(skold);
+  const v = arm(mork, 1, 0.3, 0.15);
+  const spjut = new THREE.Group();
+  spjut.position.set(0, -0.48, 0.02);
+  spjut.add(d(cyl(0.025, 0.025, 2.0, 5), NY.tra, 0, 0.5, 0));
+  spjut.add(d(klot(0.07, 6).scale(0.6, 2.2, 0.25), metall, 0, 1.58, 0));
+  v.add(spjut);
+  g.add(sk, v);
+  return g;
+}
+
+// Den grönaktiga skepnaden: en kåpa i trasor med taggig fåll, en huva
+// utan ansikte med två lysande ögon, armarna framsträckta, och kvar av
+// äventyraren ett bälte och ett avbrutet svärd.
+function nyGallgast(): THREE.Group {
+  const g = new THREE.Group();
+  const dimma = new THREE.MeshLambertMaterial({ color: 0xa8e09a, emissive: 0x24502a, transparent: true, opacity: 0.72, flatShading: true });
+  maladKopia(dimma);
+  const kapa = new THREE.ConeGeometry(0.42, 1.25, 14, 3, true);
+  const p = kapa.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    if (p.getY(i) < -0.6) {
+      const a = Math.atan2(p.getX(i), p.getZ(i));
+      p.setY(i, p.getY(i) + (Math.floor((a + Math.PI) * 14 / (Math.PI * 2)) % 2 ? 0.16 : 0));
+    }
+  }
+  kapa.computeVertexNormals();
+  const kropp = new THREE.Group();
+  kropp.position.y = 0.16;
+  kropp.add(d(kapa, dimma, 0, 0.62, 0));
+  kropp.add(d(new THREE.ConeGeometry(0.22, 0.4, 10, 1, true), dimma, 0, 1.38, -0.02));
+  kropp.add(d(klot(0.13, 8), new THREE.MeshBasicMaterial({ color: 0x0c1a0e }), 0, 1.28, 0.04));
+  [-1, 1].forEach((s) => kropp.add(glod(0xe0ffc0, 0.035).translateX(s * 0.06).translateY(1.3).translateZ(0.15)));
+  [-1, 1].forEach((s) => {
+    const a = d(new THREE.ConeGeometry(0.09, 0.6, 6, 1, true), dimma, s * 0.24, 1.0, 0.25);
+    a.rotation.x = Math.PI / 2 + 0.3;
+    kropp.add(a);
+  });
+  kropp.add(d(cyl(0.3, 0.31, 0.05, 12), 0x6a5030, 0, 0.75, 0), d(new THREE.BoxGeometry(0.08, 0.08, 0.02), 0xc9a040, 0, 0.75, 0.31));
+  const svard = d(new THREE.BoxGeometry(0.04, 0.3, 0.012), 0xa0a8a0, 0.28, 0.58, 0.12);
+  svard.rotation.z = 0.25;
+  kropp.add(svard, d(new THREE.BoxGeometry(0.16, 0.03, 0.04), 0x5a4a38, 0.25, 0.73, 0.12));
+  g.add(kropp);
+  return g;
+}
+
+// Väsenet av vita ben: en stor bröstkorg av revben, en böjd ryggrad, en
+// lång skalle med käke, långa armar med klor och lysande ögon.
+function nyBenvaktare(): THREE.Group {
+  const g = new THREE.Group();
+  const ben = 0xf2ead6;
+  [-1, 1].forEach((s) => g.add(led(V(s * 0.12, 0.62, 0), V(s * 0.16, 0.34, 0.1), V(s * 0.14, 0.02, 0.02), 0.045, ben)));
+  g.add(d(klot(0.14, 6).scale(1.4, 0.6, 1), ben, 0, 0.62, 0)); // höften
+  for (let i = 0; i < 9; i++) g.add(d(klot(0.06, 5), ben, 0, 0.7 + i * 0.09, -0.14 + Math.sin(i / 3) * 0.04));
+  for (let i = 0; i < 5; i++) {
+    const r = 0.3 - Math.abs(i - 1.5) * 0.03;
+    const rev = d(new THREE.TorusGeometry(r, 0.028, 4, 14, Math.PI * 1.45), ben, 0, 0.82 + i * 0.1, -0.1);
+    rev.rotation.set(Math.PI / 2 - 0.25, 0, Math.PI * 0.5 - Math.PI * 0.725);
+    g.add(rev);
+  }
+  const skalle = new THREE.Group();
+  skalle.position.set(0, 1.42, 0.02);
+  skalle.rotation.x = 0.25;
+  skalle.add(d(klot(0.15, 8).scale(1, 0.9, 1.5), ben, 0, 0, 0.04));
+  skalle.add(d(new THREE.BoxGeometry(0.16, 0.05, 0.28), ben, 0, -0.1, 0.12));
+  [-1, 1].forEach((s) => skalle.add(glod(0xff6a4a, 0.035).translateX(s * 0.07).translateY(0.03).translateZ(0.18)));
+  g.add(skalle);
+  [-1, 1].forEach((s) => {
+    g.add(led(V(s * 0.3, 1.22, -0.05), V(s * 0.42, 0.88, 0.18), V(s * 0.34, 0.6, 0.4), 0.035, ben));
+    for (let k = -1; k <= 1; k++) {
+      const klo = d(new THREE.ConeGeometry(0.018, 0.14, 4), ben, s * 0.34 + k * 0.04, 0.55, 0.44);
+      klo.rotation.x = 2.4;
+      g.add(klo);
+    }
+  });
+  return g;
+}
+
+const NYA_VARELSER: [string, string, () => THREE.Group][] = [
+  ["krypare", "Det bleka mångbenta", nyKrypare],
+  ["yngel", "Det långa väsande", nyYngel],
+  ["fjallvakt", "Gestalten i fjällrustning", nyFjallvakt],
+  ["gallgast", "Den grönaktiga skepnaden", nyGallgast],
+  ["benvaktare", "Väsenet av vita ben", nyBenvaktare],
+];
+function nyVarelse(gor: () => THREE.Group): M.Figur {
+  const inre = gor();
+  const fig = M.miniatyr({ grupp: inre, steg: () => {} }, "#7a2418");
+  return {
+    grupp: fig.grupp,
+    steg(t) {
+      inre.scale.y = 1 + Math.sin(t / 650) * 0.015;
+      inre.position.y = inre.children.length && gor === nyGallgast ? Math.sin(t / 500) * 0.05 : 0;
+    },
+  };
+}
+for (const efter of [false, true]) {
+  const el = document.getElementById(efter ? "s11efter" : "s11fore") as HTMLCanvasElement | null;
+  if (!el) continue;
+  const v = vy(el, 560, 150, KARTA_PPU * 1.15, new THREE.Vector3(0, 0.6, 0));
+  const figs: M.Figur[] = [];
+  NYA_VARELSER.forEach(([typ, , gor], i) => {
+    const f = efter ? nyVarelse(gor) : M.miniatyr(M.varelse(typ)!, "#7a2418");
+    f.grupp.position.set((i - 2) * 1.35, 0, -(i - 2) * 1.35);
+    f.grupp.rotation.y = 0.45;
+    v.scen.add(f.grupp);
+    figs.push(f);
+  });
+  v.rita = (t) => figs.forEach((f) => f.steg(t, false));
+}
+NYA_VARELSER.forEach(([typ, , gor]) => {
+  for (const efter of [false, true]) {
+    const el = document.getElementById(`s11-${typ}-${efter ? "efter" : "fore"}`) as HTMLCanvasElement | null;
+    if (!el) continue;
+    const v = vy(el, 170, 190, KARTA_PPU * 2.4, new THREE.Vector3(0, 0.75, 0));
+    const f = efter ? nyVarelse(gor) : M.miniatyr(M.varelse(typ)!, "#7a2418");
+    f.grupp.rotation.y = 0.45;
+    v.scen.add(f.grupp);
+    v.rita = (t) => f.steg(t, false);
+  }
+});
+
 // ---- Ritningen ----
 
 // #t=1500 i adressen fryser tiden, för att granska en fas i taget.

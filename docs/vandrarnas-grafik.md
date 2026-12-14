@@ -13,7 +13,7 @@ Skisserna står i
 [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html): spelets
 egna figurer i kartans vinkel och fackelljus, i dag och med förslaget
 sida vid sida, för alla stegen och för varelserna och ormen, och egna
-nya figurer för de sex klasserna (avsnitt 10). Förslaget är ändrat ovanpå figurerna
+nya figurer för de sex klasserna och de fem varelserna (avsnitt 10 och 11). Förslaget är ändrat ovanpå figurerna
 i skissens skript (`klient/skiss/vandrarnas-grafik.ts`, byggt med
 `npx vite build -c vite.skiss.config.ts` i `klient/`), så att spelet
 inte ändras. Öppna sidan med en enkel webbserver från repots rot, som
@@ -271,6 +271,22 @@ Det skissen lärde:
   staven syns tydligare än i dag. Korgen med ormen och kartrullen är för
   små, men de syns i Nära.
 
+**Varelserna** är omritade på samma sätt i avsnitt 11:
+
+| Varelse | Förslaget |
+|---|---|
+| Det bleka mångbenta | en ledad kropp i tre delar med ränder, åtta långa ben med knäna högt, käkar i stället för ögon |
+| Det långa väsande | en ring av kroppen i en hög av damm, halsen i ett S med en ljus buk, en bred nacke, lysande ögon och tungan |
+| Gestalten i fjällrustning | rustningen i varv av fjäll som vidgar sig nedåt, en hjälm lång som en nos med kam, en hög sköld med fjällmönster, ett spjut med bladformad udd |
+| Den grönaktiga skepnaden | en genomskinlig kåpa med taggig fåll, en huva utan ansikte med två lysande ögon, framsträckta ärmar, och kvar av äventyraren ett bälte med spänne och ett avbrutet svärd |
+| Väsenet av vita ben | en stor bröstkorg av revben, en böjd ryggrad, en lång skalle med käke, långa armar med klor och röda ögon |
+
+De läses bättre än i dag i Mellan, särskilt kryparen, ynglet och
+gestalten. Varelserna har sina egna dödsrörelser i dag (`dor`); de nya
+figurerna behöver nya, byggda på samma sätt (benen som viks in, dammet
+som sjunker, fjällen och skölden som faller, kåpan som bleknar, benen som
+rasar).
+
 Steg 2 (klassen i siluetten) och steg 8 är samma sak på två sätt: steg 2
 förstorar dagens delar, steg 8 ritar om figurerna. Steg 8 ger mer och tar
 längre tid, men kräver inget nytt utom koden i `modeller.ts`.
@@ -353,4 +369,4 @@ webbläsarprovet, och en närbild visas.
 6. Steg 7: ska alla fem varelserna få sina rörelser, och ormen sina tre
    tillägg, eller bara anfallet och att dyka upp först?
 7. Steg 8: ska klasserna ritas om som i avsnitt 10 (i stället för steg 2),
-   och ska varelserna få samma behandling?
+   och varelserna som i avsnitt 11?
