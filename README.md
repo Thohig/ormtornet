@@ -21,9 +21,11 @@ något eller vara på samma wifi.
    eller surfplatta får en varning på introt och i salen.
 2. Introt leder till **salen**, med alla torn som står öppna just nu, deras
    namn och läge. Tornen heter Torn 1, Torn 2 … i den ordning de har
-   startats under dagen (Tower 1 på engelska). Där kliver man in i ett torn som väntar, startar ett
-   nytt eller trycker **Kliv in** för att hamna i ett torn som Kliv in har
-   öppnat. Knappen In English uppe
+   startats under dagen (Tower 1 på engelska). Tornen står till vänster.
+   Ett klick på ett torn visar det till höger, med vilka som väntar där,
+   utan att man går in, och **Kliv in** går in i det. Man kan också
+   starta ett nytt. Bakom salen står tornet i skymningen med en lykta för
+   varje vandrare i det torn som står till höger. Knappen In English uppe
    till höger byter till engelska. Tornet man senast gick in i står med
    "du vandrade här", och medan det vandrar kan man markera det och trycka
    **Gå tillbaka** för att komma in som samma vandrare igen. Tornet känner
@@ -124,18 +126,21 @@ alla i slutet (se slutet nedan och Strider):
 1. **Introt**: tornet i stormen, ryktena och, efter en stund, "Gå in i
    tornet", som leder till salen. Hela övergången in genom porten visas
    bara första gången i fliken. När man går in i ett torn från salen, och
-   när sidan laddas om i ett torn, går den direkt in utan introt.
+   när sidan laddas om i ett torn, går den direkt in utan introt. Sidan
+   laddas inte om när man går in i ett torn eller ut ur det.
 2. **Spelet**, där spelaren stannar resten av kvällen. Det går igenom fyra faser:
-   - **lobbyn**, vid tornets fot: en egen skärm och inte ett rum i
-     tornet (docs/lobbyn.md, `renderLobby` i `web/app.js`). Överst står
-     tornet i skymningen med en lykta för varje vandrare i hens färg, som
-     tänds när vandraren är redo; AI-spelarna har mindre lyktor, och tomma
-     krokar visar platserna upp till fyra. Under det tornets namn från
-     salen, storleken, svårigheten och ungefär hur många rundor solen
+   - **lobbyn**, vid tornets fot: till höger i salen och inte ett rum i
+     tornet (docs/lobbyn.md, docs/salen-och-lobbyn.md, `renderLobby` i
+     `web/app.js`). Bakom salen står tornet i skymningen med en lykta för
+     varje vandrare i hens färg, som tänds när vandraren är redo;
+     AI-spelarna har mindre lyktor, och tomma krokar visar platserna upp
+     till fyra. I lobbyn står tornets namn, storleken, svårigheten och ungefär hur många rundor solen
      räcker, vandrarnas namn, läget ("2 av 3 är redo", "vandringen börjar
      om 12 s") och en stor Redo (Enter). Under Redo står välkomsten och
      de som kommer och går, och efter Tillbaka till lobbyn vem som vann förra
-     vandringen. Längst ner Vandrarens bok, språkvalet och Till salen.
+     vandringen. Längst ner Lämna tornet, som lämnar tornet men står kvar
+     i salen; Vandrarens bok och språkvalet står i salen. Den som väljer ett
+     annat torn i listan står kvar i sitt tills hen trycker Kliv in där.
      Kartan, tecknen och rumskortet visas först när vandringen börjar,
    - **klassvalet**: en egen skärm med ett kort för varje klass, i samma
      stil som spelkorten, med bild, styrka och svaghet. Korten ligger på
@@ -245,7 +250,7 @@ alla i slutet (se slutet nedan och Strider):
      Enter eller Tillbaka till lobbyn är en röst: tornet går tillbaka till
      lobbyn med ett nytt torn när alla vill, eller tio sekunder efter att
      fler än hälften vill. Därefter kommer ett nytt klassval. Till salen
-     lämnar tornet.
+     lämnar tornet och visar salen med tornet man lämnade till höger.
 
 Under spelet kan spelaren också se "tornet är stängt" när tornet stänger och "förbindelsen bröts,
 försöker igen" om förbindelsen bryts.

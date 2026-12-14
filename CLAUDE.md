@@ -35,17 +35,22 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 - **salen**: skärmen på spelarsidan efter introt på GitHub Pages, med
   alla torn i molnet, deras namn (Torn 1, Torn 2 … i den ordning de
   startas under dagen, `tornnamn` i `data/namn.json`, `vaktare_nummer.go`) och läge,
-  knapparna Starta ett nytt torn och Kliv in (`web/salen.js`,
-  `vaktare_salen.go`, `GET /ormtornet/torn`, docs/salen.md). Alla torn
-  är öppna.
+  knappen Starta ett nytt torn till vänster, och det valda tornet till
+  höger: vilka som väntar där och Kliv in, eller **lobbyn** när man står
+  i det (`web/salen.js`, `vaktare_salen.go`, `GET /ormtornet/torn`,
+  docs/salen.md, docs/salen-och-lobbyn.md). Bakom står tornet i
+  skymningen med lyktorna. Man går in i och ut ur ett torn utan att sidan
+  laddas om (`byt` och `lamna` i `web/natet.js`, `enterTower` och
+  `toHall` i `web/app.js`). Alla torn är öppna.
 - **spelarsidan**: sidan på `/` som spelarna öppnar, med vyerna introt,
   klassvalet, spelet och krönikan. Tornet ger varje vandrare ett namn (`names.go`, `data/namn.json`). Spelet har faserna lobbyn,
   klassvalet, vandringen och slutet (`lobby`, `klassval`, `spel`, `slut`). README beskriver under "Vad en spelare ser"
-  vad en spelare möter. **Lobbyn** är en egen skärm vid tornets fot, med
-  tornet, en **lykta** för varje vandrare som tänds när hen är redo,
-  tornets namn, läget och Redo (`lobbyscreen`, `renderLobby` och
-  `lobbyScene` i `web/app.js`, `lobbyn.go`, docs/lobbyn.md); kartan visas
-  först när vandringen börjar.
+  vad en spelare möter. **Lobbyn** står till höger i salen, med tornets
+  namn, vandrarna, rösterna, läget, Redo och Lämna tornet, och en
+  **lykta** för varje vandrare vid tornets fot bakom salen som tänds när
+  hen är redo (`#lobbyBox`, `renderLobby` och `lobbyScene` i
+  `web/app.js`, `lobbyn.go`, docs/lobbyn.md, docs/salen-och-lobbyn.md);
+  kartan visas först när vandringen börjar.
 - **spelskärmen**: vyn spelet på spelarsidan. Delarna heter:
   - **översta raden**: solmätaren, **prickarna** (vandrarna i sin färg,
     fyllda när de har valt drag eller är redo, med namn i lobbyn och

@@ -1,5 +1,8 @@
 # Salen: alla torn på ett ställe
 
+*Sedan 2026-12-14 står det valda tornet och lobbyn till höger i salen,
+och sidan laddas inte om (docs/salen-och-lobbyn.md).*
+
 *Förslag 2026-12-12, beslutat samma dag: förslagen i tabellen under
 Beslut gäller som de står. Alla tre stegen är byggda och utlagda
 2026-12-12.* Det bygger på nivå 4 (docs/niva4.md) och ersatte steg 2

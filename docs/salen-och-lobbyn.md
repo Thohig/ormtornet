@@ -1,6 +1,7 @@
 # Salen och lobbyn i en vy
 
-Förslag 2026-12-14, beslutat samma dag (se Beslut). Inget är byggt.
+Förslag 2026-12-14, beslutat och byggt samma dag (se Beslut och Så blev
+det).
 
 Användaren frågade om salen och lobbyn kan slås ihop.
 
@@ -155,3 +156,39 @@ Med A och utan omladdning, en commit för varje:
 
 Väljer användaren den enklare vägen med omladdning blir det bara steg 3
 och 5, med listan i lobbyn i stället.
+
+## Så blev det
+
+Byggt 2026-12-14 i de fem stegen, en commit för varje:
+
+1. Tornets läge har vandrarna (namn, plats, redo, AI) när tornet väntar
+   eller är i slutet (`statusPerson` i `utfall.go`), och salen får dem
+   som `vandrare` i `GET /ormtornet/torn`.
+2. `web/natet.js` byter torn med `byt` och `lamna`: fetch och WebSocket
+   går till det torn som står i länken, och länken skrivs i adressfältet
+   utan omladdning. `enterTower`, `dropTower` och `toHall` i
+   `web/app.js` ansluter, glömmer det förra tornet och lämnar.
+3. Salen har tornen till vänster (`#salenBox`) och det valda tornet till
+   höger (`#salenTorn`): `#salenValj` när inget är valt, `#salenTitta`
+   med vilka som väntar och Kliv in, eller lobbyn (`#lobbyBox`) i tornet
+   man står i. Tornet i skymningen står bakom (`#salenBild`,
+   `lobbyScene(folk)`). `#lobbyscreen`, Till salen, boken och språket i
+   lobbyn är borta; Lämna tornet (`lobby_lamna`) lämnar tornet men står
+   kvar i salen. Raden för ens torn säger "du står här"
+   (`salen_du_star`).
+4. Till salen i slutet visar salen utan omladdning, och tornets
+   avslöjande (`data-niva`) försvinner med tornet. Länken öppnar salen
+   med lobbyn.
+
+Webbläsarprovet går från lobbyn till salen och in igen, laddar om sidan i
+lobbyn och går från slutet till salen, och märker om sidan laddas om.
+
+## Att prova
+
+- Om tornet bakom salen stör läsningen av listan.
+- Listan frågar tornväktaren var femte sekund, och tornväktaren frågar
+  tornen lika ofta. Raden och lyktorna för ett torn man tittar på kan
+  därför ligga upp till tio sekunder efter; i ens eget torn kommer
+  lobbyn direkt från tornet.
+- Att byta mellan två torn som väntar, och att gå tillbaka in i sitt eget
+  medan det vandrar.

@@ -6,6 +6,21 @@ spelar.
 
 ## 2026-12-14
 
+### Salen och lobbyn i en vy
+
+- **Salen** har tornen till vänster och det valda tornet till höger. Ett
+  klick på ett torn visar vilka som väntar där utan att man går in, och
+  **Kliv in** går in i det. Bakom salen står tornet i skymningen med
+  lyktorna för det torn som står till höger.
+- **Lobbyn** är ingen egen skärm längre: när man står i ett torn som
+  väntar är högersidan dess lobby, med vandrarna, rösterna, läget, Redo
+  och **Lämna tornet**. Den som väljer ett annat torn står kvar i sitt
+  tills hen trycker Kliv in där. Vandrarens bok och språkvalet står i
+  salen.
+- Sidan laddas inte om när man går in i ett torn, lämnar det eller går
+  Till salen i slutet. Länken öppnar salen med lobbyn.
+- Docs: docs/salen-och-lobbyn.md.
+
 ### Vandringspanelen är tillbaka
 
 - **Bordet** är borttaget, och **vandringspanelen** står nere till vänster

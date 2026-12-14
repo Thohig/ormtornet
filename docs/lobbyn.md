@@ -1,6 +1,9 @@
 # Lobbyn vid tornets fot
 
-Förslag 2026-12-13, byggt samma dag; se Stegen som byggdes sist.
+Förslag 2026-12-13, byggt samma dag; se Stegen som byggdes sist. Sedan
+2026-12-14 står lobbyn till höger i salen och är ingen egen skärm, med
+tornet i skymningen bakom salen och utan Till salen, boken och språket
+([salen-och-lobbyn.md](salen-och-lobbyn.md)).
 
 ## I dag
 
