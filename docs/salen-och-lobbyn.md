@@ -183,6 +183,25 @@ Byggt 2026-12-14 i de fem stegen, en commit för varje:
 Webbläsarprovet går från lobbyn till salen och in igen, laddar om sidan i
 lobbyn och går från slutet till salen, och märker om sidan laddas om.
 
+### En knapp i slutet
+
+Efter sammanslagningen hade krönikan två knappar som sa nästan samma
+sak: Tillbaka till lobbyn (rösten) och Till salen (lämna tornet). Nu
+finns bara **Till salen**, i krönikan, i översta raden och som Enter
+(`tillSalen` i `web/app.js`):
+
+- Den röstar för att gå tillbaka (`ready`, rosterna.go) och visar salen
+  direkt, utan att man lämnar tornet.
+- Till höger står ens torn i slutet (`#slutBox`, `renderSlut` i
+  `web/salen.js`): namnet, läget med rösterna och nedräkningen
+  (`slutLage`), vandrarna, lyktorna tända för dem som vill tillbaka,
+  **Tillbaka till krönikan** och **Lämna tornet**.
+- När fler än hälften har röstat byggs nästa torn, och dess lobby står
+  på samma plats. Den som inte vill vänta lämnar tornet.
+
+Webbläsarprovet trycker Till salen, går tillbaka till krönikan, trycker
+Till salen igen och lämnar tornet.
+
 ## Att prova
 
 - Om tornet bakom salen stör läsningen av listan.

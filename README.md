@@ -114,7 +114,7 @@ solen inte hinner gå ner medan AI:n spelar ensam.
    8 s". AI-spelarna har inga röster, och den som inte har gjort något
    på två minuter räknas inte när majoriteten räknas, men behövs för att
    vandringen ska börja genast. En människa ensam är en majoritet. Samma
-   sak gäller Tillbaka till lobbyn i slutet (docs/salen.md, docs/missbruk.md,
+   sak gäller Till salen i slutet (docs/salen.md, docs/missbruk.md,
    docs/utan-spelledare.md).
 
 ### Vad en spelare ser
@@ -140,7 +140,7 @@ alla i slutet (se slutet nedan och Strider):
      räcker, vandrarnas namn med vad de önskar, klasskorten att önska (se
      Klasser), läget ("2 av 3 är redo", "vandringen börjar
      om 12 s") och en stor Redo (Enter). Under Redo står välkomsten och
-     de som kommer och går, och efter Tillbaka till lobbyn vem som vann förra
+     de som kommer och går, och efter en vandring vem som vann förra
      vandringen. Längst ner Lämna tornet, som lämnar tornet men står kvar
      i salen; Vandrarens bok och språkvalet står i salen. Den som väljer ett
      annat torn i listan står kvar i sitt tills hen trycker Kliv in där.
@@ -153,7 +153,7 @@ alla i slutet (se slutet nedan och Strider):
      vandraren har valt drag (i lobbyn när den är redo), ✕ är död och ◌
      ute; håll musen över den, eller tryck, för namn, klass och läge. I
      lobbyn och slutet står namnet bredvid pricken, och knappen Redo
-     (Tillbaka till lobbyn i slutet) står till höger i översta raden.
+     (Till salen i slutet) står till höger i översta raden.
      När vandringen börjar vänds **inträdeskortet** upp stort mitt på
      kartan, med klassens bild: din klass och de andras, porten du kliver
      in genom och att portar knarrar långt borta när de andra går in, och
@@ -244,10 +244,12 @@ alla i slutet (se slutet nedan och Strider):
      tystnar där. Visa allas vandring
      visar allas vägar på tornet; Visa kartan finns bara när det inte finns
      någon repris.
-     Enter eller Tillbaka till lobbyn är en röst: tornet går tillbaka till
-     lobbyn med ett nytt torn när alla vill, eller tio sekunder efter att
-     fler än hälften vill, och man kan önska en klass igen. Till salen
-     lämnar tornet och visar salen med tornet man lämnade till höger.
+     Enter eller Till salen är slutets enda väg ut. Det är en röst: tornet
+     går tillbaka till lobbyn med ett nytt torn när alla vill, eller tio
+     sekunder efter att fler än hälften vill, och man kan önska en klass
+     igen. Samtidigt visas salen med ens torn till höger: läget med
+     rösterna, vandrarna, Tillbaka till krönikan och Lämna tornet. När
+     nästa torn är byggt står dess lobby där.
 
 Under spelet kan spelaren också se "tornet är stängt" när tornet stänger och "förbindelsen bröts,
 försöker igen" om förbindelsen bryts.
@@ -456,7 +458,7 @@ som ingen annan har, och inträdeskortet säger vem som fick ens önskan.
 Ingen klass finns två gånger i samma torn förrän alla sex är tagna; med
 sju eller åtta vandrare kommer klasserna igen. AI-spelarna får sina
 klasser sist, efter sin personlighet. Klassen står i listan över
-vandrare och gäller en vandring: efter Tillbaka till lobbyn önskar alla
+vandrare och gäller en vandring: i nästa torns lobby önskar alla
 igen.
 
 | Klass | Kraft / Försvar | Styrka | Svaghet |

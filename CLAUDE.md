@@ -55,7 +55,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 - **spelskärmen**: vyn spelet på spelarsidan. Delarna heter:
   - **översta raden**: solmätaren, **prickarna** (vandrarna i sin färg,
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
-    slutet), tiden och knappen Redo (Tillbaka till lobbyn i slutet),
+    slutet), tiden och knappen Redo (Till salen i slutet),
   - **tecknen**: statusen uppe till höger på kartan (klass, liv, skatt,
     Kraft, Försvar, drycker) och under dem **tillståndskorten** (fast,
     källarvalven, gift, mörker, ormens blick och det klingande guldet,
@@ -172,8 +172,11 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   visar **reprisen**: allas vägar runda för runda på tornet som det blev
   (`replay.go`, `web/repris.js`, docs/repris.md), och i molnet **Dela
   reprisen**, en länk till `repris.html` på Pages som tornväktaren
-  lämnar ut i 30 dagar (`vaktare_repris.go`, docs/niva4.md). I slutet står Tillbaka till lobbyn, en röst som Redo i lobbyn, och Till
-  salen (`toHall` i `web/app.js`).
+  lämnar ut i 30 dagar (`vaktare_repris.go`, docs/niva4.md). I slutet står en enda väg ut,
+  **Till salen** (och Enter): en röst som Redo i lobbyn, och salen med
+  ens torn till höger, med läget, Tillbaka till krönikan och Lämna
+  tornet, tills nästa torns lobby står där (`tillSalen` i `web/app.js`,
+  `renderSlut` i `web/salen.js`).
 - **tangenterna vid dörrarna**: piltangenterna som står vid dörrarna i ens
   rum på kartan snett ovanifrån (`ritaTangenter` i `klient/src/karta.ts`).
 - **minikort**: ett litet spelkort på spelkortet och i krönikan (`Kort.mini` i `web/kort.js`). Ett klick

@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-14
 
+### En knapp i slutet: Till salen
+
+- Krönikan har bara en väg ut, **Till salen** (och Enter, och samma knapp
+  i översta raden). Den ersätter Tillbaka till lobbyn och Till salen.
+- Knappen är rösten för att gå tillbaka, och salen visas direkt. Till
+  höger står ens torn: läget, till exempel "2 av 3 vill tillbaka till
+  lobbyn", vilka som är kvar, och lyktorna tända för dem som vill.
+- Där står också **Tillbaka till krönikan** och **Lämna tornet**. När
+  fler än hälften vill står nästa torns lobby på samma plats.
+- Docs: docs/salen-och-lobbyn.md.
+
 ### Introts torn i Blender
 
 - **Tornet i introt** är renderat i Blender: ett fyrkantigt torn av
