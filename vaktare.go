@@ -107,7 +107,6 @@ type tower struct {
 	transport *http.Transport
 	status    json.RawMessage // tornets läge, senast tornväktaren frågade (vaktare_utfall.go)
 	walkin    bool            // öppnat av Kliv in, som fyller det med andra (vaktare_klivin.go)
-	daily     string          // datumet för dagens torn, tomt för andra (dagens.go)
 	nameNo    int             // tornets nummer under dagen, för namnet i salen (vaktare_nummer.go)
 	conns     int
 	done      chan struct{}
@@ -122,12 +121,11 @@ type vaktare struct {
 	starting  int               // torn som startar, räknas mot MaxTowers
 	startIP   map[string]int    // torn som startar, per adress
 	newByIP   map[string][]time.Time
-	walkByIP  map[string][]time.Time   // kliv in per IP-adress (vaktare_klivin.go)
-	walkOpen  map[string]chan struct{} // kliv in-torn som startar, per dag (dagens torn)
-	count     towerCount               // tornens nummer under dagen (vaktare_nummer.go)
+	walkByIP  map[string][]time.Time // kliv in per IP-adress (vaktare_klivin.go)
+	walkOpen  chan struct{}          // kliv in-tornet som startar, eller nil
+	count     towerCount             // tornens nummer under dagen (vaktare_nummer.go)
 	badByIP   map[string][]time.Time
 	connsIP   map[string]int
-	daySalt   string               // saltet för dagens frö (dagens.go)
 	reqByIP   map[string]*bucket   // takten för förfrågningar (takt.go)
 	wsByIP    map[string]*bucket   // takten för nya WebSocket-förbindelser
 	bytesByIP map[string]*bucket   // byte i svaren
@@ -198,16 +196,11 @@ func newVaktare(cfg vaktareConfig) (*vaktare, error) {
 	}
 	v := &vaktare{
 		cfg: cfg, towers: map[string]*tower{},
-		startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{}, walkOpen: map[string]chan struct{}{},
+		startIP: map[string]int{}, newByIP: map[string][]time.Time{}, walkByIP: map[string][]time.Time{},
 		badByIP: map[string][]time.Time{}, connsIP: map[string]int{}, reqByIP: map[string]*bucket{}, wsByIP: map[string]*bucket{}, bytesByIP: map[string]*bucket{}, closedAt: map[string]time.Time{},
 		stopTick: make(chan struct{}), pollNow: make(chan struct{}, 1),
 	}
 	v.loadTowerCount()
-	salt, err := loadDaySalt(cfg.StateDir)
-	if err != nil {
-		return nil, err
-	}
-	v.daySalt = salt
 	if cfg.StateDir != "" {
 		if err := v.useReplayStore(cfg.StateDir); err != nil {
 			return nil, err
@@ -495,7 +488,7 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 	v.mu.Unlock()
 
 	settings, _ := json.Marshal(walkinSettings(lang))
-	t, err := v.start(code, settings, false, nameNo, "")
+	t, err := v.start(code, settings, false, nameNo)
 	if err == nil {
 		t.ip = ip
 		// Läget direkt, så att tornet står i salen.
@@ -535,27 +528,21 @@ func (v *vaktare) towersOf(ip string) int {
 }
 
 // start startar tornet och väntar på raden redo.
-func (v *vaktare) start(code string, settings []byte, walkin bool, nameNo int, day string) (*tower, error) {
+func (v *vaktare) start(code string, settings []byte, walkin bool, nameNo int) (*tower, error) {
 	t := &tower{
 		code: code, playerKey: randomKey(), started: time.Now(),
-		sock: filepath.Join(v.cfg.SocketDir, code+".sock"), done: make(chan struct{}), walkin: walkin, nameNo: nameNo, daily: day,
+		sock: filepath.Join(v.cfg.SocketDir, code+".sock"), done: make(chan struct{}), walkin: walkin, nameNo: nameNo,
 	}
 	args := append([]string{"-moln", "-addr", "unix:" + t.sock, "-tornnamn", strconv.Itoa(nameNo)}, v.cfg.TowerArgs...)
-	if day != "" {
-		args = append(args, "-dagens", day)
-	}
 	cmd := v.cfg.Command(args)
 	env := cmd.Env
 	if env == nil {
 		env = os.Environ()
 	}
 	env = slices.DeleteFunc(env, func(e string) bool {
-		return strings.HasPrefix(e, "GOMEMLIMIT=") || strings.HasPrefix(e, daySaltEnv+"=")
+		return strings.HasPrefix(e, "GOMEMLIMIT=")
 	})
 	cmd.Env = append(env, "GOMEMLIMIT="+towerMemLimit)
-	if day != "" {
-		cmd.Env = append(cmd.Env, daySaltEnv+"="+v.daySalt)
-	}
 	cmd.Stdin = strings.NewReader(string(settings))
 	cmd.Stderr = os.Stderr
 	out, err := cmd.StdoutPipe()

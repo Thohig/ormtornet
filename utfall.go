@@ -36,10 +36,9 @@ type outcomePerson struct {
 // till (vaktare_repris.go).
 type outcome struct {
 	ID         string          `json:"id"`
-	Tower      string          `json:"torn,omitempty"`   // tornets namn i salen
-	Daily      string          `json:"dagens,omitempty"` // datumet, för dagens torn (dagens.go)
+	Tower      string          `json:"torn,omitempty"` // tornets namn i salen
 	Time       time.Time       `json:"tid"`
-	Seed       uint64          `json:"fro,omitempty"`      // inte för dagens torn, så att dagens frö inte står i reprisen
+	Seed       uint64          `json:"fro,omitempty"`
 	OwnSeed    bool            `json:"eget_fro,omitempty"` // spelledaren valde fröet; räknas inte i annalerna
 	Difficulty string          `json:"svarighet"`
 	Lang       string          `json:"sprak"`
@@ -61,7 +60,6 @@ type towerStatus struct {
 	Lang       string `json:"sprak"`
 	Round      int    `json:"runda"`
 	StartsIn   int    `json:"start_om,omitempty"` // sekunder tills ett kliv in-torn startar (klivin.go)
-	Daily      string `json:"dagens,omitempty"`   // datumet, för dagens torn (dagens.go)
 }
 
 // noteOutcome skriver ner vandringen som just tog slut, när tornet körs i
@@ -75,11 +73,8 @@ func (g *Game) noteOutcome(res []resultView) {
 		titles[sp.Name] = sp.Title
 	}
 	g.replayID = newReplayID()
-	o := outcome{ID: g.replayID, Tower: g.towerName(), Daily: g.cfg.Daily, Time: time.Now().UTC(), Seed: g.seed, Difficulty: g.cfg.Difficulty, Lang: g.base.Lang,
+	o := outcome{ID: g.replayID, Tower: g.towerName(), Time: time.Now().UTC(), Seed: g.seed, Difficulty: g.cfg.Difficulty, Lang: g.base.Lang,
 		Rounds: g.round, Replay: g.replayDone, OwnSeed: g.ownSeed, Rules: g.base.Regler.Version}
-	if g.cfg.Daily != "" {
-		o.Seed = 0 // dagens frö ska inte gå att läsa ut ur reprisen (dagens.go)
-	}
 	for _, r := range res {
 		op := outcomePerson{Name: r.Name, Slot: r.Slot, Gold: r.Treasure, Status: r.Status,
 			Title: titles[r.Name], Place: r.Place, AI: r.AI}
@@ -123,10 +118,8 @@ func (g *Game) Status() towerStatus {
 	defer g.mu.Unlock()
 	n, bots := g.vandrare(), g.botCount()
 	s := towerStatus{Phase: g.phase, Humans: n - bots, AI: bots, Free: max(0, maxPlayers-n),
-		Difficulty: g.cfg.Difficulty, Lang: g.base.Lang, Round: g.round, Daily: g.cfg.Daily}
-	if g.cfg.Daily != "" {
-		s.Free = max(0, walkinCrowd-s.Humans) // AI-spelarna ger plats (dagens.go)
-	} else if g.cfg.Walkin {
+		Difficulty: g.cfg.Difficulty, Lang: g.base.Lang, Round: g.round}
+	if g.cfg.Walkin {
 		s.Free = max(0, maxPlayers-s.Humans) // AI-spelarna ger plats (klivin.go)
 	}
 	if at := g.startAt(); !at.IsZero() && g.phase == phaseLobby {

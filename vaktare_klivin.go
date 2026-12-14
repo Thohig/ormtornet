@@ -23,8 +23,7 @@ const walkinSoon = 5
 func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	ip := clientIP(r)
 	var body struct {
-		Lang  string `json:"sprak"`
-		Daily bool   `json:"dagens"` // dagens torn (dagens.go)
+		Lang string `json:"sprak"`
 	}
 	b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 256))
 	if err == nil && len(b) > 0 {
@@ -48,20 +47,15 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v.walkByIP[ip] = append(v.walkByIP[ip], time.Now())
-	day := ""
-	if body.Daily && dailyOpen {
-		day = dayOf(time.Now())
-	}
-	key := day // tornen är på alla språk (tvasprak.go)
 	for {
-		if t := v.pickWalkin(lang, day); t != nil {
+		if t := v.pickWalkin(lang); t != nil {
 			reply := v.towerReply(t)
 			v.mu.Unlock()
 			v.poke()
 			writeJSON(w, http.StatusOK, reply)
 			return
 		}
-		wait := v.walkOpen[key]
+		wait := v.walkOpen
 		if wait == nil {
 			break
 		}
@@ -80,10 +74,10 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	}
 	v.starting++
 	opened := make(chan struct{})
-	v.walkOpen[key] = opened
+	v.walkOpen = opened
 	defer func() {
 		v.mu.Lock()
-		delete(v.walkOpen, key)
+		v.walkOpen = nil
 		v.mu.Unlock()
 		close(opened)
 	}()
@@ -95,7 +89,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	v.mu.Unlock()
 
 	settings, _ := json.Marshal(walkinSettings(lang))
-	t, err := v.start(code, settings, true, nameNo, day)
+	t, err := v.start(code, settings, true, nameNo)
 	var status []byte
 	if err == nil {
 		// Läget direkt, så att nästa kliv in kommer till samma torn.
@@ -112,11 +106,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 			s.Humans++
 			t.status, _ = json.Marshal(s)
 		}
-		what := "kliv in-torn"
-		if day != "" {
-			what = "dagens torn"
-		}
-		log.Printf("Ett %s öppnades (%d torn av %d).", what, len(v.towers), v.cfg.MaxTowers)
+		log.Printf("Ett kliv in-torn öppnades (%d torn av %d).", len(v.towers), v.cfg.MaxTowers)
 	}
 	v.mu.Unlock()
 	if err != nil {
@@ -132,11 +122,11 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 // pickWalkin väljer ett kliv in-torn på språket i lobbyn med plats, det
 // som har väntat längst, och räknar med den nya i läget tills tornet själv
 // har svarat. v.mu är låst.
-func (v *vaktare) pickWalkin(lang, day string) *tower {
+func (v *vaktare) pickWalkin(lang string) *tower {
 	var best *tower
 	var bestStatus towerStatus
 	for _, t := range v.towers {
-		if t.stopping || !t.walkin || t.status == nil || t.daily != day {
+		if t.stopping || !t.walkin || t.status == nil {
 			continue
 		}
 		var s towerStatus

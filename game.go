@@ -60,7 +60,6 @@ type Config struct {
 	Lang         string        // språket: "sv" eller "en" (se lang.go)
 	Seed         uint64        // frö för första vandringen, 0 för ett slumpat
 	Walkin       bool          // kliv in-torn utan spelledare (klivin.go)
-	Daily        string        // dagens torn: datumet, och dagens frö i varje vandring (dagens.go)
 	TowerName    int           // tornets nummer under dagen, för namnet i salen (tornnamn i namn.json); 0 eller mindre för inget (utfall.go)
 	IdleClose    time.Duration // i molnet: stäng i lobbyn och slutet när ingen människa har gjort något så länge, 0 = aldrig (activity.go)
 }
@@ -522,7 +521,7 @@ func NewGame(d *Data, cfg Config) *Game {
 	g.sunMax = g.scaledSun()
 	g.sun = g.sunMax
 	g.nextSeed = cfg.Seed
-	g.nextOwnSeed = cfg.Seed != 0 && cfg.Daily == "" // -fro
+	g.nextOwnSeed = cfg.Seed != 0 // -fro
 	if g.nextSeed == 0 {
 		g.nextSeed = randomSeed()
 	}
@@ -903,7 +902,7 @@ type stateMsg struct {
 	Players     []playerView  `json:"players"`
 	Rooms       []roomView    `json:"rooms"`
 	Results     []resultView  `json:"results,omitempty"`
-	Fro         uint64        `json:"fro,omitempty"`       // i slutet: vandringens frö, utom i Dagens torn (frovalet.go)
+	Fro         uint64        `json:"fro,omitempty"`       // i slutet: vandringens frö (frovalet.go)
 	Journey     *journeyView  `json:"vandring,omitempty"`  // den egna vandringen, för den som har dött och för alla i slutet
 	Epilogue    []chronLine   `json:"epilog,omitempty"`    // epilogen, när vandringen är slut
 	StoryPeople []storyPerson `json:"vandrarna,omitempty"` // raden om var och en i placeringen
@@ -1141,9 +1140,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	}
 	if g.phase == phaseEnd {
 		st.Results = g.results()
-		if g.cfg.Daily == "" {
-			st.Fro = g.seed
-		}
+		st.Fro = g.seed
 	}
 	if g.phase == phaseLobby {
 		st.Lobby = g.lobbyView()
@@ -1325,11 +1322,6 @@ func (g *Game) Join(c *Client, rawName string) {
 	}
 	if g.phase == phasePlay {
 		g.send(c, logMsg{T: "error", Text: g.data.Text("spel_pagar")})
-		return
-	}
-	if g.cfg.Daily != "" && g.humansPresent() >= walkinCrowd {
-		// Dagens torn är detsamma bara med fyra vandrare (dagens.go).
-		g.send(c, logMsg{T: "error", Text: g.data.Text("fullt")})
 		return
 	}
 	slot := -1

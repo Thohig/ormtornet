@@ -40,7 +40,7 @@ func TestAnnalsCount(t *testing.T) {
 		outcomePerson{Name: "Fia", Gold: 5, Status: statusOut, Human: true}))
 	a.add([]byte(`{"id":"inte ett id","vandrare":[]}`))
 
-	n, _, mine := a.lists(now, langSv, id1)
+	n, mine := a.lists(now, langSv, id1)
 	names := func(rows []annalRow) string {
 		s := ""
 		for _, r := range rows {
@@ -96,7 +96,7 @@ func TestAnnalsOlderRules(t *testing.T) {
 	}
 
 	soon := changed.AddDate(0, 0, r.AldreDagar).Add(-time.Minute)
-	n, _, _ := a.lists(soon, langSv, "")
+	n, _ := a.lists(soon, langSv, "")
 	if len(n.Ever) != 2 || n.Ever[0].Name != "Gamla" || !n.Ever[0].Older || n.Ever[1].Older || n.OlderDays != r.AldreDagar {
 		t.Errorf("före gränsen: %+v", n)
 	}
@@ -108,7 +108,7 @@ func TestAnnalsOlderRules(t *testing.T) {
 	if later.In(loc).Hour() != 0 {
 		t.Errorf("gränsen är inte vid midnatt: %v", later.In(loc))
 	}
-	n, _, _ = a.lists(later, langSv, "")
+	n, _ = a.lists(later, langSv, "")
 	if len(n.Ever) != 1 || n.Ever[0].Name != "Nya" || n.Count != 1 {
 		t.Errorf("efter gränsen: %+v", n)
 	}
@@ -209,34 +209,6 @@ func TestAnnalsFromFileKeepReplays(t *testing.T) {
 	}
 }
 
-// Dagens torn har en egen lista med dagens vandringar, och platsen i den.
-func TestAnnalsDaily(t *testing.T) {
-	a := newAnnals(t.TempDir())
-	now := time.Date(2026, 12, 12, 12, 0, 0, 0, time.UTC)
-	today, yesterday := dayOf(now), dayOf(now.Add(-24*time.Hour))
-	daily := func(id, day string, at time.Time, people ...outcomePerson) []byte {
-		b, _ := json.Marshal(outcome{ID: id, Time: at, Difficulty: "normal", Lang: langSv, Daily: day, People: people})
-		return b
-	}
-	id1 := newReplayID()
-	a.add(daily(id1, today, now.Add(-time.Hour), outcomePerson{Name: "Alva", Gold: 20, Status: statusOut, Human: true}))
-	a.add(daily(newReplayID(), today, now, outcomePerson{Name: "Bo", Gold: 40, Status: statusOut, Human: true}))
-	a.add(daily(newReplayID(), yesterday, now.Add(-20*time.Hour), outcomePerson{Name: "Cia", Gold: 90, Status: statusOut, Human: true}))
-	a.add(annalOutcome(t, newReplayID(), now, "normal", outcomePerson{Name: "Dag", Gold: 99, Status: statusOut, Human: true}))
-
-	_, d, mine := a.lists(now, langSv, id1)
-	got := ""
-	for _, r := range d.Rows {
-		got += fmt.Sprintf("%s:%d ", r.Name, r.Gold)
-	}
-	if d.Day != today || got != "Bo:40 Alva:20 " || d.Count != 2 {
-		t.Errorf("dagens: %s %q %d", d.Day, got, d.Count)
-	}
-	if len(mine) != 1 || mine[0].Daily != 2 {
-		t.Errorf("mina: %+v", mine)
-	}
-}
-
 // En vandring med ett valt frö räknas inte
 // (docs/missbruk.md, steg 5).
 func TestAnnalsSkipOwnSeed(t *testing.T) {
@@ -246,7 +218,7 @@ func TestAnnalsSkipOwnSeed(t *testing.T) {
 		People: []outcomePerson{{Name: "Alva", Gold: 99, Status: statusOut, Human: true}}})
 	a.add(b)
 	a.add(annalOutcome(t, newReplayID(), now, "normal", outcomePerson{Name: "Bo", Gold: 10, Status: statusOut, Human: true}))
-	if l, _, _ := a.lists(now, langSv, ""); l.Count != 1 || l.Ever[0].Name != "Bo" {
+	if l, _ := a.lists(now, langSv, ""); l.Count != 1 || l.Ever[0].Name != "Bo" {
 		t.Fatalf("listan: %+v", l)
 	}
 }

@@ -722,51 +722,6 @@ func playToEnd(t *testing.T, v *vaktare, srv *httptest.Server, code, key string)
 	return tw
 }
 
-// Dagens torn är ett eget kliv in-torn med dagens frö: den som vill ha
-// dagens torn kommer inte till ett vanligt kliv in-torn, och tvärtom.
-func TestVaktareDailyWalkin(t *testing.T) {
-	defer func(o bool) { dailyOpen = o }(dailyOpen)
-	dailyOpen = true
-	v, srv := testVaktare(t, vaktareConfig{WalkinPerMin: 10})
-	_, plain := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`})
-	c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv","dagens":true}`})
-	if c != 200 || m["kod"] == plain["kod"] {
-		t.Fatalf("dagens: %d %v (vanligt %v)", c, m, plain["kod"])
-	}
-	code := m["kod"].(string)
-	v.mu.Lock()
-	tw := v.towers[code]
-	var s towerStatus
-	json.Unmarshal(tw.status, &s)
-	v.mu.Unlock()
-	if tw.daily != dayOf(time.Now()) || s.Daily != tw.daily || s.Free != walkinCrowd-1 {
-		t.Fatalf("dagens torn: %q %+v", tw.daily, s)
-	}
-	if _, m2 := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv","dagens":true}`}); m2["kod"] != code {
-		t.Errorf("andra till dagens: %v", m2)
-	}
-	if _, m3 := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"sv"}`}); m3["kod"] != plain["kod"] {
-		t.Errorf("vanligt kliv in: %v", m3)
-	}
-	if l := fmt.Sprint(do2(t, srv, "/ormtornet/torn")); !strings.Contains(l, "dagens:true") {
-		t.Errorf("salen: %s", l)
-	}
-	// Vid versionsbytet följer datumet med, så att tornet är dagens torn
-	// också för den nya tornväktaren (vaktare_byte.go).
-	if _, err := v.writeState(); err != nil {
-		t.Fatal(err)
-	}
-	defer v.cancelReload()
-	var st vaktareState
-	b, _ := os.ReadFile(v.statePath())
-	json.Unmarshal(b, &st)
-	for _, ts := range st.Torn {
-		if want := map[string]string{code: tw.daily}[ts.Kod]; ts.Dagens != want {
-			t.Errorf("torn %s i vaktare.json: dagens %q, ville ha %q", ts.Kod, ts.Dagens, want)
-		}
-	}
-}
-
 // Takten per adress: förfrågningarna över hinken får 429, och en annan
 // adress har en egen hink (docs/missbruk.md, steg 3).
 func TestVaktareRequestRate(t *testing.T) {

@@ -48,7 +48,6 @@ func main() {
 	check := flag.Bool("kontrollera", false, "kontrollera datafilerna och avsluta")
 	site := flag.String("sida", "", "skriv sidorna för GitHub Pages till mappen och avsluta (verktyg/bygg-sida.sh)")
 	towerName := flag.Int("tornnamn", -1, "med -moln: tornets nummer under dagen, för namnet i salen (tornväktaren räknar)")
-	daily := flag.String("dagens", "", "med -moln: dagens torn för datumet (ÅÅÅÅ-MM-DD), med dagens frö i varje vandring (dagens.go)")
 	cloud := flag.Bool("moln", false, "kör ett torn åt tornväktaren (docs/server.md): inställningarna som JSON på stdin, raden redo på stdout")
 	showVersion := flag.Bool("version", false, "skriv tornets version och avsluta")
 	vaktareMode := flag.Bool("vaktare", false, "kör tornväktaren, som startar tornen i molnläge och skickar /ormtornet/<kod>/ dit (docs/server.md)")
@@ -154,13 +153,6 @@ func main() {
 	cfg = walkinSettings(langOrDefault(settings.Sprak)).applyTo(cfg)
 	cfg.Walkin = true
 	cfg.IdleClose = max(0, *idleClose)
-	// Saltet för dagens frö, från tornväktaren (dagens.go).
-	daySalt = os.Getenv(daySaltEnv)
-	os.Unsetenv(daySaltEnv)
-	if validDay(*daily) {
-		cfg.Daily = *daily
-		cfg.Seed = daySeed(*daily)
-	}
 	cfg.TowerName = *towerName
 
 	data, err := loadBilingual(*dataPath)

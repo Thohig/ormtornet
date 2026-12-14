@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"time"
 )
 
 // fingerprint sammanfattar en vandring: var alla är, vad de bär och hur
@@ -90,5 +91,24 @@ func TestSameSeedSameLobby(t *testing.T) {
 	b.towerForNext()
 	if fmt.Sprint(a.corners()) != fmt.Sprint(b.corners()) {
 		t.Fatal("samma frö gav olika portar")
+	}
+}
+
+// Ett frö från -fro märks i den första vandringen, men inte i nästa, som
+// har ett slumpat frö.
+func TestOwnSeed(t *testing.T) {
+	d, _, err := loadData("data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := NewGame(d, Config{SunMax: 10, TurnTime: time.Hour, MinPlayers: 1, Seed: 12345, TowerName: -1})
+	g.mu.Lock()
+	g.seedWandering()
+	own := g.ownSeed
+	g.seedWandering()
+	again := g.ownSeed
+	g.mu.Unlock()
+	if !own || again {
+		t.Fatalf("valt %v, nästa %v", own, again)
 	}
 }

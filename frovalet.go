@@ -5,10 +5,10 @@ package main
 // på samma frö får vandringen det. Samma frö och samma antal vandrare ger
 // samma torn, så den som vill spela ett torn igen kan göra det. En sådan
 // vandring räknas inte i annalerna, som ett frö från -fro (seed.go). I
-// slutet står vandringens frö, utom i Dagens torn.
+// slutet står vandringens frö.
 
 // VoteSeed är människans röst om fröet, 0 för ingen röst. Den gäller bara
-// i lobbyn i molnet, och inte i Dagens torn.
+// i lobbyn i molnet.
 func (g *Game) VoteSeed(c *Client, seed int) {
 	p := c.player
 	if p == nil || p.bot != nil || !g.seedVoting() || g.phase != phaseLobby || seed < 0 || seed > maxSeed {
@@ -23,7 +23,7 @@ func (g *Game) VoteSeed(c *Client, seed int) {
 
 // seedVoting är sant när människorna får rösta om fröet.
 func (g *Game) seedVoting() bool {
-	return g.cfg.Walkin && g.cfg.Daily == ""
+	return g.cfg.Walkin
 }
 
 // votedSeed är fröet som fler än hälften av människorna som är här har

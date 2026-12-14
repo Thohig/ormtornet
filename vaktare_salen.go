@@ -29,8 +29,7 @@ type hallTower struct {
 	Free       int               `json:"lediga"`
 	Difficulty string            `json:"svarighet"`
 	DiffName   string            `json:"svarighet_namn"`
-	Open       bool              `json:"oppen"`            // går att gå in i nu
-	Daily      bool              `json:"dagens,omitempty"` // dagens torn (dagens.go)
+	Open       bool              `json:"oppen"` // går att gå in i nu
 	started    time.Time
 }
 
@@ -64,7 +63,7 @@ func (v *vaktare) hall(w http.ResponseWriter, r *http.Request) {
 		}
 		list = append(list, hallTower{Code: t.code, Key: t.playerKey, Name: names[languages[0]], Names: names,
 			Phase: s.Phase, Round: s.Round, StartsIn: s.StartsIn, Humans: s.Humans, AI: s.AI, Free: s.Free,
-			Difficulty: s.Difficulty, DiffName: render(s.DiffName, languages[0]), Daily: t.daily != "", started: t.started,
+			Difficulty: s.Difficulty, DiffName: render(s.DiffName, languages[0]), started: t.started,
 			Open: (s.Phase == phaseLobby || s.Phase == phaseEnd) && s.Free > 0})
 	}
 	free := v.cfg.MaxTowers - len(v.towers) - v.starting
@@ -74,5 +73,5 @@ func (v *vaktare) hall(w http.ResponseWriter, r *http.Request) {
 		list = list[:maxHall]
 	}
 	w.Header().Set("Cache-Control", "max-age=2")
-	writeJSON(w, http.StatusOK, map[string]any{"torn": list, "plats": max(0, free), "dagens": dailyOpen})
+	writeJSON(w, http.StatusOK, map[string]any{"torn": list, "plats": max(0, free)})
 }

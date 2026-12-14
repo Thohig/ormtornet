@@ -13,6 +13,28 @@ import (
 // sparas i StateDir, så att den överlever en omstart och ett byte av
 // tornväktaren.
 
+// dayLayout är hur ett datum skrivs: 2026-12-12.
+const dayLayout = "2006-01-02"
+
+// swedenTime ger tiden i Sverige, eller UTC om tidszonen saknas.
+func swedenTime(t time.Time) time.Time {
+	if loc, err := time.LoadLocation("Europe/Stockholm"); err == nil {
+		return t.In(loc)
+	}
+	return t.UTC()
+}
+
+// dayOf är datumet i Sverige vid tiden t.
+func dayOf(t time.Time) string {
+	return swedenTime(t).Format(dayLayout)
+}
+
+// validDay säger om day är ett datum som dayOf skriver det.
+func validDay(day string) bool {
+	_, err := time.Parse(dayLayout, day)
+	return err == nil && len(day) == len(dayLayout)
+}
+
 // towerCountFile är filen med dagens räkning i StateDir.
 const towerCountFile = "tornnummer.json"
 
