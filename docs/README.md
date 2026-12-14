@@ -25,6 +25,9 @@ senare ändringar står i [andringar.md](andringar.md).
 - [fria-modeller.md](fria-modeller.md): fria modeller (KayKit, Quaternius,
   Kenney) för vandrarna och varelserna, licenserna, vad som saknas och vad
   Blender och GIMP kan göra för att de ska passa. Inget är nedladdat.
+- [du-forstar-och-sanningen.md](du-forstar-och-sanningen.md): förslaget
+  att lägga kortet Du förstår i kortet Sanningen i slutet, för alla, i
+  stället för på nivå 4. Inget är byggt.
 - [introt-i-blender.md](introt-i-blender.md): introts torn renderat i
   Blender, som lager under molnen och regnet, och samma torn bakom salen.
   Byggt 2026-12-14.
