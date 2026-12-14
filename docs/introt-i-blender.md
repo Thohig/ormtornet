@@ -1,6 +1,7 @@
 # Introt i Blender
 
-Förslag 2026-12-14. Inget är byggt eller bestämt.
+Förslag 2026-12-14. Inget i spelet är byggt eller bestämt; provet i steg 1
+är gjort (Provet, sist).
 
 Användaren frågade om introt går att förbättra med Blender. Det här är ett
 eget, litet förslag bredvid [blender.md](blender.md), som gäller kartans
@@ -135,3 +136,28 @@ En commit för varje, och du provar innan nästa:
 4. **Salen.** Tornet i mörkare skymning bakom salen, med lyktorna kvar i
    SVG.
 5. **Dokumenten.** README, andringar.md och Så blev det här.
+
+## Provet
+
+Gjort 2026-12-14 med `verktyg/rendera-introt.py`, som bygger hela scenen
+från grunden i Blender 5.3.1 och sparar den i
+`modeller/intro/tornet.blend`. Blender kördes i bakgrunden; MCP-tillägget
+behövdes inte.
+
+- Tornet är fyrkantigt och vridet 28°, så att två sidor syns, med en list
+  och tinnar, en port i ett valv och fem skottgluggar. Murverket är ett
+  tegelmönster i sandsten med fogar.
+- Skuggningen går i tre fasta steg (Shader to RGB och en ColorRamp), och
+  Freestyle ritar en mörk kontur bara runt tornet.
+- **Skymningen:** solen med sina band bakom tornet till höger, ett lågt,
+  varmt ljus från vänster som lyser upp ena sidan och kastar en lång
+  skugga, och den andra sidan i skugga.
+- **Blixten:** ljus, kall himmel, ingen sol, och ett hårt ljus snett
+  framifrån.
+- Bilderna renderas i 1360 × 600 på ett par sekunder. Som PNG är de
+  omkring 770 kB var; i WebP blir de mycket mindre. De checkas inte in
+  förrän steg 2.
+
+Det som återstår att avgöra: om stilen passar introt, om tornet ska ha en
+annan form än SVG:ns raka torn, och om porten ska vara mörk.
+
