@@ -254,8 +254,7 @@ body.valet #introBok { display: none; }
 #salenBox h1 { margin: 0; color: var(--hi); font-weight: normal; letter-spacing: 0.4em; text-align: center; }
 #salenBox .salenText, #salenNote, #salenTom { margin: 0; text-align: center; font-size: 13px; line-height: 1.5; }
 #salenNote:empty { display: none; }
-#salenTom[hidden], #salenDagens[hidden], #salenDagensText[hidden] { display: none; }
-#salenBox .salenDagensText { margin: -6px 0 0; text-align: center; font-size: 12px; line-height: 1.5; opacity: 0.7; }
+#salenTom[hidden] { display: none; }
 .salenKnappar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .salenKnappar button {
   background: none;

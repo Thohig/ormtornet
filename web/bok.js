@@ -205,9 +205,8 @@ window.Bok = (() => {
       });
   }
 
-  // ritaAnnaler ritar annalerna: listan den här veckan
-  // eller någonsin, eller listan för dagens torn i dag, med länken till
-  // reprisen.
+  // ritaAnnaler ritar annalerna: listan den här veckan eller någonsin, med
+  // länken till reprisen.
   function ritaAnnaler(sida) {
     sida.appendChild(el("p", "bok-inledning", t("bok_annaler_inledning")));
     if (!annaler || annaler.fel) {
@@ -215,9 +214,7 @@ window.Bok = (() => {
       return;
     }
     const val = el("div", "bok-annalval");
-    // Dagens torn kan vara parkerat; då saknas listan (dailyOpen i dagens.go).
-    if (annalVy === "dagens" && !annaler.dagens) annalVy = "vecka";
-    for (const vy of annaler.dagens ? ["vecka", "nagonsin", "dagens"] : ["vecka", "nagonsin"]) {
+    for (const vy of ["vecka", "nagonsin"]) {
       const b = el("button", "bok-flik", t("bok_annaler_" + vy));
       b.type = "button";
       b.setAttribute("aria-pressed", vy === annalVy ? "true" : "false");
@@ -232,11 +229,7 @@ window.Bok = (() => {
       const d = new Date(s);
       return isNaN(d) ? "" : d.toLocaleDateString(UI.sprak === "en" ? "en-GB" : "sv-SE", { day: "numeric", month: "short" });
     };
-    const listor =
-      annalVy === "dagens"
-        ? [{ namn: t("bok_annaler_dagens_rubrik"), rader: (annaler.dagens && annaler.dagens.rader) || [] }]
-        : [{ namn: "", rader: (annaler.lista && annaler.lista[annalVy]) || [] }];
-    if (annalVy === "dagens") sida.appendChild(el("p", "bok-inledning", t("bok_annaler_dagens_text")));
+    const listor = [{ namn: "", rader: (annaler.lista && annaler.lista[annalVy]) || [] }];
     for (const l of listor) {
       const rader = l.rader;
       const avsnitt = el("section", "bok-avsnitt bok-annal");
@@ -253,7 +246,7 @@ window.Bok = (() => {
         const namn = el("b", "", r.namn);
         if (arMin(r.id, r.namn)) namn.appendChild(el("span", "du", " " + t("bok_annaler_du")));
         li.append(namn, el("span", "guld", t("repris_guld", { guld: r.guld })));
-        const nar = annalVy === "dagens" ? "" : datum(r.tid);
+        const nar = datum(r.tid);
         // En gammal vandring på en annan svårighet än tornens, som alla har
         // samma sedan 2026-12-13, är märkt med svårigheten.
         const om = [r.klass_namn, r.titel, r.torn, r.svarighet_namn, nar]
@@ -349,11 +342,11 @@ window.Bok = (() => {
   }, true);
 
   // visaAnnaler öppnar boken på fliken Annalerna, på listan vy om den ges
-  // (vecka, nagonsin eller dagens).
+  // (vecka eller nagonsin).
   function visaAnnaler(vy) {
     if (!molnet()) return;
     flik = "annaler";
-    if (["vecka", "nagonsin", "dagens"].includes(vy)) annalVy = vy;
+    if (["vecka", "nagonsin"].includes(vy)) annalVy = vy;
     open();
   }
 

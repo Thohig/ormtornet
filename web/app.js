@@ -874,13 +874,6 @@ function annalLine(id) {
       if (tries.length && (!v || !(v.mina || []).length)) setTimeout(ask, tries.shift());
       return;
     }
-    if (mine.dagens > 0) {
-      // Dagens torn: platsen bland alla som gick in i samma torn i dag.
-      annalVy = "dagens";
-      el.textContent = t("kronika_annal_dagens", { plats: mine.dagens });
-      el.hidden = false;
-      return;
-    }
     const ever = mine.nagonsin > 0 && mine.nagonsin <= 10;
     annalVy = ever ? "nagonsin" : "vecka";
     el.textContent = t(ever ? "kronika_annal_nagonsin" : "kronika_annal_vecka", {

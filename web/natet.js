@@ -84,25 +84,6 @@ window.Natet = (() => {
           return null;
         }
       },
-      // klivIn ger ett torn som väntar på språket, eller ett nytt kliv in-torn
-      // utan spelledare (docs/niva4.md, docs/salen.md).
-      // Ett fel kastas med tornväktarens kod.
-      async klivIn(sprak, dagens = false) {
-        let r;
-        try {
-          r = await window.fetch(server + "/kliv-in", {
-            method: "POST",
-            cache: "no-store",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(dagens ? { sprak, dagens: true } : { sprak }),
-          });
-        } catch {
-          throw new Error("svarar_inte");
-        }
-        const d = await r.json().catch(() => ({}));
-        if (!r.ok || !d.kod || !d.nyckel) throw new Error(d.fel || "fel");
-        return d;
-      },
       // annaler ger tornets annaler på språket sprak (docs/niva4.md,
       // Annalerna), med platserna i vandringen id om den ges, eller null om
       // tornväktaren inte svarar.
