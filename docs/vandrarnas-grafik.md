@@ -241,6 +241,9 @@ docs/blender.md.
 
 ## Blender och GIMP
 
+Fria modeller som kunde ersätta figurerna, och vad Blender och GIMP kan
+göra med dem, står i [fria-modeller.md](fria-modeller.md).
+
 Det finns verktyg för båda i den här miljön. Bedömningen:
 
 ### Blender
