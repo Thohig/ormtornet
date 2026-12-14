@@ -155,9 +155,10 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 #scene.lit #shadow { stroke: #0d0f14; }
 
 /* Tornet renderat i Blender (docs/introt-i-blender.md): när bilderna har
-   laddats tonas de in och SVG:ns torn göms. Ögat står kvar, och porten
-   flyttas till den renderade porten så att den kan glimma. I blixten byts
-   skymningen mot tornet i blixtens ljus. */
+   laddats tonas de in och SVG:ns torn göms. Ögat och porten flyttas till
+   sina platser på det renderade tornet, så att ögat kan blinka och porten
+   glimma. I blixten byts skymningen mot tornet i blixtens ljus, och
+   fjällen, som annars nästan inte syns, framträder en stund. */
 #tornbild { display: none; }
 #scene.renderad #tornbild { display: inline; animation: tornIn 1.6s ease-out; }
 @keyframes tornIn { from { opacity: 0; } to { opacity: 1; } }
@@ -165,6 +166,8 @@ body[data-niva="4"] #crt::after { animation: throb 0.95s infinite; }
 #tornBlixt { opacity: 0; }
 #scene.renderad.lit #tornSkymning { opacity: 0; }
 #scene.renderad.lit #tornBlixt { opacity: 1; }
+#tornFjall { opacity: 0.22; }
+#scene.renderad.lit #tornFjall { opacity: 0.75; }
 #scene.renderad #tower > path:not(#eye):not(#gate), #scene.renderad #tower > rect, #scene.renderad #scales { display: none; }
 #scene.renderad { transform-origin: 51.8% 77.5%; } /* övergången in genom den renderade porten */
 

@@ -171,7 +171,7 @@ def platt(namn, f):
 def tornet():
     """Tornet: en fyrkantig kropp, vriden så att två sidor syns, med en
     krans av tinnar, en port i ett valv och några skottgluggar."""
-    VRID = math.radians(28)
+    VRID = VRIDNING
     B, H = 4.2, 12.0
     kropp = lada("Tornet", (0, 0, H / 2), (B, B, H))
     # Porten: ett valv av en låda och en cylinder.
@@ -180,7 +180,9 @@ def tornet():
     valv = bpy.context.object
     valv.name = "valv"
     gluggar = []
-    for i, (x, z) in enumerate([(-1.1, 5.2), (1.1, 7.6), (0, 10.0)]):
+    # Den översta gluggen mitt på framsidan är ögat, som ritas på sidan
+    # (OGAT nedan), så att det kan blinka och glöda.
+    for i, (x, z) in enumerate([(-1.1, 5.2), (1.1, 7.6)]):
         gluggar.append(lada("glugg%d" % i, (x, -B / 2, z), (0.16, 0.6, 0.75)))
     for i, z in enumerate([4.0, 8.2]):
         gluggar.append(lada("sidglugg%d" % i, (B / 2, -0.6 + i * 1.2, z), (0.6, 0.16, 0.75)))
@@ -215,6 +217,74 @@ def tornet():
     morker.scale = (1.1, 2.3, 1)
     morker.data.materials.append(platt("portens mörker", NATT))
     return kropp
+
+
+# Ögat sitter där den översta gluggen skulle ha suttit: mitt på
+# framsidan, i tornets egna mått före vridningen.
+OGAT = (0.0, -2.1, 10.0)
+VRIDNING = math.radians(28)
+
+
+def ogat_pa_sidan():
+    """Var ögat hamnar i introts SVG (680 × 300), för web/index.html."""
+    from bpy_extras.object_utils import world_to_camera_view
+    from mathutils import Vector
+    x, y, z = OGAT
+    v = Vector((x * math.cos(VRIDNING) - y * math.sin(VRIDNING), x * math.sin(VRIDNING) + y * math.cos(VRIDNING), z))
+    p = world_to_camera_view(bpy.context.scene, bpy.context.scene.camera, v)
+    return round(p.x * 680, 1), round((1 - p.y) * 300, 1)
+
+
+def fjallen(namn):
+    """Fjällen: rader av bågar som hänger under varandra, som i SVG:n,
+    förskjutna en halv båge varannan rad. Bara linjerna syns; resten är
+    genomskinligt, så att lagret läggs över tornet på sidan."""
+    m = bpy.data.materials.new(namn)
+    m.use_nodes = True
+    n = m.node_tree.nodes
+    l = m.node_tree.links
+    n.clear()
+
+    def mat(op, a, b=None):
+        x = n.new("ShaderNodeMath")
+        x.operation = op
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                x.inputs[i].default_value = v
+            else:
+                l.new(v, x.inputs[i])
+        return x.outputs[0]
+
+    # Tornet är genomskinligt i det här lagret; murarnas baksidor ska inte
+    # synas genom det.
+    m.use_backface_culling = True
+    BRED, HOG, DJUP, TJOCK = 0.85, 0.75, 0.5, 0.09
+    tk = n.new("ShaderNodeTexCoord")
+    sep = n.new("ShaderNodeSeparateXYZ")
+    l.new(tk.outputs["Object"], sep.inputs["Vector"])
+    u = mat("DIVIDE", mat("ADD", sep.outputs["X"], sep.outputs["Y"]), BRED)
+    v = mat("DIVIDE", sep.outputs["Z"], HOG)
+    rad = mat("FLOOR", v)
+    forskj = mat("MULTIPLY", mat("FLOORED_MODULO", rad, 2.0), 0.5)
+    fu = mat("SUBTRACT", mat("FRACT", mat("ADD", u, forskj)), 0.5)
+    t = mat("SUBTRACT", 1.0, mat("FRACT", v))
+    bage = mat("MULTIPLY", DJUP, mat("SUBTRACT", 1.0, mat("MULTIPLY", 4.0, mat("MULTIPLY", fu, fu))))
+    linje = mat("LESS_THAN", mat("ABSOLUTE", mat("SUBTRACT", t, bage)), TJOCK)
+    # Bara på mitten av tornet, som i SVG:n: tornets mitt är z = 0 här.
+    mitten = mat("MULTIPLY", mat("GREATER_THAN", sep.outputs["Z"], -3.0), mat("LESS_THAN", sep.outputs["Z"], 4.6))
+    mask = mat("MULTIPLY", linje, mitten)
+    ut = n.new("ShaderNodeOutputMaterial")
+    genom = n.new("ShaderNodeBsdfTransparent")
+    emis = n.new("ShaderNodeEmission")
+    emis.inputs["Color"].default_value = farg("#5a4a2c")
+    mix = n.new("ShaderNodeMixShader")
+    l.new(mask, mix.inputs["Fac"])
+    l.new(genom.outputs[0], mix.inputs[1])
+    l.new(emis.outputs[0], mix.inputs[2])
+    l.new(mix.outputs[0], ut.inputs["Surface"])
+    return m
 
 
 def solen():
@@ -382,6 +452,16 @@ def main():
     ljus("Blixten", 6.0, farg("#e4ecff"), (38, 0, 35))
     sol.hide_render = True
     rendera(s, "intro-blixt")
+    if HELA:
+        return
+    # Fjällen: bara linjerna på tornets murar, utan ljus och kontur. På
+    # sidan står lagret nästan osynligt och syns tydligare i blixten.
+    s.render.use_freestyle = False
+    torn.data.materials.clear()
+    torn.data.materials.append(fjallen("fjällen"))
+    bpy.data.objects["Portens mörker"].hide_render = True
+    rendera(s, "intro-fjall")
+    print("OGAT %.1f %.1f" % ogat_pa_sidan())
 
 
 main()

@@ -2592,11 +2592,14 @@ const Intro = (() => {
   let readyTimer = null;
 
   // Tornet renderat i Blender (docs/introt-i-blender.md): bilderna laddas
-  // i bakgrunden, och först när båda finns byts SVG:ns torn mot dem. Går
+  // i bakgrunden, och först när alla finns byts SVG:ns torn mot dem. Går
   // de inte att ladda står SVG:ns torn kvar. Porten flyttas till den
   // renderade porten, så att den glimmar och övergången går in genom den.
-  const TORNBILDER = [["tornSkymning", "bilder/intro-skymning.webp"], ["tornBlixt", "bilder/intro-blixt.webp"]];
+  // Ögat sitter där tornets översta glugg skulle ha suttit; skriptet
+  // skriver ut platsen (OGAT i verktyg/rendera-introt.py).
+  const TORNBILDER = [["tornSkymning", "bilder/intro-skymning.webp"], ["tornBlixt", "bilder/intro-blixt.webp"], ["tornFjall", "bilder/intro-fjall.webp"]];
   const RENDERAD_PORT = "M347.5 248 V222.5 a4.5 4.5 0 0 1 9 0 V248 Z";
+  const RENDERAT_OGA = "M347.7 109.5 Q353.7 101.5 359.7 109.5 Q353.7 117.5 347.7 109.5 Z";
   let tornKvar = TORNBILDER.length;
   TORNBILDER.forEach(([id, src]) => {
     const img = new Image();
@@ -2604,6 +2607,7 @@ const Intro = (() => {
       $(id).setAttribute("href", src);
       if (--tornKvar > 0) return;
       $("gate").setAttribute("d", RENDERAD_PORT);
+      $("eye").setAttribute("d", RENDERAT_OGA);
       $("scene").classList.add("renderad");
     };
     img.src = src;
