@@ -141,7 +141,7 @@ func (g *Game) voteCount(ready, active int) {
 			return
 		}
 		n, _, active, ready := g.votes()
-		if n >= g.cfg.MinPlayers && majority(ready, active) {
+		if n >= g.leastPlayers() && majority(ready, active) {
 			g.launch()
 		} else {
 			g.broadcastState()

@@ -94,7 +94,7 @@ async function spelare(namn, opt) {
   const ctx = await browser.newContext(opt);
   const page = await ctx.newPage();
   const s = { namn, page, sett: new Set(), bilder: new Set(), musen: !!opt.musen };
-  page.on("pageerror", (e) => fynna(namn, `skriptfel: ${e.message}`));
+  page.on("pageerror", (e) => fynna(namn, `skriptfel: ${e.message}${e.stack ? " (" + e.stack.split("\n").slice(1, 3).map((r) => r.trim()).join(" ") + ")" : ""}`));
   page.on("console", (m) => {
     if (m.type() === "error") fynna(namn, `konsolen: ${m.text()}`);
   });
@@ -383,7 +383,7 @@ async function provaMinikort(s) {
   try {
     // Draget syns, eller så var det det sista som behövdes och rundan
     // gick vidare.
-    await s.page.waitForFunction((r0) => state.action === "vanta" || state.round > r0, runda0, { timeout: 4000 });
+    await s.page.waitForFunction((r0) => state.action === "vanta" || state.round > r0 || state.phase !== "spel", runda0, { timeout: 4000 });
   } catch {
     const l = await s.page.evaluate((fore) => {
       const a = document.activeElement;
@@ -396,7 +396,8 @@ async function provaMinikort(s) {
     fynna(s.namn, `mellanslag spelade inte efter ett klick på ett minikort (fokus ${l.fokus}, drag "${l.drag}", runda ${l.fore} till ${l.runda}, ${l.kvar} ms kvar)`);
     await bild(s, "fel-minikortet");
   }
-  if (await s.page.locator("#kortvisning").isVisible()) {
+  // Tog vandringen slut under tiden kan mellanslaget ha öppnat epilogen.
+  if ((await s.page.evaluate(() => state.phase === "spel")) && (await s.page.locator("#kortvisning").isVisible())) {
     fynna(s.namn, "kortvisningen öppnades igen av mellanslag");
   }
   return true;

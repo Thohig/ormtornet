@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-14
 
+### Provspel: den sista i slutet
+
+- Den sista människan i ett torn utan AI-spelare kom inte vidare från
+  slutet när de andra hade gått. Nu går tornet till lobbyn när hen är
+  redo (`leastPlayers` i `game.go`, docs/provspel/provspel-2026-12-14-3.md).
+- Webbläsarprovet tål att vandringen tar slut mitt i provet med
+  minikortet, och ett skriptfel säger var det kom ifrån.
+
 ### Tillstånden på figurerna
 
 - Det som står på tillståndskorten syns också på figuren på kartan, för

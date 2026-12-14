@@ -143,3 +143,31 @@ func TestWalkinAIVote(t *testing.T) {
 		t.Error("rösten syns utanför lobbyn")
 	}
 }
+
+// Den sista människan i slutet kommer vidare till lobbyn när de andra har
+// gått, också i ett torn helt utan AI-spelare: minsta antalet vandrare
+// gäller för att börja vandringen, inte för att lämna slutet.
+func TestLastHumanLeavesEnd(t *testing.T) {
+	g, a, b := startTwo(t)
+	g.cfg.Walkin, g.cfg.Classes = true, true
+	g.leaveWait = 0
+	g.endGame()
+	if g.phase != phaseEnd {
+		t.Fatalf("fas %s", g.phase)
+	}
+	g.Ready(a)
+	g.Leave(b)
+	if g.phase != phaseLobby {
+		t.Fatalf("den sista som är kvar står i fasen %s", g.phase)
+	}
+	// Och tvärtom: den som går sist i ordningen.
+	g, a, b = startTwo(t)
+	g.cfg.Walkin, g.cfg.Classes = true, true
+	g.leaveWait = 0
+	g.endGame()
+	g.Leave(b)
+	g.Ready(a)
+	if g.phase != phaseLobby {
+		t.Fatalf("redo efter att den andra gick: fas %s", g.phase)
+	}
+}

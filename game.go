@@ -1466,7 +1466,7 @@ func (g *Game) Ready(c *Client) {
 // inga röster, men minst en människa måste vara med.
 func (g *Game) checkStart() bool {
 	n, humans, active, ready := g.votes()
-	if humans == 0 || n < g.cfg.MinPlayers {
+	if humans == 0 || n < g.leastPlayers() {
 		g.voteStop()
 		return false
 	}
@@ -1479,6 +1479,16 @@ func (g *Game) checkStart() bool {
 	}
 	g.launch()
 	return true
+}
+
+// leastPlayers är hur många vandrare som måste vara här för att gå vidare.
+// Från slutet går tornet till lobbyn, där AI-spelarna fyller på, så där
+// räcker en människa; minsta antalet gäller för att börja vandringen.
+func (g *Game) leastPlayers() int {
+	if g.phase == phaseEnd && g.cfg.Classes {
+		return 1
+	}
+	return g.cfg.MinPlayers
 }
 
 // launch går vidare från lobbyn eller slutet: in i vandringen, eller från
