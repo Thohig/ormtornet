@@ -177,6 +177,19 @@
         "-turtid 3s -sol 20"
       ],
       "port": 8097
+    },
+    {
+      "name": "ormtornet-bord",
+      "runtimeExecutable": "go",
+      "runtimeArgs": [
+        "run",
+        ".",
+        "-addr",
+        "127.0.0.1:8098",
+        "-torn-flaggor",
+        "-min 1 -turtid 120s -sol 30"
+      ],
+      "port": 8098
     }
   ]
 }

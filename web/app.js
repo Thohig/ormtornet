@@ -66,97 +66,6 @@ function paintNames(line, text) {
   if (at < text.length) line.appendChild(document.createTextNode(text.slice(at)));
 }
 
-// Rumskortet (docs/utan-loggen.md): rummet man står i, som text utan bild
-// och rubrik, där loggen stod. Beskrivningen när rummet är nytt och det man
-// ser, eller "Du känner igen rummet" och den korta beskrivningen (here.go).
-// Står man kvar och något ändras står allt man ser nu, och ändringen under
-// en stund. I källarvalven och i mörkret säger kortet det. På telefonen
-// visar det två rader, och "mer" resten.
-const Rumskort = (() => {
-  let desc = "";
-  let har = "";
-  let change = "";
-  let hor = "";
-  let changeTimer = 0;
-  function box() {
-    return $("rumskort");
-  }
-  function render() {
-    const b = box();
-    const me = myPlayer();
-    const inne = state && state.phase === "spel" && me && me.status === "inne";
-    const cellar = inne && state.cellar > 0;
-    b.hidden = !inne || (!cellar && !desc && !har && !hor);
-    updatePanel();
-    if (b.hidden) return;
-    b.innerHTML = "";
-    b.classList.remove("open", "lang");
-    const text = document.createElement("div");
-    text.className = "roomtext";
-    if (cellar) {
-      text.textContent = t("rum_kallarvalven") + ".";
-    } else {
-      if (desc) text.append(desc);
-      if (har) {
-        const h = document.createElement("span");
-        h.className = "roomhere";
-        paintNames(h, har);
-        if (desc) text.append(" ");
-        text.append(h);
-      }
-    }
-    b.appendChild(text);
-    if (!cellar && desc) {
-      const more = document.createElement("button");
-      more.type = "button";
-      more.className = "roommore";
-      more.textContent = t("logg_mer");
-      more.addEventListener("click", () => b.classList.add("open"));
-      b.appendChild(more);
-    }
-    if (!cellar && change) {
-      const c = document.createElement("div");
-      c.className = "roomchange";
-      paintNames(c, change);
-      b.appendChild(c);
-    }
-    if (!cellar && hor) {
-      const h = document.createElement("div");
-      h.className = "roomhear";
-      paintNames(h, hor);
-      b.appendChild(h);
-    }
-    if (desc && text.scrollHeight > text.clientHeight + 1) b.classList.add("lang");
-  }
-  function show(msg) {
-    if (msg.kvar) {
-      // Samma rum: allt man ser nu, och det som ändrades en stund.
-      har = msg.nu || har;
-      change = msg.har || "";
-      clearTimeout(changeTimer);
-      changeTimer = setTimeout(() => {
-        change = "";
-        render();
-      }, 12000);
-    } else {
-      desc = msg.text || "";
-      har = msg.har || "";
-      change = "";
-    }
-    hor = msg.hor || "";
-    box().classList.toggle("mork", !!msg.mork);
-    box().classList.remove("appear");
-    void box().offsetWidth;
-    box().classList.add("appear");
-    render();
-  }
-  function clear() {
-    desc = har = change = hor = "";
-    render();
-  }
-  return { show, clear, render };
-})();
-
 // placeSide: på en bred skärm står rumskortet och Din vandring (och
 // knapparna på en pekskärm) på kartan, och kartan får hela bredden. På en
 // smal skärm står de under kartan som förut.
@@ -179,28 +88,14 @@ wideScreen.addEventListener("change", () => {
 });
 placeSide();
 
-// measureBars mäter översta raden, nuet överst i vandringspanelen och
-// knapparna längst ned på telefonen (--topp, --nu och --nere), så att
-// kartan fyller höjden mellan dem och draget och striden syns ovanför
-// knapparna, också när striden gör dem högre. Rummet och läget står under
-// och nås genom att rulla.
+// measureBars mäter översta raden, bordet och knapparna längst ned på
+// telefonen (--topp, --nu och --nere), så att kartan fyller höjden mellan
+// dem och hela bordet syns ovanför knapparna (docs/panelen-som-kort.md).
 function measureBars() {
   const root = document.documentElement.style;
   root.setProperty("--topp", $("top").offsetHeight + "px");
-  const panel = $("panel");
-  let nu = 0;
-  if (!panel.hidden && !wideScreen.matches) {
-    const p = panel.getBoundingClientRect();
-    // Draget och striden, och rummets första rad om det finns.
-    const rk = $("rumskort");
-    let bottom = $("me").hidden ? p.top + 24 : $("me").getBoundingClientRect().bottom;
-    if (!rk.hidden) bottom = rk.getBoundingClientRect().top + 30;
-    // Motståndarkortet står ovanför panelen och ska synas helt.
-    const foe = $("motstand");
-    const start = foe.hidden ? p.top : foe.getBoundingClientRect().top;
-    nu = Math.min(p.bottom - start, bottom - start + 8);
-  }
-  root.setProperty("--nu", nu + "px");
+  const bord = $("bordet");
+  root.setProperty("--nu", (!bord.hidden && !wideScreen.matches ? bord.offsetHeight : 0) + "px");
   const pad = $("pad");
   const fixed = pad.offsetHeight > 0 && getComputedStyle(pad).position === "fixed";
   root.setProperty("--nere", (fixed ? pad.offsetHeight : 0) + "px");
@@ -209,30 +104,22 @@ if (window.ResizeObserver) {
   const bars = new ResizeObserver(measureBars);
   bars.observe($("top"));
   bars.observe($("pad"));
-  bars.observe($("panel"));
-  bars.observe($("motstand"));
+  bars.observe($("bordet"));
 }
 window.addEventListener("resize", measureBars);
 measureBars();
 
-// toggleLog fäller ut och ihop de tidigare rundorna i vandringspanelen,
-// Din vandring runda för runda (knappen Tidigare rundor, L, Esc). De finns
-// bara under vandringen (docs/vandringspanelen.md). På en bred skärm växer
-// panelen uppåt på kartan och rundorna rullar i den, på telefonen täcker
-// de skärmen mellan översta raden och knapparna.
+// toggleLog breder ut och lägger ihop högen med de tidigare rundorna på
+// bordet, Din vandring runda för runda (högen, L, Esc). De finns bara under
+// vandringen för den som är kvar i tornet (docs/panelen-som-kort.md). På
+// en bred skärm står rundorna ovanför bordet på kartan, på telefonen
+// täcker de skärmen mellan översta raden och knapparna.
 function toggleLog(open) {
   const was = document.body.classList.contains("loggenoppen");
   if (open === undefined) open = !was;
   if (!state || state.phase !== "spel" || !myPlayer() || myPlayer().status === "dod") open = false;
   document.body.classList.toggle("loggenoppen", open);
-  const b = $("logToggle");
-  b.setAttribute("aria-expanded", open ? "true" : "false");
-  b.innerHTML = "";
-  b.append(t(open ? "logg_stang" : "logg_knapp") + " ");
-  const k = document.createElement("span");
-  k.className = "key";
-  k.textContent = "L";
-  b.append(k);
+  renderHog(open);
   $("logJourney").hidden = !open;
   if (open && open !== was) {
     $("logJourney").innerHTML = "";
@@ -272,11 +159,10 @@ function renderLogJourney(v) {
   box.scrollTop = 0;
 }
 $("logToggle").addEventListener("click", () => toggleLog());
-// Ett klick utanför panelen fäller ihop rundorna.
+// Ett klick utanför bordet lägger ihop rundorna.
 document.addEventListener("pointerdown", (e) => {
-  if (document.body.classList.contains("loggenoppen") && !e.target.closest("#side")) toggleLog(false);
+  if (document.body.classList.contains("loggenoppen") && !e.target.closest("#side") && !e.target.closest("#kortvisning")) toggleLog(false);
 });
-toggleLog(false);
 
 function send(obj) {
   if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj));
@@ -1167,6 +1053,7 @@ function renderSide() {
   // Knappen Tidigare rundor finns bara under vandringen.
   $("logToggle").hidden = !state || state.phase !== "spel" || !myPlayer() || myPlayer().status === "dod";
   if ($("logToggle").hidden && document.body.classList.contains("loggenoppen")) toggleLog(false);
+  renderHog();
   refreshJourney();
   const me = myPlayer();
   // Rummen har inga namn för spelarna; här står bara om man är i
@@ -1452,119 +1339,6 @@ $("motstand").addEventListener("keydown", (e) => {
   $("motstand").click();
 });
 
-// Panelen Nu: det som gäller just nu, som draget, striden och vad som väntar.
-// nowAnswer är svaret på ett drag som inte blev av (en vägg, ingen dryck
-// …). Det står i panelen Nu tills rundan eller draget byts.
-let nowAnswer = null;
-function renderNow(me) {
-  // Nuet i vandringspanelen (docs/vandringspanelen.md): draget, svaret på
-  // ett drag som inte blev av, striden och de andra i rummet överst (#me),
-  // rummet på rumskortet under, och läget sist (#lage).
-  const top = $("me");
-  const low = $("lage");
-  top.innerHTML = "";
-  low.innerHTML = "";
-  const line = (box, text, cls) => {
-    const d = document.createElement("div");
-    d.textContent = text;
-    if (cls) d.className = cls;
-    box.appendChild(d);
-  };
-  if (!me) {
-    renderFoeCard(null);
-    updatePanel();
-    return;
-  }
-  const play = state.phase === "spel";
-  // Draget först: det är det man ska göra.
-  if (play && me.status === "inne" && me.ai) {
-    line(top, t("nu_tornet_styr"), "plan");
-  } else if (play && me.status === "inne") {
-    line(top, state.action ? t("nu_drag", { drag: actionWord(state.action) }) : t("nu_valj_ditt"), "plan");
-  } else if (play && me.status === "ute") {
-    line(top, me.treasure > 0 ? t("nu_ute", { guld: me.treasure }) : t("nu_ute_tom"), "plan");
-  }
-  if (nowAnswer && play && nowAnswer.round === state.round && nowAnswer.action === (state.action || "")) {
-    line(top, nowAnswer.text, "svar " + (nowAnswer.cls || ""));
-  } else {
-    nowAnswer = null;
-  }
-  if (me.status === "dod" && play) line(top, t("nu_dod"), "cond");
-  let foeCard = null;
-  if (me.status === "inne") {
-    const foe = (state.monsters || []).find((m) => m.x === me.x && m.y === me.y);
-    if (foe && state.cellar === 0) {
-      // Varelsen står på motståndarkortet ovanför panelen; Nu säger bara
-      // hur man slåss.
-      foeCard = { bild: foe.typ, rubrik: upperFirst(foe.name), liv: foe.hp, maxLiv: foe.maxHp, varelse: true };
-      if (!touch) line(top, t("nu_strid_tangenter"), "dimline");
-    }
-    const others = foe || state.cellar > 0 ? [] : foesHere();
-    if (others.length) {
-      const names = others.map((p) => p.name).join(" " + t("nu_och") + " ");
-      const f = currentFoe();
-      if (state.pvp === "ja") {
-        foeCard = { bild: f.klassId || "vandrare", rubrik: f.name, varelse: false };
-        if (!touch) line(top, t("nu_strid_tangenter"), "dimline");
-      } else {
-        line(top, t("nu_har_star", { namn: names }), "dimline");
-        if (state.pvp === "fredat") line(top, t("nu_fredad"), "dimline");
-      }
-    }
-    // Läget, under rummet.
-    if (state.sleep >= 0 && state.sleepText) low.appendChild(sleepMeter(state.sleep, state.sleepText, state.vaknaKort));
-    if (state.stuck > 0) line(low, state.stuck === 1 ? t("nu_fast_en") : t("nu_fast", { n: state.stuck }), "cond");
-    if (state.cellar > 0) line(low, state.cellar === 1 ? t("nu_kallare_en") : t("nu_kallare", { n: state.cellar }), "cond");
-    const here = (state.rooms || []).find((r) => r.x === me.x && r.y === me.y);
-    if (!foe && state.cellar === 0 && here && here.k === "kammare" && play) {
-      line(low, t("nu_kammare", { tryck: pressWord("knapp_sok", "S") }), "dimline");
-    }
-    if (!foe && state.cellar === 0 && here && here.kista && play) {
-      line(low, t("nu_kista", { tryck: pressWord("knapp_sok", "S") }), "dimline");
-    }
-    // Tornet drar tillbaka: den som ligger sist kan dra in den som gick ut
-    // med mest (vandrarhandelser.go).
-    if (state.dra && play) {
-      line(low, t("nu_dra", { namn: state.dra }), "cond");
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chronBack drabtn";
-      b.textContent = t("knapp_dra");
-      if (!touch) {
-        const k = document.createElement("span");
-        k.className = "key";
-        k.textContent = "T";
-        b.appendChild(k);
-      }
-      b.addEventListener("click", () => send({ t: "act", a: "dra" }));
-      low.appendChild(b);
-    }
-  }
-  // Tillbaka till krönikans skärm: för den som har dött, och för alla i
-  // slutet när de har gått till kartan.
-  if (wantsChron()) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chronBack";
-    b.textContent = t(state.phase === "slut" ? "kronika_visa" : "vandring_visa");
-    b.addEventListener("click", showChron);
-    low.appendChild(b);
-  }
-  renderFoeCard(play ? foeCard : null);
-  updatePanel();
-}
-
-// updatePanel visar vandringspanelen när någon av dess delar har något
-// att säga: nuet, rumskortet eller läget.
-function updatePanel() {
-  const panel = $("panel");
-  const empty = !$("me").childElementCount && !$("lage").childElementCount && $("rumskort").hidden && $("logToggle").hidden;
-  panel.hidden = empty;
-  $("me").hidden = !$("me").childElementCount;
-  $("lage").hidden = !$("lage").childElementCount;
-  measureBars();
-}
-
 // Spelkortet (docs/spelkort.md): rundans viktigaste kort vänds upp till
 // höger på kartan med bild, rubrik och text. Under texten står rundans
 // rader (liv, guld, det som ändrade dig) och resten av rundans kort som
@@ -1805,14 +1579,25 @@ function buildCard(el, c, extra) {
   const back = document.createElement("div");
   back.className = "ok-back";
   const front = document.createElement("div");
-  front.className = "ok-front" + (c.bild === "vaknar" ? " vaknar" : "") + (c.forbannad || c.mork ? " forbannad" : "");
+  front.className = "ok-front" + (c.bild === "vaknar" ? " vaknar" : "") + (c.forbannad || (c.mork && !c.utanBild) ? " forbannad" : "") + (c.utanBild && c.mork ? " natt" : "") + (c.svag ? " svag" : "");
+  el.classList.toggle("textkort", !!c.utanBild);
   const name = document.createElement("div");
   name.className = "ok-namn";
   name.textContent = c.rubrik || "";
   const art = document.createElement("div");
   art.className = "ok-bild";
-  art.innerHTML = Kort.bild(c.bild, c);
-  front.append(name, art);
+  // Ett textkort, som rummet på bordet, har ingen bild
+  // (docs/panelen-som-kort.md).
+  if (!c.utanBild) art.innerHTML = Kort.bild(c.bild, c);
+  front.append(name);
+  if (!c.utanBild) front.append(art);
+  // Draget på bordet har en pil åt hållet mitt i bilden.
+  if (c.pil) {
+    const pil = document.createElement("span");
+    pil.className = "ok-pil";
+    pil.textContent = c.pil;
+    art.appendChild(pil);
+  }
   // Riktningen det man hör kommer ifrån, som en pil vriden som kartan,
   // där norr pekar snett uppåt höger (docs/ljuden-som-kort.md).
   const PIL = { n: "↗", no: "→", o: "↘", so: "↓", s: "↙", sv: "←", v: "↖", nv: "↑" };
@@ -1842,6 +1627,18 @@ function buildCard(el, c, extra) {
     front.appendChild(sg);
   }
   if (c.maxLiv) front.appendChild(livEl(c));
+  // Prickar för något annat än livet: hur djupt ormen sover.
+  if (c.prickar) {
+    const d = document.createElement("div");
+    d.className = "ok-liv ok-prickar " + (c.prickar.slag || "");
+    d.setAttribute("aria-label", (c.prickar.text ? c.prickar.text + " " : "") + c.prickar.n + "/" + c.prickar.max);
+    for (let i = 0; i < c.prickar.max; i++) {
+      const p = document.createElement("i");
+      if (i >= c.prickar.n) p.className = "tom";
+      d.appendChild(p);
+    }
+    front.appendChild(d);
+  }
   if (c.hornet) {
     const h = document.createElement("span");
     h.className = "ok-hornet";
@@ -1854,9 +1651,37 @@ function buildCard(el, c, extra) {
     text.textContent = c.text;
     front.appendChild(text);
   }
+  // Stycken: text i delar, som rummets beskrivning, det man ser och det
+  // som ändrades, med vandrarnas namn i sin färg.
+  if (c.stycken && c.stycken.length) {
+    const text = document.createElement("div");
+    text.className = "ok-text";
+    c.stycken.forEach((st, i) => {
+      const sp = document.createElement("span");
+      if (st.c) sp.className = st.c;
+      paintNames(sp, st.text);
+      if (i) text.append(" ");
+      text.appendChild(sp);
+    });
+    front.appendChild(text);
+  }
   if (extra) front.appendChild(extra);
   inner.append(back, front);
   el.appendChild(inner);
+  // Baksidan upp, med en remsa: draget som inte är valt och ett känt rum.
+  el.classList.toggle("bak", !!c.bak);
+  if (c.bak && (c.baktext || c.bakrubrik)) {
+    const r = document.createElement("div");
+    r.className = "ok-baktext";
+    if (c.bakrubrik) {
+      const h = document.createElement("span");
+      h.className = "ok-bakrubrik";
+      h.textContent = c.bakrubrik;
+      r.appendChild(h);
+    }
+    r.append(c.baktext || "");
+    el.appendChild(r);
+  }
   el.hidden = false;
   el.classList.remove("leaving", "vand", "igen", "skaka");
   void el.offsetWidth; // börja med baksidan upp

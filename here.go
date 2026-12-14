@@ -27,6 +27,13 @@ type roomMsg struct {
 	Nu string `json:"nu,omitempty"`
 	// Mork: vandraren ser inget, i mörkret. Rumskortet säger det.
 	Mork bool `json:"mork,omitempty"`
+	// Kort är rummets korta beskrivning, som rubrik på rumskortet på
+	// bordet (docs/panelen-som-kort.md). Rummet har inget namn för
+	// spelarna.
+	Kort string `json:"kort,omitempty"`
+	// Igen: ett känt, tomt rum. Rumskortet ligger med baksidan upp och
+	// säger att man känner igen det.
+	Igen bool `json:"igen,omitempty"`
 }
 
 // told är vad en vandrare senast fick veta om sitt rum.
@@ -89,7 +96,7 @@ func (g *Game) tellRoom(p *Player) {
 	}
 	p.trapNow = ""
 	moved := !p.told.ok || p.told.x != p.X || p.told.y != p.Y
-	msg := roomMsg{T: "rum", Kvar: !moved}
+	msg := roomMsg{T: "rum", Kvar: !moved, Kort: upperFirst(g.roomShort(&g.rooms[p.Y][p.X]))}
 	if g.atGate {
 		// Portarna man hör de andra gå in genom hör till inträdet.
 		msg.Hor = strings.Join(heard, " ")
@@ -101,6 +108,7 @@ func (g *Game) tellRoom(p *Player) {
 			// Ett känt, tomt rum: en kort rad, så att loggen säger att
 			// draget blev av och var vandraren står.
 			msg.Har = g.data.Text("har_igen", "rum", g.roomShort(&g.rooms[p.Y][p.X]))
+			msg.Igen = true
 		}
 	} else {
 		var added []herePart
@@ -168,7 +176,7 @@ func (g *Game) retellRoom(p *Player) {
 		return
 	}
 	r := &g.rooms[p.Y][p.X]
-	msg := roomMsg{T: "rum", Text: g.describe(p, r, p.X, p.Y), Har: g.sayHere(g.hereParts(p))}
+	msg := roomMsg{T: "rum", Text: g.describe(p, r, p.X, p.Y), Har: g.sayHere(g.hereParts(p)), Kort: upperFirst(g.roomShort(r))}
 	g.send(p.client, msg)
 }
 

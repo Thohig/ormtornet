@@ -196,7 +196,15 @@
     "slut_nytt_torn": "Enter: tillbaka till lobbyn. När fler än hälften vill går ni dit tillsammans och röstar om nästa vandring.",
 
     "_panel": "Panelerna Vandrare och Nu.",
-    "panel_nu": "Nu",
+    "bord_rubrik": "Bordet",
+    "bord_ai": "Tornet styr",
+    "bord_ute": "Ute",
+    "bord_dod": "Död",
+    "bord_kammaren": "Skattkammaren",
+    "bord_kistan": "Kistan med två lås",
+    "bord_igen": "Du känner igen rummet",
+    "bord_morker_text": "Du ser inget.",
+    "bord_garden": "Håll garden",
 
     "_nu": "Panelen Nu. {tangent} är en tangent eller, på en pekskärm, en knapp.",
     "nu_dod": "Du är död och väntar på slutet",
