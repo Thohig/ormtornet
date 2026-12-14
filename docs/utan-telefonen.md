@@ -37,8 +37,8 @@ görs bara för en dator med tangentbord och mus.
 
 ## Det som är kvar
 
-- Regeln för ett lågt fönster (`max-height: 500px`), som gör bordet
-  tätare.
+- Regeln för ett lågt fönster (`max-height: 500px`), som gör
+  vandringspanelen tätare.
 - Att kartan sänker kvaliteten när den går trögt, för svaga datorer.
 
 ## Att prova

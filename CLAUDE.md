@@ -55,9 +55,9 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     källarvalven, gift, mörker, ormens blick och det klingande guldet,
     små mörka kort med rundorna kvar) och väskan, med förklaringar
     (docs/nya-kortsorter.md),
-  - **motståndarkortet**: den man slåss mot som ett kort på bordet, med
-    livet som prickar, utsikterna och märket trött (`renderFoeCard` i
-    `web/app.js`, `#motstand`),
+  - **motståndarkortet**: den man slåss mot som ett kort ovanför
+    vandringspanelen, med livet som prickar, utsikterna och märket trött
+    (`renderFoeCard` i `web/app.js`, `#motstand`),
   - **frågetecknet**: styrningen, som ligger bakom ? på kartan,
   - **spelkortet**: rundans kort, som vänds upp till höger på kartan
     med bild, rubrik och text för rundans viktigaste händelse, rundans
@@ -73,20 +73,22 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     port som stängs, solen och att komma ut,
   - **minikartan**: allt man har upptäckt, platt och vridet som kartan,
     uppe till vänster på kartan (`web/minikarta.js`, docs/minikartan.md),
-  - **sömnmätaren**: hur djupt ormen sover, som prickar på kammarens kort
-    på bordet i skattkammaren,
-  - **bordet**: en rad kort som ligger kvar så länge det de visar gäller,
-    nere till vänster **på kartan** (`#bordet`, `web/bordet.js`, docs/panelen-som-kort.md).
-    Det ersatte vandringspanelen 2026-12-14. Korten är **draget**
-    (`#dragkort`, baksidan upp tills man har valt; svaret på ett drag som
-    inte blev av, Tornet styr, ute och död), **rumskortet**,
-    motståndarkortet, **läget** (`#lagekort`: de andra i rummet som små
-    klasskort, kammaren, kistan med två lås och Dra tillbaka, som är ett
-    kort man klickar på) och sist **högen** (`#logToggle`, L,
-    `toggleLog`), som breder ut Din vandring över bordet,
-  - **rumskortet**: rummet man står i, som ett textkort utan bild med den
-    korta beskrivningen som rubrik, på bordet (`Rumskort` i
-    `web/bordet.js`): beskrivningen när rummet är nytt och det man ser (beskrivet,
+  - **sömnmätaren**: hur djupt ormen sover, i läget i vandringspanelen i
+    skattkammaren,
+  - **vandringspanelen**: en mörk skiva nere till vänster **på kartan**
+    (`#panel`, `placeSide` i `web/app.js`, docs/vandringspanelen.md).
+    Uppifrån och ned: **Nu**, draget, svaret på ett drag som inte blev av,
+    striden och de andra i rummet (`#me`, `renderNow`), **rumskortet**,
+    **läget** (sömnmätaren, att man sitter fast eller är i källarvalven,
+    kammaren, kistan med två lås och knappen Dra tillbaka, `#lage`) och
+    sist **tidigare rundor** (knappen Tidigare rundor, L, `toggleLog`),
+    som fäller ut Din vandring under nuet medan panelen växer uppåt.
+    Panelen ersatte panelen Nu under kartan, rumskortet som egen skiva och
+    lådan 2026-12-13. Bordet ersatte den på förmiddagen 2026-12-14 och
+    togs bort samma dag (docs/panelen-som-kort.md),
+  - **rumskortet**: rummet man står i, som text utan bild och namn, i
+    vandringspanelen under draget och striden (`Rumskort` i
+    `web/app.js`): beskrivningen när rummet är nytt och det man ser (beskrivet,
     inte förklarat) (`here.go`, `har_` i `data/texter.json`,
     `spar_efter` i `data/fallor.json`). Står man kvar och något ändras
     står allt man ser nu, och ändringen en stund under. Ett känt, tomt
@@ -107,7 +109,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     i `web/app.js`); i lobbyn som rader under Redo.
 
   Det finns ingen logg (docs/utan-loggen.md): allt står på spelkorten,
-  på bordet eller i ett besked. Föreslå inte att något
+  i vandringspanelen eller i ett besked. Föreslå inte att något
   ska stå "i loggen".
 - **namnen**: rum, fällor och varelser har inga namn för spelarna, bara
   beskrivningar. `namn` i `data/` syns aldrig för spelarna; där en text
@@ -262,13 +264,12 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
   Den som öppnar spelet på en pekskärm får en varning på introt och i
   salen (`telefon_varning`). Föreslå inga telefonanpassningar.
 - **panelen Nu** som rad under kartan och **lådan** Din vandring,
-  2026-12-13, och **vandringspanelen**, 2026-12-14: allt står på bordet
-  (docs/panelen-som-kort.md, docs/vandringspanelen.md).
-- **Vandrarkortet** (tecknen och väskan som ett kort med remsor och
-  tillstånd), **handen** (dragen som kort över bordet) och
+  2026-12-13: allt står i vandringspanelen (docs/vandringspanelen.md).
+- **Bordet** (draget, rummet, läget och högen som kort i vandringspanelens
+  ställe), **vandrarkortet** (tecknen och väskan som ett kort med remsor
+  och tillstånd), **handen** (dragen som kort över bordet) och
   **kombinationerna** (att lägga på, stapla och para kort), 2026-12-14:
-  byggda och borttagna samma dag; bara bordet blev kvar
-  (docs/panelen-som-kort.md).
+  byggda och borttagna samma dag (docs/panelen-som-kort.md).
 - Hela krönikan och tornets dunk på slutskärmen, och Parera och
   undanmanöver i striden, 2026-11-24.
 - **namnrutan**, 2026-11-22 (docs/slumpade-namn.md), och tangenterna

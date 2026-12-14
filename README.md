@@ -144,10 +144,10 @@ alla i slutet (se slutet nedan och Strider):
      namnet; när du har valt tonas de andra ned. Den som inte har valt när
      tiden är slut får ett av de lediga korten,
    - **vandringen**: kartan, solmätaren, vandrarna som prickar i sin färg
-     i översta raden, och **bordet** med draget, rummet, läget och högen
-     med de tidigare rundorna (docs/panelen-som-kort.md). Det finns ingen logg
+     i översta raden, och **vandringspanelen** med nuet, rummet och de
+     tidigare rundorna (docs/vandringspanelen.md). Det finns ingen logg
      sedan 2026-12-13 (docs/utan-loggen.md): allt som händer står på
-     spelkorten, på bordet eller i ett besked. En prick är fylld när
+     spelkorten, i vandringspanelen eller i ett besked. En prick är fylld när
      vandraren har valt drag (i lobbyn när den är redo), ✕ är död och ◌
      ute; håll musen över den, eller tryck, för namn, klass och läge. I
      lobbyn och slutet står namnet bredvid pricken, och knappen Redo
@@ -156,15 +156,12 @@ alla i slutet (se slutet nedan och Strider):
      kartan, med klassens bild: din klass och de andras, porten du kliver
      in genom och att portar knarrar långt borta när de andra går in, och
      första gången synligheten (`entryCard` i `here.go`).
-     **Bordet** står nere till vänster på kartan, som en rad kort som ligger kvar så länge det
-     de visar gäller (`web/bordet.js`). Först **draget**, med baksidan upp
-     tills du har valt och sedan vänt med draget, svaret på ett drag som
-     inte blev av eller Tornet styr. Sedan **rumskortet**, motståndaren
-     med livet som prickar, och **läget**: de andra i rummet som små
-     klasskort, kammaren med sömnmätaren som prickar, kistan med två lås
-     och Dra tillbaka, som är ett kort man klickar på. Sist **högen**, som
-     breder ut de tidigare rundorna (L). Ett klick på ett kort visar det
-     stort. Rumskortet är rummet
+     **Vandringspanelen** står nere till vänster på kartan. Uppifrån och
+     ned står Nu: draget, striden och de andra i rummet, sedan
+     **rumskortet**, sedan läget, och sist knappen Tidigare rundor
+     (`renderNow`, `Rumskort` och `toggleLog` i `web/app.js`). Den man
+     slåss mot står som ett kort ovanför panelen, med livet som prickar;
+     ett klick visar det stort. Rumskortet är rummet
      du står i, utan namn: beskrivningen när rummet är nytt, och det man
      ser där, beskrivet och inte förklarat: varelsens egen text, de andra
      vandrarna, guldet, porten, spåret efter en fälla som har slagit till
@@ -224,8 +221,8 @@ alla i slutet (se slutet nedan och Strider):
      Tecknen uppe till höger har en mörk botten, så att facklorna inte
      syns igenom. Knappen Tidigare rundor sist i panelen, eller L, fäller
      ut Din vandring under nuet: rundans kort runda för runda, med den
-     senaste överst och inträdeskortet under Vandringen börjar. De står
-     ovanför bordet och rullar där. De fälls ihop med L, Esc eller ett klick utanför. Efter varje
+     senaste överst och inträdeskortet under Vandringen börjar. Panelen
+     växer uppåt och rundorna rullar i den. De fälls ihop med L, Esc eller ett klick utanför. Efter varje
      runda vänds ett **spelkort** upp till höger på kartan med det som
      ändrade dig (se Spelkorten): en bild och en rubrik för rundans
      viktigaste händelse, dess text och under den rundans rader, det
@@ -646,8 +643,8 @@ Korten syns så här:
 - **Ormkortet.** Kortet du drar är rundans spelkort till höger på
   kartan: namnet (Ormen sover, Ormen rör sig), en bild av ormen, kortets
   text och guldet. Bara du ser det.
-- **Sömnmätaren.** I kammaren ligger kammarens kort på bordet med en mätare
-  i tre prickar för hur djupt ormen sover, som andas långsamt när den sover djupt och fort
+- **Sömnmätaren.** I kammaren visar vandringspanelen en mätare i tre steg för
+  hur djupt ormen sover, som andas långsamt när den sover djupt och fort
   när den är nära att vakna. Ormtjusaren ser också vakna-korten som är
   kvar som små kort bredvid.
 - **Uppvaknandet.** När ormen vaknar ser alla kortet Ormen vaknar stort mitt

@@ -1,8 +1,9 @@
 # Panelen som kort
 
-Förslag 2026-12-14. Bara bordet, förslaget att ersätta vandringspanelen
-med kort, är kvar sedan 2026-12-14; kombinationerna och alternativet med
-vandrarkortet byggdes och togs bort samma dag (se Så blev det sist). Telefonen lades ner samma dag ([utan-telefonen.md](utan-telefonen.md)),
+Förslag 2026-12-14. Allt som byggdes togs bort samma dag: först
+kombinationerna och alternativet med vandrarkortet, sedan bordet, och
+vandringspanelen ([vandringspanelen.md](vandringspanelen.md)) kom
+tillbaka (se Så blev det sist). Telefonen lades ner samma dag ([utan-telefonen.md](utan-telefonen.md)),
 så det som står om den här gäller inte längre.
 
 Skisserna står i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html),
@@ -359,7 +360,14 @@ som den är. Byggt i den här ordningen, en commit för varje:
 Samma dag bad användaren att bara förslaget att ersätta vandringspanelen
 med kort skulle vara kvar. Därför togs handen (E), kombinationerna A, B
 och C och vandrarkortet bort igen, och tecknen och väskan kom tillbaka.
-Kvar är bordet: draget, rumskortet, motståndaren, läget och högen.
+Kvar var bordet: draget, rumskortet, motståndaren, läget och högen.
+
+Senare samma dag bad användaren att vandringspanelen skulle komma
+tillbaka. Bordet (`web/bordet.js`) togs bort, och panelen med Nu, draget,
+rumskortet, läget och Tidigare rundor står nere till vänster på kartan
+igen, med motståndarkortet ovanför, som före bordet men utan telefonens
+delar. Rumskortet är text utan rubrik igen (`kort` och `igen` i
+`roomMsg` är borta).
 
 Det som aldrig byggdes:
 
@@ -370,8 +378,4 @@ Det som aldrig byggdes:
 
 ## Att prova
 
-- Om det är lätt att se att draget har vänts, och att svaret på ett drag
-  som inte blev av står på baksidan.
-- Om rumskortet räcker som det enda stället där rummet beskrivs, när
-  beskrivningen blir lång.
-- Om högen är lätt att hitta, och om L och ett klick på den räcker.
+Inget längre: bordet är borttaget.

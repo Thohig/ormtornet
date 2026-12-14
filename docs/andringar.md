@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-14
 
+### Vandringspanelen är tillbaka
+
+- **Bordet** är borttaget, och **vandringspanelen** står nere till vänster
+  på kartan igen: Nu med draget, striden och de andra i rummet, rummet,
+  läget med sömnmätaren, kammaren, kistan och Dra tillbaka, och sist
+  Tidigare rundor (L), som fäller ut Din vandring medan panelen växer
+  uppåt. Den man slåss mot står som ett kort ovanför panelen. Allt är som
+  före bordet, utan telefonens delar.
+- Docs: docs/vandringspanelen.md och Så blev det i
+  docs/panelen-som-kort.md.
+
 ### Dagens torn tas bort
 
 - **Dagens torn**, samma torn för alla under en dag, är borttaget. Det
