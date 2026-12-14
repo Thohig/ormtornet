@@ -2112,6 +2112,14 @@ function renderLobby() {
     d.style.color = MapView.PLAYER_COLORS[p.slot];
     d.textContent = p.bot ? t("vandrare_namn_dator", { namn: p.name }) : p.name;
     d.setAttribute("aria-label", p.ready ? d.textContent + ", " + t("vandrare_redo") : d.textContent);
+    // Önskan står vid namnet, så att en krock syns i tid (onskan.go).
+    const wish = p.onskan && (state.erbjudande || []).find((c) => c.id === p.onskan);
+    if (wish) {
+      const r = document.createElement("small");
+      r.className = "airost onskan";
+      r.textContent = t("lobby_onskar", { klass: wish.namn.toLowerCase() });
+      d.appendChild(r);
+    }
     if (p.froRost) {
       const r = document.createElement("small");
       r.className = "airost";
@@ -2129,6 +2137,7 @@ function renderLobby() {
     list.appendChild(d);
   });
   const me = myPlayer();
+  renderLobbyClasses(me);
   renderLobbyAI(om, me);
   renderLobbySeed(om, me);
   const b = $("lobbyRedo");
@@ -2145,6 +2154,58 @@ function renderLobby() {
   // Salen visar lobbyn till höger och lyktorna i bilden bakom.
   if (typeof Salen !== "undefined") Salen.render();
 }
+// renderLobbyClasses visar klasskorten att önska i lobbyn
+// (docs/klassen-i-lobbyn.md): ett litet kort för varje klass, som visas
+// stort vid ett klick, hur många som önskar den och knappen Önska. Ett
+// klick på ens egen önskan tar bort den. Tornet fördelar klasserna när
+// vandringen börjar.
+let lobbyClassKey = "";
+function renderLobbyClasses(me) {
+  const cards = state.erbjudande || [];
+  const box = $("lobbyKlass");
+  box.hidden = !cards.length || !me;
+  if (box.hidden) return;
+  const list = $("lobbyKlasser");
+  const key = cards.map((c) => c.id + c.namn).join(",");
+  if (key !== lobbyClassKey) {
+    lobbyClassKey = key;
+    list.innerHTML = "";
+    cards.forEach((c) => {
+      const d = document.createElement("div");
+      d.className = "lobbyKlass";
+      d.setAttribute("role", "listitem");
+      d.dataset.id = c.id;
+      const text = [c.beskrivning, t("klasskort_strid", { kraft: c.kraft || 0, forsvar: c.forsvar || 0 }),
+        t("klasskort_styrka", { styrka: c.styrka }), t("klasskort_svaghet", { svaghet: c.svaghet })].join(" ");
+      const namn = document.createElement("span");
+      namn.className = "lk-namn";
+      namn.textContent = c.namn;
+      const antal = document.createElement("span");
+      antal.className = "lk-antal";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "lk-onska";
+      b.addEventListener("click", () => {
+        const now = (state.erbjudande || []).find((x) => x.id === c.id);
+        send({ t: "onska", name: now && now.din ? "" : c.id });
+      });
+      d.append(Kort.mini(c.bild, { rubrik: c.namn, text }), namn, antal, b);
+      list.appendChild(d);
+    });
+  }
+  cards.forEach((c, i) => {
+    const d = list.children[i];
+    if (!d) return;
+    d.classList.toggle("din", !!c.din);
+    d.querySelector(".lk-antal").textContent = c.onskas ? t("lobby_onskas", { n: c.onskas }) : "";
+    const b = d.querySelector(".lk-onska");
+    b.textContent = t(c.din ? "lobby_onskad" : "lobby_onska");
+    b.setAttribute("aria-pressed", c.din ? "true" : "false");
+  });
+  const mine = cards.find((c) => c.din);
+  $("lobbyKlassText").textContent = mine ? t("lobby_klass_din", { klass: mine.namn.toLowerCase() }) : t("lobby_klass_text");
+}
+
 // renderLobbyAI visar rösten om AI-vandrarna (klivin.go): tornets antal
 // mellan − och +, som ändrar ens egen röst ett steg. Tornet tar mitten av
 // rösterna, och en människa som kommer in tar en AI-vandrares plats.

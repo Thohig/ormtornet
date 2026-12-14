@@ -404,6 +404,16 @@ try {
       if (l.phase === "lobby") {
         await granska(s, "lobbyn");
         await bild(s, "2-lobbyn");
+        // Båda önskar samma klass i lobbyn, så att lotten får avgöra
+        // (docs/klassen-i-lobbyn.md).
+        if (!s.onskat) {
+          s.onskat = true;
+          const kort = s.page.locator("#lobbyKlasser .lobbyKlass").nth(1);
+          if (await klicka(s, kort.locator(".lk-onska"), "Önska")) {
+            await s.page.waitForFunction(() => document.querySelectorAll("#lobbyKlasser .lobbyKlass.din").length === 1, null, { timeout: 8000 })
+              .catch(() => fynna(s.namn, "önskan syns inte i lobbyn"));
+          }
+        }
         if (!s.redo) {
           s.redo = true;
           if (s.musen) { if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo"))) await tangent(s, "Enter"); }

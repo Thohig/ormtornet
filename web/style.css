@@ -1740,6 +1740,21 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 .lobbyVandrare.redo { opacity: 1; }
 .lobbyVandrare.jag { text-decoration: underline; text-underline-offset: 4px; }
 .lobbyVandrare .airost { margin-left: 6px; font-size: 11px; opacity: 0.8; }
+/* Klasskorten att önska i lobbyn (renderLobbyClasses i app.js). */
+#lobbyKlass { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+#lobbyKlass[hidden] { display: none; }
+#lobbyKlass .mlabel { color: var(--chalk); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
+#lobbyKlasser { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.lobbyKlass { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border: 1px solid transparent; border-radius: 6px; }
+.lobbyKlass.din { border-color: var(--hi); background: rgba(255, 255, 255, 0.05); }
+.lobbyKlass .minikort { width: 40px; height: 56px; cursor: pointer; }
+.lk-namn { font-size: 9.5px; line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; color: var(--fg); text-align: center; }
+.lk-antal { font-size: 10px; min-height: 1.2em; color: var(--chalk); }
+.lk-onska { background: none; border: 1px solid var(--dim); color: var(--fg); font: inherit; font-size: 10.5px; padding: 2px 6px; cursor: pointer; }
+.lk-onska:hover, .lk-onska:focus-visible { color: var(--hi); border-color: var(--hi); outline: none; }
+.lobbyKlass.din .lk-onska { color: var(--hi); border-color: var(--hi); }
+#lobbyKlassText { margin: 0; font-size: 12px; opacity: 0.7; max-width: 34em; }
+.lobbyVandrare .onskan { opacity: 0.8; }
 #lobbyAI { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 14px; }
 #lobbyAI[hidden], #lobbyAIText[hidden] { display: none; }
 #lobbyAI .mlabel { color: var(--chalk); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
