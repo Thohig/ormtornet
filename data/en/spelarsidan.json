@@ -165,6 +165,7 @@
     "guldbok_hela_dolj": "Hide the journey",
     "slut_ai": "~ AI played part of the way",
     "slut_nytt_torn": "Enter: back to the lobby. When more than half want to, you all go there together and vote on the next wandering.",
+    "slut_till_salen": "Enter: to the hall. When more than half want to go back, the tower builds a new tower, and you stand in its lobby.",
 
     "panel_nu": "Now",
 
@@ -224,7 +225,9 @@
     "knapp_redo": "Ready",
     "knapp_redo_klar": "Ready ✓",
     "knapp_nytt_torn": "Back to the lobby",
-    "kronika_till_salen": "To the hall",
+    "knapp_till_salen": "To the hall",
+    "salen_till_kronikan": "Back to the chronicle",
+    "salen_slut_text": "When more than half want to go back, the tower builds a new tower, and its lobby stands here. If you don't want to wait, you can leave the tower.",
     "kronika_annal_vecka": "You came in at place {plats} this week in the tower's annals.",
     "kronika_annal_nagonsin": "You stand at place {plats} ever in the tower's annals.",
 

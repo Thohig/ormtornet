@@ -152,6 +152,20 @@
             <button id="lobbySalen" type="button" data-t="lobby_lamna"></button>
           </div>
         </div>
+        <!-- Ens torn i slutet, efter Till salen i krönikan: vilka som vill
+             tillbaka, och nästa torns lobby när fler än hälften vill
+             (rosterna.go). Krönikan går att öppna igen, och den som inte
+             vill vänta lämnar tornet. -->
+        <div id="slutBox" hidden>
+          <h2 id="slutNamn"></h2>
+          <p id="slutLage" aria-live="polite"></p>
+          <div id="slutVandrare" role="list"></div>
+          <p id="slutText" data-t="salen_slut_text"></p>
+          <div class="lobbyKnappar">
+            <button id="slutKronika" type="button" data-t="salen_till_kronikan"></button>
+            <button id="slutLamna" type="button" data-t="lobby_lamna"></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -189,7 +203,6 @@
         <button type="button" id="chronShare" hidden data-t="dela_repris" data-t-title="dela_repris_tips"></button>
         <button type="button" id="chronMap" data-t="vandring_karta"></button>
         <button type="button" id="chronNext" hidden></button>
-        <button type="button" id="chronHall" hidden data-t="kronika_till_salen"></button>
       </div>
     </div>
   </section>

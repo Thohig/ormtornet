@@ -178,6 +178,7 @@
     "guldbok_hela_dolj": "Dölj vandringen",
     "slut_ai": "~ AI spelade en del av vägen",
     "slut_nytt_torn": "Enter: tillbaka till lobbyn. När fler än hälften vill går ni dit tillsammans och röstar om nästa vandring.",
+    "slut_till_salen": "Enter: till salen. När fler än hälften vill tillbaka bygger tornet ett nytt torn, och ni står i dess lobby.",
 
     "_panel": "Panelerna Vandrare och Nu.",
     "panel_nu": "Nu",
@@ -241,7 +242,9 @@
     "knapp_redo": "Redo",
     "knapp_redo_klar": "Redo ✓",
     "knapp_nytt_torn": "Tillbaka till lobbyn",
-    "kronika_till_salen": "Till salen",
+    "knapp_till_salen": "Till salen",
+    "salen_till_kronikan": "Tillbaka till krönikan",
+    "salen_slut_text": "När fler än hälften vill tillbaka bygger tornet ett nytt torn, och dess lobby står här. Vill du inte vänta kan du lämna tornet.",
     "kronika_annal_vecka": "Du kom på plats {plats} den här veckan i Tornets annaler.",
     "kronika_annal_nagonsin": "Du står på plats {plats} någonsin i Tornets annaler.",
 

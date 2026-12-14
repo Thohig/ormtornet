@@ -302,9 +302,12 @@ body.valet #introBok { display: none; }
   text-align: center;
 }
 #salenValj { margin: 0; font-size: 13px; line-height: 1.5; opacity: 0.75; }
-#salenValj[hidden], #salenTitta[hidden], #lobbyBox[hidden] { display: none; }
-#salenTitta { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
-#tittaNamn, #lobbyNamn { margin: 0; color: var(--hi); font-weight: normal; letter-spacing: 0.3em; font-size: 1.3em; }
+#salenValj[hidden], #salenTitta[hidden], #lobbyBox[hidden], #slutBox[hidden] { display: none; }
+#salenTitta, #slutBox { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+#slutLage, #slutText { margin: 0; font-size: 13px; line-height: 1.5; }
+#slutText { opacity: 0.75; }
+#slutVandrare { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+#tittaNamn, #lobbyNamn, #slutNamn { margin: 0; color: var(--hi); font-weight: normal; letter-spacing: 0.3em; font-size: 1.3em; }
 #tittaOm, #tittaLage { margin: 0; font-size: 13px; line-height: 1.5; }
 #tittaOm { opacity: 0.75; }
 #tittaVandrare { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }

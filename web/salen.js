@@ -6,7 +6,10 @@
 // vilka som väntar där och Kliv in, utan att man går in (titta först).
 // Tornet man senast gick in i går att markera också när det vandrar, och
 // då heter knappen Gå tillbaka. Står man i ett torn som väntar är
-// högersidan dess lobby (renderLobby i web/app.js), och tornet i
+// högersidan dess lobby (renderLobby i web/app.js). I slutet visar knappen
+// Till salen (tillSalen i web/app.js) salen med ens torn till höger: läget,
+// vandrarna, Tillbaka till krönikan och Lämna tornet, tills nästa torns
+// lobby står där. Tornet i
 // skymningen bakom har lyktorna för det torn som står till höger. Listan
 // kommer från tornväktaren (GET /ormtornet/torn) och frågas om var femte
 // sekund medan salen syns.
@@ -38,6 +41,8 @@ const Salen = (() => {
   const ownCode = () => (window.Natet && window.Natet.kod) || "";
   // inLobby: man står i ett torn som väntar, och lobbyn står till höger.
   const inLobby = () => typeof joined !== "undefined" && joined && state && state.phase === "lobby";
+  // inSlut: man står i ett torn i slutet och har tryckt Till salen.
+  const inSlut = () => typeof joined !== "undefined" && joined && state && state.phase === "slut";
 
   // here: salen syns, så att listan bara frågas om och ritas då.
   const here = () => el("salen").classList.contains("active");
@@ -164,14 +169,21 @@ const Salen = (() => {
     }
   }
 
-  // renderSide visar högersidan: lobbyn i tornet man står i, tornet man
-  // tittar på med Kliv in, eller att man kan välja ett torn.
+  // renderSide visar högersidan: lobbyn i tornet man står i, ens torn i
+  // slutet, tornet man tittar på med Kliv in, eller att man kan välja ett
+  // torn.
   function renderSide() {
     const lobby = inLobby() && chosen === ownCode();
-    const tw = lobby ? null : chosenTower();
+    const slut = !lobby && inSlut() && chosen === ownCode();
+    const tw = lobby || slut ? null : chosenTower();
     el("lobbyBox").hidden = !lobby;
+    el("slutBox").hidden = !slut;
     el("salenTitta").hidden = !tw;
-    el("salenValj").hidden = lobby || !!tw;
+    el("salenValj").hidden = lobby || slut || !!tw;
+    if (slut) {
+      renderSlut();
+      return;
+    }
     if (lobby) {
       lobbyScene(state.players.filter((p) => p.online || p.id === state.you));
       return;
@@ -207,6 +219,35 @@ const Salen = (() => {
     }
     lobbyScene(folk);
     el("salenKlivIn").disabled = busy;
+  }
+
+  // renderSlut visar ens torn i slutet: namnet, läget med rösterna och
+  // nedräkningen (slutLage i web/app.js) och vandrarna, med lyktorna tända
+  // för dem som vill tillbaka.
+  function renderSlut() {
+    const tw = towers.find((x) => x.kod === ownCode());
+    const names = (tw && tw.namnen) || {};
+    el("slutNamn").textContent = names[UI.sprak] || (tw && tw.namn) || (state.lobby && state.lobby.torn) || "";
+    const left = state.deadlineMs > 0
+      ? Math.ceil(Math.max(0, state.deadlineMs - (performance.now() - state.receivedAt)) / 1000) : 0;
+    el("slutLage").textContent = slutLage(left);
+    const folk = state.players.filter((p) => p.online || p.id === state.you)
+      .map((p) => ({ slot: p.slot, ready: !!p.ready, bot: !!p.bot, name: p.name }));
+    const list = el("slutVandrare");
+    const key = JSON.stringify(folk) + UI.sprak;
+    if (list.dataset.key !== key) {
+      list.dataset.key = key;
+      list.innerHTML = "";
+      for (const p of folk) {
+        const d = document.createElement("div");
+        d.className = "lobbyVandrare" + (p.ready ? " redo" : "") + (p.bot ? " dator" : "");
+        d.setAttribute("role", "listitem");
+        d.style.color = MapView.PLAYER_COLORS[p.slot];
+        d.textContent = p.bot ? t("vandrare_namn_dator", { namn: p.name }) : p.name;
+        list.appendChild(d);
+      }
+    }
+    lobbyScene(state.players.filter((p) => p.online || p.id === state.you));
   }
 
   function fail(e, full, other) {

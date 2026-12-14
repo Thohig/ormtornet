@@ -323,7 +323,7 @@ function handle(msg) {
       MapView.draw(state);
       Sound.breath(state.phase === "spel" ? state.sleep : -1);
       Sound.level(state.phase === "slut" ? 0 : state.level); // inget dunk på slutskärmen
-      document.body.dataset.niva = String(state.level);
+      tornetsNiva();
       renderSide();
       renderTop();
       renderOverlay();
@@ -593,8 +593,10 @@ function showPhase() {
   const ended = chron === "slut" && chronWas !== "slut";
   chronWas = chron;
   renderChron();
-  // Lobbyn står i salen, till höger om tornen (docs/salen-och-lobbyn.md).
-  const want = state.phase === "lobby" ? "salen" : chron && !chronMap ? "chronscreen" : "game";
+  // Lobbyn står i salen, till höger om tornen (docs/salen-och-lobbyn.md),
+  // och slutet också, när man har tryckt Till salen.
+  if (state.phase !== "slut") slutISalen = false;
+  const want = state.phase === "lobby" || slutISalen ? "salen" : chron && !chronMap ? "chronscreen" : "game";
   if (ended) showEpilogCard();
   if ($(want).classList.contains("active")) return;
   if (want === "salen") {
@@ -626,6 +628,9 @@ function showEpilogCard() {
 // resultaten, epilogen och sin egen vandring under. Den som har dött
 // väntar på kartan tills dess, utan Din vandring.
 let chronMap = false; // kartan visas i stället för krönikan
+// slutISalen: i slutet har man tryckt Till salen och ser salen med sitt
+// torn till höger, i stället för krönikan (tillSalen).
+let slutISalen = false;
 let chronWas = "";
 function wantsChron() {
   const me = myPlayer();
@@ -675,11 +680,11 @@ function renderChron() {
   // kartan behövs bara för den som har dött under vandringen, eller när
   // det inte finns någon repris.
   $("chronMap").hidden = end && !!state.repris;
-  next.textContent = me && me.ready ? t("nu_vantar") : t("knapp_nytt_torn");
-  next.disabled = !!(me && me.ready);
-  // Till salen: ut ur tornet, för att välja ett annat eller sluta
-  // (docs/utan-spelledare.md). Bara i molnet, där salen finns.
-  $("chronHall").hidden = !end || !(window.Natet && window.Natet.moln);
+  // Till salen är slutets enda väg ut: rösten för att gå tillbaka och
+  // salen med tornet till höger (tillSalen). Utan salen är det bara
+  // rösten.
+  next.textContent = salenFinns() ? t("knapp_till_salen") : me && me.ready ? t("nu_vantar") : t("knapp_nytt_torn");
+  next.disabled = !salenFinns() && !!(me && me.ready);
   $("chronReplay").hidden = !end || !state.repris;
   $("chronShare").hidden = !end || !state.repris || !state.repris_id;
   annalLine(end ? state.repris_id : "");
@@ -707,7 +712,7 @@ function renderChron() {
   v.rundor.forEach((r) => box.appendChild(journeyRound(r)));
   $("chronStats").textContent = end ? "" : v.siffror;
   if (!end && v.kort && v.kort.length) $("chronStats").appendChild(cardRow(v.kort));
-  $("chronWait").textContent = end ? t("slut_nytt_torn") : t("vandring_vantar");
+  $("chronWait").textContent = end ? t(salenFinns() ? "slut_till_salen" : "slut_nytt_torn") : t("vandring_vantar");
 }
 // journeyRound bygger en runda i Din vandring: rubriken, rundans kort,
 // rummet och rundans rader. Den används i krönikan och i lådan under
@@ -943,9 +948,51 @@ function goldBookEl(book, mine) {
   d.appendChild(list);
   return d;
 }
-$("chronNext").addEventListener("click", () => send({ t: "ready" }));
+$("chronNext").addEventListener("click", tillSalen);
+
+// salenFinns: salen finns bara i molnet (web/natet.js).
+function salenFinns() {
+  return !!(window.Natet && window.Natet.moln);
+}
+
+// tillSalen är slutets enda väg ut (docs/salen-och-lobbyn.md): rösten för
+// att gå tillbaka (rosterna.go) och salen, med tornet till höger tills
+// nästa torns lobby står där. Man står kvar i tornet; Lämna tornet i salen
+// går ut, och Tillbaka till krönikan visar krönikan igen.
+function tillSalen() {
+  if (!state || state.phase !== "slut") return;
+  const me = myPlayer();
+  if (me && !me.ready) send({ t: "ready" });
+  if (!salenFinns()) return;
+  slutISalen = true;
+  tornetsNiva();
+  showPhase();
+}
+function tillKronikan() {
+  slutISalen = false;
+  tornetsNiva();
+  showPhase();
+}
+// tornetsNiva är tornets avslöjande på sidan (data-niva), som hör till
+// tornet och inte till salen.
+function tornetsNiva() {
+  if (state && !slutISalen && state.phase !== "lobby") document.body.dataset.niva = String(state.level);
+  else delete document.body.dataset.niva;
+}
+$("slutKronika").addEventListener("click", tillKronikan);
+$("slutLamna").addEventListener("click", () => toHall());
+
+// slutLage är läget i slutet: att vandringen är slut, hur många som vill
+// tillbaka och när nästa torn byggs. Det står i översta raden och i salen.
+function slutLage(left) {
+  const humans = state.players.filter((p) => p.online && !p.bot);
+  const ready = humans.filter((p) => p.ready).length;
+  let lage = t(state.sun > 0 ? "topp_slut" : "topp_solen_nere");
+  if (ready > 0) lage += " · " + t("topp_vill_igen", { redo: ready, av: humans.length });
+  if (left > 0) lage += " · " + t("topp_nytt_om", { sek: left });
+  return lage;
+}
 $("chronReplay").addEventListener("click", () => Repris.open(state && state.repris));
-$("chronHall").addEventListener("click", toHall);
 $("chronShare").addEventListener("click", () => shareReplay(state && state.repris_id));
 
 // annalLine visar på slutskärmen var vandringen kom i Tornets annaler
@@ -1911,20 +1958,23 @@ function renderReady() {
   const me = myPlayer();
   const waiting = state.phase === "lobby" || state.phase === "slut";
   const done = !!(me && me.ready);
-  const label = done ? t("knapp_redo_klar") : t(state.phase === "slut" ? "knapp_nytt_torn" : "knapp_redo");
+  const slut = state.phase === "slut" && salenFinns();
+  const label = slut ? t("knapp_till_salen") : done ? t("knapp_redo_klar") : t(state.phase === "slut" ? "knapp_nytt_torn" : "knapp_redo");
   const b = $("readyBtn");
   b.hidden = !waiting || !me;
-  b.disabled = done;
-  b.classList.toggle("done", done);
+  b.disabled = done && !slut;
+  b.classList.toggle("done", done && !slut);
   b.textContent = label;
-  if (!done) {
+  if (!done || slut) {
     const k = document.createElement("span");
     k.className = "key";
     k.textContent = "Enter";
     b.appendChild(k);
   }
+  // Ens torn i slutet står till höger i salen efter Till salen.
+  if (slutISalen && typeof Salen !== "undefined") Salen.render();
 }
-$("readyBtn").addEventListener("click", () => send({ t: "ready" }));
+$("readyBtn").addEventListener("click", () => (state && state.phase === "slut" ? tillSalen() : send({ t: "ready" })));
 
 function hpMeter(hp, maxHp) {
   return meter("hp", t("matare_liv"), hp, maxHp);
@@ -2413,12 +2463,9 @@ function updateTimer() {
   if (state.phase === "slut") {
     // Rösterna för att gå tillbaka till lobbyn (rosterna.go): hur många av dem som är
     // kvar som vill.
-    const humans = state.players.filter((p) => p.online && !p.bot);
-    const ready = humans.filter((p) => p.ready).length;
-    let lage = t(state.sun > 0 ? "topp_slut" : "topp_solen_nere");
-    if (ready > 0) lage += " · " + t("topp_vill_igen", { redo: ready, av: humans.length });
-    if (left > 0) lage += " · " + t("topp_nytt_om", { sek: left });
+    const lage = slutLage(left);
     el.textContent = lage;
+    if ($("slutLage")) $("slutLage").textContent = lage;
     el.classList.remove("urgent");
     return;
   }
@@ -2517,7 +2564,7 @@ function renderOverlay() {
     lines.push({ text: row, cls: r.winner ? "win" : r.status !== "ute" ? "lost" : "" });
   });
   if (state.results.some((r) => r.ai)) lines.push({ text: "" }, { text: t("slut_ai") });
-  lines.push({ text: "" }, { text: t("slut_nytt_torn") });
+  lines.push({ text: "" }, { text: t(salenFinns() ? "slut_till_salen" : "slut_nytt_torn") });
   el.innerHTML = "";
   frame(lines, 32).forEach((l) => {
     const d = document.createElement("div");
@@ -3045,7 +3092,8 @@ function pressKey(key) {
     return true;
   }
   if (key === "Enter") {
-    send({ t: "ready" });
+    if (state && state.phase === "slut") tillSalen();
+    else send({ t: "ready" });
     return true;
   }
   const a = KEYS[key];

@@ -302,19 +302,39 @@ async function utOchIn(s) {
   logga(`${s.namn} gick till salen och in igen`);
 }
 
-// tillSalen går från slutet till salen, utan att sidan laddas om, och
-// tornet man lämnade står till höger.
+// tillSalen går från slutet till salen med knappen Till salen, som också
+// är rösten för att gå tillbaka (docs/salen-och-lobbyn.md): ens torn står
+// till höger med läget, Tillbaka till krönikan och Lämna tornet. Sidan
+// laddas inte om.
 async function tillSalen(s) {
   await s.page.evaluate(() => (window.provLaddning = 2));
-  if (!(await klicka(s, s.page.locator("#chronHall"), "Till salen"))) return;
+  const iSalen = () => s.page.waitForFunction(() => joined && document.getElementById("salen").classList.contains("active") &&
+    !document.getElementById("slutBox").hidden, null, { timeout: 15000 }).then(() => true, () => false);
+  if (!(await klicka(s, s.page.locator("#chronNext"), "Till salen"))) return;
+  if (!(await iSalen())) return fynna(s.namn, "Till salen i slutet visade inte tornet i salen");
+  // Rösten kommer tillbaka med tornets nästa tillstånd.
+  await s.page.waitForFunction(() => state.phase !== "slut" || (myPlayer() && myPlayer().ready), null, { timeout: 5000 })
+    .catch(() => fynna(s.namn, "Till salen röstade inte för att gå tillbaka"));
+  await granska(s, "slutet i salen");
+  if (await s.page.evaluate(() => !!document.body.dataset.niva)) fynna(s.namn, "tornets avslöjande syns i salen");
+  await vanta(1800); // tornet tonas in bakom salen
+  await bild(s, "9-salen-slut");
+  // Rösten kan redan ha gett nästa torns lobby; då finns slutet inte kvar.
+  if (await s.page.evaluate(() => state.phase !== "slut")) {
+    logga(`${s.namn} gick från slutet till salen, och nästa torns lobby stod där`);
+    return;
+  }
+  if (!(await klicka(s, s.page.locator("#slutKronika"), "Tillbaka till krönikan"))) return;
+  await s.page.waitForFunction(() => document.getElementById("chronscreen").classList.contains("active"), null, { timeout: 10000 })
+    .catch(() => fynna(s.namn, "Tillbaka till krönikan visade inte krönikan"));
+  if (!(await klicka(s, s.page.locator("#chronNext"), "Till salen igen"))) return;
+  if (!(await iSalen())) return fynna(s.namn, "Till salen en andra gång visade inte tornet i salen");
+  if (!(await klicka(s, s.page.locator("#slutLamna"), "Lämna tornet i slutet"))) return;
   await s.page.waitForFunction(() => !joined && document.getElementById("salen").classList.contains("active"), null, { timeout: 15000 })
-    .then(() => true, () => false)
-    .then(async (ok) => {
-      if (!ok) return fynna(s.namn, "Till salen i slutet ledde inte till salen");
-      if (!(await s.page.evaluate(() => window.provLaddning === 2))) fynna(s.namn, "sidan laddades om på väg till salen");
-      await bild(s, "9-salen-efter");
-      logga(`${s.namn} gick från slutet till salen`);
-    });
+    .catch(() => fynna(s.namn, "Lämna tornet i slutet lämnade inte tornet"));
+  if (!(await s.page.evaluate(() => window.provLaddning === 2))) fynna(s.namn, "sidan laddades om på väg till salen");
+  await bild(s, "9-salen-efter");
+  logga(`${s.namn} gick från slutet till salen, tillbaka till krönikan och ut ur tornet`);
 }
 
 // draget för en spelare: datorn trycker en pil mot en öppen dörr, och den
