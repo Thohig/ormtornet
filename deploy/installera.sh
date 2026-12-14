@@ -4,9 +4,8 @@
 #
 #   sh installera.sh "<publik nyckel för utläggningen>"
 #
-# Filerna ormtornet.service, ormtornet-deploy och ormtornet-trafik (med
-# .service och .timer) ska ligga i samma mapp som skriptet. Servern ska
-# redan vara uppsatt med cloud-init.yaml från serverrepot
+# Filerna ormtornet.service och ormtornet-deploy ska ligga i samma mapp som
+# skriptet. Servern ska redan vara uppsatt med cloud-init.yaml från serverrepot
 # (thohig-server-hetzner), där Caddy redan skickar /ormtornet* till
 # 127.0.0.1:8790. Skriptet rör inte Caddy, ufw eller de andra spelen.
 # Själva programmet kommer med första utläggningen från GitHub Actions.
@@ -52,13 +51,8 @@ install -m 644 ormtornet.service /etc/systemd/system/ormtornet.service
 systemctl daemon-reload
 systemctl enable ormtornet > /dev/null
 
-# 2b. Trafikvakten: räknar den utgående trafiken varje timme, varnar över
-#     5 TB i månaden och stoppar tornväktaren över 15 TB (docs/missbruk.md).
-install -m 755 ormtornet-trafik /usr/local/bin/ormtornet-trafik
-install -m 644 ormtornet-trafik.service /etc/systemd/system/ormtornet-trafik.service
-install -m 644 ormtornet-trafik.timer /etc/systemd/system/ormtornet-trafik.timer
-systemctl daemon-reload
-systemctl enable --now ormtornet-trafik.timer > /dev/null
+# 2b. Trafikvakten hör sedan 2026-12-14 till serverrepot (trafik/ där) och
+#     räknar alla spelen. Den stoppar det spel som skickar mest.
 
 # 3. Caddy hör till serverrepot och har vägen /ormtornet* från början.
 #    Kontrollera bara att den finns.

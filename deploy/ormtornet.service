@@ -38,6 +38,9 @@ MemoryMax=1G
 # Högst en och en halv av serverns två processorer, så att Kille och
 # reläet alltid får plats (docs/missbruk.md, steg 3).
 CPUQuota=150%
+# Räknar tjänstens trafik, så att trafikvakten i serverrepot ser vilket spel
+# som skickar mest.
+IPAccounting=yes
 
 [Install]
 WantedBy=multi-user.target

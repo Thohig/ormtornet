@@ -20,7 +20,7 @@ Killes bordstjänst, bakom samma Caddy och samma
 `<ip-med-bindestreck>.sslip.io`-namn ([gemensam-server.md](gemensam-server.md)).
 Grunden, med Caddy och alla spelens vägar, ägs sedan 2026-12-14 av serverns
 eget repo, `thohig-server-hetzner`. Ormtornet äger bara tjänsten,
-utläggningen, trafikvakten och koden.
+utläggningen och koden. Trafikvakten flyttade till serverrepot samma dag.
 Upplägget följer Kille: en systemd-tjänst med minnesgräns, en egen väg i
 Caddy, utläggning från GitHub Actions över SSH med en låst nyckel som
 lägger tillbaka förra versionen om något går fel, serverns adress som
@@ -196,7 +196,7 @@ ligger på servern:
 | Meddelanden per förbindelse | 20 i sekunden, 40 på en gång | Resten kastas; tio sekunder i sträck stänger förbindelsen. |
 | Byte i svaren per IP-adress | 100 kB i sekunden, 4 MB på en gång | Utom WebSocket (docs/missbruk.md, Trafiken). |
 | Nya WebSocket per IP-adress | 1 i sekunden, 10 på en gång | |
-| Trafiken | Varning över 5 TB i månaden, tornväktaren stoppas över 15 TB | `deploy/ormtornet-trafik`, en gång i timmen. |
+| Trafiken | Varning över 5 TB i månaden; över 15 TB stoppas spelet som skickat mest, över 18 TB alla | Trafikvakten i serverrepot (`trafik/servertrafik`), en gång i timmen. `IPAccounting=yes` i tjänstefilen. |
 | Processorn | `CPUQuota=150%` | I tjänstefilen; serverns två processorer delas med Kille och reläet. |
 | Tornets livslängd | `-autostopp 10m`, `-autostopp-max 12h` och `-autostopp-lobby 30m` | Tio minuter utan spelare, och i lobbyn och slutet 30 minuter utan att någon människa gör något (docs/missbruk.md). |
 | Hård gräns | 24 timmar från start | Om autostoppet aldrig slår till. |
@@ -302,7 +302,7 @@ bygg -> tornvaktaren -> publicera
 |---|---|---|
 | `ormtornet.service` | `/etc/systemd/system/` | Kör `/opt/ormtornet/aktuell/ormtornet -vaktare -addr 127.0.0.1:8790 -origins https://thohig.github.io` med `DynamicUser`, `StateDirectory=ormtornet`, `RuntimeDirectory=ormtornet` (700), `ExecReload=kill -HUP $MAINPID`, minnesgränserna ovan och samma skydd som Killes tjänst. Startar först när `aktuell` finns. |
 | `ormtornet-deploy` | `/usr/local/bin/` | Det enda utläggningsnyckeln får köra. |
-| `installera.sh` | körs en gång | Som Killes: användaren, mapparna, sudo-regeln, tjänsten och trafikvakten. Rör inte Caddy, men säger till om Caddy inte skickar `/ormtornet` vidare. Går att köra igen. |
+| `installera.sh` | körs en gång | Som Killes: användaren, mapparna, sudo-regeln och tjänsten. Rör inte Caddy, men säger till om Caddy inte skickar `/ormtornet` vidare. Går att köra igen. |
 
 En omladdning av Caddy bryter förbindelserna i alla tre spelen. Den görs
 bara från serverrepot, med `caddy/installera.sh` där, som väntar tills

@@ -141,13 +141,14 @@ torn och ut igen får varje annan förbindelse där att få ungefär 3 kB.
 - **Nya WebSocket-förbindelser per adress:** en i sekunden med plats för
   tio (`WSPerSec`), så att åtta vandrare från samma wifi kommer in på en
   gång men ingen kan gå in och ut hela tiden.
-- **Trafikvakten** (`deploy/ormtornet-trafik` med en timer) räknar varje
-  timme hur mycket servern har skickat ut den här månaden, allt
-  tillsammans. Över 5 TB skriver den en varning i journalen
-  (`journalctl -t ormtornet-trafik`) och i
-  `/var/lib/ormtornet-trafik/varning`. Över 15 TB stoppar den
-  tornväktaren, och stoppar den igen varje timme resten av månaden; Kille
-  och reläet rörs inte. Den installeras med `installera.sh`.
+- **Trafikvakten** räknar varje timme hur mycket servern har skickat ut
+  den här månaden, allt tillsammans och för varje spel. Den byggdes här
+  (`deploy/ormtornet-trafik`) och flyttades 2026-12-14 till serverrepot,
+  `trafik/servertrafik` där, eftersom den räknar hela serverns trafik.
+  Över 5 TB skriver den en varning (`journalctl -t servertrafik`). Över
+  15 TB stoppar den det spel som har skickat mest den här månaden, och
+  över 18 TB alla spelen. `IPAccounting=yes` i `ormtornet.service` låter
+  den se tornväktarens del.
 
 ### Inte föreslaget nu
 
