@@ -23,7 +23,6 @@
     "salen_svarar_inte": "The hall cannot be reached right now. The towers may still stand; try again in a while.",
     "salen_vantar": "waiting",
     "salen_borjar_om": "begins in {sek} s",
-    "salen_klassval": "choosing classes",
     "salen_vandrar": "wandering, round {runda}",
     "salen_slutet": "at the end",
     "salen_platser": "{antal} of {av} waiting",
@@ -35,8 +34,6 @@
 
     "namn_tillbaka": "Back",
 
-    "klassval_rubrik": "Who are you?",
-    "klassval_inledning": "The tower lays out its cards. Choose one before the time runs out, or the tower will choose for you.",
     "klasskort_liv_mer": "life +{n}",
     "klasskort_liv_mindre": "life −{n}",
     "klasskort_dryck_en": "{n} potion to start",
@@ -44,12 +41,6 @@
     "klasskort_strid": "Strength {kraft} · Defence {forsvar}",
     "klasskort_styrka": "+ {styrka}",
     "klasskort_svaghet": "− {svaghet}",
-    "klasskort_ditt": "your card",
-    "klasskort_tagen": "taken by {namn}",
-    "klassval_du_ar": "You are {klass}.",
-    "klassval_tryck_siffra": "Press 1–{antal} or click a card.",
-    "klassval_vantar": "Waiting for {namn}.",
-    "klassval_sekunder": "{s} s",
 
     "topp_titel": "THE SERPENT TOWER",
     "topp_sol": "Sun",
@@ -61,7 +52,6 @@
     "topp_redo": "{redo} of {av} ready",
     "topp_vill_igen": "{redo} of {av} want to go back to the lobby",
     "topp_nytt_om": "next wandering in {sek} s",
-    "topp_klassval": "choosing",
     "topp_slut": "the wandering is over",
     "topp_solen_nere": "the sun has set",
     "topp_pausad": "round {runda} · paused",

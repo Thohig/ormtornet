@@ -34,7 +34,7 @@
 //
 // ORMTORNET_TAKT=manniska ger en människas tid: oftast 2–8 sekunder före
 // ett drag, ibland nästan hela turtiden och några få gånger ingenting, så
-// att rundan går ut. I klassvalet låter den ibland tiden välja. Förval är
+// att rundan går ut. I lobbyn låter den ibland bli att önska en klass. Förval är
 // snabb, som förut. I båda takterna trycker roboten ibland fel: mot en
 // vägg, i ett genomsökt rum, tomhänt mot porten, eller väljer ett drag och
 // ändrar sig. Det står på en rad som börjar med FELSTEG.
@@ -441,18 +441,18 @@ function tag(msg) {
     readySent = "lobby" + played;
     takes = 0; classSent = false; lastRound = -1; hort = null;
     stillaTill = -1; togsOver = false; planera(); sag = nySag();
-    setTimeout(() => send({ t: "ready" }), manniska ? 1000 + Math.random() * 5000 : 300);
-  }
-  if (st.phase === "klassval" && !classSent && st.erbjudande) {
-    classSent = true;
-    const free = st.erbjudande.filter((c) => !c.tagen);
-    const c = free[Math.floor(Math.random() * free.length)] || st.erbjudande[0];
-    if (manniska && Math.random() < 0.2) {
-      w("KLASSVAL tiden får välja");
-    } else {
-      const ms = manniska ? Math.min(1000 + Math.random() * 9000, (st.deadlineMs || 10000) - 800) : 500;
-      setTimeout(() => send({ t: "klass", name: c.id }), Math.max(200, ms));
+    // Önskan i lobbyn (docs/klassen-i-lobbyn.md): en klass på måfå, och
+    // ibland ingen, så att tornet får bestämma.
+    const kort = st.erbjudande || [];
+    if (kort.length && !classSent) {
+      classSent = true;
+      if (manniska && Math.random() < 0.2) {
+        w("KLASS ingen önskan");
+      } else {
+        send({ t: "onska", name: kort[Math.floor(Math.random() * kort.length)].id });
+      }
     }
+    setTimeout(() => send({ t: "ready" }), manniska ? 1000 + Math.random() * 5000 : 300);
   }
   if (st.phase === "spel") {
     const m = me();

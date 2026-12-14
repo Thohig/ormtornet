@@ -165,9 +165,6 @@ func TestNoWalkerSealedInDuringPlay(t *testing.T) {
 		g.AddBots(n)
 		simDealClasses(g, seed)
 		g.begin()
-		if g.phase == phaseChoose {
-			g.startGame()
-		}
 		for guard := 0; g.phase == phasePlay && guard < 20*g.sunMax; guard++ {
 			round := g.round
 			for _, p := range g.players {

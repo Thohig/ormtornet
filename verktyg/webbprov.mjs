@@ -419,15 +419,6 @@ try {
           if (s.musen) { if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo"))) await tangent(s, "Enter"); }
           else await s.page.keyboard.press("Enter");
         }
-      } else if (l.phase === "klassval") {
-        await granska(s, "klassvalet");
-        await vanta(1500); // korten vänds upp ett i taget
-        await bild(s, "3-klassvalet");
-        if (!s.klass) {
-          s.klass = true;
-          if (s.musen) { if (!(await tryck(s, s.page.locator("#cards button.card").nth(1), "klasskortet"))) await tangent(s, "2"); }
-          else await s.page.keyboard.press(s === dator ? "1" : "2");
-        }
       } else if (l.phase === "spel") {
         await granska(s, `runda ${l.round}`);
         if (l.round === 2) await bild(s, "4-vandringen");

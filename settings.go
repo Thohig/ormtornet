@@ -55,10 +55,6 @@ func (g *Game) ForceStart() bool {
 	if g.humansPresent() == 0 {
 		return false
 	}
-	if g.phase == phaseChoose {
-		g.startGame() // klassvalet slutar direkt: den som inte har valt får ett kort
-		return true
-	}
 	if g.phase == phaseEnd {
 		g.towerForNext()
 	}

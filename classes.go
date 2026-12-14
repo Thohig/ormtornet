@@ -7,7 +7,6 @@ package main
 import (
 	"slices"
 	"strconv"
-	"time"
 )
 
 type Class struct {
@@ -40,7 +39,6 @@ type classView struct {
 	Drycker     int    `json:"drycker,omitempty"`
 	Kraft       int    `json:"kraft"`
 	Forsvar     int    `json:"forsvar"`
-	Tagen       string `json:"tagen,omitempty"`  // vem som har valt klassen, under klassvalet
 	Din         bool   `json:"din,omitempty"`    // klassen är den egna, eller ens önskan i lobbyn
 	Onskas      int    `json:"onskas,omitempty"` // hur många som önskar klassen i lobbyn (onskan.go)
 }
@@ -129,68 +127,9 @@ func (g *Game) freeClasses(p *Player) []string {
 	return free
 }
 
-// Klassvalet: när alla är redo i lobbyn lägger tornet fram ett kort för
-// varje klass. Var och en väljer ett kort som ingen annan har tagit, tills
-// alla är tagna.
-// Människorna väljer först; AI-spelarna tar sina kort när alla människor har
-// valt. Den som inte har valt när tiden är slut får ett av de lediga korten,
-// och vandringen börjar när alla har en klass.
-func (g *Game) startChoosing() {
-	g.setPhase(phaseChoose)
-	g.resetClasses()
-	g.chooseGen++
-	gen := g.chooseGen
-	wait := g.chooseTime()
-	g.deadline = time.Now().Add(wait)
-	if g.timer != nil {
-		g.timer.Stop()
-	}
-	g.timer = time.AfterFunc(wait, func() {
-		g.mu.Lock()
-		defer g.mu.Unlock()
-		if g.phase == phaseChoose && g.chooseGen == gen {
-			g.startGame()
-		}
-	})
-	// Klassvalet har sin egen skärm; loggen säger inget förrän alla har
-	// valt (classLine).
-	g.soundAll("val")
-	if !g.checkChosen() {
-		g.broadcastState()
-	}
-}
-
-// checkChosen startar vandringen när alla som är med har valt klass, också
-// den som har tappat anslutningen under klassvalet: hen väntar tornet på
-// tills tiden är slut. Svarar true om den startade.
-func (g *Game) checkChosen() bool {
-	if g.phase != phaseChoose {
-		return false
-	}
-	g.botsChoose()
-	for _, p := range g.players {
-		if p != nil && p.classID == "" && g.cfg.Classes {
-			return false
-		}
-	}
-	g.startGame()
-	return true
-}
-
-// ChooseClass tar emot spelarens val av klass under klassvalet.
-func (g *Game) ChooseClass(c *Client, id string) {
-	p := c.player
-	if p == nil || g.phase != phaseChoose || p.classID != "" {
-		return
-	}
-	if g.chooseClass(p, id) {
-		g.soundTo(p, "val")
-	}
-	if !g.checkChosen() {
-		g.broadcastState()
-	}
-}
-
+// chooseClass ger vandraren klassen id, om ingen annan har den
+// (takenClasses). Klasserna fördelas när vandringen börjar
+// (grantWishes, ensureClasses och botsChoose).
 func (g *Game) chooseClass(p *Player, id string) bool {
 	if !g.cfg.Classes {
 		return false
@@ -200,7 +139,6 @@ func (g *Game) chooseClass(p *Player, id string) bool {
 		return false
 	}
 	if g.takenClasses(p)[id] != nil {
-		g.noticeTo(p, g.data.Text("klass_upptagen", "klass", cl.Kort), "varn")
 		return false
 	}
 	p.classID = id
@@ -290,7 +228,7 @@ func (g *Game) ensureClasses() {
 	g.botsChoose()
 }
 
-// resetClasses tar bort allas klasser inför ett nytt klassval.
+// resetClasses tar bort allas klasser inför en ny vandring.
 func (g *Game) resetClasses() {
 	for _, p := range g.players {
 		if p != nil {
@@ -298,25 +236,6 @@ func (g *Game) resetClasses() {
 			p.wishLost = ""
 		}
 	}
-}
-
-// classCards är korten under klassvalet: alla klasser, och vem som har tagit
-// vilken. När de andra har tagit alla är alla kort lediga för me igen.
-func (g *Game) classCards(me *Player) []*classView {
-	var cards []*classView
-	taken := g.takenClasses(me)
-	for i := range g.data.Klasser {
-		c := &g.data.Klasser[i]
-		v := viewOfClass(c)
-		for _, o := range g.players {
-			if o != nil && o.classID == c.ID && (o == me || taken[c.ID] != nil) {
-				v.Tagen = o.Name
-				v.Din = o == me
-			}
-		}
-		cards = append(cards, v)
-	}
-	return cards
 }
 
 // classLabel är klassen i listan över vandrare, till exempel "kartritaren".
@@ -396,15 +315,4 @@ func (g *Game) anyDoor(p *Player) (Dir, bool) {
 		}
 	}
 	return 0, false
-}
-
-// chooseTime är hur länge klassvalet får ta: klassval_sekunder, och några
-// sekunder till för varje kort utöver åtta, så att alla hinner läsa dem.
-func (g *Game) chooseTime() time.Duration {
-	secs := g.data.KlassvalSekunder
-	if secs <= 0 {
-		secs = 30
-	}
-	secs += g.data.KlassvalExtra * max(0, len(g.data.Klasser)-8)
-	return time.Duration(secs) * time.Second
 }

@@ -53,14 +53,13 @@ const Salen = (() => {
     render();
   }
 
-  // phaseText säger var tornet är: väntar (med nedräkningen), klassvalet,
-  // vandringen eller slutet.
+  // phaseText säger var tornet är: väntar (med nedräkningen), vandringen
+  // eller slutet.
   function phaseText(tw) {
     if (tw.fas === "lobby") {
       const left = tw.start_om ? Math.ceil(tw.start_om - (performance.now() - fetchedAt) / 1000) : 0;
       return left > 0 ? t("salen_borjar_om", { sek: left }) : t("salen_vantar");
     }
-    if (tw.fas === "klassval") return t("salen_klassval");
     if (tw.fas === "spel") return t("salen_vandrar", { runda: tw.runda || 1 });
     return t("salen_slutet");
   }

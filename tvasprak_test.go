@@ -93,11 +93,11 @@ func TestEachWandererOwnLanguage(t *testing.T) {
 	b.lang = langEn
 	g.Join(a, "")
 	g.Join(b, "")
+	for _, c := range []*Client{a, b} {
+		g.Wish(c, "legoknekt")
+	}
 	g.Ready(a)
 	g.Ready(b)
-	for _, c := range []*Client{a, b} {
-		g.ChooseClass(c, "legoknekt")
-	}
 	for range 4 {
 		g.Act(a, "N", 0)
 		g.Act(b, "W", 0)

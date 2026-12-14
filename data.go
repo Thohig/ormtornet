@@ -226,30 +226,28 @@ var furnitureNames = []string{"pelare", "pelare_syd", "brunn", "bank", "spjut", 
 	"lyktor", "stenblock", "assja", "stad", "bokhylla", "bord", "stenhog"}
 
 type Data struct {
-	Rumstyper        []RoomType          `json:"rumstyper"`
-	Ingang           RoomType            `json:"ingang"`
-	Skattkammare     RoomType            `json:"skattkammare"`
-	Horn             []string            `json:"horn"`
-	Riktningar       []string            `json:"riktningar"`
-	Regioner         [][]string          `json:"regioner"`
-	Texter           map[string][]string `json:"texter"`
-	Regler           Rules               `json:"regler"`
-	Fallor           []Trap              `json:"fallor"`
-	Sok              Search              `json:"sok"`
-	Ormen            Serpent             `json:"ormen"`
-	Monster          Monsters            `json:"monster"`
-	Avslojande       Reveal              `json:"avslojande"`
-	AI               AIData              `json:"ai"`
-	Svarighet        Difficulty          `json:"svarighet"`
-	Intro            IntroData           `json:"intro"`
-	Klasser          []Class             `json:"klasser"`
-	KlassvalSekunder int                 `json:"klassval_sekunder"`       // hur länge klassvalet får ta
-	KlassvalExtra    int                 `json:"klassval_extra_per_kort"` // sekunder till för varje kort utöver åtta
-	Foremal          ItemData            `json:"foremal"`
-	Vandrarnamn      NameData            `json:"vandrarnamn"` // namnen tornet ger vandrarna (namn.json)
-	Tornnamn         string              `json:"tornnamn"`    // namnet på tornen i salen, med {nr} (namn.json)
-	Spelkort         CardData            `json:"spelkort"`    // spelkortens ordning (texter.json)
-	Handelser        TowerEvents         `json:"handelser"`   // tornets slumpade händelser (handelser.json)
+	Rumstyper    []RoomType          `json:"rumstyper"`
+	Ingang       RoomType            `json:"ingang"`
+	Skattkammare RoomType            `json:"skattkammare"`
+	Horn         []string            `json:"horn"`
+	Riktningar   []string            `json:"riktningar"`
+	Regioner     [][]string          `json:"regioner"`
+	Texter       map[string][]string `json:"texter"`
+	Regler       Rules               `json:"regler"`
+	Fallor       []Trap              `json:"fallor"`
+	Sok          Search              `json:"sok"`
+	Ormen        Serpent             `json:"ormen"`
+	Monster      Monsters            `json:"monster"`
+	Avslojande   Reveal              `json:"avslojande"`
+	AI           AIData              `json:"ai"`
+	Svarighet    Difficulty          `json:"svarighet"`
+	Intro        IntroData           `json:"intro"`
+	Klasser      []Class             `json:"klasser"`
+	Foremal      ItemData            `json:"foremal"`
+	Vandrarnamn  NameData            `json:"vandrarnamn"` // namnen tornet ger vandrarna (namn.json)
+	Tornnamn     string              `json:"tornnamn"`    // namnet på tornen i salen, med {nr} (namn.json)
+	Spelkort     CardData            `json:"spelkort"`    // spelkortens ordning (texter.json)
+	Handelser    TowerEvents         `json:"handelser"`   // tornets slumpade händelser (handelser.json)
 	// Spelarsidan är sidornas egna texter, på nyckel. Sidorna hämtar dem
 	// från /texter/ (se web/texter.js).
 	Spelarsidan map[string]string `json:"spelarsidan"`
@@ -449,12 +447,6 @@ func mergeData(d, part *Data) {
 	}
 	if len(part.Spelkort.Ordning) > 0 {
 		d.Spelkort = part.Spelkort
-	}
-	if part.KlassvalSekunder > 0 {
-		d.KlassvalSekunder = part.KlassvalSekunder
-	}
-	if part.KlassvalExtra > 0 {
-		d.KlassvalExtra = part.KlassvalExtra
 	}
 	if len(part.Foremal.Lista) > 0 {
 		d.Foremal = part.Foremal

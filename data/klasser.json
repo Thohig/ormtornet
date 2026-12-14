@@ -1,8 +1,5 @@
 {
   "_om_modell": "modell är figuren på kartan snett ovanifrån: farg är färgen på det klassen bär (skölden, huvan, blomman, kartrullen, ormen, hatten, lyktans låga) som #rrggbb, och storlek hur stor figuren är (0,5–2, 1 är vanlig storlek). Formen står i klient/src/modeller.ts.",
-  "klassval_sekunder": 30,
-  "_om_klassval": "klassval_sekunder är hur länge klassvalet får ta, och klassval_extra_per_kort sekunderna till för varje klasskort utöver åtta.",
-  "klassval_extra_per_kort": 4,
 
   "klasser": [
     {
@@ -105,7 +102,7 @@
 
   "texter": {
     "klass_slump": [
-      "Du hann inte välja. Tornet bestämmer vem du är."
+      "Du önskade ingen klass. Tornet bestämmer vem du är."
     ],
     "klass_onskan_tagen": [
       "{klass} gick till {namn}."
@@ -115,9 +112,6 @@
     ],
     "klass_vald": [
       "Du är {klass}. Med dig går {andra}."
-    ],
-    "klass_upptagen": [
-      "Någon annan hann välja {klass}. Välj ett annat kort."
     ],
     "klass_tjuv_tyst": [
       "Ormen rör sig, men du håller andan och ingen annan märker något."

@@ -37,6 +37,6 @@ func TestLobbyViewOwnLanguage(t *testing.T) {
 	g.Ready(a)
 	g.Ready(b)
 	if st := g.stateFor(g.players[0]); st.Lobby != nil {
-		t.Error("lobbyn står kvar i klassvalet")
+		t.Error("lobbyn står kvar i vandringen")
 	}
 }

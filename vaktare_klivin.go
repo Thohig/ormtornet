@@ -15,7 +15,7 @@ import (
 )
 
 // walkinSoon är hur nära starten ett kliv in-torn får vara för att någon
-// ska skickas dit; annars hinner hen inte in före klassvalet.
+// ska skickas dit; annars hinner hen inte in innan vandringen börjar.
 const walkinSoon = 5
 
 // walkIn ger koden och nyckeln till ett kliv in-torn med plats. Kroppen är

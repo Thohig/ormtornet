@@ -327,7 +327,6 @@ function handle(msg) {
       renderSide();
       renderTop();
       renderOverlay();
-      renderChoose();
       renderLobby();
       firstHelp();
       checkRoundCard();
@@ -423,11 +422,10 @@ async function changeLanguage(lang, againIntro) {
     if (head) head.textContent = t("rundkort_rubrik", { runda: round });
   }
   if (state) {
-    chooseKey = ""; // klasskorten byggs om på det nya språket
+    lobbyClassKey = ""; // klasskorten i lobbyn byggs om på det nya språket
     renderSide();
     renderTop();
     renderOverlay();
-    renderChoose();
     renderLobby();
     restoreTip();
   }
@@ -596,7 +594,7 @@ function showPhase() {
   chronWas = chron;
   renderChron();
   // Lobbyn står i salen, till höger om tornen (docs/salen-och-lobbyn.md).
-  const want = state.phase === "lobby" ? "salen" : state.phase === "klassval" ? "classscreen" : chron && !chronMap ? "chronscreen" : "game";
+  const want = state.phase === "lobby" ? "salen" : chron && !chronMap ? "chronscreen" : "game";
   if (ended) showEpilogCard();
   if ($(want).classList.contains("active")) return;
   if (want === "salen") {
@@ -1019,107 +1017,6 @@ $("chronMap").addEventListener("click", () => {
 function showChron() {
   chronMap = false;
   showPhase();
-}
-
-// Korten: ett för varje klass, som spelkort med en baksida. De byggs en
-// gång per klassval och vänds upp ett i taget. Ett kort som någon annan
-// har tagit vänds tillbaka och visar baksidan med namnet, och går inte att
-// välja. När man själv har valt ligger de andra kvar som de är.
-let chooseKey = "";
-function renderChoose() {
-  if (state.phase !== "klassval") {
-    chooseKey = "";
-    return;
-  }
-  const cards = state.erbjudande || [];
-  const box = $("cards");
-  const key = cards.map((c) => c.id).join(",");
-  if (key !== chooseKey) {
-    chooseKey = key;
-    box.innerHTML = "";
-    cards.forEach((c, i) => box.appendChild(buildClassCard(c, i)));
-    void box.offsetWidth;
-  }
-  const mine = cards.find((c) => c.din);
-  cards.forEach((c, i) => {
-    const b = box.children[i];
-    if (!b) return;
-    b.classList.toggle("mine", !!c.din);
-    b.classList.toggle("vand", !c.tagen);
-    b.disabled = !!c.tagen || !!mine;
-    b.querySelector(".owner").textContent = c.din ? t("klasskort_ditt") : "";
-    b.querySelector(".kk-tagen").textContent = c.tagen ? t("klasskort_tagen", { namn: c.tagen }) : "";
-  });
-  updateChooseStatus();
-}
-
-// buildClassCard bygger ett klasskort med baksida och framsida: namnet,
-// bilden, beskrivningen, liv och drycker, styrkan och svagheten.
-function buildClassCard(c, i) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "card";
-  b.setAttribute("role", "listitem");
-  b.style.setProperty("--vand-efter", 0.15 + i * 0.12 + "s");
-  const inner = document.createElement("div");
-  inner.className = "kk-inner";
-  const back = document.createElement("div");
-  back.className = "kk-back";
-  const taken = document.createElement("div");
-  taken.className = "kk-tagen";
-  back.appendChild(taken);
-  const front = document.createElement("div");
-  front.className = "kk-front";
-  const add = (cls, text) => {
-    const d = document.createElement("div");
-    d.className = cls;
-    d.textContent = text;
-    front.appendChild(d);
-    return d;
-  };
-  add("num", String(i + 1));
-  add("num low", String(i + 1));
-  add("cname", (c.tecken ? c.tecken + " " : "") + c.namn);
-  add("cbild", "").innerHTML = Kort.bild(c.bild);
-  add("desc", c.beskrivning);
-  const stats = [];
-  if (c.liv) stats.push(t(c.liv > 0 ? "klasskort_liv_mer" : "klasskort_liv_mindre", { n: Math.abs(c.liv) }));
-  if (c.drycker) stats.push(t(c.drycker === 1 ? "klasskort_dryck_en" : "klasskort_dryck_flera", { n: c.drycker }));
-  stats.push(t("klasskort_strid", { kraft: c.kraft || 0, forsvar: c.forsvar || 0 }));
-  if (stats.length) add("stats", stats.join(" · "));
-  add("good", t("klasskort_styrka", { styrka: c.styrka }));
-  add("bad", t("klasskort_svaghet", { svaghet: c.svaghet }));
-  add("owner", "");
-  inner.append(back, front);
-  b.appendChild(inner);
-  b.addEventListener("click", () => chooseCard(i));
-  // Fördröjningen gäller bara när korten läggs fram första gången.
-  inner.addEventListener("transitionend", () => b.style.setProperty("--vand-efter", "0s"), { once: true });
-  return b;
-}
-
-function chooseCard(i) {
-  const c = state && state.phase === "klassval" && (state.erbjudande || [])[i];
-  if (!c || c.tagen || state.erbjudande.some((x) => x.din)) return false;
-  send({ t: "klass", name: c.id });
-  return true;
-}
-
-function updateChooseStatus() {
-  if (!state || state.phase !== "klassval") return;
-  const el = $("chooseStatus");
-  const secs = Math.ceil(remainingMs() / 1000);
-  const mine = (state.erbjudande || []).find((c) => c.din);
-  const waiting = state.players.filter((p) => p.online && !p.klass && p.id !== state.you).map((p) => p.name);
-  const parts = [];
-  if (mine) parts.push(t("klassval_du_ar", { klass: mine.namn.toLowerCase() }));
-  else parts.push(t("klassval_tryck_siffra", { antal: Math.min(9, state.erbjudande.length) })); // bara 1–9 har en tangent
-  if (mine && waiting.length) parts.push(t("klassval_vantar", { namn: waiting.join(", ") }));
-  el.textContent = parts.join(" ") + " ";
-  const s = document.createElement("span");
-  s.className = "secs" + (secs <= 5 ? " urgent" : "");
-  s.textContent = t("klassval_sekunder", { s: secs });
-  el.appendChild(s);
 }
 
 function renderSide() {
@@ -2482,7 +2379,7 @@ function renderCrew() {
 }
 
 function remainingMs() {
-  if (!state || (state.phase !== "spel" && state.phase !== "klassval")) return 0;
+  if (!state || state.phase !== "spel") return 0;
   return Math.max(0, state.deadlineMs - (performance.now() - state.receivedAt));
 }
 
@@ -2499,11 +2396,6 @@ function updateTimer() {
     el.textContent = t("topp_lobby", { lage, storlek: state.size });
     if ($("lobbyLage")) $("lobbyLage").textContent = lage;
     el.classList.remove("urgent");
-    return;
-  }
-  if (state.phase === "klassval") {
-    el.textContent = t("topp_klassval");
-    updateChooseStatus();
     return;
   }
   if (state.phase === "slut") {
@@ -3088,7 +2980,7 @@ function pressKey(key) {
     return true;
   }
   if (!joined) return false;
-  if (key === "?" || ((key === "h" || key === "H") && state && state.phase !== "klassval")) {
+  if (key === "?" || key === "h" || key === "H") {
     toggleHelp();
     return true;
   }
@@ -3113,14 +3005,6 @@ function pressKey(key) {
       Minikarta.toggle();
       return true;
     }
-  }
-  if (state && state.phase === "klassval") {
-    // Siffrorna väljer kort. Tab och Enter får göra som vanligt bland knapparna.
-    if (/^[1-9]$/.test(key)) {
-      chooseCard(+key - 1);
-      return true;
-    }
-    return false;
   }
   if ((key === "t" || key === "T") && state && state.dra && state.phase === "spel") {
     send({ t: "act", a: "dra" });

@@ -110,8 +110,7 @@ window.Bok = (() => {
     }
   }
 
-  // klasskort bygger ett klasskort som i klassvalet, men med framsidan upp
-  // och utan att gå att välja.
+  // klasskort bygger ett klasskort med framsidan upp.
   function klasskort(c) {
     const kort = el("div", "card vand bok-klass");
     const inner = el("div", "kk-inner");

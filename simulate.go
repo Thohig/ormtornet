@@ -57,9 +57,6 @@ func simulateOne(d *Data, cfg Config, n int, seed uint64) (simResult, error) {
 	}
 	simDealClasses(g, seed)
 	g.begin()
-	if g.phase == phaseChoose {
-		g.startGame() // AI-spelarna har valt; vänta inte på tiden
-	}
 	if g.phase != phasePlay {
 		return simResult{}, fmt.Errorf("vandringen började inte (fasen är %q)", g.phase)
 	}

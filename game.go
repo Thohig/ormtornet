@@ -24,10 +24,9 @@ const (
 
 // Spelets faser.
 const (
-	phaseLobby  = "lobby"
-	phaseChoose = "klassval" // efter lobbyn: vandrarna väljer klass
-	phasePlay   = "spel"
-	phaseEnd    = "slut"
+	phaseLobby = "lobby"
+	phasePlay  = "spel"
+	phaseEnd   = "slut"
 )
 
 // En spelares läge.
@@ -445,7 +444,6 @@ type Game struct {
 	timer     *time.Timer
 	vote      *time.Timer // nedräkningen när en majoritet är redo (rosterna.go)
 	voteAt    time.Time
-	chooseGen int // räknas upp vid varje klassval, så att en gammal tidsgräns inte startar något
 
 	deck      []string // ormkorten som är kvar
 	deckSleep int      // antal sovkort när leken byggdes
@@ -1071,10 +1069,6 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	if g.phase == phaseLobby && g.cfg.Classes && me.bot == nil {
 		st.Offer = g.wishCards(me) // klasskorten att önska i lobbyn (onskan.go)
 	}
-	if g.phase == phaseChoose {
-		st.Offer = g.classCards(me)
-		st.DeadlineMs = max(0, time.Until(g.deadline).Milliseconds())
-	}
 	if g.phase == phasePlay {
 		st.DeadlineMs = max(0, time.Until(g.deadline).Milliseconds())
 		if g.paused {
@@ -1398,15 +1392,7 @@ func (g *Game) Leave(c *Client) {
 	}
 	g.noticeOthers(p, g.data.Text("lamnar", "namn", p.Name), "dim")
 	g.checkAwait()
-	if g.phase == phaseChoose {
-		// Under klassvalet behåller man sin plats, som under vandringen, så
-		// att den som laddar om sidan kommer tillbaka. Klassvalet väntar på
-		// hen tills tiden är slut; sedan följer hen med som frånvarande.
-		// AI-spelarna kan behöva välja nu när hen inte längre väljer.
-		if g.checkChosen() {
-			return
-		}
-	} else if g.phase == phaseEnd {
+	if g.phase == phaseEnd {
 		// I slutet står man kvar i resultatet och krönikan, så att den som
 		// laddar om sidan, eller vars telefon somnar, kommer tillbaka till
 		// sin egen vandring. Den som inte kommer tillbaka tas bort när nästa
@@ -1469,9 +1455,6 @@ func (g *Game) Ready(c *Client) {
 // räknar ner när fler än hälften är det (rosterna.go). AI-spelarna har
 // inga röster, men minst en människa måste vara med.
 func (g *Game) checkStart() bool {
-	if g.phase == phaseChoose {
-		return g.checkChosen()
-	}
 	n, humans, active, ready := g.votes()
 	if humans == 0 || n < g.cfg.MinPlayers {
 		g.voteStop()
@@ -1488,12 +1471,12 @@ func (g *Game) checkStart() bool {
 	return true
 }
 
-// launch går vidare från lobbyn eller slutet: till klassvalet, eller från
+// launch går vidare från lobbyn eller slutet: in i vandringen, eller från
 // slutet till ett nytt torn i lobbyn.
 func (g *Game) launch() {
 	g.voteStop()
 	if g.phase == phaseEnd && g.cfg.Classes {
-		// Nytt torn: tillbaka till lobbyn, där alla får välja klass igen.
+		// Nytt torn: tillbaka till lobbyn, där alla kan önska klass igen.
 		g.toLobby("")
 		return
 	}
@@ -1503,21 +1486,15 @@ func (g *Game) launch() {
 	g.begin()
 }
 
-// begin går från lobbyn till klassvalet, eller direkt in i vandringen när
-// klasserna är avstängda.
+// begin går från lobbyn in i vandringen. Klasserna fördelas efter
+// önskningarna i lobbyn (onskan.go) när vandringen startar.
 func (g *Game) begin() {
 	g.voteStop()
 	// De som lämnade förra vandringen och inte kom tillbaka är inte med längre.
-	// Det görs här och inte när vandringen startar, så att den som tappar
-	// anslutningen under klassvalet får behålla sin plats.
 	if g.dropAbsent() > 0 {
 		g.syncBots(true) // AI-spelare kan ta de lediga platserna
 	}
 	g.applySeedVote() // fröet som människorna har röstat på (frovalet.go)
-	if g.cfg.Classes && len(g.data.Klasser) > 0 {
-		g.startChoosing()
-		return
-	}
 	g.startGame()
 }
 
@@ -1639,7 +1616,7 @@ func (g *Game) startGame() {
 			p.awayRound, p.exitAsked, p.still = 0, 0, 0
 			p.breathAt = [2]int{}
 			if p.bot == nil && p.client == nil {
-				p.awayRound = 1 // lämnade under klassvalet: borta från första rundan
+				p.awayRound = 1 // lämnade innan vandringen började: borta från första rundan
 			}
 			p.aiPlayed = false
 		}
@@ -1654,7 +1631,7 @@ func (g *Game) startGame() {
 	g.sun = g.sunMax
 	for _, p := range g.players {
 		if p != nil {
-			g.noteRoom(p) // efter klassvalet: kartritaren ser in i grannrummen
+			g.noteRoom(p) // efter klasserna: kartritaren ser in i grannrummen
 			p.forgetRoom()
 			g.describeLater(p, &g.rooms[p.Y][p.X], p.X, p.Y)
 			g.atGate = true // inget kort med ljud före inträdeskortet (tellRoom)
@@ -2233,7 +2210,7 @@ func (g *Game) serve(conn msgConn) {
 		g.mu.Lock()
 		g.seen() // en spelare gör något, eller säger att sidan syns (puls)
 		switch m.T {
-		case "act", "ready", "klass", "ai", "fro", "onska":
+		case "act", "ready", "ai", "fro", "onska":
 			// En puls eller en ny förbindelse räknas inte (activity.go,
 			// rosterna.go).
 			g.lastDone = time.Now()
@@ -2263,8 +2240,6 @@ func (g *Game) serve(conn msgConn) {
 			g.VoteSeed(c, m.M)
 		case "vandring":
 			g.SendJourney(c)
-		case "klass":
-			g.ChooseClass(c, m.Name)
 		case "onska":
 			g.Wish(c, m.Name)
 		}

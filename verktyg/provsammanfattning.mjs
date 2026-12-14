@@ -22,7 +22,7 @@ const foremal = lasJson("data/foremal.json").foremal.lista;
 // Spelkortens motiv står i cardImages i spelkort.go.
 const go = fs.readFileSync(path.join(rot, "spelkort.go"), "utf8");
 const motivDel = go.slice(go.indexOf("var cardImages"), go.indexOf("}", go.indexOf("var cardImages")));
-// Klasskorten visas i klassvalet och bland tecknen, inte som spelkort.
+// Klasskorten visas i lobbyn och bland tecknen, inte som spelkort.
 const klassbilder = new Set(lasJson("data/klasser.json").klasser.map((k) => k.bild));
 // Några motiv är aldrig rundans kort: uppvaknandet visas som det stora
 // kortet mitt på kartan, och fackla och andas står bara i berättelsen.

@@ -65,10 +65,7 @@ func TestSeedVoteWithoutMajority(t *testing.T) {
 	}
 }
 
-// start börjar vandringen, genom klassvalet om det finns.
+// start börjar vandringen.
 func start(g *Game) {
 	g.ForceStart()
-	if g.phase == phaseChoose {
-		g.startGame()
-	}
 }

@@ -16,79 +16,45 @@ func classGame(t *testing.T) (*Game, *Client, *Client) {
 	return g, a, b
 }
 
-// withClass startar en vandring där Alva har klassen id.
+// withClass startar en vandring där Alva har önskat och fått klassen id.
 func withClass(t *testing.T, id string) (*Game, *Player, *Player) {
 	t.Helper()
 	g, a, b := classGame(t)
+	g.Wish(a, id)
 	g.Ready(a)
 	g.Ready(b)
-	if g.phase != phaseChoose {
-		t.Fatalf("klassvalet började inte, fasen är %q", g.phase)
-	}
-	g.ChooseClass(a, id)
-	if a.player.classID != id {
-		t.Fatalf("kunde inte välja %s", id)
-	}
-	g.startGame()
 	if g.phase != phasePlay {
-		t.Fatal("spelet startade inte")
+		t.Fatalf("spelet startade inte, fasen är %q", g.phase)
+	}
+	if a.player.classID != id {
+		t.Fatalf("Alva fick %q, inte %s", a.player.classID, id)
 	}
 	return g, a.player, b.player
 }
 
-func TestClassChoosing(t *testing.T) {
+// Klasskorten står i lobbyn att önska, och när alla är redo börjar
+// vandringen direkt med en klass var (docs/klassen-i-lobbyn.md).
+func TestClassesFromLobby(t *testing.T) {
 	g, a, b := classGame(t)
 	pa, pb := a.player, b.player
-	// I lobbyn är korten till för att önska (onskan.go), inte för att välja.
-	if st := g.stateFor(pa); len(st.Offer) != len(g.data.Klasser) || st.Offer[0].Tagen != "" {
-		t.Fatalf("korten i lobbyn: %+v", st.Offer)
+	if st := g.stateFor(pa); len(st.Offer) != len(g.data.Klasser) {
+		t.Fatalf("%d kort i lobbyn", len(st.Offer))
 	}
-	g.ChooseClass(a, "tjuv")
+	id := g.data.Klasser[0].ID
+	g.Wish(a, id)
 	if pa.classID != "" {
-		t.Fatal("klass vald i lobbyn")
+		t.Fatal("klassen gavs redan i lobbyn")
 	}
 	g.Ready(a)
 	g.Ready(b)
-	if g.phase != phaseChoose {
-		t.Fatalf("fasen är %q, inte klassval", g.phase)
+	if g.phase != phasePlay {
+		t.Fatalf("fasen är %q, inte vandringen", g.phase)
 	}
-	st := g.stateFor(pa)
-	if len(st.Offer) != len(g.data.Klasser) || st.DeadlineMs <= 0 {
-		t.Fatalf("%d kort, %d ms kvar", len(st.Offer), st.DeadlineMs)
-	}
-	id := g.data.Klasser[0].ID
-	g.ChooseClass(a, id)
-	if pa.classID != id || pa.HP != g.maxHP(pa) {
-		t.Fatalf("valet gick inte igenom: %q, %d liv", pa.classID, pa.HP)
-	}
-	// Alva kan inte byta, och Bo kan inte ta samma kort.
-	g.ChooseClass(a, g.data.Klasser[1].ID)
-	g.ChooseClass(b, id)
-	if pa.classID != id || pb.classID != "" || g.phase != phaseChoose {
-		t.Fatalf("Alva %q, Bo %q, fasen %q", pa.classID, pb.classID, g.phase)
-	}
-	if v := g.stateFor(pb).Offer[0]; v.Tagen != "Alva" || v.Din {
-		t.Fatalf("kortet visar inte vem som tog det: %+v", v)
-	}
-	// När alla har valt börjar vandringen.
-	g.ChooseClass(b, g.data.Klasser[2].ID)
-	if g.phase != phasePlay || pb.classID != g.data.Klasser[2].ID {
-		t.Fatalf("fasen %q, Bo %q", g.phase, pb.classID)
+	if pa.classID != id || pa.HP != g.maxHP(pa) || pb.classID == "" || pb.classID == id {
+		t.Fatalf("Alva %q (%d liv), Bo %q", pa.classID, pa.HP, pb.classID)
 	}
 	if v := viewOf(g.stateFor(pa), pb); v.Class == "" {
 		t.Fatal("klassen syns inte i listan")
-	}
-}
-
-func TestClassChoosingTimesOut(t *testing.T) {
-	g, a, b := classGame(t)
-	g.Ready(a)
-	g.Ready(b)
-	g.ChooseClass(a, "tjuv")
-	// Tiden är slut: Bo får ett av de lediga korten.
-	g.startGame()
-	if b.player.classID == "" || b.player.classID == "tjuv" {
-		t.Fatalf("Bo fick %q", b.player.classID)
 	}
 }
 
@@ -102,15 +68,14 @@ func TestClassesOff(t *testing.T) {
 	}
 }
 
-// AI-spelaren väntar tills människan har valt och tar sedan den lediga
-// klass den helst vill ha.
+// AI-spelaren får sin klass efter människorna: den lediga klass den helst
+// vill ha.
 func TestBotPicksPreferredClass(t *testing.T) {
 	g := testGame(t)
 	g.cfg.Classes = true
 	g.AddBots(1)
 	a := testClient()
 	g.Join(a, "Alva")
-	g.Ready(a)
 	var bot *Player
 	for _, p := range g.players {
 		if p != nil && p.bot != nil {
@@ -120,15 +85,13 @@ func TestBotPicksPreferredClass(t *testing.T) {
 	if bot == nil {
 		t.Fatal("ingen AI-spelare")
 	}
-	if bot.classID != "" {
-		t.Fatalf("AI-spelaren valde %q före människan", bot.classID)
-	}
 	want := bot.bot.pers.Klasser
 	if len(want) < 2 {
 		t.Skip("personligheten har för få önskade klasser")
 	}
-	// Alva tar AI-spelarens favorit, så den får nöja sig med nästa.
-	g.ChooseClass(a, want[0])
+	// Alva önskar AI-spelarens favorit, så den får nöja sig med nästa.
+	g.Wish(a, want[0])
+	g.Ready(a)
 	if a.player.classID != want[0] {
 		t.Fatalf("Alva fick %q, inte %q", a.player.classID, want[0])
 	}
@@ -140,15 +103,14 @@ func TestBotPicksPreferredClass(t *testing.T) {
 	}
 }
 
-// När tiden tar slut får människan sitt kort före AI-spelarna.
-func TestBotWaitsWhenTimeRunsOut(t *testing.T) {
+// Den som inte önskade något får en klass, och AI-spelarna också.
+func TestEveryoneGetsAClass(t *testing.T) {
 	g := testGame(t)
 	g.cfg.Classes = true
 	g.AddBots(2)
 	a := testClient()
 	g.Join(a, "Alva")
 	g.Ready(a)
-	g.startGame()
 	for _, p := range g.players {
 		if p != nil && p.classID == "" {
 			t.Fatalf("%s fick ingen klass", p.Name)
@@ -299,12 +261,11 @@ func TestOrmtjusareLessDamage(t *testing.T) {
 	}
 }
 
-// Nytt torn leder tillbaka till lobbyn och sedan till ett nytt klassval.
+// Nytt torn leder tillbaka till lobbyn, och nästa vandring får nya klasser.
 func TestNewTowerOffersNewClasses(t *testing.T) {
 	g, a, b := classGame(t)
 	g.Ready(a)
 	g.Ready(b)
-	g.startGame()
 	if g.phase != phasePlay || a.player.classID == "" {
 		t.Fatal("vandringen startade inte med klasser")
 	}
@@ -324,71 +285,28 @@ func TestNewTowerOffersNewClasses(t *testing.T) {
 			t.Fatalf("%s står inte redo att börja om vid porten", p.Name)
 		}
 	}
+	if a.player.classID != "" || b.player.classID != "" {
+		t.Fatalf("klasserna står kvar i lobbyn: %q %q", a.player.classID, b.player.classID)
+	}
+	g.Wish(a, "tjuv")
+	g.Wish(b, "kartritare")
 	g.Ready(a)
 	g.Ready(b)
-	if g.phase != phaseChoose || a.player.classID != "" || b.player.classID != "" {
+	if g.phase != phasePlay || a.player.classID != "tjuv" || b.player.classID != "kartritare" {
 		t.Fatalf("fasen %q, klasser %q %q", g.phase, a.player.classID, b.player.classID)
 	}
-	g.ChooseClass(a, "tjuv")
-	g.ChooseClass(b, "kartritare")
-	if g.phase != phasePlay {
-		t.Fatal("nästa vandring startade inte efter klassvalet")
-	}
 }
 
-// Den som laddar om sidan under klassvalet behåller sin plats, och
-// vandringen väntar på hen fast de andra redan har valt.
-func TestReloadDuringClassChoosing(t *testing.T) {
-	g, a, b := classGame(t)
-	g.Ready(a)
-	g.Ready(b)
-	g.ChooseClass(a, "tjuv")
-	pb := b.player
-	g.Leave(b)
-	if g.phase != phaseChoose {
-		t.Fatalf("fasen är %q: vandringen började utan Bo", g.phase)
-	}
-	b2 := testClient()
-	g.Join(b2, "Bo")
-	if b2.player != pb {
-		t.Fatal("Bo fick inte tillbaka sin plats")
-	}
-	g.ChooseClass(b2, "pilgrim")
-	if g.phase != phasePlay || pb.classID != "pilgrim" {
-		t.Fatalf("fasen är %q, Bo har %q", g.phase, pb.classID)
-	}
-}
-
-// Är hen fortfarande borta när tiden är slut följer hen med som frånvarande
-// och kan komma in igen under vandringen.
-func TestAbsentWhenClassChoosingEnds(t *testing.T) {
-	g, a, b := classGame(t)
-	g.Ready(a)
-	g.Ready(b)
-	g.ChooseClass(a, "tjuv")
-	pb := b.player
-	g.Leave(b)
-	g.startGame() // tiden är slut
-	if g.players[pb.Slot] != pb || pb.classID == "" || pb.awayRound != 1 {
-		t.Fatalf("Bo är inte med som frånvarande: klass %q, borta sedan runda %d", pb.classID, pb.awayRound)
-	}
-	b2 := testClient()
-	g.Join(b2, "Bo")
-	if b2.player != pb || pb.awayRound != 0 {
-		t.Fatal("Bo kom inte tillbaka in i vandringen")
-	}
-}
-
-// Klassvalet står på inträdeskortet när vandringen börjar: ens egen klass
+// Klasserna står på inträdeskortet när vandringen börjar: ens egen klass
 // och de andras, med klassens bild (docs/utan-loggen.md). Synligheten
 // följer med för att visas bara första gången.
 func TestClassLineWhenWalkStarts(t *testing.T) {
 	g, a, b := classGame(t)
+	g.Wish(a, "tjuv")
+	g.Wish(b, "ortkvinna")
+	messagesOf[logMsg](a, "log")
 	g.Ready(a)
 	g.Ready(b)
-	messagesOf[logMsg](a, "log")
-	g.ChooseClass(a, "tjuv")
-	g.ChooseClass(b, "ortkvinna")
 	if g.phase != phasePlay {
 		t.Fatalf("fasen är %q", g.phase)
 	}
@@ -411,7 +329,7 @@ func TestClassLineWhenWalkStarts(t *testing.T) {
 }
 
 // Med fler vandrare än klasser är alla klasser lediga igen när alla har
-// tagits en gång: den sjunde väljer fritt.
+// tagits en gång: alla sex finns med, och den sjunde får också en.
 func TestClassesRepeatWhenAllTaken(t *testing.T) {
 	g := testGame(t)
 	g.cfg.Classes = true
@@ -421,27 +339,24 @@ func TestClassesRepeatWhenAllTaken(t *testing.T) {
 		g.Join(c, "")
 		cs = append(cs, c)
 	}
+	for i, c := range cs {
+		g.Wish(c, g.data.Klasser[i%len(g.data.Klasser)].ID)
+	}
 	for _, c := range cs {
 		g.Ready(c)
 	}
-	if g.phase != phaseChoose {
+	if g.phase != phasePlay {
 		t.Fatalf("fasen är %q", g.phase)
 	}
-	last := cs[len(cs)-1]
-	g.ChooseClass(last, g.data.Klasser[0].ID)
-	if last.player.classID != g.data.Klasser[0].ID {
-		t.Fatal("kunde inte välja det första kortet")
+	got := map[string]int{}
+	for _, c := range cs {
+		if c.player.classID == "" {
+			t.Fatalf("%s fick ingen klass", c.player.Name)
+		}
+		got[c.player.classID]++
 	}
-	g.ChooseClass(cs[0], g.data.Klasser[0].ID)
-	if cs[0].player.classID != "" {
-		t.Fatal("tog ett kort som var taget fast inte alla var tagna")
-	}
-	for i, k := range g.data.Klasser[1:] {
-		g.ChooseClass(cs[i], k.ID)
-	}
-	g.ChooseClass(cs[len(cs)-2], g.data.Klasser[0].ID)
-	if got := cs[len(cs)-2].player.classID; got != g.data.Klasser[0].ID {
-		t.Fatalf("den sjunde fick %q, inte %q", got, g.data.Klasser[0].ID)
+	if len(got) != len(g.data.Klasser) {
+		t.Fatalf("klasserna: %v", got)
 	}
 }
 
@@ -463,29 +378,5 @@ func TestPilgrimOmens(t *testing.T) {
 	}
 	if !got[pa.Name] || got[pb.Name] {
 		t.Fatalf("varsel till %v", got)
-	}
-}
-
-// Korten visar inte att de är tagna när alla är tagna och man själv inte
-// har valt.
-func TestClassCardsFreeWhenAllTaken(t *testing.T) {
-	g := testGame(t)
-	g.cfg.Classes = true
-	var cs []*Client
-	for i := 0; i < len(g.data.Klasser)+1; i++ {
-		c := testClient()
-		g.Join(c, "")
-		cs = append(cs, c)
-	}
-	for _, c := range cs {
-		g.Ready(c)
-	}
-	for i, k := range g.data.Klasser {
-		g.ChooseClass(cs[i], k.ID)
-	}
-	for _, v := range g.classCards(cs[len(cs)-1].player) {
-		if v.Tagen != "" {
-			t.Fatalf("kortet %s är taget av %s", v.ID, v.Tagen)
-		}
 	}
 }

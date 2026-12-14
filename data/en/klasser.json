@@ -53,7 +53,7 @@
 
   "texter": {
     "klass_slump": [
-      "You did not choose in time. The tower decides who you are."
+      "You wished for no class. The tower decides who you are."
     ],
     "klass_onskan_tagen": [
       "{klass} went to {namn}."
@@ -63,9 +63,6 @@
     ],
     "klass_vald": [
       "You are {klass}. With you go {andra}."
-    ],
-    "klass_upptagen": [
-      "Someone else chose {klass} first. Choose another card."
     ],
     "klass_tjuv_tyst": [
       "The serpent stirs, but you hold your breath and no one else notices."

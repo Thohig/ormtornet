@@ -972,43 +972,8 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 
 #panel .rost { color: #e3b8f0; }
 
-/* Klassvalet: ett spelkort för varje klass. */
-#classscreen { align-items: center; justify-content: center; overflow-y: auto; }
-#choose {
-  width: min(1040px, 100%);
-  padding: 24px 16px;
-  margin: auto;
-  text-align: center;
-}
-#choose h1 {
-  margin: 0 0 6px;
-  color: var(--hi);
-  font-size: 22px;
-  font-weight: normal;
-  letter-spacing: 0.3em;
-}
-#chooseLead, #chooseStatus { color: var(--fg); margin: 0 0 18px; }
-/* Nedräkningen står ovanför korten och följer med när man rullar. */
-#chooseStatus {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  margin: 0 0 14px;
-  padding: 8px 0;
-  min-height: 1.4em;
-  background: var(--bg);
-}
-#chooseStatus .secs { color: var(--hi); }
-#chooseStatus .secs.urgent { color: var(--warn); }
-#cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
-  text-align: left;
-}
-/* Klasskorten är spelkort (.okort): baksidan av läder, framsidan av
-   pergament med ram och mörk text. De vänds upp ett i taget (.vand), och
-   ett kort som någon annan har tagit visar baksidan med namnet. */
+/* Klasskorten i boken är spelkort (.okort): framsidan av pergament med
+   ram och mörk text (klasskort i bok.js). */
 .card {
   position: relative;
   display: flex;
