@@ -1,0 +1,88 @@
+# Trailern
+
+Förslag 2026-12-15. Besluten under Beslut är tagna; stegen byggs ett i
+taget, med en commit och ett stopp efter varje.
+
+## Idén
+
+En trailer på 60 sekunder som säger det spelet säger: ett torn i
+skymningen, vandrare som kliver in, guld att bära ut, och var och en för
+sig. Tornet lever, men det sägs aldrig rakt ut; först i sista bilden
+öppnar sig ögat, och tittaren får dra slutsatsen själv.
+
+## Beslut
+
+| Fråga | Svar |
+|---|---|
+| Längd | 60 sekunder, ingen kort version |
+| Ton | Stilla och olycksbådande, som introt |
+| Slutet | Ögat öppnar sig |
+| Var den visas | Bara som fil just nu |
+
+## Två källor
+
+1. **Blender för utsidan.** Tornet ur `verktyg/rendera-introt.py`, med
+   samma sandsten, toon-skuggning, kontur, sol och blixt, men med en
+   kamera som rör sig och bildsekvenser i stället för stillbilder
+   (`verktyg/rendera-trailer.py`).
+2. **Spelet för insidan.** Kartan i Three.js med ett valt frö och
+   AI-vandrare, fångad med Playwright som webbläsarprovet, i ett
+   trailerläge med mjuk kamera och utan panel och tecken.
+
+## Bildmanus
+
+| Tid | Bild | Källa |
+|---|---|---|
+| 0–8 s | Mörker och regn. En blixt visar tornet mot den röda solen; kameran glider långsamt mot porten. | Blender |
+| 8–14 s | Lyktor tänds vid tornets fot, en för varje vandrare. Text: *1–8 vandrare. Ett torn.* | Blender |
+| 14–24 s | Kartan snett ovanifrån: facklor, en vandrare går genom en dörr, ett spelkort vänds upp. | Spelet |
+| 24–32 s | En strid: utfallet, varelsen faller, märket +12. Text: *Allt guld du bär ut är ditt.* | Spelet |
+| 32–40 s | Två vandrare i samma rum, vinken om guldet, den ena drar sig undan. Text: *Ingen delar.* | Spelet |
+| 40–50 s | Solmätaren sjunker, murarna mörknar (avslöjandet), en port sluter sig, andetag genom väggen. | Spelet |
+| 50–56 s | Skattkammaren: guldhögen, sömnmätaren, en näve. Svart. | Spelet |
+| 56–60 s | Utsidan i blixten; ögat öppnar sig. Titeln ORMTORNET. | Blender |
+
+Ljudet är introts musik och åska med spelets egna ljud ovanpå. Texterna
+finns på svenska och engelska, en film per språk, i 1920 × 1080 och 30
+bilder i sekunden.
+
+## Stegen
+
+1. **Utsidan i Blender**: öppningen (0–14 s) och slutet (56–60 s) som
+   bildsekvenser, med en provfilm i låg upplösning.
+2. **Trailerläget i kartan**: mjuk kamera, ingen panel och inga tecken,
+   styrt från ett skript.
+3. **Insidan fångad**: en vandring med ett valt frö som ger en strid, ett
+   möte och kammaren.
+4. **Klippningen**: bilderna, musiken, ljuden och texterna ihop, på båda
+   språken.
+
+## Steg 1
+
+`verktyg/rendera-trailer.py` lånar tornet, solen, marken, himlen,
+ljuset och konturen ur `rendera-introt.py` och lägger till det som rör
+sig:
+
+- **Kameran** glider från långt ute mot porten under öppningen och står
+  stilla, lite närmare, i slutet.
+- **Regnet** är tunna streck i två block som faller i en slinga.
+- **Blixtarna** tänder himlen och ett hårt, kallt ljus i några blink.
+- **Lyktorna**, fyra, tänds en i taget vid tornets fot, som i salen.
+- **Ögat** sitter där det sitter i introt, mörkt och slutet, och öppnar
+  sig i slutet med en glöd i introts glintfärg.
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender --background \
+  --factory-startup --python verktyg/rendera-trailer.py -- <mapp> [prov|bilder]
+```
+
+Med `prov` blir det en film i 640 × 360 att titta på, och med `bilder`
+några stillbilder; utan blir det bildsekvenser i 1920 × 1080 för
+klippningen. Bilderna checkas inte in (`/trailer/` i `.gitignore`).
+
+- **Slutet** börjar med tornet på håll i en blixt, och kameran glider
+  upp mot ögat medan det öppnar sig. Solen har gått ned, och lyktorna är
+  släckta.
+- Provfilmen tar runt 20 minuter på den här datorn (Freestyle-konturen
+  tar mest); stillbilderna en
+  halv minut.

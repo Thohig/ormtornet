@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-15
 
+### Trailern, steg 1: utsidan i Blender
+
+- Förslaget till en trailer på 60 sekunder står i docs/trailer.md.
+- `verktyg/rendera-trailer.py` renderar öppningen (0–14 s) och slutet
+  (56–60 s): kameran som glider mot tornet i regnet, blixtarna, molnen,
+  fyra lyktor som tänds vid foten, och i slutet ögat som öppnar sig.
+  Tornet lånas ur introts skript. Bilderna checkas inte in (`/trailer/`).
+
 ### Styrningen bakom ? uppdaterad
 
 - S står bara i kammaren (ta skatt) och vid kistan med två lås (bänd upp

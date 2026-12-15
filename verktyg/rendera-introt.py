@@ -465,4 +465,6 @@ def main():
     print("OGAT %.1f %.1f" % ogat_pa_sidan())
 
 
-main()
+# rendera-trailer.py lånar scenens delar härifrån utan att rendera introt.
+if __name__ == "__main__":
+    main()
