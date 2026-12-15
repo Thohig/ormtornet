@@ -13,6 +13,8 @@ senare ändringar står i [andringar.md](andringar.md).
   november 2026 i [andringar/2026-11.md](andringar/2026-11.md).
 - [ideer.md](ideer.md): idéer för framtida utbyggnad, spånade
   2026-11-25. Inget är bestämt.
+- [bygg-forst.md](bygg-forst.md): planen för de sex punkterna under Bygg
+  först i att-gora.md, med nyttan av varje. Inget är byggt.
 - [chanskort.md](chanskort.md): förslaget att en lek som hela tornet
   delar ersätter sökandet, med klasserna och striderna. Inget är byggt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.

@@ -16,7 +16,8 @@ något som redan finns).
 ## Bygg först
 
 Mest spel eller nytta för minst arbete, och det som passar spelet som det
-är nu (utvärderingen 2026-12-15). Inget är bestämt.
+är nu (utvärderingen 2026-12-15). Inget är bestämt. Planen, med nyttan
+av varje punkt och ordningen 1, 6, 2, 4, 5, 3: [bygg-forst.md](bygg-forst.md).
 
 1. **Ljudet:** ett reglage för volymen och en knapp för musiken (under
    Tekniskt). Det finns inget sätt att ändra ljudet i dag.
