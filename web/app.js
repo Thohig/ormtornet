@@ -484,6 +484,12 @@ function renderPad(me) {
     el.hidden = !el.dataset.lage.split(" ").some((m) => modes.has(m));
     // Drick bara med en dryck i väskan.
     if (el.hasAttribute("data-dryck") && !(state.potions > 0)) el.hidden = true;
+    // S bara i kammaren eller vid kistan med två lås.
+    if (el.dataset.skatt && !el.hidden) {
+      const here = me && (state.rooms || []).find((r) => r.x === me.x && r.y === me.y);
+      const ok = here && (el.dataset.skatt === "kammare" ? here.k === "kammare" : here.kista);
+      if (!ok) el.hidden = true;
+    }
   });
 }
 

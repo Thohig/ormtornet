@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-15
 
+### Styrningen bakom ? uppdaterad
+
+- S står bara i kammaren (ta skatt) och vid kistan med två lås (bänd upp
+  den), inte i varje rum.
+- Enter står i slutet som Till salen; under vandringen gör Enter inget.
+- Nya rader: hjulet zoomar steglöst, ett klick visar ett kort stort, Esc
+  stänger det som är öppet, och H öppnar styrningen som ?.
+- Minikartan (K) syns bara under vandringen, och L säger att det visar och
+  döljer tidigare rundor.
+
 ### Två prov som ibland föll
 
 - Gillrets prov föll när fällan var den roterande och kastade in den andre

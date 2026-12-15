@@ -612,8 +612,6 @@ body.loggenoppen #mapbox > #side #panel { flex: 1 1 auto; overflow: hidden; back
 #logJourney .chronRound h3 { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
 #logJourney .chronRound .room, #logJourney .chronRound .hear { font-size: 13px; }
 
-body:not(.logpakartan) .widelog { display: none !important; }
-
 /* Ett lågt fönster: panelen och kanterna blir tätare. */
 @media (max-height: 500px) {
   #game { padding: 4px 10px; gap: 4px; }
