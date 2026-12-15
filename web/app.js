@@ -1617,6 +1617,8 @@ function joinRow(msg) {
   const cards = msg.kort || [];
   const el = $("spelkort");
   if (!shownMsg || !busy(el) || cardQueue.length) return false;
+  // Ett rundkort med bara rader har ingen rad att lägga kortet i.
+  if (!(shownMsg.kort || []).length) return false;
   if (cards.length !== 1 || cards[0].stor || (msg.lines || []).length) return false;
   const from = shownMsg.kort.length;
   shownMsg.kort.push(cards[0]);

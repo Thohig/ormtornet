@@ -12,6 +12,8 @@ spelar.
   i ägarens grannrum; ägaren står nu längre bort i provet.
 - Salen frågade tornet var sextionde sekund fast inget torn var valt, och
   fick 404. Pulsen går nu bara när sidan står i ett torn.
+- Ett ensamt kort som kom medan rundans kort bara hade rader gav ett
+  skriptfel; det går nu i kön som vanligt (`joinRow`).
 
 ### Mynten i rummens lek mätta
 
