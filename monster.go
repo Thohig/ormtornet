@@ -28,6 +28,9 @@ type Monster struct {
 	// born är rundan då varelsen dök upp i ett rum som någon gick in i
 	// (spawnMonster), 0 för de andra. Kartan låter den dyka upp rundan efter.
 	born int
+	// rage är rundan då varelsen anfaller säkert, med lynnet 100: den
+	// som kröp ur boet (leken.go).
+	rage int
 	// fightRounds är hur många rundor i rad någon har stridit mot varelsen,
 	// och lastFight den senaste av dem (weary).
 	fightRounds, lastFight int
@@ -209,6 +212,9 @@ func (g *Game) lynne(m *Monster, p *Player) int {
 	t := g.data.monsterType(m.Type)
 	if t == nil {
 		return 50
+	}
+	if m.rage == g.round {
+		return 100
 	}
 	l := t.Lynne
 	if p.has("mynt_hal") != nil {

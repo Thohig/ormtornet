@@ -7,7 +7,10 @@ package main
 // som säger rakt ut vad tornet är.
 // Boken visar allt från början, på samma sätt för alla.
 
-import "strconv"
+import (
+	"slices"
+	"strconv"
+)
 
 type bookView struct {
 	Sprak    string       `json:"sprak"`
@@ -89,7 +92,12 @@ func (d *Data) book() bookView {
 		v.Ormen = append(v.Ormen, bookCard{ID: c.ID, Bild: c.ID, Rubrik: c.Namn, Om: c.Bok})
 	}
 	counts := d.deckCountsFor(bookDeckSize)
-	for _, k := range append(deckKinds, cardEmpty) {
+	for _, lvl := range d.Leken.Morka {
+		for k, n := range lvl {
+			counts[k] += n
+		}
+	}
+	for _, k := range slices.Concat(deckKinds, fixedKinds, []string{cardEmpty}, darkKinds) {
 		b := d.Leken.Bok[k]
 		v.Leken = append(v.Leken, bookCard{ID: k, Bild: b.Bild, Rubrik: b.Rubrik, Om: b.Om,
 			Text: d.Text("bok_leken_antal", "antal", strconv.Itoa(counts[k]), "rum", strconv.Itoa(bookDeckSize))})

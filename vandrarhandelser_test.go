@@ -251,7 +251,7 @@ func TestBetweenEvents(t *testing.T) {
 // drabbas eller för alla.
 func TestBetweenEventsData(t *testing.T) {
 	g := testGame(t)
-	for _, id := range []string{"tillbaka", "blick", "skottpeng", "skata", "vagg", "kista", "vrider"} {
+	for _, id := range []string{"tillbaka", "blick", "skottpeng", "skata", "vagg", "vrider"} {
 		e := g.data.towerEvent(id)
 		if e == nil {
 			t.Fatalf("%s saknas", id)

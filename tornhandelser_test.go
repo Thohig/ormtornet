@@ -17,20 +17,6 @@ func hasEventCard(p *Player, bild string) bool {
 
 // Varje händelse gör det den ska, och alla inne får ett spelkort.
 func TestTowerEvents(t *testing.T) {
-	t.Run("guld", func(t *testing.T) {
-		g, a, _ := startTwo(t)
-		g.runTowerEvent("guld")
-		n := 0
-		for y := range g.size {
-			for x := range g.size {
-				n += g.rooms[y][x].loose
-			}
-		}
-		e := g.data.towerEvent("guld")
-		if n < e.GuldMin || n > e.GuldMax || !hasEventCard(a.player, "spricka") {
-			t.Fatalf("%d guld i tornet", n)
-		}
-	})
 	t.Run("ljus", func(t *testing.T) {
 		g, a, _ := startTwo(t)
 		p := a.player
@@ -105,29 +91,6 @@ func TestTowerEventsMore(t *testing.T) {
 		ca, cb := a.player.roundCards[len(a.player.roundCards)-1], b.player.roundCards[len(b.player.roundCards)-1]
 		if ca.Text != e.Har[0] || !strings.Contains(cb.Text, g.hornToward(4, 4, 2, 2)) {
 			t.Fatalf("texterna: %q / %q", ca.Text, cb.Text)
-		}
-	})
-}
-
-// Den glömda packningen.
-func TestTowerEventsFound(t *testing.T) {
-	t.Run("packning", func(t *testing.T) {
-		g, a, _ := startTwo(t)
-		if !g.runTowerEvent("packning") || !hasEventCard(a.player, "packning") {
-			t.Fatal("ingen packning")
-		}
-		n := 0
-		for y := range g.size {
-			for x := range g.size {
-				for _, id := range g.rooms[y][x].items {
-					if it := g.data.itemType(id); it != nil && !it.Forbannad {
-						n++
-					}
-				}
-			}
-		}
-		if n != 1 {
-			t.Fatalf("%d föremål i tornet", n)
 		}
 	})
 }

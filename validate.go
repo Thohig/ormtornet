@@ -11,6 +11,7 @@ import (
 	"regexp"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -175,7 +176,25 @@ func (d *Data) validate() []string {
 	if d.Leken.MyntMin <= 0 || d.Leken.MyntMax < d.Leken.MyntMin {
 		bad("leken.json", "mynt_min och mynt_max ska vara positiva, med mynt_max minst mynt_min")
 	}
-	for _, k := range append(slices.Clone(deckKinds), cardEmpty) {
+	for k := range d.Leken.Fasta {
+		if !slices.Contains(fixedKinds, k) {
+			bad("leken.json", "fasta: okänt kort %q", k)
+		}
+	}
+	for lvl, cards := range d.Leken.Morka {
+		if n, err := strconv.Atoi(lvl); err != nil || n < 2 || n > 4 {
+			bad("leken.json", "morka: nivån %q ska vara 2, 3 eller 4", lvl)
+		}
+		for k := range cards {
+			if !slices.Contains(darkKinds, k) {
+				bad("leken.json", "morka: okänt kort %q", k)
+			}
+		}
+	}
+	if d.Leken.KallanLiv <= 0 || d.Leken.KistaMin <= 0 || d.Leken.KistaMax < d.Leken.KistaMin || d.Leken.KallaGuldet <= 0 {
+		bad("leken.json", "kallan_liv, kista_min, kista_max och kalla_guldet ska vara positiva, med kista_max minst kista_min")
+	}
+	for _, k := range slices.Concat(deckKinds, fixedKinds, []string{cardEmpty}, darkKinds) {
 		b, ok := d.Leken.Bok[k]
 		if !ok || b.Rubrik == "" || b.Om == "" {
 			bad("leken.json", "bok: kortet %q saknar rubrik eller om", k)
@@ -183,7 +202,10 @@ func (d *Data) validate() []string {
 		}
 		cardImageOK("leken.json", "kortet "+k, b.Bild)
 	}
-	for _, k := range []string{"mynt", "dryck", "dryck_inte", "dryck_doft", "gang", "del", "tjuv"} {
+	for _, k := range []string{"mynt", "dryck", "dryck_inte", "dryck_doft", "gang", "del", "tjuv",
+		"rubrik_kallan", "kallan", "rubrik_kista", "kista", "rubrik_fjall", "fjall", "rubrik_sten", "sten",
+		"rubrik_kalla_guldet", "kalla_guldet", "kalla_guldet_andra", "rubrik_boet", "boet", "boet_arg",
+		"rubrik_fallucka", "fallucka", "fallucka_rep", "ormtjusare_vakna", "ormtjusare_sova"} {
 		if len(d.Leken.Texter[k]) == 0 {
 			bad("leken.json", "texter: %q saknas", k)
 		}

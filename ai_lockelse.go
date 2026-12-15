@@ -22,7 +22,7 @@ type botLure struct {
 const botLureNear = 2
 
 // botLureKinds är händelserna AI:n går efter.
-var botLureKinds = map[string]bool{"guld": true, "packning": true, "kista": true, "klirrar": true, "kalla": true}
+var botLureKinds = map[string]bool{"guld": true, "klirrar": true, "kalla": true}
 
 // botHears: AI-spelaren p hörde händelsen id i rummet (x, y).
 func (g *Game) botHears(p *Player, id string, x, y int) {

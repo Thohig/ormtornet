@@ -17,8 +17,26 @@
       "foremal": {"rubrik": "Ett föremål", "om": "Ett föremål åt den som går in först, om det får plats i väskan.", "bild": "packning"},
       "dryck": {"rubrik": "En dryck", "om": "En dryck åt den som går in först.", "bild": "dryck"},
       "gang": {"rubrik": "En hemlig gång", "om": "Öppnar en vägg mot ett grannrum, om det går.", "bild": "gang"},
+      "kallan": {"rubrik": "Källan", "om": "Ger den som går in först två liv, om hen har liv att vinna; annars porlar den kvar.", "bild": "kalla"},
+      "kistan": {"rubrik": "Kistan med två lås", "om": "30–60 guld, men den går bara upp när två står i rummet, och den som bänder upp den (S) tar allt.", "bild": "kista"},
+      "fjall": {"rubrik": "Det lösa fjället", "om": "Ett sovkort till i ormens lek.", "bild": "ormskinn"},
+      "boet": {"rubrik": "Boet", "om": "Från nivå 2: en varelse kryper ur väggen och anfaller första rundan.", "bild": "yngel_vagg"},
+      "fallucka": {"rubrik": "Falluckan", "om": "Från nivå 2: ner i källarvalven.", "bild": "kallare"},
+      "sten": {"rubrik": "Den lösa stenen", "om": "Från nivå 3: ett vakna-kort i ormens lek.", "bild": "spricka"},
+      "kalla_guldet": {"rubrik": "Det kalla guldet", "om": "Från nivå 3: 40 guld, men alla hör åt vilket håll mynten låg.", "bild": "guld"},
       "tomt": {"rubrik": "Ingenting", "om": "Rummet gömmer inget.", "bild": "fackla"}
     },
+    "_om_fasta": "fasta är kort som leken alltid har så många av, i stället för tomma: källan (ett liv, kallan_liv), kistan med två lås (kista_min till kista_max guld, och den går bara upp när två står i rummet) och det lösa fjället (ett sovkort till i ormens lek).",
+    "fasta": { "kallan": 1, "kistan": 1, "fjall": 1 },
+    "_om_morka": "morka är de mörka korten som byts mot tomma kort i resten av leken när tornet når nivån: boet (en varelse som anfaller första rundan), falluckan (ner i källarvalven), den lösa stenen (ett vakna-kort i ormens lek) och det kalla guldet (kalla_guldet guld, och alla hör åt vilket håll).",
+    "morka": {
+      "2": { "boet": 2, "fallucka": 2 },
+      "3": { "sten": 1, "kalla_guldet": 1 }
+    },
+    "kallan_liv": 2,
+    "kista_min": 30,
+    "kista_max": 60,
+    "kalla_guldet": 40,
     "_om_mynt": "Guldet på ett myntkort, från mynt_min till mynt_max.",
     "mynt_min": 5,
     "mynt_max": 15,
@@ -43,6 +61,63 @@
       ],
       "tjuv": [
         "Rummet ser tomt ut, men du letar vidare där andra hade gett upp."
+      ],
+      "rubrik_kallan": [
+        "Källan"
+      ],
+      "kallan": [
+        "Kallt vatten porlar fram mellan stenarna i ett hörn."
+      ],
+      "rubrik_kista": [
+        "Kistan med två lås"
+      ],
+      "kista": [
+        "Mitt i rummet står en tung kista med två lås, full av mynt av ljudet att döma. Den går inte att bända upp ensam; det behövs två i rummet."
+      ],
+      "rubrik_fjall": [
+        "Det lösa fjället"
+      ],
+      "fjall": [
+        "Ett löst fjäll, stort som en hand, ligger på golvet. Det är varmt. När du tar upp det blir det tyst omkring dig, som när något somnar om."
+      ],
+      "rubrik_sten": [
+        "Den lösa stenen"
+      ],
+      "sten": [
+        "En sten lossnar under din fot och rullar bort genom en springa. Långt borta hörs den slå mot något som rör på sig."
+      ],
+      "rubrik_kalla_guldet": [
+        "Det kalla guldet"
+      ],
+      "kalla_guldet": [
+        "En hög med mynt ligger på golvet, kalla som is. När du rör dem klingar de högt, som om de ville höras. {antal} guld."
+      ],
+      "kalla_guldet_andra": [
+        "Åt {horn} klingar mynt mot sten, länge och högt, som en klocka av guld."
+      ],
+      "rubrik_boet": [
+        "Boet"
+      ],
+      "boet": [
+        "Väggen rör sig. Ur ett hål mellan stenarna kryper något fram, och det har väntat länge."
+      ],
+      "boet_arg": [
+        "Väggen rör sig bakom varelsen, och något i den gör den rasande."
+      ],
+      "rubrik_fallucka": [
+        "Falluckan"
+      ],
+      "fallucka": [
+        "Golvet viker sig under dig som en lucka, och du glider ner i mörkret under tornet."
+      ],
+      "fallucka_rep": [
+        "Golvet viker sig under dig som en lucka, men repet håller dig kvar."
+      ],
+      "ormtjusare_vakna": [
+        "Du känner det i fingrarna: ormens sömn blev lättare."
+      ],
+      "ormtjusare_sova": [
+        "Du känner det i fingrarna: ormens sömn blev djupare."
       ],
       "gang": [
         "En sten i väggen ger efter när du lutar dig mot den. En hemlig gång öppnar sig åt {riktning}.",

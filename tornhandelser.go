@@ -13,13 +13,13 @@ import (
 
 // eventSounds är ljudet för varje händelse, bland ljuden i web/audio.js.
 var eventSounds = map[string]string{
-	"guld": "hitta", "ljus": "rost", "ras": "rasande_golv",
+	"ljus": "rost", "ras": "rasande_golv",
 	"doden": "monster", "klockslag": "klocka", "stannar": "klocka",
-	"klirrar": "skatt", "packning": "hitta",
+	"klirrar": "skatt",
 	"yngel": "monster", "drommer": "ormen_ror", "tillbaka": "ormen_ror",
 	"blick": "ormen_ror", "skottpeng": "skatt", "skata": "hitta",
-	"vagg": "rasande_golv", "kista": "skatt", "vrider": "rasande_golv",
-	"kalla": "drick", "somnar": "klocka", "visar": "rost", "varm": "rost",
+	"vagg": "rasande_golv", "vrider": "rasande_golv",
+	"somnar": "klocka", "visar": "rost", "varm": "rost",
 	"gang": "rasande_golv", "undan": "monster",
 }
 
@@ -66,8 +66,6 @@ func (g *Game) eventPossible(id string) bool {
 		return g.sun > 0 && g.sun < g.sunMax
 	case "klirrar":
 		return g.richest() != nil
-	case "packning":
-		return g.plainItem() != ""
 	case "yngel":
 		return g.loneWanderer() != nil
 	case "drommer":
@@ -83,14 +81,8 @@ func (g *Game) eventPossible(id string) bool {
 	case "vagg":
 		_, _, _, _, ok := g.wallPair()
 		return ok
-	case "kista":
-		_, _, ok := g.chestSpot()
-		return ok && len(g.inside()) >= 2
 	case "vrider":
 		_, _, ok := g.swapPair()
-		return ok
-	case "kalla":
-		_, _, _, ok := g.springSpot()
 		return ok
 	case "somnar":
 		return g.round >= g.trapsSleep
@@ -129,9 +121,6 @@ func (g *Game) runTowerEvent(id string) bool {
 	vars := map[*Player][]string{}
 	var after func()
 	switch id {
-	case "guld":
-		x, y = g.quietSpot()
-		g.spillGold(x, y, e.GuldMin+g.rng.IntN(max(1, e.GuldMax-e.GuldMin+1)), "handelse_guld_tar")
 	case "ljus":
 		g.lightRounds = max(1, e.Rundor)
 		for _, p := range g.players {
@@ -167,13 +156,6 @@ func (g *Game) runTowerEvent(id string) bool {
 		}
 		x, y = p.X, p.Y
 		hit = map[*Player]bool{p: true}
-	case "packning":
-		id := g.plainItem()
-		if id == "" {
-			return false
-		}
-		x, y = g.quietSpot()
-		g.rooms[y][x].items = append(g.rooms[y][x].items, id)
 	case "yngel":
 		p := g.loneWanderer()
 		t := g.data.monsterType(e.Varelse)
@@ -254,13 +236,6 @@ func (g *Game) runTowerEvent(id string) bool {
 			// rasade hör någon röra sig åt det hållet (har_annars).
 			alt[a] = true
 		}
-	case "kista":
-		cx, cy, ok := g.chestSpot()
-		if !ok {
-			return false
-		}
-		x, y = cx, cy
-		g.rooms[y][x].chest = e.GuldMin + g.rng.IntN(max(1, e.GuldMax-e.GuldMin+1))
 	case "vrider":
 		a, b, ok := g.swapPair()
 		if !ok {
@@ -273,15 +248,6 @@ func (g *Game) runTowerEvent(id string) bool {
 			g.noteRoom(p)
 		}
 		hit = map[*Player]bool{a: true, b: true}
-	case "kalla":
-		p, sx, sy, ok := g.springSpot()
-		if !ok {
-			return false
-		}
-		g.rooms[sy][sx].spring = max(1, e.Liv)
-		x, y = sx, sy
-		hit = map[*Player]bool{p: true}
-		after = func() { g.botHears(p, "kalla", sx, sy) }
 	case "somnar":
 		g.trapsSleep = g.round + max(1, e.Rundor)
 	case "visar":
@@ -437,10 +403,6 @@ func (g *Game) eventHere(p *Player, id string) {
 		if g.rooms[p.Y][p.X].Kind == "kammare" {
 			p.safeDraw = true
 		}
-	case "guld":
-		g.pickUpGold(p)
-	case "packning":
-		g.pickUp(p)
 	case "yngel":
 		g.announceMonster(p)
 	}
@@ -473,38 +435,6 @@ func (g *Game) loneWanderer() *Player {
 		}
 	}
 	return best
-}
-
-// plainItem drar ett föremål som inte är förbannat,
-// för packningen som någon glömde.
-func (g *Game) plainItem() string {
-	for range 20 {
-		id := g.data.randomItem(g.rng)
-		if t := g.data.itemType(id); t != nil && !t.Forbannad {
-			return id
-		}
-	}
-	return ""
-}
-
-// quietSpot är ett vanligt rum där ingen står och ingen har varit: där
-// guldet eller packningen hamnar, så att man måste gå dit.
-func (g *Game) quietSpot() (int, int) {
-	var spots [][2]int
-	for y := range g.size {
-		for x := range g.size {
-			if g.cornerIndex(x, y) >= 0 || g.isChamber(x, y) || g.rooms[y][x].Walked || g.playerIn(x, y) {
-				continue
-			}
-			spots = append(spots, [2]int{x, y})
-		}
-	}
-	if len(spots) == 0 {
-		cx, cy := g.chamber()
-		return cx, cy
-	}
-	s := spots[g.rng.IntN(len(spots))]
-	return s[0], s[1]
 }
 
 // caveSpot är ett vanligt rum som någon har gått igenom, där taket kan

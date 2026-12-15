@@ -406,7 +406,7 @@
         {"id": "varelse", "nycklar": ["kronika_varelse"], "vikt": 3, "forst": 2, "bild": "fackla", "rubrik": "stund_varelse", "flera": "ber_flera_varelse"},
         {"id": "foremal", "nycklar": ["kronika_foremal"], "vikt": 2, "bild": "guld", "rubrik": "ber_rubrik_foremal"},
         {"id": "guld_lost", "nycklar": ["kronika_guld_lost"], "vikt": 1, "bild": "guld", "rubrik": "kort_guld_lost", "guld": ["lost", "lost_orm"]},
-        {"id": "handelse", "nycklar": ["kronika_handelse_guld", "kronika_handelse_ljus", "kronika_handelse_ras", "kronika_handelse_doden", "kronika_handelse_klockslag", "kronika_handelse_stannar", "kronika_handelse_klirrar", "kronika_handelse_packning", "kronika_handelse_yngel", "kronika_handelse_drommer", "kronika_handelse_tillbaka", "kronika_handelse_blick", "kronika_handelse_skottpeng", "kronika_handelse_skata", "kronika_handelse_vagg", "kronika_handelse_kista", "kronika_handelse_vrider", "kronika_handelse_kalla", "kronika_handelse_somnar", "kronika_handelse_visar", "kronika_handelse_varm", "kronika_handelse_gang", "kronika_handelse_undan"], "vikt": 3, "bild": "andas", "rubrik": "ber_rubrik_handelse"}
+        {"id": "handelse", "nycklar": ["kronika_handelse_ljus", "kronika_handelse_ras", "kronika_handelse_doden", "kronika_handelse_klockslag", "kronika_handelse_stannar", "kronika_handelse_klirrar", "kronika_handelse_yngel", "kronika_handelse_drommer", "kronika_handelse_tillbaka", "kronika_handelse_blick", "kronika_handelse_skottpeng", "kronika_handelse_skata", "kronika_handelse_vagg", "kronika_handelse_vrider", "kronika_handelse_somnar", "kronika_handelse_visar", "kronika_handelse_varm", "kronika_handelse_gang", "kronika_handelse_undan"], "vikt": 3, "bild": "andas", "rubrik": "ber_rubrik_handelse"}
       ]
     }
   },
@@ -730,6 +730,9 @@
     ],
     "bok_leken_antal": [
       "{antal} av {rum} kort"
+    ],
+    "lek_annan_kista": [
+      "{namn} hittar en kista med två lås. Den går bara upp med två i rummet."
     ],
     "gb_tappade": [
       "{nar} föll hen, och {guld} guld blev liggande på golvet."
@@ -1151,9 +1154,6 @@
     "kronika_dod_guld": [
       "{guld} guld blev liggande där."
     ],
-    "kronika_handelse_guld": [
-      "En vägg sprack och släppte ut guld."
-    ],
     "kronika_handelse_ljus": [
       "Ljus föll genom gluggarna, och mörkret drog sig undan."
     ],
@@ -1172,17 +1172,11 @@
     "kronika_handelse_klirrar": [
       "En pung klirrade så att det hördes i hela tornet."
     ],
-    "kronika_handelse_packning": [
-      "En glömd packning föll ur taket i ett rum."
-    ],
     "kronika_handelse_yngel": [
       "Något litet och slingrande kröp ut ur en vägg."
     ],
     "kronika_handelse_drommer": [
       "Ormen drömde och vände sig i sömnen."
-    ],
-    "handelse_guld_tar": [
-      "Mynten från sprickan ligger på golvet. Du tar {antal} guld."
     ],
     "ras_stangt": [
       "Stenarna efter raset fyller dörröppningen. Du kommer inte in där än."
@@ -1299,14 +1293,10 @@
     "kronika_handelse_vagg": [
       "En vägg rasade mellan två vandrare."
     ],
-    "kronika_handelse_kista": [
-      "En kista med två lås dök upp i tornet."
-    ],
     "kronika_handelse_vrider": [
       "Golvet vred sig, och två vandrare bytte plats."
     ],
     "kronika_kalla": ["{namn} drack ur källan."],
-    "kronika_handelse_kalla": ["En kall källa porlade fram i tornet."],
     "kronika_handelse_somnar": ["Fällorna somnade en stund."],
     "kronika_handelse_visar": ["Fällornas tecken syntes bakom dörrarna."],
     "kronika_tillbaka": [

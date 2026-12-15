@@ -30,6 +30,7 @@ func (g *Game) updateLevel() {
 	if next > g.level {
 		for g.level < next {
 			g.level++
+			g.darkenDeck(g.level) // de mörka korten i rummens lek
 		}
 		g.onLevelUp()
 		return

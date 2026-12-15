@@ -319,7 +319,7 @@ func TestRoomDeckShares(t *testing.T) {
 	if n[cardMonster] != int(0.2*size+0.5) || n[cardTrap] != int(0.3*size+0.5) || n[cardGold] != int(0.1*size+0.5) {
 		t.Fatalf("fel antal: %v av %d", n, g.deckSize())
 	}
-	if n[cardEmpty] != g.deckSize()-n[cardMonster]-n[cardTrap]-n[cardGold] {
+	if n[cardEmpty] != g.deckSize()-n[cardMonster]-n[cardTrap]-n[cardGold]-n[cardSpring]-n[cardChest]-n[cardScale] || n[cardSpring] != 1 {
 		t.Fatalf("tomma kort: %v", n)
 	}
 }

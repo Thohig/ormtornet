@@ -282,7 +282,7 @@ Varje steg är en commit och kan provas för sig.
 | 1 | `data/leken.json` och hela rummens lek: varelser, fällor, gåvor och tomma kort. `build` drar kortet; varelser vänds direkt, resten när någon går in. Portarnas hög. Varslen, kartritaren och Fällorna visar sig läser det nedvända kortet. S tas bort. `spawnMonster`, `randomTrap`, `handelsechans`, `sok.vikter`, sökets texter, slaget `sok` och sökets fälla tas bort. AI:n går efter okända rum. Simulering före och efter: faran som i dag, och 15–25 % av guldet ur leken. | Byggt 2026-12-15, se nedan. |
 | 2 | Antalet kort kvar i läget, rubriken för den i samma rum och leken i boken, på båda språken. | Byggt 2026-12-15. |
 | 3 | Klasserna och kombinationerna. | Byggt 2026-12-15. |
-| 4 | De mörka korten på nivå 2 och 3, källan och kistan, och händelserna som tas bort. Kortbilder och texter. | |
+| 4 | De mörka korten på nivå 2 och 3, källan och kistan, och händelserna som tas bort. Kortbilder och texter. | Byggt 2026-12-15. |
 | 5 | (Struket: tornets händelser blir ingen lek, se Frågor, 5.) | Struket |
 | 6 | Simulering med 1000 vandringar och justering av antalen. | |
 
@@ -343,6 +343,29 @@ Varje steg är en commit och kan provas för sig.
 - Simuleringen: klasserna ligger ungefär som förut. Tjuven bär mindre (49
   guld per vandrare i stället för 55) och når kammaren mer sällan; det
   mäts igen i steg 6.
+
+### Steg 4 som det byggdes
+
+- **De fasta korten** (`fasta` i `data/leken.json`): källan, kistan och
+  det lösa fjället, ett av varje i stället för tomma kort. Källan ger två
+  liv till den som vänder den med liv att vinna; har hen fullt porlar den
+  kvar för nästa. Kistan har 30–60 guld och öppnas som förut med två i
+  rummet och S. Fjället lägger ett sovkort i ormens lek.
+- **De mörka korten** (`morka`): på nivå 2 två bon och två falluckor, på
+  nivå 3 en lös sten och ett kallt guld, som byts mot tomma kort i resten
+  av leken (`darkenDeck`). Står det redan en varelse där boet vänds blir
+  den rasande i stället. Falluckan ger två rundor i valven; repet håller.
+  Boet och falluckan räknas som fara: de hamnar inte vid portarna, och
+  kartritaren ser dem inte (bara fällorna).
+- **Ormtjusaren** känner när stenen eller fjället ändrar ormens lek,
+  var hen än står.
+- **Händelserna** Guld ur sprickan, Den glömda packningen, Källan och
+  Kistan med två lås är borta. Tornet har nitton händelser.
+- Kortens bilder är händelsernas gamla (källan, kistan, ormskinnet,
+  sprickan, ynglet ur väggen, källarvalven och guldet); inga nya bilder
+  behövdes.
+- Simuleringen: döda 18 % (16 % före steget), kvar i mörkret 14 % (12 %),
+  med skatt 67 % (69 %). Guldet ur leken är 13 %; antalen mäts i steg 6.
 
 Steg 1 är det stora: det mesta som rör ett nytt rum i `game.go`,
 `events.go` och `monster.go` ändras, och sökandet försvinner i samma

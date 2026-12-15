@@ -8,6 +8,13 @@
       "foremal": {"rubrik": "An item", "om": "An item for whoever goes in first, if it fits in the bag."},
       "dryck": {"rubrik": "A potion", "om": "A potion for whoever goes in first."},
       "gang": {"rubrik": "A secret passage", "om": "Opens a wall to a neighbouring room, if it can."},
+      "kallan": {"rubrik": "The spring", "om": "Gives whoever goes in first two lives, if they have lives to gain; otherwise it keeps welling."},
+      "kistan": {"rubrik": "The chest with two locks", "om": "30–60 gold, but it only opens when two stand in the room, and whoever prises it open (S) takes it all."},
+      "fjall": {"rubrik": "The loose scale", "om": "One more sleep card in the serpent's deck."},
+      "boet": {"rubrik": "The nest", "om": "From level 2: a creature crawls out of the wall and attacks the first round."},
+      "fallucka": {"rubrik": "The trapdoor", "om": "From level 2: down into the cellar vaults."},
+      "sten": {"rubrik": "The loose stone", "om": "From level 3: a waking card in the serpent's deck."},
+      "kalla_guldet": {"rubrik": "The cold gold", "om": "From level 3: 40 gold, but everyone hears which way the coins lay."},
       "tomt": {"rubrik": "Nothing", "om": "The room hides nothing."}
     },
     "texter": {
@@ -31,6 +38,63 @@
       ],
       "tjuv": [
         "The room looks empty, but you keep looking where others would have given up."
+      ],
+      "rubrik_kallan": [
+        "The spring"
+      ],
+      "kallan": [
+        "Cold water wells up between the stones in a corner."
+      ],
+      "rubrik_kista": [
+        "The chest with two locks"
+      ],
+      "kista": [
+        "In the middle of the room stands a heavy chest with two locks, full of coins by the sound of it. It cannot be prised open alone; it takes two in the room."
+      ],
+      "rubrik_fjall": [
+        "The loose scale"
+      ],
+      "fjall": [
+        "A loose scale, as big as a hand, lies on the floor. It is warm. When you pick it up, everything around you goes quiet, as when something falls back asleep."
+      ],
+      "rubrik_sten": [
+        "The loose stone"
+      ],
+      "sten": [
+        "A stone comes loose under your foot and rolls away through a crack. Far off it strikes something that stirs."
+      ],
+      "rubrik_kalla_guldet": [
+        "The cold gold"
+      ],
+      "kalla_guldet": [
+        "A heap of coins lies on the floor, cold as ice. When you touch them they ring loudly, as if they wanted to be heard. {antal} gold."
+      ],
+      "kalla_guldet_andra": [
+        "To the {horn}, coins ring against stone, long and loud, like a bell of gold."
+      ],
+      "rubrik_boet": [
+        "The nest"
+      ],
+      "boet": [
+        "The wall moves. Out of a hole between the stones something crawls, and it has waited a long time."
+      ],
+      "boet_arg": [
+        "The wall moves behind the creature, and something in it drives it to fury."
+      ],
+      "rubrik_fallucka": [
+        "The trapdoor"
+      ],
+      "fallucka": [
+        "The floor gives way beneath you like a hatch, and you slide down into the dark beneath the tower."
+      ],
+      "fallucka_rep": [
+        "The floor gives way beneath you like a hatch, but the rope holds you."
+      ],
+      "ormtjusare_vakna": [
+        "You feel it in your fingers: the serpent's sleep grew lighter."
+      ],
+      "ormtjusare_sova": [
+        "You feel it in your fingers: the serpent's sleep grew deeper."
       ],
       "gang": [
         "A stone in the wall gives when you lean on it. A secret passage opens to the {riktning}.",

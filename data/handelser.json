@@ -5,22 +5,6 @@
     "fran_runda": 4,
     "lista": [
       {
-        "id": "guld",
-        "vikt": 3,
-        "max": 2,
-        "bild": "spricka",
-        "rubrik": "Guld ur sprickan",
-        "bok": "Guld rasar ut i ett rum som ingen har varit i än.",
-        "guld_min": 20,
-        "guld_max": 45,
-        "text": [
-          "Någonstans åt {horn} spricker en vägg, och mynt rasslar ner på ett golv."
-        ],
-        "har": [
-          "Väggen spricker bredvid dig, och mynt rasslar ner runt dina fötter."
-        ]
-      },
-      {
         "id": "ljus",
         "vikt": 2,
         "max": 1,
@@ -104,20 +88,6 @@
         ],
         "bredvid": [
           "Pungen bredvid dig klirrar så att det ekar mellan väggarna. Den som bär den har mer än alla andra."
-        ]
-      },
-      {
-        "id": "packning",
-        "vikt": 2,
-        "max": 2,
-        "bild": "packning",
-        "rubrik": "Den glömda packningen",
-        "bok": "Ett föremål hamnar i ett rum som ingen har varit i än.",
-        "text": [
-          "Åt {horn} faller något tungt ur ett hål i taket och landar med en duns."
-        ],
-        "har": [
-          "En packning faller ur taket framför dina fötter. Någon som gick här före dig hann aldrig hämta den."
         ]
       },
       {
@@ -228,19 +198,6 @@
         ]
       },
       {
-        "id": "kista",
-        "vikt": 2,
-        "max": 1,
-        "bild": "kista",
-        "rubrik": "Kistan med två lås",
-        "bok": "En kista med två lås dyker upp i ett rum. Den går bara upp när två står i rummet, och den som bänder upp den (S) tar allt.",
-        "guld_min": 30,
-        "guld_max": 60,
-        "text": [
-          "Åt {horn} slår ett tungt lock igen med en smäll. Det låter som en kista full av mynt, med två lås."
-        ]
-      },
-      {
         "id": "vrider",
         "vikt": 2,
         "max": 1,
@@ -252,19 +209,6 @@
         ],
         "har": [
           "Golvet vrider sig under dig med ett gnissel av sten. När det stannar står du i ett annat rum."
-        ]
-      },
-      {
-        "id": "kalla",
-        "vikt": 3,
-        "max": 2,
-        "bild": "kalla",
-        "rubrik": "Källan",
-        "bok": "En kall källa porlar fram i ett rum nära den som har minst liv kvar. Bara hen hör åt vilket håll. Den som går in först och har liv att vinna dricker och får tillbaka två liv.",
-        "avstand": 2,
-        "liv": 2,
-        "har": [
-          "Åt {horn} börjar det porla. Kallt vatten letar sig fram mellan stenarna, inte långt härifrån. Bara du hörde det."
         ]
       },
       {

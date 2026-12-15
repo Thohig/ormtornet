@@ -3,17 +3,6 @@
   "handelser": {
     "lista": [
       {
-        "id": "guld",
-        "rubrik": "Gold from the crack",
-        "bok": "Gold pours out into a room no one has been in yet.",
-        "text": [
-          "Somewhere to the {horn} a wall cracks, and coins rattle down onto a floor."
-        ],
-        "har": [
-          "The wall cracks beside you, and coins rattle down around your feet."
-        ]
-      },
-      {
         "id": "ljus",
         "rubrik": "Light through the slits",
         "bok": "For three rounds the darkness does not bite anyone.",
@@ -74,17 +63,6 @@
         ],
         "bredvid": [
           "The purse beside you jingles so loudly that it echoes between the walls. Whoever carries it has more than anyone else."
-        ]
-      },
-      {
-        "id": "packning",
-        "rubrik": "The forgotten pack",
-        "bok": "An item ends up in a room no one has been in yet.",
-        "text": [
-          "To the {horn} something heavy falls from a hole in the ceiling and lands with a thud."
-        ],
-        "har": [
-          "A pack falls from the ceiling at your feet. Someone who walked here before you never came back for it."
         ]
       },
       {
@@ -165,14 +143,6 @@
         ]
       },
       {
-        "id": "kista",
-        "rubrik": "The chest with two locks",
-        "bok": "A chest with two locks appears in a room. It only opens when two stand in the room, and whoever prises it open (S) takes everything.",
-        "text": [
-          "To the {horn} a heavy lid slams shut. It sounds like a chest full of coins, with two locks."
-        ]
-      },
-      {
         "id": "vrider",
         "rubrik": "The floor turns",
         "bok": "The floor turns under two wanderers in different rooms, and they swap places.",
@@ -181,14 +151,6 @@
         ],
         "har": [
           "The floor turns beneath you with a grinding of stone. When it stops you are standing in another room."
-        ]
-      },
-      {
-        "id": "kalla",
-        "rubrik": "The spring",
-        "bok": "A cold spring wells up in a room near whoever has the fewest lives left. Only they hear in which direction. The first to walk in with lives to gain drinks and gets two lives back.",
-        "har": [
-          "To the {horn} something starts to trickle. Cold water is finding its way between the stones, not far from here. Only you heard it."
         ]
       },
       {

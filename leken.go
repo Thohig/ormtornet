@@ -11,6 +11,7 @@ package main
 
 import (
 	"math"
+	"slices"
 	"strconv"
 )
 
@@ -23,6 +24,14 @@ type RoomDeck struct {
 	MyntMax int                 `json:"mynt_max"`
 	Texter  map[string][]string `json:"texter"`
 	Bok     map[string]DeckBook `json:"bok"`
+	// Fasta är kort som leken alltid har så många av, i stället för tomma.
+	Fasta map[string]int `json:"fasta"`
+	// Morka är de mörka korten som byts mot tomma när tornet når nivån.
+	Morka       map[string]map[string]int `json:"morka"`
+	KallanLiv   int                       `json:"kallan_liv"`
+	KistaMin    int                       `json:"kista_min"`
+	KistaMax    int                       `json:"kista_max"`
+	KallaGuldet int                       `json:"kalla_guldet"`
 }
 
 // DeckBook är ett kort i rummens lek som boken visar det.
@@ -45,6 +54,11 @@ func (d *Data) deckCountsFor(n int) map[string]int {
 		out[k] = c
 		left -= c
 	}
+	for _, k := range fixedKinds {
+		c := min(d.Leken.Fasta[k], left)
+		out[k] = c
+		left -= c
+	}
 	out[cardEmpty] = left
 	return out
 }
@@ -59,6 +73,21 @@ const (
 	cardPotion  = "dryck"
 	cardPassage = "gang"
 	cardEmpty   = "tomt"
+	// Fasta kort.
+	cardSpring = "kallan"
+	cardChest  = "kistan"
+	cardScale  = "fjall"
+	// De mörka korten.
+	cardNest     = "boet"
+	cardHatch    = "fallucka"
+	cardStone    = "sten"
+	cardColdGold = "kalla_guldet"
+)
+
+// fixedKinds och darkKinds är korten i fasta och morka.
+var (
+	fixedKinds = []string{cardSpring, cardChest, cardScale}
+	darkKinds  = []string{cardNest, cardHatch, cardStone, cardColdGold}
 )
 
 // deckKinds är korten i den ordning de räknas fram; tomma fyller ut.
@@ -66,7 +95,7 @@ var deckKinds = []string{cardMonster, cardTrap, cardGold, cardItem, cardPotion, 
 
 // isDanger är sant för kort som rummen vid portarna aldrig får.
 func isDanger(card string) bool {
-	return card == cardMonster || card == cardTrap
+	return card == cardMonster || card == cardTrap || card == cardNest || card == cardHatch
 }
 
 // DeckText väljer en text för ett vänt kort.
@@ -84,7 +113,7 @@ func (g *Game) deckSize() int {
 func (g *Game) shuffleRoomDeck() {
 	var deck []string
 	counts := g.data.deckCountsFor(g.deckSize())
-	for _, k := range append(deckKinds, cardEmpty) {
+	for _, k := range slices.Concat(deckKinds, fixedKinds, []string{cardEmpty}) {
 		for range counts[k] {
 			deck = append(deck, k)
 		}
@@ -216,6 +245,66 @@ func (g *Game) turnCard(p *Player, room *Room, card string, first bool) {
 			g.lineCard(p, "gang", "gang", g.data.Text("kort_gang"), g.data.DeckText("gang", "riktning", g.data.Riktningar[d]), "syn", false)
 			g.flipSeen(p, "gang", "gang", g.data.Text("kort_gang"), "lek_annan_gang", "riktning", g.data.Riktningar[d])
 		}
+	case cardSpring:
+		room.spring = max(1, g.data.Leken.KallanLiv)
+		if p.HP < g.maxHP(p) {
+			g.prefaceCard(p, g.data.DeckText("kallan")) // drinkSpring dricker strax efter
+		} else {
+			g.lineCard(p, "handelse", "kalla", g.data.DeckText("rubrik_kallan"), g.data.DeckText("kallan"), "syn", false)
+		}
+	case cardChest:
+		lo, hi := g.data.Leken.KistaMin, g.data.Leken.KistaMax
+		room.chest = lo + g.rng.IntN(max(1, hi-lo+1))
+		g.soundTo(p, "skatt")
+		g.lineCard(p, "handelse", "kista", g.data.DeckText("rubrik_kista"), g.data.DeckText("kista"), "syn", false)
+		g.flipSeen(p, "handelse", "kista", g.data.DeckText("rubrik_kista"), "lek_annan_kista")
+	case cardScale:
+		g.calmSerpent()
+		g.lineCard(p, "ormen", "ormskinn", g.data.DeckText("rubrik_fjall"), g.data.DeckText("fjall"), "syn", false)
+		g.charmerFeels(false)
+	case cardStone:
+		g.stirSerpent()
+		g.lineCard(p, "ormen", "spricka", g.data.DeckText("rubrik_sten"), g.data.DeckText("sten"), "varn", false)
+		g.charmerFeels(true)
+	case cardColdGold:
+		n := max(1, g.data.Leken.KallaGuldet)
+		p.Treasure += n
+		g.goldNote(p, "mynt", n, "rum", g.roomShort(room))
+		g.soundAll("skatt")
+		text := g.data.DeckText("kalla_guldet", "antal", strconv.Itoa(n))
+		g.cardLog(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.DeckText("rubrik_kalla_guldet"), Text: text})
+		// Alla andra hör åt vilket håll mynten låg.
+		for _, o := range g.inside() {
+			if o == p || o.Cellar > 0 {
+				continue
+			}
+			if o.X == p.X && o.Y == p.Y {
+				g.flipSeen(p, "guld", "guld", g.data.DeckText("rubrik_kalla_guldet"), "lek_annan_mynt")
+				continue
+			}
+			g.hearTo(o, g.data.DeckText("kalla_guldet_andra", "horn", g.hornToward(o.X, o.Y, p.X, p.Y)), "info")
+			g.botHears(o, "guld", p.X, p.Y)
+		}
+	case cardNest:
+		// Boet: en varelse kryper ur väggen och anfaller första rundan.
+		// Står det redan en där blir den rasande i stället.
+		if m := g.monsterAt(p.X, p.Y); m != nil {
+			m.rage = g.round + 1
+			g.prefaceCard(p, g.data.DeckText("boet_arg"))
+		} else if t := g.randomMonsterType(); t != nil {
+			g.addMonster(t, p.X, p.Y)
+			m := g.monsters[len(g.monsters)-1]
+			m.born, m.rage = g.round, g.round+1
+			g.prefaceCard(p, g.data.DeckText("boet"))
+		}
+	case cardHatch:
+		if g.useItem(p, "rep") {
+			g.lineCard(p, "kallare", "kallare", g.data.DeckText("rubrik_fallucka"), g.data.DeckText("fallucka_rep"), "syn", false)
+			return
+		}
+		p.Cellar, p.Stuck = 2, 0
+		g.soundTo(p, "rasande_golv")
+		g.cardLog(p, gameCard{Slag: "kallare", Bild: "kallare", Rubrik: g.data.DeckText("rubrik_fallucka"), Text: g.data.DeckText("fallucka")})
 	case cardItem:
 		before := len(p.items)
 		g.findItem(p)
@@ -326,4 +415,37 @@ func (g *Game) seesDanger(me *Player, x, y int) bool {
 	}
 	d, ok := g.nextTo(me, x, y)
 	return ok && g.rooms[me.Y][me.X].Doors[d]
+}
+
+// charmerFeels: ormtjusaren känner när ormens lek ändras, ett kort till
+// som väcker eller som låter den sova.
+func (g *Game) charmerFeels(wake bool) {
+	key := "ormtjusare_sova"
+	if wake {
+		key = "ormtjusare_vakna"
+	}
+	for _, o := range g.inside() {
+		if o.Cellar == 0 && g.is(o, "ormtjusare") {
+			g.classCard(o, g.data.DeckText(key))
+		}
+	}
+}
+
+// darkenDeck byter tomma kort i resten av rummens lek mot nivåns mörka
+// kort och blandar om. Kort som redan ligger i rum byts inte.
+func (g *Game) darkenDeck(level int) {
+	add := g.data.Leken.Morka[strconv.Itoa(level)]
+	if len(add) == 0 {
+		return
+	}
+	for _, k := range darkKinds {
+		for range add[k] {
+			i := slices.Index(g.roomDeck, cardEmpty)
+			if i < 0 {
+				break
+			}
+			g.roomDeck[i] = k
+		}
+	}
+	g.rng.Shuffle(len(g.roomDeck), func(i, j int) { g.roomDeck[i], g.roomDeck[j] = g.roomDeck[j], g.roomDeck[i] })
 }

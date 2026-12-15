@@ -392,9 +392,8 @@ func (g *Game) openChests(active []*Player) {
 			}
 		}
 		if len(here) < 2 {
-			e := g.data.towerEvent("kista")
 			for _, p := range takers[at] {
-				g.lineCard(p, "handelse", e.Bild, e.Rubrik, g.data.Text("handelse_kista_ensam"), "dim", true)
+				g.lineCard(p, "handelse", "kista", g.data.DeckText("rubrik_kista"), g.data.Text("handelse_kista_ensam"), "dim", true)
 			}
 			continue
 		}
@@ -403,14 +402,13 @@ func (g *Game) openChests(active []*Player) {
 		r.chest = 0
 		w.Treasure += gold
 		g.goldNote(w, "kista", gold)
-		e := g.data.towerEvent("kista")
 		text := g.data.Text("handelse_kista_du", "guld", strconv.Itoa(gold))
 		g.soundTo(w, "skatt")
-		g.cardLog(w, gameCard{Slag: "guld", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
+		g.cardLog(w, gameCard{Slag: "guld", Bild: "kista", Rubrik: g.data.DeckText("rubrik_kista"), Text: text})
 		g.chronicle("kronika_kista", "namn", w.Name, "guld", strconv.Itoa(gold))
 		for _, o := range here {
 			if o != w {
-				g.lineCard(o, "handelse", e.Bild, e.Rubrik, g.data.Text("handelse_kista_annan", "namn", w.Name), "varn", true)
+				g.lineCard(o, "handelse", "kista", g.data.DeckText("rubrik_kista"), g.data.Text("handelse_kista_annan", "namn", w.Name), "varn", true)
 			}
 		}
 	}

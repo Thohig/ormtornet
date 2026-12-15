@@ -8,78 +8,6 @@ import "strconv"
 
 // ---- Källan ----
 
-// springSpot är den inne som har minst liv kvar, utanför valven och med
-// liv att vinna, och ett rum nära hen där källan kan porla fram: högst
-// avstand dörrar bort genom rum som finns, inte hens eget rum, kammaren,
-// en port eller ett rum med en varelse, en annan vandrare eller en källa.
-// Lika lite liv avgörs av slumpen.
-func (g *Game) springSpot() (*Player, int, int, bool) {
-	e := g.data.towerEvent("kalla")
-	if e == nil {
-		return nil, 0, 0, false
-	}
-	var low []*Player
-	for _, p := range g.inside() {
-		if p.Cellar > 0 || p.HP >= g.maxHP(p) {
-			continue
-		}
-		switch {
-		case len(low) == 0 || p.HP < low[0].HP:
-			low = []*Player{p}
-		case p.HP == low[0].HP:
-			low = append(low, p)
-		}
-	}
-	if len(low) == 0 {
-		return nil, 0, 0, false
-	}
-	p := low[g.rng.IntN(len(low))]
-	far := max(1, e.Avstand)
-	start := pos{p.X, p.Y}
-	dist := map[pos]int{start: 0}
-	queue := []pos{start}
-	var near []pos
-	best := 0
-	for len(queue) > 0 {
-		c := queue[0]
-		queue = queue[1:]
-		if dist[c] >= far {
-			continue
-		}
-		r := &g.rooms[c.y][c.x]
-		for d := North; d <= West; d++ {
-			n := pos{c.x + dirDX[d], c.y + dirDY[d]}
-			if !r.Doors[d] || !g.inBounds(n.x, n.y) {
-				continue
-			}
-			if _, seen := dist[n]; seen {
-				continue
-			}
-			nr := &g.rooms[n.y][n.x]
-			if !nr.Revealed || nr.blocked > 0 {
-				continue
-			}
-			dist[n] = dist[c] + 1
-			queue = append(queue, n)
-			if nr.Kind != "rum" || nr.spring > 0 || g.monsterAt(n.x, n.y) != nil || g.playerIn(n.x, n.y) {
-				continue
-			}
-			// Närmast först: källan ska ligga där hen hinner dit.
-			switch {
-			case len(near) == 0 || dist[n] < best:
-				near, best = []pos{n}, dist[n]
-			case dist[n] == best:
-				near = append(near, n)
-			}
-		}
-	}
-	if len(near) == 0 {
-		return nil, 0, 0, false
-	}
-	s := near[g.rng.IntN(len(near))]
-	return p, s.x, s.y, true
-}
-
 // drinkSpring: den som går in i ett rum med en källa dricker, om hen har
 // liv att vinna. Annars porlar källan kvar åt den som kommer efter.
 func (g *Game) drinkSpring(p *Player) {
@@ -96,11 +24,7 @@ func (g *Game) drinkSpring(p *Player) {
 	r.spring = 0
 	text := g.data.Text("kalla_dricker", "liv", strconv.Itoa(p.HP-before))
 	g.soundTo(p, "drick")
-	if e := g.data.towerEvent("kalla"); e != nil {
-		g.cardLog(p, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text})
-	} else {
-		g.lineCard(p, "handelse", "kalla", "", text, "syn", false)
-	}
+	g.cardLog(p, gameCard{Slag: "handelse", Bild: "kalla", Rubrik: g.data.DeckText("rubrik_kallan"), Text: text})
 	g.chronicle("kronika_kalla", "namn", p.Name)
 }
 

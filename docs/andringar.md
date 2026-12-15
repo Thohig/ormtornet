@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-15
 
+### De mörka korten i rummens lek
+
+- Källan, kistan med två lås och det lösa fjället är kort i rummens lek.
+  Från nivå 2 byts några tomma kort mot mörka: boet (en varelse som
+  anfaller genast), falluckan (ner i valven), och från nivå 3 den lösa
+  stenen (ormen sover lättare) och det kalla guldet, som alla hör.
+  Händelserna Guld ur sprickan, Den glömda packningen, Källan och Kistan
+  är borta (docs/rummens-lek.md, steg 4).
+
 ### Klasserna i rummens lek
 
 - Kartritaren ser ett ? där en fälla väntar i rummet bredvid. Tjuven

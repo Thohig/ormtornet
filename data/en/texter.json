@@ -676,6 +676,9 @@
     "bok_leken_antal": [
       "{antal} of {rum} cards"
     ],
+    "lek_annan_kista": [
+      "{namn} finds a chest with two locks. It only opens with two in the room."
+    ],
     "gb_tappade": [
       "{nar}, they fell, and {guld} gold was left lying on the floor."
     ],
@@ -1096,9 +1099,6 @@
     "kronika_dod_guld": [
       "{guld} gold was left lying there."
     ],
-    "kronika_handelse_guld": [
-      "A wall cracked and let out gold."
-    ],
     "kronika_handelse_ljus": [
       "Light fell through the slits, and the darkness drew back."
     ],
@@ -1117,17 +1117,11 @@
     "kronika_handelse_klirrar": [
       "A purse jingled so loudly it was heard through the whole tower."
     ],
-    "kronika_handelse_packning": [
-      "A forgotten pack fell from the ceiling in a room."
-    ],
     "kronika_handelse_yngel": [
       "Something small and writhing crawled out of a wall."
     ],
     "kronika_handelse_drommer": [
       "The serpent dreamed and turned over in its sleep."
-    ],
-    "handelse_guld_tar": [
-      "The coins from the crack lie on the floor. You take {antal} gold."
     ],
     "ras_stangt": [
       "The stones from the cave-in fill the doorway. You cannot get in there yet."
@@ -1244,14 +1238,10 @@
     "kronika_handelse_vagg": [
       "A wall collapsed between two wanderers."
     ],
-    "kronika_handelse_kista": [
-      "A chest with two locks appeared in the tower."
-    ],
     "kronika_handelse_vrider": [
       "The floor turned, and two wanderers swapped places."
     ],
     "kronika_kalla": ["{namn} drank from the spring."],
-    "kronika_handelse_kalla": ["A cold spring welled up in the tower."],
     "kronika_handelse_somnar": ["The traps fell asleep for a while."],
     "kronika_handelse_visar": ["The traps showed their signs behind the doors."],
     "kronika_tillbaka": [

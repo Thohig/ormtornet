@@ -15,36 +15,17 @@ func eastRoom(g *Game, p *Player, trap string) (int, int, *Room) {
 	return x, y, e
 }
 
-// Källan porlar fram nära den som har minst liv, bara hen hör den, och
-// den som går in dricker två liv. AI:n går dit före vägen hem.
+// Källan i rummens lek: den som går in först och har liv att vinna
+// dricker två liv; den som har fullt låter den porla kvar.
 func TestSpring(t *testing.T) {
-	g, a, b := startTwo(t)
+	g, a, _ := startTwo(t)
 	p := a.player
-	x, y, east := eastRoom(g, p, "")
-	putInRoom(g, b.player, 0, 0)
+	_, _, east := eastRoom(g, p, "")
+	east.card, east.Walked = cardSpring, false
 	p.HP = 1
-	p.bot = &botBrain{pers: &g.data.AI.Personligheter[0]}
-	if !g.runTowerEvent("kalla") {
-		t.Fatal("källan porlade inte")
-	}
-	if east.spring != 2 {
-		t.Fatalf("källan i rummet bredvid har %d liv", east.spring)
-	}
-	if !hasEventCard(p, "kalla") || hasEventCard(b.player, "kalla") {
-		t.Fatal("fel vandrare hörde källan")
-	}
-	st := g.stateFor(p)
-	bm := explore(g.rng, &st, pos{x, y})
-	if d, ok := g.botTowardSpring(p, bm, &st); !ok || d != East {
-		t.Fatalf("AI:n gick %v %v, ville ha öster", d, ok)
-	}
 	g.move(p, East, 0)
 	if p.HP != 3 || east.spring != 0 {
 		t.Fatalf("liv %d, källan %d", p.HP, east.spring)
-	}
-	p.HP = g.maxHP(p)
-	if g.eventPossible("kalla") && b.player.HP >= g.maxHP(b.player) {
-		t.Fatal("källan kan porla fast ingen har liv att vinna")
 	}
 }
 

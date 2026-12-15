@@ -38,17 +38,14 @@ den som står där får en egen text. Varje händelse står i krönikan
 
 | Händelse | Bild | Vad som händer |
 | --- | --- | --- |
-| Guld ur sprickan | `spricka` | 20–45 guld rasar ut i ett rum ingen har varit i |
 | Ljus genom gluggarna | `gluggar` | mörkret biter inte på någon i tre rundor |
 | Ett ras | `ras` | ett rum man har gått i går inte att gå in i på tre rundor; den som stod där tar en skada och faller ner i valven |
 | Den döde vandrar | `doden` | ett väsen av vita ben reser sig där någon har dött |
 | Klockslaget | `klockslag` | solen sjunker en handsbredd, och den som står i kammaren får en säker näve |
 | Klockan stannar | `klocka_stilla` | solen sjunker inte den rundan; aldrig när solen är full |
 | Det klirrar | `klirrar` | alla hör åt vilket håll den som bär mest står, men inte vem; den rike och de bredvid får egna texter |
-| Den glömda packningen | `packning` | ett föremål som inte är förbannat hamnar i ett rum ingen har varit i |
 | Yngel ur väggen | `yngel_vagg` | ett yngel kryper fram hos den som står ensam längst från portarna; bara hen märker det |
 | Ormen drömmer | `drom` | två kort läggs i ormens lek, sovkort eller vakna-kort; alla märker att ormen rör sig, och den i kammaren vet åt vilket håll |
-| Källan | `kalla` | en kall källa porlar fram högst två dörrar från den som har minst liv kvar; bara hen hör åt vilket håll, och den som går in först med liv att vinna får tillbaka två liv |
 | Fällorna somnar | `fallor_somnar` | i tre rundor slår inga fällor till; fällan i ett nytt rum klickar och är sedan borta |
 | Fällorna visar sig | `fallor_visar` | fällorna bakom allas dörrar får sina tecken och kommer med på kartan, men väntar fortfarande |
 | Den varma vägen | `varm_vag` | före nivå 2 känner alla inne golvet bli varmt åt det håll kammaren ligger |
@@ -78,7 +75,6 @@ där vandrarna påverkar varandra (`vandrarhandelser.go`):
 | Det klingande guldet (förut Skottpengen) | `skottpeng` | guldet hos den som bär mest klingar i tre rundor: den som träffar hen tar dubbelt så mycket |
 | Skatan | `skata` | ett föremål som inte är förbannat flyger från en vandrare till en annan i ett annat rum; båda vet åt vilket håll den andre står |
 | Väggen faller | `vagg_faller` | väggen mellan två vandrare i grannrum rasar, och var och en ser den andres rum på kartan |
-| Kistan med två lås | `kista` | 30–60 guld i en kista i ett rum någon har gått i; den går bara upp när två står där, och den som bänder (S) tar allt |
 | Golvet vrider sig | `vrider` | två vandrare i vanliga rum utan varelser byter plats |
 
 **Tornet drar tillbaka** är aldrig frivilligt för den som dras in, men
@@ -133,8 +129,12 @@ Kartritaren har därför ingen egen dryck längre, och Ormtjusaren har Kraft
   (`ai_blick.go`, docs/smasakerna.md). Den vet bara var de andra är när
   den har sett dem, och minns det i sex rundor.
 
-- AI-spelarna går efter den glömda packningen, guldet ur sprickan, kistan
-  och klirret sedan 2026-12-13 (modigare-ai.md).
+- AI-spelarna går efter klirret sedan 2026-12-13 (modigare-ai.md), och
+  efter det kalla guldet sedan 2026-12-15.
+- Guld ur sprickan, Den glömda packningen, Källan och Kistan med två lås
+  togs bort som händelser 2026-12-15: mynten och föremålen är kort i
+  rummens lek, och källan och kistan är fasta kort där
+  (docs/rummens-lek.md, steg 4).
 - AI-spelarna minns ett rasat rum när de har gått in i väggen av det
   (sedan 2026-12-13); de går inte efter löst guld.
 - Ett rasat rum syns på kartan sedan 2026-12-13, med en hög sten, när man

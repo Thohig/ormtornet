@@ -33,7 +33,7 @@ func TestBookDeck(t *testing.T) {
 		t.Fatal(err)
 	}
 	v := d.book()
-	if len(v.Leken) != len(deckKinds)+1 {
+	if len(v.Leken) != len(deckKinds)+len(fixedKinds)+1+len(darkKinds) {
 		t.Fatalf("%d kort i boken", len(v.Leken))
 	}
 	sum := 0
@@ -103,5 +103,74 @@ func TestDeckPart(t *testing.T) {
 	g.flipRoomCard(p)
 	if p.has("pipa") == nil || len(g.roomDeck) != 1 {
 		t.Fatalf("tog inte den andra delen: väskan %v, leken %v", p.items, g.roomDeck)
+	}
+}
+
+// De fasta och mörka korten: kistan, fjället och stenen ändrar ormens lek,
+// det kalla guldet hörs, boet ger en varelse som anfaller säkert första
+// rundan, och falluckan leder ner i källarvalven. På nivå 2 byts tomma kort
+// mot mörka.
+func TestDarkCards(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	r := putInRoom(g, pa, 4, 2)
+	putInRoom(g, pb, 1, 1)
+
+	r.card = cardChest
+	g.flipRoomCard(pa)
+	if r.chest < g.data.Leken.KistaMin || r.chest > g.data.Leken.KistaMax {
+		t.Fatalf("kistan har %d guld", r.chest)
+	}
+	n := len(g.deck)
+	r.card = cardScale
+	g.flipRoomCard(pa)
+	r.card = cardStone
+	g.flipRoomCard(pa)
+	if len(g.deck) != n+2 {
+		t.Fatalf("ormens lek har %d kort, ville %d", len(g.deck), n+2)
+	}
+
+	gold := pa.Treasure
+	logs(b)
+	r.card = cardColdGold
+	g.flipRoomCard(pa)
+	if pa.Treasure != gold+g.data.Leken.KallaGuldet {
+		t.Fatalf("det kalla guldet gav %d", pa.Treasure-gold)
+	}
+	if !containsPart(logs(b), g.data.DeckText("kalla_guldet_andra", "horn", g.hornToward(pb.X, pb.Y, pa.X, pa.Y))) {
+		t.Fatal("Bo hörde inte mynten")
+	}
+
+	g.monsters = nil
+	r.card = cardNest
+	g.flipRoomCard(pa)
+	m := g.monsterAt(pa.X, pa.Y)
+	if m == nil {
+		t.Fatal("ingen varelse ur boet")
+	}
+	g.round++
+	if g.lynne(m, pa) != 100 {
+		t.Fatalf("lynnet %d första rundan", g.lynne(m, pa))
+	}
+	g.round++
+	if g.lynne(m, pa) == 100 && g.data.monsterType(m.Type).Lynne < 100 {
+		t.Fatal("varelsen är rasande också andra rundan")
+	}
+
+	g.monsters = nil
+	r.card = cardHatch
+	g.flipRoomCard(pa)
+	if pa.Cellar == 0 {
+		t.Fatal("falluckan ledde inte ner")
+	}
+
+	g.roomDeck = []string{cardEmpty, cardEmpty, cardEmpty, cardEmpty, cardGold}
+	g.darkenDeck(2)
+	cnt := map[string]int{}
+	for _, c := range g.roomDeck {
+		cnt[c]++
+	}
+	if cnt[cardNest] != g.data.Leken.Morka["2"][cardNest] || cnt[cardHatch] != g.data.Leken.Morka["2"][cardHatch] || cnt[cardGold] != 1 {
+		t.Fatalf("leken efter nivå 2: %v", cnt)
 	}
 }
