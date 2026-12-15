@@ -5,3 +5,4 @@ klient/node_modules
 /webbprov/
 *.blend1
 /trailer/
+__pycache__/
