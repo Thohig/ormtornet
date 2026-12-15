@@ -278,34 +278,26 @@ Varje steg är en commit och kan provas för sig.
 
 | Steg | Vad |
 | --- | --- |
-| 1 | `data/leken.json` och rummens lek med bara varelserna, fällorna och de tomma korten, med dagens chanser som antal. `build` drar kortet; varelser vänds direkt, fällor när någon går in. Portarnas hög. Varslen, kartritaren och Fällorna visar sig läser det nedvända kortet. `spawnMonster`, `randomTrap` och `handelsechans` tas bort. S söker som i dag. Simulering före och efter: faran ska vara som i dag. |
-| 2 | Gåvorna i leken (mynt, drycker, föremål, gångar), och S tas bort, med `sok.vikter`, sökets texter, slaget `sok` och sökets fälla. AI:n går efter okända rum. Simulering: guldet ur leken ska vara 15–25 %. |
-| 3 | Antalet kort kvar i läget, rubriken för den i samma rum och leken i boken, på båda språken. |
-| 4 | Klasserna och kombinationerna. |
-| 5 | De mörka korten på nivå 2 och 3, källan och kistan, och händelserna som tas bort. Kortbilder och texter. |
-| 6 | (Struket: tornets händelser blir ingen lek, se Frågor, 5.) |
-| 7 | Simulering med 1000 vandringar och justering av antalen. |
+| 1 | `data/leken.json` och hela rummens lek: varelser, fällor, gåvor och tomma kort. `build` drar kortet; varelser vänds direkt, resten när någon går in. Portarnas hög. Varslen, kartritaren och Fällorna visar sig läser det nedvända kortet. S tas bort. `spawnMonster`, `randomTrap`, `handelsechans`, `sok.vikter`, sökets texter, slaget `sok` och sökets fälla tas bort. AI:n går efter okända rum. Simulering före och efter: faran som i dag, och 15–25 % av guldet ur leken. |
+| 2 | Antalet kort kvar i läget, rubriken för den i samma rum och leken i boken, på båda språken. |
+| 3 | Klasserna och kombinationerna. |
+| 4 | De mörka korten på nivå 2 och 3, källan och kistan, och händelserna som tas bort. Kortbilder och texter. |
+| 5 | (Struket: tornets händelser blir ingen lek, se Frågor, 5.) |
+| 6 | Simulering med 1000 vandringar och justering av antalen. |
 
 Steg 1 är det stora: det mesta som rör ett nytt rum i `game.go`,
-`events.go` och `monster.go` ändras. Regelversionen räknas upp.
+`events.go` och `monster.go` ändras, och sökandet försvinner i samma
+commit. Regelversionen räknas upp.
 
 ## Frågor
 
 Med förslag och skäl (2026-12-15).
 
 1. **Ska rummens lek ersätta sökandet direkt, eller provas som ett eget
-   läge?** Förslaget: ersätt, i två steg. Först tar leken bara över
-   varelserna och fällorna, med dagens chanser som antal, medan S finns
-   kvar. Sedan kommer gåvorna in i leken och S tas bort, i samma steg.
-   - Spelet har ett läge, och allt är byggt för det: AI:n, boken,
-     texterna och annalerna. Ett läge till dubblar arbetet med balansen,
-     och annalernas rekord går inte att jämföra mellan lägena.
-   - Regelversionen och märket äldre regler i annalerna finns redan för
-     en sådan ändring, och uppspelningen låter oss spela samma vandring
-     före och efter.
-   - Två steg ändrar en sak i taget: först om faran blir lika stor som i
-     dag, sedan vad det gör att gåvorna tar slut. Ändras båda på en gång
-     går det inte att se vad som gjorde vad i simuleringen.
+   läge?** *Bestämt 2026-12-15: rummens lek ersätter sökandet direkt, i
+   ett steg.* Förslaget var två steg, först faran och sedan gåvorna, för
+   att ändra en sak i taget; ägaren vill ha allt på en gång. Simuleringen
+   före och efter mäter båda sakerna i samma körning.
 2. **Ska läget visa bara antalet kort kvar, eller hur många av varje
    slag?** Förslaget: bara antalet.
    - Med antalet per slag blir de sista rummen förutsägbara. "Inga
