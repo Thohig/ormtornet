@@ -24,7 +24,8 @@ func (g *Game) hear(x, y int, key, general, class string, skip ...*Player) {
 
 // hearFight låter de andra höra en strid i rummet (x, y), som hear. En
 // strid som pågår hörs bara första rundan: den som hörde samma strid förra
-// rundan hör den inte igen förrän den har tystnat och börjat om.
+// rundan hör den inte igen förrän den har tystnat och börjat om. Den som
+// står längre bort än strid_hors_rum rum hör den inte alls.
 func (g *Game) hearFight(x, y int, skip ...*Player) {
 	general := g.data.MonsterText("strid_andra", "region", g.data.region(x, y, g.size))
 	key := "strid:" + itoa(x) + "," + itoa(y)
@@ -42,7 +43,7 @@ func (g *Game) hearFight(x, y int, skip ...*Player) {
 		}
 		if dir, ok := g.hearsFrom(o, x, y); ok {
 			g.hearTo(o, g.data.Text("ljud_strid", "riktning", dir), "dim")
-		} else {
+		} else if far := g.data.Regler.StridHorsRum; far <= 0 || abs(o.X-x)+abs(o.Y-y) <= far {
 			g.hearTo(o, general, "dim")
 		}
 	}

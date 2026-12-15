@@ -359,12 +359,12 @@ func TestOngoingFightHeardOnce(t *testing.T) {
 	g, a, b := startTwo(t)
 	pa, pb := a.player, b.player
 	putInRoom(g, pa, 1, 1)
-	putInRoom(g, pb, 5, 5)
+	putInRoom(g, pb, 3, 2) // tre rum bort: inte grannar, men nära nog att höra
 	g.tellRoom(pa)
 	rooms(a)
 	heard := func() string {
 		g.hearing = true
-		g.hearFight(5, 5, pb)
+		g.hearFight(3, 2, pb)
 		g.hearing = false
 		pa.roundCards = nil
 		g.tellRoom(pa)
@@ -385,6 +385,29 @@ func TestOngoingFightHeardOnce(t *testing.T) {
 	g.tellRoom(pa)
 	if heard() == "" {
 		t.Fatal("en ny strid hördes inte")
+	}
+}
+
+// En strid längre bort än strid_hors_rum hörs inte.
+func TestFarFightNotHeard(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	putInRoom(g, pa, 1, 1)
+	putInRoom(g, pb, 5, 5)
+	if g.data.Regler.StridHorsRum <= 0 || 8 <= g.data.Regler.StridHorsRum {
+		t.Skip("strid_hors_rum når hela vägen")
+	}
+	g.tellRoom(pa)
+	rooms(a)
+	g.hearing = true
+	g.hearFight(5, 5, pb)
+	g.hearing = false
+	pa.roundCards = nil
+	g.tellRoom(pa)
+	for _, c := range pa.roundCards {
+		if c.Slag == "ljud" {
+			t.Fatalf("en strid åtta rum bort hördes: %q", c.Text)
+		}
 	}
 }
 

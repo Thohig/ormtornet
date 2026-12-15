@@ -175,7 +175,8 @@ alla i slutet (se slutet nedan och Strider):
      fälld på golvet". I mörkret säger kortet att man inte ser rummet,
      och i källarvalven bara Källarvalven. Det man hörde under rundan står
      på spelkortet Ljud genom väggarna, och andetagen bakom väggen, näven
-     och skriket på egna kort. En strid som pågår hörs bara första rundan.
+     och skriket på egna kort. En strid som pågår hörs bara första rundan,
+     och bara högst tre rum bort (`strid_hors_rum` i `data/fallor.json`).
      I striden beskrivs varelsen helt första rundan och sedan kort
      (`kort_igen` i `data/monster.json`), som "det mångbenta". Texterna
      står under `har_*` i `data/texter.json` och `spar_efter` i

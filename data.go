@@ -56,6 +56,11 @@ type Rules struct {
 	SokSkattMin   int     `json:"sok_skatt_min"`
 	SokSkattMax   int     `json:"sok_skatt_max"`
 	SparRundor    int     `json:"spar_rundor"` // hur många rundor spåren efter en vandrare syns
+	// StridHorsRum: en strid hörs av den som står högst så många rum bort
+	// (räknat längs raderna och kolumnerna), så att striderna i andra
+	// delar av tornet inte fyller kortet Ljud genom väggarna. 0 är hela
+	// tornet.
+	StridHorsRum int `json:"strid_hors_rum"`
 	// TryggVidPorten: rummen bredvid en port har aldrig en fälla, så att
 	// ingen förlorar liv redan på första steget in.
 	TryggVidPorten bool `json:"trygg_vid_porten"`

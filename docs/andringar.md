@@ -16,6 +16,11 @@ inne gav ett kort) gav sju steg.
   andetagen och att någon annan går ut. Att någon annan går ut har ett
   eget slag, `andra_ut`, och kommer näst sist, före ljuden
   (`ordning` under `spelkort` i `data/texter.json`).
+- En strid hörs bara av den som står högst tre rum bort
+  (`strid_hors_rum` i `data/fallor.json`). Förut hördes varje ny strid i
+  hela tornet, och stridsljud från andra delar av tornet var det vanligaste
+  innehållet på kortet Ljud genom väggarna, som var en fjärdedel av alla
+  kort.
 
 ### Du förstår i kortet Sanningen
 
