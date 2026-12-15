@@ -16,7 +16,7 @@ var eventSounds = map[string]string{
 	"ljus": "rost", "ras": "rasande_golv",
 	"doden": "monster", "klockslag": "klocka", "stannar": "klocka",
 	"klirrar": "skatt",
-	"yngel": "monster", "drommer": "ormen_ror", "tillbaka": "ormen_ror",
+	"yngel":   "monster", "drommer": "ormen_ror", "tillbaka": "ormen_ror",
 	"blick": "ormen_ror", "skottpeng": "skatt", "skata": "hitta",
 	"vagg": "rasande_golv", "vrider": "rasande_golv",
 	"somnar": "klocka", "visar": "rost", "varm": "rost",
