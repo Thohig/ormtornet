@@ -9,3 +9,4 @@ __pycache__/
 /modeller/figurer/*.blend
 /modeller/figurer/export/*.blend
 /modeller/figurer/export/kontroll/
+/modeller/figurer/export/texturer/

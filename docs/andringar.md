@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-16
 
+### Figurerna ur Blender, steg 3–4: Legoknekten bakad
+
+- `modeller/figurer/skript/steg3_baka.py` UV-mappar spelfiguren och
+  bakar från skulpturen till 1024 × 1024: färgen med smutsen och AO,
+  normalerna och roughness och metallic (`export/texturer/`). Där
+  spelarfärgen sitter är färgen grå, så att three.js kan färga den.
+- `skript/steg4_material.py` ger spelfiguren två enkla material med
+  bilderna, "Legoknekten v2 spel" och "… spel spelarfarg", och
+  `skript/jamfor_material.py` renderar den bredvid skulpturen i ungefär
+  spelets ljus.
+
 ### Figurerna ur Blender, steg 1–2: Legoknekten förenklad
 
 - `modeller/figurer/` samlar provet att föra Legoknekten från Blender
