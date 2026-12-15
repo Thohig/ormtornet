@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-15
 
+### Två prov som ibland föll
+
+- Gillrets prov föll när fällan var den roterande och kastade in den andre
+  i ägarens grannrum; ägaren står nu längre bort i provet.
+- Salen frågade tornet var sextionde sekund fast inget torn var valt, och
+  fick 404. Pulsen går nu bara när sidan står i ett torn.
+
 ### Mynten i rummens lek mätta
 
 - Ett myntkort ger 8–22 guld i stället för 5–15. En femtedel av guldet

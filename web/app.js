@@ -3264,7 +3264,8 @@ if (window.matchMedia && matchMedia("(pointer: coarse)").matches) {
 setInterval(() => {
   if (document.visibilityState !== "visible") return;
   if (joined) send({ t: "puls" });
-  else fetch("/intro?synlig", { cache: "no-store" }).catch(() => {});
+  // I salen utan torn finns inget att säga till (som introt ovan).
+  else if (!(window.Natet && !window.Natet.moln)) fetch("/intro?synlig", { cache: "no-store" }).catch(() => {});
 }, 60000);
 
 // Rita om då och då så att den egna markören blinkar.

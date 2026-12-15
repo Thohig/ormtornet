@@ -25,7 +25,7 @@ func TestSnare(t *testing.T) {
 	}
 	// Nästa som går in.
 	o.X, o.Y, o.Status = 4, 3, statusIn
-	p.X, p.Y = 5, 3
+	p.X, p.Y = 1, 1 // långt bort: en roterande fälla kan kasta in den andre i ett grannrum
 	trap := g.data.trap(r.snare.trap)
 	logs(a)
 	g.springSnare(o)
@@ -33,7 +33,7 @@ func TestSnare(t *testing.T) {
 		t.Fatalf("gillret slog inte till på nästa: %+v", r.snare)
 	}
 	if !containsPart(logs(a), "Långt bort slår ditt gillre igen") {
-		t.Fatal("den som gillrade fick inget kort")
+		t.Fatalf("den som gillrade fick inget kort: fällan %s", trap.ID)
 	}
 }
 
