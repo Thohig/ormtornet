@@ -115,3 +115,59 @@ Kartan har fått två nya val för det (`mitt` och `glid` i `Val`,
 `klient/src/typer.ts`): punkten kameran står över och hur långsamt den
 glider efter. Ljuset följer fortfarande vandrarens rum, så att facklans
 sken ligger där hen står också när kameran står någon annanstans.
+
+## Steg 3
+
+`verktyg/trailer.mjs` spelar in insidan:
+
+```bash
+node verktyg/trailer.mjs [mapp] [frö] [rundor]
+```
+
+- Skriptet bygger och startar tornväktaren på den egna datorn, med
+  fröet och så många rundor (förval 1 och 36), går förbi introt och
+  salen till ett nytt torn, röstar på sju AI-spelare, så att åtta
+  vandrare kan mötas, och säger redo.
+- **Vandringen går av sig själv**: den egna vandraren står still i två
+  rundor, och sedan spelar AI:n den (takeover.go). AI-spelarna tänker 3–4
+  sekunder i stället för 0,7–2,2, så att varje runda hinner synas; det
+  ändras bara i en kopia av `data/` som tornet får med `-data`.
+- **Bilden** är trailerläget i 1920 × 1080, och kameran följer
+  vandraren på två rum (`Trailer.folj(2, 1200)`). Kartan ritas med
+  datorns grafikkort, och Chrome DevTools skickar bilderna som JPEG; högst
+  30 i sekunden sparas, som `bilder/<ms>.jpg`.
+- **Inga texter**: spelkortet, motståndarkortet och solmätaren är dolda,
+  så att samma bilder går till båda språken. Texterna läggs på i
+  klippningen. Det avviker från bildmanuset, där ett spelkort vänds upp
+  och märket +12 syns.
+- **Händelserna** sparas i `handelser.jsonl` när något ändras: rundan,
+  nivån, rummet, en varelse, en annan vandrare, draget och guldet.
+  `sammanfattning.txt` säger i sekunder när striderna, mötena, kammaren,
+  nävarna och nivåerna kom, för klippningen.
+- `repris.json` är reprisen från slutet, med allas vägar. Ur den ser
+  sammanfattningen också möten som sidan inte hann se, och hur många
+  vandrare som var med. `node verktyg/trailer.mjs --sammanfatta <mapp>`
+  skriver om sammanfattningen för en inspelning som redan finns.
+- Vandringen är inte densamma varje gång: AI:ns betänketid är slumpad,
+  så samma frö ger samma torn men inte samma väg. Blir det ingen strid,
+  inget möte eller ingen kammare spelas det in en gång till.
+- Dör den egna vandraren släpper kameran och står kvar över tornet, som
+  då syns på avstånd i avslöjandets färger.
+- Kartans pilar mot det som är utanför bilden (`.isokant`) och ramen
+  (`.isoram`) är också dolda i trailerläget.
+
+### Inspelningarna
+
+Sju frön provades. Med fyra vandrare möttes de aldrig, och med åtta
+gjorde de det bara ibland. Två inspelningar ligger i `trailer/` (inte
+incheckade, runt 1 GB var) för klippningen:
+
+| Mapp | Frö | Det som finns |
+|---|---|---|
+| `trailer/insidan` | 2, åtta vandrare | Kammaren från 49 s, en annan vandrare i kammaren 65–104 s, två nävar (73 och 85 s), strider om guldet mellan dem, och den egna vandraren som dör vid 104 s; avslöjandets nivå 3 från 65 s och nivå 4 från 100 s, och sedan tornet på avstånd |
+| `trailer/strid` | 5, fyra vandrare | Strider mot varelser 29–41 och 49–72 s, i tornets första nivåer |
+
+Bildmanusets scener tas därifrån: vandringen och striden ur
+`trailer/strid`, mötet, kammaren, nävarna och avslöjandet ur
+`trailer/insidan`. Tornen ser olika ut i de två, men det märks knappast i
+korta klipp.

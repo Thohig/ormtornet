@@ -1943,7 +1943,8 @@ body.loggenoppen #motstand { display: none; }
 body.trailer, body.trailer * { cursor: none !important; }
 body.trailer #hud, body.trailer #helpbox, body.trailer #zoom, body.trailer #mapleft,
 body.trailer #minikarta, body.trailer #besked, body.trailer .isotangenter,
-body.trailer .isokompass, body.trailer #tip, body.trailer #overlay, body.trailer #panel,
+body.trailer .isokompass, body.trailer .isokant, body.trailer .isoram, body.trailer #tip,
+body.trailer #overlay, body.trailer #panel,
 body.trailer:not(.visa-spelkort) #spelkort, body.trailer:not(.visa-storkort) #storkort,
 body.trailer:not(.visa-motstand) #motstand, body.trailer:not(.visa-sol) #top { display: none !important; }
 body.trailer.visa-sol #top { background: transparent; border: 0; }

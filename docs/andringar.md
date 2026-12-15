@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-15
 
+### Trailern, steg 3: insidan inspelad
+
+- `verktyg/trailer.mjs` spelar in en vandring i trailerläget i 1920 ×
+  1080 med 30 bilder i sekunden, medan AI:n spelar den egna vandraren
+  bland åtta, och skriver när striderna, mötena, kammaren, nävarna och
+  nivåerna kom (docs/trailer.md). Två inspelningar ligger i `trailer/`
+  för klippningen, utan texter, så att de går till båda språken.
+- Kartans pilar mot det som är utanför bilden och ramen är dolda i
+  trailerläget.
+
 ### Trailern, steg 2: trailerläget i kartan
 
 - `?trailer` i adressen, eller `Trailer.pa()`, visar bara kartan, utan
