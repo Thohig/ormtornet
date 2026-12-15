@@ -1049,7 +1049,7 @@ Tornet kan visas på svenska eller engelska, och varje vandrare ser det på
 sitt eget språk, också när två står i samma rum. Introt och salen har
 knappen **In English** (**På svenska**) uppe till höger, och inne i tornet
 står samma val i frågetecknet. Valet sparas i webbläsaren; utan val blir
-det svenska om webbläsaren har svenska bland sina språk, annars engelska
+det svenska om webbläsarens första språk är svenska, annars engelska
 (`PageLang` i `web/app.js`). Byts språket mitt i en vandring står
 rumskortet och korten som redan står kvar, och resten kommer på det nya
 språket. Salen visar

@@ -2670,8 +2670,8 @@ function renderOverlay() {
 }
 
 // PageLang är vandrarens språk, i introt, salen och tornet. Valet sparas i
-// webbläsaren; utan val blir det svenska om webbläsaren har svenska bland
-// sina språk, annars engelska. Tornet skickar allt på det språket
+// webbläsaren; utan val blir det svenska om webbläsarens första språk är
+// svenska, annars engelska. Tornet skickar allt på det språket
 // (tvasprak.go), och knappen i frågetecknet byter det.
 // Ljudval: volymen och en knapp för musiken (stormen och vinden), i
 // introt, salen och frågetecknet (docs/bygg-forst.md, punkt 1). Valet
@@ -2731,8 +2731,10 @@ const PageLang = (() => {
       const l = localStorage.getItem(KEY);
       if (l === "sv" || l === "en") return l;
     } catch {}
-    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "sv"];
-    return langs.some((l) => /^sv\b/i.test(l)) ? "sv" : "en";
+    // Utan eget val: svenska bara om webbläsarens första språk är svenska,
+    // annars engelska.
+    const first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    return /^sv\b/i.test(first) ? "sv" : "en";
   }
   // load hämtar spelarsidans texter på språket lang, som bygget lägger
   // bredvid varandra (sida.go).

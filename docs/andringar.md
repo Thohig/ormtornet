@@ -6,6 +6,12 @@ spelar.
 
 ## 2026-12-15
 
+### Engelska om webbläsaren inte säger svenska först
+
+- Utan ett eget språkval blir spelarsidan svensk bara om webbläsarens
+  första språk är svenska; annars engelsk. Förut räckte det att svenska
+  stod någonstans i webbläsarens lista. Ett sparat val gäller som förut.
+
 ### Trailern, steg 1: utsidan i Blender
 
 - Förslaget till en trailer på 60 sekunder står i docs/trailer.md.
