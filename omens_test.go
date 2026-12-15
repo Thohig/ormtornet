@@ -8,11 +8,14 @@ import (
 // Ett varsel bestämmer vad som väntar, och det blir så när någon går in.
 func TestOmenComesTrue(t *testing.T) {
 	for _, c := range []struct {
-		monster, trap float64
-		kind          string
-	}{{0, 1, "falla"}, {1, 0, "varelse"}, {0, 0, "tomt"}} {
+		card string
+		kind string
+	}{{cardTrap, "falla"}, {cardMonster, "varelse"}, {cardEmpty, "tomt"}, {cardGold, "kort:mynt"}} {
 		g, a, _ := startTwo(t)
-		g.data.Monster.Chans, g.data.Regler.Handelsechans = c.monster, c.trap
+		g.roomDeck = nil
+		for range g.deckSize() {
+			g.roomDeck = append(g.roomDeck, c.card)
+		}
 		g.level = 2
 		logs(a)
 		g.dealOmens()
@@ -30,8 +33,8 @@ func TestOmenComesTrue(t *testing.T) {
 		if len(logs(a)) == 0 {
 			t.Fatal("Alva fick inget varsel")
 		}
-		// Chanserna ändras efteråt, men rummet blir som varslet sa.
-		g.data.Monster.Chans, g.data.Regler.Handelsechans = 0, 0
+		// Leken ändras efteråt, men rummet blir som varslet sa.
+		g.roomDeck = nil
 		g.build(o.X, o.Y, true)
 		_, id, _ := strings.Cut(o.What, ":")
 		switch c.kind {
@@ -44,8 +47,12 @@ func TestOmenComesTrue(t *testing.T) {
 				t.Fatalf("ingen %s i rummet", id)
 			}
 		case "tomt":
-			if r.Event != "" || g.monsterAt(o.X, o.Y) != nil {
+			if r.Event != "" || g.monsterAt(o.X, o.Y) != nil || r.card != "" {
 				t.Fatal("något i ett rum som skulle vara tomt")
+			}
+		case "kort:mynt":
+			if r.card != cardGold {
+				t.Fatalf("kortet %q, varslet sa mynt", r.card)
 			}
 		}
 	}

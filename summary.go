@@ -264,7 +264,7 @@ func (g *Game) actionLine(p *Player, b before, moved bool, room string, t func(s
 			return t("sam_"+a+"_vandrare", "namn", b.foe)
 		}
 		return t("sam_" + a)
-	case actWait, actTake, actSearch, actDrink:
+	case actWait, actTake, actDrink:
 		return t("sam_" + a)
 	}
 	return t("sam_vanta")

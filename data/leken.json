@@ -1,0 +1,34 @@
+{
+  "leken": {
+    "_om": "Rummens lek (leken.go, docs/rummens-lek.md): ett kort för varje rum utom portarna och kammaren, blandat ur fröet när vandringen börjar. andelar är hur stor del av rummen som får varje slag av kort; resten blir tomma. En varelse står i rummet när det byggs, en fälla ligger nedvänd tills någon går in, och resten vänds av den som går in först. Rummen bredvid portarna drar aldrig en varelse eller en fälla. Svårigheten ändrar andelen varelser och fällor (svarighet.json).",
+    "andelar": {
+      "varelse": 0.2,
+      "falla": 0.32,
+      "mynt": 0.105,
+      "foremal": 0.066,
+      "dryck": 0.053,
+      "gang": 0.053
+    },
+    "_om_mynt": "Guldet på ett myntkort, från mynt_min till mynt_max.",
+    "mynt_min": 5,
+    "mynt_max": 15,
+    "texter": {
+      "mynt": [
+        "Mynt ligger strödda över golvet, som om någon har tappat dem i flykten. {antal} guld.",
+        "I en springa i väggen glimmar något. {antal} guld, lite klibbiga.",
+        "Under en lös sten ligger några mynt. {antal} guld."
+      ],
+      "dryck": [
+        "På golvet står en liten flaska med en röd dryck, hel. Den läker sår.",
+        "En hel flaska, fortfarande förseglad, står i en nisch. Du stoppar den i väskan."
+      ],
+      "dryck_inte": [
+        "En flaska står i en nisch, men du litar inte på det någon annan har blandat. Du låter den stå."
+      ],
+      "gang": [
+        "En sten i väggen ger efter när du lutar dig mot den. En hemlig gång öppnar sig åt {riktning}.",
+        "Bakom ett förhänge av damm finns en smal öppning åt {riktning}. Kanterna är mjuka."
+      ]
+    }
+  }
+}

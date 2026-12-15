@@ -163,7 +163,23 @@ func (d *Data) validate() []string {
 		}
 	}
 	unique("fallor.json", "fällan", ids)
-	chance("fallor.json", "handelsechans", d.Regler.Handelsechans)
+	chance("leken.json", "andelarna tillsammans", min(1, sumShares(d.Leken.Andelar)))
+	if sumShares(d.Leken.Andelar) > 1 {
+		bad("leken.json", "andelarna är tillsammans mer än 1")
+	}
+	for k := range d.Leken.Andelar {
+		if !slices.Contains(deckKinds, k) {
+			bad("leken.json", "andelar: okänt kort %q", k)
+		}
+	}
+	if d.Leken.MyntMin <= 0 || d.Leken.MyntMax < d.Leken.MyntMin {
+		bad("leken.json", "mynt_min och mynt_max ska vara positiva, med mynt_max minst mynt_min")
+	}
+	for _, k := range []string{"mynt", "dryck", "dryck_inte", "gang"} {
+		if len(d.Leken.Texter[k]) == 0 {
+			bad("leken.json", "texter: %q saknas", k)
+		}
+	}
 
 	// Modellerna på kartan snett ovanifrån: en färg som #rrggbb och en
 	// storlek som går att se.
@@ -208,7 +224,6 @@ func (d *Data) validate() []string {
 	unique("ormen.json", "ormkortet", ids)
 
 	m := &d.Monster
-	chance("monster.json", "chans", m.Chans)
 	chance("monster.json", "vandra_chans", m.VandraChans)
 	if r := m.Traff; r.Min < 0 || r.Max > 100 || r.Min > r.Max {
 		bad("monster.json", "traff: min och max ska vara 0–100, min först")
@@ -248,7 +263,7 @@ func (d *Data) validate() []string {
 	chance("handelser.json", "chans", d.Handelser.Chans)
 
 	for _, p := range d.AI.Personligheter {
-		chance("ai.json", p.ID+": sok_chans", p.SokChans)
+		chance("ai.json", p.ID+": oppna_chans", p.OppnaChans)
 		chance("ai.json", p.ID+": stridslust", p.Stridslust)
 		chance("ai.json", p.ID+": guldlust", p.Guldlust)
 		for _, c := range p.Klasser {

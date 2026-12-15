@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -508,8 +509,13 @@ func TestVaktareOutcome(t *testing.T) {
 	got, status := v.recent[0], tw.status
 	v.mu.Unlock()
 	var o outcome
-	if err := json.Unmarshal(got, &o); err != nil || len(o.People) != walkinCrowd || !o.People[0].Human || o.Replay == nil {
+	if err := json.Unmarshal(got, &o); err != nil || len(o.People) != walkinCrowd || o.Replay == nil {
 		t.Fatalf("utfallet: %v %s", err, got)
+	}
+	// Människan står var som helst i placeringen: en AI-spelare kan ha
+	// hittat mynt i rummens lek.
+	if !slices.ContainsFunc(o.People, func(p outcomePerson) bool { return p.Human }) {
+		t.Fatalf("ingen människa i utfallet: %s", got)
 	}
 	if !strings.Contains(string(status), `"fas":"slut"`) {
 		t.Errorf("läget: %s", status)

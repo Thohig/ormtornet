@@ -4,7 +4,10 @@ package main
 // står i data/svarighet.json. Ett värde som inte står med i ett förval
 // tas från de vanliga datafilerna.
 
-import "math"
+import (
+	"maps"
+	"math"
+)
 
 type Difficulty struct {
 	Standard string           `json:"standard"`
@@ -16,8 +19,8 @@ type DifficultyStep struct {
 	Namn         string   `json:"namn"`
 	Beskrivning  string   `json:"beskrivning"`
 	Liv          *int     `json:"liv"`           // liv för varje vandrare
-	Fallchans    *float64 `json:"fallchans"`     // chans att ett nytt rum har en fälla (regler.handelsechans)
-	Varelsechans *float64 `json:"varelsechans"`  // chans att ett nytt rum har en varelse (monster.chans)
+	Fallchans    *float64 `json:"fallchans"`     // andelen fällor i rummens lek (leken.json)
+	Varelsechans *float64 `json:"varelsechans"`  // andelen varelser i rummens lek
 	Sovkort      *int     `json:"sovkort"`       // antal kort i leken där ormen inte vaknar
 	Vaknakort    *int     `json:"vaknakort"`     // antal kort där ormen vaknar
 	Ormskada     *int     `json:"ormskada"`      // skada när ormen vaknar
@@ -79,11 +82,15 @@ func (d *Data) withDifficulty(id string) *Data {
 	if s.Liv != nil {
 		c.Regler.Liv = max(1, *s.Liv)
 	}
-	if s.Fallchans != nil {
-		c.Regler.Handelsechans = clamp01(*s.Fallchans)
-	}
-	if s.Varelsechans != nil {
-		c.Monster.Chans = clamp01(*s.Varelsechans)
+	if s.Fallchans != nil || s.Varelsechans != nil {
+		// Andelarna i rummens lek: fler eller färre fällor och varelser.
+		c.Leken.Andelar = maps.Clone(d.Leken.Andelar)
+		if s.Fallchans != nil {
+			c.Leken.Andelar[cardTrap] = clamp01(*s.Fallchans)
+		}
+		if s.Varelsechans != nil {
+			c.Leken.Andelar[cardMonster] = clamp01(*s.Varelsechans)
+		}
 	}
 	if s.Ormskada != nil {
 		c.Ormen.Skada = max(0, *s.Ormskada)

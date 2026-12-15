@@ -32,7 +32,7 @@ type chronStats struct {
 	takeGold int      // guld ur kammaren
 	traps    int      // fällor som slog till
 	kills    int      // varelser som vandraren har fällt
-	searched int      // rum som vandraren har sökt igenom
+	flipped  int      // kort som vandraren har vänt i rummens lek (leken.go)
 	items    int      // föremål som vandraren har hittat
 	hits     int      // slag som träffade en annan vandrare
 	stolen   int      // guld som vandraren har tagit från andra vandrare
@@ -160,7 +160,7 @@ func (g *Game) statsLine(p *Player) string {
 	}
 	part(s.kills, "kronika_del_varelser")
 	part(s.traps, "kronika_del_fallor")
-	part(s.searched, "kronika_del_sokt")
+	part(s.flipped, "kronika_del_kort")
 	part(s.hits, "kronika_del_traffar")
 	part(s.stolen, "kronika_del_stulet")
 	if len(parts) == 0 {

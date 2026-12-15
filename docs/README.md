@@ -17,7 +17,8 @@ senare ändringar står i [andringar.md](andringar.md).
   först i att-gora.md, med nyttan av varje. Inget är byggt.
 - [rummens-lek.md](rummens-lek.md): det samlade förslaget om B, ett kort
   i varje nytt rum ur rummens lek, med striderna, kammaren, spelkorten och
-  tre lekar med var sin klocka.
+  tre lekar med var sin klocka. Byggs från 2026-12-15; tabellen Steg säger
+  hur långt det har kommit.
 - [chanskort.md](chanskort.md): förslaget att en lek som hela tornet
   delar ersätter sökandet, med klasserna och striderna. Inget är byggt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.

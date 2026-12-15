@@ -17,12 +17,12 @@ func TestGoldBook(t *testing.T) {
 		p.Treasure += n
 		g.goldNote(p, kind, n, vars...)
 	}
-	note(pa, 2, "sok", 8, "rum", "ett kallt rum")
+	note(pa, 2, "mynt", 8, "rum", "ett kallt rum")
 	note(pa, 5, "kammaren", 20, "kort", "Ormen sover")
 	note(pa, 6, "kammaren", 15, "kort", "Ormen sover")
 	note(pa, 7, "kammaren", 30, "kort", "Ormen rör sig")
 	note(pa, 8, "ormen", -10)
-	note(pb, 3, "sok", 5, "rum", "en trång gång")
+	note(pb, 3, "mynt", 5, "rum", "en trång gång")
 	note(pa, 9, "slag", 5, "namn", pb.Name)
 	note(pb, 9, "slagen", -5, "namn", pa.Name)
 	note(pa, 12, "foremal", 4)
@@ -78,7 +78,7 @@ func TestGoldBookLostKeepsGold(t *testing.T) {
 	p := a.player
 	g.round = 4
 	p.Treasure = 40
-	g.goldNote(p, "sok", 40, "rum", "ett kallt rum")
+	g.goldNote(p, "mynt", 40, "rum", "ett kallt rum")
 	p.Status = statusLost
 	g.buildStory()
 	for _, bk := range g.books {

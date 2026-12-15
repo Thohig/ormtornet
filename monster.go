@@ -147,7 +147,7 @@ func (g *Game) guardMod(a string) int {
 	switch a {
 	case actWait:
 		return g.data.Monster.Traff.Garden
-	case actSearch, actDrink, actTake:
+	case actDrink, actTake:
 		return g.data.Monster.Traff.Oberedd
 	}
 	return 0
@@ -185,24 +185,6 @@ func (g *Game) monsterByID(id int) *Monster {
 		}
 	}
 	return nil
-}
-
-// spawnMonster kanske placerar en varelse i ett nytt rum.
-func (g *Game) spawnMonster(x, y int) bool {
-	if g.rng.Float64() >= g.data.Monster.Chans {
-		return false
-	}
-	w := map[string]int{}
-	for _, t := range g.data.Monster.Typer {
-		w[t.ID] = t.Vikt
-	}
-	t := g.data.monsterType(weighted(g.rng, w))
-	if t == nil {
-		return false
-	}
-	g.addMonster(t, x, y)
-	g.monsters[len(g.monsters)-1].born = g.round
-	return true
 }
 
 // addMonster sätter en varelse av typen t i rummet (x, y).
@@ -579,13 +561,6 @@ func (g *Game) combatTurn(p *Player, a string) bool {
 	case a == actDrink:
 		g.drink(p)
 		g.freeAttack(p, m, "inte_beredd", g.guardMod(a), false)
-		return true
-	case a == actSearch:
-		// Man kan söka medan varelsen står där, men den kanske anfaller.
-		g.freeAttack(p, m, "inte_beredd", g.guardMod(a), false)
-		if p.Status == statusIn {
-			g.search(p)
-		}
 		return true
 	case a == actWait && p.Action != "":
 		// Den som väntar håller garden. Den som inte valde något står

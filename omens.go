@@ -1,9 +1,9 @@
 package main
 
 // Varslen. Från nivå 2 är varannan ledtråd ett varsel: tornet förråder ett
-// rum som ingen har varit i, två eller tre steg från vandraren. Vad som finns
-// i rummet bestäms när varslet ges, med samma chanser som annars, och blir
-// så när någon går in. Varslet säger aldrig var kammaren ligger.
+// rum som ingen har varit i, två eller tre steg från vandraren. Rummets kort
+// dras ur rummens lek när varslet ges (leken.go), och det blir så när någon
+// går in. Varslet säger aldrig var kammaren ligger.
 
 import (
 	"strings"
@@ -12,27 +12,28 @@ import (
 // omenNote är ett varsel som har getts i vandringen.
 type omenNote struct {
 	X, Y  int
-	What  string // "falla:id", "varelse:id" eller "tomt"
+	What  string // "falla:id", "varelse:id", "kort:slag" eller "tomt"
 	To    string // vandraren som fick det
 	Round int
 }
 
-// rollOmen bestämmer vad som väntar i ett rum, med samma chanser som när
-// rummet byggs: en varelse, annars kanske en fälla, annars ingenting.
-func (g *Game) rollOmen() string {
-	if g.rng.Float64() < g.data.Monster.Chans {
-		w := map[string]int{}
-		for _, t := range g.data.Monster.Typer {
-			w[t.ID] = t.Vikt
+// rollOmen drar rummets kort ur rummens lek redan när varslet ges, och
+// bestämmer vilken varelse eller fälla det blir: "varelse:id", "falla:id",
+// "kort:slag" för ett kort som inte är en fara, eller "tomt".
+func (g *Game) rollOmen(x, y int) string {
+	card := g.drawRoomCard(func(c string) bool { return isDanger(c) && g.nextToPort(x, y) })
+	switch card {
+	case cardMonster:
+		if t := g.randomMonsterType(); t != nil {
+			return "varelse:" + t.ID
 		}
-		if id := weighted(g.rng, w); id != "" {
-			return "varelse:" + id
-		}
-	}
-	if g.rng.Float64() < g.data.Regler.Handelsechans {
+	case cardTrap:
 		if t := g.randomTrap(); t != nil {
 			return "falla:" + t.ID
 		}
+	case cardEmpty:
+	default:
+		return "kort:" + card
 	}
 	return "tomt"
 }
@@ -47,6 +48,8 @@ func (g *Game) fulfilOmen(r *Room, x, y int) {
 		if t := g.data.monsterType(id); t != nil && g.monsterAt(x, y) == nil {
 			g.addMonster(t, x, y)
 		}
+	case "kort":
+		r.card = id
 	}
 }
 
@@ -98,7 +101,7 @@ func (g *Game) dealOmensTo(who func(*Player) bool) {
 			continue
 		}
 		r := &g.rooms[y][x]
-		r.omen = g.rollOmen()
+		r.omen = g.rollOmen(x, y)
 		kind, id, _ := strings.Cut(r.omen, ":")
 		list := v.Tomt
 		switch kind {

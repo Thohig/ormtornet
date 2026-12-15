@@ -369,14 +369,18 @@ func (g *Game) moveChamber() {
 	old := &g.rooms[oy][ox]
 	if old.Revealed {
 		old.Kind, old.TypeID = "rum", g.roomTypeFor(ox, oy)
-		old.Searched = false
 		o := &g.data.Ormen
 		g.spillGold(ox, oy, o.SkattMin+g.rng.IntN(max(1, o.SkattMax-o.SkattMin+1)), "ormen_guld_kvar")
 	}
 	g.chamberX, g.chamberY = n[0], n[1]
 	r := g.build(n[0], n[1], false)
 	r.Kind, r.TypeID = "kammare", "skattkammare"
-	r.Event = ""
+	// Kammaren står utanför rummens lek: kortet som låg här går tillbaka.
+	if r.Event != "" {
+		g.returnRoomCard(cardTrap)
+	}
+	g.returnRoomCard(r.card)
+	r.Event, r.card = "", ""
 	// Delar som bara nådde den gamla kammaren får en väg vidare.
 	g.keepAllWaysOut()
 	if gold := r.chest; gold > 0 {

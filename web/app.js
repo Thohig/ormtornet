@@ -448,7 +448,7 @@ function ownTexts() {
 
 const ACTION_WORDS = {
   N: "drag_norrut", E: "drag_osterut", S: "drag_soderut", W: "drag_vasterut",
-  vanta: "drag_vanta", ta: "drag_ta", sok: "drag_sok", drick: "drag_drick",
+  vanta: "drag_vanta", ta: "drag_ta", drick: "drag_drick",
   anfall: "drag_anfall",
 };
 function actionWord(a) {
@@ -3180,7 +3180,7 @@ $("back").addEventListener("click", () => pressKey("Escape"));
 
 const KEYS = {
   ArrowUp: "N", ArrowRight: "E", ArrowDown: "S", ArrowLeft: "W",
-  " ": "vanta", s: "sok", S: "sok", d: "drick", D: "drick",
+  " ": "vanta", s: "ta", S: "ta", d: "drick", D: "drick",
   a: "anfall", A: "anfall",
 };
 document.addEventListener("keydown", (e) => {

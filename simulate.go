@@ -27,7 +27,9 @@ type simWalker struct {
 	kills    int
 	traps    int
 	takes    int
-	won      bool // hade mest skatt av dem som kom ut
+	flipped  int            // kort som vandraren vände i rummens lek
+	found    map[string]int // guldet vandraren fick, efter var det kom ifrån
+	won      bool           // hade mest skatt av dem som kom ut
 	// near och far: vandraren startade närmast eller längst bort från
 	// kammaren (lika avstånd räknas till båda).
 	near, far bool
@@ -35,10 +37,11 @@ type simWalker struct {
 
 // simResult är en hel vandring.
 type simResult struct {
-	rounds  int
-	wakes   int
-	size    int
-	walkers []simWalker
+	rounds   int
+	wakes    int
+	size     int
+	deckLeft int // kort kvar i rummens lek när vandringen var slut
+	walkers  []simWalker
 }
 
 // simulateOne spelar en vandring med n AI-spelare och fröet seed.
@@ -84,7 +87,7 @@ func simulateOne(d *Data, cfg Config, n int, seed uint64) (simResult, error) {
 			g.resolve() // som när turtiden går ut
 		}
 	}
-	res := simResult{rounds: g.round, wakes: g.wakes, size: g.size}
+	res := simResult{rounds: g.round, wakes: g.wakes, size: g.size, deckLeft: g.deckLeft()}
 	winners := map[string]bool{}
 	for _, r := range g.results() {
 		if r.Winner {
@@ -96,8 +99,9 @@ func simulateOne(d *Data, cfg Config, n int, seed uint64) (simResult, error) {
 			continue
 		}
 		w := simWalker{won: winners[p.Name], status: p.Status, treasure: p.Treasure,
-			kills: p.stats.kills, traps: p.stats.traps, takes: p.stats.takes,
-			near: startDist[p] == least, far: startDist[p] == most && most > least}
+			kills: p.stats.kills, traps: p.stats.traps, takes: p.stats.takes, flipped: p.stats.flipped,
+			found: map[string]int{},
+			near:  startDist[p] == least, far: startDist[p] == most && most > least}
 		if c := g.classOf(p); c != nil {
 			w.class = c.Kort
 		}
@@ -108,6 +112,11 @@ func simulateOne(d *Data, cfg Config, n int, seed uint64) (simResult, error) {
 			w.death = simCause(p.hurtKind)
 			if p.hurtKind != "vandrare" && p.hurtWhat != "" {
 				w.death += ": " + p.hurtWhat
+			}
+		}
+		for _, e := range p.goldLog {
+			if e.amount > 0 {
+				w.found[simGoldSource(e.kind)] += e.amount
 			}
 		}
 		res.walkers = append(res.walkers, w)
@@ -245,7 +254,8 @@ func average(n, of int) string {
 
 func writeSimSummary(out io.Writer, results []simResult) {
 	var all simTally
-	rounds, wakes, takes := 0, 0, 0
+	rounds, wakes, takes, deckLeft, flipped := 0, 0, 0, 0, 0
+	found := map[string]int{}
 	byClass := map[string]*simTally{}
 	byPers := map[string]*simTally{}
 	byClassPers := map[[2]string]*simTally{}
@@ -254,9 +264,14 @@ func writeSimSummary(out io.Writer, results []simResult) {
 	for _, r := range results {
 		rounds += r.rounds
 		wakes += r.wakes
+		deckLeft += r.deckLeft
 		for _, w := range r.walkers {
 			all.add(w)
 			takes += w.takes
+			flipped += w.flipped
+			for k, v := range w.found {
+				found[k] += v
+			}
 			c := w.class
 			if c == "" {
 				c = "utan klass"
@@ -302,7 +317,20 @@ func writeSimSummary(out io.Writer, results []simResult) {
 	fmt.Fprintln(out, "Vandringarna")
 	fmt.Fprintf(out, "  %-26s %8s\n", "Rundor", average(rounds, n))
 	fmt.Fprintf(out, "  %-26s %8s\n", "Ormen vaknade", average(wakes, n))
+	fmt.Fprintf(out, "  %-26s %8s\n", "Kort kvar i rummens lek", average(deckLeft, n))
+	fmt.Fprintf(out, "  %-26s %8s\n", "Vända kort per vandrare", average(flipped, all.walkers))
 	fmt.Fprintln(out)
+	total := 0
+	for _, v := range found {
+		total += v
+	}
+	if total > 0 {
+		fmt.Fprintln(out, "Guldet vandrarna fick")
+		for _, k := range []string{"rummens lek", "varelser", "kammaren", "andra vandrare", "annat"} {
+			fmt.Fprintf(out, "  %-26s %8s\n", k, percent(found[k], total))
+		}
+		fmt.Fprintln(out)
+	}
 
 	if len(deaths) > 0 {
 		fmt.Fprintln(out, "Dödsorsaker")
@@ -427,4 +455,19 @@ func writeSimRow(out io.Writer, name string, t *simTally, extra []string) {
 		fmt.Fprintf(out, " %10s", e)
 	}
 	fmt.Fprintln(out)
+}
+
+// simGoldSource sorterar guldbokens slag efter var guldet kom ifrån.
+func simGoldSource(kind string) string {
+	switch kind {
+	case "mynt":
+		return "rummens lek"
+	case "varelse":
+		return "varelser"
+	case "kammaren":
+		return "kammaren"
+	case "slag", "dodade", "dod_guld":
+		return "andra vandrare"
+	}
+	return "annat"
 }

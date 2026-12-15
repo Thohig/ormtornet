@@ -557,8 +557,8 @@
     "ber_titel_fallor": [
       "friend of traps"
     ],
-    "ber_titel_sokt": [
-      "the seeker"
+    "ber_titel_kort": [
+      "the trailblazer"
     ],
     "ber_titel_ormkort": [
       "the one who touched the serpent most"
@@ -595,9 +595,9 @@
       "They never found any gold.",
       "No gold ever stayed in their bag."
     ],
-    "gb_sok": [
-      "{nar}, they searched {rum} and found {guld} gold.",
-      "{nar}, {guld} gold lay hidden in {rum}, and they found it."
+    "gb_mynt": [
+      "{nar}, {guld} gold lay in {rum}, and they got there first.",
+      "{nar}, they found {guld} gold on the floor of {rum}."
     ],
     "gb_varelse": [
       "{nar}, they felled {varelse} and took {guld} gold.",
@@ -661,8 +661,8 @@
     "gb_tappade": [
       "{nar}, they fell, and {guld} gold was left lying on the floor."
     ],
-    "gb_flera_sok": [
-      "{nar}, they set out searching, and {antal} rooms gave {guld} gold in all."
+    "gb_flera_mynt": [
+      "{nar}, they reached the coins first in {antal} rooms and got {guld} gold in all."
     ],
     "gb_flera_varelse": [
       "{nar}, they went hunting: they felled {antal} creatures and took {guld} gold."
@@ -717,8 +717,8 @@
     "gb_plats": [
       "It was enough for place {plats} of {antal}."
     ],
-    "gb_rad_sok": [
-      "Searched {rum}."
+    "gb_rad_mynt": [
+      "Found coins in {rum}."
     ],
     "gb_rad_varelse": [
       "Felled {varelse}."
@@ -749,6 +749,9 @@
     ],
     "gb_rad_lost_orm": [
       "Picked up gold where the serpent had lain."
+    ],
+    "gb_rad_pol": [
+      "Stepped into a pool that fizzed."
     ],
     "gb_rad_tappade": [
       "Fell, and the gold was left lying."
@@ -872,9 +875,6 @@
     ],
     "kort_somnar_falla": [
       "The trap sleeps"
-    ],
-    "kort_sok": [
-      "You search"
     ],
     "kort_ljud": [
       "Sounds through the walls"
@@ -1066,8 +1066,8 @@
     "kronika_del_fallor": [
       "traps {antal}"
     ],
-    "kronika_del_sokt": [
-      "rooms searched {antal}"
+    "kronika_del_kort": [
+      "rooms opened {antal}"
     ],
     "kronika_del_traffar": [
       "blows on wanderers {antal}"
@@ -1424,7 +1424,6 @@
     "sam_inget": ["You hesitated and stayed where you were."],
     "sam_vanta": ["You waited."],
     "sam_ta": ["You reached for the treasure."],
-    "sam_sok": ["You searched the room."],
     "sam_drick": ["You drank a potion."],
     "sam_anfall": ["You attacked."],
     "sam_anfall_vandrare": ["You attacked {namn}."],

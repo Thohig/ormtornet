@@ -16,7 +16,7 @@ func wanderGame(t *testing.T) (*Game, *Monster) {
 	t.Helper()
 	g := testGame(t)
 	g.data.Monster.VandraChans = 1
-	g.data.Monster.Chans = 1 // ett rum som en varelse bygger får ändå ingen egen
+	g.roomDeck = []string{cardMonster, cardMonster, cardMonster} // ett rum som en varelse bygger får ändå ingen egen
 	r := g.reveal(2, 1)
 	r.Kind, r.Event, r.Doors = "rum", "", [4]bool{}
 	r.Doors[East] = true

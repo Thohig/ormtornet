@@ -14,9 +14,13 @@ func testGame(t *testing.T) *Game {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Inga slumpade varelser eller fällor; testerna placerar dem själva.
-	d.Monster.Chans = 0
-	d.Regler.Handelsechans = 0
+	// Rummens lek är tom: inga slumpade varelser, fällor eller fynd, och
+	// AI:n går inte in i okända rum för att vända kort. Testerna placerar
+	// det de behöver själva.
+	d.Leken.Andelar = map[string]float64{}
+	for i := range d.AI.Personligheter {
+		d.AI.Personligheter[i].OppnaChans = 0
+	}
 	d.Ormen.Plats, d.Ormen.Spridning = "mitten", 0 // kammaren mitt i tornet, som testerna räknar med
 	noWander(d)
 	return NewGame(d, Config{SunMax: 10, TurnTime: time.Hour, MinPlayers: 2})
@@ -146,7 +150,7 @@ func step(g *Game, a, b *Client, actA, actB string) {
 // putInRoom ställer spelaren i ett vanligt rum mitt i tornet med dörrar åt alla håll.
 func putInRoom(g *Game, p *Player, x, y int) *Room {
 	r := g.reveal(x, y)
-	r.Kind, r.Event, r.Searched, r.Walked = "rum", "", false, true
+	r.Kind, r.Event, r.card, r.Walked = "rum", "", "", true
 	p.X, p.Y = x, y
 	return r
 }
@@ -273,32 +277,50 @@ func TestStuckPoisonCellarAndDeath(t *testing.T) {
 	}
 }
 
-func TestSearch(t *testing.T) {
+// Den som går in först vänder rummets kort: mynt, en dryck och en hemlig
+// gång, och kortet är borta efteråt.
+func TestRoomCardFlip(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
-	seen := map[string]bool{}
-	for i := 0; i < 300; i++ {
+	for _, card := range []string{cardGold, cardPotion, cardPassage} {
 		r := putInRoom(g, p, 4, 2)
 		r.Doors = [4]bool{}
-		p.Status, p.HP, p.Cellar, p.X, p.Y = statusIn, 99, 0, 4, 2
+		r.card = card
 		gold, pot := p.Treasure, p.Potions
-		g.search(p)
+		g.flipRoomCard(p)
 		switch {
-		case p.Treasure > gold:
-			seen["skatt"] = true
-		case p.Potions > pot:
-			seen["dryck"] = true
-		case r.Doors != [4]bool{}:
-			seen["gang"] = true
+		case card == cardGold && p.Treasure <= gold:
+			t.Fatal("mynten gav inget guld")
+		case card == cardPotion && p.Potions != pot+1:
+			t.Fatal("drycken hamnade inte i väskan")
+		case card == cardPassage && r.Doors == [4]bool{}:
+			t.Fatal("ingen hemlig gång")
 		}
-		if !r.Searched {
-			t.Fatal("rummet markerades inte som genomsökt")
+		if r.card != "" {
+			t.Fatalf("kortet %s låg kvar", card)
 		}
 	}
-	for _, k := range []string{"skatt", "dryck", "gang"} {
-		if !seen[k] {
-			t.Errorf("hittade aldrig %s", k)
-		}
+}
+
+// Leken har ett kort för varje rum utom portarna och kammaren, med
+// andelarna i leken.json, och den blandas ur fröet.
+func TestRoomDeckShares(t *testing.T) {
+	g, _, _ := startTwo(t)
+	g.data.Leken.Andelar = map[string]float64{cardMonster: 0.2, cardTrap: 0.3, cardGold: 0.1}
+	g.shuffleRoomDeck()
+	if len(g.roomDeck) != g.deckSize() {
+		t.Fatalf("%d kort för %d rum", len(g.roomDeck), g.deckSize())
+	}
+	n := map[string]int{}
+	for _, c := range g.roomDeck {
+		n[c]++
+	}
+	size := float64(g.deckSize())
+	if n[cardMonster] != int(0.2*size+0.5) || n[cardTrap] != int(0.3*size+0.5) || n[cardGold] != int(0.1*size+0.5) {
+		t.Fatalf("fel antal: %v av %d", n, g.deckSize())
+	}
+	if n[cardEmpty] != g.deckSize()-n[cardMonster]-n[cardTrap]-n[cardGold] {
+		t.Fatalf("tomma kort: %v", n)
 	}
 }
 
@@ -447,7 +469,7 @@ func TestHitChance(t *testing.T) {
 	}
 }
 
-// Den som håller garden är svårare att träffa än den som söker.
+// Den som håller garden är svårare att träffa än den som dricker.
 func TestGuard(t *testing.T) {
 	g, a, b, _ := fightSetup(t, false, true)
 	g.data.Monster.Traff.Garden = -100
@@ -457,22 +479,22 @@ func TestGuard(t *testing.T) {
 	if p.HP != hp {
 		t.Fatal("garden höll inte")
 	}
-	step(g, a, b, actSearch, actWait)
-	if p.HP >= hp {
-		t.Fatal("den som sökte blev inte träffad")
+	p.hurtKind, p.Potions = "", 1
+	step(g, a, b, actDrink, actWait)
+	if p.hurtKind != "varelse" {
+		t.Fatal("den som drack blev inte träffad")
 	}
 }
 
-// En varelse utan lynne låter den som söker vara.
+// En varelse utan lynne låter den som dricker vara.
 func TestCalmCreature(t *testing.T) {
 	g, a, b, m := fightSetup(t, false, true)
 	g.data.monsterType(m.Type).Lynne = 0
 	p := a.player
-	step(g, a, b, actSearch, actWait)
-	// Sökningen kan utlösa en fälla, så det är varelsen som inte får ha
-	// skadat.
-	if p.hurtKind == "varelse" || !g.rooms[2][4].Searched {
-		t.Fatalf("skadad av %q, genomsökt %v", p.hurtKind, g.rooms[2][4].Searched)
+	p.Potions = 1
+	step(g, a, b, actDrink, actWait)
+	if p.hurtKind == "varelse" || p.Potions != 0 {
+		t.Fatalf("skadad av %q, drycker %d", p.hurtKind, p.Potions)
 	}
 }
 
@@ -496,15 +518,17 @@ func TestFleeAndUnprepared(t *testing.T) {
 	g.rooms[2][4].Doors[North] = true
 	g.reveal(4, 1)
 	hp := p.HP
-	// Den som söker igenom rummet medan varelsen står där blir träffad,
-	// men hinner söka.
-	step(g, a, b, actSearch, actWait)
-	if p.HP >= hp || !g.rooms[2][4].Searched {
-		t.Fatal("varelsen fick inget fritt anfall, eller rummet söktes inte")
+	// Den som dricker medan varelsen står där blir träffad, men hinner
+	// dricka.
+	p.Potions = 1
+	pot := p.Potions
+	p.hurtKind = ""
+	step(g, a, b, actDrink, actWait)
+	if p.hurtKind != "varelse" || p.Potions != pot-1 {
+		t.Fatal("varelsen fick inget fritt anfall, eller drycken dracks inte")
 	}
-	// Flykt: ett fritt anfall till, sedan är spelaren ute ur rummet. Det
-	// sökningen hittade (en fälla som håller fast, mörker, rökpulver som
-	// låter en fly utan slag) ska inte störa.
+	_ = hp
+	// Flykt: ett fritt anfall till, sedan är spelaren ute ur rummet.
 	p.Stuck, p.Cellar, p.Dark, p.Poison = 0, 0, 0, 0
 	p.items = nil
 	p.X, p.Y = 4, 2
@@ -945,10 +969,13 @@ func TestWallRejectedAtOnce(t *testing.T) {
 }
 
 // Grannrum har aldrig samma rumstyp, typerna används jämnt, och rummen
-// bredvid en port har ingen fälla.
+// bredvid en port har ingen fälla eller varelse.
 func TestRoomTypesAndSafePorts(t *testing.T) {
 	g, _, _ := startTwo(t)
-	g.data.Regler.Handelsechans = 1
+	g.roomDeck = nil
+	for range g.deckSize() {
+		g.roomDeck = append(g.roomDeck, cardTrap, cardMonster)
+	}
 	for y := range g.size {
 		for x := range g.size {
 			g.reveal(x, y)
@@ -968,8 +995,8 @@ func TestRoomTypesAndSafePorts(t *testing.T) {
 			if y+1 < g.size && g.rooms[y+1][x].TypeID == r.TypeID {
 				t.Fatalf("två %s ovanför varandra vid %d,%d", r.TypeID, x, y)
 			}
-			if g.nextToPort(x, y) && r.Event != "" {
-				t.Fatalf("fälla %s bredvid porten vid %d,%d", r.Event, x, y)
+			if g.nextToPort(x, y) && (r.Event != "" || g.monsterAt(x, y) != nil) {
+				t.Fatalf("fälla %q eller varelse bredvid porten vid %d,%d", r.Event, x, y)
 			}
 		}
 	}
@@ -979,23 +1006,6 @@ func TestRoomTypesAndSafePorts(t *testing.T) {
 	}
 	if len(count) != len(g.data.Rumstyper) || hi-lo > 2 {
 		t.Fatalf("ojämnt fördelade rumstyper: %v", count)
-	}
-}
-
-// Sök i kammaren tar en näve, så att spelarna bara behöver en tangent.
-func TestSearchTakesInTheChamber(t *testing.T) {
-	g, a, b := startTwo(t)
-	pa := a.player
-	g.reveal(g.center(), g.center())
-	pa.X, pa.Y = g.center(), g.center()
-	g.deck = []string{"sover"}
-	g.Act(a, actSearch, 0)
-	if pa.Action != actTake {
-		t.Fatalf("sök i kammaren blev %q, inte en näve", pa.Action)
-	}
-	g.Act(b, actWait, 0)
-	if pa.Treasure <= 0 {
-		t.Fatal("ingen skatt togs")
 	}
 }
 

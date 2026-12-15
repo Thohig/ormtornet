@@ -167,39 +167,6 @@
     }
   ],
 
-  "sok": {
-    "texter": {
-      "skatt": [
-        "Under a loose stone lie a few coins. {antal} gold.",
-        "Something glints in a crack in the wall. {antal} gold, a little sticky."
-      ],
-      "dryck": [
-        "Behind a shelf you find a small flask of red potion. It heals wounds.",
-        "A whole flask, still sealed. You put it in your bag."
-      ],
-      "gang": [
-        "You press a stone and it gives. A secret passage opens to the {riktning}.",
-        "Behind a curtain of dust is a narrow opening to the {riktning}. Its edges are soft."
-      ],
-      "gang_ingen": [
-        "You find the traces of a secret passage, but it leads nowhere."
-      ],
-      "falla": [
-        "You search too thoroughly and set something off."
-      ],
-      "inget": [
-        "You search for a long time but find nothing.",
-        "Dust, dirt and a couple of old buttons. Nothing of value."
-      ],
-      "redan": [
-        "This room has already been searched."
-      ],
-      "inte_har": [
-        "There is nothing to search here."
-      ]
-    }
-  },
-
   "texter": {
     "kort_dryck_hittad": [
       "A red potion"

@@ -134,17 +134,17 @@ let takes = 0, lastPhase = "", lobbySedan = 0, spelade = false;
 // Lynnena. lamna: guldet då den går ut; naevar: hur många nävar den tar,
 // och vid vilken sömn (0 djup, 2 lätt) den slutar; dricka: andelen liv då
 // den dricker; fly: andelen liv då den går ur en strid; vanta: chansen
-// att hålla garden i stället för att anfalla; soka: chansen att söka i ett
-// nytt rum; pvp: chansen att anfalla en annan vandrare; dra: chansen att
+// att hålla garden i stället för att anfalla; oppna: chansen att gå in i
+// ett okänt rum bredvid och vända dess kort (rummens lek); pvp: chansen att anfalla en annan vandrare; dra: chansen att
 // dra tillbaka den som gick ut; lyssna: chansen att gå efter det den hör;
 // fel: chansen att gå åt ett slumpat håll; mitten: hur mycket den drar
 // sig mot mitten.
 const LYNNEN = {
-  forsiktig: { lamna: 20, naevar: 1, sovGrans: 1, dricka: 0.5, fly: 0.4, vanta: 0.3, soka: 0.2, pvp: 0, dra: 0, lyssna: 0.6, fel: 0, mitten: 1 },
-  girig: { lamna: 90, naevar: 8, sovGrans: 2, dricka: 0.34, fly: 0, vanta: 0.1, soka: 0.3, pvp: 0.2, dra: 0.5, lyssna: 0.8, fel: 0, mitten: 1.5 },
-  nyfiken: { lamna: 45, naevar: 2, sovGrans: 1, dricka: 0.4, fly: 0.25, vanta: 0.2, soka: 0.9, pvp: 0.1, dra: 0.3, lyssna: 1, fel: 0, mitten: 0.3 },
-  vild: { lamna: 60, naevar: 3, sovGrans: 2, dricka: 0.25, fly: 0, vanta: 0, soka: 0.2, pvp: 0.8, dra: 1, lyssna: 0.5, fel: 0, mitten: 1 },
-  vilsen: { lamna: 30, naevar: 2, sovGrans: 1, dricka: 0.4, fly: 0.2, vanta: 0.3, soka: 0.4, pvp: 0.1, dra: 0.2, lyssna: 0.3, fel: 0.35, mitten: 0 },
+  forsiktig: { lamna: 20, naevar: 1, sovGrans: 1, dricka: 0.5, fly: 0.4, vanta: 0.3, oppna: 0.2, pvp: 0, dra: 0, lyssna: 0.6, fel: 0, mitten: 1 },
+  girig: { lamna: 90, naevar: 8, sovGrans: 2, dricka: 0.34, fly: 0, vanta: 0.1, oppna: 0.3, pvp: 0.2, dra: 0.5, lyssna: 0.8, fel: 0, mitten: 1.5 },
+  nyfiken: { lamna: 45, naevar: 2, sovGrans: 1, dricka: 0.4, fly: 0.25, vanta: 0.2, oppna: 0.9, pvp: 0.1, dra: 0.3, lyssna: 1, fel: 0, mitten: 0.3 },
+  vild: { lamna: 60, naevar: 3, sovGrans: 2, dricka: 0.25, fly: 0, vanta: 0, oppna: 0.2, pvp: 0.8, dra: 1, lyssna: 0.5, fel: 0, mitten: 1 },
+  vilsen: { lamna: 30, naevar: 2, sovGrans: 1, dricka: 0.4, fly: 0.2, vanta: 0.3, oppna: 0.4, pvp: 0.1, dra: 0.2, lyssna: 0.3, fel: 0.35, mitten: 0 },
 };
 const lynneNamn = (lynneArg || process.env.ORMTORNET_LYNNE || "").toLowerCase().replace("ö", "o");
 const lynne = LYNNEN[lynneNamn] ? lynneNamn : Object.keys(LYNNEN)[Math.floor(Math.random() * 5)];
@@ -299,7 +299,7 @@ function felsteg(val) {
   const fel = [];
   const vaggar = [0, 1, 2, 3].filter((d) => !r.d[d] && r.exit !== d);
   if (vaggar.length) fel.push(["vägg", { a: NESW[slump(vaggar)] }]);
-  if (r.k === "rum" && r.s) fel.push(["sökt", { a: "sok" }]);
+  if (r.k === "rum" && !r.kista) fel.push(["tomhänt", { a: "ta" }]);
   if (r.k === "ingang" && r.exit >= 0 && !r.stangd && m.treasure === 0 && val.a !== NESW[r.exit]) {
     fel.push(["tomport", { a: NESW[r.exit] }]);
   }
@@ -342,7 +342,14 @@ function choose() {
   const others = st.players.filter((p) => p.id !== st.you && p.status === "inne" && !p.hidden && p.x === m.x && p.y === m.y);
   if (others.length && st.pvp === "ja" && Math.random() < L.pvp) return { a: "anfall", m: -others[0].id };
   if (r && (r.k === "kammare" || r.kista) && takes < L.naevar && st.sleep <= L.sovGrans) { takes++; return { a: "ta" }; }
-  if (r && r.k === "rum" && !r.s && Math.random() < L.soka) return { a: "sok" };
+  if (Math.random() < L.oppna) {
+    // Ett okänt rum bredvid, utan varelse: vänd dess kort.
+    const nya = dorrar(r, m.x, m.y).filter((d) => {
+      const nx = m.x + DX[d], ny = m.y + DY[d], rr = room(nx, ny);
+      return (!rr || rr.a) && !(st.monsters || []).some((x) => x.x === nx && x.y === ny);
+    });
+    if (nya.length) return { a: NESW[slump(nya)] };
+  }
   // på väg ut?
   const toExit = bfs((rr) => rr && rr.k === "ingang" && rr.exit >= 0 && !rr.stangd);
   const kammaren = st.rooms.some((rr) => rr.k === "kammare");

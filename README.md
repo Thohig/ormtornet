@@ -273,7 +273,7 @@ varje vägg, och en vägg utan dörr ger en stöt i muren.
 |------------|-----------------------------------|
 | Pilar      | gå åt det hållet                  |
 | Mellanslag | vänta (i strid: håll garden)      |
-| S          | sök igenom rummet, eller ta skatt i skattkammaren |
+| S          | ta skatt i skattkammaren, eller bänd upp kistan med två lås |
 | D          | drick en dryck                    |
 | A          | anfall (i strid)                  |
 | Z          | byt zoom på kartan: Nära, Mellan, Långt, Allt |
@@ -497,7 +497,7 @@ tornet motståndaren: den som anföll dig förra rundan, annars den som kom
 först in i tornet. Panelen Nu säger vem. Anfaller båda slår båda, och var
 och en träffar med sin chans. Den som inte anfaller kan bli träffad även om
 den går ut ur rummet; den som väntar håller garden och är svårare att
-träffa, den som söker eller dricker lättare. Varje träff kostar 1 liv och river
+träffa, den som dricker eller tar skatt lättare. Varje träff kostar 1 liv och river
 åt sig en tredjedel av motståndarens guld (minst 1). Den som dödar tar allt.
 Hur mycket någon bär syns inte, men man får en vink när man möter dem,
 som också säger om hen bär mer eller mindre än du.
@@ -570,7 +570,7 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
 - **Föremålen** har var sin bild. Kortet har föremålets namn och vad det
   gör. Visar ett förbannat föremål
   sin baksida vänds kortet en gång till och blir mörkt.
-- **Drycker** och **guld** du hittar när du söker, och drycken du
+- **Drycker** och **guld** du hittar när du vänder ett rums kort, och drycken du
   dricker, ger var sitt kort. Siffrorna står på kortets rader.
 - **Källarvalven** ger ett kort när du kommer upp; att du föll ner står
   på fällans kort. Försöker du gå när du sitter fast svarar panelen att
@@ -710,7 +710,7 @@ lönar sig att lära sig varelserna:
 
 - **vänta** (mellanslag) är att hålla garden: varelsen träffar sämre
   (`garden`), och du slår inte,
-- **sök** och **drick** går, men varelsen träffar lättare (`oberedd`),
+- **drick** och **ta** går, men varelsen träffar lättare (`oberedd`),
 - **gå** är att fly: varelsen kanske slår mot din rygg innan du är ute.
 
 Står du still utan att välja något hålls ingen garden. Besegrar du en
@@ -769,9 +769,17 @@ Du har 7 liv på svårigheten Normal, och klassen kan ge fler (legoknekten
 har 8). Den som når noll liv dör. Alla börjar med en dryck, och
 Örtkvinnan med två.
 
-Ett vanligt rum kan sökas igenom en gång (S). Man kan hitta skatt, en dryck,
-ett föremål, en hemlig gång till ett grannrum, eller utlösa en fälla. En
-dryck (D) ger tillbaka 2 liv och tar bort gift.
+**Rummens lek** (`leken.go`, `data/leken.json`, docs/rummens-lek.md):
+tornet har ett kort för varje rum utom portarna och kammaren, blandat ur
+fröet. När ett rum byggs drar det sitt kort. En varelse står där från
+början och syns innan man går in, en fälla slår till på den som går in
+först, och resten vänds av den som går in först: mynt (5–15 guld), en
+dryck, ett föremål, en hemlig gång eller ingenting. Andelarna står i
+`leken.json` som delar av antalet rum: på 9 × 9 är det 15 varelser, 24
+fällor, 8 mynt, 5 föremål, 4 drycker, 4 gångar och 16 tomma. När ett slag
+är slut är det slut. Rummen bredvid portarna drar aldrig en varelse eller
+en fälla, och ett varsel drar rummets kort redan när det ges. Det finns
+inget att söka efter. En dryck (D) ger tillbaka 2 liv och tar bort gift.
 
 ### Föremål
 
@@ -843,8 +851,8 @@ vandringen i delarna verkar vidare, med sina förbannelser
 | Den svarta pärlan + kronan av rost | Kronan med pärlan | värd 100 i stället för 70, med båda förbannelserna |
 
 Namn, texter, hur ofta de dyker upp och hur länge de håller står i
-`data/foremal.json`, och hur ofta man hittar ett när man söker under
-`sok` → `vikter` → `foremal` i `fallor.json`.
+`data/foremal.json`, och hur många föremålskort rummens lek har under
+`andelar` → `foremal` i `leken.json`.
 
 Om du laddar om sidan får du tillbaka din vandrare: sidan kommer ihåg namnet
 tornet gav dig, i fliken och i webbläsaren. Efter 12 timmar utan spel glöms
@@ -1015,7 +1023,8 @@ Föremålen och klasserna visas med sina beskrivningar och behöver inget
 `bok`. Se [docs/vandrarens-bok.md](docs/vandrarens-bok.md).
 
 - `texter.json` rum, beskrivningar, allmänna texter och introts väntetid. Varje rumstyp har sin inredning på kartan under `modell.inredning`, med namnen i `klient/src/inredning.ts`
-- `fallor.json` regler (liv, chans för händelse, drycker, hur länge spåren syns, solen som sjunker fortare när hälften är ute eller döda och hur nära man kommer upp ur källarvalven), fällor och sökresultat
+- `fallor.json` regler (liv, drycker, hur länge spåren syns, solen som sjunker fortare när hälften är ute eller döda och hur nära man kommer upp ur källarvalven) och fällor
+- `leken.json` rummens lek: andelen av varje slag av kort, guldet på ett myntkort och texterna när ett kort vänds
 - `ormen.json` ormkorten, skatten i kammaren och vad som händer när ormen vaknar
 - `handelser.json` tornets slumpade händelser och deras spelkort (se
   [docs/handelser.md](docs/handelser.md))
@@ -1085,8 +1094,8 @@ Titeln är `sidans_titel` i `data/spelarsidan.json`.
 ### Svårighet
 
 `svarighet.json` har fyra förval: Lätt, Normal, Svår och Mardröm. Ett förval
-kan ändra antal liv (`liv`), chansen för en fälla (`fallchans`) och för en
-varelse (`varelsechans`) i ett nytt rum, antalet sovkort (`sovkort`) och
+kan ändra antal liv (`liv`), andelen fällor (`fallchans`) och varelser
+(`varelsechans`) i rummens lek, antalet sovkort (`sovkort`) och
 vakna-kort (`vaknakort`) i ormleken, skadan när ormen vaknar (`ormskada`)
 och hur stor andel av skatten som går förlorad (`skatt_forlust`). `skada`
 läggs till skadan från alla fällor och varelser som skadar (ingen skadar
@@ -1124,7 +1133,8 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `activity.go` autostopp för ett bortglömt torn
 - `takeover.go` AI tar över en frånvarande vandrare eller en som står still
 - `pvp.go` strid mellan vandrare
-- `events.go` fällor, sökande och drycker
+- `events.go` fällor och drycker
+- `leken.go` rummens lek: korten, hur de dras och vänds
 - `serpent.go` skattkammaren och ormkorten
 - `monster.go` varelser, strider och hur varelserna vandrar
 - `reveal.go` avslöjandet: nivåer, ledtrådar och epilog
@@ -1363,7 +1373,7 @@ rad som börjar med `RESULTAT`.
 
 Varje robot har ett **lynne** som avgör hur den spelar: `forsiktig` går ut
 tidigt och flyr ur strider, `girig` tar nävar tills ormen nästan vaknar,
-`nyfiken` söker överallt och går efter allt den hör, `vild` slåss med alla
+`nyfiken` går in i alla okända rum bredvid och går efter allt den hör, `vild` slåss med alla
 och drar tillbaka den som gick ut, och `vilsen` går ofta fel. Lynnet står
 efter namnet (`Alva:girig`) eller i `ORMTORNET_LYNNE`, och annars lottas
 det. Alla lynnen lyssnar: en riktning i det de hör drar dem dit, och det
@@ -1371,7 +1381,7 @@ står på en rad som börjar med `HÖR` (docs/manskliga-provspelare.md).
 Med `ORMTORNET_TAKT=manniska` tänker robotarna som människor, oftast 2–8
 sekunder och ibland så länge att rundan går ut (`HANN INTE`), och låter
 ibland tiden välja klass; förval är den snabba takten. I båda takterna
-trycker de ibland fel, mot en vägg, i ett genomsökt rum eller tomhänta mot
+trycker de ibland fel, mot en vägg, S i ett vanligt rum eller tomhänta mot
 porten, eller ändrar sig, på en rad som börjar med `FELSTEG`; raden efter
 visar vad tornet svarade.
 

@@ -415,7 +415,7 @@ func TestStoryBothBooksNoGoldTwice(t *testing.T) {
 	g.chron = nil
 	g.round = 4
 	pb.Treasure = 30
-	g.goldNote(pb, "sok", 30, "rum", "ett kallt rum")
+	g.goldNote(pb, "mynt", 30, "rum", "ett kallt rum")
 	g.round = 7
 	pa.Treasure, pb.Treasure = 12, 18
 	g.goldNote(pa, "slag", 12, "namn", pb.Name)

@@ -1,6 +1,6 @@
 {
   "ai": {
-    "_om": "Datorstyrda vandrare. Personligheterna turas om: den första datorspelaren får den första personligheten, nästa den andra och så vidare. Namnen väljs i tur och ordning. ga_hem_vid_liv och drick_vid_liv gäller för liven i fallor.json och räknas om efter vandrarens egna liv, så att de passar både klasser och svårigheter. guldlust är chansen att gå efter guldet där någon dog, när skriket lät som mynt.",
+    "_om": "Datorstyrda vandrare. Personligheterna turas om: den första datorspelaren får den första personligheten, nästa den andra och så vidare. Namnen väljs i tur och ordning. ga_hem_vid_liv och drick_vid_liv gäller för liven i fallor.json och räknas om efter vandrarens egna liv, så att de passar både klasser och svårigheter. guldlust är chansen att gå efter guldet där någon dog, när skriket lät som mynt. oppna_chans är chansen att gå in i ett okänt rum bredvid och vända dess kort när det finns tid.",
     "namn": ["Ingrid", "Sigge", "Ylva", "Tore", "Märta", "Gösta", "Hedvig", "Folke", "Sigrid", "Alrik"],
 
     "personligheter": [
@@ -10,7 +10,7 @@
         "marginal": 1,
         "skatt_mal": 160,
         "ta_vid_somn": [1.0, 0.7, 0.25],
-        "sok_chans": 0.08,
+        "oppna_chans": 0.25,
         "fly_marginal": 0,
         "ga_hem_vid_liv": 2,
         "drick_vid_liv": 2,
@@ -23,7 +23,7 @@
         "marginal": 4,
         "skatt_mal": 80,
         "ta_vid_somn": [1.0, 0.3, 0.0],
-        "sok_chans": 0.2,
+        "oppna_chans": 0.15,
         "fly_marginal": 1,
         "ga_hem_vid_liv": 3,
         "drick_vid_liv": 3,
@@ -36,7 +36,7 @@
         "marginal": 3,
         "skatt_mal": 90,
         "ta_vid_somn": [1.0, 0.3, 0.0],
-        "sok_chans": 0.7,
+        "oppna_chans": 0.6,
         "fly_marginal": 1,
         "ga_hem_vid_liv": 3,
         "drick_vid_liv": 3,

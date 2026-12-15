@@ -177,7 +177,6 @@ func TestBotGoesForTheGold(t *testing.T) {
 		}
 		r := putInRoom(g, p, 2, g.center())
 		r.Doors = [4]bool{false, true, false, true}
-		r.Searched = true
 		g.sun = 4 * g.size
 		p.deaths = []heardDeath{{x: 1, y: g.center(), coins: coins, name: "Bo", round: g.round}}
 		return g, p

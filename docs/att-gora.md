@@ -155,7 +155,8 @@ sorter och inga riktigt lätta:
 Chanskort vid sökning (förslag 2026-11-22). *Stort:* det ändrar sökandet
 helt. Utvecklat till ett eget förslag 2026-12-15 som ersätter sökandet:
 [chanskort.md](chanskort.md), och samlat för B, ett kort i varje nytt rum,
-i [rummens-lek.md](rummens-lek.md).
+i [rummens-lek.md](rummens-lek.md). *Rummens lek ersätter sökandet sedan
+2026-12-15; punkterna nedan är historik.*
 
 - I stället för att slumpa utfallet efter vikter drar den som söker ett
   kort ur en lek som hela tornet delar, som ormkorten, och kortet visas

@@ -6,6 +6,25 @@ spelar.
 
 ## 2026-12-15
 
+### Rummens lek ersätter sökandet
+
+- Varje rum utom portarna och kammaren har ett kort i rummens lek, som
+  blandas ur fröet när vandringen börjar (`leken.go`, `data/leken.json`,
+  docs/rummens-lek.md, steg 1). En varelse står i rummet när det byggs, en
+  fälla slår till på den som går in först, och mynt, drycker, föremål och
+  hemliga gångar vänds av den som går in först. När ett slag är slut är det
+  slut.
+- Sökandet är borta: draget sök, `sok` i `fallor.json`, slaget `sok` bland
+  spelkorten, `handelsechans`, `monster.chans` och `trygg_vid_porten`. S
+  tar skatt i kammaren och bänder upp kistan som förut.
+- Rummen bredvid portarna får aldrig en varelse eller en fälla. Ett varsel
+  drar rummets kort redan när det ges. Svårigheten ändrar andelen fällor
+  och varelser i leken.
+- Titeln letaren blev banbrytaren, och AI:n och robotarna går ibland in i
+  okända rum för att vända kort.
+- Simuleringen visar hur mycket av guldet som kommer ur leken och hur
+  många kort som är kvar. Regelversionen är 3.
+
 ### Gillret: en fälla man lägger själv
 
 - Ett nytt föremål. Den som bär det och väntar (V) med flit i ett vanligt

@@ -76,7 +76,7 @@ func TestJourneyForTheDead(t *testing.T) {
 	pa, pb := a.player, b.player
 	putInRoom(g, pa, 3, 3)
 	putInRoom(g, pb, 5, 5)
-	step(g, a, b, actSearch, actWait)
+	step(g, a, b, actWait, actWait)
 	if st := g.stateFor(pa); st.Journey != nil {
 		t.Fatal("den levande ser sin vandring mitt i vandringen")
 	}

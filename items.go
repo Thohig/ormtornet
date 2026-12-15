@@ -186,8 +186,6 @@ func (g *Game) findItem(p *Player) {
 	id := g.data.randomItemFor(g.rng, p)
 	t := g.data.itemType(id)
 	if t == nil {
-		g.soundTo(p, "inget")
-		g.searchCard(p, g.data.SearchText("inget"))
 		return
 	}
 	g.soundTo(p, "hitta")

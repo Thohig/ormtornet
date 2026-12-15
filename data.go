@@ -55,20 +55,14 @@ type Trap struct {
 }
 
 type Rules struct {
-	Liv           int     `json:"liv"`
-	Handelsechans float64 `json:"handelsechans"`
-	DryckHelar    int     `json:"dryck_helar"`
-	SokSkattMin   int     `json:"sok_skatt_min"`
-	SokSkattMax   int     `json:"sok_skatt_max"`
-	SparRundor    int     `json:"spar_rundor"` // hur många rundor spåren efter en vandrare syns
+	Liv        int `json:"liv"`
+	DryckHelar int `json:"dryck_helar"`
+	SparRundor int `json:"spar_rundor"` // hur många rundor spåren efter en vandrare syns
 	// StridHorsRum: en strid hörs av den som står högst så många rum bort
 	// (räknat längs raderna och kolumnerna), så att striderna i andra
 	// delar av tornet inte fyller kortet Ljud genom väggarna. 0 är hela
 	// tornet.
 	StridHorsRum int `json:"strid_hors_rum"`
-	// TryggVidPorten: rummen bredvid en port har aldrig en fälla, så att
-	// ingen förlorar liv redan på första steget in.
-	TryggVidPorten bool `json:"trygg_vid_porten"`
 	// Solen sjunker SolFortareSteg handsbredder per runda i stället för en
 	// när minst SolFortareAndel av vandrarna är ute eller döda och minst en
 	// av dem är en människa, så att de inte väntar så länge (provspelet
@@ -97,11 +91,6 @@ type Rules struct {
 type RuleVersion struct {
 	Nr   int    `json:"nr"`
 	Fran string `json:"fran"`
-}
-
-type Search struct {
-	Vikter map[string]int      `json:"vikter"`
-	Texter map[string][]string `json:"texter"`
 }
 
 // Serpent styr ormen i skattkammaren och leken med ormkort.
@@ -150,7 +139,6 @@ type HitRules struct {
 
 // Monsters styr varelserna i tornet och striderna mot dem.
 type Monsters struct {
-	Chans       float64             `json:"chans"`
 	VandraChans float64             `json:"vandra_chans"` // chans per runda att en varelse vandrar av sig själv
 	Spelarskada int                 `json:"spelarskada"`
 	Traff       HitRules            `json:"traff"`
@@ -245,7 +233,7 @@ type Data struct {
 	Texter       map[string][]string `json:"texter"`
 	Regler       Rules               `json:"regler"`
 	Fallor       []Trap              `json:"fallor"`
-	Sok          Search              `json:"sok"`
+	Leken        RoomDeck            `json:"leken"` // rummens lek (leken.go)
 	Ormen        Serpent             `json:"ormen"`
 	Monster      Monsters            `json:"monster"`
 	Avslojande   Reveal              `json:"avslojande"`
@@ -320,7 +308,7 @@ type IntroData struct {
 }
 
 // Filerna i datamappen. Alla läses in i samma struktur; "texter" slås ihop.
-var dataFiles = []string{"texter.json", "fallor.json", "ormen.json", "monster.json", "avslojande.json", "ai.json", "svarighet.json", "klasser.json", "foremal.json", "namn.json", "handelser.json", "spelarsidan.json"}
+var dataFiles = []string{"texter.json", "fallor.json", "ormen.json", "monster.json", "avslojande.json", "ai.json", "svarighet.json", "klasser.json", "foremal.json", "namn.json", "handelser.json", "leken.json", "spelarsidan.json"}
 
 // loadData läser filerna i mappen dir på svenska. Saknas en fil används den
 // inbyggda kopian.
@@ -473,8 +461,8 @@ func mergeData(d, part *Data) {
 	if len(part.Fallor) > 0 {
 		d.Fallor = part.Fallor
 	}
-	if len(part.Sok.Vikter) > 0 {
-		d.Sok = part.Sok
+	if len(part.Leken.Andelar) > 0 {
+		d.Leken = part.Leken
 	}
 	if len(part.Ormen.Kort) > 0 {
 		d.Ormen = part.Ormen
@@ -544,11 +532,6 @@ func (d *Data) trapByMark(mark string) *Trap {
 	return nil
 }
 
-// SearchText väljer en text för ett sökresultat.
-func (d *Data) SearchText(key string, vars ...string) string {
-	return fill(pick(d.Sok.Texter[key]), vars...)
-}
-
 func pick(list []string) string {
 	if len(list) == 0 {
 		return ""
@@ -616,7 +599,7 @@ type Personality struct {
 	Marginal    int       `json:"marginal"`       // extra rundor att ha kvar när den går mot porten
 	SkattMal    int       `json:"skatt_mal"`      // går ut när den bär så här mycket
 	TaVidSomn   []float64 `json:"ta_vid_somn"`    // chans att ta skatt per sömnnivå
-	SokChans    float64   `json:"sok_chans"`      // chans att söka igenom ett rum
+	OppnaChans  float64   `json:"oppna_chans"`    // chans att gå in i ett okänt rum bredvid i stället för mot målet
 	FlyMarginal int       `json:"fly_marginal"`   // flyr när ett slag till (plus så här mycket) kan döda
 	GaHemVidLiv int       `json:"ga_hem_vid_liv"` // går mot porten vid så här lite liv, räknat på liven i datafilerna
 	Klasser     []string  `json:"klasser"`        // klasserna personligheten helst väljer, i tur och ordning

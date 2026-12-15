@@ -2,8 +2,9 @@
 
 Ett samlat förslag, 2026-12-15, som bygger på B i
 [chanskort.md](chanskort.md) och ägarens frågor om spelkorten, striderna,
-kammaren och om allt ska ligga i en lek. Det ersätter chanskort.md om
-det väljs; det dokumentet står kvar för A och C. Inget här är bestämt.
+kammaren och om allt ska ligga i en lek. Det ersätter chanskort.md; det
+dokumentet står kvar för A och C. *Valt 2026-12-15 och byggs i stegen
+nedan; se kolumnen Läge.*
 
 ## Kort sagt
 
@@ -276,14 +277,33 @@ guld som i dag, och att kammaren fortfarande är dit de flesta går.
 
 Varje steg är en commit och kan provas för sig.
 
-| Steg | Vad |
-| --- | --- |
-| 1 | `data/leken.json` och hela rummens lek: varelser, fällor, gåvor och tomma kort. `build` drar kortet; varelser vänds direkt, resten när någon går in. Portarnas hög. Varslen, kartritaren och Fällorna visar sig läser det nedvända kortet. S tas bort. `spawnMonster`, `randomTrap`, `handelsechans`, `sok.vikter`, sökets texter, slaget `sok` och sökets fälla tas bort. AI:n går efter okända rum. Simulering före och efter: faran som i dag, och 15–25 % av guldet ur leken. |
-| 2 | Antalet kort kvar i läget, rubriken för den i samma rum och leken i boken, på båda språken. |
-| 3 | Klasserna och kombinationerna. |
-| 4 | De mörka korten på nivå 2 och 3, källan och kistan, och händelserna som tas bort. Kortbilder och texter. |
-| 5 | (Struket: tornets händelser blir ingen lek, se Frågor, 5.) |
-| 6 | Simulering med 1000 vandringar och justering av antalen. |
+| Steg | Vad | Läge |
+| --- | --- | --- |
+| 1 | `data/leken.json` och hela rummens lek: varelser, fällor, gåvor och tomma kort. `build` drar kortet; varelser vänds direkt, resten när någon går in. Portarnas hög. Varslen, kartritaren och Fällorna visar sig läser det nedvända kortet. S tas bort. `spawnMonster`, `randomTrap`, `handelsechans`, `sok.vikter`, sökets texter, slaget `sok` och sökets fälla tas bort. AI:n går efter okända rum. Simulering före och efter: faran som i dag, och 15–25 % av guldet ur leken. | Byggt 2026-12-15, se nedan. |
+| 2 | Antalet kort kvar i läget, rubriken för den i samma rum och leken i boken, på båda språken. | |
+| 3 | Klasserna och kombinationerna. | |
+| 4 | De mörka korten på nivå 2 och 3, källan och kistan, och händelserna som tas bort. Kortbilder och texter. | |
+| 5 | (Struket: tornets händelser blir ingen lek, se Frågor, 5.) | Struket |
+| 6 | Simulering med 1000 vandringar och justering av antalen. | |
+
+### Steg 1 som det byggdes
+
+- **Portarnas hög** är ingen egen hög: ett rum bredvid en port tar det
+  översta kortet i leken som inte är en varelse eller en fälla. Ett rum
+  som en vandrande varelse bygger tar det översta som inte är en varelse.
+- **En varelse eller en fälla** får sitt slag när rummet byggs, inte när
+  leken blandas, så att tornets förändring gäller fällorna i leken.
+- **S** tar skatt i kammaren och bänder upp kistan, som förut; i ett
+  vanligt rum svarar tornet att det inte finns någon skatt där. Det
+  behövs ingen annan tangent för att ta.
+- **Kammaren** som flyttar lägger rummets kort underst i leken.
+- **Titeln** letaren blev banbrytaren, den som vände flest kort.
+- **AI:n** går ibland in i ett okänt rum bredvid för att vända dess kort
+  (`oppna_chans` i `ai.json`), och robotarna gör likadant (`oppna`).
+- **Simuleringen** (1000 vandringar, frö 1) visar ungefär samma fara: 16 %
+  dör (15 % förut), 68 % kommer ut med skatt (68 %) och de bär 66 guld
+  (63). 12 % av guldet kommer ur leken, under målet; det justeras i
+  steg 6. Omkring 23 av 76 kort är kvar när vandringen är slut.
 
 Steg 1 är det stora: det mesta som rör ett nytt rum i `game.go`,
 `events.go` och `monster.go` ändras, och sökandet försvinner i samma

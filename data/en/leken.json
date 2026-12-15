@@ -1,0 +1,23 @@
+{
+  "_om": "Engelsk översättning av leken.json. Bara texter; siffrorna står i den svenska filen.",
+  "leken": {
+    "texter": {
+      "mynt": [
+        "Coins lie scattered over the floor, as if someone dropped them while fleeing. {antal} gold.",
+        "Something glints in a crack in the wall. {antal} gold, a little sticky.",
+        "Under a loose stone lie a few coins. {antal} gold."
+      ],
+      "dryck": [
+        "A small flask of red potion stands on the floor, unbroken. It heals wounds.",
+        "A whole flask, still sealed, stands in a niche. You put it in your bag."
+      ],
+      "dryck_inte": [
+        "A flask stands in a niche, but you do not trust what someone else has mixed. You leave it."
+      ],
+      "gang": [
+        "A stone in the wall gives when you lean on it. A secret passage opens to the {riktning}.",
+        "Behind a curtain of dust is a narrow opening to the {riktning}. Its edges are soft."
+      ]
+    }
+  }
+}

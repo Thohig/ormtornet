@@ -1,20 +1,17 @@
 {
   "regler": {
     "liv": 7,
-    "handelsechans": 0.45,
     "dryck_helar": 2,
-    "sok_skatt_min": 5,
-    "sok_skatt_max": 30,
     "spar_rundor": 3,
     "strid_hors_rum": 3,
-    "trygg_vid_porten": true,
     "sol_fortare_andel": 0.5,
     "sol_fortare_steg": 2,
     "kallare_upp_inom": 3,
-    "version": 2,
+    "version": 3,
     "versioner": [
       { "nr": 1, "fran": "2026-12-12" },
-      { "nr": 2, "fran": "2026-12-13" }
+      { "nr": 2, "fran": "2026-12-13" },
+      { "nr": 3, "fran": "2026-12-15" }
     ],
     "aldre_regler_dagar": 30
   },
@@ -235,47 +232,6 @@
       ]
     }
   ],
-
-  "sok": {
-    "vikter": {
-      "skatt": 3,
-      "dryck": 2,
-      "gang": 2,
-      "falla": 2,
-      "foremal": 2,
-      "inget": 3
-    },
-    "texter": {
-      "skatt": [
-        "Under en lös sten ligger några mynt. {antal} guld.",
-        "I en springa i väggen glimmar något. {antal} guld, lite klibbiga."
-      ],
-      "dryck": [
-        "Bakom en hylla hittar du en liten flaska med en röd dryck. Den läker sår.",
-        "En hel flaska, fortfarande förseglad. Du stoppar den i väskan."
-      ],
-      "gang": [
-        "Du trycker på en sten som ger efter. En hemlig gång öppnar sig åt {riktning}.",
-        "Bakom ett förhänge av damm finns en smal öppning åt {riktning}. Kanterna är mjuka."
-      ],
-      "gang_ingen": [
-        "Du hittar spåren av en hemlig gång, men den leder ingenstans."
-      ],
-      "falla": [
-        "Du letar för noga och utlöser något."
-      ],
-      "inget": [
-        "Du letar länge men hittar ingenting.",
-        "Damm, smuts och ett par gamla knappar. Inget av värde."
-      ],
-      "redan": [
-        "Det här rummet är redan genomsökt."
-      ],
-      "inte_har": [
-        "Det finns inget att söka igenom här."
-      ]
-    }
-  },
 
   "texter": {
     "kort_dryck_hittad": [

@@ -373,14 +373,14 @@
   ],
   "spelkort": {
     "_om": "Spelkorten (docs/spelkort.md): ordningen säger vilket kort som vänds upp när flera saker händer samma runda. Det första i listan är viktigast; resten blir minikort. Det som händer en själv kommer före det man hör om de andra (skrik, nave, andetag, andra_ut och ljud).",
-    "ordning": ["intrade", "dod", "ut", "ormen", "port", "sol", "varelse", "vandrare", "falla", "gift", "forbannelse", "foremal", "guld", "skrik", "handelse", "andetag", "nave", "gang", "kallare", "ai", "varsel", "ledtrad", "nivabyte", "dryck", "klass", "morker", "sok", "andra_ut", "ljud"],
+    "ordning": ["intrade", "dod", "ut", "ormen", "port", "sol", "varelse", "vandrare", "falla", "gift", "forbannelse", "foremal", "guld", "skrik", "handelse", "andetag", "nave", "gang", "kallare", "ai", "varsel", "ledtrad", "nivabyte", "dryck", "klass", "morker", "andra_ut", "ljud"],
     "berattelse": {
       "_om": "Berättelsen i vandrarnas böcker i slutet (berattelse.go, guldbok.go, docs/berattelsen-i-guldboken.md): krönikans händelser (nycklar) som blir höjdpunkter, med ett spelkort var. En vandrares bok tar bara händelser som handlar om hen. Varje händelse väger sitt slags vikt, och forst mer om den är den första av sitt slag i tornet; vinnare är hur mycket mer en händelse om den som vann väger. Tornets egna händelser, som inte handlar om någon vandrare (en port som sluter sig, tornets händelser), står i böckerna hos dem som var inne när de hände och väger tornet mindre där, så att de bara tar en plats när vandraren inte har mycket eget. De tyngsta tas med, högst per_slag av varje slag och per_vandrare i allt, i den ordning de hände. Varje nyckel berättas med texten ber_ och nyckeln utan kronika_. flera är en text med {antal} när slaget hände flera gånger i tornet. guld är guldbokens slag som höjdpunkten redan berättar i samma runda; de står inte en gång till i guldets väg (för döden bara när den döda bar guld). Att gå ut och bli kvar står i slutet och inte här.",
       "per_vandrare": 4,
       "per_slag": 2,
       "vinnare": 3,
       "tornet": 3,
-      "_titlar": "Raden om var och en i placeringen: en titel går till den som ensam har mest av sitt mått (matt), den första i listan först. Ingen får två, och lika mycket ger ingen titel. Måtten: kammaren (guld ur kammaren), stulet, traffar (slag på vandrare), varelser, fallor, sokt (sökta rum), foremal, ormkort (dragna) och rum (rum på den egna kartan).",
+      "_titlar": "Raden om var och en i placeringen: en titel går till den som ensam har mest av sitt mått (matt), den första i listan först. Ingen får två, och lika mycket ger ingen titel. Måtten: kammaren (guld ur kammaren), stulet, traffar (slag på vandrare), varelser, fallor, kort (kort som vandraren vände i rummens lek), foremal, ormkort (dragna) och rum (rum på den egna kartan).",
       "titlar": [
         {"matt": "kammaren", "text": "ber_titel_kammaren"},
         {"matt": "stulet", "text": "ber_titel_stulet"},
@@ -389,7 +389,7 @@
         {"matt": "rum", "text": "ber_titel_rum"},
         {"matt": "foremal", "text": "ber_titel_foremal"},
         {"matt": "fallor", "text": "ber_titel_fallor"},
-        {"matt": "sokt", "text": "ber_titel_sokt"},
+        {"matt": "kort", "text": "ber_titel_kort"},
         {"matt": "ormkort", "text": "ber_titel_ormkort"}
       ],
       "slag": [
@@ -612,8 +612,8 @@
     "ber_titel_fallor": [
       "fällornas vän"
     ],
-    "ber_titel_sokt": [
-      "letaren"
+    "ber_titel_kort": [
+      "banbrytaren"
     ],
     "ber_titel_ormkort": [
       "den som rörde ormen oftast"
@@ -650,9 +650,9 @@
       "Hen hittade aldrig något guld.",
       "Inget guld fastnade någonsin i hens väska."
     ],
-    "gb_sok": [
-      "{nar} sökte hen igenom {rum} och hittade {guld} guld.",
-      "{nar} låg {guld} guld gömt i {rum}, och hen hittade det."
+    "gb_mynt": [
+      "{nar} låg {guld} guld i {rum}, och hen kom dit först.",
+      "{nar} hittade hen {guld} guld på golvet i {rum}."
     ],
     "gb_varelse": [
       "{nar} fällde hen {varelse} och tog {guld} guld.",
@@ -716,8 +716,8 @@
     "gb_tappade": [
       "{nar} föll hen, och {guld} guld blev liggande på golvet."
     ],
-    "gb_flera_sok": [
-      "{nar} gav hen sig ut att leta, och {antal} sökta rum gav {guld} guld i allt."
+    "gb_flera_mynt": [
+      "{nar} kom hen först till mynten i {antal} rum och fick {guld} guld i allt."
     ],
     "gb_flera_varelse": [
       "{nar} började en jakt: hen fällde {antal} varelser och tog {guld} guld."
@@ -772,8 +772,8 @@
     "gb_plats": [
       "Det räckte till plats {plats} av {antal}."
     ],
-    "gb_rad_sok": [
-      "Sökte igenom {rum}."
+    "gb_rad_mynt": [
+      "Hittade mynt i {rum}."
     ],
     "gb_rad_varelse": [
       "Fällde {varelse}."
@@ -804,6 +804,9 @@
     ],
     "gb_rad_lost_orm": [
       "Tog upp guld där ormen hade legat."
+    ],
+    "gb_rad_pol": [
+      "Klev ner i en pöl som fräste."
     ],
     "gb_rad_tappade": [
       "Föll, och guldet blev liggande."
@@ -927,9 +930,6 @@
     ],
     "kort_somnar_falla": [
       "Fällan sover"
-    ],
-    "kort_sok": [
-      "Du söker"
     ],
     "kort_ljud": [
       "Ljud genom väggarna"
@@ -1121,8 +1121,8 @@
     "kronika_del_fallor": [
       "fällor {antal}"
     ],
-    "kronika_del_sokt": [
-      "sökta rum {antal}"
+    "kronika_del_kort": [
+      "öppnade rum {antal}"
     ],
     "kronika_del_traffar": [
       "träffar på vandrare {antal}"
@@ -1479,7 +1479,6 @@
     "sam_inget": ["Du tvekade och blev stående."],
     "sam_vanta": ["Du väntade."],
     "sam_ta": ["Du sträckte dig efter skatten."],
-    "sam_sok": ["Du sökte i rummet."],
     "sam_drick": ["Du drack en dryck."],
     "sam_anfall": ["Du anföll."],
     "sam_anfall_vandrare": ["Du anföll {namn}."],

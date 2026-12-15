@@ -40,11 +40,10 @@ const (
 
 // Drag en spelare kan välja under en runda.
 const (
-	actWait   = "vanta"
-	actTake   = "ta"
-	actPull   = "dra" // dra tillbaka den som har gått ut (vandrarhandelser.go)
-	actSearch = "sok"
-	actDrink  = "drick"
+	actWait  = "vanta"
+	actTake  = "ta"
+	actPull  = "dra" // dra tillbaka den som har gått ut (vandrarhandelser.go)
+	actDrink = "drick"
 )
 
 // Det figuren på kartan gör, utöver dragen: håller garden i en strid och
@@ -307,9 +306,9 @@ type Room struct {
 	HasExit  bool
 	Kind     string // "rum", "ingang" eller "kammare"
 	TypeID   string
-	Event    string // fälla som väntar på den som först går in
-	Mark     string // tecken som visar att en fälla har slagit till
-	Searched bool
+	Event    string     // fälla som väntar på den som först går in
+	Mark     string     // tecken som visar att en fälla har slagit till
+	card     string     // det nedvända kortet ur rummens lek (leken.go)
 	Walked   bool       // någon har gått in i rummet; en port är annars bara känd för den som började där
 	trail    trail      // den som senast gick ut ur rummet, för spåren
 	items    []string   // föremål som någon har lämnat här
@@ -467,8 +466,9 @@ type Game struct {
 	// skild från tornets, eftersom AI:n väljer när dess tidtagare går och
 	// ordningen mellan AI-spelarna beror på klockan. Så beror tornets slump
 	// bara på dragen, och en vandring går att spela upp igen (spelaom.go).
-	botRng *rand.Rand
-	moves  *moveLog // vandringens drag, för att spela upp den igen (spelaom.go)
+	botRng   *rand.Rand
+	roomDeck []string // rummens lek, det översta kortet först (leken.go)
+	moves    *moveLog // vandringens drag, för att spela upp den igen (spelaom.go)
 	// snareLine är raden fällans kort får när ett gillra slår till (gillret.go).
 	snareLine   string
 	seed        uint64 // fröet för den pågående vandringen
@@ -631,18 +631,13 @@ func (g *Game) build(x, y int, spawn bool) *Room {
 		undecided = append(undecided[:i], undecided[i+1:]...)
 	}
 	g.keepWayOut(x, y)
-	// Händelse: en varelse, en fälla eller ingenting. Har ett varsel redan
-	// sagt vad som väntar blir det så.
+	// Rummets kort ur rummens lek (leken.go). Har ett varsel redan dragit
+	// det blir det så.
 	if r.omen != "" {
 		g.fulfilOmen(r, x, y)
 		return r
 	}
-	if !(spawn && g.spawnMonster(x, y)) && !(g.data.Regler.TryggVidPorten && g.nextToPort(x, y)) &&
-		g.rng.Float64() < g.data.Regler.Handelsechans {
-		if t := g.randomTrap(); t != nil {
-			r.Event = t.ID
-		}
-	}
+	g.dealRoomCard(r, x, y, spawn)
 	return r
 }
 
@@ -1124,7 +1119,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 			if !g.knowsRoom(me, x, y) || (blind && (x != me.X || y != me.Y)) {
 				continue
 			}
-			rv := roomView{X: x, Y: y, D: r.Doors, K: r.Kind, Exit: -1, Mark: r.Mark, S: r.Searched}
+			rv := roomView{X: x, Y: y, D: r.Doors, K: r.Kind, Exit: -1, Mark: r.Mark}
 			if t := g.data.trapByMark(r.Mark); t != nil {
 				rv.MarkI = t.ID
 			}
@@ -1637,6 +1632,7 @@ func (g *Game) startGame() {
 	g.clueDeals, g.omens = 0, nil
 	g.portClock, g.portNext = 0, -1
 	g.buildDeck()
+	g.shuffleRoomDeck()
 	g.level = 1
 	g.graceUsed = false
 	g.sunFaster = false
@@ -1760,11 +1756,6 @@ func (g *Game) actPlayer(p *Player, a string, monsterID int) {
 		return
 	}
 	room := &g.rooms[p.Y][p.X]
-	// Sök tar en näve i kammaren: där finns inget annat att söka efter, och
-	// spelarna behöver bara en tangent för båda.
-	if a == actSearch && (room.Kind == "kammare" || room.chest > 0) {
-		a = actTake // och bänder upp kistan med två lås
-	}
 	switch a {
 	case actAttack:
 		if g.monsterAt(p.X, p.Y) == nil {
@@ -1801,15 +1792,6 @@ func (g *Game) actPlayer(p *Player, a string, monsterID int) {
 	case actTake:
 		if room.Kind != "kammare" && room.chest == 0 {
 			g.answerTo(p, g.data.Text("ingen_skatt_har"), "dim")
-			return
-		}
-	case actSearch:
-		if room.Kind != "rum" {
-			g.answerTo(p, g.data.SearchText("inte_har"), "dim")
-			return
-		}
-		if room.Searched {
-			g.answerTo(p, g.data.SearchText("redan"), "dim")
 			return
 		}
 	case actDrink:
@@ -1862,7 +1844,7 @@ func (g *Game) resolve() {
 	for _, p := range g.players {
 		if p != nil && p.Status == statusIn {
 			active = append(active, p)
-			if p.Cellar == 0 && (isCombatAction(p.Action) || p.Action == actTake || p.Action == actSearch || p.Action == actDrink) {
+			if p.Cellar == 0 && (isCombatAction(p.Action) || p.Action == actTake || p.Action == actDrink) {
 				p.did = p.Action
 			} else if p.Cellar == 0 && p.Stuck > 0 {
 				p.did = didStuck // sliter i benen (docs/vandrarnas-grafik.md)
@@ -2061,8 +2043,6 @@ func (g *Game) playTurn(p *Player) {
 		g.take(p)
 	case a == actPull:
 		g.pullBack(p)
-	case a == actSearch:
-		g.search(p)
 	case a == actDrink:
 		g.drink(p)
 	case p.Status != statusIn:
@@ -2197,6 +2177,10 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	} else {
 		g.soundTo(p, "steg")
 		g.noticeTrail(p) // i ett nytt rum har ingen gått förut
+	}
+	// Den som går in först vänder rummets kort (leken.go).
+	if isNew && p.X == nx && p.Y == ny && p.Status == statusIn {
+		g.flipRoomCard(p)
 	}
 	// Ett gillra slår till på den som går in, i ett nytt rum eller ett känt.
 	if p.X == nx && p.Y == ny && p.Status == statusIn {

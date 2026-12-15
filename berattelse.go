@@ -48,7 +48,7 @@ var titleMeasures = map[string]func(p *Player) int{
 	"traffar":  func(p *Player) int { return p.stats.hits },
 	"varelser": func(p *Player) int { return p.stats.kills },
 	"fallor":   func(p *Player) int { return p.stats.traps },
-	"sokt":     func(p *Player) int { return p.stats.searched },
+	"kort":     func(p *Player) int { return p.stats.flipped },
 	"foremal":  func(p *Player) int { return p.stats.items },
 	"ormkort":  func(p *Player) int { return len(p.stats.draws) },
 	"rum": func(p *Player) int {

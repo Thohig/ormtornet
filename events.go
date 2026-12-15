@@ -227,65 +227,6 @@ func (g *Game) leaveCellar(p *Player) {
 	g.announceMonster(p)
 }
 
-// search letar igenom rummet. Varje rum kan bara genomsökas en gång.
-func (g *Game) search(p *Player) {
-	room := &g.rooms[p.Y][p.X]
-	if room.Kind != "rum" || room.Searched {
-		return
-	}
-	room.Searched = true
-	p.stats.searched++
-	outcome := weighted(g.rng, g.data.Sok.Vikter)
-	if outcome == "inget" && g.rng.Float64() < g.classVal(p, "foremal_i_stallet", 0) {
-		outcome = "foremal" // tjuven hittar oftare något
-	}
-	switch outcome {
-	case "skatt":
-		lo, hi := g.data.Regler.SokSkattMin, g.data.Regler.SokSkattMax
-		n := lo + g.rng.IntN(max(1, hi-lo+1))
-		n = max(1, int(float64(n)*g.classVal(p, "sok_guld", 1)))
-		p.Treasure += n
-		g.goldNote(p, "sok", n, "rum", g.roomShort(room))
-		g.soundTo(p, "skatt")
-		text := g.data.SearchText("skatt", "antal", strconv.Itoa(n), "skatt", strconv.Itoa(p.Treasure))
-		g.cardLog(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.Text("kort_guld"), Text: text})
-	case "dryck":
-		if g.classVal(p, "inga_drycker", 0) > 0 {
-			g.soundTo(p, "inget")
-			g.searchCard(p, g.data.SearchText("inget"))
-			return
-		}
-		p.Potions++
-		g.soundTo(p, "hitta")
-		text := g.data.SearchText("dryck")
-		g.cardLog(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_dryck_hittad"), Text: text})
-	case "gang":
-		if d, ok := g.secretPassage(p.X, p.Y); ok {
-			g.soundAll("gang")
-			g.lineCard(p, "gang", "gang", g.data.Text("kort_gang"), g.data.SearchText("gang", "riktning", g.data.Riktningar[d]), "syn", false)
-		} else {
-			g.soundTo(p, "inget")
-			g.searchCard(p, g.data.SearchText("gang_ingen"))
-		}
-	case "foremal":
-		g.findItem(p)
-	case "falla":
-		g.prefaceCard(p, g.data.SearchText("falla"))
-		g.trigger(p, g.data.randomTrap(g.rng), 0)
-	default:
-		// Kartritaren hittar alltid en hemlig gång om det går att göra en.
-		if g.is(p, "kartritare") {
-			if d, ok := g.secretPassage(p.X, p.Y); ok {
-				g.soundAll("gang")
-				g.lineCard(p, "gang", "gang", g.data.Text("kort_gang"), g.data.SearchText("gang", "riktning", g.data.Riktningar[d]), "syn", false)
-				return
-			}
-		}
-		g.soundTo(p, "inget")
-		g.searchCard(p, g.data.SearchText("inget"))
-	}
-}
-
 // secretPassage öppnar en vägg mot ett grannrum. Hörn och kammare har fasta
 // dörrar och deras grannar har redan öppningar mot dem.
 func (g *Game) secretPassage(x, y int) (Dir, bool) {

@@ -214,10 +214,9 @@ func TestBetweenEvents(t *testing.T) {
 		r := putInRoom(g, pa, 3, 3)
 		g.monsters = nil
 		r.chest = 50
-		r.Searched = true
 		// Ensam går kistan inte upp.
 		putInRoom(g, pb, 5, 5)
-		step(g, a, b, actSearch, actWait)
+		step(g, a, b, actTake, actWait)
 		if r.chest != 50 {
 			t.Fatal("kistan gick upp för en")
 		}
@@ -225,7 +224,7 @@ func TestBetweenEvents(t *testing.T) {
 		putInRoom(g, pb, 3, 3)
 		g.monsters = nil
 		before := pa.Treasure
-		step(g, a, b, actSearch, actWait)
+		step(g, a, b, actTake, actWait)
 		if r.chest != 0 || pa.Treasure != before+50 {
 			t.Fatalf("kistan %d, Alva bär %d", r.chest, pa.Treasure)
 		}

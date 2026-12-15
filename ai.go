@@ -461,8 +461,12 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	if plenty && g.canSnare(p) && g.botRng.Float64() < 0.5 {
 		return actWait, 0
 	}
-	if known && room.K == "rum" && !room.S && plenty && g.botRng.Float64() < pers.SokChans {
-		return actSearch, 0
+	// Vänd ett kort i ett okänt rum bredvid, om det finns tid och ingen
+	// varelse syns där (rummens lek, leken.go).
+	if plenty && g.botRng.Float64() < pers.OppnaChans {
+		if d, ok := g.botOpenNeighbour(p, bm, room); ok {
+			return dirLetter[d], 0
+		}
 	}
 
 	// Guldet där någon dog, om skriket lät som mynt.
@@ -494,10 +498,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 		return dirLetter[d], 0
 	}
 
-	// Ingen väg framåt: leta efter hemliga gångar, eller vänta.
-	if known && room.K == "rum" && !room.S {
-		return actSearch, 0
-	}
+	// Ingen väg framåt: gå åt något håll, eller vänta.
 	if known {
 		var doors []Dir
 		for d := North; d <= West; d++ {
