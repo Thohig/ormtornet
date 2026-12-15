@@ -41,6 +41,96 @@ Det ger tre saker dagens vikter inte ger:
 3. **Leken ändras med tornet.** När avslöjandet når en ny nivå blandas
    mörkare kort in, så att tornet blir farligare att leta i.
 
+## Ett kort i varje rum, eller bara när man söker?
+
+(Tillagt 2026-12-15 på ägarens fråga.) Det avgör hur rummen skapas, så
+det behöver bestämmas före allt annat.
+
+### Hur ett rum skapas i dag
+
+Ett rum finns inte förrän någon ser in i det eller går dit (`build` i
+`game.go`). Då bestäms, i den ordningen och ur fröet:
+
+1. dörrarna, så att väggarna hänger ihop med grannarna och ingen blir
+   instängd (`keepWayOut`),
+2. om ett varsel redan har sagt vad som väntar: det (`fulfilOmen`),
+3. annars kanske en varelse (`spawnMonster`, chansen `chans` i
+   `data/monster.json`), och om ingen varelse kom, kanske en fälla
+   (`handelsechans` 0,45 i `data/fallor.json`), utom bredvid porten.
+
+Vad man hittar när man söker bestäms inte då, utan först när någon söker
+(`search` i `events.go`). Rummet bär alltså sin fara från början men
+inget fynd.
+
+Kartritaren och händelsen Fällorna visar sig skapar rum innan någon går
+in i dem. Innehållet bestäms ändå då, som när ett varsel ges.
+
+### Tre sätt
+
+**A. Bara när man söker (förslaget ovan).** Rummen skapas som i dag, och
+S drar ett kort.
+
+- Det man vinner: sökandet förblir ett val med ett pris. Man ger en
+  runda, och står en varelse eller en vandrare där är man oberedd. Det är
+  det val striden saknar i dag.
+- Det man förlorar: leken töms långsamt. AI-spelarna söker 1,5 rum per
+  vandring, så fyra vandrare drar ungefär sex kort av fyrtio. Tornet tar
+  då aldrig slut på det goda, och tävlingen om korten märks inte. Leken
+  måste vara mycket mindre än antalet rum, ungefär 12–16 kort, och
+  sökandet måste löna sig mer, för att det ska kännas.
+
+**B. Ett kort varje gång man kommer in i ett nytt rum.** Leken ersätter
+inte bara sökandet utan hela rummets innehåll: varelsen, fällan, guldet
+och fyndet är kort ur samma lek, och den som först kommer in vänder det.
+
+- Det man vinner: ett enda system för allt som finns i tornet, och ett
+  kort för varje rum, vilket är spännande. Leken töms i takt med att
+  tornet upptäcks, så den som går först och snabbt tar det bästa. Att
+  blanda in mörkare kort när tornet förändras gör de sena rummen farligare
+  av sig själv.
+- Det man förlorar: draget S försvinner, och med det valet att stanna och
+  leta. Det enda valet blir vart man går. Varelser och fällor blir lika
+  slumpade som fynden, i stället för att ha egna chanser och regler.
+- Det som måste byggas om: `build` slutar slå om varelse och fälla och
+  drar i stället ett kort. Varslen tar ut sitt kort ur leken i förväg.
+  Rummen bredvid porten drar ur en hög utan faror. Kartritaren och
+  Fällorna visar sig drar kort för rum som ingen har gått in i, så de
+  tömmer leken utan att någon har tagit något. Kortet måste då ligga kvar
+  i rummet tills någon går in. Det är nästan en ny motor för tornet.
+
+**C. Kortet läggs i rummet när det skapas, och S vänder det.** Ett
+mellanting: när ett rum skapas dras ett kort ur leken och läggs
+osynligt i rummet. Varelser och fällor bestäms som i dag. Den som söker
+vänder kortet som ligger där.
+
+- Det man vinner: leken töms i takt med att tornet upptäcks, som i B, så
+  det goda tar slut och de rum som skapas sent får de mörkare korten. Men
+  kortet ligger kvar tills någon söker, så sökandet är kvar som val, med
+  risken i striden från A. Ett rum som andra har gått förbi utan att söka
+  kan fortfarande ha det bästa kortet; det blir en anledning att gå
+  tillbaka, och att söka där någon annan just har gått.
+- Det man förlorar: lite av överraskningen. Det man hittar var bestämt
+  innan man kom, som med varslen i dag.
+- Det som måste byggas: `build` drar ett kort och lägger det i rummet
+  (ett fält bredvid `Event`), efter dörrarna och faran. `search` vänder
+  det i stället för att slumpa. Leken är lika stor som antalet sökbara
+  rum, så varje rum får precis ett kort. Kartritaren och Fällorna visar
+  sig drar kort för rummen de skapar, men korten ligger kvar där, så
+  ingen förlorar något. Slagrutan, om den byggs, kan läsa kortet.
+
+### Förslaget
+
+**C.** Den behåller sökandet som ett val, och med det striden runt det,
+men ger leken den tävling som A saknar: tornet tar slut på det goda när
+det upptäcks, inte när någon söker. Rummen skapas som i dag, med en rad
+till. B är ett större spel och värt att pröva senare, men det tar bort
+ett av de få valen man har i ett rum.
+
+Väljs C ändras avsnitten nedan så här: leken dras när rummen skapas och
+inte när man söker; antalet kort som är kvar säger hur mycket av tornet
+som är okänt, snarare än hur mycket som är taget; och de mörkare korten
+på nivå 2 och 3 hamnar i de rum som skapas därefter.
+
 ## Leken
 
 - **En lek för hela tornet**, gemensam för alla. En lek per vandrare
@@ -200,11 +290,13 @@ Varje steg är en commit och kan provas för sig.
 
 ## Frågor
 
-1. En lek för hela tornet eller en per vandrare? Förslaget: en för hela
+1. Ett kort i varje rum, bara när man söker, eller kortet i rummet när
+   det skapas (A, B eller C)? Förslaget: C.
+2. En lek för hela tornet eller en per vandrare? Förslaget: en för hela
    tornet.
-2. Ska antalet kort kvar synas? Förslaget: ja, men inte vilka.
-3. Ska den i samma rum se vad man drog? Förslaget: ja, rubriken.
-4. Ska röret i väggen och gömstället vara med från början, eller vänta?
+3. Ska antalet kort kvar synas? Förslaget: ja, men inte vilka.
+4. Ska den i samma rum se vad man drog? Förslaget: ja, rubriken.
+5. Ska röret i väggen och gömstället vara med från början, eller vänta?
    Förslaget: vänta.
-5. Ska striderna ge mer guld, om leken gör att det finns mindre att
+6. Ska striderna ge mer guld, om leken gör att det finns mindre att
    hitta sent? Förslaget: mät först (steg G).
