@@ -6,3 +6,6 @@ klient/node_modules
 *.blend1
 /trailer/
 __pycache__/
+/modeller/figurer/*.blend
+/modeller/figurer/export/*.blend
+/modeller/figurer/export/kontroll/
