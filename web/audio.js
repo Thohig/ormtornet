@@ -588,6 +588,19 @@ const Sound = (() => {
         }, i * 110 + Math.random() * 80);
       }
     },
+    sur_pol() {
+      // Ett fräsande som klingar av.
+      const f = noiseHit(white, "highpass", 5000, 0.09, 0.05, 1.6, true);
+      f.frequency.linearRampToValueAtTime(2500, ctx.currentTime + 1.6);
+      for (let i = 0; i < 6; i++) setTimeout(() => noiseHit(white, "bandpass", 6000 + Math.random() * 2000, 0.04, 0.002, 0.04, false), 100 + i * 140);
+    },
+    tander() {
+      // Sten som slår ihop, två gånger.
+      [0, 0.16].forEach((d) => setTimeout(() => {
+        noiseHit(white, "lowpass", 700, 0.4, 0.002, 0.18, false);
+        tone(90, 50, "square", 0.08, 0.002, 0.12, false);
+      }, d * 1000));
+    },
     skinn() {
       // Torrt prassel.
       for (let i = 0; i < 14; i++) {

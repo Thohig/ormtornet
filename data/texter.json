@@ -685,6 +685,12 @@
     "gb_lost_orm": [
       "{nar} hittade hen {guld} guld där ormen hade legat."
     ],
+    "gb_pol": [
+      "{nar} klev hen ner i en pöl som fräste, och {guld} guld löstes upp i väskan."
+    ],
+    "gb_flera_pol": [
+      "{nar} klev hen ner i fräsande pölar {antal} gånger, och {guld} guld löstes upp."
+    ],
     "gb_tappade": [
       "{nar} föll hen, och {guld} guld blev liggande på golvet."
     ],

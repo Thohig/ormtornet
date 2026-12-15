@@ -132,6 +132,38 @@
       "andra": [
         "An echo rolls through the tower. {namn} is in {rum}, in the {region} part of the tower."
       ]
+    },
+    {
+      "id": "sur_pol",
+      "namn": "The Sour Pool",
+      "kort": "a pool that fizzes",
+      "bok": "A fifth of the gold you carry is eaten away. You lose no life.",
+      "spar_efter": [
+        "A shallow pool on the floor fizzes faintly, and the edges of the stone are dissolved."
+      ],
+      "texter": [
+        "You step straight into a shallow, fizzing pool. The liquid splashes into your bag, and the coins dissolve like sugar.",
+        "The pool looks like water until it starts to fizz around your boots. When you climb out, your bag is lighter."
+      ],
+      "andra": [
+        "Something fizzes in the {region} part of the tower, like iron dropped in acid."
+      ]
+    },
+    {
+      "id": "tander",
+      "namn": "The Teeth",
+      "kort": "two rows of pointed stones",
+      "bok": "You lose a life and are stuck for a round.",
+      "spar_efter": [
+        "Two rows of pointed stones stand up from the floor, with a rag caught between them."
+      ],
+      "texter": [
+        "The floor opens like a jaw, and two rows of pointed stones bite around your foot. It takes a while to prise it loose.",
+        "The stones in the floor rise with a click and grip your leg. You get it loose, but not at once."
+      ],
+      "andra": [
+        "Stone strikes stone in the {region} part of the tower, like a jaw snapping shut."
+      ]
     }
   ],
 

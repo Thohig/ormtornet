@@ -27,7 +27,7 @@ av varje punkt och ordningen 1, 6, 2, 4, 5, 3: [bygg-forst.md](bygg-forst.md).
 4. **Tre lätta varelser:** fladdrarna, fjällhunden och ruvaren (under
    Nya varelser). *Byggt 2026-12-15.*
 5. **Två mildare fällor:** den sura pölen och tänderna (under Nya
-   fällor).
+   fällor). *Byggt 2026-12-15.*
 6. **Webbläsarprovet i CI** (under Tekniskt). *Byggt 2026-12-15.*
 
 ## Att göra

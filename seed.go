@@ -52,4 +52,3 @@ func (g *Game) towerForNext() {
 	g.reseed(g.nextSeed)
 	g.newTower()
 }
-

@@ -141,6 +141,21 @@ ${[[30, 70, 18], [56, 64, 22], [76, 74, 14], [44, 50, 14], [64, 46, 12], [20, 54
 ${[[30, 66], [44, 72], [56, 62], [66, 70], [40, 60], [58, 74]].map(([x, y], i) => `<path d="M${x} ${y}q3 -4 6 0t6 0t6 0" fill="none" stroke="${i % 2 ? "#7a8a3a" : GRON}" stroke-width="2.2" stroke-linecap="round"/><circle cx="${x + 18}" cy="${y}" r="1.6" fill="#e8c040"/>`).join("")}`;
 
   // Ett väldigt, genomskinligt skinn som har fastnat runt en.
+  // En grund pöl som fräser, med mynt som löses upp.
+  BILDER.sur_pol = () => `${golv(60)}
+<ellipse cx="50" cy="74" rx="38" ry="14" fill="#5a6a2a" stroke="${BLAECK}" stroke-width="1.2"/>
+<ellipse cx="50" cy="72" rx="30" ry="9" fill="#8a9a3a" opacity="0.7"/>
+${[[34, 70], [46, 74], [60, 69], [68, 76], [40, 78]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="none" stroke="#d8e090" stroke-width="0.9"/>`).join("")}
+<ellipse cx="54" cy="73" rx="4.5" ry="2" fill="#d8b040" opacity="0.6"/><ellipse cx="44" cy="70" rx="3" ry="1.4" fill="#d8b040" opacity="0.35"/>
+${[[40, 58], [52, 54], [62, 60]].map(([x, y]) => `<path d="M${x} ${y}q-3 -6 0 -12q3 -6 0 -12" fill="none" stroke="#b8c070" stroke-width="1" opacity="0.6"/>`).join("")}`;
+
+  // Två rader spetsiga stenar som biter om en fot.
+  BILDER.tander = () => `${golv(56)}
+<path d="M10 64h80v8H10z" fill="#3a2e22"/>
+${[0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M${12 + i * 11} 66l5 -20 5 20z" fill="#b8ac94" stroke="${BLAECK}" stroke-width="0.9"/>`).join("")}
+${[0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M${17 + i * 11} 70l5 18 5 -18z" fill="#a89c84" stroke="${BLAECK}" stroke-width="0.9"/>`).join("")}
+<path d="M44 30q4 22 2 40" stroke="#5a4630" stroke-width="9" stroke-linecap="round"/>`;
+
   BILDER.skinn = () => `${vagg()}
 <path d="M14 30q20 -14 36 0t36 0v50q-18 12 -36 0t-36 0z" fill="#efe6d0" opacity="0.7" stroke="${STEN}" stroke-width="1.2"/>
 ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4].map((c) => `<path d="M${20 + c * 14 + (r % 2) * 7} ${38 + r * 11}q4 -5 8 0" fill="none" stroke="${STEN}" stroke-width="0.9" opacity="0.8"/>`).join("")).join("")}

@@ -192,6 +192,47 @@
       "andra": [
         "Ett eko rullar genom tornet. {namn} är i {rum}, i tornets {region} del."
       ]
+    },
+    {
+      "id": "sur_pol",
+      "namn": "Den sura pölen",
+      "kort": "en pöl som fräser",
+      "bok": "En femtedel av det guld du bär fräts bort. Du förlorar inget liv.",
+      "spar_efter": [
+        "En grund pöl på golvet fräser svagt, och kanterna på stenen är upplösta."
+      ],
+      "vikt": 2,
+      "andel": 0.2,
+      "tecken": "≋",
+      "bild": "sur_pol",
+      "texter": [
+        "Du kliver rakt ner i en grund pöl som fräser. Vätskan stänker upp i väskan, och mynten löses upp som socker.",
+        "Pölen ser ut som vatten tills den börjar fräsa runt kängorna. När du kommer upp är väskan lättare."
+      ],
+      "andra": [
+        "Något fräser i tornets {region} del, som när järn läggs i syra."
+      ]
+    },
+    {
+      "id": "tander",
+      "namn": "Tänderna",
+      "kort": "två rader spetsiga stenar",
+      "bok": "Du förlorar ett liv och sitter fast en runda.",
+      "spar_efter": [
+        "Två rader spetsiga stenar står upp ur golvet, och mellan dem sitter en trasa fast."
+      ],
+      "vikt": 2,
+      "skada": 1,
+      "rundor": 1,
+      "tecken": "⋀",
+      "bild": "tander",
+      "texter": [
+        "Golvet öppnar sig som en käft, och två rader spetsiga stenar biter om din fot. Det tar en stund att bända loss den.",
+        "Stenarna i golvet reser sig med ett klick och griper om benet. Du får loss det, men inte genast."
+      ],
+      "andra": [
+        "Sten slår mot sten i tornets {region} del, som när en käft slår igen."
+      ]
     }
   ],
 

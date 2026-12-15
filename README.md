@@ -762,6 +762,8 @@ visar sedan för alla att något har hänt där.
 | Klocka          | solen sjunker 2 extra steg för alla                 |
 | Mörker          | lyktan slocknar i 4 rundor; du ser bara ditt eget rum |
 | Eko             | alla får veta var du är                             |
+| Sur pöl         | en femtedel av guldet fräts bort, inget liv         |
+| Tänder          | 1 skada och fast i 1 runda                          |
 
 Du har 7 liv på svårigheten Normal, och klassen kan ge fler (legoknekten
 har 8). Den som når noll liv dör. Alla börjar med en dryck, och

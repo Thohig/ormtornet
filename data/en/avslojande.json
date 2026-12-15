@@ -3,6 +3,12 @@
   "avslojande": {
     "varsel": {
       "fallor": {
+        "sur_pol": [
+          "Something fizzes faintly {avstand} to the {riktning}, like a kettle that never boils."
+        ],
+        "tander": [
+          "Stone grinds on stone {avstand} to the {riktning}, like teeth rubbing together."
+        ],
         "fallgaller": [
           "Iron creaks {avstand} to the {riktning}, as when something heavy hangs and waits."
         ],

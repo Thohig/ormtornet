@@ -6,14 +6,20 @@
     "_om_forandring": "Med inställningen Tornet förändras: från nivå 3 får fällorna under fallvikter nya vikter i nya rum (den högsta nivån som inte är över avslöjandets gäller), och på nivå 4 stängs portarna en i taget, var port_stangs_var:e runda, med en varning rundan innan. Den sista porten stängs aldrig.",
     "forandring": {
       "fallvikter": {
-        "3": { "rasande_golv": 4, "roterande": 4, "ormgrop": 4, "skinn": 4 },
-        "4": { "rasande_golv": 5, "roterande": 5, "ormgrop": 5, "skinn": 5 }
+        "3": { "rasande_golv": 4, "roterande": 4, "ormgrop": 4, "skinn": 4, "sur_pol": 1, "tander": 1 },
+        "4": { "rasande_golv": 5, "roterande": 5, "ormgrop": 5, "skinn": 5, "sur_pol": 1, "tander": 1 }
       },
       "port_stangs_var": 3
     },
     "_om_varsel": "Varslen: från nivå 2 är varannan ledtråd ett varsel om ett rum som ingen har varit i, två eller tre steg bort. Rummets innehåll bestäms när varslet ges. Varje fälla och varelse har en text, tomt gäller ett rum utan något. {avstand} är ett av orden under avstand och {riktning} ett väderstreck.",
     "varsel": {
       "fallor": {
+        "sur_pol": [
+          "Något fräser svagt {avstand} åt {riktning}, som en kittel som aldrig kokar."
+        ],
+        "tander": [
+          "Sten gnisslar mot sten {avstand} åt {riktning}, som tänder som gnids mot varandra."
+        ],
         "fallgaller": [
           "Det gnisslar av järn {avstand} åt {riktning}, som när något tungt hänger och väntar."
         ],

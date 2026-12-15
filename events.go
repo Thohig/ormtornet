@@ -95,9 +95,16 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 	switch t.ID {
 	case "fallgaller", "skinn":
 		p.Stuck = max(p.Stuck, t.Rundor)
-	case "ormgrop":
+	case "ormgrop", "tander":
 		p.Stuck = max(p.Stuck, t.Rundor)
 		g.damage(p, t.Skada, true)
+	case "sur_pol":
+		// Guldet fräts bort och hamnar hos ingen. Väskan med dubbel botten
+		// skyddar hälften, som när ormen vaknar.
+		if lost := g.hiddenShare(p, int(float64(p.Treasure)*t.Andel+0.5)); lost > 0 {
+			p.Treasure -= lost
+			g.goldNote(p, "pol", -lost)
+		}
 	case "pilar":
 		g.damage(p, t.Skada, true)
 	case "dimma":

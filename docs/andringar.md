@@ -6,6 +6,18 @@ spelar.
 
 ## 2026-12-15
 
+### Två mildare fällor
+
+- Den sura pölen fräter bort en femtedel av guldet man bär och tar inget
+  liv; guldet hamnar hos ingen, och väskan med dubbel botten skyddar
+  hälften. Tänderna tar ett liv och låser fast en runda
+  (`data/fallor.json`, `andel`, `events.go`, docs/bygg-forst.md, punkt 5).
+- De är vanligare på de första nivåerna: på nivå 3 och 4 väger de 1 när de
+  andra fällorna väger 4 och 5 (`fallvikter`).
+- Kortbilder, ljud, varsel och guldbokens rad på båda språken.
+- 1000 simulerade vandringar: lika många dör (15 %), och de som kommer ut
+  med skatt bär 64 guld i stället för 63.
+
 ### Tre lätta varelser
 
 - Fladdrarna, fjällhunden och ruvaren (`data/monster.json`, med varsel,

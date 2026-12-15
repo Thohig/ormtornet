@@ -31,13 +31,15 @@ type ModelLook struct {
 // Trap är en fälla. Vad den gör styrs av id:t i koden; siffror och texter
 // kommer från datafilen.
 type Trap struct {
-	ID     string   `json:"id"`
-	Namn   string   `json:"namn"` // bara på värdsidan; spelarna får inga namn
-	Kort   string   `json:"kort"` // det spelarna får i stället: "ett galler av spetsiga järnstänger"
-	Vikt   int      `json:"vikt"`
-	Skada  int      `json:"skada"`
-	Rundor int      `json:"rundor"`
-	Sol    int      `json:"sol"`
+	ID     string `json:"id"`
+	Namn   string `json:"namn"` // bara på värdsidan; spelarna får inga namn
+	Kort   string `json:"kort"` // det spelarna får i stället: "ett galler av spetsiga järnstänger"
+	Vikt   int    `json:"vikt"`
+	Skada  int    `json:"skada"`
+	Rundor int    `json:"rundor"`
+	Sol    int    `json:"sol"`
+	// Andel är hur stor del av guldet fällan tar (den sura pölen), 0–1.
+	Andel  float64  `json:"andel,omitempty"`
 	Tecken string   `json:"tecken"`
 	Bild   string   `json:"bild"` // spelkortets motiv (web/kort.js); utan bild gäller id:t
 	Texter []string `json:"texter"`

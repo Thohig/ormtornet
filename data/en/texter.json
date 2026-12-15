@@ -631,6 +631,12 @@
     "gb_lost_orm": [
       "{nar}, they found {guld} gold where the serpent had lain."
     ],
+    "gb_pol": [
+      "{nar}, they stepped into a pool that fizzed, and {guld} gold dissolved in their bag."
+    ],
+    "gb_flera_pol": [
+      "{nar}, they stepped into fizzing pools {antal} times, and {guld} gold dissolved."
+    ],
     "gb_tappade": [
       "{nar}, they fell, and {guld} gold was left lying on the floor."
     ],

@@ -141,6 +141,8 @@ vore en bra fortsättning.
 
 ## 5. Två mildare fällor
 
+*Byggt 2026-12-15. Den sura pölen tar en femtedel, och båda är vanligare på de första nivåerna.*
+
 **Nytta.** Fällorna tar liv eller låser fast en, och början är hård
 (rummen bredvid portarna har inga fällor av det skälet). Tänderna är en
 mildare ormgrop, och den sura pölen tar guld i stället för liv. Den sura
