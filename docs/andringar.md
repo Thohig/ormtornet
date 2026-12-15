@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-15
 
+### Spelkorten efter utvärderingen
+
+En utvärdering av alla spelkort med 200 AI-vandringar (78 % av rundorna
+inne gav ett kort) gav sju steg.
+
+- Det som händer en själv vänds upp före det man hör om de andra: en
+  varelse, en fälla eller ett föremål kommer före ett skrik, en näve,
+  andetagen och att någon annan går ut. Att någon annan går ut har ett
+  eget slag, `andra_ut`, och kommer näst sist, före ljuden
+  (`ordning` under `spelkort` i `data/texter.json`).
+
 ### Du förstår i kortet Sanningen
 
 - Kortet Du förstår på nivå 4 är borta. Förklaringarna av det man har

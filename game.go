@@ -2121,7 +2121,7 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 		g.soundTo(p, "ut")
 		for _, o := range g.players {
 			if o != nil && o != p {
-				g.lineCard(o, "ut", "ut", p.Name, g.data.Text("andra_ut", "namn", p.Name), "info", true)
+				g.lineCard(o, "andra_ut", "ut", p.Name, g.data.Text("andra_ut", "namn", p.Name), "info", true)
 			}
 		}
 		g.hear(p.X, p.Y, "ljud_port", "", "dim", p)
