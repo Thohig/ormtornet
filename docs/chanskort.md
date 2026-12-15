@@ -131,6 +131,187 @@ inte när man söker; antalet kort som är kvar säger hur mycket av tornet
 som är okänt, snarare än hur mycket som är taget; och de mörkare korten
 på nivå 2 och 3 hamnar i de rum som skapas därefter.
 
+## Om B väljs (spånat 2026-12-15)
+
+Ägaren vill se hur spelet förändras med B: ett kort varje gång någon
+kommer in i ett nytt rum, och leken som allt som finns i tornet. Det här
+är tankar, inte beslut.
+
+### Vad tornet blir
+
+I dag har ett nytt rum en fara som bestäms när rummet skapas (20 % en
+varelse, annars 45 % en fälla, utom vid porten), och fynden bestäms först
+när någon söker. Med B finns bara leken. För ett torn på 9 × 9 är det
+ungefär 76 kort, ett för varje rum utom portarna och kammaren:
+
+| Kort | Antal | Som i dag |
+| --- | --- | --- |
+| Varelse | 15 | 20 % av rummen |
+| Fälla | 24 | ungefär 36 % |
+| Mynt | 10 | det man hittar när man söker |
+| Dryck | 4 | |
+| Föremål | 5 | |
+| Hemlig gång | 4 | |
+| Tomt | 14 | rum där inget händer |
+
+Rummen runt portarna drar ur en egen liten hög utan faror, så att ingen
+dör i sitt första steg, som `trygg_vid_porten` i dag.
+
+### Vad som förändras för den som spelar
+
+**Varje nytt rum är ett kort.** I dag är ett nytt rum en risk utan
+belöning, tills man stannar och söker. Med B är det en lott med både
+fara och gåva, och den som kommer först tar den. Det är en ren kapplöpning
+om det okända: kända rum är tomma, och den som går först och snabbt drar
+flest kort. Det belönar den som vågar gå in i det okända och straffar den
+som följer i någons spår.
+
+**Faran tar slut.** Leken har femton varelser och tjugofyra fällor, och
+inte fler. När många fällor redan har slagit till är det tryggare att gå
+in i ett nytt rum. Visar läget hur många kort av varje slag som är kvar
+blir det ett eget spel att räkna kort ("nio varelser kvar, fyra fällor").
+Visar det bara hur många kort som är kvar blir det en känsla mer än en
+uträkning. Förslaget: bara antalet, som i C.
+
+**Draget S försvinner.** Det enda valet i ett tomt rum blir vart man går
+härnäst. Tangenten kan bli ledig, eller få en ny mening: att **lyssna**
+efter vad nästa rum gömmer (en runda, och man får veta om kortet där är
+en fara), så att valet att stanna kvar i ett rum finns kvar i en annan
+form. Det är ett nytt drag och kräver ett eget förslag.
+
+**Guldet kommer från att gå, inte från att stanna.** I dag söker en
+AI-spelare 1,5 rum per vandring. Med B vänder varje vandrare tio till
+tjugo kort. Mynten måste därför vara färre eller mindre, så att guldet i
+leken tillsammans är ungefär det man hittar i dag. Kammaren blir
+viktigare i jämförelse, eftersom leken tar slut men kammaren inte gör
+det.
+
+**Tornet tar slut på överraskningar.** Sent i vandringen är det mesta
+vänt, och då finns bara kammaren, striderna och vandrarna kvar. Det
+passar avslöjandet: de mörkare korten på nivå 2 och 3 blandas in i det
+som är kvar, så att de sista rummen man öppnar är de farligaste.
+
+### Hur rummen skapas
+
+Rummen byggs i dag när någon ser in i dem (`build` i `game.go`), före
+någon går in: kartritaren ser grannrummen, och dörrarna måste bestämmas
+när ett rum blir synligt. Kortet kan därför inte dras när rummet byggs om
+B ska vara "den som kommer in vänder", för då skulle kartritaren och
+Fällorna visar sig ta kort ur leken som ingen har vänt.
+
+Två sätt:
+
+- **Kortet dras när någon går in.** `build` gör bara dörrarna. Den som
+  först kliver in drar överst ur leken (`enterRoom`). Det är det enklaste
+  och ger en ren kapplöpning: ingen vet vad ett rum gömmer, och leken
+  töms i den ordning rummen öppnas.
+- **Kortet dras när rummet byggs men vänds när någon går in.** Som C, men
+  vänds av sig självt. Det behövs för det som ska veta i förväg: varslen,
+  Fällorna visar sig, kartritaren och slagrutan.
+
+Förslaget: **dra när någon går in**, och låt det som vill veta i förväg
+dra kortet tidigare och lägga det upp- eller nedvänt i rummet. Ett varsel
+drar alltså kortet ur leken och lägger det i rummet, som `omen` gör i dag.
+
+### Varelserna
+
+Varelserna är det svåraste:
+
+- I dag finns en varelse i rummet innan någon kommer in, hörs genom
+  väggarna och vandrar mellan rummen (`wanderMonsters`). Kommer den ur ett
+  kort först när någon kliver in försvinner ljuden från varelser i rum
+  som ingen har öppnat, och varningen med dem.
+- **Förslag:** ett varelsekort vänds redan när rummet byggs, alltså när
+  någon ser in i det eller går bredvid det, och varelsen står där från
+  början som i dag. Fällorna och gåvorna vänds när någon går in. Leken är
+  fortfarande en, men varelserna "kliver fram" när rummet syns. Det
+  behåller ljuden och att man kan välja bort ett rum med en varelse i.
+- De vandrande varelserna kommer alltid ur leken. När de är slut är
+  tornet tomt på varelser, och det som finns kvar är det som redan går
+  omkring.
+- Varelsens guld är kvar som i dag. Leken ändrar inte striden, men eftersom
+  det bara finns femton varelser blir varje strid något man kan räkna med.
+
+### Fällorna
+
+- Fällorna vänds när någon går in och slår till som i dag, och lämnar
+  sitt tecken (`Mark`).
+- **Tornet förändras** (fällorna ändras från nivå 3) gäller fällorna i
+  leken och de som ligger nedvända, inte de som redan har slagit till.
+- Sökets fälla, att man letar för noga, försvinner: det finns inget
+  sökande.
+
+### Klasserna
+
+| Klass | Med B |
+| --- | --- |
+| Kartritaren | Ser grannrummen som i dag, och ser om kortet där är en fara (vänt nedåt, med en markering), men inte vilken. |
+| Tjuven | Vänder hen ett tomt kort drar hen ett till, en gång per rum. |
+| Legoknekten, Ormtjusaren | Hälften av myntkortens guld. |
+| Pilgrimen | Ett förbannat föremål läggs underst i leken. |
+| Örtkvinnan | Drycker ur leken ger ett liv till. |
+
+Kartritaren blir starkare än i dag, eftersom att veta var faran ligger är
+värt mer när varje rum är ett kort. Det ska mätas.
+
+### Striden och de andra vandrarna
+
+- Med C och A är det farligt att söka med någon i rummet. Med B finns
+  inget sökande, så den risken försvinner. I stället blir det farligt att
+  **vara först**: den som kliver in i ett nytt rum med en annan vandrare
+  bakom sig vänder kortet, och den andra ser vad det var. Tar man ett
+  föremål eller guld kan den bakom anfalla.
+- Två som kliver in i samma nya rum samma runda: den som avgörs först
+  (ordningen ur fröet, som i dag) vänder kortet. Det är rättvist över
+  många rundor men kan kännas slumpat. Ett alternativ är att båda ser
+  kortet och att det delas, men det belönar samarbete och passar inte den
+  individuella tävlingen.
+
+### Vad som blir enklare
+
+- Ett system för allt i tornet: `spawnMonster`, `randomTrap`,
+  `handelsechans`, `sok.vikter` och `search` ersätts av leken.
+- Varslen blir enklare: de lägger ett kort i ett rum.
+- Boken kan visa leken som den är, med antalen, i stället för chanser.
+
+### Vad som går förlorat
+
+- Valet att stanna och söka, och med det de tysta rundorna där man väger
+  en säker runda mot solen.
+- Att samma frö ger samma rum oavsett i vilken ordning de öppnas. Med B
+  beror innehållet på ordningen, vilket gör vandringar mindre lika
+  varandra men gör det svårare att jämföra två vandringar med samma frö.
+  Uppspelningen fungerar ändå, eftersom dragen avgör ordningen.
+- Svårigheten (`data/svarighet.json`) ändrar i dag chanserna. Med B måste
+  den ändra lekens sammansättning i stället.
+
+### Steg om B väljs
+
+| Steg | Vad |
+| --- | --- |
+| 1 | Leken med dagens chanser som kort, dragen när någon går in. Varelserna vänds när rummet byggs. Simulering före och efter, med samma antal varelser, fällor och guld i genomsnitt. |
+| 2 | Varslen, kartritaren och Fällorna visar sig lägger eller ser kort i rummen. |
+| 3 | S tas bort, eller blir att lyssna (eget förslag). |
+| 4 | Antalet kort kvar i läget, och leken i boken. |
+| 5 | Klasserna, de nya korten och det mörkare på nivå 2 och 3. |
+| 6 | AI:n väljer väg efter okända rum och leken, och en simulering med 1000 vandringar. |
+
+Steg 1 är det stora: det är en ny motor för vad ett rum innehåller, och
+det mesta i `game.go`, `events.go` och `monster.go` som rör ett nytt rum
+ändras.
+
+### Frågor om B
+
+1. Ska varelserna vändas när rummet syns (förslaget) eller när någon går
+   in?
+2. Ska S försvinna, eller bli att lyssna?
+3. Ska läget visa bara antalet kort kvar, eller hur många av varje slag?
+4. Ska två som kliver in i samma rum samtidigt lottas, som förslaget,
+   eller dela?
+5. Ska B provas som ett eget läge först, vid sidan av dagens torn, eller
+   ersätta det direkt? Spelet har bara ett läge i dag, så ett eget läge
+   vore nytt.
+
 ## Leken
 
 - **En lek för hela tornet**, gemensam för alla. En lek per vandrare
@@ -291,7 +472,8 @@ Varje steg är en commit och kan provas för sig.
 ## Frågor
 
 1. Ett kort i varje rum, bara när man söker, eller kortet i rummet när
-   det skapas (A, B eller C)? Förslaget: C.
+   det skapas (A, B eller C)? Förslaget: C. Väljs B gäller också
+   frågorna under Om B väljs.
 2. En lek för hela tornet eller en per vandrare? Förslaget: en för hela
    tornet.
 3. Ska antalet kort kvar synas? Förslaget: ja, men inte vilka.
