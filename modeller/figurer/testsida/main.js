@@ -5,13 +5,20 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 
-const GLB = "../export/legoknekten.glb";
-const SLAG = ["vila", "ga", "anfall", "traffad", "ta", "sok", "drick", "garden", "fast", "dod"];
+// Figurerna i export/<id>/<id>.glb (skript/forbered.sh).
+const FIGURER = [
+  ["legoknekten", "Legoknekten"], ["tjuven", "Tjuven"], ["ortkvinnan", "Örtkvinnan"],
+  ["kartritaren", "Kartritaren"], ["ormtjusaren", "Ormtjusaren"], ["pilgrimen", "Pilgrimen"],
+  ["blekkryparen", "Blekkryparen"], ["ormynglet", "Ormynglet"], ["fjallvakten", "Fjällvakten"],
+  ["gallgasten", "Gallgasten"], ["benvaktaren", "Benväktaren"], ["fladdrarna", "Fladdrarna"],
+  ["fjallhunden", "Fjällhunden"], ["ruvaren", "Ruvaren"],
+];
+const ORDNING = ["vila", "ga", "anfall", "traffad", "ta", "sok", "drick", "garden", "fast", "dod", "upp"];
 const LOOPAR = new Set(["vila", "ga"]);
 // RORELSE_MS i rorelser.ts, och DOD_MS i karta.ts.
-const MS = { anfall: 650, traffad: 520, ta: 800, sok: 800, drick: 900, garden: 2400, fast: 2000, dod: 1300 };
+const MS = { anfall: 650, traffad: 520, ta: 800, sok: 800, drick: 900, garden: 2400, fast: 2000, dod: 1300, upp: 1300 };
 const FARGER = ["#ffcc66", "#66e0ff", "#ff7a9a", "#9dff7a", "#c9a0ff", "#ff9a3c", "#3fd0b0", "#f2f2f2"];
-const SPELARFARG = "Legoknekten v2 spel spelarfarg";
+const ar_spelarfarg = (m) => m.name.endsWith(" spel spelarfarg");
 const FRAN = new THREE.Vector3(30, 26, 30).normalize();
 const SOL = new THREE.Vector3(-10, 22, -4);
 const S = 6; // ett rum
@@ -60,9 +67,26 @@ let normalStyrka = 1;
 const $ = (id) => document.getElementById(id);
 
 const loader = new GLTFLoader();
-loader.load(GLB, (gltf) => {
-  mall = gltf.scene;
-  gltf.animations.forEach((a) => (klipp[a.name] = a));
+let antal = 1;
+let bredd = 1;
+function ladda(id) {
+  loader.load(`../export/${id}/${id}.glb`, (gltf) => {
+    figurer.forEach((f) => {
+      f.mixer.stopAllAction();
+      scene.remove(f.rot);
+    });
+    figurer = [];
+    lambertCache.clear();
+    mall = gltf.scene;
+    klipp = {};
+    gltf.animations.forEach((a) => (klipp[a.name] = a));
+    forbered(gltf);
+    byggRorelser();
+    visa(antal);
+  }, undefined, (e) => ($("matt").textContent = "Kunde inte ladda " + id + ": " + e.message));
+}
+
+function forbered(gltf) {
   mall.traverse((o) => {
     if (o.isMesh) {
       o.castShadow = true;
@@ -75,17 +99,27 @@ loader.load(GLB, (gltf) => {
   info.ben = 0;
   mall.traverse((o) => o.isBone && info.ben++);
   info.klipp = gltf.animations.map((a) => `${a.name} ${a.duration.toFixed(2)}s`).join(", ");
-  byggKnappar();
-  visa(1);
-});
+  const box = new THREE.Box3().setFromObject(mall);
+  const st = box.getSize(new THREE.Vector3());
+  bredd = Math.max(st.x, st.z);
+  info.hojd = st.y;
+}
 
-// Standard (glTF) eller Lambert som spelets figurer, med samma bilder.
+// Standard (glTF) eller Lambert som spelets figurer, med samma bilder,
+// glöden och genomskinligheten.
+function lambert(m) {
+  return new THREE.MeshLambertMaterial({
+    name: m.name, map: m.map, normalMap: m.normalMap, color: m.color.clone(),
+    emissive: m.emissive.clone(), emissiveIntensity: m.emissiveIntensity,
+    transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite,
+  });
+}
 const lambertCache = new Map();
 function material(m) {
   let ut = m;
   if ($("lambert").checked) {
     if (!lambertCache.has(m.uuid)) {
-      lambertCache.set(m.uuid, new THREE.MeshLambertMaterial({ name: m.name, map: m.map, normalMap: m.normalMap, color: m.color.clone() }));
+      lambertCache.set(m.uuid, lambert(m));
     }
     ut = lambertCache.get(m.uuid);
   }
@@ -97,7 +131,7 @@ function nyFigur(fargen) {
   const fig = { rot, mixer: new THREE.AnimationMixer(rot), aktiv: null, slag: "", spelar: [], bas: [] };
   rot.traverse((o) => {
     if (!o.isMesh) return;
-    if (o.material.name === SPELARFARG) {
+    if (ar_spelarfarg(o.material)) {
       o.userData.standard = o.material.clone();
       fig.spelar.push(o);
     } else {
@@ -125,7 +159,7 @@ function satMaterial(fig, fargen) {
     const std = o.userData.standard;
     std.color.set(fargen);
     if (lam) {
-      if (!o.userData.lambert) o.userData.lambert = new THREE.MeshLambertMaterial({ name: std.name, map: std.map, normalMap: std.normalMap });
+      if (!o.userData.lambert) o.userData.lambert = lambert(std);
       o.userData.lambert.color.set(fargen);
       o.material = o.userData.lambert;
     } else o.material = std;
@@ -182,7 +216,8 @@ function visaFasten(fig, pa) {
 }
 
 // ---- En figur eller trettio ----
-function visa(antal) {
+function visa(n) {
+  antal = n;
   figurer.forEach((f) => {
     f.mixer.stopAllAction();
     scene.remove(f.rot);
@@ -198,13 +233,14 @@ function visa(antal) {
     for (let i = 0; i < antal; i++) {
       const f = nyFigur(FARGER[i % FARGER.length]);
       const x = (i % 6) - 2.5, z = Math.floor(i / 6) - 2;
-      f.rot.position.set(x * 2.2, 0, z * 2.4);
+      const d = Math.max(2.2, bredd + 0.6);
+      f.rot.position.set(x * d, 0, z * d);
       f.rot.rotation.y = (i * 0.7) % (Math.PI * 2);
       spela(f, i % 3 === 0 ? "ga" : "vila");
       f.mixer.update(Math.random() * 3);
       figurer.push(f);
     }
-    zoomTill(9);
+    zoomTill(Math.max(9, 4 * Math.max(2.2, bredd + 0.6)));
   }
   figurer.forEach((f) => visaFasten(f, $("fasten").checked));
   $("en").classList.toggle("vald", antal === 1);
@@ -217,9 +253,11 @@ function zoomTill(z) {
 }
 
 // ---- Knapparna ----
-function byggKnappar() {
+function byggRorelser() {
   const r = $("rorelser");
-  SLAG.forEach((s) => {
+  r.innerHTML = "";
+  const slag = Object.keys(klipp).sort((a, b) => ORDNING.indexOf(a) - ORDNING.indexOf(b));
+  slag.forEach((s) => {
     const b = document.createElement("button");
     b.textContent = s;
     b.title = MS[s] ? `${MS[s]} ms` : "loopar";
@@ -234,6 +272,19 @@ function byggKnappar() {
     r.appendChild(b);
   });
   r.children[0].classList.add("vald");
+  $("spelarfarg").hidden = !figurer.some((f) => f.spelar.length) && !mallHarSpelarfarg();
+}
+
+function mallHarSpelarfarg() {
+  let ja = false;
+  mall.traverse((o) => o.isMesh && ar_spelarfarg(o.material) && (ja = true));
+  return ja;
+}
+
+function byggKnappar() {
+  const val = $("figur");
+  FIGURER.forEach(([id, namn]) => val.add(new Option(namn, id)));
+  val.onchange = () => ladda(val.value);
   const fg = $("farger");
   FARGER.forEach((c, i) => {
     const b = document.createElement("button");
@@ -249,6 +300,8 @@ function byggKnappar() {
     fg.appendChild(b);
   });
 }
+byggKnappar();
+ladda(FIGURER[0][0]);
 $("en").onclick = () => visa(1);
 $("trettio").onclick = () => visa(30);
 for (const id of ["lambert", "platt"]) $(id).onchange = () => figurer.forEach((f) => satMaterial(f, f.farg));

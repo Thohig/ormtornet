@@ -1,16 +1,23 @@
-# Steg 2: en förenklad kopia av Legoknekten med viktningen överförd.
-# Den högupplösta skulpturen lämnas orörd (den är källan för bakningen).
+# Steg 2: en förenklad kopia av figuren ("<figur> spel") med viktningen
+# överförd. Skulpturen lämnas orörd (den är källan för bakningen).
 #
-#   Blender -b modeller/figurer/export/legoknekt-export.blend \
-#     --python modeller/figurer/skript/steg2_forenkla.py [-- trianglar]
-import bpy, sys, json
+#   Blender -b modeller/figurer/export/<id>/<id>.blend \
+#     --python modeller/figurer/skript/steg2_forenkla.py -- 5000
+import bpy, bmesh, sys, json
 
-FIGUR = "Legoknekten v2"
+sc = bpy.context.scene
+FIGUR = sc["figur"]
 HOG = bpy.data.objects[FIGUR + " skulptur"]
 SKEL = bpy.data.objects[FIGUR + " skelett"]
 NAMN = FIGUR + " spel"
 MAL = int(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else 5000
 MAX_BEN = 4  # glTF och three.js: fyra ben per punkt
+# Hårda saker i händerna och på huvudet (vapen, sköldar, hjälmar) ska
+# följa ett enda ben. I skulpturerna har några punkter på dem fått vikt
+# från grannbenen, och då sträcks de.
+HARDA = {"stal", "jarn", "tra", "guld", "kalebass", "lera", "tand", "ben"}
+STELA_BEN = {"arm_hoger_under", "arm_vanster_under", "huvud"}
+STEL_ANDEL = 0.6
 
 if NAMN in bpy.data.objects:
     raise SystemExit(NAMN + " finns redan")
@@ -43,10 +50,10 @@ vl.objects.active = lag
 dec = lag.modifiers.new("Decimera", "DECIMATE")
 dec.decimate_type = "COLLAPSE"
 dec.use_collapse_triangulate = True
-dec.ratio = MAL / tri(HOG)
+dec.ratio = min(1.0, MAL / tri(HOG))
 bpy.ops.object.modifier_apply(modifier=dec.name)
 
-# Viktningen från den högupplösta, interpolerad över närmaste yta.
+# Viktningen från skulpturen, interpolerad över närmaste yta.
 dt = lag.modifiers.new("Vikter", "DATA_TRANSFER")
 dt.object = HOG
 dt.use_vert_data = True
@@ -65,35 +72,45 @@ bpy.ops.object.vertex_group_clean(group_select_mode="ALL", limit=0.01)
 bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=MAX_BEN)
 bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
 
-# Vapnet följer bara underarmen. I skulpturen har några punkter på det
-# fått vikt från huvud, brost och överarmen, och då sträcks det.
-# Varje sammanhängande bit av stålet där de flesta punkterna hör till
-# underarmen blir stel.
-import bmesh
-STEL = "arm_hoger_under"
-stal = [i for i, s in enumerate(lag.material_slots) if s.material.name.endswith(" stal")][0]
-bm = bmesh.new()
-bm.from_mesh(lag.data)
-kvar = {f for f in bm.faces if f.material_index == stal}
-gi = lag.vertex_groups[STEL].index
+# De hårda bitarna: varje sammanhängande bit av ett hårt material där de
+# flesta punkterna hör mest till en underarm eller huvudet blir stel på
+# det benet.
 stela = []
-while kvar:
-    f0 = kvar.pop()
-    bit, ko = {f0}, [f0]
-    while ko:
-        for e in ko.pop().edges:
-            for g in e.link_faces:
-                if g in kvar:
-                    kvar.discard(g); bit.add(g); ko.append(g)
-    vs = {v.index for f in bit for v in f.verts}
-    dom = sum(1 for i in vs if max(lag.data.vertices[i].groups, key=lambda g: g.weight).group == gi)
-    if dom * 2 > len(vs):
-        stela.append(len(vs))
+harda = {i for i, s in enumerate(lag.material_slots) if s.material.name.replace(FIGUR + " ", "") in HARDA}
+stelgrupper = {lag.vertex_groups[n].index: n for n in STELA_BEN if n in lag.vertex_groups}
+if harda and stelgrupper:
+    bm = bmesh.new()
+    bm.from_mesh(lag.data)
+    kvar = {f for f in bm.faces if f.material_index in harda}
+    while kvar:
+        f0 = kvar.pop()
+        bit, ko = {f0}, [f0]
+        while ko:
+            for e in ko.pop().edges:
+                for g in e.link_faces:
+                    if g in kvar and g.material_index == f0.material_index:
+                        kvar.discard(g); bit.add(g); ko.append(g)
+        vs = {v.index for f in bit for v in f.verts}
+        rost = {}
+        for i in vs:
+            gs = lag.data.vertices[i].groups
+            if gs:
+                d = max(gs, key=lambda g: g.weight).group
+                rost[d] = rost.get(d, 0) + 1
+        if not rost:
+            continue
+        dom, n = max(rost.items(), key=lambda x: x[1])
+        if dom not in stelgrupper or n < STEL_ANDEL * len(vs):
+            continue
+        bort = sum(1 for i in vs if len(lag.data.vertices[i].groups) != 1)
+        if bort == 0:
+            continue
+        stela.append([lag.material_slots[f0.material_index].material.name.replace(FIGUR + " ", ""), stelgrupper[dom], len(vs), bort])
         for i in vs:
             for g in list(lag.data.vertices[i].groups):
                 lag.vertex_groups[g.group].remove([i])
-            lag.vertex_groups[STEL].add([i], 1.0, "REPLACE")
-bm.free()
+            lag.vertex_groups[stelgrupper[dom]].add([i], 1.0, "REPLACE")
+    bm.free()
 
 arm = lag.modifiers.new("Skelett", "ARMATURE")
 arm.object = SKEL
@@ -107,8 +124,9 @@ mats = {}
 for p in lag.data.polygons:
     n = lag.material_slots[p.material_index].material.name.replace(FIGUR + " ", "")
     mats[n] = mats.get(n, 0) + 1
-r = {"trianglar": tri(lag), "punkter": len(lag.data.vertices),
+r = {"figur": FIGUR, "trianglar": tri(lag), "punkter": len(lag.data.vertices),
      "utan_vikt": utan, "material": mats,
-     "stela_vapenbitar": stela, "max_ben": max(len(v.groups) for v in lag.data.vertices)}
+     "stela (material, ben, punkter, ändrade)": stela,
+     "max_ben": max(len(v.groups) for v in lag.data.vertices)}
 print("RESULTAT " + json.dumps(r, ensure_ascii=False))
 bpy.ops.wm.save_mainfile()

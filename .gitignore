@@ -10,3 +10,8 @@ __pycache__/
 /modeller/figurer/export/*.blend
 /modeller/figurer/export/kontroll/
 /modeller/figurer/export/texturer/
+/modeller/figurer/export/*/*.blend
+/modeller/figurer/export/*/*.blend1
+/modeller/figurer/export/*/texturer/
+/modeller/figurer/export/*/kontroll/
+/modeller/figurer/export/*/logg.txt

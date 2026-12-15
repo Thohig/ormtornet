@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-16
 
+### Figurerna ur Blender: alla fjorton förberedda
+
+- `modeller/figurer/skript/forbered.sh` kör kedjan för de sex klasserna
+  och de åtta monstren ur arbetsfilen, var och en i `export/<id>/`:
+  spelfiguren (3 000–5 000 trianglar), de bakade bilderna, kontrollerna
+  och `<id>.glb` med bilderna som WebP (0,5–1,05 MB). Skripten tar nu
+  figuren ur scenen; monstren har sju rörelser (med upp) och ingen
+  spelarfärg, glöden och spöket får egna material, och hårda bitar i
+  händerna och på huvudet blir stela på sitt ben.
+- Testsidan väljer bland alla fjorton.
+
 ### Förslaget om figurerna ur Blender
 
 - [figurer-ur-blender.md](figurer-ur-blender.md) samlar vad provet med

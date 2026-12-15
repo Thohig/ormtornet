@@ -1,20 +1,20 @@
 # Skulpturen med sina material (vänster) mot spelfiguren med de bakade
 # (höger), i spelets vinkel och ungefär spelets ljus. Sparar ingenting i
-# .blend-filen. Bilden: export/kontroll/material-<slag>-<bild>.png
+# .blend-filen. Bilden: export/<id>/kontroll/material-<slag>-<bild>.png
 #
-#   Blender -b modeller/figurer/export/legoknekt-export.blend \
+#   Blender -b modeller/figurer/export/<id>/<id>.blend \
 #     --python modeller/figurer/skript/jamfor_material.py -- anfall 7
 import bpy, os, sys
 from mathutils import Vector
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ["vila", "1"]
 slag, bild = args[0], int(args[1])
-FIGUR = "Legoknekten v2"
+FIGUR = bpy.context.scene["figur"]
 HOG = bpy.data.objects[FIGUR + " skulptur"]
 LAG = bpy.data.objects[FIGUR + " spel"]
 SKEL = bpy.data.objects[FIGUR + " skelett"]
 sc = bpy.context.scene
-STEG = Vector((0.75, 0.75, 0.0))
+STEG = Vector((1.0, 1.0, 0.0)).normalized() * (max(HOG.dimensions.x, HOG.dimensions.y) + 0.3)
 
 skel2 = SKEL.copy()
 sc.collection.objects.link(skel2)
@@ -33,7 +33,7 @@ sc.frame_set(bild)
 def three(x, y, z):  # three.js -> Blender
     return Vector((x, -z, y))
 
-mitt = SKEL.matrix_world.translation + STEG / 2 + Vector((0, 0, 1.0))
+mitt = SKEL.matrix_world.translation + STEG / 2 + Vector((0, 0, HOG.dimensions.z / 2))
 w = bpy.data.worlds.new("spelet")
 w.use_nodes = True
 next(n for n in w.node_tree.nodes if n.type == "BACKGROUND").inputs["Color"].default_value = (0.005, 0.004, 0.003, 1)
@@ -57,7 +57,7 @@ for o in (sol, fyll, fackla):
 cam = bpy.data.objects.new("kamera", bpy.data.cameras.new("kamera"))
 sc.collection.objects.link(cam)
 cam.data.type = "ORTHO"
-cam.data.ortho_scale = 3.2
+cam.data.ortho_scale = max(HOG.dimensions) + STEG.length + 0.8
 d = three(30, 26, 30).normalized()
 cam.location = mitt + d * 30
 cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()

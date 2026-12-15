@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<title>Legoknekten i three.js</title>
+<title>Figurerna i three.js</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0f0c09; color: #e8dcc4; font: 14px/1.4 Georgia, serif; overflow: hidden; }
   canvas { display: block; }
@@ -27,11 +27,14 @@
 </head>
 <body>
 <div id="panel">
-  <h1>Legoknekten i three.js</h1>
+  <h1>Figurerna i three.js</h1>
+  <select id="figur" style="font:inherit;width:100%;background:#2c241b;color:#e8dcc4;border:1px solid #5a4a36;border-radius:4px;padding:3px"></select>
   <h2>Rörelse</h2>
   <div class="knappar" id="rorelser"></div>
+  <div id="spelarfarg">
   <h2>Spelarfärg</h2>
   <div class="knappar" id="farger"></div>
+  </div>
   <h2>Visa</h2>
   <div class="knappar">
     <button id="en" class="vald">En figur</button>

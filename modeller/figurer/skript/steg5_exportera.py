@@ -1,30 +1,35 @@
-# Steg 5: exportera spelfiguren som glTF binärt.
+# Steg 5: exportera spelfiguren som glTF binärt, export/<id>/<id>.glb.
 #
-#   Blender -b modeller/figurer/export/legoknekt-export.blend \
+#   Blender -b modeller/figurer/export/<id>/<id>.blend \
 #     --python modeller/figurer/skript/steg5_exportera.py
 #
 # Bara spelfiguren och skelettet följer med, med skelettet flyttat till
 # origo och rörelserna döpta efter slaget (vila, ga, anfall …). Alla ben
-# följer med, också faste_* som fästpunkter. Ändringarna görs bara i
-# minnet; .blend-filen sparas inte.
+# följer med, också faste_* som fästpunkter. Bilderna blir WebP. Ändringarna
+# görs bara i minnet; .blend-filen sparas inte.
 import bpy, os
 
-FIGUR = "Legoknekten v2"
+sc = bpy.context.scene
+FIGUR = sc["figur"]
 LAG = bpy.data.objects[FIGUR + " spel"]
 SKEL = bpy.data.objects[FIGUR + " skelett"]
-SLAG = ["vila", "ga", "anfall", "traffad", "ta", "sok", "drick", "garden", "fast", "dod"]
-UT = os.path.join(os.path.dirname(bpy.data.filepath), "legoknekten.glb")
+ID = os.path.splitext(os.path.basename(bpy.data.filepath))[0]
+UT = os.path.join(os.path.dirname(bpy.data.filepath), ID + ".glb")
 vl = bpy.context.view_layer
 
 SKEL.location = (0, 0, 0)
-for s in SLAG:
-    bpy.data.actions[FIGUR + " skulptur|" + s].name = s
+prefix = FIGUR + " skulptur|"
+slag = []
+for a in list(bpy.data.actions):
+    if a.name.startswith(prefix):
+        a.name = a.name[len(prefix):]
+        slag.append(a.name)
 act = bpy.data.actions["vila"]
 ad = SKEL.animation_data or SKEL.animation_data_create()
 ad.action = act
 ad.action_slot = act.slots[0]
 SKEL.data.pose_position = "POSE"
-bpy.context.scene.frame_set(1)
+sc.frame_set(1)
 vl.update()
 
 for o in bpy.context.selected_objects:
@@ -44,7 +49,8 @@ bpy.ops.export_scene.gltf(
     export_normals=True,
     export_tangents=False,
     export_materials="EXPORT",
-    export_image_format="AUTO",
+    export_image_format="WEBP",
+    export_image_quality=90,
     export_skins=True,
     export_influence_nb=4,
     export_all_influences=False,
@@ -57,4 +63,4 @@ bpy.ops.export_scene.gltf(
     export_reset_pose_bones=True,
     export_extras=False,
 )
-print("SKREV", UT, os.path.getsize(UT))
+print("RESULTAT", UT, os.path.getsize(UT), sorted(slag))

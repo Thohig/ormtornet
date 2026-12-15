@@ -1,18 +1,20 @@
-# Kontroll av den förenklade figuren mot skulpturen, i alla tio rörelserna.
+# Kontroll av den förenklade figuren mot skulpturen, i alla rörelserna.
 # Sparar ingenting i .blend-filen. Ger:
-#  - export/kontroll/<slag>.png: skulpturen till vänster, spelfiguren till
+#  - export/<id>/kontroll/<slag>.png: skulpturen till vänster, spelfiguren till
 #    höger, tre bilder ur rörelsen, i spelets vinkel (överst) och framifrån,
 #  - avståndet från spelfigurens punkter till skulpturens yta per rörelse.
 #
-#   Blender -b modeller/figurer/export/legoknekt-export.blend \
+#   Blender -b modeller/figurer/export/<id>/<id>.blend \
 #     --python modeller/figurer/skript/kontroll.py
 import bpy, os, json, colorsys
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-FIGUR = "Legoknekten v2"
-SLAG = ["vila", "ga", "anfall", "traffad", "ta", "sok", "drick", "garden", "fast", "dod"]
+FIGUR = bpy.context.scene["figur"]
+ORDNING = ["vila", "ga", "anfall", "traffad", "ta", "sok", "drick", "garden", "fast", "dod", "upp"]
+SLAG = sorted((a.name.split("|", 1)[1] for a in bpy.data.actions if a.name.startswith(FIGUR + " skulptur|")),
+              key=lambda s: ORDNING.index(s) if s in ORDNING else 99)
 HOG = bpy.data.objects[FIGUR + " skulptur"]
 LAG = bpy.data.objects[FIGUR + " spel"]
 SKEL = bpy.data.objects[FIGUR + " skelett"]
@@ -20,7 +22,11 @@ UT = os.path.join(os.path.dirname(bpy.data.filepath), "kontroll")
 os.makedirs(UT, exist_ok=True)
 sc = bpy.context.scene
 vl = bpy.context.view_layer
-STEG = Vector((1.0, 1.0, 0.0))  # spelfiguren står till höger i spelets vinkel
+# Spelfiguren står till höger i spelets vinkel, så långt bort som
+# figuren är bred.
+BRED = max(HOG.dimensions.x, HOG.dimensions.y)
+STEG = Vector((1.0, 1.0, 0.0)).normalized() * (BRED + 0.5)
+SKALA = max(HOG.dimensions) + STEG.length + 1.4
 
 # Ett andra skelett, med samma ben, bär spelfiguren bredvid.
 skel2 = SKEL.copy()
@@ -33,7 +39,7 @@ LAG.modifiers["Skelett"].object = skel2
 
 # En färg per material, så att gränserna syns.
 for i, m in enumerate(sorted({s.material for s in HOG.material_slots}, key=lambda m: m.name)):
-    r, g, b = colorsys.hsv_to_rgb(i / 8.0, 0.45, 0.9)
+    r, g, b = colorsys.hsv_to_rgb(i / max(8.0, len(HOG.material_slots)), 0.45, 0.9)
     m.diffuse_color = (r, g, b, 1)
 
 sc.render.engine = "BLENDER_WORKBENCH"
@@ -46,7 +52,7 @@ sc.world = bpy.data.worlds.new("kontroll")
 sc.world.color = (0.06, 0.05, 0.045)
 sc.render.image_settings.file_format = "PNG"
 
-mitt = SKEL.matrix_world.translation + Vector((0.5, 0.5, 1.0))
+mitt = SKEL.matrix_world.translation + STEG / 2 + Vector((0, 0, HOG.dimensions.z / 2))
 def kamera(namn, riktning, skala):
     cam = bpy.data.cameras.new(namn)
     cam.type = "ORTHO"
@@ -58,8 +64,8 @@ def kamera(namn, riktning, skala):
     o.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     return o
 
-spelvy = kamera("spelvy", (30, -30, 26), 4.2)  # three (30,26,30) -> Blender (x,-z,y)
-framvy = kamera("framvy", (0.35, -1, 0.15), 4.2)
+spelvy = kamera("spelvy", (30, -30, 26), SKALA)  # three (30,26,30) -> Blender (x,-z,y)
+framvy = kamera("framvy", (0.35, -1, 0.15), SKALA)
 
 def satt(act):
     for s in (SKEL, skel2):
@@ -98,6 +104,7 @@ def benet(i):
     return LAG.vertex_groups[g.group].name
 
 rapport = {}
+oversikt = []
 satt(bpy.data.actions[FIGUR + " skulptur|vila"])
 SKEL.data.pose_position = "REST"
 vl.update()
@@ -119,6 +126,7 @@ for slag in SLAG:
     # Rader: överst spelvyn (bilden är lagrad nedifrån och upp).
     ark = np.concatenate([np.concatenate(rader[1], axis=1), np.concatenate(rader[0], axis=1)], axis=0)
     ark[..., 3] = 1.0
+    oversikt.append(rader[0][len(rader[0]) // 2])
     im = bpy.data.images.new(slag, ark.shape[1], ark.shape[0])
     im.pixels = ark.ravel()
     im.filepath_raw = os.path.join(UT, slag + ".png")
@@ -136,6 +144,15 @@ for slag in SLAG:
     rapport[slag] = {"rutor": rutor, "max_cm": round(maxd * 100, 2),
                      "p95_cm": round(float(max(p95)) * 100, 2),
                      "varst": "bild %d, %s" % (varst[0], benet(varst[1]))}
+
+# Översikten: mitten av varje rörelse i spelets vinkel, i en rad.
+ark = np.concatenate(oversikt, axis=1)
+ark[..., 3] = 1.0
+im = bpy.data.images.new("oversikt", ark.shape[1], ark.shape[0])
+im.pixels = ark.ravel()
+im.filepath_raw = os.path.join(UT, "oversikt.png")
+im.file_format = "PNG"
+im.save()
 
 print("RESULTAT " + json.dumps(rapport, ensure_ascii=False))
 with open(os.path.join(UT, "avstand.json"), "w") as f:
