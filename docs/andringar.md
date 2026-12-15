@@ -6,6 +6,20 @@ spelar.
 
 ## 2026-12-16
 
+### Figurerna ur Blender, steg 5–6: legoknekten.glb och testsidan
+
+- `modeller/figurer/skript/steg5_exportera.py` exporterar
+  `export/legoknekten.glb` (3,2 MB): 4 999 trianglar, skelettet med
+  alla 22 ben (de åtta faste_* som fästpunkter) och de tio rörelserna
+  som klipp med slagets namn.
+- `modeller/figurer/testsida/` visar figuren i three.js med spelets
+  kamera och ljus: rörelserna med mjuka övergångar och spelets tider,
+  spelarfärgerna, Standard eller Lambert, fästpunkterna och 30 figurer
+  med en mätning av tiden per bild. Den körs från repots rot
+  (`python3 -m http.server 8095`, sedan
+  `localhost:8095/modeller/figurer/testsida/`) och läser three ur
+  `klient/node_modules`.
+
 ### Figurerna ur Blender, steg 3–4: Legoknekten bakad
 
 - `modeller/figurer/skript/steg3_baka.py` UV-mappar spelfiguren och

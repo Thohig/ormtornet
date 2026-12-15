@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Legoknekten i three.js</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f0c09; color: #e8dcc4; font: 14px/1.4 Georgia, serif; overflow: hidden; }
+  canvas { display: block; }
+  #panel { position: absolute; top: 12px; left: 12px; width: 280px; padding: 12px 14px; background: rgba(20, 16, 12, 0.88); border: 1px solid #4a3c2c; border-radius: 6px; }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+  h2 { font-size: 12px; margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.08em; color: #b8a888; }
+  .knappar { display: flex; flex-wrap: wrap; gap: 4px; }
+  button { font: inherit; font-size: 13px; padding: 3px 8px; background: #2c241b; color: #e8dcc4; border: 1px solid #5a4a36; border-radius: 4px; cursor: pointer; }
+  button.vald { background: #6a5232; border-color: #c8a060; }
+  .farg { width: 24px; height: 24px; padding: 0; border-radius: 50%; }
+  .farg.vald { outline: 2px solid #fff; outline-offset: 1px; }
+  label { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+  input[type=range] { flex: 1; }
+  #matt { position: absolute; top: 12px; right: 12px; padding: 8px 12px; background: rgba(20, 16, 12, 0.88); border: 1px solid #4a3c2c; border-radius: 6px; font-family: Menlo, monospace; font-size: 12px; white-space: pre; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/klient/node_modules/three/build/three.module.js",
+  "three/addons/": "/klient/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="panel">
+  <h1>Legoknekten i three.js</h1>
+  <h2>Rörelse</h2>
+  <div class="knappar" id="rorelser"></div>
+  <h2>Spelarfärg</h2>
+  <div class="knappar" id="farger"></div>
+  <h2>Visa</h2>
+  <div class="knappar">
+    <button id="en" class="vald">En figur</button>
+    <button id="trettio">30 figurer</button>
+  </div>
+  <div class="knappar" style="margin-top:6px"><button id="mat">Mät 200 bilder</button></div>
+  <div id="matresultat" style="font-size:12px;margin-top:4px;color:#b8a888"></div>
+  <label><input type="checkbox" id="lambert"> Lambert som spelet (inte Standard)</label>
+  <label><input type="checkbox" id="platt"> Platt skuggning</label>
+  <label><input type="checkbox" id="fasten"> Visa fästpunkterna</label>
+  <label><input type="checkbox" id="skuggor" checked> Skuggor</label>
+  <label>Normalkarta <input type="range" id="normal" min="0" max="1.5" step="0.05" value="1"><span id="normalv">1.00</span></label>
+  <label>Zoom <input type="range" id="zoom" min="1.5" max="16" step="0.1" value="3.5"></label>
+  <label>Vrid <input type="range" id="vrid" min="-180" max="180" step="5" value="0"></label>
+  <label>Övergång <input type="range" id="fade" min="0" max="0.6" step="0.05" value="0.2"><span id="fadev">0.20 s</span></label>
+</div>
+<div id="matt"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
