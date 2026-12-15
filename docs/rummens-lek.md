@@ -64,13 +64,13 @@ Antalen följer dagens chanser så att tornet är ungefär lika farligt:
 | --- | --- | --- |
 | Varelse | 15 | En varelse ur `monster.json` efter vikt, när leken blandas |
 | Fälla | 24 | En fälla ur `fallor.json` efter vikt, när leken blandas |
-| Mynt | 10 | Guld; summan ungefär det man hittar genom att söka i dag |
+| Mynt | 8 | 5–15 guld; tillsammans ungefär tre nävar (se Frågor, 4) |
 | Föremål | 5 | Var sitt föremål efter vikt, utan dubbletter |
 | Dryck | 4 | En dryck |
 | Hemlig gång | 4 | Öppnar en vägg; finns ingen blir det tomt |
 | Källan | 1 | Ett liv för den som vänder den (från händelsen Den kalla källan) |
 | Kistan | 1 | Kistan med två lås (från händelsen Kistan) |
-| Tomt | 12 | Inget, med många texter |
+| Tomt | 14 | Inget, med många texter |
 
 Antalen står i en ny fil, `data/leken.json`, som andelar av antalet rum,
 så att större torn får fler kort av varje.
@@ -176,9 +176,10 @@ Det som ändras:
 - **Kammaren blir slutet på vandringen.** När rummens lek är tömd finns
   bara kammaren, varelserna och de andra kvar. Fler går dit sent, och
   ormen vaknar oftare. Det passar avslöjandet.
-- **Guldet i leken får inte bli för mycket.** Är det mer än det man hittar
-  genom att söka i dag lönar det sig inte att gå till kammaren, och
-  spelets mitt försvinner. Det är det viktigaste att mäta.
+- **Guldet i leken får inte bli för mycket.** Är det för mycket lönar det
+  sig inte att gå till kammaren, och spelets mitt försvinner. Förslaget är
+  ungefär tre nävar i hela leken (Frågor, 4), och det är det viktigaste
+  att mäta.
 - **Den som öppnar rum snabbt hittar kammaren tidigare**, eftersom
   andetagen hörs genom väggen bredvid den. Kartritaren hittar den
   tidigast.
@@ -277,12 +278,12 @@ Varje steg är en commit och kan provas för sig.
 
 | Steg | Vad |
 | --- | --- |
-| 1 | `data/leken.json` och rummens lek med dagens chanser som kort. `build` drar kortet; varelser vänds direkt, resten när någon går in. Portarnas hög. Varslen, kartritaren och Fällorna visar sig läser det nedvända kortet. `spawnMonster`, `randomTrap`, `handelsechans` och `sok.vikter` tas bort. Simulering före och efter. |
-| 2 | S tas bort, med sökets texter, slaget `sok` och sökets fälla. AI:n går efter okända rum. |
+| 1 | `data/leken.json` och rummens lek med bara varelserna, fällorna och de tomma korten, med dagens chanser som antal. `build` drar kortet; varelser vänds direkt, fällor när någon går in. Portarnas hög. Varslen, kartritaren och Fällorna visar sig läser det nedvända kortet. `spawnMonster`, `randomTrap` och `handelsechans` tas bort. S söker som i dag. Simulering före och efter: faran ska vara som i dag. |
+| 2 | Gåvorna i leken (mynt, drycker, föremål, gångar), och S tas bort, med `sok.vikter`, sökets texter, slaget `sok` och sökets fälla. AI:n går efter okända rum. Simulering: guldet ur leken ska vara 15–25 %. |
 | 3 | Antalet kort kvar i läget, rubriken för den i samma rum och leken i boken, på båda språken. |
 | 4 | Klasserna och kombinationerna. |
 | 5 | De mörka korten på nivå 2 och 3, källan och kistan, och händelserna som tas bort. Kortbilder och texter. |
-| 6 | Tornets lek i stället för vikterna, om det fortfarande verkar värt det. |
+| 6 | (Struket: tornets händelser blir ingen lek, se Frågor, 5.) |
 | 7 | Simulering med 1000 vandringar och justering av antalen. |
 
 Steg 1 är det stora: det mesta som rör ett nytt rum i `game.go`,
@@ -290,14 +291,55 @@ Steg 1 är det stora: det mesta som rör ett nytt rum i `game.go`,
 
 ## Frågor
 
-1. Ska rummens lek ersätta sökandet helt, som här, eller ska B provas
-   vid sidan av dagens torn först? Spelet har bara ett läge, så ett eget
-   läge vore nytt. Förslaget: ersätt, men låt leken i steg 1 ha dagens
-   chanser som antal, och mät innan steg 2.
-2. Ska läget visa bara antalet kort kvar, eller hur många av varje slag?
-   Förslaget: bara antalet.
-3. Ska S bli att lyssna senare, eller vara ledig? Förslaget: ledig först.
-4. Ska guldet i leken vara som sökandets i dag, eller lite mindre så att
-   kammaren lockar mer? Förslaget: som i dag, och mät.
-5. Ska tornets händelser bli en lek (steg 6)? Förslaget: sist, och bara om
-   boken behöver det.
+Med förslag och skäl (2026-12-15).
+
+1. **Ska rummens lek ersätta sökandet direkt, eller provas som ett eget
+   läge?** Förslaget: ersätt, i två steg. Först tar leken bara över
+   varelserna och fällorna, med dagens chanser som antal, medan S finns
+   kvar. Sedan kommer gåvorna in i leken och S tas bort, i samma steg.
+   - Spelet har ett läge, och allt är byggt för det: AI:n, boken,
+     texterna och annalerna. Ett läge till dubblar arbetet med balansen,
+     och annalernas rekord går inte att jämföra mellan lägena.
+   - Regelversionen och märket äldre regler i annalerna finns redan för
+     en sådan ändring, och uppspelningen låter oss spela samma vandring
+     före och efter.
+   - Två steg ändrar en sak i taget: först om faran blir lika stor som i
+     dag, sedan vad det gör att gåvorna tar slut. Ändras båda på en gång
+     går det inte att se vad som gjorde vad i simuleringen.
+2. **Ska läget visa bara antalet kort kvar, eller hur många av varje
+   slag?** Förslaget: bara antalet.
+   - Med antalet per slag blir de sista rummen förutsägbara. "Inga
+     varelser kvar" tar bort spänningen, och spelet blir en uträkning som
+     den som räknar vinner.
+   - Antalet räcker för det viktiga: hur mycket av tornet som är oöppnat
+     och hur bråttom det är.
+   - Boken visar lekens sammansättning från början, så den uppmärksamme
+     kan uppskatta resten. Det belönar att vara vaken, inte att räkna.
+3. **Ska S bli att lyssna, eller vara ledig?** Förslaget: ledig.
+   - Spelet har gått mot färre tangenter: föremålen verkar av sig själva,
+     och klassen önskas i lobbyn. En ny tangent går åt andra hållet.
+   - Att lyssna skulle överlappa ljuden genom väggarna, varslen och
+     Kartritaren, som redan säger något om rummen runt en.
+   - Vänta (V) finns kvar som sättet att stanna. Visar provspelen att
+     man saknar något att göra i ett rum kan att lyssna föreslås då.
+4. **Hur mycket guld ska leken ha?** Förslaget: ungefär tre nävar i hela
+   leken, åtta mynt med 5–15 guld (cirka 80), och det kalla guldet (40)
+   på nivå 3.
+   - Siffran i chanskort.md var för hög. I dag hittar man 5–30 guld när
+     ett sök ger mynt, vilket det gör ungefär vart femte sök, och
+     AI-spelarna söker 1,5 gånger per vandring. Det blir omkring 20 guld
+     per torn. Tio mynt med 5–30 guld vore 175, åtta gånger mer och
+     nästan sex nävar (en näve är 15–45, ungefär 30).
+   - Ett kort ska vara värt ungefär en tredjedel av en näve. Det räcker
+     för att det ska löna sig att gå först, men aldrig för att slippa
+     kammaren.
+   - Skillnaden mellan vandrarna som leken ger ska vara mindre än en
+     näve, så att kammaren och striderna avgör vem som vinner.
+   - Mät andelen guld som kommer ur leken. Målet är 15–25 %.
+5. **Ska tornets händelser bli en lek?** Förslaget: nej, inte nu. Steg 6
+   stryks tills något behöver det.
+   - Spelarna ser ingen skillnad: händelserna kommer som i dag.
+   - Vikterna och högsta antalet fungerar och är provade. En lek ändrar
+     rytmen för tjugotre händelser utan att något blir bättre.
+   - Det enda skälet vore att boken ska visa tre lekar likadant, och den
+     kan visa händelserna som en lista.
