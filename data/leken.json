@@ -13,7 +13,7 @@
     "bok": {
       "varelse": {"rubrik": "En varelse", "om": "Står i rummet när det byggs och syns innan du går in.", "bild": "fjallvakt"},
       "falla": {"rubrik": "En fälla", "om": "Slår till på den som går in först. Vilken fälla blir det när rummet byggs.", "bild": "fallgaller"},
-      "mynt": {"rubrik": "Mynt", "om": "5–15 guld åt den som går in först.", "bild": "guld"},
+      "mynt": {"rubrik": "Mynt", "om": "8–22 guld åt den som går in först.", "bild": "guld"},
       "foremal": {"rubrik": "Ett föremål", "om": "Ett föremål åt den som går in först, om det får plats i väskan.", "bild": "packning"},
       "dryck": {"rubrik": "En dryck", "om": "En dryck åt den som går in först.", "bild": "dryck"},
       "gang": {"rubrik": "En hemlig gång", "om": "Öppnar en vägg mot ett grannrum, om det går.", "bild": "gang"},
@@ -38,8 +38,8 @@
     "kista_max": 60,
     "kalla_guldet": 40,
     "_om_mynt": "Guldet på ett myntkort, från mynt_min till mynt_max.",
-    "mynt_min": 5,
-    "mynt_max": 15,
+    "mynt_min": 8,
+    "mynt_max": 22,
     "texter": {
       "mynt": [
         "Mynt ligger strödda över golvet, som om någon har tappat dem i flykten. {antal} guld.",

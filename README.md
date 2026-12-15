@@ -773,7 +773,7 @@ har 8). Den som når noll liv dör. Alla börjar med en dryck, och
 tornet har ett kort för varje rum utom portarna och kammaren, blandat ur
 fröet. När ett rum byggs drar det sitt kort. En varelse står där från
 början och syns innan man går in, en fälla slår till på den som går in
-först, och resten vänds av den som går in först: mynt (5–15 guld), en
+först, och resten vänds av den som går in först: mynt (8–22 guld), en
 dryck, ett föremål, en hemlig gång eller ingenting. Andelarna står i
 `leken.json` som delar av antalet rum: på 9 × 9 är det 15 varelser, 24
 fällor, 8 mynt, 5 föremål, 4 drycker, 4 gångar och 16 tomma. När ett slag

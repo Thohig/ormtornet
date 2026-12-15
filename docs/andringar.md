@@ -6,6 +6,11 @@ spelar.
 
 ## 2026-12-15
 
+### Mynten i rummens lek mätta
+
+- Ett myntkort ger 8–22 guld i stället för 5–15. En femtedel av guldet
+  vandrarna bär ut kommer nu ur rummens lek (docs/rummens-lek.md, steg 6).
+
 ### De mörka korten i rummens lek
 
 - Källan, kistan med två lås och det lösa fjället är kort i rummens lek.

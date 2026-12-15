@@ -65,7 +65,7 @@ Antalen följer dagens chanser så att tornet är ungefär lika farligt:
 | --- | --- | --- |
 | Varelse | 15 | En varelse ur `monster.json` efter vikt, när leken blandas |
 | Fälla | 24 | En fälla ur `fallor.json` efter vikt, när leken blandas |
-| Mynt | 8 | 5–15 guld; tillsammans ungefär tre nävar (se Frågor, 4) |
+| Mynt | 8 | 8–22 guld (5–15 före steg 6); tillsammans ungefär fyra nävar (se Frågor, 4) |
 | Föremål | 5 | Var sitt föremål efter vikt, utan dubbletter |
 | Dryck | 4 | En dryck |
 | Hemlig gång | 4 | Öppnar en vägg; finns ingen blir det tomt |
@@ -284,7 +284,7 @@ Varje steg är en commit och kan provas för sig.
 | 3 | Klasserna och kombinationerna. | Byggt 2026-12-15. |
 | 4 | De mörka korten på nivå 2 och 3, källan och kistan, och händelserna som tas bort. Kortbilder och texter. | Byggt 2026-12-15. |
 | 5 | (Struket: tornets händelser blir ingen lek, se Frågor, 5.) | Struket |
-| 6 | Simulering med 1000 vandringar och justering av antalen. | |
+| 6 | Simulering med 1000 vandringar och justering av antalen. | Byggt 2026-12-15. |
 
 ### Steg 1 som det byggdes
 
@@ -366,6 +366,23 @@ Varje steg är en commit och kan provas för sig.
   behövdes.
 - Simuleringen: döda 18 % (16 % före steget), kvar i mörkret 14 % (12 %),
   med skatt 67 % (69 %). Guldet ur leken är 13 %; antalen mäts i steg 6.
+
+### Steg 6 som det byggdes
+
+Tre varianter simulerades, 1000 vandringar var med fröet 1:
+
+| Variant | Myntkort | Guld per kort | Guld ur leken | Skatt | Döda |
+| --- | --- | --- | --- | --- | --- |
+| Före | 8 | 5–15 | 13 % | 65,7 | 18 % |
+| a | 11 | 5–15 | 16 % | 67,8 | 18 % |
+| b | 8 | 8–22 | 18 % | 69,1 | 18 % |
+| c | 10 | 6–18 | 18 % | 68,5 | 18 % |
+
+Variant b valdes: samma kort, bara mer guld på dem, så leken ser likadan
+ut och inget annat ändras. Guldet ur leken ligger mitt i målet 15–25 %.
+Klasserna vinner mellan 20 och 30 % (17–33 % före rummens lek).
+Örtkvinnan dör oftast, 26 %; boet och falluckan tar henne. Det får
+provspelen visa. Antalet varelser och fällor ändrades inte.
 
 Steg 1 är det stora: det mesta som rör ett nytt rum i `game.go`,
 `events.go` och `monster.go` ändras, och sökandet försvinner i samma
