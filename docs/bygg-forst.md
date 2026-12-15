@@ -172,6 +172,8 @@ det är lätt, annars som de andra.
 
 ## 6. Fällor man lägger själv
 
+*Byggt 2026-12-15, med förslagen: V gillrar, och spåren finns som förut. Rummet ska ha minst två dörrar. AI:n undviker ännu inte rum där den hört något gillras.*
+
 **Nytta.** Det enda sättet att skada en annan vandrare i dag är att slåss
 i samma rum. En fälla man gillrar låter en lura de andra på avstånd:
 gillra i en gång mot kammaren, eller där den som bär mest kommer att gå.

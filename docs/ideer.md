@@ -45,7 +45,7 @@ sedan 2026-12-13, när spelledaren, värdsidan och de invigda togs bort
 5. **Fällor man lägger själv.** Man gillrar en fälla i ett rum, och nästa
    som går in, vem det än är, går i den. Spåret säger kanske att någon
    har varit där. *Bygg först:* passar tävlingen och använder fällorna
-   som finns.
+   som finns. *Byggt 2026-12-15: gillret.*
 6. **Falska spår.** Ett föremål som lämnar spår åt fel håll eller låter
    som någon annan. Hit hör också fällan Rösterna ("viskningar i
    väggarna", ett falskt ljud från ett grannrum, kanske bara från nivå

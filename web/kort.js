@@ -342,6 +342,13 @@ ${[[46, 40, 9], [58, 30, 11], [42, 22, 8], [62, 14, 7]].map(([x, y, r]) => `<cir
 <path d="M46 60l12 -6M44 68l10 -4" stroke="#8a9aa4" stroke-width="1.2"/>`;
 
   // En kastkniv.
+  // Gillret: rep och pinnar spända över en dörröppning.
+  BILDER.gillret = () => `${vagg()}
+<path d="M22 92V30q28 -22 56 0v62" fill="#140e09" stroke="${BRUN}" stroke-width="2"/>
+<path d="M22 70l56 -8M22 58l56 6" stroke="#c8b48a" stroke-width="1.6"/>
+<path d="M30 92l10 -30M70 92l-8 -30" stroke="#8a6a3a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="50" cy="64" r="2.4" fill="#c8b48a"/><path d="M50 64l-6 10M50 64l6 10" stroke="#c8b48a" stroke-width="1.2"/>`;
+
   BILDER.kastkniv = () => `${ljus}
 <path d="M24 80l40 -44 10 -10 -6 14 -40 42z" fill="#b8b4ac" stroke="${BLAECK}" stroke-width="1.2"/>
 <path d="M30 76l40 -44" stroke="#efece6" stroke-width="1" opacity="0.8"/>

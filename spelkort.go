@@ -267,7 +267,7 @@ var cardImages = []string{
 	"rep", "amulett", "veke", "skold", "vaska", "kompass", "rokpulver", "spegel", "kastkniv", "benlur",
 	"flojt", "timglas", "svart_parla", "mynt_hal", "rostkrona", "dryck", "guld",
 	"svard", "brynja", "tarst_svard", "pendel", "ljusspegel", "fjallmantel", "pipa", "krona_parla",
-	"ormens_oga", "agg", "kniv_minns", "glodmask",
+	"ormens_oga", "agg", "kniv_minns", "glodmask", "gillret",
 	"andas", "spricka", "gluggar", "ormskinn", "ras", "doden", "klockslag",
 	"klocka_stilla", "klirrar", "packning", "yngel_vagg",
 	"drom", "tillbaka", "blick", "skottpeng", "skata", "vagg_faller", "kista", "vrider",

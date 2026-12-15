@@ -87,6 +87,16 @@
         ]
       },
       {
+        "id": "gillret",
+        "namn": "The Snare",
+        "hittad": "a snare of rope and sticks",
+        "kort": "the snare",
+        "beskrivning": "If you wait (V) in an empty room you set a trap there. It springs on the next one to enter, but not on you, and you find out when.",
+        "verkar": [
+          "You set the ropes and sticks in the doorway. Now {falla} waits here for whoever comes after you."
+        ]
+      },
+      {
         "id": "kastkniv",
         "namn": "A throwing knife",
         "hittad": "a throwing knife",

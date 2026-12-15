@@ -804,6 +804,7 @@ inte med till nästa torn. Krönikan berättar vem som hittade vad.
 | Rökpulver | flyr du ur en strid hinner varelsen inte slå (en gång) |
 | Spegelskärva | i ett nytt rum visar den ett rum bakom en dörr som du inte har sett: fällan, varelsen och vandrarna där (tre gånger) |
 | Kastkniv | dyker en varelse upp i ditt rum tar den en skada innan striden börjar (en gång) |
+| Gillret | väntar du (V) i ett vanligt rum utan varelse och fälla, med minst två dörrar, gillrar du en fälla där (en gång). Den slår till på nästa som går in men inte på dig; du ser den på kartan och får ett kort med riktningen när den slår igen (`gillret.go`) |
 | Benluren | när du kommer in i ett rum hör du om en varelse står i ett grannrum, och åt vilket håll; ljud som andra bara hör från grannrummen hör du också två rum bort, med väderstreck |
 | Timglas av ben | när solen går ner väntar porten en runda till på dig (en gång) |
 

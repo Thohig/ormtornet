@@ -455,6 +455,12 @@ func (g *Game) botDecide(p *Player) (string, int) {
 
 	// Leta ibland igenom rummet om det finns tid.
 	plenty := exitDist < 0 || st.Sun > exitDist+pers.Marginal+6
+
+	// Gillra en fälla bakom sig, i en gång med fler än en dörr, där andra
+	// kan komma (gillret.go).
+	if plenty && g.canSnare(p) && g.botRng.Float64() < 0.5 {
+		return actWait, 0
+	}
 	if known && room.K == "rum" && !room.S && plenty && g.botRng.Float64() < pers.SokChans {
 		return actSearch, 0
 	}

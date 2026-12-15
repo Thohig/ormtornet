@@ -313,6 +313,7 @@ type Room struct {
 	Walked   bool       // någon har gått in i rummet; en port är annars bara känd för den som började där
 	trail    trail      // den som senast gick ut ur rummet, för spåren
 	items    []string   // föremål som någon har lämnat här
+	snare    snare      // en fälla som en vandrare har gillrat här (gillret.go)
 	gold     []leftGold // guld som döda vandrare bar, åt den som kommer efter
 	fell     []string   // vandrarna som har dött här, för rumsblocket
 	goldBy   int        // vandraren som senast tog upp guld här, 0 om ingen
@@ -466,14 +467,16 @@ type Game struct {
 	// skild från tornets, eftersom AI:n väljer när dess tidtagare går och
 	// ordningen mellan AI-spelarna beror på klockan. Så beror tornets slump
 	// bara på dragen, och en vandring går att spela upp igen (spelaom.go).
-	botRng      *rand.Rand
-	moves       *moveLog // vandringens drag, för att spela upp den igen (spelaom.go)
-	seed        uint64   // fröet för den pågående vandringen
-	nextSeed    uint64   // fröet nästa vandring får (seed.go)
-	ownSeed     bool     // fröet för den pågående vandringen kom från -fro
-	nextOwnSeed bool     // fröet för nästa vandring kommer från -fro eller rösterna
-	votedNext   bool     // nästa frö kommer från rösterna i lobbyn (frovalet.go)
-	randomNext  uint64   // det slumpade frö nästa vandring hade fått utan rösterna
+	botRng *rand.Rand
+	moves  *moveLog // vandringens drag, för att spela upp den igen (spelaom.go)
+	// snareLine är raden fällans kort får när ett gillra slår till (gillret.go).
+	snareLine   string
+	seed        uint64 // fröet för den pågående vandringen
+	nextSeed    uint64 // fröet nästa vandring får (seed.go)
+	ownSeed     bool   // fröet för den pågående vandringen kom från -fro
+	nextOwnSeed bool   // fröet för nästa vandring kommer från -fro eller rösterna
+	votedNext   bool   // nästa frö kommer från rösterna i lobbyn (frovalet.go)
+	randomNext  uint64 // det slumpade frö nästa vandring hade fått utan rösterna
 
 	usedClues map[string]bool // ledtrådar som redan har delats ut
 
@@ -1124,6 +1127,10 @@ func (g *Game) stateFor(me *Player) stateMsg {
 			rv := roomView{X: x, Y: y, D: r.Doors, K: r.Kind, Exit: -1, Mark: r.Mark, S: r.Searched}
 			if t := g.data.trapByMark(r.Mark); t != nil {
 				rv.MarkI = t.ID
+			}
+			// Den som gillrade ser sitt gillra på kartan.
+			if t := g.data.trap(r.snare.trap); t != nil && r.snare.by == me.ID && g.phase == phasePlay {
+				rv.Mark, rv.MarkI = t.Tecken, t.ID
 			}
 			if t := g.data.roomType(r.TypeID); r.Kind == "rum" && t.Modell != nil {
 				rv.In = t.Modell.Inredning
@@ -2047,6 +2054,9 @@ func (g *Game) playTurn(p *Player) {
 	case isCombatAction(a):
 		// Striden mot en annan vandrare är redan avgjord i resolveFights.
 	case a == actWait:
+		if p.Action == actWait {
+			g.laySnare(p) // bara den som väntar med flit (gillret.go)
+		}
 	case a == actTake:
 		g.take(p)
 	case a == actPull:
@@ -2187,6 +2197,10 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	} else {
 		g.soundTo(p, "steg")
 		g.noticeTrail(p) // i ett nytt rum har ingen gått förut
+	}
+	// Ett gillra slår till på den som går in, i ett nytt rum eller ett känt.
+	if p.X == nx && p.Y == ny && p.Status == statusIn {
+		g.springSnare(p)
 	}
 	// En fälla kan ha flyttat spelaren; varelsen gäller rummet spelaren står i nu.
 	if p.X == nx && p.Y == ny {

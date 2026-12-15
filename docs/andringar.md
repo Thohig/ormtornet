@@ -6,6 +6,19 @@ spelar.
 
 ## 2026-12-15
 
+### Gillret: en fälla man lägger själv
+
+- Ett nytt föremål. Den som bär det och väntar (V) med flit i ett vanligt
+  rum utan varelse och fälla, med minst två dörrar, gillrar en fälla där,
+  lottad ur fröet bland de vanliga (inte klockan). Den slår till på nästa
+  som går in, i ett nytt rum eller ett känt, men inte på den som gillrade
+  (`gillret.go`, docs/bygg-forst.md, punkt 6).
+- Den som går i den får fällans kort med raden "Någon har gillrat den
+  här." Den som gillrade ser fällan på sin karta och får ett kort med åt
+  vilket håll den slog igen. Berättelsen i guldboken tar med det.
+- AI:n gillrar ibland när den har tid och står i ett rum med fler än en
+  dörr.
+
 ### Två mildare fällor
 
 - Den sura pölen fräter bort en femtedel av guldet man bär och tar inget

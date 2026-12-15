@@ -5,6 +5,7 @@ package main
 
 import (
 	"strconv"
+	"strings"
 )
 
 type pingMsg struct {
@@ -155,6 +156,9 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 // En fälla som slog till står som kortrad i loggen; amuletten som tog den
 // har redan sagt det i loggen.
 func (g *Game) trapCard(p *Player, t *Trap, text string, svag bool) {
+	if g.snareLine != "" {
+		text = strings.TrimSpace(text + " " + g.snareLine)
+	}
 	c := gameCard{Slag: "falla", Bild: cardImage(t.Bild, t.ID), Rubrik: t.Kort, Text: text, Svag: svag}
 	if svag {
 		g.addCard(p, c)

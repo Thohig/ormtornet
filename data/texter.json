@@ -402,6 +402,7 @@
         {"id": "port", "nycklar": ["kronika_port"], "vikt": 5, "forst": 1, "bild": "port", "rubrik": "kort_port", "flera": "ber_flera_port"},
         {"id": "slag_tom", "nycklar": ["kronika_slag", "kronika_bakhall"], "vikt": 4, "bild": "vandrare", "rubrik": "ber_rubrik_slag"},
         {"id": "klocka", "nycklar": ["kronika_klocka"], "vikt": 4, "bild": "klocka", "rubrik": "stund_klocka"},
+        {"id": "gillret", "nycklar": ["kronika_gillret"], "vikt": 5, "forst": 1, "bild": "gillret", "rubrik": "ber_rubrik_gillret"},
         {"id": "varelse", "nycklar": ["kronika_varelse"], "vikt": 3, "forst": 2, "bild": "fackla", "rubrik": "stund_varelse", "flera": "ber_flera_varelse"},
         {"id": "foremal", "nycklar": ["kronika_foremal"], "vikt": 2, "bild": "guld", "rubrik": "ber_rubrik_foremal"},
         {"id": "guld_lost", "nycklar": ["kronika_guld_lost"], "vikt": 1, "bild": "guld", "rubrik": "kort_guld_lost", "guld": ["lost", "lost_orm"]},
@@ -690,6 +691,27 @@
     ],
     "gb_flera_pol": [
       "{nar} klev hen ner i fräsande pölar {antal} gånger, och {guld} guld löstes upp."
+    ],
+    "gillrad_har": [
+      "Någon har gillrat den här."
+    ],
+    "kort_gillret": [
+      "Gillret slog igen"
+    ],
+    "gillret_slog": [
+      "Långt bort slår ditt gillre igen: {falla}, åt {riktning}. Någon gick in."
+    ],
+    "gillret_slog_har": [
+      "Ditt gillre slår igen här, framför dig: {falla}."
+    ],
+    "kronika_gillret": [
+      "{offer} gick in i {falla} som {namn} hade gillrat."
+    ],
+    "ber_gillret": [
+      "{nar} gick {offer} in i {falla} som {namn} hade gillrat."
+    ],
+    "ber_rubrik_gillret": [
+      "gillret"
     ],
     "gb_tappade": [
       "{nar} föll hen, och {guld} guld blev liggande på golvet."

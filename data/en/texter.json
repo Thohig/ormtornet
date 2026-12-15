@@ -637,6 +637,27 @@
     "gb_flera_pol": [
       "{nar}, they stepped into fizzing pools {antal} times, and {guld} gold dissolved."
     ],
+    "gillrad_har": [
+      "Someone set this one."
+    ],
+    "kort_gillret": [
+      "The snare sprang"
+    ],
+    "gillret_slog": [
+      "Far off your snare springs: {falla}, to the {riktning}. Someone walked in."
+    ],
+    "gillret_slog_har": [
+      "Your snare springs here, in front of you: {falla}."
+    ],
+    "kronika_gillret": [
+      "{offer} walked into {falla} that {namn} had set."
+    ],
+    "ber_gillret": [
+      "{nar}, {offer} walked into {falla} that {namn} had set."
+    ],
+    "ber_rubrik_gillret": [
+      "the snare"
+    ],
     "gb_tappade": [
       "{nar}, they fell, and {guld} gold was left lying on the floor."
     ],
