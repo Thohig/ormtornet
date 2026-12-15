@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-16
 
+### Förslaget om figurerna ur Blender
+
+- [figurer-ur-blender.md](figurer-ur-blender.md) samlar vad provet med
+  Legoknekten visade och föreslår hur figurerna kommer in på kartan:
+  laddningen, klippen i stället för rörelserna i koden, Lambert med de
+  bakade bilderna, föremålen i fästpunkterna och konturen. Inget är
+  byggt i spelet.
+
 ### Figurerna ur Blender, steg 5–6: legoknekten.glb och testsidan
 
 - `modeller/figurer/skript/steg5_exportera.py` exporterar

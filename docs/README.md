@@ -23,6 +23,9 @@ senare ändringar står i [andringar.md](andringar.md).
   delar ersätter sökandet, med klasserna och striderna. Inget är byggt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
   Inget är byggt; det vilar.
+- [figurer-ur-blender.md](figurer-ur-blender.md): provet med Legoknekten
+  från skulpturen i Blender till three.js (`modeller/figurer/`), och
+  förslaget att ta in figurerna på kartan. Inget är byggt i spelet.
 - [vandrarnas-grafik.md](vandrarnas-grafik.md): förslaget att göra
   vandrarna på kartan lättare att se och läsa: ljuset och färgen, klassen
   i siluetten, rörelserna, tillstånden och säcken, och varelsernas och
