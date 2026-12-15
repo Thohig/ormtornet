@@ -239,6 +239,28 @@ async function klicka(s, loc, vad) {
 }
 const tangent = (s, k) => s.page.evaluate((k) => pressKey(k), k);
 
+// provaLjud slår av musiken i salen och på igen (Ljudval i web/app.js):
+// knappen ska synas, valet sparas i webbläsaren och raden i frågetecknet
+// visa samma sak.
+async function provaLjud(s) {
+  const knapp = s.page.locator("#ljudVal .ljudval-musik");
+  if (!(await knapp.isVisible())) {
+    fynna(s.namn, "ljudvalet syns inte i salen");
+    return;
+  }
+  for (const vantat of ["0", "1"]) {
+    await klicka(s, knapp, "Musik");
+    const l = await s.page.evaluate(() => ({
+      sparat: localStorage.getItem("ormtornet.musik"),
+      salen: document.querySelector("#ljudVal .ljudval-musik").textContent,
+      hjalpen: document.querySelector("#helpLjud .ljudval-musik").textContent,
+    }));
+    if (l.sparat !== vantat || l.salen !== l.hjalpen) {
+      fynna(s.namn, `ljudvalet: sparat ${l.sparat}, väntat ${vantat}, salen "${l.salen}", frågetecknet "${l.hjalpen}"`);
+    }
+  }
+}
+
 // gaIn går förbi introt till salen, och därifrån in i ett torn: datorn
 // startar ett nytt och den lilla datorn går in i det som står i salen (Kliv in
 // fyller bara torn som Kliv in har öppnat). I tornet går sidan direkt in,
@@ -262,6 +284,7 @@ async function gaIn(s) {
     }
     await s.page.locator("#salenNytt:not([disabled])").waitFor({ timeout: 15000 });
     await bild(s, "1-salen");
+    if (s === dator) await provaLjud(s);
     if (s === dator) await klicka(s, s.page.locator("#salenNytt"), "Starta ett nytt torn");
     else {
       const rad = s.page.locator("#salenLista .salenRad:not([disabled])").first();

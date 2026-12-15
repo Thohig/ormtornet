@@ -1710,6 +1710,24 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
   cursor: pointer;
 }
 #sprakVal[hidden] { display: none; }
+/* Ljudvalet (Ljudval i app.js): under språkvalet i introt och salen,
+   och som en rad i frågetecknet. */
+.ljudval { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--dim); }
+.ljudval input[type="range"] { width: 90px; accent-color: var(--dim); cursor: pointer; }
+.ljudval-musik {
+  font: inherit;
+  font-size: 12px;
+  color: var(--dim);
+  background: transparent;
+  border: 1px solid var(--faint);
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.ljudval-musik:hover, .ljudval-musik:focus-visible { color: var(--hi); border-color: var(--dim); outline: none; }
+#ljudVal { position: fixed; top: 44px; right: 14px; z-index: 5; }
+#ljudVal[hidden] { display: none; }
+#helpLjud { margin-top: 4px; }
 #sprakVal:hover, #sprakVal:focus-visible { color: var(--hi); border-color: var(--dim); outline: none; }
 #intro.entering #introBok, #intro.quick #introBok { opacity: 0; pointer-events: none; transition: opacity 0.6s; }
 #helpbox .bokrad { cursor: pointer; }

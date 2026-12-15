@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-15
 
+### Ljudvalet
+
+- Volymen och en knapp för musiken (stormen i introt och vinden i
+  tornet) står uppe till höger i introt och salen, under språkvalet, och
+  i frågetecknet i tornet. Ljuden från tornet, korten och striderna
+  spelas fortfarande när musiken är av. Valet sparas i webbläsaren
+  (`Ljudval` i `web/app.js`, `setVolume` och `setMusic` i
+  `web/audio.js`, docs/bygg-forst.md, punkt 1).
+- Webbläsarprovet slår av och på musiken i salen och kontrollerar att
+  valet sparas.
+
 ### Spelkorten efter utvärderingen
 
 En utvärdering av alla spelkort med 200 AI-vandringar (78 % av rundorna

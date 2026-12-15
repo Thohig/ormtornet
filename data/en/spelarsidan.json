@@ -308,6 +308,10 @@
     "intro_bok": "The Wanderer's Book",
     "telefon_varning": "Ormtornet works best on a computer, with a keyboard and mouse.",
     "sprak_byt": "På svenska",
+    "ljud": "Sound",
+    "ljud_volym": "Volume",
+    "ljud_musik_pa": "Music: on",
+    "ljud_musik_av": "Music: off",
 
     "lobby_rubrik": "At the foot of the tower",
     "lobby_om": "{storlek} × {storlek} rooms",

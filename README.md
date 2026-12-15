@@ -130,6 +130,10 @@ alla i slutet (se slutet nedan och Strider):
    bara första gången i fliken. När man går in i ett torn från salen, och
    när sidan laddas om i ett torn, går den direkt in utan introt. Sidan
    laddas inte om när man går in i ett torn eller ut ur det.
+   Uppe till höger står språkvalet och **ljudvalet**: volymen och en
+   knapp för musiken (stormen och vinden i tornet), som också står i
+   frågetecknet i tornet. Valet sparas i webbläsaren (`Ljudval` i
+   `web/app.js`).
 2. **Spelet**, där spelaren stannar resten av kvällen. Det går igenom tre faser:
    - **lobbyn**, vid tornets fot: till höger i salen och inte ett rum i
      tornet (docs/lobbyn.md, docs/salen-och-lobbyn.md, `renderLobby` i
@@ -1179,7 +1183,8 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
   - `repris.html` och `repris-sida.js` en delad repris från tornet i
     molnet, på GitHub Pages
   - `bok.js` Vandrarens bok: flikarna och korten
-  - `audio.js` allt ljud, skapat med Web Audio API, även stormen i introt
+  - `audio.js` allt ljud, skapat med Web Audio API, även stormen i introt,
+    och volymen och musiken som spelaren väljer
   - `kort.js` spelkortens och klasskortens bilder, ritade som SVG, och
     minikorten
   - `bilder/` tornet i introt och bakom salen, renderat i Blender av

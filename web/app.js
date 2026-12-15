@@ -2661,6 +2661,56 @@ function renderOverlay() {
 // webbläsaren; utan val blir det svenska om webbläsaren har svenska bland
 // sina språk, annars engelska. Tornet skickar allt på det språket
 // (tvasprak.go), och knappen i frågetecknet byter det.
+// Ljudval: volymen och en knapp för musiken (stormen och vinden), i
+// introt, salen och frågetecknet (docs/bygg-forst.md, punkt 1). Valet
+// sparas i webbläsaren av Sound. Tangenterna i reglaget flyttar inte
+// vandraren.
+const Ljudval = (() => {
+  const all = [];
+  function render() {
+    all.forEach(({ range, btn, label }) => {
+      range.value = String(Math.round(Sound.volume() * 100));
+      range.setAttribute("aria-label", t("ljud_volym"));
+      label.textContent = t("ljud");
+      btn.textContent = Sound.music() ? t("ljud_musik_pa") : t("ljud_musik_av");
+      btn.setAttribute("aria-pressed", Sound.music() ? "true" : "false");
+    });
+  }
+  function build(el) {
+    const label = document.createElement("span");
+    label.className = "ljudval-namn";
+    const range = document.createElement("input");
+    range.type = "range";
+    range.min = "0";
+    range.max = "100";
+    range.step = "5";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ljudval-musik";
+    el.append(label, range, btn);
+    range.addEventListener("input", () => {
+      Sound.setVolume(range.value / 100);
+      render();
+    });
+    btn.addEventListener("click", () => {
+      Sound.setMusic(!Sound.music());
+      render();
+    });
+    // Klick och tangenter här ska inte gå vidare till introt eller spelet.
+    ["click", "pointerdown", "keydown"].forEach((ev) =>
+      el.addEventListener(ev, (e) => {
+        e.stopPropagation();
+        if (ev === "keydown" && e.key === "Escape") e.target.blur();
+      }),
+    );
+    range.addEventListener("change", () => range.blur());
+    all.push({ range, btn, label });
+  }
+  build($("ljudVal"));
+  build($("helpLjud"));
+  return { render };
+})();
+
 const PageLang = (() => {
   const KEY = "ormtornet-sprak";
   const hooks = [];
@@ -2691,6 +2741,7 @@ const PageLang = (() => {
   function show() {
     const b = $("sprakVal");
     b.hidden = false;
+    $("ljudVal").hidden = false;
     b.onclick = () => {
       // I ett torn får tornet veta språket också (switchLanguage).
       if (joined) {
@@ -2709,9 +2760,12 @@ const PageLang = (() => {
   }
   function hide() {
     $("sprakVal").hidden = true;
+    $("ljudVal").hidden = true;
   }
   return { chosen, load, save, show, hide, onChange: (f) => hooks.push(f), changed: () => hooks.forEach((f) => f()) };
 })();
+Ljudval.render();
+PageLang.onChange(Ljudval.render);
 
 // Introt: tornet i en storm vid solnedgången, med rykten som tonar fram.
 // Det visas bara före salen; i ett torn går sidan direkt in.

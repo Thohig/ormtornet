@@ -87,6 +87,9 @@
   <!-- Språkvalet på GitHub Pages innan man är i ett torn, i introt och
        salen (PageLang i web/app.js). Knappen säger det andra språket. -->
   <button id="sprakVal" type="button" data-t="sprak_byt" hidden></button>
+  <!-- Ljudvalet (Ljudval i web/app.js): volymen och musiken, bredvid
+       språkvalet i introt och salen, och i frågetecknet i tornet. -->
+  <div id="ljudVal" class="ljudval" hidden></div>
 
   <!-- Salen (docs/salen.md, docs/salen-och-lobbyn.md, web/salen.js): tornen
        till vänster och det valda tornet till höger, med tornet i
@@ -248,6 +251,7 @@
               <div data-t-html="hjalp_visa"></div>
               <div id="helpBok" class="bokrad" data-t-html="hjalp_bok"></div>
               <div id="helpSprak" class="bokrad" data-t="sprak_byt" role="button" tabindex="0"></div>
+              <div id="helpLjud" class="ljudval"></div>
             </div>
             <p class="hint" data-t="hjalp_tips"></p>
           </div>

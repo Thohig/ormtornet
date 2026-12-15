@@ -4,6 +4,28 @@
 const Sound = (() => {
   let ctx = null;
   let master = null;
+  // musicBus bär musiken: stormen i introt och vinden i tornet. Allt annat
+  // går direkt till master. Ljudvalet (volymen och musiken av eller på)
+  // sparas i webbläsaren, som språket (docs/bygg-forst.md, punkt 1).
+  let musicBus = null;
+  const VOLYM = "ormtornet.volym";
+  const MUSIK = "ormtornet.musik";
+  const MASTER = 0.8; // master vid full volym
+  function stored(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch {
+      return fallback;
+    }
+  }
+  function store(key, value) {
+    try {
+      localStorage.setItem(key, String(value));
+    } catch {}
+  }
+  let volume = Math.min(1, Math.max(0, Number(stored(VOLYM, "1")) || 0));
+  let music = stored(MUSIK, "1") !== "0";
   let echo = null;
   let brown = null;
   let white = null;
@@ -66,7 +88,7 @@ const Sound = (() => {
     lfo(0.11, 0.05, g.gain);
     src.connect(bp);
     bp.connect(g);
-    g.connect(master);
+    g.connect(musicBus);
     src.start();
   }
 
@@ -261,7 +283,7 @@ const Sound = (() => {
     const bus = ctx.createGain();
     bus.gain.setValueAtTime(0.0001, t);
     bus.gain.exponentialRampToValueAtTime(1, t + 4);
-    bus.connect(master);
+    bus.connect(musicBus);
     const nodes = [];
     const loop = (buf) => {
       const src = ctx.createBufferSource();
@@ -669,8 +691,11 @@ const Sound = (() => {
       if (!AC) return;
       ctx = new AC();
       master = ctx.createGain();
-      master.gain.value = 0.8;
+      master.gain.value = MASTER * volume;
       master.connect(ctx.destination);
+      musicBus = ctx.createGain();
+      musicBus.gain.value = music ? 1 : 0;
+      musicBus.connect(master);
       echo = makeEcho();
       brown = noiseBuffer(4, "brown");
       white = noiseBuffer(2, "white");
@@ -689,6 +714,23 @@ const Sound = (() => {
       if (heartTimer) clearTimeout(heartTimer);
       heartTimer = null;
       setTimeout(() => closing.close(), 2800);
+    },
+    // volume och music är ljudvalet: volymen 0–1 och om musiken spelas.
+    volume() {
+      return volume;
+    },
+    music() {
+      return music;
+    },
+    setVolume(v) {
+      volume = Math.min(1, Math.max(0, Number(v) || 0));
+      store(VOLYM, volume);
+      if (ctx) master.gain.setTargetAtTime(MASTER * volume, ctx.currentTime, 0.05);
+    },
+    setMusic(on) {
+      music = !!on;
+      store(MUSIK, music ? "1" : "0");
+      if (ctx) musicBus.gain.setTargetAtTime(music ? 1 : 0, ctx.currentTime, 0.2);
     },
     // storm startar stormen på startsidan, med tornets dunk.
     storm() {

@@ -328,6 +328,10 @@
     "intro_bok": "Vandrarens bok",
     "telefon_varning": "Ormtornet fungerar bäst på en dator, med tangentbord och mus.",
     "sprak_byt": "In English",
+    "ljud": "Ljud",
+    "ljud_volym": "Volym",
+    "ljud_musik_pa": "Musik: på",
+    "ljud_musik_av": "Musik: av",
 
     "_lobby": "Lobbyn vid tornets fot (docs/lobbyn.md, renderLobby i app.js).",
     "lobby_rubrik": "Vid tornets fot",
