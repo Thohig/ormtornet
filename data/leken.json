@@ -9,6 +9,16 @@
       "dryck": 0.053,
       "gang": 0.053
     },
+    "_om_bok": "bok är korten som Vandrarens bok visar under fliken Rummens lek, med antalet på ett torn med 9 × 9 rum.",
+    "bok": {
+      "varelse": {"rubrik": "En varelse", "om": "Står i rummet när det byggs och syns innan du går in.", "bild": "fjallvakt"},
+      "falla": {"rubrik": "En fälla", "om": "Slår till på den som går in först. Vilken fälla blir det när rummet byggs.", "bild": "fallgaller"},
+      "mynt": {"rubrik": "Mynt", "om": "5–15 guld åt den som går in först.", "bild": "guld"},
+      "foremal": {"rubrik": "Ett föremål", "om": "Ett föremål åt den som går in först, om det får plats i väskan.", "bild": "packning"},
+      "dryck": {"rubrik": "En dryck", "om": "En dryck åt den som går in först.", "bild": "dryck"},
+      "gang": {"rubrik": "En hemlig gång", "om": "Öppnar en vägg mot ett grannrum, om det går.", "bild": "gang"},
+      "tomt": {"rubrik": "Ingenting", "om": "Rummet gömmer inget.", "bild": "fackla"}
+    },
     "_om_mynt": "Guldet på ett myntkort, från mynt_min till mynt_max.",
     "mynt_min": 5,
     "mynt_max": 15,

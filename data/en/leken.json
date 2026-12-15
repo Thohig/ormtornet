@@ -1,6 +1,15 @@
 {
   "_om": "Engelsk översättning av leken.json. Bara texter; siffrorna står i den svenska filen.",
   "leken": {
+    "bok": {
+      "varelse": {"rubrik": "A creature", "om": "Stands in the room when it is built and can be seen before you go in."},
+      "falla": {"rubrik": "A trap", "om": "Springs on whoever goes in first. Which trap it is is decided when the room is built."},
+      "mynt": {"rubrik": "Coins", "om": "5–15 gold for whoever goes in first."},
+      "foremal": {"rubrik": "An item", "om": "An item for whoever goes in first, if it fits in the bag."},
+      "dryck": {"rubrik": "A potion", "om": "A potion for whoever goes in first."},
+      "gang": {"rubrik": "A secret passage", "om": "Opens a wall to a neighbouring room, if it can."},
+      "tomt": {"rubrik": "Nothing", "om": "The room hides nothing."}
+    },
     "texter": {
       "mynt": [
         "Coins lie scattered over the floor, as if someone dropped them while fleeing. {antal} gold.",

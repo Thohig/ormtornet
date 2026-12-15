@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-15
 
+### Rummens lek i läget och i boken
+
+- Läget säger hur många kort som är kvar i rummens lek, men inte vilka.
+  Den som står i samma rum ser vad en annan vände, som "Sigge hittar en
+  dryck". Vandrarens bok har fliken Rummens lek med alla korten och
+  antalen (docs/rummens-lek.md, steg 2).
+
 ### Rummens lek ersätter sökandet
 
 - Varje rum utom portarna och kammaren har ett kort i rummens lek, som

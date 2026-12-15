@@ -1505,6 +1505,10 @@ function renderNow(me) {
     if (!foe && state.cellar === 0 && here && here.kista && play) {
       line(low, t("nu_kista", { tryck: pressWord("S") }), "dimline");
     }
+    // Hur många kort som är kvar i rummens lek, men inte vilka (leken.go).
+    if (play && state.lek >= 0) {
+      line(low, state.lek === 0 ? t("nu_leken_tom") : state.lek === 1 ? t("nu_leken_en") : t("nu_leken", { n: state.lek }), "dimline");
+    }
     // Tornet drar tillbaka: den som ligger sist kan dra in den som gick ut
     // med mest (vandrarhandelser.go).
     if (state.dra && play) {

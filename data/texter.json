@@ -713,6 +713,24 @@
     "ber_rubrik_gillret": [
       "gillret"
     ],
+    "lek_annan_mynt": [
+      "{namn} plockar upp mynt från golvet."
+    ],
+    "lek_annan_dryck": [
+      "{namn} hittar en dryck och stoppar den i väskan."
+    ],
+    "lek_annan_gang": [
+      "{namn} trycker på en sten, och en hemlig gång öppnar sig åt {riktning}."
+    ],
+    "lek_annan_foremal": [
+      "{namn} hittar något och tar det med sig."
+    ],
+    "lek_rubrik_foremal": [
+      "Ett fynd"
+    ],
+    "bok_leken_antal": [
+      "{antal} av {rum} kort"
+    ],
     "gb_tappade": [
       "{nar} föll hen, och {guld} guld blev liggande på golvet."
     ],

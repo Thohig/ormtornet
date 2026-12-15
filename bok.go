@@ -7,6 +7,8 @@ package main
 // som säger rakt ut vad tornet är.
 // Boken visar allt från början, på samma sätt för alla.
 
+import "strconv"
+
 type bookView struct {
 	Sprak    string       `json:"sprak"`
 	Klasser  []*classView `json:"klasser"`
@@ -17,6 +19,7 @@ type bookView struct {
 	Handelser     []bookCard `json:"handelser"`
 	Kombinationer []bookCard `json:"kombinationer"`
 	Ormen         []bookCard `json:"ormen"`
+	Leken         []bookCard `json:"leken"` // rummens lek, med antalen (leken.go)
 }
 
 // bookCard är ett kort i boken.
@@ -52,7 +55,7 @@ func (g *Game) Book() bookView {
 // sidorna på Pages har det som en fil för salen (writeSite i sida.go).
 func (d *Data) book() bookView {
 	v := bookView{Sprak: d.Lang, Klasser: []*classView{}, Foremal: []bookCard{}, Varelser: []bookCard{}, Fallor: []bookCard{},
-		Handelser: []bookCard{}, Kombinationer: []bookCard{}, Ormen: []bookCard{}}
+		Handelser: []bookCard{}, Kombinationer: []bookCard{}, Ormen: []bookCard{}, Leken: []bookCard{}}
 	for i := range d.Klasser {
 		v.Klasser = append(v.Klasser, viewOfClass(&d.Klasser[i]))
 	}
@@ -84,6 +87,12 @@ func (d *Data) book() bookView {
 	}
 	for _, c := range d.Ormen.Kort {
 		v.Ormen = append(v.Ormen, bookCard{ID: c.ID, Bild: c.ID, Rubrik: c.Namn, Om: c.Bok})
+	}
+	counts := d.deckCountsFor(bookDeckSize)
+	for _, k := range append(deckKinds, cardEmpty) {
+		b := d.Leken.Bok[k]
+		v.Leken = append(v.Leken, bookCard{ID: k, Bild: b.Bild, Rubrik: b.Rubrik, Om: b.Om,
+			Text: d.Text("bok_leken_antal", "antal", strconv.Itoa(counts[k]), "rum", strconv.Itoa(bookDeckSize))})
 	}
 	return v
 }

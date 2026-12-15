@@ -175,6 +175,14 @@ func (d *Data) validate() []string {
 	if d.Leken.MyntMin <= 0 || d.Leken.MyntMax < d.Leken.MyntMin {
 		bad("leken.json", "mynt_min och mynt_max ska vara positiva, med mynt_max minst mynt_min")
 	}
+	for _, k := range append(slices.Clone(deckKinds), cardEmpty) {
+		b, ok := d.Leken.Bok[k]
+		if !ok || b.Rubrik == "" || b.Om == "" {
+			bad("leken.json", "bok: kortet %q saknar rubrik eller om", k)
+			continue
+		}
+		cardImageOK("leken.json", "kortet "+k, b.Bild)
+	}
 	for _, k := range []string{"mynt", "dryck", "dryck_inte", "gang"} {
 		if len(d.Leken.Texter[k]) == 0 {
 			bad("leken.json", "texter: %q saknas", k)

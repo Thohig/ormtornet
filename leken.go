@@ -22,6 +22,31 @@ type RoomDeck struct {
 	MyntMin int                 `json:"mynt_min"`
 	MyntMax int                 `json:"mynt_max"`
 	Texter  map[string][]string `json:"texter"`
+	Bok     map[string]DeckBook `json:"bok"`
+}
+
+// DeckBook är ett kort i rummens lek som boken visar det.
+type DeckBook struct {
+	Rubrik string `json:"rubrik"`
+	Om     string `json:"om"`
+	Bild   string `json:"bild"`
+}
+
+// bookDeckSize är rummen boken räknar med: ett torn med 9 × 9 rum, fyra
+// portar och kammaren.
+const bookDeckSize = 9*9 - 4 - 1
+
+// deckCountsFor räknar korten i en lek för n rum, som shuffleRoomDeck.
+func (d *Data) deckCountsFor(n int) map[string]int {
+	out := map[string]int{}
+	left := n
+	for _, k := range deckKinds {
+		c := min(int(math.Round(d.Leken.Andelar[k]*float64(n))), left)
+		out[k] = c
+		left -= c
+	}
+	out[cardEmpty] = left
+	return out
 }
 
 // Korten i rummens lek. En varelse och en fälla får sitt slag när rummet
@@ -57,16 +82,12 @@ func (g *Game) deckSize() int {
 
 // shuffleRoomDeck lägger rummens lek och blandar den ur fröet.
 func (g *Game) shuffleRoomDeck() {
-	n := g.deckSize()
 	var deck []string
-	for _, k := range deckKinds {
-		c := int(math.Round(g.data.Leken.Andelar[k] * float64(n)))
-		for range min(c, n-len(deck)) {
+	counts := g.data.deckCountsFor(g.deckSize())
+	for _, k := range append(deckKinds, cardEmpty) {
+		for range counts[k] {
 			deck = append(deck, k)
 		}
-	}
-	for len(deck) < n {
-		deck = append(deck, cardEmpty)
 	}
 	g.rng.Shuffle(len(deck), func(i, j int) { deck[i], deck[j] = deck[j], deck[i] })
 	g.roomDeck = deck
@@ -150,6 +171,7 @@ func (g *Game) flipRoomCard(p *Player) {
 		g.soundTo(p, "skatt")
 		text := g.data.DeckText("mynt", "antal", strconv.Itoa(n), "skatt", strconv.Itoa(p.Treasure))
 		g.cardLog(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.Text("kort_guld"), Text: text})
+		g.flipSeen(p, "guld", "guld", g.data.Text("kort_guld"), "lek_annan_mynt")
 	case cardPotion:
 		if g.classVal(p, "inga_drycker", 0) > 0 {
 			// Den som aldrig tar drycker låter den stå; kortet läggs underst.
@@ -160,13 +182,30 @@ func (g *Game) flipRoomCard(p *Player) {
 		p.Potions++
 		g.soundTo(p, "hitta")
 		g.cardLog(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_dryck_hittad"), Text: g.data.DeckText("dryck")})
+		g.flipSeen(p, "dryck", "dryck", g.data.Text("kort_dryck_hittad"), "lek_annan_dryck")
 	case cardPassage:
 		if d, ok := g.secretPassage(p.X, p.Y); ok {
 			g.soundAll("gang")
 			g.lineCard(p, "gang", "gang", g.data.Text("kort_gang"), g.data.DeckText("gang", "riktning", g.data.Riktningar[d]), "syn", false)
+			g.flipSeen(p, "gang", "gang", g.data.Text("kort_gang"), "lek_annan_gang", "riktning", g.data.Riktningar[d])
 		}
 	case cardItem:
+		before := len(p.items)
 		g.findItem(p)
+		if len(p.items) > before {
+			g.flipSeen(p, "foremal", "vandrare", g.data.Text("lek_rubrik_foremal"), "lek_annan_foremal")
+		}
+	}
+}
+
+// flipSeen låter de andra i rummet som ser p få veta vad p vände: kortets
+// rubrik, som "Sigge hittar en dryck", på ett svagt kort.
+func (g *Game) flipSeen(p *Player, slag, bild, rubrik, key string, vars ...string) {
+	for _, o := range g.players {
+		if o == nil || o == p || o.Status != statusIn || o.Cellar > 0 || o.X != p.X || o.Y != p.Y || !g.sees(o, p) {
+			continue
+		}
+		g.lineCard(o, slag, bild, rubrik, g.data.Text(key, append([]string{"namn", p.Name}, vars...)...), "dim", true)
 	}
 }
 

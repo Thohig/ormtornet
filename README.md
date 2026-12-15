@@ -779,7 +779,9 @@ dryck, ett föremål, en hemlig gång eller ingenting. Andelarna står i
 fällor, 8 mynt, 5 föremål, 4 drycker, 4 gångar och 16 tomma. När ett slag
 är slut är det slut. Rummen bredvid portarna drar aldrig en varelse eller
 en fälla, och ett varsel drar rummets kort redan när det ges. Det finns
-inget att söka efter. En dryck (D) ger tillbaka 2 liv och tar bort gift.
+inget att söka efter. Läget i vandringspanelen säger hur många kort som är
+kvar, den som står i samma rum ser vad en annan vände, och Vandrarens bok
+har fliken Rummens lek med alla korten och antalen. En dryck (D) ger tillbaka 2 liv och tar bort gift.
 
 ### Föremål
 

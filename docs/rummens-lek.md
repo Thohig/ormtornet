@@ -280,7 +280,7 @@ Varje steg är en commit och kan provas för sig.
 | Steg | Vad | Läge |
 | --- | --- | --- |
 | 1 | `data/leken.json` och hela rummens lek: varelser, fällor, gåvor och tomma kort. `build` drar kortet; varelser vänds direkt, resten när någon går in. Portarnas hög. Varslen, kartritaren och Fällorna visar sig läser det nedvända kortet. S tas bort. `spawnMonster`, `randomTrap`, `handelsechans`, `sok.vikter`, sökets texter, slaget `sok` och sökets fälla tas bort. AI:n går efter okända rum. Simulering före och efter: faran som i dag, och 15–25 % av guldet ur leken. | Byggt 2026-12-15, se nedan. |
-| 2 | Antalet kort kvar i läget, rubriken för den i samma rum och leken i boken, på båda språken. | |
+| 2 | Antalet kort kvar i läget, rubriken för den i samma rum och leken i boken, på båda språken. | Byggt 2026-12-15. |
 | 3 | Klasserna och kombinationerna. | |
 | 4 | De mörka korten på nivå 2 och 3, källan och kistan, och händelserna som tas bort. Kortbilder och texter. | |
 | 5 | (Struket: tornets händelser blir ingen lek, se Frågor, 5.) | Struket |
@@ -304,6 +304,20 @@ Varje steg är en commit och kan provas för sig.
   dör (15 % förut), 68 % kommer ut med skatt (68 %) och de bär 66 guld
   (63). 12 % av guldet kommer ur leken, under målet; det justeras i
   steg 6. Omkring 23 av 76 kort är kvar när vandringen är slut.
+
+### Steg 2 som det byggdes
+
+- **Läget** har en rad sist: "Rummens lek: 23 kort kvar", "ett kort kvar"
+  eller att leken är tom (`lek` i tillståndet, `nu_leken` i
+  `spelarsidan.json`).
+- **Den i samma rum** som ser den som vänder ett kort får ett svagt kort
+  med vad som hände, som "Sigge hittar en dryck och stoppar den i
+  väskan" (`flipSeen`, `lek_annan_*` i `texter.json`). Ett föremål syns
+  bara om det togs.
+- **Boken** har fliken Rummens lek mellan Fällor och Händelser, med ett
+  kort för varje slag och antalet på ett torn med 9 × 9 rum (`bok` i
+  `leken.json`, `bok_leken_antal`). Grundernas stycke om rummen säger att
+  läget visar antalet.
 
 Steg 1 är det stora: det mesta som rör ett nytt rum i `game.go`,
 `events.go` och `monster.go` ändras, och sökandet försvinner i samma

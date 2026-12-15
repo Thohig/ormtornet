@@ -2,7 +2,7 @@
 // spelarsidan, med flikar. Grundernas texter är sidans egna (bok_* i
 // data/spelarsidan.json). Resten kommer från tornet (GET /bok, bok.go) på
 // tornets språk: klasserna, och föremålen, kombinationerna, varelserna,
-// fällorna, händelserna och ormens kort, alla öppna från början och lika
+// fällorna, rummens lek, händelserna och ormens kort, alla öppna från början och lika
 // för alla. I salen, innan man är i ett torn, står samma innehåll i en fil
 // från sidbygget (texter/bok.<språk>.json, writeSite i sida.go). Boken
 // öppnas med B, knappen i styrningen, i lobbyn och i salen, och stängs med
@@ -13,13 +13,13 @@
 
 window.Bok = (() => {
   const $ = (id) => document.getElementById(id);
-  const FLIKAR = ["grunder", "klasser", "foremal", "kombinationer", "varelser", "fallor", "handelser", "ormen"];
+  const FLIKAR = ["grunder", "klasser", "foremal", "kombinationer", "varelser", "fallor", "leken", "handelser", "ormen"];
   const molnet = () => window.Natet && window.Natet.molnet;
   if (molnet()) FLIKAR.push("annaler");
   // Flikarna med kort, med slaget i tornets nycklar ("varelse:krypare").
   const SLAG = {
     foremal: "foremal", kombinationer: "kombination", varelser: "varelse",
-    fallor: "falla", handelser: "handelse", ormen: "ormkort",
+    fallor: "falla", leken: "lekkort", handelser: "handelse", ormen: "ormkort",
   };
   let flik = "grunder";
   let innehall = null; // svaret från /bok

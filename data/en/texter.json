@@ -658,6 +658,24 @@
     "ber_rubrik_gillret": [
       "the snare"
     ],
+    "lek_annan_mynt": [
+      "{namn} picks up coins from the floor."
+    ],
+    "lek_annan_dryck": [
+      "{namn} finds a potion and puts it in their bag."
+    ],
+    "lek_annan_gang": [
+      "{namn} presses a stone, and a secret passage opens to the {riktning}."
+    ],
+    "lek_annan_foremal": [
+      "{namn} finds something and takes it along."
+    ],
+    "lek_rubrik_foremal": [
+      "A find"
+    ],
+    "bok_leken_antal": [
+      "{antal} of {rum} cards"
+    ],
     "gb_tappade": [
       "{nar}, they fell, and {guld} gold was left lying on the floor."
     ],
