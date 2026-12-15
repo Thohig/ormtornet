@@ -171,3 +171,45 @@ Bildmanusets scener tas därifrån: vandringen och striden ur
 `trailer/strid`, mötet, kammaren, nävarna och avslöjandet ur
 `trailer/insidan`. Tornen ser olika ut i de två, men det märks knappast i
 korta klipp.
+
+## Steg 4
+
+`verktyg/klipp-trailer.mjs` klipper ihop trailern efter
+`verktyg/trailer.json`, där klippen, de svarta övergångarna, texterna på
+båda språken och ljudets tider står:
+
+```bash
+node verktyg/klipp-trailer.mjs [prov]
+```
+
+- **Bilderna**: utsidan är bildrutorna ur steg 1 (`trailer/utsidan/`),
+  och insidan klipp ur `trailer/strid` och `trailer/insidan`, där varje
+  bildruta får den senaste bild som fanns vid den tiden.
+- **Klippen**: vandringen (strid 15–25 s), striden där varelsen faller
+  (strid 34–42 s), in i kammaren när den andra vandraren kommer (insidan
+  64–72 s), en näve och striden om guldet (insidan 84,5–92,5 s), och
+  nivå 4 med döden och tornet på avstånd (insidan 99–105 s). Kammaren
+  kommer före avslöjandet, tvärtemot bildmanuset, så att färgerna blir
+  rödare mot slutet.
+- **Slutet** kommer två sekunder tidigare än i bildmanuset: utsidan med
+  blixten och ögat står 54–58 s, och sedan tonar bilden ned i svart, där
+  titeln och adressen står de sista två sekunderna. Över tornet gick
+  titeln inte att läsa.
+- **Texterna**: *1–8 vandrare. Ett torn.* uppe i himlen medan lyktorna
+  tänds, *Allt guld du bär
+  ut är ditt.* över striden, *Ingen delar.* i kammaren, och titeln med
+  adressen på svart sist, i Menlo och sidans sandsten, med skugga. De står i
+  `trailer.json` och inte i `data/`, eftersom de inte hör till spelet.
+- **Ljudet** är spelets eget (`web/audio.js`): skriptet spelar det i en
+  webbläsare utan fönster, med stormen, åskan vid blixtarna, lyktornas
+  ljud, stegen, striden, guldet, andetagen, hjärtat, döden och introts
+  andetag när ögat öppnar sig, var och en vid sin tid, och spelar in allt
+  som WAV.
+- **Klippningen** görs i Blenders videoredigerare (`verktyg/klipp-trailer.py`),
+  som också skriver filmen med ljudet (H.264 och AAC):
+  `trailer/trailer-sv.mp4` och `trailer/trailer-en.mp4`. Med `prov` blir
+  det bara den svenska i 960 × 540, `trailer/trailer-prov.mp4`, och det
+  går också medan utsidan renderas: det som saknas är svart.
+
+Utsidan i 1920 × 1080 tog 47 minuter att rendera (32 sampel), och
+klippningen av båda filmerna med ljudet runt fyra minuter.

@@ -1,0 +1,63 @@
+{
+  "_om": "Trailerns klippning (docs/trailer.md, steg 4): klippen i ordning, texterna på båda språken och ljudet. Tider i sekunder från trailerns början. verktyg/klipp-trailer.mjs läser filen.",
+  "langd": 60,
+  "klipp": [
+    { "_om": "Öppningen: tornet i stormen och lyktorna.", "kalla": "utsidan/oppning", "bilder": true, "start": 0, "langd": 14 },
+    { "_om": "Vandringen genom rummen.", "kalla": "strid", "fran": 15.0, "start": 14, "langd": 10 },
+    { "_om": "Striden: varelsen faller, och guldet.", "kalla": "strid", "fran": 34.0, "start": 24, "langd": 8 },
+    { "_om": "In i kammaren, och den andra vandraren kommer.", "kalla": "insidan", "fran": 64.0, "start": 32, "langd": 8 },
+    { "_om": "En näve, och striden om guldet.", "kalla": "insidan", "fran": 84.5, "start": 40, "langd": 8 },
+    { "_om": "Nivå 4, döden och tornet på avstånd.", "kalla": "insidan", "fran": 99.0, "start": 48, "langd": 6 },
+    { "_om": "Slutet: blixten och ögat som öppnar sig.", "kalla": "utsidan/slutet", "bilder": true, "start": 54, "langd": 4 }
+  ],
+  "svart": [
+    { "_om": "Svart in i tornet och ut ur det.", "start": 13.4, "langd": 1.2 },
+    { "start": 53.5, "langd": 1.0 },
+    { "_om": "Ned i svart för titeln, och svart till slutet.", "start": 57.4, "langd": 2.6, "bara_in": 0.8 }
+  ],
+  "texter": [
+    { "start": 9.0, "slut": 13.2, "uppe": true, "sv": "1–8 vandrare. Ett torn.", "en": "1–8 wanderers. One tower." },
+    { "start": 26.0, "slut": 31.0, "sv": "Allt guld du bär ut är ditt.", "en": "All the gold you carry out is yours." },
+    { "start": 34.0, "slut": 39.0, "sv": "Ingen delar.", "en": "No one shares." },
+    { "start": 58.1, "slut": 60.0, "titel": true, "sv": "ORMTORNET", "en": "ORMTORNET" },
+    { "start": 58.5, "slut": 60.0, "adress": true, "sv": "thohig.github.io/ormtornet", "en": "thohig.github.io/ormtornet" }
+  ],
+  "ljud": [
+    { "t": 0.0, "gor": "storm" },
+    { "t": 1.5, "gor": "thunder", "med": 1 },
+    { "t": 7.2, "gor": "thunder", "med": 0.6 },
+    { "t": 8.3, "gor": "play", "med": "val" },
+    { "t": 9.3, "gor": "play", "med": "val" },
+    { "t": 10.3, "gor": "play", "med": "val" },
+    { "t": 11.3, "gor": "play", "med": "val" },
+    { "t": 12.8, "gor": "calm", "med": 1.6 },
+    { "t": 14.0, "gor": "play", "med": "start" },
+    { "t": 16.0, "gor": "play", "med": "steg" },
+    { "t": 19.9, "gor": "play", "med": "steg" },
+    { "t": 23.8, "gor": "play", "med": "steg" },
+    { "t": 24.3, "gor": "play", "med": "monster" },
+    { "t": 26.0, "gor": "play", "med": "hugg" },
+    { "t": 29.0, "gor": "play", "med": "hugg" },
+    { "t": 31.2, "gor": "play", "med": "monster_dor" },
+    { "t": 31.6, "gor": "play", "med": "skatt" },
+    { "t": 32.2, "gor": "breath", "med": 0 },
+    { "t": 33.2, "gor": "play", "med": "nyttrum" },
+    { "t": 37.0, "gor": "play", "med": "hugg" },
+    { "t": 40.4, "gor": "play", "med": "skatt" },
+    { "t": 42.0, "gor": "breath", "med": 1 },
+    { "t": 44.4, "gor": "play", "med": "hugg" },
+    { "t": 48.0, "gor": "level", "med": 3 },
+    { "t": 49.3, "gor": "play", "med": "niva" },
+    { "t": 50.6, "gor": "breath", "med": 2 },
+    { "t": 51.5, "gor": "level", "med": 4 },
+    { "t": 53.2, "gor": "play", "med": "dod" },
+    { "t": 53.6, "gor": "level", "med": 0 },
+    { "t": 53.6, "gor": "breath", "med": -1 },
+    { "t": 53.6, "gor": "storm" },
+    { "t": 54.5, "gor": "thunder", "med": 1 },
+    { "t": 54.9, "gor": "play", "med": "intro" },
+    { "t": 55.6, "gor": "play", "med": "vasning" },
+    { "t": 56.0, "gor": "play", "med": "ormen_ror" },
+    { "t": 57.6, "gor": "calm", "med": 2.4 }
+  ]
+}

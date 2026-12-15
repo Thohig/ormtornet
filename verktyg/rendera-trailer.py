@@ -386,7 +386,7 @@ def rendera(s, prov):
         bpy.ops.render.render(animation=True)
         return
     s.render.resolution_x, s.render.resolution_y = 1920, 1080
-    s.eevee.taa_render_samples = 64
+    s.eevee.taa_render_samples = 32
     s.render.image_settings.file_format = "PNG"
     for namn, (a, b) in [("oppning", OPPNING), ("slutet", SLUTET)]:
         s.frame_start, s.frame_end = a, b

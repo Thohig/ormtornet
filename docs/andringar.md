@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-15
 
+### Trailern, steg 4: klippningen
+
+- `verktyg/klipp-trailer.mjs` klipper ihop trailern efter
+  `verktyg/trailer.json`: utsidan ur Blender, fem klipp ur insidan,
+  texterna på svenska och engelska och spelets eget ljud, inspelat ur
+  `web/audio.js` med åskan, stegen, striden, andetagen och hjärtat i
+  takt med bilden. Blenders videoredigerare skriver
+  `trailer/trailer-sv.mp4` och `trailer/trailer-en.mp4`, 60 sekunder i
+  1920 × 1080 (docs/trailer.md).
+
 ### Trailern, steg 3: insidan inspelad
 
 - `verktyg/trailer.mjs` spelar in en vandring i trailerläget i 1920 ×
