@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-15
 
+### Webbläsarprovet i CI
+
+- Kontroll har ett jobb till, `webbprov`, som installerar Playwright och
+  Chromium och spelar webbläsarprovet på svenska vid varje push. Hittar
+  det något misslyckas Kontroll, och bilderna sparas som artefakt.
+  Sida väntar inte på det (docs/bygg-forst.md, punkt 2).
+
 ### Ljudvalet
 
 - Volymen och en knapp för musiken (stormen i introt och vinden i

@@ -1424,6 +1424,9 @@ ett fynd, och provet trycker på tangenten i stället. Ett klick som inte går
 igenom på tio sekunder, till exempel på en vandrare på slutskärmen, blir
 ett fynd som säger vad som låg över eller varför. Med `en` spelas vandringen på
 engelska. Det slutar med 1 om något hittades och tar ett par minuter.
+Det körs också vid varje push, som jobbet `webbprov` i Kontroll
+(`.github/workflows/kontroll.yml`), och hittar det något sparas bilderna
+som artefakten `webbprov` i två veckor.
 
 Provet kräver Go, Node 22 och Playwright med Chromium. Har du inte
 Playwright:

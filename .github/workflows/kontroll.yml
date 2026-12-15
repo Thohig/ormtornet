@@ -1,6 +1,9 @@
 # Kontrollerar tornet vid varje push och pull request: formatering, go vet,
 # testerna med race-detektorn (bland dem kontrollen av datafilerna) och att
 # JavaScript-filerna går att läsa, och att textkontrollen hittar felen.
+# Jobbet webbprov spelar en kort vandring i två webbläsare
+# (verktyg/webbprov.mjs, docs/bygg-forst.md, punkt 2) och sparar bilderna
+# när det hittar något.
 name: Kontroll
 
 on:
@@ -48,3 +51,34 @@ jobs:
 
       - name: Textkontrollen
         run: node verktyg/textkontroll.prov.mjs
+
+  webbprov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Playwright och Chromium
+        run: |
+          npm install -g playwright
+          playwright install --with-deps chromium
+
+      - name: Webbläsarprovet
+        run: node verktyg/webbprov.mjs webbprov sv
+
+      - name: Bilderna
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: webbprov
+          path: webbprov/
+          retention-days: 14
