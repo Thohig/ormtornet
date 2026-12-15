@@ -92,6 +92,36 @@ func TestTrapsShow(t *testing.T) {
 	}
 }
 
+// Rummen bakom dörrarna finns oftast inte när Fällorna visar sig kommer.
+// Händelsen kan ändå hända: den skapar rummen, som Kartritaren ser in i
+// dem, utan att de kommer med på kartan.
+func TestTrapsShowBuildsRooms(t *testing.T) {
+	g, a, b := startTwo(t)
+	b.player.Status = statusOut
+	p := a.player
+	putInRoom(g, p, 2, 2)
+	behind := g.unwalkedDoors(p)
+	for _, q := range behind {
+		r := &g.rooms[q.y][q.x]
+		r.Revealed, r.Event, r.Mark = false, "", ""
+	}
+	if len(behind) == 0 {
+		t.Skip("inga dörrar ut ur rummet")
+	}
+	if g.anyHiddenTrap() || !g.trapsCanShow() {
+		t.Fatal("händelsen kan inte hända fast rummen bakom dörrarna är okända")
+	}
+	g.revealBehindDoors()
+	for _, q := range behind {
+		if !g.rooms[q.y][q.x].Revealed {
+			t.Fatalf("rummet %v skapades inte", q)
+		}
+		if p.known[q.y][q.x] {
+			t.Fatalf("rummet %v kom med på kartan", q)
+		}
+	}
+}
+
 // Den varma vägen säger åt alla åt vilket håll kammaren ligger, och AI:n
 // letar åt det hållet. Från nivå 2 händer den inte.
 func TestWarmWay(t *testing.T) {

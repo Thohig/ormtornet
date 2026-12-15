@@ -95,7 +95,7 @@ func (g *Game) eventPossible(id string) bool {
 	case "somnar":
 		return g.round >= g.trapsSleep
 	case "visar":
-		return g.anyHiddenTrap()
+		return g.trapsCanShow()
 	case "varm":
 		return len(g.warmFeelers()) > 0
 	case "gang":
@@ -285,6 +285,9 @@ func (g *Game) runTowerEvent(id string) bool {
 	case "somnar":
 		g.trapsSleep = g.round + max(1, e.Rundor)
 	case "visar":
+		// Rummen bakom dörrarna finns oftast inte än; de skapas nu, så att
+		// fällorna där kan visa sig.
+		g.revealBehindDoors()
 		if !g.anyHiddenTrap() {
 			return false
 		}

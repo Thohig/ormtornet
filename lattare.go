@@ -135,6 +135,50 @@ func (g *Game) hiddenTraps(p *Player) []pos {
 	return traps
 }
 
+// unwalkedDoors är rummen bakom dörrarna från vandraren p som ingen har
+// gått in i. De kanske inte finns än: ett rum skapas först när någon ser in
+// i det eller går dit.
+func (g *Game) unwalkedDoors(p *Player) []pos {
+	if p.Status != statusIn || p.Cellar > 0 {
+		return nil
+	}
+	var rooms []pos
+	r := &g.rooms[p.Y][p.X]
+	for d := North; d <= West; d++ {
+		nx, ny := p.X+dirDX[d], p.Y+dirDY[d]
+		if r.Doors[d] && g.inBounds(nx, ny) && !g.rooms[ny][nx].Walked {
+			rooms = append(rooms, pos{nx, ny})
+		}
+	}
+	return rooms
+}
+
+// trapsCanShow säger om Fällorna visar sig kan hända: någon inne har en
+// fälla utan tecken bakom en dörr, eller ett rum bakom en dörr som ingen
+// har gått in i och där en fälla kan vänta.
+func (g *Game) trapsCanShow() bool {
+	if g.anyHiddenTrap() {
+		return true
+	}
+	for _, p := range g.inside() {
+		if len(g.unwalkedDoors(p)) > 0 {
+			return true
+		}
+	}
+	return false
+}
+
+// revealBehindDoors skapar rummen bakom allas dörrar, som när Kartritaren
+// ser in i dem: innehållet bestäms nu, men rummen kommer inte med på
+// någons karta (peekNeighbors i classes.go).
+func (g *Game) revealBehindDoors() {
+	for _, p := range g.inside() {
+		for _, q := range g.unwalkedDoors(p) {
+			g.reveal(q.x, q.y)
+		}
+	}
+}
+
 // anyHiddenTrap säger om någon inne har en fälla utan tecken bakom en av
 // sina dörrar.
 func (g *Game) anyHiddenTrap() bool {

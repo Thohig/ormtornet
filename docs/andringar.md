@@ -33,6 +33,14 @@ inne gav ett kort) gav sju steg.
   Ljud genom väggarna, utan namn, som de andra ljuden. Förut var det ett
   eget kort med vandrarens namn som rubrik, fast texten inte sa vem det
   var.
+- Fällorna visar sig händer igen. Rummen bakom dörrarna finns oftast
+  inte förrän någon ser in i dem, så händelsen kunde nästan aldrig hända
+  (ingen gång på 200 vandringar). Nu skapar den rummen bakom allas
+  dörrar, som när Kartritaren ser in i dem, och visar fällorna där (41
+  gånger på 200 vandringar, `trapsCanShow` i `lattare.go`).
+- Efter stegen: kortet Ljud genom väggarna kom 2 599 gånger på 200
+  vandringar i stället för 3 904, och 72 % av rundorna inne gav ett kort
+  i stället för 78 %.
 
 ### Du förstår i kortet Sanningen
 
