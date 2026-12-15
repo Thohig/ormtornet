@@ -23,7 +23,7 @@ av varje punkt och ordningen 1, 6, 2, 4, 5, 3: [bygg-forst.md](bygg-forst.md).
    Tekniskt). *Byggt 2026-12-15.*
 2. **Spela upp en vandring igen** med `-spela-om fil` (under Tekniskt).
    *Byggt 2026-12-15.*
-3. **Fällor man lägger själv** (idé 5 i [ideer.md](ideer.md)).
+3. **Fällor man lägger själv** (idé 5 i [ideer.md](ideer.md)). *Punkt 3–5 väntar på beslutet om chanskort B.*
 4. **Tre lätta varelser:** fladdrarna, fjällhunden och ruvaren (under
    Nya varelser).
 5. **Två mildare fällor:** den sura pölen och tänderna (under Nya
