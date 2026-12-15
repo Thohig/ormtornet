@@ -69,6 +69,7 @@ func (s *replayStore) save(raw json.RawMessage) error {
 		return err
 	}
 	delete(o, "repris")
+	delete(o, "drag") // dragen står bara i reprisens fil (spelaom.go)
 	line, err := json.Marshal(o)
 	if err != nil {
 		return err
@@ -199,6 +200,7 @@ func (v *vaktare) replay(w http.ResponseWriter, r *http.Request, id string) {
 		vError(w, http.StatusInternalServerError, "fel")
 		return
 	}
+	raw = withoutMoves(raw)
 	raw = renderJSON(raw, langOrDefault(r.URL.Query().Get("sprak")))
 	h := w.Header()
 	h.Set("Content-Type", "application/json")
@@ -250,4 +252,22 @@ func (v *vaktare) useReplayStore(dir string) error {
 		}
 	}()
 	return nil
+}
+
+// withoutMoves tar bort dragen ur en sparad vandring innan den lämnas ut.
+// De är till för att spela upp vandringen igen på den egna datorn
+// (spelaom.go), inte för reprisen på sidan.
+func withoutMoves(raw []byte) []byte {
+	if !bytes.Contains(raw, []byte(`"drag"`)) {
+		return raw
+	}
+	var o map[string]json.RawMessage
+	if json.Unmarshal(raw, &o) != nil {
+		return raw
+	}
+	delete(o, "drag")
+	if b, err := json.Marshal(o); err == nil {
+		return b
+	}
+	return raw
 }

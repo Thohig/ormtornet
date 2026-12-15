@@ -82,7 +82,7 @@ func (g *Game) botTowardLure(p *Player, bm *botMap, st *stateMsg, plenty bool) (
 		}
 		if l.chase == 0 {
 			l.chase = -1
-			if g.rng.Float64() < g.botLureWanted(p, l) {
+			if g.botRng.Float64() < g.botLureWanted(p, l) {
 				l.chase = 1
 			}
 		}

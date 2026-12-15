@@ -958,6 +958,8 @@ Utan läge kör programmet tornväktaren för utveckling (se ovan).
 - `-turtid 0` (till tornen) längsta tid att välja drag per runda; `0` är automatiskt efter antalet människor (30–40 sekunder)
 - `-min 2` (till tornen) minsta antal vandrare för att börja, datorspelare inräknade
 - `-fro 0` (till tornen) frö för den första vandringen. Varje vandring skriver sitt frö i terminalen. Startar du med samma frö och vandrarna gör samma drag blir tornet detsamma, rum för rum, så att en konstig vandring kan spelas upp igen. `0` ger ett slumpat frö. En vandring med ett valt frö räknas inte i annalerna
+- `-spara-drag fil` (till tornen) sparar varje vandrings drag i filen, så att vandringen kan spelas upp igen; den senaste vandringen skriver över den förra
+- `-spela-om fil` spelar vandringen i filen en gång till och säger om det gick likadant (se Spela upp en vandring igen nedan)
 - `-autostopp 10m`, `-autostopp-max 12h` och `-autostopp-lobby 30m` när tornen stänger av sig själva (se ovan; `0` = aldrig)
 - `-simulera 500` spelar 500 vandringar med bara AI-spelare och skriver hur det gick (se Simulera nedan), med `-ai 4`, `-svarighet normal` och `-sprak sv`
 - `-kontrollera` kontrollerar datafilerna och avslutar
@@ -1262,6 +1264,32 @@ Samma arbetsflöde lägger ut tornväktaren på servern i jobbet
 länge hemligheterna saknas. Misslyckas
 utläggningen publiceras sidan inte, utom när arbetsflödet körs för hand
 med valet `utan-servern`.
+
+### Spela upp en vandring igen
+
+Tornet skriver ner varje vandrares drag runda för runda, också
+AI-spelarnas, så att en vandring kan spelas upp igen på den egna datorn
+och samma sak hända (`spelaom.go`):
+
+```bash
+go run . -torn-flaggor "-spara-drag /tmp/drag.json"
+```
+
+```bash
+go run . -spela-om /tmp/drag.json
+```
+
+Uppspelningen skriver var varje vandrare står och vad hen väljer varje
+runda, och sist om det gick som när vandringen spelades. Den varnar om
+tornets version eller reglerna (`version` under `regler`) har ändrats
+sedan dess; då kan det gå annorlunda, och det är så man prövar en
+rättelse på en vandring som verkligen spelades. I molnet står dragen i
+utfallet, och tornväktaren sparar dem i reprisens fil men lämnar inte ut
+dem. `-spela-om` läser också en sådan fil, packad eller inte.
+
+AI-spelarna väljer sina drag med en egen slump (`botRng`), skild från
+tornets, eftersom de väljer när deras tidtagare går. Tornets slump beror
+därför bara på fröet och dragen.
 
 ### Simulera
 

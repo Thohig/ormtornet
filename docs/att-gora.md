@@ -20,14 +20,15 @@ Mest spel eller nytta för minst arbete, och det som passar spelet som det
 av varje punkt och ordningen 1, 6, 2, 4, 5, 3: [bygg-forst.md](bygg-forst.md).
 
 1. **Ljudet:** ett reglage för volymen och en knapp för musiken (under
-   Tekniskt). Det finns inget sätt att ändra ljudet i dag.
+   Tekniskt). *Byggt 2026-12-15.*
 2. **Spela upp en vandring igen** med `-spela-om fil` (under Tekniskt).
+   *Byggt 2026-12-15.*
 3. **Fällor man lägger själv** (idé 5 i [ideer.md](ideer.md)).
 4. **Tre lätta varelser:** fladdrarna, fjällhunden och ruvaren (under
    Nya varelser).
 5. **Två mildare fällor:** den sura pölen och tänderna (under Nya
    fällor).
-6. **Webbläsarprovet i CI** (under Tekniskt).
+6. **Webbläsarprovet i CI** (under Tekniskt). *Byggt 2026-12-15.*
 
 ## Att göra
 

@@ -46,6 +46,9 @@ type outcome struct {
 	Rules      int             `json:"regler,omitempty"` // reglernas version (regelversion.go); saknas i utfall före 2026-12-13
 	People     []outcomePerson `json:"vandrare"`
 	Replay     *replayView     `json:"repris,omitempty"`
+	// Moves är dragen, för att spela upp vandringen igen (spelaom.go).
+	// Tornväktaren sparar dem med reprisen men lämnar inte ut dem.
+	Moves *moveLog `json:"drag,omitempty"`
 }
 
 // towerStatus är tornets läge, för listan över öppna torn.
@@ -87,7 +90,7 @@ func (g *Game) noteOutcome(res []resultView) {
 	}
 	g.replayID = newReplayID()
 	o := outcome{ID: g.replayID, Tower: g.towerName(), Time: time.Now().UTC(), Seed: g.seed, Difficulty: g.cfg.Difficulty, Lang: g.base.Lang,
-		Rounds: g.round, Replay: g.replayDone, OwnSeed: g.ownSeed, Rules: g.base.Regler.Version}
+		Rounds: g.round, Replay: g.replayDone, Moves: g.moves, OwnSeed: g.ownSeed, Rules: g.base.Regler.Version}
 	for _, r := range res {
 		op := outcomePerson{Name: r.Name, Slot: r.Slot, Gold: r.Treasure, Status: r.Status,
 			Title: titles[r.Name], Place: r.Place, AI: r.AI}

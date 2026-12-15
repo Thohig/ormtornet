@@ -6,6 +6,20 @@ spelar.
 
 ## 2026-12-15
 
+### Spela upp en vandring igen
+
+- Tornet skriver ner varje vandrares drag när rundan avgörs, och om AI:n
+  styr en människas vandrare. `-spara-drag fil` sparar vandringen, och
+  `-spela-om fil` spelar den en gång till och säger om det gick likadant
+  (`spelaom.go`, docs/bygg-forst.md, punkt 3).
+- I molnet står dragen i utfallet och sparas i reprisens fil, men
+  tornväktaren lämnar inte ut dem med reprisen.
+- AI-spelarna har en egen slump. De drog förut ur tornets, i den ordning
+  deras tidtagare gick, så att samma frö och samma drag från människorna
+  inte alltid gav samma torn. Samma frö ger nu andra AI-val än förut.
+- Ett prov spelar 200 vandringar med en människa som AI:n tar över och
+  som tar tillbaka sin vandrare, och spelar upp var och en igen.
+
 ### Webbläsarprovet i CI
 
 - Kontroll har ett jobb till, `webbprov`, som installerar Playwright och

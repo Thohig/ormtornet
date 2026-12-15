@@ -22,6 +22,7 @@ func randomSeed() uint64 {
 func (g *Game) reseed(seed uint64) {
 	g.seed = seed
 	g.rng = rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15))
+	g.botRng = rand.New(rand.NewPCG(seed^0x5bd1e995, seed+0x2545f4914f6cdd1d))
 }
 
 // seedWandering tar nästa frö när en vandring börjar och slumpar ett nytt
@@ -51,3 +52,4 @@ func (g *Game) towerForNext() {
 	g.reseed(g.nextSeed)
 	g.newTower()
 }
+

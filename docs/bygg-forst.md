@@ -24,6 +24,8 @@ lägger själv sist, för att den behöver ett beslut om hur man gillrar.
 
 ## 1. Ljudet
 
+*Byggt 2026-12-15 (`Ljudval` i `web/app.js`).*
+
 **Nytta.** Det finns inget sätt att ändra ljudet i dag. Musiken,
 stormen och ljuden spelas alltid, och den som spelar i ett rum med andra,
 eller med egen musik, kan bara stänga av ljudet i datorn. Det är troligen
@@ -46,6 +48,8 @@ det första en kväll med människor saknar.
 
 ## 2. Webbläsarprovet i CI
 
+*Byggt 2026-12-15 (jobbet `webbprov` i Kontroll). Det har inte körts på GitHub än; det gör det vid nästa push.*
+
 **Nytta.** Webbläsarprovet hittar fel som robotarna och Go-proven inte
 ser: ett kort som ligger över en knapp, ett skriptfel, en text som inte
 får plats. I dag körs det bara för hand. I CI körs det vid varje push,
@@ -67,6 +71,12 @@ och ett fel stoppar sidan innan den läggs ut.
 från början. Låt det gå bredvid en vecka och se om det är stabilt.
 
 ## 3. Spela upp en vandring igen
+
+*Byggt 2026-12-15 (`spelaom.go`).* Dragen skrivs ner när rundan avgörs,
+inte när de väljs, så att bara det som avgjordes kommer med. Ingen kan
+ansluta mitt i en vandring, så det räcker att skriva ner vilka som stod i
+lobbyn och, varje runda, om AI:n styr en människas vandrare. AI:n fick en
+egen slump, eftersom den drog ur tornets i den ordning tidtagarna gick.
 
 **Nytta.** Fröet och dragen avgör allt i en vandring. Med dragen sparade
 går ett fel eller en konstig vandring från en kväll med människor att

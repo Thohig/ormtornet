@@ -49,6 +49,8 @@ func main() {
 	site := flag.String("sida", "", "skriv sidorna för GitHub Pages till mappen och avsluta (verktyg/bygg-sida.sh)")
 	towerName := flag.Int("tornnamn", -1, "med -moln: tornets nummer under dagen, för namnet i salen (tornväktaren räknar)")
 	cloud := flag.Bool("moln", false, "kör ett torn åt tornväktaren (docs/server.md): inställningarna som JSON på stdin, raden redo på stdout")
+	saveMoves := flag.String("spara-drag", "", "spara varje vandrings drag i filen, för -spela-om (för ett torn: -torn-flaggor \"-spara-drag fil\")")
+	replayFile := flag.String("spela-om", "", "spela vandringen i filen (från -spara-drag, eller en repris från tornväktaren) en gång till och säg om det går likadant")
 	showVersion := flag.Bool("version", false, "skriv tornets version och avsluta")
 	vaktareMode := flag.Bool("vaktare", false, "kör tornväktaren, som startar tornen i molnläge och skickar /ormtornet/<kod>/ dit (docs/server.md)")
 	origins := flag.String("origins", "https://thohig.github.io", "tornväktaren: webbplatserna som får använda tornen, med komma emellan")
@@ -92,6 +94,12 @@ func main() {
 		}
 		return
 	}
+	if *replayFile != "" {
+		if err := runReplayMoves(*dataPath, *replayFile, os.Stdout); err != nil {
+			log.Fatalf("spela om: %v", err)
+		}
+		return
+	}
 	if *site != "" {
 		if err := writeSiteFrom(*dataPath, *site); err != nil {
 			log.Fatalf("sidorna: %v", err)
@@ -117,6 +125,7 @@ func main() {
 	})
 	cfg.Seed = *seed
 	cfg.TowerName = -1
+	cfg.MovesFile = *saveMoves
 
 	if *simulate > 0 {
 		cfg = Settings{AI: *bots, Franvaro: 2, Svarighet: *difficulty, Sprak: *lang}.applyTo(cfg)

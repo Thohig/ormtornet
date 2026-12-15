@@ -68,6 +68,7 @@ type Config struct {
 	Walkin       bool          // kliv in-torn utan spelledare (klivin.go)
 	TowerName    int           // tornets nummer under dagen, för namnet i salen (tornnamn i namn.json); 0 eller mindre för inget (utfall.go)
 	IdleClose    time.Duration // i molnet: stäng i lobbyn och slutet när ingen människa har gjort något så länge, 0 = aldrig (activity.go)
+	MovesFile    string        // -spara-drag: filen som varje vandrings drag sparas i (spelaom.go)
 }
 
 type Dir int
@@ -461,12 +462,18 @@ type Game struct {
 	fallen        []*Monster // varelserna som föll den här rundan, för kartan
 	nextMonsterID int
 	rng           *rand.Rand // tornets slump; samma frö ger samma torn
-	seed          uint64     // fröet för den pågående vandringen
-	nextSeed      uint64     // fröet nästa vandring får (seed.go)
-	ownSeed       bool       // fröet för den pågående vandringen kom från -fro
-	nextOwnSeed   bool       // fröet för nästa vandring kommer från -fro eller rösterna
-	votedNext     bool       // nästa frö kommer från rösterna i lobbyn (frovalet.go)
-	randomNext    uint64     // det slumpade frö nästa vandring hade fått utan rösterna
+	// botRng är AI-spelarnas slump när de väljer drag, ur samma frö. Den är
+	// skild från tornets, eftersom AI:n väljer när dess tidtagare går och
+	// ordningen mellan AI-spelarna beror på klockan. Så beror tornets slump
+	// bara på dragen, och en vandring går att spela upp igen (spelaom.go).
+	botRng      *rand.Rand
+	moves       *moveLog // vandringens drag, för att spela upp den igen (spelaom.go)
+	seed        uint64   // fröet för den pågående vandringen
+	nextSeed    uint64   // fröet nästa vandring får (seed.go)
+	ownSeed     bool     // fröet för den pågående vandringen kom från -fro
+	nextOwnSeed bool     // fröet för nästa vandring kommer från -fro eller rösterna
+	votedNext   bool     // nästa frö kommer från rösterna i lobbyn (frovalet.go)
+	randomNext  uint64   // det slumpade frö nästa vandring hade fått utan rösterna
 
 	usedClues map[string]bool // ledtrådar som redan har delats ut
 
@@ -1604,6 +1611,7 @@ func (g *Game) drawCorners() {
 func (g *Game) startGame() {
 	g.paused = false
 	g.seedWandering()
+	g.startMoves()  // före klasserna, som tar av tornets slump (spelaom.go)
 	g.grantWishes() // önskningarna från lobbyn, efter fröet (onskan.go)
 	g.ensureClasses()
 	if g.towerSize() != g.size {
@@ -1836,6 +1844,7 @@ func (g *Game) resolve() {
 	if g.timer != nil {
 		g.timer.Stop()
 	}
+	g.noteMoves() // dragen som de står, för att spela upp vandringen igen
 	sunBefore := g.sun
 	snap, wakes := g.snapshot(), g.wakes
 	g.resolving = true
@@ -2008,6 +2017,7 @@ func (g *Game) endGame() {
 	g.epilogue()
 	g.goldEpilogue()
 	g.buildStory()
+	g.endMoves()
 	g.noteOutcome(res)
 	g.soundAll("slut")
 	g.broadcastState()

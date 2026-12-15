@@ -207,7 +207,7 @@ func (g *Game) botTowardGold(p *Player, bm *botMap, st *stateMsg, pers *Personal
 		}
 		if h.chase == 0 {
 			h.chase = -1
-			if g.rng.Float64() < pers.Guldlust {
+			if g.botRng.Float64() < pers.Guldlust {
 				h.chase = 1
 			}
 		}

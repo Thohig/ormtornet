@@ -339,7 +339,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	st.Sun = g.sunRoundsLeft()
 	pers := p.bot.pers
 	here := pos{p.X, p.Y}
-	bm := explore(g.rng, &st, here)
+	bm := explore(g.botRng, &st, here)
 	bm.dropBlocked(p.bot.blocked, g.round)
 	room, known := bm.rooms[here]
 	exitDir, exitDist := bm.toExit(here)
@@ -360,7 +360,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 					}
 				}
 				if len(doors) > 0 {
-					return g.botFlee(p, doors[g.rng.IntN(len(doors))]), 0
+					return g.botFlee(p, doors[g.botRng.IntN(len(doors))]), 0
 				}
 			}
 		}
@@ -368,7 +368,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	}
 
 	// Strid mot en annan vandrare: ibland, beroende på hur stridslysten den är.
-	if foe := g.botFoe(p); foe != nil && g.rng.Float64() < pers.Stridslust {
+	if foe := g.botFoe(p); foe != nil && g.botRng.Float64() < pers.Stridslust {
 		return actAttack, -foe.ID
 	}
 
@@ -378,7 +378,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 
 	// Tornet drar tillbaka (vandrarhandelser.go): ofta värt ormens blick
 	// för den som ligger sist.
-	if st.Dra != "" && g.rng.Float64() < 0.6 {
+	if st.Dra != "" && g.botRng.Float64() < 0.6 {
 		return actPull, 0
 	}
 	// Kistan med två lås: bänd när någon annan står i rummet.
@@ -445,7 +445,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 		if g.eyeWakes(p) && p.Treasure > 0 {
 			chance = 0
 		}
-		if g.rng.Float64() < chance || (p.Treasure == 0 && st.HP > g.data.Ormen.Skada) {
+		if g.botRng.Float64() < chance || (p.Treasure == 0 && st.HP > g.data.Ormen.Skada) {
 			return actTake, 0
 		}
 		if exitDist >= 0 {
@@ -455,7 +455,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 
 	// Leta ibland igenom rummet om det finns tid.
 	plenty := exitDist < 0 || st.Sun > exitDist+pers.Marginal+6
-	if known && room.K == "rum" && !room.S && plenty && g.rng.Float64() < pers.SokChans {
+	if known && room.K == "rum" && !room.S && plenty && g.botRng.Float64() < pers.SokChans {
 		return actSearch, 0
 	}
 
@@ -500,7 +500,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 			}
 		}
 		if len(doors) > 0 {
-			return dirLetter[doors[g.rng.IntN(len(doors))]], 0
+			return dirLetter[doors[g.botRng.IntN(len(doors))]], 0
 		}
 	}
 	return actWait, 0
