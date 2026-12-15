@@ -2,7 +2,12 @@
 
 Status: förslag 2026-11-22, byggt samma dag, alla delar A–G. Avsnittet
 Läget säger vad som blev annorlunda än förslaget, och
-[att-gora.md](att-gora.md) vad som ska provas. Efteråt byggdes
+[att-gora.md](att-gora.md) vad som ska provas. Avsnitten Korten och
+Utvärderingen 2026-12-15 beskriver korten som de är i dag. Resten är
+förslaget som det skrevs: loggen (borttagen 2026-12-13,
+[utan-loggen.md](utan-loggen.md)), viskningen och namnets delar
+([utan-hemligheten.md](utan-hemligheten.md)) och klassvalet
+([klassen-i-lobbyn.md](klassen-i-lobbyn.md)) finns inte längre. Efteråt byggdes
 vandringens största stunder, klasskorten och minikorten i krönikan; se
 avsnitten sist.
 
@@ -63,7 +68,7 @@ i stället för tre:
 
 ## Korten
 
-64 motiv, uppdaterat 2026-11-24. De står i `cardImages` i
+91 motiv, uppdaterat 2026-12-15. De står i `cardImages` i
 `spelkort.go` och ritas i `web/kort.js`; alla syns i
 `verktyg/kortbilder.html`.
 
@@ -76,43 +81,69 @@ vrider sig, pilar ur små hål i väggen, en söt gulgrön dimma, en grop full
 av små ormar, ett väldigt genomskinligt skinn, en väldig klocka i taket,
 en varm vindpust som släcker lågan och ett eko som inte vill tystna.
 
-**Varelserna (5).** Kortet kommer när varelsen dyker upp, och ett
-överkorsat minikort när den faller eller flyr. Något blekt och
-mångbent, något långt och väsande, en gestalt i fjällrustning, en
-grönaktig skepnad och ett väsen av vita ben.
+**Varelserna (5) och vandrarna (1).** Kortet kommer när varelsen dyker
+upp och i varje stridsrunda, och överkorsat när den faller. Något blekt
+och mångbent, något långt och väsande, en gestalt i fjällrustning, en
+grönaktig skepnad och ett väsen av vita ben. En annan vandrare har ett
+eget motiv, med två skuggor.
 
-**Föremålen (19).** Kortet har föremålets namn och vad det gör, så att
-raden om det kan lämna loggen. Rep med kroken kvar, Fjällamuletten,
-Extra veke, Bucklig sköld, Väskan med dubbel botten, Kompass utan nord,
-Rökpulver, Spegelskärva, Kastkniv, Benluren, Sövande flöjt, Timglas av
-ben, Rostigt svärd och Fjällbrynja. De förbannade vänds en gång till när
-de visar sin baksida: Den svarta pärlan, Myntet med hål, Kronan av rost,
-Svärdet med rött fäste och Ormens skinn.
+**Föremålen (28).** Kortet har föremålets namn och vad det gör. De
+vanliga, de förbannade som vänder kortet en gång till, de med två sidor
+och kombinationerna (`data/foremal.json`, docs/tva-sidor.md,
+docs/kombinationer.md).
 
-**Tornets händelser (16).** Var och en har sitt kort
-(`data/handelser.json`, docs/handelser.md): Tornet andas, Guld ur
-sprickan, Ljus genom gluggarna, Ömsat skinn, Ett ras, Den döde vandrar,
-Klockslaget, Klockan stannar, Draget, Det klirrar, Den glömda
-packningen, Brevet under dörren, Tornet sluter sig, Yngel ur väggen,
-Ormen drömmer och Kryp som flyr.
+**Tornets händelser (23).** Var och en har sitt kort
+(`data/handelser.json`, docs/handelser.md), också händelserna mellan
+vandrarna.
 
-**Det som händer dig (9).** En annan vandrare anfaller dig, en dryck
-(hittad eller drucken), guld (taget, det som ligger kvar efter en död
-och löst guld), källarvalven (när du faller ner eller kommer upp), ett
-varsel, en del av ormens namn, viskningen eller att du blir invigd, ett
-brev, och döden (stort, bara för dig).
+**Det som händer dig (9).** En dryck, guld, att komma upp ur
+källarvalven, ett varsel, andetagen, en näve, ett skrik, kortet Ljud
+genom väggarna och tornet som tar över (`ai`). Nivåbytet har motivet
+`andas`.
 
-**Tornets stora kort (3).** En port stängs, solen går ner de sista
-rundorna, och du kommer ut med skatt (bara för dig).
+**Tornets stora kort (4).** En port stängs, solen går ner de sista
+rundorna, du kommer ut (bara för dig) och döden (bara för dig).
 
-**Klasskorten (8).** Legoknekten, Tjuven, Örtkvinnan, Kartritaren,
-Ormtjusaren, Spårfinnaren, Lyktbäraren och Pilgrimen, i klassvalet och
-som ett litet klasskort bland tecknen.
+**Klasskorten (6).** Legoknekten, Tjuven, Örtkvinnan, Kartritaren,
+Ormtjusaren och Pilgrimen, bland klasskorten i lobbyn och som ett litet
+klasskort bland tecknen.
 
-**Facklan (1).** Motivet när en runda inte har något eget kort, och när
-ett motiv i `data/` saknas (kontrollen i `validate.go` säger till).
+**Facklan (1).** Motivet när en runda inte har något eget kort, när man
+söker utan att hitta något och när ett motiv i `data/` saknas
+(kontrollen i `validate.go` säger till).
 
 Berättelsen i slutet använder samma motiv för höjdpunkterna.
+
+## Utvärderingen 2026-12-15
+
+200 vandringar med 4 AI-spelare var, med alla kort räknade. Före stegen
+gav 78 % av rundorna inne ett kort, och nästan hälften av dem två eller
+fler (som mest sex). Det som ändrades
+([andringar.md](andringar.md), 2026-12-15):
+
+1. **Ordningen.** Det som händer en själv vänds upp före det man hör om
+   de andra. Förut blev "Sigge har lämnat tornet" rundans kort i 289 av
+   309 rundor, också när man själv gick i en fälla. Att någon annan går
+   ut har slaget `andra_ut`.
+2. **Stridsljuden.** En strid hörs bara högst tre rum bort
+   (`strid_hors_rum`). Ljud genom väggarna var en fjärdedel av alla kort,
+   oftast stridsljud från andra delar av tornet, och 2 599 i stället för
+   3 904 efteråt.
+3. **Fyndtexterna** sa föremålet två gånger ("… ett ägg, varmt och
+   tungt. Ett ägg, varmt och tungt, med …").
+4. **Fast och Källarvalven** upprepade fällans kort och
+   tillståndskorten. Att man sitter fast är nu svaret på draget.
+5. **Luckan ur källarvalven** hade vandrarens namn som rubrik fast texten
+   inte sa vem. Nu är den ett ljud utan namn.
+6. **Fällorna visar sig** hände aldrig, eftersom rummen bakom dörrarna
+   inte fanns än. Nu skapar händelsen dem (41 gånger på 200 vandringar).
+
+Efter stegen gav 72 % av rundorna inne ett kort.
+
+Kvar att se med människor: om Ljud genom väggarna fortfarande är för
+vanligt, om varelsernas tre rubriker under en strid ("Något långt och
+väsande", "Det långa väsande", "Det väsande") ser ut som ett fel, och om
+"Skynda er ut!" på solkortet passar i en individuell tävling.
 
 ## Loggen och kortet
 
