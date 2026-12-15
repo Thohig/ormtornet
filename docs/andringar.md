@@ -26,6 +26,9 @@ inne gav ett kort) gav sju steg.
   ett skal som fjäll." Beskrivningen av nio föremål börjar inte längre med
   föremålet självt, eftersom kortet och boken har namnet som rubrik, och
   några fick ett kortare `hittad` (`data/foremal.json` och `data/en/`).
+- Korten Fast och Källarvalven är borta. Fällans kort säger redan att
+  man faller ner, och att man sitter fast är svaret på ett drag som inte
+  blev av, i vandringspanelen. Båda står också som tillståndskort.
 
 ### Du förstår i kortet Sanningen
 

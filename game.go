@@ -2048,7 +2048,9 @@ func (g *Game) playTurn(p *Player) {
 	case p.Status != statusIn:
 	default:
 		if p.Stuck > 0 {
-			g.lineCard(p, "falla", "fallgaller", g.data.Text("kort_fast"), g.data.Text("fast"), "dim", true)
+			// Svaret på draget, inte ett kort: tillståndskortet fast står
+			// redan bland tecknen.
+			g.answerNext(p, g.data.Text("fast"), "dim")
 		} else {
 			g.move(p, dirCodes[a], 0)
 		}

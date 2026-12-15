@@ -239,8 +239,8 @@ func TestLevelChangeCard(t *testing.T) {
 	}
 }
 
-// Den som faller ner i källarvalven får fällans kort och källarens, och
-// den som kommer upp får ett kort om det.
+// Den som faller ner i källarvalven får bara fällans kort, och den som
+// kommer upp får ett kort om det.
 func TestCellarCards(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
@@ -248,7 +248,7 @@ func TestCellarCards(t *testing.T) {
 	p.HP = 9
 	g.trigger(p, g.data.trap("rasande_golv"), 0)
 	cards := g.roundCardsOf(p)
-	if len(cards) != 2 || cards[0].Slag != "falla" || cards[1].Slag != "kallare" {
+	if len(cards) != 1 || cards[0].Slag != "falla" || p.Cellar == 0 {
 		t.Fatalf("ner i källaren: %+v", cards)
 	}
 	p.roundCards = nil

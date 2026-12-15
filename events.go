@@ -112,7 +112,8 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 		if p.Status == statusIn && !g.useItem(p, "rep") {
 			p.Cellar = max(1, t.Rundor)
 			p.Stuck = 0
-			g.addCard(p, gameCard{Slag: "kallare", Bild: "kallare", Rubrik: g.data.Text("kort_kallare"), Text: g.data.Text("kort_kallare_ner")})
+			// Fällans kort säger att man faller ner; tillståndskortet
+			// källarvalven står sedan bland tecknen.
 		}
 	case "roterande":
 		var doors []Dir

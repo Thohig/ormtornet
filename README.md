@@ -568,7 +568,9 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
   sin baksida vänds kortet en gång till och blir mörkt.
 - **Drycker** och **guld** du hittar när du söker, och drycken du
   dricker, ger var sitt kort. Siffrorna står på kortets rader.
-- **Källarvalven** ger ett kort när du faller ner och när du kommer upp.
+- **Källarvalven** ger ett kort när du kommer upp; att du föll ner står
+  på fällans kort. Försöker du gå när du sitter fast svarar panelen att
+  du inte kommer vidare, och tillståndskorten visar båda.
 - **Varslen** kommer mellan
   rundorna och visas genast som ett eget kort (meddelandet `kort`). Står
   ett spelkort redan uppe läggs det nya i raden på datorn; annars
