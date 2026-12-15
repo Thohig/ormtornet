@@ -29,6 +29,10 @@ inne gav ett kort) gav sju steg.
 - Korten Fast och Källarvalven är borta. Fällans kort säger redan att
   man faller ner, och att man sitter fast är svaret på ett drag som inte
   blev av, i vandringspanelen. Båda står också som tillståndskort.
+- När någon annan kliver upp ur källarvalven hör man luckan på kortet
+  Ljud genom väggarna, utan namn, som de andra ljuden. Förut var det ett
+  eget kort med vandrarens namn som rubrik, fast texten inte sa vem det
+  var.
 
 ### Du förstår i kortet Sanningen
 

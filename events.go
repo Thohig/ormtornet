@@ -211,11 +211,8 @@ func (g *Game) leaveCellar(p *Player) {
 	g.noticeTrail(p)
 	g.pickUp(p)
 	g.hornListen(p)
-	for _, o := range g.players {
-		if o != nil && o != p {
-			g.lineCard(o, "kallare", "kallare", p.Name, g.data.Text("kallare_ut_andra", "namn", p.Name, "region", g.data.region(p.X, p.Y, g.size)), "info", true)
-		}
-	}
+	// De andra hör luckan, utan namn, på kortet Ljud genom väggarna.
+	g.hearOthers(p, g.data.Text("kallare_ut_andra", "region", g.data.region(p.X, p.Y, g.size)), "info")
 	g.announceMonster(p)
 }
 
