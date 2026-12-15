@@ -181,9 +181,51 @@ const MapView = (() => {
     zoomAt = now;
   }
 
+  // ---- Trailerläget ----
+
+  // regi är kameran när trailern styr den (web/trailer.js, docs/trailer.md):
+  // antingen en ruta kartan glider till under ms, eller att den följer den
+  // egna vandraren på span rum och glider efter långsamt (tau ms). null
+  // betyder att kartan styrs som vanligt.
+  let regi = null;
+  function setRegi(r) {
+    const now = performance.now();
+    if (!r) {
+      regi = null;
+      target = null; // tillbaka till det vanliga utsnittet direkt
+      if (lastState) draw(lastState);
+      return;
+    }
+    const nu = viewAt(now) || r.ruta || { x: 0, y: 0, w: towerSize, h: towerSize };
+    regi = { ...r, fran: { ...nu }, start: now, ms: r.ms || 4000, tau: r.tau || 900 };
+  }
+  // regiView ger rutan regin visar vid now. Rutan nås med en lång,
+  // mjuk kurva som börjar och slutar stilla.
+  function regiView(now) {
+    let mal = regi.ruta;
+    if (regi.folj) {
+      const me = lastState && focus(lastState);
+      if (!me) return regi.fran;
+      mal = around(me, regi.span || 3);
+    }
+    const f = Math.min(1, (now - regi.start) / regi.ms);
+    const e = (1 - Math.cos(Math.PI * f)) / 2;
+    const v = {};
+    ["x", "y", "w", "h"].forEach((k) => (v[k] = regi.fran[k] + (mal[k] - regi.fran[k]) * e));
+    return v;
+  }
+  // regiMitt ger punkten kameran står över i en ruta från regin, i rum.
+  // När regin följer vandraren står hen i mitten, som vanligt.
+  function regiMitt() {
+    if (!regi || regi.folj) return null;
+    const v = regiView(performance.now());
+    return { x: v.x + v.w / 2, y: v.y + v.h / 2 };
+  }
+
   // viewAt ger rutan som syns vid tiden now, i rum. Kartan snett ovanifrån
   // frågar efter den varje gång den ritar.
   function viewAt(now) {
+    if (regi) return regiView(now);
     if (!target) return null;
     if (zoomAt === -Infinity) return target;
     const f = Math.min(1, (now - zoomAt) / zoomMs);
@@ -218,7 +260,7 @@ const MapView = (() => {
     towerSize = size;
     target = null; // hoppa direkt till rätt utsnitt
     if (!iso && window.IsoKarta && IsoKarta.stods()) {
-      iso = IsoKarta.skapa(canvas, { utsnitt: () => viewAt(performance.now()), fokus: focusRoom, farger: PLAYER_COLORS, tackt: () => cover, tacktHoger: () => coverRight, fritt: freeBand });
+      iso = IsoKarta.skapa(canvas, { utsnitt: () => viewAt(performance.now()), fokus: focusRoom, farger: PLAYER_COLORS, tackt: () => cover, tacktHoger: () => coverRight, fritt: freeBand, mitt: regiMitt, glid: () => (regi ? regi.tau : 160) });
       iso.visa(true);
     }
     if (iso) iso.storlek(size);
@@ -258,6 +300,8 @@ const MapView = (() => {
     const card = document.getElementById("spelkort");
     cover = 0;
     coverRight = 0;
+    // I trailerläget syns bara kartan.
+    if (document.body.classList.contains("trailer")) return;
     if (side && box && side.parentElement === box && box.clientWidth > 0) {
       cover = Math.min(0.45, (side.offsetLeft + side.offsetWidth + 8) / box.clientWidth);
     }
@@ -289,5 +333,5 @@ const MapView = (() => {
     if (iso) iso.vakna();
   }
 
-  return { setup, draw, resize, ping, wake, zoom, zoomBy, cycle, toggleWhole, setZoomListener, PLAYER_COLORS };
+  return { setup, draw, resize, ping, wake, zoom, zoomBy, cycle, toggleWhole, setZoomListener, regi: setRegi, PLAYER_COLORS };
 })();

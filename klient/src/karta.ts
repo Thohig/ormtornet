@@ -1424,14 +1424,19 @@ float puls() {
     // Utsnittet är en romb på skärmen, och när kartan följer någon får
     // hörnen skäras av, så att rummen närmast blir större. Mitten glider
     // efter när vandraren byter rum.
+    // Trailerläget kan ställa kameran själv (Val.mitt och Val.glid).
     const f = this.val.fokus();
-    const mal = f
-      ? new THREE.Vector3((f.x + 0.5) * S, 0.3, (f.y + 0.5) * S)
-      : new THREE.Vector3((u.x + u.w / 2) * S, 0.3, (u.y + u.h / 2) * S);
+    const m = this.val.mitt ? this.val.mitt() : null;
+    const mal = m
+      ? new THREE.Vector3(m.x * S, 0.3, m.y * S)
+      : f
+        ? new THREE.Vector3((f.x + 0.5) * S, 0.3, (f.y + 0.5) * S)
+        : new THREE.Vector3((u.x + u.w / 2) * S, 0.3, (u.y + u.h / 2) * S);
     const dt = Math.min(200, t - this.senast);
     this.senast = t;
+    const glid = this.val.glid ? this.val.glid() : 160;
     if (!this.mitten) this.mitten = mal.clone();
-    else this.mitten.lerp(mal, 1 - Math.exp(-dt / 160));
+    else this.mitten.lerp(mal, 1 - Math.exp(-dt / glid));
     const mitt = this.mitten;
     this.cam.position.copy(mitt).addScaledVector(FRAN, 150);
     this.cam.lookAt(mitt);

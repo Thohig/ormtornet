@@ -86,3 +86,32 @@ klippningen. Bilderna checkas inte in (`/trailer/` i `.gitignore`).
 - Provfilmen tar runt 20 minuter på den här datorn (Freestyle-konturen
   tar mest); stillbilderna en
   halv minut.
+
+## Steg 2
+
+Trailerläget är spelskärmen med bara kartan, och en kamera som ett skript
+styr (`web/trailer.js`). Det slås på med `?trailer` i adressen, till
+exempel `http://localhost:8098/?trailer`, eller med `Trailer.pa()`.
+Spelarna ser det aldrig.
+
+- **Bara kartan**: översta raden, tecknen, vandringspanelen,
+  minikartan, zoomen, frågetecknet, beskeden, tangenterna vid dörrarna
+  och muspekaren är borta, och kartan tar hela höjden. Spelkortet, det
+  stora kortet och motståndarkortet är också borta tills skriptet tar
+  fram dem.
+- `Trailer.visa(del)` tar fram en del igen: `spelkort`, `storkort`,
+  `motstand` eller `sol` (solmätaren ensam på översta raden).
+  `Trailer.visa(del, false)` döljer den.
+- `Trailer.kamera({x, y, w, h}, ms)` låter kameran glida till en ruta i
+  rum, med en mjuk kurva som börjar och slutar stilla, till exempel hela
+  tornet: `Trailer.kamera({x: 0, y: 0, w: 9, h: 9}, 4000)`.
+- `Trailer.folj(span, tau)` följer den egna vandraren på `span` rum och
+  glider efter långsamt, ungefär `tau` ms, i stället för de 160 ms som
+  kartan annars har.
+- `Trailer.slapp()` ger kartan tillbaka som vanligt, och
+  `Trailer.pa(false)` tar tillbaka allt.
+
+Kartan har fått två nya val för det (`mitt` och `glid` i `Val`,
+`klient/src/typer.ts`): punkten kameran står över och hur långsamt den
+glider efter. Ljuset följer fortfarande vandrarens rum, så att facklans
+sken ligger där hen står också när kameran står någon annanstans.

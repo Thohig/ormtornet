@@ -1937,3 +1937,14 @@ body:has(#chronscreen.active) #besked.syns { transform: translate(-50%, 0); }
 body.loggenoppen #motstand { display: none; }
 
 #chronResults #chronRest { grid-column: 1 / -1; }
+
+/* Trailerläget (web/trailer.js, docs/trailer.md): bara kartan, utan
+   muspekare. Trailer.visa() tar tillbaka en del i taget. */
+body.trailer, body.trailer * { cursor: none !important; }
+body.trailer #hud, body.trailer #helpbox, body.trailer #zoom, body.trailer #mapleft,
+body.trailer #minikarta, body.trailer #besked, body.trailer .isotangenter,
+body.trailer .isokompass, body.trailer #tip, body.trailer #overlay, body.trailer #panel,
+body.trailer:not(.visa-spelkort) #spelkort, body.trailer:not(.visa-storkort) #storkort,
+body.trailer:not(.visa-motstand) #motstand, body.trailer:not(.visa-sol) #top { display: none !important; }
+body.trailer.visa-sol #top { background: transparent; border: 0; }
+body.trailer.visa-sol #top > :not(#solmatare) { visibility: hidden; }

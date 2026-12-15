@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-15
 
+### Trailern, steg 2: trailerläget i kartan
+
+- `?trailer` i adressen, eller `Trailer.pa()`, visar bara kartan, utan
+  muspekare, och `Trailer.kamera`, `Trailer.folj` och `Trailer.visa`
+  låter ett skript styra kameran och ta fram spelkortet, det stora
+  kortet, motståndarkortet eller solmätaren (`web/trailer.js`,
+  docs/trailer.md). Spelarna ser inget av det.
+
 ### Engelska om webbläsaren inte säger svenska först
 
 - Utan ett eget språkval blir spelarsidan svensk bara om webbläsarens
