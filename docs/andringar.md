@@ -4,6 +4,20 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som
 spelar.
 
+## 2026-12-16
+
+### Figurerna ur Blender, steg 1–2: Legoknekten förenklad
+
+- `modeller/figurer/` samlar provet att föra Legoknekten från Blender
+  till three.js (`uppdrag-legoknekten.md`). Arbetsfilen och
+  `export/*.blend` ligger där men utanför git, eftersom de är för stora.
+- `skript/steg1_kopiera.py` skriver figuren, skelettet och de tio
+  rörelserna till `export/legoknekt-export.blend`, och
+  `skript/steg2_forenkla.py` lägger till "Legoknekten v2 spel": 5 000
+  trianglar i stället för 329 000, med viktningen från skulpturen och
+  vapnet stelt på underarmen. `skript/kontroll.py` jämför de två i alla
+  rörelserna (bilder i `export/kontroll/`, avståndet till skulpturen).
+
 ## 2026-12-15
 
 ### Trailern, steg 4: klippningen
