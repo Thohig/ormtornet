@@ -151,7 +151,8 @@ sorter och inga riktigt lätta:
    spel om guld.
 
 Chanskort vid sökning (förslag 2026-11-22). *Stort:* det ändrar sökandet
-helt och behöver ett eget förslag.
+helt. Utvecklat till ett eget förslag 2026-12-15 som ersätter sökandet:
+[chanskort.md](chanskort.md).
 
 - I stället för att slumpa utfallet efter vikter drar den som söker ett
   kort ur en lek som hela tornet delar, som ormkorten, och kortet visas
