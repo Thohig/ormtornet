@@ -101,7 +101,7 @@
         "namn": "The bone horn",
         "hittad": "a bone horn",
         "kort": "the bone horn",
-        "beskrivning": "A curved horn of bone. You hear whether something is breathing in the rooms next door, and sounds two rooms away that others only hear through one wall."
+        "beskrivning": "Curved like a horn. You hear whether something is breathing in the rooms next door, and sounds two rooms away that others only hear through one wall."
       },
       {
         "id": "flojt",
@@ -138,7 +138,7 @@
         "namn": "The holed coin",
         "hittad": "the holed coin",
         "kort": "the coin",
-        "beskrivning": "A heavy gold coin with a hole in the middle, just wide enough for a rope. Worth 25 gold when you get out.",
+        "beskrivning": "It is heavy, made of gold, and the hole in the middle is just wide enough for a rope. Worth 25 gold when you get out.",
         "forbannelse": [
           "The creature sniffs at your bag. The coin has a smell, and everything in the tower with teeth knows where you are."
         ]
@@ -148,7 +148,7 @@
         "namn": "The crown of rust",
         "hittad": "the crown of rust",
         "kort": "the crown",
-        "beskrivning": "A small crown that someone has dropped, with an empty setting the size of a dove's egg. Worth 30 gold when you get out.",
+        "beskrivning": "It is small, someone has dropped it, and its setting is empty and the size of a dove's egg. Worth 30 gold when you get out.",
         "forbannelse": [
           "The crown begins to glow faintly through your bag. Whoever stands in the next room sees the light."
         ]
@@ -172,7 +172,7 @@
         "namn": "The sword with the red hilt",
         "hittad": "a sword with a red hilt",
         "kort": "the sword with the red hilt",
-        "beskrivning": "A thin sword, light in the hand. Strength +2. Worth 15 gold when you get out.",
+        "beskrivning": "Thin and light in the hand. Strength +2. Worth 15 gold when you get out.",
         "forbannelse": [
           "The sword tugs at your hand when you do not strike. It wants blood, and if it gets nothing else it takes yours."
         ]
@@ -180,7 +180,7 @@
       {
         "id": "skinn",
         "namn": "The serpent's skin",
-        "hittad": "a shed skin, dry and translucent",
+        "hittad": "a shed skin",
         "kort": "the skin",
         "beskrivning": "Dry and translucent, as large as a folded sail. Worth 30 gold when you get out.",
         "forbannelse": [
@@ -190,9 +190,9 @@
       {
         "id": "ormens_oga",
         "namn": "The serpent's eye",
-        "hittad": "a green stone, glossy as an eye",
+        "hittad": "a green stone",
         "kort": "the stone",
-        "beskrivning": "A green stone, glossy as an eye. It pulls towards the treasure chamber. The lower the sun, the more it feels as if it looks back.",
+        "beskrivning": "It is glossy as an eye and pulls towards the treasure chamber. The lower the sun, the more it feels as if it looks back.",
         "vander": [
           "The stone turns cold in your hand, and the pupil in it turns towards you. Something sees through it now. Every handful from the chamber wakes the serpent a little more while you carry the stone."
         ]
@@ -200,9 +200,9 @@
       {
         "id": "agg",
         "namn": "The egg",
-        "hittad": "an egg, warm and heavy",
+        "hittad": "an egg",
         "kort": "the egg",
-        "beskrivning": "An egg, warm and heavy, with a shell like scales. Worth 50 gold when you get out. It grows warmer every round.",
+        "beskrivning": "It is warm and heavy, with a shell like scales. Worth 50 gold when you get out. It grows warmer every round.",
         "vander": [
           "The egg cracks in your bag. Something wet and pale crawls out, turns towards you and hisses."
         ]
@@ -210,9 +210,9 @@
       {
         "id": "kniv_minns",
         "namn": "The knife that remembers",
-        "hittad": "a black knife with notches in the hilt",
+        "hittad": "a black knife",
         "kort": "the knife",
-        "beskrivning": "A black knife with three empty notches in its hilt. It grows stronger for every life it takes, but it smells of everything it has taken.",
+        "beskrivning": "Its hilt has three empty notches. It grows stronger for every life it takes, but it smells of everything it has taken.",
         "vander": [
           "The knife grows warm, and a notch in the hilt fills with something dark. Strength +1 for every life it takes, at most three. But the creatures smell the blood and attack more often."
         ]
@@ -220,9 +220,9 @@
       {
         "id": "glodmask",
         "namn": "The glow-worm",
-        "hittad": "a glow-worm in a jar",
+        "hittad": "a lidded jar",
         "kort": "the glow-worm",
-        "beskrivning": "A glow-worm in a lidded jar. Darkness has no hold on you, and you see what moves in the rooms next door. It grows and shines brighter every round.",
+        "beskrivning": "A glow-worm shines in the jar. Darkness has no hold on you, and you see what moves in the rooms next door. It grows and shines brighter every round.",
         "vander": [
           "The glow-worm has grown to fill the jar. Its light shines through your bag, and whoever stands in the next room sees you."
         ]

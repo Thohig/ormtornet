@@ -21,6 +21,11 @@ inne gav ett kort) gav sju steg.
   hela tornet, och stridsljud från andra delar av tornet var det vanligaste
   innehållet på kortet Ljud genom väggarna, som var en fjärdedel av alla
   kort.
+- Kortet när man hittar ett föremål säger inte längre samma sak två
+  gånger, som "… ett ägg, varmt och tungt. Ett ägg, varmt och tungt, med
+  ett skal som fjäll." Beskrivningen av nio föremål börjar inte längre med
+  föremålet självt, eftersom kortet och boken har namnet som rubrik, och
+  några fick ett kortare `hittad` (`data/foremal.json` och `data/en/`).
 
 ### Du förstår i kortet Sanningen
 
