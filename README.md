@@ -474,11 +474,11 @@ igen.
 
 | Klass | Kraft / Försvar | Styrka | Svaghet |
 |---|---|---|---|
-| Legoknekten | 3 / 2 | slår hårdast av alla | hittar hälften så mycket guld när hen söker |
-| Tjuven | 2 / 2 | en fjärdedel mer guld ur kammaren och dubbelt så mycket av den dödes guld (det extra kommer ur tornet), hittar oftare föremål, ingen märker när ormen rör sig vid hens näve, river hälften i strid mot vandrare | hittar aldrig drycker när hen söker |
-| Örtkvinnan | 0 / 2 | börjar med två drycker, en dryck ger tre liv, tål gift | tappar mycket mer skatt när ormen vaknar |
-| Kartritaren | 0 / 2 | ser genom dörrarna in i rummen bredvid, ser alla rum som någon har hittat och var någon har dött (ett x i hörnet), hittar alltid en hemlig gång om det går | flyr hen ur en strid träffar slaget mot ryggen alltid |
-| Ormtjusaren | 2 / 2 | ser i kammaren hur många vakna-kort som är kvar, ormen skadar inte hen när den vaknar | hittar hälften så mycket guld när hen söker |
+| Legoknekten | 3 / 2 | slår hårdast av alla | får hälften av guldet på ett myntkort i rummens lek |
+| Tjuven | 2 / 2 | en fjärdedel mer guld ur kammaren och dubbelt så mycket av den dödes guld (det extra kommer ur tornet), vänder ett kort till när ett rum är tomt (en gång per rum, vad det än är), ingen märker när ormen rör sig vid hens näve, river hälften i strid mot vandrare | tar aldrig en dryck hen hittar; dryckeskortet läggs underst i leken |
+| Örtkvinnan | 0 / 2 | börjar med två drycker, en dryck ger tre liv, en dryck hon hittar ger ett liv genast, tål gift | tappar mycket mer skatt när ormen vaknar |
+| Kartritaren | 0 / 2 | ser genom dörrarna in i rummen bredvid och ett ? på golvet där en fälla väntar, ser alla rum som någon har hittat och var någon har dött (ett x i hörnet) | flyr hen ur en strid träffar slaget mot ryggen alltid |
+| Ormtjusaren | 2 / 2 | ser i kammaren hur många vakna-kort som är kvar, ormen skadar inte hen när den vaknar | får hälften av guldet på ett myntkort i rummens lek |
 | Pilgrimen | 0 / 3 | ledtrådar och varsel dubbelt så ofta, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
 
 Kraft är hur lätt klassen träffar i strid och Försvar hur svår den är att
@@ -781,7 +781,9 @@ fällor, 8 mynt, 5 föremål, 4 drycker, 4 gångar och 16 tomma. När ett slag
 en fälla, och ett varsel drar rummets kort redan när det ges. Det finns
 inget att söka efter. Läget i vandringspanelen säger hur många kort som är
 kvar, den som står i samma rum ser vad en annan vände, och Vandrarens bok
-har fliken Rummens lek med alla korten och antalen. En dryck (D) ger tillbaka 2 liv och tar bort gift.
+har fliken Rummens lek med alla korten och antalen. Den som bär ena delen
+av en kombination och vänder ett tomt kort ser nästa kort, och är det den
+andra delen tar hen den. En dryck (D) ger tillbaka 2 liv och tar bort gift.
 
 ### Föremål
 

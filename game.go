@@ -855,7 +855,10 @@ type roomView struct {
 	Shut  bool     `json:"stangd,omitempty"` // porten har slutit sig
 	Other bool     `json:"a,omitempty"`      // ett rum bara andra har hittat (kartritaren), för minikartan
 	Kista bool     `json:"kista,omitempty"`  // kistan med två lås står här
-	Rasat bool     `json:"rasat,omitempty"`  // rummet har rasat och går inte att gå in i
+	// Fara: kartritaren ser att något väntar i rummet bredvid, en fälla som
+	// ingen har gått i, men inte vad (rummens lek, leken.go).
+	Fara  bool `json:"fara,omitempty"`
+	Rasat bool `json:"rasat,omitempty"` // rummet har rasat och går inte att gå in i
 }
 
 type resultView struct {
@@ -1137,6 +1140,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 				rv.In = t.Modell.Inredning
 			}
 			rv.Fell = len(r.fell) > 0 && g.is(me, "kartritare")
+			rv.Fara = g.seesDanger(me, x, y)
 			rv.Other = me.known != nil && !me.known[y][x] && g.phase != phaseEnd
 			rv.Kista = r.chest > 0 && g.phase == phasePlay
 			rv.Rasat = r.blocked > 0 && g.phase == phasePlay

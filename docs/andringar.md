@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-15
 
+### Klasserna i rummens lek
+
+- Kartritaren ser ett ? där en fälla väntar i rummet bredvid. Tjuven
+  vänder ett kort till när ett rum är tomt. Legoknekten och Ormtjusaren
+  får hälften av myntens guld, och Örtkvinnan ett liv när hon hittar en
+  dryck. Den som bär ena delen av en kombination och vänder ett tomt kort
+  tar den andra delen om den ligger överst (docs/rummens-lek.md, steg 3).
+
 ### Rummens lek i läget och i boken
 
 - Läget säger hur många kort som är kvar i rummens lek, men inte vilka.

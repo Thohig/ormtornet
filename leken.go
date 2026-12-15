@@ -137,9 +137,8 @@ func (g *Game) placeRoomCard(r *Room, x, y int, card string) {
 		if t := g.randomTrap(); t != nil {
 			r.Event = t.ID
 		}
-	case cardEmpty:
 	default:
-		r.card = card
+		r.card = card // ett tomt kort också, så att tjuven och delarna märker det
 	}
 }
 
@@ -160,12 +159,34 @@ func (g *Game) flipRoomCard(p *Player) {
 		return
 	}
 	room.card = ""
-	p.stats.flipped++
+	if card != cardEmpty {
+		p.stats.flipped++
+	}
+	g.turnCard(p, room, card, true)
+}
+
+// turnCard gör det kortet säger åt p i rummet. first är falskt för ett
+// kort som dras efter ett tomt: då dras inget mer.
+func (g *Game) turnCard(p *Player, room *Room, card string, first bool) {
 	switch card {
+	case cardEmpty:
+		if first {
+			g.emptyCard(p, room)
+		}
+	case cardMonster:
+		// Bara tjuven drar ett kort direkt ur leken: varelsen kryper fram.
+		if t := g.randomMonsterType(); t != nil && g.monsterAt(p.X, p.Y) == nil {
+			g.addMonster(t, p.X, p.Y)
+			g.monsters[len(g.monsters)-1].born = g.round
+		}
+	case cardTrap:
+		if t := g.randomTrap(); t != nil {
+			g.trigger(p, t, 0)
+		}
 	case cardGold:
 		lo, hi := g.data.Leken.MyntMin, g.data.Leken.MyntMax
 		n := lo + g.rng.IntN(max(1, hi-lo+1))
-		n = max(1, int(float64(n)*g.classVal(p, "sok_guld", 1)))
+		n = max(1, int(float64(n)*g.classVal(p, "mynt_guld", 1)))
 		p.Treasure += n
 		g.goldNote(p, "mynt", n, "rum", g.roomShort(room))
 		g.soundTo(p, "skatt")
@@ -181,7 +202,13 @@ func (g *Game) flipRoomCard(p *Player) {
 		}
 		p.Potions++
 		g.soundTo(p, "hitta")
-		g.cardLog(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_dryck_hittad"), Text: g.data.DeckText("dryck")})
+		text := g.data.DeckText("dryck")
+		// Örtkvinnan känner igen örterna: bara doften ger ett liv.
+		if n := int(g.classVal(p, "dryck_kort_liv", 0)); n > 0 && p.HP < g.maxHP(p) {
+			p.HP = min(g.maxHP(p), p.HP+n)
+			text += " " + g.data.DeckText("dryck_doft")
+		}
+		g.cardLog(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_dryck_hittad"), Text: text})
 		g.flipSeen(p, "dryck", "dryck", g.data.Text("kort_dryck_hittad"), "lek_annan_dryck")
 	case cardPassage:
 		if d, ok := g.secretPassage(p.X, p.Y); ok {
@@ -196,6 +223,43 @@ func (g *Game) flipRoomCard(p *Player) {
 			g.flipSeen(p, "foremal", "vandrare", g.data.Text("lek_rubrik_foremal"), "lek_annan_foremal")
 		}
 	}
+}
+
+// emptyCard: ett tomt kort. Den som bär ena delen av en kombination ser
+// nästa kort, och är det den andra delen tar hen den; annars ligger det
+// kvar överst. Tjuven letar vidare och vänder nästa kort, vad det än är,
+// en gång per rum.
+func (g *Game) emptyCard(p *Player, room *Room) {
+	if len(g.roomDeck) > 0 && g.roomDeck[0] == cardItem && g.carriesPart(p) {
+		if id := g.data.randomItemFor(g.rng, p); id != "" && g.data.comboWith(id, p) != nil {
+			g.roomDeck = g.roomDeck[1:]
+			p.stats.flipped++
+			if t := g.data.itemType(id); t != nil {
+				g.prefaceCard(p, g.data.DeckText("del", "foremal", t.found()))
+			}
+			g.findItemID(p, id)
+			return
+		}
+	}
+	if g.classVal(p, "dra_vid_tomt", 0) > 0 && len(g.roomDeck) > 0 {
+		card := g.drawRoomCard(func(c string) bool { return isDanger(c) && g.nextToPort(p.X, p.Y) })
+		if card == cardEmpty {
+			return
+		}
+		p.stats.flipped++
+		g.prefaceCard(p, g.data.DeckText("tjuv"))
+		g.turnCard(p, room, card, false)
+	}
+}
+
+// carriesPart är sant när p bär ena delen av en kombination.
+func (g *Game) carriesPart(p *Player) bool {
+	for _, t := range g.data.Foremal.Lista {
+		if t.Vikt > 0 && g.data.comboWith(t.ID, p) != nil {
+			return true
+		}
+	}
+	return false
 }
 
 // flipSeen låter de andra i rummet som ser p få veta vad p vände: kortets
@@ -229,7 +293,7 @@ func (g *Game) botOpenNeighbour(p *Player, bm *botMap, room roomView) (Dir, bool
 		if _, foe := bm.monsters[n]; foe {
 			continue
 		}
-		if r, known := bm.rooms[n]; known && (!r.Other || r.K != "rum") {
+		if r, known := bm.rooms[n]; known && (r.Fara || !r.Other || r.K != "rum") {
 			continue
 		}
 		doors = append(doors, d)
@@ -247,4 +311,19 @@ func sumShares(m map[string]float64) float64 {
 		t += v
 	}
 	return t
+}
+
+// seesDanger är sant när kartritaren me ser genom en dörr in i rummet (x, y)
+// bredvid och en fälla ligger nedvänd där. Hen ser att något väntar, men
+// inte vad.
+func (g *Game) seesDanger(me *Player, x, y int) bool {
+	if g.phase != phasePlay || me.Status != statusIn || me.Cellar > 0 || me.Dark > 0 || !g.is(me, "kartritare") {
+		return false
+	}
+	r := &g.rooms[y][x]
+	if r.Event == "" || r.Walked {
+		return false
+	}
+	d, ok := g.nextTo(me, x, y)
+	return ok && g.rooms[me.Y][me.X].Doors[d]
 }

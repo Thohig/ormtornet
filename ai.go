@@ -493,7 +493,13 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	if p.bot.hasHint {
 		tx, ty = p.bot.hint[0], p.bot.hint[1]
 	}
-	toCenter := func(q pos) int { return abs(q.x-tx) + abs(q.y-ty) + p.bot.omenCost(q) }
+	toCenter := func(q pos) int {
+		c := abs(q.x-tx) + abs(q.y-ty) + p.bot.omenCost(q)
+		if r, ok := bm.rooms[q]; ok && r.Fara {
+			c += botOmenCost // kartritaren ser att något väntar där
+		}
+		return c
+	}
 	if d, ok := bm.toward(unknown, toCenter); ok {
 		return dirLetter[d], 0
 	}

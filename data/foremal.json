@@ -1,8 +1,8 @@
 {
   "foremal": {
-    "_om": "Föremål att hitta när man söker igenom ett rum. vikt är hur ofta föremålet dyker upp, anvandningar hur många gånger det verkar (0 = hela vandringen). Vad föremålet gör styrs av dess id i items.go.",
+    "_om": "Föremål att hitta i rummens lek (leken.go). vikt är hur ofta föremålet dyker upp, anvandningar hur många gånger det verkar (0 = hela vandringen). Vad föremålet gör styrs av dess id i items.go.",
     "max_bara": 3,
-    "_om_del_vikt": "del_vikt: när den som söker bär ena delen av en kombination väger den andra delen så många gånger mer.",
+    "_om_del_vikt": "del_vikt: när den som vänder ett föremålskort i rummens lek bär ena delen av en kombination väger den andra delen så många gånger mer. Vänder hen ett tomt kort och nästa kort är den andra delen tar hen den (leken.go).",
     "del_vikt": 6,
     "lista": [
       {

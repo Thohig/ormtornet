@@ -281,7 +281,7 @@ Varje steg är en commit och kan provas för sig.
 | --- | --- | --- |
 | 1 | `data/leken.json` och hela rummens lek: varelser, fällor, gåvor och tomma kort. `build` drar kortet; varelser vänds direkt, resten när någon går in. Portarnas hög. Varslen, kartritaren och Fällorna visar sig läser det nedvända kortet. S tas bort. `spawnMonster`, `randomTrap`, `handelsechans`, `sok.vikter`, sökets texter, slaget `sok` och sökets fälla tas bort. AI:n går efter okända rum. Simulering före och efter: faran som i dag, och 15–25 % av guldet ur leken. | Byggt 2026-12-15, se nedan. |
 | 2 | Antalet kort kvar i läget, rubriken för den i samma rum och leken i boken, på båda språken. | Byggt 2026-12-15. |
-| 3 | Klasserna och kombinationerna. | |
+| 3 | Klasserna och kombinationerna. | Byggt 2026-12-15. |
 | 4 | De mörka korten på nivå 2 och 3, källan och kistan, och händelserna som tas bort. Kortbilder och texter. | |
 | 5 | (Struket: tornets händelser blir ingen lek, se Frågor, 5.) | Struket |
 | 6 | Simulering med 1000 vandringar och justering av antalen. | |
@@ -318,6 +318,31 @@ Varje steg är en commit och kan provas för sig.
   kort för varje slag och antalet på ett torn med 9 × 9 rum (`bok` i
   `leken.json`, `bok_leken_antal`). Grundernas stycke om rummen säger att
   läget visar antalet.
+
+### Steg 3 som det byggdes
+
+- **Kartritaren** ser ett ? på golvet i rummet bredvid, genom en öppen
+  dörr, när en fälla ligger nedvänd där (`fara` i rummet, `seesDanger`,
+  `klient/src/karta.ts`). Varelserna såg hen redan. AI-kartritaren går
+  runt sådana rum.
+- **Tjuven** vänder nästa kort när ett rum är tomt, en gång per rum, vad
+  det än är: en fälla slår till och en varelse kryper fram
+  (`dra_vid_tomt`). Hen tar aldrig en dryck, och dryckeskortet läggs
+  underst, som i steg 1.
+- **Legoknekten och Ormtjusaren** får hälften av guldet på ett myntkort
+  (`mynt_guld`, som hette `sok_guld`).
+- **Örtkvinnan** får ett liv genast när hon hittar en dryck
+  (`dryck_kort_liv`).
+- **Pilgrimen** låter ett förbannat föremål ligga i rummet som förut, i
+  stället för att lägga kortet underst: det blir kvar för den som kommer
+  efter, vilket gör samma sak för spelaren.
+- **Kombinationerna:** den som bär ena delen och vänder ett tomt kort ser
+  nästa kort. Är det ett föremålskort och föremålet passar tar hen det;
+  annars ligger det kvar överst. Ormtjusaren som ser när ormens lek ändras
+  hör till de mörka korten i steg 4.
+- Simuleringen: klasserna ligger ungefär som förut. Tjuven bär mindre (49
+  guld per vandrare i stället för 55) och når kammaren mer sällan; det
+  mäts igen i steg 6.
 
 Steg 1 är det stora: det mesta som rör ett nytt rum i `game.go`,
 `events.go` och `monster.go` ändras, och sökandet försvinner i samma

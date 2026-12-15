@@ -183,7 +183,7 @@ func (d *Data) validate() []string {
 		}
 		cardImageOK("leken.json", "kortet "+k, b.Bild)
 	}
-	for _, k := range []string{"mynt", "dryck", "dryck_inte", "gang"} {
+	for _, k := range []string{"mynt", "dryck", "dryck_inte", "dryck_doft", "gang", "del", "tjuv"} {
 		if len(d.Leken.Texter[k]) == 0 {
 			bad("leken.json", "texter: %q saknas", k)
 		}

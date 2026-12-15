@@ -976,6 +976,11 @@ float puls() {
           g.add(modell);
         } else this.golvkrita(g, K.tecken(r.mark), "t" + r.mark, FARG.mark, 1.5, x, z);
       }
+      if (r.fara && !r.mark) {
+        // Kartritaren ser genom dörren att något väntar där, men inte vad.
+        const [x, z] = plats(r.x, r.y, 3, 2);
+        this.golvkrita(g, K.tecken("?"), "t?", FARG.mark, 1.3, x, z);
+      }
       if (r.f) {
         const [x, z] = plats(r.x, r.y, RW - 1, 1);
         this.golvkrita(g, K.tecken("+"), "t+", FARG.guld, 0.9, x, z);

@@ -35,6 +35,15 @@
       "dryck_inte": [
         "En flaska står i en nisch, men du litar inte på det någon annan har blandat. Du låter den stå."
       ],
+      "dryck_doft": [
+        "Du känner igen örterna, och bara doften ger dig ett liv."
+      ],
+      "del": [
+        "I det tomma rummet ligger något du känner igen, som om det väntade på dig: {foremal}."
+      ],
+      "tjuv": [
+        "Rummet ser tomt ut, men du letar vidare där andra hade gett upp."
+      ],
       "gang": [
         "En sten i väggen ger efter när du lutar dig mot den. En hemlig gång öppnar sig åt {riktning}.",
         "Bakom ett förhänge av damm finns en smal öppning åt {riktning}. Kanterna är mjuka."

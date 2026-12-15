@@ -47,7 +47,7 @@ func TestOmenComesTrue(t *testing.T) {
 				t.Fatalf("ingen %s i rummet", id)
 			}
 		case "tomt":
-			if r.Event != "" || g.monsterAt(o.X, o.Y) != nil || r.card != "" {
+			if r.Event != "" || g.monsterAt(o.X, o.Y) != nil || (r.card != "" && r.card != cardEmpty) {
 				t.Fatal("något i ett rum som skulle vara tomt")
 			}
 		case "kort:mynt":

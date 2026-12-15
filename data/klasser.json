@@ -11,12 +11,12 @@
       "kort": "legoknekten",
       "beskrivning": "Har slagits för den som betalar i tjugo år. Bär en bucklig sköld och litar inte på någon.",
       "styrka": "Slår hårdast av alla och står bra emot.",
-      "svaghet": "Hittar bara hälften så mycket guld när hen söker.",
+      "svaghet": "Bryr sig inte om småmynt: får bara hälften av guldet när hen hittar mynt i ett rum.",
       "liv": 0,
       "kraft": 3,
       "forsvar": 2,
       "drycker": 1,
-      "varden": { "sok_guld": 0.5 }
+      "varden": { "mynt_guld": 0.5 }
     },
     {
       "id": "tjuv",
@@ -26,13 +26,13 @@
       "namn": "Tjuven",
       "kort": "tjuven",
       "beskrivning": "Lätta fingrar och lätta steg. Har tagit sig in i fler hus än hen har gått ut ur.",
-      "styrka": "Får en fjärdedel mer guld ur kammaren och dubbelt så mycket där någon har dött, hittar oftare föremål, och ingen annan märker när ormen rör sig vid tjuvens näve. River hälften av guldet i strid mot vandrare.",
-      "svaghet": "Litar inte på andras drycker: hittar aldrig någon när hen söker.",
+      "styrka": "Får en fjärdedel mer guld ur kammaren och dubbelt så mycket där någon har dött, letar vidare och vänder ett kort till när ett rum är tomt, och ingen annan märker när ormen rör sig vid tjuvens näve. River hälften av guldet i strid mot vandrare.",
+      "svaghet": "Litar inte på andras drycker: tar aldrig en dryck som hen hittar.",
       "liv": 0,
       "kraft": 2,
       "forsvar": 2,
       "drycker": 1,
-      "varden": { "byte": 0.5, "kammar_guld": 1.25, "inga_drycker": 1, "foremal_i_stallet": 0.5, "dod_guld": 2 }
+      "varden": { "byte": 0.5, "kammar_guld": 1.25, "inga_drycker": 1, "dra_vid_tomt": 1, "dod_guld": 2 }
     },
     {
       "id": "ortkvinna",
@@ -42,13 +42,13 @@
       "namn": "Örtkvinnan",
       "kort": "örtkvinnan",
       "beskrivning": "Kokar drycker av det som växer i diken. Vet vad som läker och vad som dödar.",
-      "styrka": "Börjar med två drycker, en dryck ger tre liv, och gift biter inte på henne.",
+      "styrka": "Börjar med två drycker, en dryck ger tre liv, en dryck hon hittar ger ett liv redan när hon tar den, och gift biter inte på henne.",
       "svaghet": "Tappar mycket mer skatt när ormen vaknar.",
       "liv": 0,
       "kraft": 0,
       "forsvar": 2,
       "drycker": 2,
-      "varden": { "dryck_helar": 3, "extra_forlust": 0.5 }
+      "varden": { "dryck_helar": 3, "dryck_kort_liv": 1, "extra_forlust": 0.5 }
     },
     {
       "id": "kartritare",
@@ -58,7 +58,7 @@
       "namn": "Kartritaren",
       "kort": "kartritaren",
       "beskrivning": "Har ritat kartor över grottor, gruvor och kloster. Ingen har ritat tornet. Än.",
-      "styrka": "Ser genom dörrarna in i rummen bredvid. Ser alla rum som någon har hittat och var någon har dött. Hittar alltid något när hen söker, om en hemlig gång går att göra.",
+      "styrka": "Ser genom dörrarna in i rummen bredvid, och om något väntar där. Ser alla rum som någon har hittat och var någon har dött.",
       "svaghet": "Inga snabba fötter: flyr hen ur en strid träffar slaget mot ryggen alltid.",
       "liv": 0,
       "kraft": 0,
@@ -75,12 +75,12 @@
       "kort": "ormtjusaren",
       "beskrivning": "Har spelat för huggormar på marknader och aldrig blivit biten. Nästan aldrig.",
       "styrka": "Ser i kammaren hur många vakna-kort som finns kvar i leken. Ormen skadar inte henom när den vaknar.",
-      "svaghet": "Har aldrig lärt sig leta: hittar bara hälften så mycket guld när hen söker.",
+      "svaghet": "Har aldrig lärt sig leta: får bara hälften av guldet när hen hittar mynt i ett rum.",
       "liv": 0,
       "kraft": 2,
       "forsvar": 2,
       "drycker": 1,
-      "varden": { "ormskada": 2, "sok_guld": 0.5 }
+      "varden": { "ormskada": 2, "mynt_guld": 0.5 }
     },
     {
       "id": "pilgrim",

@@ -50,6 +50,8 @@ func (g *Game) fulfilOmen(r *Room, x, y int) {
 		}
 	case "kort":
 		r.card = id
+	case "tomt":
+		r.card = cardEmpty
 	}
 }
 

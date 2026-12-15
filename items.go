@@ -183,7 +183,11 @@ func (g *Game) catchItem(p *Player, it *Item) {
 // findItem: vandraren hittar ett föremål när den söker. Är väskan full blir
 // föremålet kvar i rummet, åt den som kommer efter.
 func (g *Game) findItem(p *Player) {
-	id := g.data.randomItemFor(g.rng, p)
+	g.findItemID(p, g.data.randomItemFor(g.rng, p))
+}
+
+// findItemID ger p föremålet id, som findItem.
+func (g *Game) findItemID(p *Player, id string) {
 	t := g.data.itemType(id)
 	if t == nil {
 		return

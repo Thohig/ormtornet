@@ -9,6 +9,7 @@ export interface Rum {
   exit: number; // porten ut: 0–3 (N, Ö, S, V), -1 om ingen
   name: string;
   mark?: string; // fällans tecken
+  fara?: boolean; // kartritaren ser att något väntar i rummet bredvid
   marki?: string; // fällans id i fallor.json, för modellen
   f?: boolean; // ett föremål eller guld ligger här (för spårfinnaren)
   dod?: boolean; // här har någon dött (för kartritaren)

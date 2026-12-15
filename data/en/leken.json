@@ -23,6 +23,15 @@
       "dryck_inte": [
         "A flask stands in a niche, but you do not trust what someone else has mixed. You leave it."
       ],
+      "dryck_doft": [
+        "You recognise the herbs, and the scent alone gives you a life."
+      ],
+      "del": [
+        "In the empty room lies something you recognise, as if it were waiting for you: {foremal}."
+      ],
+      "tjuv": [
+        "The room looks empty, but you keep looking where others would have given up."
+      ],
       "gang": [
         "A stone in the wall gives when you lean on it. A secret passage opens to the {riktning}.",
         "Behind a curtain of dust is a narrow opening to the {riktning}. Its edges are soft."
