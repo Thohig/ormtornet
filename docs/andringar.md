@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-15
 
+### Tre lätta varelser
+
+- Fladdrarna, fjällhunden och ruvaren (`data/monster.json`, med varsel,
+  kortbilder och boken på båda språken, docs/bygg-forst.md, punkt 4).
+  På kartan lånar de formen från gallgasten, blekkryparen och ynglet
+  (`modell.form`) tills de får egna.
+- 1000 simulerade vandringar: 15 % dör i stället för 18 %, och 68 % kommer
+  ut med skatt i stället för 65 %. Fjällhunden står för 9 % av dödsfallen,
+  ruvaren för 4 % och fladdrarna för 2 %.
+
 ### Spela upp en vandring igen
 
 - Tornet skriver ner varje vandrares drag när rundan avgörs, och om AI:n

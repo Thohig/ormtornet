@@ -49,6 +49,15 @@
         ],
         "benvaktare": [
           "Bone knocks on bone {avstand} to the {riktning}, like someone counting."
+        ],
+        "fladdrare": [
+          "A dry rustle of small wings comes from {avstand} to the {riktning}."
+        ],
+        "fjallhund": [
+          "Claws on stone {avstand} to the {riktning}, quick, back and forth."
+        ],
+        "ruvare": [
+          "Something large breathes heavily and calmly {avstand} to the {riktning}, over something it guards."
         ]
       },
       "tomt": [

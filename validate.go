@@ -283,6 +283,9 @@ func (d *Data) validate() []string {
 		if strings.TrimSpace(t.Bok) == "" {
 			bad("monster.json", "varelsen %q: bok, hur den är för Vandrarens bok, saknas", t.ID)
 		}
+		if t.Modell != nil && t.Modell.Form != "" && d.monsterType(t.Modell.Form) == nil {
+			bad("monster.json", "varelsen %q: modell.form %q är ingen varelse", t.ID, t.Modell.Form)
+		}
 	}
 	for lvl, w := range a.Forandring.Fallvikter {
 		for id := range w {

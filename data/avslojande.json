@@ -60,6 +60,15 @@
         ],
         "benvaktare": [
           "Ben slår mot ben {avstand} åt {riktning}, som någon som räknar."
+        ],
+        "fladdrare": [
+          "Ett torrt prassel av små vingar hörs {avstand} åt {riktning}."
+        ],
+        "fjallhund": [
+          "Klor mot sten {avstand} åt {riktning}, snabbt fram och tillbaka."
+        ],
+        "ruvare": [
+          "Något stort andas tungt och stilla {avstand} åt {riktning}, över något det vaktar."
         ]
       },
       "tomt": [

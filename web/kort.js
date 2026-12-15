@@ -207,6 +207,32 @@ ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => `<path d="M${38 + c * 7 + (r %
 <ellipse cx="51" cy="58" rx="3.5" ry="5" fill="#1e2a16"/>
 <path d="M20 50q-6 6 0 12M82 46q6 6 0 12" fill="none" stroke="#7a9a64" stroke-width="1.4" opacity="0.7"/>`;
 
+  // Något litet och fjällvingat: tre små skepnader som virvlar.
+  BILDER.fladdrare = () => `${vagg()}
+${[[30, 34, 1], [62, 26, 0.8], [52, 60, 1.2]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})">
+<path d="M0 0q-8 -10 -18 -6q6 2 8 8q-6 0 -10 4q8 2 20 -6z" fill="#4a4034" stroke="#1a140e" stroke-width="0.8"/>
+<path d="M0 0q8 -10 18 -6q-6 2 -8 8q6 0 10 4q-8 2 -20 -6z" fill="#4a4034" stroke="#1a140e" stroke-width="0.8"/>
+<ellipse cx="0" cy="1" rx="2.6" ry="4" fill="#2a2018"/><circle cx="-1" cy="-1" r="0.7" fill="#e8c040"/><circle cx="1" cy="-1" r="0.7" fill="#e8c040"/>
+</g>`).join("")}
+<path d="M20 80q10 -6 20 0M58 84q8 -4 16 0" fill="none" stroke="${BRUN}" stroke-width="1" opacity="0.6"/>`;
+
+  // Något lågt som springer på fyra ben, med nosen mot golvet.
+  BILDER.fjallhund = () => `${golv(80)}
+<path d="M20 62q4 -14 24 -14h20q12 0 18 8l8 2 -2 6 -10 -1q-4 6 -14 6H38q-12 0 -18 -7z" fill="#4f5e3c" stroke="${BLAECK}" stroke-width="1.2"/>
+${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${30 + i * 8} ${52 - (i % 2) * 2}q3 3 6 0" fill="none" stroke="#a8b47a" stroke-width="0.9"/>`).join("")}
+<path d="M28 66l-6 14M38 68l2 13M58 68l-4 13M68 66l6 13" stroke="#3c4a32" stroke-width="4" stroke-linecap="round"/>
+<circle cx="80" cy="56" r="1.5" fill="#e8c040"/><path d="M86 62l4 2M85 64l3 3" stroke="#f2ecdd" stroke-width="1"/>
+<path d="M20 60q-10 -4 -12 -12" fill="none" stroke="#4f5e3c" stroke-width="3" stroke-linecap="round"/>`;
+
+  // Något stort som ligger hopringlat över en hög med ägg.
+  BILDER.ruvare = () => `${golv(82)}
+<path d="M10 84q4 -34 40 -38q36 4 40 38z" fill="#5a4630" stroke="${BLAECK}" stroke-width="1.4"/>
+<path d="M18 80q6 -24 32 -26q26 2 32 26" fill="none" stroke="#7a6040" stroke-width="3"/>
+${[[36, 76], [46, 72], [56, 76], [42, 82], [52, 82], [62, 82]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="6.5" fill="#e8e0cc" stroke="#8a8270" stroke-width="0.8"/>`).join("")}
+<path d="M78 52q8 -18 -2 -28q-6 -4 -12 2" fill="none" stroke="#5a4630" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="62" cy="28" rx="8" ry="5" fill="#5a4630" stroke="${BLAECK}" stroke-width="1"/><circle cx="58" cy="27" r="1.4" fill="#e8c040"/>
+<circle cx="70" cy="86" r="2" fill="#d8b040"/><circle cx="28" cy="86" r="1.6" fill="#d8b040"/>`;
+
   // Ett väsen av vita ben.
   BILDER.benvaktare = () => `${vagg()}
 <circle cx="50" cy="24" r="12" fill="#f2ecdd" stroke="#8a8270" stroke-width="1"/>

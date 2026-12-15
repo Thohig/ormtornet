@@ -75,9 +75,53 @@
         "dor": [
           "The creature falls apart into a heap of ribs. Between them lies gold."
         ]
+      },
+      {
+        "id": "fladdrare",
+        "namn": "The Flutterers",
+        "kort": "something small with scaly wings",
+        "kort_bestamd": "the small scaly-winged thing",
+        "kort_igen": "the scaly-winged thing",
+        "bok": "Hard to hit but nearly harmless: they seldom attack and fall to a single blow. They like to fly on. Carry little gold.",
+        "dyker_upp": [
+          "Something small with scaly wings flutters loose from the ceiling and whirls around your head.",
+          "A dry rustle, like leaves, and something small with scales instead of feathers beats against your cheek."
+        ],
+        "dor": [
+          "The small scaly-winged thing drops to the floor and lies still. It was lighter than it sounded. A coin glints beneath it."
+        ]
+      },
+      {
+        "id": "fjallhund",
+        "namn": "The Scale Hound",
+        "kort": "something low that runs on four legs",
+        "kort_bestamd": "the low four-legged thing",
+        "kort_igen": "the four-legged thing",
+        "bok": "Nearly always attacks, but cannot take much and is easy to hit. Likes to run between rooms.",
+        "dyker_upp": [
+          "Something low and scaly comes running on four legs, nose to the floor. It has caught your scent.",
+          "Claws on stone, fast and close. Something low on four legs is suddenly in the doorway, snarling without a sound."
+        ],
+        "dor": [
+          "The low four-legged thing falls onto its side and kicks one last time. A few coins are stuck in its jaws."
+        ]
+      },
+      {
+        "id": "ruvare",
+        "namn": "The Brooder",
+        "kort": "something large lying on eggs",
+        "kort_bestamd": "the large brooding thing",
+        "kort_igen": "the brooding thing",
+        "bok": "Large and tough, but never leaves its room and seldom attacks if you leave it be. Slow to bring down, but carries a lot of gold.",
+        "dyker_upp": [
+          "Something large lies coiled over a heap of pale eggs. It lifts its head a little and watches you, but does not move.",
+          "In the corner something large and heavy breathes over a cluster of eggs. Gold glints between them."
+        ],
+        "dor": [
+          "The large brooding thing slumps over the eggs. When you roll it aside there is gold in the nest."
+        ]
       }
     ],
-
     "texter": {
       "du_traffar": [
         "Your blow lands, and the blow from {monster} misses you.",

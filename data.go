@@ -23,6 +23,9 @@ var embeddedData embed.FS
 type ModelLook struct {
 	Farg    string  `json:"farg,omitempty"`    // "#rrggbb": varelsens kropp, eller det klassen bär
 	Storlek float64 `json:"storlek,omitempty"` // 1 är modellens egen storlek
+	// Form lånar formen från en annan varelse, med dess id, tills varelsen
+	// har en egen i klient/src/modeller.ts.
+	Form string `json:"form,omitempty"`
 }
 
 // Trap är en fälla. Vad den gör styrs av id:t i koden; siffror och texter

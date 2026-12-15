@@ -104,6 +104,8 @@ och `-spela-om` säger till när de skiljer sig.
 
 ## 4. Tre lätta varelser
 
+*Byggt 2026-12-15.*
+
 *Väntar 2026-12-15, som punkt 5 och 6, tills ägaren har bestämt sig om chanskort B ([chanskort.md](chanskort.md)): med B blir varelserna och fällorna kort i leken i stället för chanser.*
 
 **Nytta.** Det finns fem varelser, och alla är ganska svåra. Tre lätta

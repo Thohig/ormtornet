@@ -725,7 +725,13 @@ på egen hand in till en vandrare. Portrummen och kammaren går varelserna
 aldrig in i. Står du bredvid kan du höra den röra sig genom väggen. Hur
 ofta de vandrar står i `vandra_chans` i `data/monster.json`, och en sort
 kan ha en egen chans i `vandrar` (benväktaren rör sig nästan aldrig,
-gallgasten ofta).
+gallgasten ofta, ruvaren aldrig).
+
+Varelserna är åtta. Tre är lätta: fladdrarna är svåra att träffa men
+tål bara ett slag, fjällhunden anfaller nästan alltid men tål lite, och
+ruvaren lämnar aldrig sitt rum och låter en vara men tar tid att fälla och
+bär mycket guld. En varelse utan egen form på kartan kan låna en annans
+med `modell.form` i `data/monster.json`.
 
 Varelserna sköts alltid av tornet. Den som dör väntar rundan inte på.
 

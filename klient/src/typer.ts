@@ -39,6 +39,7 @@ export interface Vandrare {
 export interface Modell {
   farg?: string;
   storlek?: number;
+  form?: string; // en annan varelses form, tills varelsen har en egen
 }
 
 export interface Varelse {
