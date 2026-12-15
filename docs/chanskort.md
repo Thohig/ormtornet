@@ -133,6 +133,8 @@ på nivå 2 och 3 hamnar i de rum som skapas därefter.
 
 ## Om B väljs (spånat 2026-12-15)
 
+Det samlade förslaget om B står i [rummens-lek.md](rummens-lek.md).
+
 Ägaren vill se hur spelet förändras med B: ett kort varje gång någon
 kommer in i ett nytt rum, och leken som allt som finns i tornet. Det här
 är tankar, inte beslut.

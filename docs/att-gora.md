@@ -23,7 +23,7 @@ av varje punkt och ordningen 1, 6, 2, 4, 5, 3: [bygg-forst.md](bygg-forst.md).
    Tekniskt). *Byggt 2026-12-15.*
 2. **Spela upp en vandring igen** med `-spela-om fil` (under Tekniskt).
    *Byggt 2026-12-15.*
-3. **Fällor man lägger själv** (idé 5 i [ideer.md](ideer.md)). *Punkt 3–5 väntar på beslutet om chanskort B.*
+3. **Fällor man lägger själv** (idé 5 i [ideer.md](ideer.md)). *Punkt 3–5 väntar på beslutet om chanskort B ([rummens-lek.md](rummens-lek.md)).*
 4. **Tre lätta varelser:** fladdrarna, fjällhunden och ruvaren (under
    Nya varelser).
 5. **Två mildare fällor:** den sura pölen och tänderna (under Nya
@@ -154,7 +154,8 @@ sorter och inga riktigt lätta:
 
 Chanskort vid sökning (förslag 2026-11-22). *Stort:* det ändrar sökandet
 helt. Utvecklat till ett eget förslag 2026-12-15 som ersätter sökandet:
-[chanskort.md](chanskort.md).
+[chanskort.md](chanskort.md), och samlat för B, ett kort i varje nytt rum,
+i [rummens-lek.md](rummens-lek.md).
 
 - I stället för att slumpa utfallet efter vikter drar den som söker ett
   kort ur en lek som hela tornet delar, som ormkorten, och kortet visas

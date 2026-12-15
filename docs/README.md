@@ -15,6 +15,9 @@ senare ändringar står i [andringar.md](andringar.md).
   2026-11-25. Inget är bestämt.
 - [bygg-forst.md](bygg-forst.md): planen för de sex punkterna under Bygg
   först i att-gora.md, med nyttan av varje. Inget är byggt.
+- [rummens-lek.md](rummens-lek.md): det samlade förslaget om B, ett kort
+  i varje nytt rum ur rummens lek, med striderna, kammaren, spelkorten och
+  tre lekar med var sin klocka.
 - [chanskort.md](chanskort.md): förslaget att en lek som hela tornet
   delar ersätter sökandet, med klasserna och striderna. Inget är byggt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
