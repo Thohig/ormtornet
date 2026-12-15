@@ -1,147 +1,15 @@
 # Att göra och idéer
 
-Samlat 2026-11-18 och städat efter provspelen; senast 2026-12-13, då det
-som var klart, överstruket eller handlade om sådant som togs bort
-(spelledaren, loggen, viskningen och fem klasser) ströks. Git-historiken
+Samlat 2026-11-18 och städat efter provspelen; senast 2026-12-15, då
+frågorna att prova med människor ströks (ägaren bevakar dem själv), och
+2026-12-13, då det som var klart, överstruket eller handlade om sådant
+som togs bort (spelledaren, loggen, viskningen och fem klasser) ströks. Git-historiken
 har det. Spelet är en renodlat individuell tävling
 ([individuell-tavling.md](individuell-tavling.md)). Inget här är
 bestämt. Användaren väljer vad som byggs, och förslag tas fram innan
 något byggs.
 
 ## Att göra
-
-### Prova med människor
-
-Det mesta är bara provat med AI-spelare, robotar, tester och
-webbläsarprovet. Listan för själva kvällen, med tornet i molnet, salen
-och lobbyn, står i
-[provspel/provspel-2026-12-12.md](provspel/provspel-2026-12-12.md#att-prova-med-människor).
-Dokumenten för det som är byggt har egna avsnitt Att prova. Det här är
-frågorna en riktig kväll ska svara på, efter område.
-
-Striden ([bara-anfall.md](bara-anfall.md)), där AI-spelarna alltid
-anfaller:
-
-- Lär sig spelarna varelsernas lynne, och vågar de söka eller dricka när
-  en varelse står i rummet? Håller de garden?
-- Säger panelen Nu ("Du träffar lätt · den träffar ibland") för mycket,
-  så att det inte finns något kvar att lära sig?
-- Blir striden tråkig med ett enda val, särskilt mellan vandrare?
-- Svärdet med rött fäste: märker man förbannelsen, och är Kraft +2 värt
-  ett liv per runda man inte anfaller?
-- Guldet per vandrare blev lägre än före bytet (36–47 mot 39–52 på
-  Normal med AI-spelare). Behöver varelserna ge mer guld?
-- Långa strider: märker man att slagen kommer lättare efter fyra rundor,
-  och blir striderna mot gestalten i fjällrustning och väsenet av vita
-  ben lagom långa?
-- Strid är alltid på från första rundan och klasserna alltid med. Blir
-  striden för tidig?
-
-Tävlingen ([individuell-tavling.md](individuell-tavling.md)):
-
-- Saknar någon Kartritarens karta, märker man att timglaset håller
-  porten öppen, och används vinken ("Det är mindre än du bär") för att
-  välja vem man ska jaga? Säger placeringen på slutskärmen något?
-- Klasserna: är någon för stark eller för svag? Kartritaren som ser in i
-  grannrummen vann 23–26 % i simuleringen (2026-11-24). Tjuven tog 173
-  guld på fem nävar i en vandring 2026-11-21.
-- Örtkvinnan tappar all sin skatt om ormen vaknar medan hon är i
-  kammaren. Är det för hårt? Sänk i så fall `extra_forlust` i
-  `data/klasser.json` till cirka 0,35.
-
-Ormen och tornet:
-
-- Ormens fria plats ([ormens-plats.md](ormens-plats.md)): hittar man
-  kammaren med andetagen, eller går alla mot mitten? Går någon mot det
-  håll där någon tog en näve? Känns det orättvist för den som startar
-  längst bort (13–14 % vinster mot 21 % för den närmaste med
-  AI-spelare)?
-- Ormen som flyttar sig när den vaknar: märker man det, och går någon
-  till den gamla kammaren för guldet?
-- Ormkorten ([ormkorten.md](ormkorten.md)): läser man ormkortet innan
-  det glider undan, och förstår man sömnmätaren och högarna bredvid
-  guldet?
-- Tornets händelser ([handelser.md](handelser.md)): hänger man med i
-  spelkorten, och kommer de lagom ofta (chans 0,12 per runda från runda
-  4) nu när de är tjugotre? Är raset, den döde som vandrar, draget och
-  ynglet för hårda? Är golvet som vrider sig för slumpartat?
-- Händelserna mellan vandrarna: drar den som ligger sist tillbaka den som
-  gick ut, och känns det orättvist? Är tre rum in (`rum_in`) och en
-  fjärdedel av guldet (`andel`) lagom
-  ([provspel/provspel-2026-11-25-3.md](provspel/provspel-2026-11-25-3.md))?
-  Försöker man bli av med ormens blick, och jagar någon den vars guld
-  klingar? Hittar två vandrare samtidigt till kistan med två lås?
-- Ekona vid nivåbytet (som ersatte breven): märker man dem?
-- Den dödes guld ([den-dodes-guld.md](den-dodes-guld.md)): går någon dit
-  en annan har dött, och blir det för lätt att ta en hel kammares skatt?
-  Hör man var skriket kom ifrån? Är `guldlust` i `data/ai.json` lagom?
-- Solen som sjunker fortare när hälften är ute eller döda
-  ([provspel/provspel-2026-11-26.md](provspel/provspel-2026-11-26.md)):
-  märks det, och känns det orättvist? Väntar de döda lagom länge? Hittar
-  man ut efter källarvalven?
-- Bara den egna porten: hittar spelarna ut, eller går de vilse?
-
-Föremålen:
-
-- Föremålen som verkar av sig själva
-  ([passiva-foremal.md](passiva-foremal.md)): märker man när rökpulvret,
-  spegelskärvan, kastkniven och timglaset verkar? Liknar spegelskärvan
-  Kartritaren för mycket? Är benlurens ljud två rum bort till hjälp eller
-  bara brus?
-- Föremålen med två sidor ([tva-sidor.md](tva-sidor.md)): märker man när
-  ett föremål vänder, och går man ut tidigare för att hinna före?
-- Kombinationerna ([kombinationer.md](kombinationer.md)): märker man att
-  två föremål fogas ihop, och letar någon efter den andra delen? Är
-  Fjällmanteln för stark?
-
-Skärmen:
-
-- Spelkorten ([spelkort.md](spelkort.md)): blir det för många kort, och
-  hinner man läsa dem?
-- Rumskortet och beskeden ([utan-loggen.md](utan-loggen.md)): förstår
-  man vad figurerna på kartan är när bara rumskortet säger vad som finns
-  i rummet? Saknar någon loggen? Märks det att en pågående strid bara
-  hörs första rundan?
-- Inga namn: går det att prata om rum, fällor och varelser utan namn,
-  eller hittar spelarna på egna? Läser de korta beskrivningarna bra i
-  striden, som "Det bleka mångbenta träffar dig"?
-- Kartan ([isometrisk.md](isometrisk.md)): är rummen längre bort för
-  mörka, murarna med krön för plottriga, och skymmer den egna figuren det
-  som står i rummets nordvästra hörn? Är Mellan ett bra förval, och är ett
-  hack på hjulet lagom (talet 300 i `web/app.js`)? Nivå 3 och 4
-  är bara sedda genom att tvinga fram dem.
-- Tangenterna vid dörrarna: märks det när ett steg mot en vägg avvisas?
-- Minikartan ([minikartan.md](minikartan.md)): är den till nytta på
-  datorn, och ska kompassen bort?
-- Prickarna i färg: syns vem som väljer, och syns den vita färgen (plats
-  8)?
-- Klassvalet och klasskorten: räcker 30 sekunder för att läsa korten och
-  vänta på vändningen?
-- AI:n som tar över den som står still: är två rundor lagom, och märker
-  spelaren att hen fick tillbaka vandraren med sitt drag?
-
-Slutet:
-
-- Berättelsen ([berattelsen.md](berattelsen.md)): väljer vikterna rätt
-  höjdpunkter, läser någon den, och är titlarna roliga?
-- Guldboken ([guldboken.md](guldboken.md)): väljer man en vandrare på
-  slutskärmen, och läses berättelsen om guldet bra när den blir lång?
-- Reprisen ([repris.md](repris.md)): tittar någon på den, och delar man
-  den?
-
-Sidan, introt och boken:
-
-- Stormen i introt: hur musiken och åskan låter. Den är inte avlyssnad.
-- Introts första 5 sekunder, när Enter inte gör något: tror någon att
-  sidan har hängt sig?
-- Namnen som tornet ger ([slumpade-namn.md](slumpade-namn.md)): tycker
-  spelarna om dem, eller saknar de att skriva sitt eget?
-- Vandrarens bok ([vandrarens-bok.md](vandrarens-bok.md)): öppnar
-  spelarna den, och när: i salen, i lobbyn eller mitt i vandringen? Säger
-  varelsernas och fällornas texter för mycket, eller för lite? Är raden
-  med flikar för lång?
-- Engelskan ([engelska.md](engelska.md)): är tonen rätt, särskilt i
-  introt och avslöjandet? Den är skriven av AI och inte läst av någon som spelar.
 
 ### Justera efter provet
 
