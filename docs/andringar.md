@@ -6,6 +6,20 @@ spelar.
 
 ## 2026-12-16
 
+### Spelkorten efter bara det egna: Spåren, andetaget och skrikets plats
+
+- Kortet Ljud genom väggarna heter **Spåren** och har en bild med
+  fotspår i dammet. Det bar bara spåren i det egna rummet sedan ljuden
+  genom väggarna togs bort (docs/bara-det-egna.md).
+- Kortet **Andetagen** är borta. Att värmen i stenen når längre ut från
+  nivå 2 står i stället på kortet Tornet förändras, som kom samma runda
+  och sa nästan samma sak. Det dova ljudet för kortet är också borta.
+- **Skriket** när någon dör i ditt rum och kortet när någon går ut genom
+  porten där du står kommer nu strax under mötet med en vandrare, före
+  fällor, föremål och guld. Förut låg de lägre, när de var sådant man
+  hörde om de andra i hela tornet. Spåren står sist. Det finns 26 sorters
+  spelkort.
+
 ### Bara det egna, steg 10: proven
 
 - Robotarna spelade 24 vandringar på svenska och engelska, och

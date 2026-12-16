@@ -268,7 +268,7 @@ var cardImages = []string{
 	"drom", "tillbaka", "blick", "skottpeng", "skata", "kista", "vrider",
 	"kalla", "fallor_somnar", "fallor_visar", "varm_vag", "gang", "undan",
 	"kallare",
-	"andetag", "nave", "skrik", "ljud", "ai",
+	"nave", "skrik", "spar", "ai",
 	"ut", "dod", "sol", "port",
 	"legoknekt", "tjuv", "ortkvinna", "kartritare", "ormtjusare", "pilgrim",
 }

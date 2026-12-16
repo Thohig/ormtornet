@@ -5,9 +5,9 @@ package main
 
 import "slices"
 
-// hearTo låter o höra text. Under rundan samlas ljuden på kortet Ljud
-// genom väggarna (heardCard i here.go), en gång var; annars blir de ett
-// eget sådant kort. Den som är ute eller död hör dem inte.
+// hearTo låter o märka text, färska spår i rummet. Under rundan samlas de
+// på kortet Spåren (heardCard i here.go), en gång var; annars blir de ett
+// eget sådant kort. Den som är ute eller död märker dem inte.
 func (g *Game) hearTo(o *Player, text, class string) {
 	if o == nil || text == "" {
 		return
@@ -19,7 +19,7 @@ func (g *Game) hearTo(o *Player, text, class string) {
 		return
 	}
 	if o.Status == statusIn {
-		g.cardLog(o, gameCard{Slag: "ljud", Bild: "ljud", Rubrik: g.data.Text("kort_ljud"), Text: text})
+		g.cardLog(o, gameCard{Slag: "spar", Bild: "spar", Rubrik: g.data.Text("kort_spar"), Text: text})
 	}
 }
 
@@ -52,7 +52,7 @@ func (g *Game) noticeTrail(p *Player) {
 			return // den som lämnade spåren står här, och då ser man den
 		}
 	}
-	// Spåren står med ljuden på kortet Ljud genom väggarna (hearTo).
+	// Spåren står på kortet Spåren (hearTo).
 	if room.HasExit && room.Exit == t.dir {
 		g.hearTo(p, g.data.Text("spar_ut"), "dim")
 	} else {

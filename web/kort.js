@@ -369,14 +369,6 @@ ${[34, 50, 66].map((y, i) => `<path d="M44 ${y}q6 -${4 + i} 12 0" fill="none" st
 
   // ---- Det man hör (docs/ljuden-som-kort.md) ----
 
-  // Något andas bakom väggen: en stenvägg med en varm glöd mitt i, och
-  // ånga som pressas ut ur fogarna.
-  BILDER.andetag = () => `<rect x="6" y="6" width="88" height="88" rx="6" fill="#2a2018" opacity="0.35"/>
-<ellipse cx="50" cy="52" rx="30" ry="26" fill="#c8642a" opacity="0.28"/>
-<ellipse cx="50" cy="52" rx="16" ry="14" fill="#e8a83a" opacity="0.3"/>
-${[10, 26, 42, 58, 74].map((y, r) => [r % 2 ? 6 : 18, r % 2 ? 34 : 46, r % 2 ? 62 : 74].map((x) => `<rect x="${x}" y="${y}" width="${Math.min(26, 94 - x)}" height="13" rx="2" fill="${MORK_STEN}" opacity="0.5" stroke="${BLAECK}" stroke-width="0.8"/>`).join("")).join("")}
-${[[34, 38], [62, 54], [44, 70], [58, 24]].map(([x, y], i) => `<path d="M${x} ${y}q${4 + i} -5 ${8 + i} 0q${4} 5 ${9} 0" fill="none" stroke="#efe2c4" stroke-width="1.6" opacity="0.8"/>`).join("")}`;
-
   // Någon tar en näve: en hand som sträcker sig ner ur mörkret mot en
   // guldhög.
   BILDER.nave = () => `<rect x="4" y="4" width="92" height="92" rx="6" fill="#2a2018" opacity="0.5"/>
@@ -393,11 +385,17 @@ ${[[24, 30], [76, 30], [18, 46], [82, 46]].map(([x, y]) => `<path d="M${x} ${y}l
 ${[[44, 88], [56, 90], [66, 86], [74, 90]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3.6" ry="1.8" fill="${GULD}" stroke="${BRUN}" stroke-width="0.6"/>`).join("")}
 <path d="M70 86l6 4" stroke="${BRUN}" stroke-width="0.8" stroke-dasharray="2 2"/>`;
 
-  // Ljud genom väggarna: en vägg, och ljudvågor som går genom den.
-  BILDER.ljud = () => `${vagg()}
-<rect x="44" y="10" width="12" height="80" rx="2" fill="${MORK_STEN}" opacity="0.85" stroke="${BLAECK}" stroke-width="1"/>
-${[10, 18, 26].map((r, i) => `<path d="M${36 - i * 2} ${50 - r}q-${r * 0.7} ${r} 0 ${r * 2}" fill="none" stroke="${BRUN}" stroke-width="2" opacity="${(0.9 - i * 0.25).toFixed(2)}"/>`).join("")}
-${[10, 18, 26].map((r, i) => `<path d="M${64 + i * 2} ${50 - r}q${r * 0.7} ${r} 0 ${r * 2}" fill="none" stroke="${BRUN}" stroke-width="2" opacity="${(0.6 - i * 0.18).toFixed(2)}"/>`).join("")}`;
+  // Spåren: fotspår i dammet på golvet, som leder snett bort ur bilden.
+  BILDER.spar = () => `<ellipse cx="50" cy="58" rx="46" ry="34" fill="${STEN}" opacity="0.3"/>
+<ellipse cx="50" cy="58" rx="36" ry="24" fill="#c9b994" opacity="0.25"/>
+${[0, 1, 2, 3, 4, 5].map((i) => {
+    // Stegen går snett uppåt höger, vänster och höger fot om vartannat.
+    const s = i % 2 ? 1 : -1;
+    const x = 24 + i * 10.4 + s * 3.4;
+    const y = 86 - i * 10.4 + s * 3.8;
+    const k = 1 - i * 0.08;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(45) scale(${k.toFixed(2)})" opacity="${(0.92 - i * 0.1).toFixed(2)}"><ellipse cx="0" cy="0" rx="4.4" ry="7" fill="${BLAECK}"/><ellipse cx="0" cy="10" rx="3.4" ry="3.2" fill="${BLAECK}"/></g>`;
+  }).join("")}`;
 
   // Guld ur sprickan: en vägg med en spricka, och mynt som rasar ut.
   BILDER.spricka = () => `${vagg()}

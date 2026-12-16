@@ -438,12 +438,6 @@ const Sound = (() => {
   }
 
   const heardSounds = {
-    // Något andas bakom väggen: ett långt, tungt andetag.
-    andetag() {
-      const f = noiseHit(brown, "lowpass", 260, 0.32, 1.1, 1.6, false);
-      f.frequency.linearRampToValueAtTime(420, ctx.currentTime + 1.1);
-      tone(44, 40, "sine", 0.12, 1.0, 1.6, false);
-    },
     // Någon tar en näve: mynt som klirrar långt bort.
     nave() {
       [0, 0.08, 0.15, 0.27, 0.34].forEach((d, i) => tone(1900 + i * 230, 1700 + i * 200, "triangle", 0.05, 0.002, 0.25, true, d));
@@ -452,11 +446,6 @@ const Sound = (() => {
     skrik() {
       tone(640, 360, "sawtooth", 0.06, 0.06, 0.9, true);
       noiseHit(white, "bandpass", 1100, 0.05, 0.05, 0.8, true);
-    },
-    // Ljud genom väggarna: ett dovt slag.
-    ljud() {
-      tone(82, 46, "sine", 0.22, 0.005, 0.4, false);
-      noiseHit(brown, "lowpass", 260, 0.15, 0.005, 0.3, true);
     },
   };
 

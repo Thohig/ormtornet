@@ -103,9 +103,10 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     rum ger "Du känner igen rummet" med den korta beskrivningen
     (`har_igen`). I mörkret säger det att man inte ser (`darkRoom`), och
     i källarvalven bara Källarvalven. Ormens värme står sist på kortet
-    (`varme.go`). Spåren i rummet står på kortet Ljud genom väggarna, och
-    näven och skriket på egna kort, bara för dem i samma rum; det som
-    händer i ett annat rum hörs inte (docs/bara-det-egna.md),
+    (`varme.go`). Spåren i rummet står på kortet Spåren, och näven och
+    skriket på egna kort, bara för dem i samma rum; det som händer i ett
+    annat rum hörs inte (docs/bara-det-egna.md). Att värmen når längre ut
+    från nivå 2 står på kortet Tornet förändras,
   - **inträdeskortet**: det stora kortet när vandringen börjar, med
     klassens bild, klassen, porten man kliver in genom och första gången
     synligheten (`entryCard` och

@@ -51,11 +51,12 @@ func (g *Game) updateLevel() {
 
 func (g *Game) onLevelUp() {
 	g.soundAll("niva")
-	g.dealEchoes(g.pickClues(g.data.Avslojande.Nivabyte, "nivabyte", everyone))
-	g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
+	changed := g.pickClues(g.data.Avslojande.Nivabyte, "nivabyte", everyone)
 	if g.level == 2 {
-		g.warmerAll()
+		g.warmerAll(changed)
 	}
+	g.dealEchoes(changed)
+	g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
 	for _, p := range g.players {
 		if p != nil && p.Status == statusIn && g.is(p, "pilgrim") {
 			p.Potions++

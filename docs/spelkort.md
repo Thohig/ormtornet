@@ -140,8 +140,8 @@ fler (som mest sex). Det som ändrades
 
 Efter stegen gav 72 % av rundorna inne ett kort.
 
-Kvar att se med människor: om Ljud genom väggarna fortfarande är för
-vanligt, om varelsernas tre rubriker under en strid ("Något långt och
+Kvar att se med människor (Ljud genom väggarna blev kortet Spåren
+2026-12-16, med bara spåren i det egna rummet): om varelsernas tre rubriker under en strid ("Något långt och
 väsande", "Det långa väsande", "Det väsande") ser ut som ett fel, och om
 "Skynda er ut!" på solkortet passar i en individuell tävling.
 

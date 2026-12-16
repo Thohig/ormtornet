@@ -180,8 +180,8 @@ alla i slutet (se slutet nedan och Strider):
      fjällrustning är borta." En varelse som någon annan fällde "ligger
      fälld på golvet". I mörkret säger kortet att man inte ser rummet,
      och i källarvalven bara Källarvalven. Färska spår i rummet står på
-     spelkortet Ljud genom väggarna, och andetagen bakom väggen, näven
-     och skriket på egna kort. Det som händer i ett annat rum hörs inte:
+     spelkortet Spåren, och näven och skriket i rummet på egna kort. Det
+     som händer i ett annat rum hörs inte:
      strider, fällor, drycker, portar och varelser märks bara i rummet
      där de är (docs/bara-det-egna.md).
      I striden beskrivs varelsen helt första rundan och sedan kort
@@ -389,12 +389,11 @@ rum. Vill ni veta hur tornet ser ut får ni berätta för varandra. När vandrin
   3 rundorna ser du färska fotspår och åt vilket håll de leder, men inte
   vems de är. Antalet rundor står som `spar_rundor` i `data/fallor.json`.
   I mörker ser du inga spår.
-- **Ljud genom väggarna:** står du i ett grannrum hör du strid, fällor och
-  någon som dricker, med riktningen dit men utan namn. Det gäller oavsett
-  om det finns en dörr. Längre bort hörs strid och fällor som förut, bara
-  med delen av tornet. Ekofällan och klockan hörs lika i hela tornet.
+- **Inga ljud genom väggarna:** det som händer i ett annat rum hörs inte
+  (docs/bara-det-egna.md). Spåren står på spelkortet Spåren, och bara
+  ekofällan hörs i hela tornet.
 
-Texterna står i `data/texter.json` under `spar`, `spar_ut` och `ljud_*`,
+Texterna står i `data/texter.json` under `spar`, `spar_ut` och `kort_spar`,
 och texterna utan port under `ansluter`, `valkommen` och
 `start_port`. AI-vandrarna som kommer och går får inget besked.
 

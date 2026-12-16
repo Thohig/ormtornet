@@ -654,16 +654,16 @@ func TestLineCards(t *testing.T) {
 	}
 }
 
-// Ett kort som kommer efter rundans sammanfattning, som andetagen när
-// nivån byts, visas genast och står i Din vandring (cardLog).
+// Ett kort som kommer efter rundans sammanfattning, som skriket när
+// någon dör i rummet, visas genast och står i Din vandring (cardLog).
 func TestCardAfterSummary(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
 	putInRoom(g, p, 1, 1)
 	g.resolving = false
 	messagesOf[cardMsg](a, "kort")
-	g.warmerAll()
-	if got := onlySlag(messagesOf[cardMsg](a, "kort"), "andetag"); len(got) != 1 {
+	g.soundCard(p, "skrik", "kort_skrik", "Ett skrik.", "varn", "")
+	if got := onlySlag(messagesOf[cardMsg](a, "kort"), "skrik"); len(got) != 1 {
 		t.Fatalf("kortet kom inte genast: %+v", got)
 	}
 	if len(p.roundCards) != 0 {
@@ -671,7 +671,7 @@ func TestCardAfterSummary(t *testing.T) {
 	}
 	v := g.journeyOf(p)
 	last := v.Rounds[len(v.Rounds)-1]
-	if len(last.Cards) != 1 || last.Cards[0].Slag != "andetag" {
+	if len(last.Cards) != 1 || last.Cards[0].Slag != "skrik" {
 		t.Fatalf("Din vandring: %+v", last)
 	}
 }
@@ -707,5 +707,39 @@ func TestStoryTowerEvents(t *testing.T) {
 	g.buildStory()
 	if hasPort(bookOf(t, g, pa.Name)) {
 		t.Fatalf("porten tog en plats från vandrarens egna:\n%s", bookText(bookOf(t, g, pa.Name)))
+	}
+}
+
+// Från nivå 2 står att värmen når längre ut på kortet Tornet förändras,
+// inte på ett eget kort (docs/bara-det-egna.md).
+func TestWarmerOnTheLevelCard(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	putInRoom(g, p, 1, 1)
+	g.resolving = false
+	messagesOf[cardMsg](a, "kort")
+	g.level = 2
+	g.onLevelUp()
+	cards := messagesOf[cardMsg](a, "kort")
+	if got := onlySlag(cards, "andetag"); len(got) != 0 {
+		t.Fatalf("ett eget kort om andetagen: %+v", got)
+	}
+	level := onlySlag(cards, "nivabyte")
+	if len(level) != 1 || !strings.Contains(level[0].Kort.Text, g.data.Text("andetag_alla")) {
+		t.Fatalf("nivåkortet: %+v", level)
+	}
+}
+
+// Någon som dör eller går ut i rummet står strax under mötet med en
+// vandrare, över fällor och guld, och spåren står sist.
+func TestCardOrderOwnRoom(t *testing.T) {
+	g := testGame(t)
+	o := g.data.Spelkort.Ordning
+	at := func(s string) int { return slices.Index(o, s) }
+	if !(at("vandrare") < at("skrik") && at("skrik") < at("andra_ut") && at("andra_ut") < at("falla") && at("guld") > at("skrik")) {
+		t.Fatalf("ordningen: %v", o)
+	}
+	if o[len(o)-1] != "spar" || at("ljud") >= 0 || at("andetag") >= 0 {
+		t.Fatalf("ordningen: %v", o)
 	}
 }

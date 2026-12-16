@@ -5,6 +5,8 @@ package main
 // utan riktning. Man letar genom att gå och känna efter. Det står bland
 // det man ser på rumskortet (hereParts i here.go).
 
+import "strings"
+
 // warmReach är hur många rum bort från kammaren p känner värmen: två rum,
 // och tre från nivå 2.
 func (g *Game) warmReach(p *Player) int {
@@ -65,14 +67,15 @@ func (g *Game) warmPart(p *Player) (herePart, bool) {
 		gone: g.data.Text("har_varme_borta")}, true
 }
 
-// warmerAll: från nivå 2 når värmen längre ut, och alla inne får veta det,
-// utan riktning.
-func (g *Game) warmerAll() {
-	for _, p := range g.inside() {
+// warmerAll: från nivå 2 når värmen längre ut, och alla inne utanför
+// valven får veta det, utan riktning, på kortet Tornet förändras med
+// raden om nivåbytet (changed, dealEchoes i reveal.go).
+func (g *Game) warmerAll(changed map[*Player]string) {
+	for p, line := range changed {
 		if p.Cellar > 0 {
 			continue
 		}
-		g.soundCard(p, "andetag", "kort_andetag_alla", g.data.Text("andetag_alla"), "info", "")
+		changed[p] = strings.TrimSpace(line + " " + g.data.Text("andetag_alla"))
 	}
 }
 

@@ -1584,8 +1584,8 @@ const BIG_MS = 5000;
 let cardTimer = null;
 let bigTimer = null;
 let cardAction = "";
-// heardCards spelar ljudet för det man hör (andetagen, näven, skriket och
-// ljuden genom väggarna), dämpat och från rätt håll (web/audio.js).
+// heardCards spelar ljudet för det man hör i rummet (näven och skriket),
+// dämpat (web/audio.js).
 function heardCards(cards) {
   (cards || []).forEach((c) => c && Sound.heard(c.slag, c.mot));
 }

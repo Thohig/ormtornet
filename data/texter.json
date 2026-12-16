@@ -372,8 +372,8 @@
     }
   ],
   "spelkort": {
-    "_om": "Spelkorten (docs/spelkort.md): ordningen säger vilket kort som vänds upp när flera saker händer samma runda. Det första i listan är viktigast; resten blir minikort. Det som händer en själv kommer före det man hör om de andra (skrik, nave, andetag, andra_ut och ljud).",
-    "ordning": ["intrade", "dod", "ut", "ormen", "port", "sol", "varelse", "vandrare", "falla", "gift", "forbannelse", "foremal", "guld", "skrik", "handelse", "andetag", "nave", "gang", "kallare", "ai", "ledtrad", "nivabyte", "dryck", "klass", "morker", "andra_ut", "ljud"],
+    "_om": "Spelkorten (docs/spelkort.md): ordningen säger vilket kort som vänds upp när flera saker händer samma runda. Det första i listan är viktigast; resten blir minikort. Man ser bara det som händer i sitt eget rum (docs/bara-det-egna.md), så att någon dör där (skrik) eller går ut genom porten där (andra_ut) står strax under mötet med en vandrare. Spåren i rummet (spar) står sist.",
+    "ordning": ["intrade", "dod", "ut", "ormen", "port", "sol", "varelse", "vandrare", "skrik", "andra_ut", "falla", "gift", "forbannelse", "foremal", "guld", "handelse", "nave", "gang", "kallare", "ai", "ledtrad", "nivabyte", "dryck", "klass", "morker", "spar"],
     "berattelse": {
       "_om": "Berättelsen i vandrarnas böcker i slutet (berattelse.go, guldbok.go, docs/berattelsen-i-guldboken.md): krönikans händelser (nycklar) som blir höjdpunkter, med ett spelkort var. En vandrares bok tar bara händelser som handlar om hen. Varje händelse väger sitt slags vikt, och forst mer om den är den första av sitt slag i tornet; vinnare är hur mycket mer en händelse om den som vann väger. Tornets egna händelser, som inte handlar om någon vandrare (en port som sluter sig, tornets händelser), står i böckerna hos dem som var inne när de hände och väger tornet mindre där, så att de bara tar en plats när vandraren inte har mycket eget. De tyngsta tas med, högst per_slag av varje slag och per_vandrare i allt, i den ordning de hände. Varje nyckel berättas med texten ber_ och nyckeln utan kronika_. flera är en text med {antal} när slaget hände flera gånger i tornet. guld är guldbokens slag som höjdpunkten redan berättar i samma runda; de står inte en gång till i guldets väg (för döden bara när den döda bar guld). Att gå ut och bli kvar står i slutet och inte här.",
       "per_vandrare": 4,
@@ -896,9 +896,6 @@
     "kort_forlorad": [
       "Solen gick ner"
     ],
-    "kort_andetag_alla": [
-      "Andetagen"
-    ],
     "kort_nave": [
       "Någon tar en näve"
     ],
@@ -950,8 +947,8 @@
     "kort_somnar_falla": [
       "Fällan sover"
     ],
-    "kort_ljud": [
-      "Ljud genom väggarna"
+    "kort_spar": [
+      "Spåren"
     ],
     "kort_port": [
       "En port stängs"

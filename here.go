@@ -64,7 +64,7 @@ func (g *Game) tellRooms() {
 // gått. I mörkret och i källarvalven ser vandraren inget, och då väntar
 // blocket.
 func (g *Game) tellRoom(p *Player) {
-	// Rundans ljud står på kortet Ljud genom väggarna, efter rumsblocket
+	// Rundans spår står på kortet Spåren, efter rumsblocket
 	// (docs/ljuden-som-kort.md).
 	heard := p.heard
 	p.heard = nil
@@ -160,7 +160,7 @@ func (g *Game) darkRoom(p *Player) {
 	p.told = told{}
 }
 
-// heardCard lägger rundans ljud genom väggarna på ett kort.
+// heardCard lägger rundans spår i rummet på kortet Spåren.
 func (g *Game) heardCard(p *Player, heard []string) {
 	if len(heard) == 0 {
 		return
@@ -168,7 +168,7 @@ func (g *Game) heardCard(p *Player, heard []string) {
 	if p.Status != statusIn {
 		return // den som är ute eller död hör inte tornet (docs/utan-loggen.md)
 	}
-	g.cardLog(p, gameCard{Slag: "ljud", Bild: "ljud", Rubrik: g.data.Text("kort_ljud"), Text: strings.Join(heard, " ")})
+	g.cardLog(p, gameCard{Slag: "spar", Bild: "spar", Rubrik: g.data.Text("kort_spar"), Text: strings.Join(heard, " ")})
 }
 
 // retellRoom skickar rummet vandraren står i en gång till, när hen kommer
