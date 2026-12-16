@@ -23,6 +23,9 @@ senare ändringar står i [andringar.md](andringar.md).
   handlar om det egna och det man ser i sitt rum, utan ljud och skrik från
   andra rum, så att man inte vet hur det går för de andra. Byggt
   2026-12-16, alla tio steg.
+- [kartritaren.md](kartritaren.md): förslaget om en starkare Kartritare
+  efter bara det egna, med åtta alternativ mätta i simuleringen. Inget är
+  byggt.
 - [chanskort.md](chanskort.md): förslaget att en lek som hela tornet
   delar ersätter sökandet, med klasserna och striderna. Inget är byggt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
