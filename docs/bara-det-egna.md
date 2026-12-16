@@ -1,6 +1,6 @@
 # Förslag: bara det egna
 
-Status: förslag 2026-12-16, med alla beslut tagna samma dag. Inget är byggt.
+Status: förslag 2026-12-16, med alla beslut tagna samma dag. Steg 1–7 är byggda.
 
 Spelkorten ska bara handla om det som händer en själv och det man ser i
 rummet man står i. Korten som berättar vad som händer i andra delar av

@@ -839,15 +839,10 @@ type roomView struct {
 	Mark  string   `json:"mark,omitempty"`
 	MarkI string   `json:"marki,omitempty"`  // fällans id, för modellen på kartan snett ovanifrån
 	S     bool     `json:"s,omitempty"`      // genomsökt
-	Fell  bool     `json:"dod,omitempty"`    // här har någon dött (bara för kartritaren)
 	In    []string `json:"in,omitempty"`     // inredningen på kartan snett ovanifrån
 	Shut  bool     `json:"stangd,omitempty"` // porten har slutit sig
-	Other bool     `json:"a,omitempty"`      // ett rum bara andra har hittat (kartritaren), för minikartan
 	Kista bool     `json:"kista,omitempty"`  // kistan med två lås står här
-	// Fara: kartritaren ser att något väntar i rummet bredvid, en fälla som
-	// ingen har gått i, men inte vad (rummens lek, leken.go).
-	Fara  bool `json:"fara,omitempty"`
-	Rasat bool `json:"rasat,omitempty"` // rummet har rasat och går inte att gå in i
+	Rasat bool     `json:"rasat,omitempty"`  // rummet har rasat och går inte att gå in i
 }
 
 type resultView struct {
@@ -889,7 +884,8 @@ type stateMsg struct {
 	Cellar      int        `json:"cellar"`
 	Poison      int        `json:"poison"`
 	Dark        int        `json:"dark"`
-	Sleep       int        `json:"sleep"` // -1 utanför kammaren
+	DarkDoors   bool       `json:"morkerDorrar,omitempty"` // kartritaren ser dörrarna i sitt rum också i mörkret
+	Sleep       int        `json:"sleep"`                  // -1 utanför kammaren
 	// Lek är antalet kort kvar i rummens lek under vandringen, annars -1
 	// (leken.go).
 	Lek      int           `json:"lek"`
@@ -1060,6 +1056,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	// I mörker ser man bara sig själv och rummet man står i, utan dess
 	// dörrar och port.
 	blind := g.phase == phasePlay && me.Status == statusIn && me.Dark > 0
+	st.DarkDoors = blind && g.seesDoorsInDark(me)
 	// Den döda ser ingenting av tornet medan hen väntar på slutet: inga
 	// rum, varelser eller andra vandrare (docs/bara-det-egna.md).
 	dead := g.phase == phasePlay && me.Status == statusDead
@@ -1149,16 +1146,13 @@ func (g *Game) stateFor(me *Player) stateMsg {
 			if t := g.data.roomType(r.TypeID); r.Kind == "rum" && t.Modell != nil {
 				rv.In = t.Modell.Inredning
 			}
-			rv.Fell = len(r.fell) > 0 && g.is(me, "kartritare")
-			rv.Fara = g.seesDanger(me, x, y)
-			rv.Other = me.known != nil && !me.known[y][x] && g.phase != phaseEnd
 			rv.Kista = r.chest > 0 && g.phase == phasePlay
 			rv.Rasat = r.blocked > 0 && g.phase == phasePlay
 			if r.HasExit {
 				rv.Exit = int(r.Exit)
 				rv.Shut = r.Shut
 			}
-			if blind {
+			if blind && !st.DarkDoors {
 				// I mörkret ser man inte dörrarna eller porten och får pröva
 				// sig fram (actPlayer): kartan ritar hela murar och en svag
 				// tangent vid varje vägg (ritaTangenter i klient/src/karta.ts).
@@ -1302,16 +1296,12 @@ func (g *Game) placeAtCorner(p *Player) {
 func (g *Game) noteRoom(p *Player) {
 	if p.Status == statusIn && p.Cellar == 0 && g.inBounds(p.X, p.Y) {
 		p.known[p.Y][p.X] = true
-		g.peekNeighbors(p)
 	}
 }
 
 // knowsRoom är sant om me ser rummet på sin karta. Man ser bara rum man
 // själv har varit i, och av portarna bara den man kom in genom; kartan
-// växer därifrån. Kartritaren ser alla rum som någon har gått in i. Rum som någon bara
-// har sett in i, och de andras portar, är okända tills någon går in i dem: från början känner var och en bara
-// sitt eget startrum. Den döda spelaren som styr varelserna ser hela
-// tornet, och när vandringen är slut syns allt.
+// växer därifrån (docs/bara-det-egna.md). När vandringen är slut syns allt.
 func (g *Game) knowsRoom(me *Player, x, y int) bool {
 	r := &g.rooms[y][x]
 	if !r.Revealed {
@@ -1320,13 +1310,7 @@ func (g *Game) knowsRoom(me *Player, x, y int) bool {
 	if me == nil || g.phase == phaseEnd {
 		return true
 	}
-	if me.known != nil && me.known[y][x] {
-		return true
-	}
-	if !r.Walked {
-		return false // en annans port, eller ett rum som någon bara har sett in i
-	}
-	return g.is(me, "kartritare") // kartritaren ser alla rum som någon har hittat
+	return me.known != nil && me.known[y][x]
 }
 
 func (g *Game) Join(c *Client, rawName string) {
@@ -1797,7 +1781,7 @@ func (g *Game) actPlayer(p *Player, a string, monsterID int) {
 		// Mot en vägg: avvisas direkt, som ett rum som redan är genomsökt,
 		// så att ett feltryck inte kostar rundan. I mörkret ser man inte
 		// dörrarna och får pröva sig fram som förut.
-		if d, ok := dirCodes[a]; ok && p.Dark == 0 && !(room.HasExit && room.Exit == d) && !room.Doors[d] {
+		if d, ok := dirCodes[a]; ok && (p.Dark == 0 || g.seesDoorsInDark(p)) && !(room.HasExit && room.Exit == d) && !room.Doors[d] {
 			g.soundTo(p, "vagg")
 			g.answerTo(p, g.data.Text("vagg", "riktning", g.data.Riktningar[d]), "dim")
 			return
@@ -2336,13 +2320,9 @@ func (g *Game) newRoomSound(p *Player) {
 	g.soundTo(p, "nyttrum")
 }
 
-// visibilityKey är texten om synligheten när vandringen börjar. Kartritaren
-// ser alla rum som någon har hittat, så hen får inte höra att kartan bara
-// visar de egna rummen.
+// visibilityKey är texten om synligheten när vandringen börjar, likadan
+// för alla: kartan visar bara de egna rummen.
 func (g *Game) visibilityKey(p *Player) string {
-	if g.is(p, "kartritare") {
-		return "synlighet_kartritare"
-	}
 	return "synlighet_egen"
 }
 

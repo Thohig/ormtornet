@@ -455,7 +455,7 @@ export class IsoKarta {
     const slutet = niva === 4 && state.phase === "slut";
     const rum = state.rooms.filter((r) => !this.landar.has(r.x + "," + r.y));
     const jag = state.players.find((p) => p.id === state.you);
-    const morker = (state.dark || 0) > 0 && jag && state.phase === "spel" ? jag.x + "," + jag.y : "";
+    const morker = (state.dark || 0) > 0 && !state.morkerDorrar && jag && state.phase === "spel" ? jag.x + "," + jag.y : "";
     const nyckel = this.storleken + "|" + (slutet ? 1 : 0) + "|" + morker + "|" +
       rum.map((r) => [r.x, r.y, r.d.map(Number).join(""), r.k, r.exit, r.stangd ? 1 : 0, (r.in || []).join("+"), r.kista ? 1 : 0, r.rasat ? 1 : 0].join(",")).join(";");
     if (nyckel !== this.tornNyckel) {
@@ -607,7 +607,7 @@ export class IsoKarta {
     // runt det egna rummet ritas inte alls (docs/smasakerna.md).
     const jag = state.players.find((p) => p.id === state.you);
     const morker = new Set<string>();
-    if ((state.dark || 0) > 0 && jag && jag.x >= 0 && state.phase === "spel") {
+    if ((state.dark || 0) > 0 && !state.morkerDorrar && jag && jag.x >= 0 && state.phase === "spel") {
       morker.add("h" + jag.x + "," + jag.y);
       morker.add("v" + (jag.x + 1) + "," + jag.y);
       morker.add("h" + jag.x + "," + (jag.y + 1));
@@ -980,19 +980,9 @@ float puls() {
           g.add(modell);
         } else this.golvkrita(g, K.tecken(r.mark), "t" + r.mark, FARG.mark, 1.5, x, z);
       }
-      if (r.fara && !r.mark) {
-        // Kartritaren ser genom dörren att något väntar där, men inte vad.
-        const [x, z] = plats(r.x, r.y, 3, 2);
-        this.golvkrita(g, K.tecken("?"), "t?", FARG.mark, 1.3, x, z);
-      }
       if (r.f) {
         const [x, z] = plats(r.x, r.y, RW - 1, 1);
         this.golvkrita(g, K.tecken("+"), "t+", FARG.guld, 0.9, x, z);
-      }
-      if (r.dod) {
-        // Kartritaren ser var någon har dött: ett litet x i hörnet.
-        const [x, z] = plats(r.x, r.y, RW - 1, RH - 1);
-        this.golvkrita(g, K.tecken("x"), "tx", FARG.forlorad, 0.9, x, z);
       }
     });
 
@@ -1079,7 +1069,7 @@ float puls() {
       : undefined;
     // I mörkret syns inga dörrar: då står en svag tangent vid varje vägg,
     // och man trevar sig fram (en vägg utan dörr ger en stöt i muren).
-    const trevar = (state.dark || 0) > 0;
+    const trevar = (state.dark || 0) > 0 && !state.morkerDorrar;
     this.tangentRum = rum && jag
       ? {
           x: rum.x,

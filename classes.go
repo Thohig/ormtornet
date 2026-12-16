@@ -273,21 +273,24 @@ func (g *Game) wakeCardsLeft() int {
 	return n
 }
 
-// peekNeighbors: kartritaren ser genom dörrarna in i rummen bredvid det
-// hen står i, och de kommer med på hens karta. Rummen räknas inte som
-// hittade, så ingen annan ser dem, och en fälla där väntar fortfarande.
-func (g *Game) peekNeighbors(p *Player) {
-	if g.phase != phasePlay || !g.is(p, "kartritare") || p.Dark > 0 {
+// mapmakerPassage: kartritaren ser det dolda i sitt eget rum. I ett nytt
+// rum hittar hen en hemlig gång oftare än andra, med en egen chans utöver
+// rummens lek (hemlig_gang i klassens värden, docs/bara-det-egna.md).
+func (g *Game) mapmakerPassage(p *Player) {
+	chance := g.classVal(p, "hemlig_gang", 0)
+	if chance <= 0 || p.Status != statusIn || p.Cellar > 0 || g.rng.Float64() >= chance {
 		return
 	}
-	r := &g.rooms[p.Y][p.X]
-	for d := North; d <= West; d++ {
-		nx, ny := p.X+dirDX[d], p.Y+dirDY[d]
-		if r.Doors[d] && g.inBounds(nx, ny) {
-			g.reveal(nx, ny)
-			p.known[ny][nx] = true
-		}
+	if d, ok := g.secretPassage(p.X, p.Y); ok {
+		g.soundTo(p, "gang")
+		g.lineCard(p, "gang", "gang", g.data.Text("kort_gang"), g.data.Text("klass_kartritare_gang", "riktning", g.data.Riktningar[d]), "syn", false)
 	}
+}
+
+// seesDoorsInDark är sant för den som ser dörrarna i sitt rum också i
+// mörkret: kartritaren.
+func (g *Game) seesDoorsInDark(p *Player) bool {
+	return g.classVal(p, "dorrar_i_morker", 0) > 0
 }
 
 // nearLantern är sant när o lyser, som kronan av rost och glödmasken som

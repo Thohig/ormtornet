@@ -15,9 +15,10 @@ func (g *Game) warmReach(p *Player) int {
 	return r + g.warmBonus(p)
 }
 
-// warmBonus är hur många rum längre bort än andra p känner värmen.
+// warmBonus är hur många rum längre bort än andra p känner värmen:
+// ormtjusaren ett rum (varme_langre i klassens värden).
 func (g *Game) warmBonus(p *Player) int {
-	return 0
+	return int(g.classVal(p, "varme_langre", 0))
 }
 
 // warmth är hur varmt det är där p står: 1 när kammaren ligger bredvid, 2

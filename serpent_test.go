@@ -188,6 +188,24 @@ func TestWarmth(t *testing.T) {
 	}
 }
 
+// Ormtjusaren känner värmen ett rum längre bort än andra.
+func TestCharmerFeelsWarmthFurther(t *testing.T) {
+	g, pa, pb := withClass(t, "ormtjusare")
+	g.level = 1
+	cx, cy := g.chamber()
+	putInRoom(g, pa, cx, cy-3)
+	putInRoom(g, pb, cx, cy-3)
+	if pa.Y < 0 {
+		t.Skip("kammaren ligger för nära kanten")
+	}
+	if w := g.warmth(pa); w != 3 {
+		t.Errorf("ormtjusaren tre rum bort: värmen %d", w)
+	}
+	if w := g.warmth(pb); w != 0 {
+		t.Errorf("den andra tre rum bort: värmen %d", w)
+	}
+}
+
 // AI:n gissar var kammaren ligger av värmen den har känt.
 func TestBotWarmHint(t *testing.T) {
 	g, a, _ := startTwo(t)

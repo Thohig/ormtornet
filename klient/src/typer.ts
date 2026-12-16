@@ -9,12 +9,9 @@ export interface Rum {
   exit: number; // porten ut: 0–3 (N, Ö, S, V), -1 om ingen
   name: string;
   mark?: string; // fällans tecken
-  fara?: boolean; // kartritaren ser att något väntar i rummet bredvid
   marki?: string; // fällans id i fallor.json, för modellen
   f?: boolean; // ett föremål eller guld ligger här (för spårfinnaren)
-  dod?: boolean; // här har någon dött (för kartritaren)
   stangd?: boolean; // porten har slutit sig
-  a?: boolean; // ett rum bara andra har hittat (kartritaren), för minikartan
   in?: string[]; // inredningen, efter rumstypen (inredning.ts)
   kista?: boolean; // kistan med två lås står här
   rasat?: boolean; // rummet har rasat och går inte att gå in i
@@ -72,6 +69,7 @@ export interface Tillstand {
   lastSeen?: Record<string, { x: number; y: number; slot: number }>;
   sleep?: number; // hur djupt ormen sover, 0–2, bara för den som står i kammaren (annars -1)
   dark?: number; // rundor kvar i mörkret; då syns inga dörrar
+  morkerDorrar?: boolean; // kartritaren ser dörrarna i sitt rum också i mörkret
 }
 
 // Utsnittet som kartan visar, i rum: x och y är hörnet uppe till vänster

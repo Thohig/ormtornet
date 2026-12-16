@@ -30,7 +30,7 @@
       "namn": "The Mapmaker",
       "kort": "the Mapmaker",
       "beskrivning": "Has drawn maps of caves, mines and cloisters. No one has drawn the tower. Yet.",
-      "styrka": "Sees through doors into the rooms next door, and whether something waits there. Sees every room anyone has found and where anyone has died.",
+      "styrka": "Sees what is hidden in the room they stand in: finds a secret passage in a new room more often, and sees the doors even in darkness.",
       "svaghet": "No quick feet: when they flee a fight, the blow at their back always lands."
     },
     {
@@ -38,7 +38,7 @@
       "namn": "The Snake Charmer",
       "kort": "the Snake Charmer",
       "beskrivning": "Has played for adders at markets and never been bitten. Almost never.",
-      "styrka": "Sees in the chamber how many waking cards are left in the deck. The serpent does not wound them when it wakes.",
+      "styrka": "Feels the serpent's warmth one room further away than others, sees in the chamber how many waking cards are left in the deck, and the serpent does not wound them when it wakes.",
       "svaghet": "Never learned to search: gets only half the gold when finding coins in a room."
     },
     {
@@ -72,6 +72,13 @@
     ],
     "klass_kartritare_fly": [
       "You turn too slowly and stumble over your own feet."
+    ],
+    "klass_kartritare_morker": [
+      "The doors you see all the same. You have drawn too many rooms not to feel where they sit."
+    ],
+    "klass_kartritare_gang": [
+      "The joints in the wall do not meet as they should. You press where they gape, and a secret passage opens to the {riktning}.",
+      "The room is shorter than it ought to be. You knock along the wall until it sounds hollow, and a secret passage opens to the {riktning}."
     ],
     "klass_ormtjusare_kort": [
       "You count the breaths. {antal} of the cards in the deck would wake the serpent."

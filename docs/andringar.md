@@ -6,6 +6,18 @@ spelar.
 
 ## 2026-12-16
 
+### Bara det egna, steg 7: Kartritaren, Ormtjusaren och Pilgrimen
+
+- Kartritaren ser inte längre in i rummen bredvid, de andras rum eller var
+  någon har dött. Hen ser i stället det dolda i sitt eget rum: i ett nytt
+  rum hittar hen en hemlig gång en gång på fyra, utöver rummens lek, och
+  hen ser dörrarna i sitt rum också i mörker, så att hen inte trevar
+  (docs/bara-det-egna.md). Svagheten, slaget i ryggen, är som förut.
+- Inträdeskortet säger samma sak om kartan till alla: den visar bara de
+  egna rummen.
+- Ormtjusaren känner ormens värme ett rum längre bort än de andra.
+- Pilgrimen får ledtrådar dubbelt så ofta, som efter steg 6.
+
 ### Bara det egna, steg 6: varslen, benluren och ormens pipa borta
 
 - Varslen är borta. Från nivå 2 är alla ledtrådar vanliga ledtrådar om

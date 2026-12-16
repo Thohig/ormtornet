@@ -741,14 +741,11 @@ body.dodvantan #map, body.dodvantan #minikarta, body.dodvantan #zoom { visibilit
 #minikarta[hidden] { display: none; }
 #minikarta svg { display: block; }
 #minikarta .mk-rum { fill: rgba(169, 166, 157, 0.28); stroke: var(--chalk); stroke-width: 1; stroke-opacity: 0.7; }
-#minikarta .mk-rum.mk-andras { fill: none; stroke-opacity: 0.35; stroke-dasharray: 2 2; }
 #minikarta .mk-rum.mk-kammare { fill: rgba(255, 204, 102, 0.45); stroke: var(--hi); stroke-opacity: 0.9; }
 #minikarta line { stroke-linecap: round; }
 #minikarta .mk-dorr { stroke: var(--chalk); stroke-width: 1.5; }
-#minikarta .mk-dorr.mk-andras { stroke-opacity: 0.4; }
 #minikarta .mk-port { stroke: var(--hi); stroke-width: 2; }
 #minikarta .mk-port.mk-stangd { stroke: var(--warn); stroke-opacity: 0.7; }
-#minikarta .mk-dod { stroke: var(--warn); stroke-width: 1.3; }
 #minikarta .mk-rum.mk-rasat { fill: rgba(40, 36, 32, 0.85); stroke-dasharray: 1 2; }
 #minikarta .mk-kista { fill: var(--hi); stroke: #000; stroke-width: 0.8; }
 #minikarta .mk-du { fill: var(--hi); stroke: #000; stroke-width: 1; }

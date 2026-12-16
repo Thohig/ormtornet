@@ -141,18 +141,6 @@ func roomViewAt(st stateMsg, x, y int) *roomView {
 	return nil
 }
 
-// Kartritaren ser var någon har dött.
-func TestClassesSeeTheFallen(t *testing.T) {
-	g, a, _ := withClass(t, "kartritare")
-	x, y := g.center(), g.center()-1
-	r := putInRoom(g, a, x, y)
-	r.fell = []string{"Bo"}
-	if rv := roomViewAt(g.stateFor(a), x, y); rv == nil || !rv.Fell {
-		t.Fatalf("kartritaren ser inte var Bo dog: %+v", rv)
-	}
-
-}
-
 // En AI-spelare som hör mynt rassla bakom väggen går dit, om den vill och
 // har liv och tid. Utan mynt, eller med låg guldlust, går den mot kammaren.
 func TestBotGoesForTheGold(t *testing.T) {

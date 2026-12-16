@@ -149,6 +149,9 @@ func (g *Game) tellRoom(p *Player) {
 // in i ett rum i mörkret. Nästa block, när mörkret lättar, börjar om.
 func (g *Game) darkRoom(p *Player) {
 	har := g.data.Text("morker_nytt")
+	if g.seesDoorsInDark(p) {
+		har += " " + g.data.Text("klass_kartritare_morker")
+	}
 	// Värmen känns också i mörkret.
 	if w, ok := g.warmPart(p); ok {
 		har += " " + w.text

@@ -149,7 +149,6 @@ const Minikarta = (() => {
     const g = 0.12; // mellanrummet mellan rummen
     rooms.forEach((r) => {
       const cls = ["mk-rum"];
-      if (r.a) cls.push("mk-andras");
       if (r.k === "kammare") cls.push("mk-kammare");
       if (r.rasat) cls.push("mk-rasat");
       el("polygon", { points: pts([[r.x + g, r.y + g], [r.x + 1 - g, r.y + g], [r.x + 1 - g, r.y + 1 - g], [r.x + g, r.y + 1 - g]]), class: cls.join(" ") }, svg);
@@ -159,7 +158,7 @@ const Minikarta = (() => {
     rooms.forEach((r) => {
       const mx = r.x + 0.5, my = r.y + 0.5;
       (r.d || []).forEach((open, d) => {
-        if (open) line(mx + DX[d] * 0.3, my + DY[d] * 0.3, mx + DX[d] * 0.62, my + DY[d] * 0.62, "mk-dorr" + (r.a ? " mk-andras" : ""));
+        if (open) line(mx + DX[d] * 0.3, my + DY[d] * 0.3, mx + DX[d] * 0.62, my + DY[d] * 0.62, "mk-dorr");
       });
       if (r.exit >= 0) {
         // Porten ut: ett streck ut ur tornet med en tvärslå.
@@ -172,11 +171,6 @@ const Minikarta = (() => {
         // Kistan med två lås: en liten fyrkant i rummet.
         const s = 0.13;
         el("polygon", { points: pts([[mx - s, my - s * 0.7], [mx + s, my - s * 0.7], [mx + s, my + s * 0.7], [mx - s, my + s * 0.7]]), class: "mk-kista" }, svg);
-      }
-      if (r.dod) {
-        const s = 0.16;
-        line(mx - s, my - s, mx + s, my + s, "mk-dod");
-        line(mx + s, my - s, mx - s, my + s, "mk-dod");
       }
     });
 

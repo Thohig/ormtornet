@@ -351,7 +351,7 @@ nivåns namn växlar mellan din nivå och Allt. Kartan börjar på Mellan, och s
 en port eller kammaren du känner till, eller en vandrare du ser, utanför
 rutan pekar en liten pil vid kanten åt det hållet, med samma tecken som
 på kartan. De andras portar är okända tills du själv går in
-i dem (kartritaren ser alla rum som någon har gått in i). Vem som börjar vid vilken port lottas när vandringen börjar,
+i dem. Vem som börjar vid vilken port lottas när vandringen börjar,
 och var och en får bara veta sin egen. Ordningen i listan och färgen säger
 inget om porten, och när någon kommer till tornet står det inte vid vilken
 port. Står du i ett grannrum till en port när någon går ut hör du porten
@@ -361,8 +361,7 @@ Minikartan visar allt du har upptäckt, platt och vriden som kartan, så
 att norr pekar snett uppåt höger: rummen, dörrarna (ett streck mot ett
 rum du inte har varit i är en väg du inte har gått), portarna, kammaren
 när du har hittat den och var du står. En streckad ram visar vad kartan
-visar just nu. Kartritaren ser också de andras rum, streckade, och kryss
-där någon har dött. Den står uppe till vänster på kartan; ett klick
+visar just nu. Den står uppe till vänster på kartan; ett klick
 växlar mellan din zoom och Allt, och K döljer och visar den.
 
 Tornet berättar fortfarande när någon faller ner i källaren eller kommer
@@ -480,8 +479,8 @@ igen.
 | Legoknekten | 3 / 2 | slår hårdast av alla | får hälften av guldet på ett myntkort i rummens lek |
 | Tjuven | 2 / 2 | en fjärdedel mer guld ur kammaren och dubbelt så mycket av den dödes guld (det extra kommer ur tornet), vänder ett kort till när ett rum är tomt (en gång per rum, vad det än är), ingen märker när ormen rör sig vid hens näve, river hälften i strid mot vandrare | tar aldrig en dryck hen hittar; dryckeskortet läggs underst i leken |
 | Örtkvinnan | 0 / 2 | börjar med två drycker, en dryck ger tre liv, en dryck hon hittar ger ett liv genast, tål gift | tappar mycket mer skatt när ormen vaknar |
-| Kartritaren | 0 / 2 | ser genom dörrarna in i rummen bredvid och ett ? på golvet där en fälla väntar, ser alla rum som någon har hittat och var någon har dött (ett x i hörnet) | flyr hen ur en strid träffar slaget mot ryggen alltid |
-| Ormtjusaren | 2 / 2 | ser i kammaren hur många vakna-kort som är kvar, ormen skadar inte hen när den vaknar | får hälften av guldet på ett myntkort i rummens lek |
+| Kartritaren | 0 / 2 | ser det dolda i sitt eget rum: en egen chans (en på fyra) till en hemlig gång i ett nytt rum, utöver rummens lek, och ser dörrarna också i mörker | flyr hen ur en strid träffar slaget mot ryggen alltid |
+| Ormtjusaren | 2 / 2 | känner ormens värme ett rum längre bort än andra, ser i kammaren hur många vakna-kort som är kvar, ormen skadar inte hen när den vaknar | får hälften av guldet på ett myntkort i rummens lek |
 | Pilgrimen | 0 / 3 | ledtrådar dubbelt så ofta, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
 
 Kraft är hur lätt klassen träffar i strid och Försvar hur svår den är att

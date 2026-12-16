@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math/rand/v2"
 	"strings"
 	"testing"
 )
@@ -188,51 +189,70 @@ func TestThiefLootAndPilgrimPeace(t *testing.T) {
 	}
 }
 
-func TestKartritareSeesAll(t *testing.T) {
+// Kartritaren ser bara sina egna rum, som alla andra (docs/bara-det-egna.md).
+func TestKartritareSeesOnlyOwn(t *testing.T) {
 	g, pa, pb := withClass(t, "kartritare")
 	putInRoom(g, pb, 6, 6)
-	if !hasRoom(g.stateFor(pa), 6, 6) {
-		t.Fatal("kartritaren ser inte rummet")
+	if hasRoom(g.stateFor(pa), 6, 6) {
+		t.Fatal("kartritaren ser Bos rum")
 	}
-	// Kartritaren ger inte bort sin karta när de möts.
-	putInRoom(g, pa, 6, 6)
-	pb.met = ""
-	g.reveal(2, 2).Walked = true
-	g.meetIfNew(pb)
-	if pb.known[2][2] {
-		t.Fatal("Bo fick kartritarens karta")
+	r := putInRoom(g, pa, 4, 4)
+	r.Doors = [4]bool{false, true, false, false}
+	g.reveal(5, 4)
+	g.noteRoom(pa)
+	if hasRoom(g.stateFor(pa), 5, 4) {
+		t.Fatal("kartritaren ser in i rummet bredvid")
 	}
 }
 
-// Kartritaren ser genom dörrarna in i grannrummen, men de räknas inte som
-// hittade: ingen annan ser dem, och fällan där väntar på den som går in.
-func TestKartritarePeeks(t *testing.T) {
-	{
-		g, pa, pb := withClass(t, "kartritare")
-		r := putInRoom(g, pa, 4, 4)
-		r.Doors = [4]bool{false, true, false, false}
-		g.noteRoom(pa)
-		if !hasRoom(g.stateFor(pa), 5, 4) {
-			t.Fatal("kartritaren ser inte in i rummet åt öster")
+// Kartritaren ser dörrarna i sitt rum också i mörkret, och går inte in i
+// en vägg; andra trevar sig fram.
+func TestKartritareDoorsInDark(t *testing.T) {
+	g, pa, pb := withClass(t, "kartritare")
+	r := putInRoom(g, pa, 4, 4)
+	r.Doors = [4]bool{false, true, false, false}
+	pa.Dark = 2
+	st := g.stateFor(pa)
+	rv := roomViewAt(st, 4, 4)
+	if !st.DarkDoors || rv == nil || !rv.D[East] {
+		t.Fatalf("kartritaren ser inte dörren i mörkret: %+v", rv)
+	}
+	g.actPlayer(pa, "N", 0)
+	if pa.Action != "" {
+		t.Fatal("kartritaren gick mot väggen i mörkret")
+	}
+	q := putInRoom(g, pb, 2, 2)
+	q.Doors = [4]bool{false, true, false, false}
+	pb.Dark = 2
+	st = g.stateFor(pb)
+	if rv := roomViewAt(st, 2, 2); st.DarkDoors || rv == nil || rv.D[East] {
+		t.Fatal("Bo ser dörrarna i mörkret")
+	}
+}
+
+// Kartritaren hittar ibland en hemlig gång i ett nytt rum, utöver rummens
+// lek; andra gör det aldrig utan gångens kort.
+func TestKartritarePassage(t *testing.T) {
+	found := func(class string) int {
+		n := 0
+		for i := range 200 {
+			g, pa, _ := withClass(t, class)
+			g.rng = rand.New(rand.NewPCG(uint64(i), 7))
+			r := putInRoom(g, pa, 4, 4)
+			r.Doors = [4]bool{}
+			r.card = cardEmpty
+			g.flipRoomCard(pa)
+			if r.Doors != [4]bool{} {
+				n++
+			}
 		}
-		if hasRoom(g.stateFor(pa), 3, 4) {
-			t.Fatal("kartritaren ser genom väggen")
-		}
-		if hasRoom(g.stateFor(pb), 5, 4) {
-			t.Fatal("Bo ser rummet kartritaren bara tittade in i")
-		}
-		n := &g.rooms[4][5]
-		n.Kind, n.Event = "rum", g.data.Fallor[0].ID
-		n.Doors[West] = true
-		putInRoom(g, pb, 4, 4)
-		pb.HP = 50
-		g.move(pb, East, 0)
-		if n.Event != "" {
-			t.Fatal("fällan gick inte av för Bo")
-		}
-		if !hasRoom(g.stateFor(pa), 5, 4) {
-			t.Fatal("rummet försvann från kartritarens karta")
-		}
+		return n
+	}
+	if n := found("kartritare"); n < 20 || n > 90 {
+		t.Fatalf("kartritaren hittade %d gångar av 200", n)
+	}
+	if n := found("legoknekt"); n != 0 {
+		t.Fatalf("legoknekten hittade %d gångar", n)
 	}
 }
 

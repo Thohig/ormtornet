@@ -22,8 +22,6 @@ Den avslöjar aldrig mer än zoomen Allt.
   ser dem bara när man står i samma rum, och då står de på kartan.
 - En streckad ram för det kartan visar just nu (inte när minikartan är
   stor).
-- Kartritaren ser de rum andra har hittat streckade (`a` i rummet, från
-  `stateFor` i `game.go`) och kryss där någon har dött (`dod`).
 - Avslöjandet når minikartan: kritan rodnar på nivå 3 och 4.
 
 Den visas bara under vandringen när man är inne i tornet.

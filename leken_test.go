@@ -51,8 +51,7 @@ func TestBookDeck(t *testing.T) {
 	}
 }
 
-// Tjuven letar vidare i ett tomt rum och vänder nästa kort; kartritaren
-// ser att en fälla väntar bredvid; örtkvinnan får ett liv av en dryck hon
+// Tjuven letar vidare i ett tomt rum och vänder nästa kort; örtkvinnan får ett liv av en dryck hon
 // hittar; den som bär ena delen tar den andra när nästa kort är den.
 func TestDeckClasses(t *testing.T) {
 	g, a, b := startTwo(t)
@@ -68,21 +67,9 @@ func TestDeckClasses(t *testing.T) {
 		t.Fatalf("tjuven vände inget kort till: guld %d, leken %v", pa.Treasure, g.roomDeck)
 	}
 
-	pb.classID = "kartritare"
-	q := putInRoom(g, pb, 2, 2)
-	q.Doors[East] = true
-	n := g.reveal(3, 2)
-	n.Doors[West], n.Event, n.Walked = true, "pilar", false
-	if !g.seesDanger(pb, 3, 2) {
-		t.Fatal("kartritaren såg inte fällan bredvid")
-	}
-	n.Event = ""
-	if g.seesDanger(pb, 3, 2) {
-		t.Fatal("kartritaren såg en fälla som inte finns")
-	}
-
 	pb.classID = "ortkvinna"
 	pb.HP = 2
+	q := putInRoom(g, pb, 2, 2)
 	q.card = cardPotion
 	g.flipRoomCard(pb)
 	if pb.HP != 3 {

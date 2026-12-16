@@ -192,6 +192,9 @@ func (g *Game) flipRoomCard(p *Player) {
 		p.stats.flipped++
 	}
 	g.turnCard(p, room, card, true)
+	if card != cardPassage && g.inBounds(p.X, p.Y) && room == &g.rooms[p.Y][p.X] {
+		g.mapmakerPassage(p)
+	}
 }
 
 // turnCard gör det kortet säger åt p i rummet. first är falskt för ett
@@ -372,7 +375,7 @@ func (g *Game) botOpenNeighbour(p *Player, bm *botMap, room roomView) (Dir, bool
 		if _, foe := bm.monsters[n]; foe {
 			continue
 		}
-		if r, known := bm.rooms[n]; known && (r.Fara || !r.Other || r.K != "rum") {
+		if _, known := bm.rooms[n]; known {
 			continue
 		}
 		doors = append(doors, d)
@@ -390,21 +393,6 @@ func sumShares(m map[string]float64) float64 {
 		t += v
 	}
 	return t
-}
-
-// seesDanger är sant när kartritaren me ser genom en dörr in i rummet (x, y)
-// bredvid och en fälla ligger nedvänd där. Hen ser att något väntar, men
-// inte vad.
-func (g *Game) seesDanger(me *Player, x, y int) bool {
-	if g.phase != phasePlay || me.Status != statusIn || me.Cellar > 0 || me.Dark > 0 || !g.is(me, "kartritare") {
-		return false
-	}
-	r := &g.rooms[y][x]
-	if r.Event == "" || r.Walked {
-		return false
-	}
-	d, ok := g.nextTo(me, x, y)
-	return ok && g.rooms[me.Y][me.X].Doors[d]
 }
 
 // charmerFeels: ormtjusaren känner när ormens lek ändras, ett kort till
