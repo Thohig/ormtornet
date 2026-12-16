@@ -31,6 +31,22 @@ func TestBetweenEvents(t *testing.T) {
 		if g.gazeOn != pa.ID {
 			t.Fatal("Alva fick inte ormens blick")
 		}
+		// Blicken räknas från nästa runda: hela längden står kvar.
+		if g.gazeRounds != g.gazeLength() {
+			t.Fatalf("blicken har %d rundor kvar, inte %d", g.gazeRounds, g.gazeLength())
+		}
+		// Bo, som stod ute när rundan började, får kortet.
+		rubrik := g.data.towerEvent("tillbaka").Rubrik
+		got := false
+		for len(b.send) > 0 {
+			m := string(<-b.send)
+			if strings.Contains(m, `"t":"runda"`) && strings.Contains(m, rubrik) {
+				got = true
+			}
+		}
+		if !got {
+			t.Fatal("Bo fick inte kortet om att han drogs tillbaka")
+		}
 		if g.pullable(pb) {
 			t.Fatal("Bo kan dras tillbaka två gånger")
 		}

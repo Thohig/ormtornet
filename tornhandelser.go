@@ -223,6 +223,16 @@ func (g *Game) runTowerEvent(id string) bool {
 			g.noteRoom(p)
 		}
 		hit = map[*Player]bool{a: true, b: true}
+		// Det som ligger i det nya rummet tas upp som när man går in,
+		// efter kortet.
+		after = func() {
+			for _, p := range []*Player{a, b} {
+				if p.Status == statusIn {
+					g.pickUp(p) // också guldet som ligger där
+					g.noticeTrail(p)
+				}
+			}
+		}
 	case "somnar":
 		g.trapsSleep = g.round + max(1, e.Rundor)
 	case "visar":
@@ -241,7 +251,9 @@ func (g *Game) runTowerEvent(id string) bool {
 		if len(w) == 0 {
 			return false
 		}
-		g.warmRoad = g.round + max(1, e.Rundor)
+		// Händelsen kommer i slutet av rundan: vägen varar de följande
+		// rundorna, så många som rundor säger.
+		g.warmRoad = g.round + 1 + max(1, e.Rundor)
 		hit = map[*Player]bool{}
 		for _, p := range w {
 			hit[p] = true

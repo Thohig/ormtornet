@@ -479,12 +479,13 @@ type Game struct {
 
 	usedClues map[string]bool // ledtrådar som redan har delats ut
 
-	lastActive time.Time   // senast en människa var ansluten eller en sida syntes på tornets dator
-	lastReal   time.Time   // senast någon gjorde något eller en sida syntes
-	lastDone   time.Time   // senast en människa gjorde ett drag, var redo, valde klass eller viskade (activity.go)
-	phaseSince time.Time   // när fasen började (setPhase)
-	stillTimer *time.Timer // räknar rösterna igen när någon blir stilla (rosterna.go)
-	closeAt    time.Time   // när tornet stänger om ingen kommer, satt under sista minuten
+	lastActive time.Time          // senast en människa var ansluten eller en sida syntes på tornets dator
+	lastReal   time.Time          // senast någon gjorde något eller en sida syntes
+	lastDone   time.Time          // senast en människa gjorde ett drag, var redo, valde klass eller viskade (activity.go)
+	phaseSince time.Time          // när fasen började (setPhase)
+	stillTimer *time.Timer        // räknar rösterna igen när någon blir stilla (rosterna.go)
+	closeAt    time.Time          // när tornet stänger om ingen kommer, satt under sista minuten
+	snap       map[*Player]before // rundans ögonblicksbild medan den avgörs (snapshot)
 
 	paused    bool          // rundan står still: ingen människa är ansluten
 	pauseLeft time.Duration // tid som var kvar när rundan pausades
@@ -515,7 +516,8 @@ type Game struct {
 	// Händelserna mellan vandrarna (vandrarhandelser.go): vem som bär ormens
 	// blick och hur länge, och vem det står ett pris på och hur länge.
 	gazeOn, gazeRounds     int
-	gazeFrom               int // den som senast gav blicken vidare, 0 om ingen
+	gazeFrom               int  // den som senast gav blicken vidare, 0 om ingen
+	gazeFresh              bool // blicken gavs i ett drag den här rundan (pullBack)
 	bountyOn, bountyRounds int
 	// Reprisen (replay.go): vilka som är med, var de stod runda för runda
 	// och reprisen som alla får i slutet.
@@ -1636,6 +1638,7 @@ func (g *Game) startGame() {
 	g.trapsSleep, g.warmRoad = 0, 0
 	g.eventCount = map[string]int{}
 	g.gazeOn, g.gazeRounds, g.gazeFrom, g.bountyOn, g.bountyRounds = 0, 0, 0, 0, 0
+	g.gazeFresh = false
 	g.portClock, g.portNext = 0, -1
 	g.buildDeck()
 	g.shuffleRoomDeck()
@@ -1888,6 +1891,7 @@ func (g *Game) resolve() {
 	g.towerEventTick()
 	g.replayNote()
 	g.summarize(snap, wakes)
+	g.snap = nil
 	g.resolving = false
 	g.soundAll("runda")
 	inside := 0

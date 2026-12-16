@@ -60,6 +60,10 @@ func (g *Game) gazeTick() {
 		g.gazeOn, g.gazeRounds, g.gazeFrom = 0, 0, 0
 		return
 	}
+	if g.gazeFresh {
+		g.gazeFresh = false // blicken gavs i ett drag den här rundan och räknas från nästa
+		return
+	}
 	if g.gazeRounds--; g.gazeRounds <= 0 {
 		g.gazeOn, g.gazeRounds, g.gazeFrom = 0, 0, 0
 		g.gazeFine(h)
@@ -123,7 +127,7 @@ func (g *Game) giveGaze(p *Player, rounds int) {
 	if o := g.playerByID(g.gazeOn); o != nil && o != p && o.Status == statusIn && g.gazeRounds > 0 {
 		g.gazeCard(o, g.data.Text("handelse_blick_annan"))
 	}
-	g.gazeOn, g.gazeRounds, g.gazeFrom = p.ID, max(1, rounds), 0
+	g.gazeOn, g.gazeRounds, g.gazeFrom, g.gazeFresh = p.ID, max(1, rounds), 0, false
 }
 
 // gazeWakes slår för om näven väcker ormen för den som bär dess blick.
@@ -244,6 +248,10 @@ func (g *Game) pullBack(p *Player) {
 	}
 	t.forgetRoom()
 	g.noteRoom(t)
+	if g.snap != nil {
+		// Hen stod ute när rundan började: med nu, så att kortet kommer fram.
+		g.snapOne(g.snap, t)
+	}
 	g.goldNote(t, "tillbaka", -t.banked)
 	if share > 0 {
 		t.Treasure -= share
@@ -265,6 +273,7 @@ func (g *Game) pullBack(p *Player) {
 	g.cardLog(t, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text, Stor: true})
 
 	g.giveGaze(p, g.gazeLength())
+	g.gazeFresh = true // räknas ned först nästa runda (gazeTick)
 	drog := g.data.Text("handelse_tillbaka_drog", "rundor", strconv.Itoa(g.gazeRounds))
 	if share > 0 {
 		drog += " " + g.data.Text("handelse_tillbaka_andel_drog", "guld", strconv.Itoa(share))

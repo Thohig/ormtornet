@@ -42,6 +42,36 @@ func TestAITakesOverAfterRounds(t *testing.T) {
 	}
 }
 
+// Rundorna då tornet styrde står i Din vandring, med märket.
+func TestTakenOverRoundsInJourney(t *testing.T) {
+	g, a, b := twoPlaying(t, 2)
+	bo := b.player
+	g.Leave(b)
+	for range 4 {
+		g.Act(a, actWait, 0)
+	}
+	if !bo.takenOver {
+		t.Fatal("AI:n tog inte över Bo")
+	}
+	// Tornet väljer Bos drag, och rundan avgörs.
+	round := g.round
+	g.mu.Lock()
+	g.botAct(bo, round)
+	g.mu.Unlock()
+	if g.round == round {
+		t.Fatal("rundan avgjordes inte")
+	}
+	tower := 0
+	for _, r := range bo.journal {
+		if r.Tower {
+			tower++
+		}
+	}
+	if tower == 0 {
+		t.Fatalf("Din vandring har inga rundor då tornet styrde: %+v runda %d", bo.journal, g.round)
+	}
+}
+
 func TestNoTakeOverWhenOff(t *testing.T) {
 	g, a, b := twoPlaying(t, 0)
 	bo := b.player

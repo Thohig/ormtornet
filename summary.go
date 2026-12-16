@@ -42,24 +42,33 @@ type summaryMsg struct {
 func (g *Game) snapshot() map[*Player]before {
 	m := map[*Player]before{}
 	for _, p := range g.players {
-		if p == nil || p.client == nil || p.Status != statusIn {
+		// Den som tornet styr för en människa som är borta får också sina
+		// rundor i Din vandring, med märket tornet styrde.
+		if p == nil || (p.client == nil && !p.takenOver) || p.Status != statusIn {
 			continue
 		}
-		var items []string
-		for _, it := range p.items {
-			items = append(items, it.ID)
-		}
-		m[p] = before{
-			x: p.X, y: p.Y, hp: p.HP, treasure: p.Treasure, potions: p.Potions,
-			stuck: p.Stuck, poison: p.Poison, dark: p.Dark, cellar: p.Cellar,
-			status: p.Status, action: p.Action, items: items, draws: len(p.stats.draws),
-			foe: g.foeName(p), tower: p.takenOver,
-		}
-		p.roundHurtKind, p.roundHurtWhat, p.roundKill = "", "", ""
-		p.roundCards = nil
-		p.preface = ""
+		g.snapOne(m, p)
 	}
+	g.snap = m
 	return m
+}
+
+// snapOne lägger p i rundans ögonblicksbild m. Den som dras tillbaka in mitt
+// i rundan läggs till då (pullBack), så att kortet kommer fram.
+func (g *Game) snapOne(m map[*Player]before, p *Player) {
+	var items []string
+	for _, it := range p.items {
+		items = append(items, it.ID)
+	}
+	m[p] = before{
+		x: p.X, y: p.Y, hp: p.HP, treasure: p.Treasure, potions: p.Potions,
+		stuck: p.Stuck, poison: p.Poison, dark: p.Dark, cellar: p.Cellar,
+		status: p.Status, action: p.Action, items: items, draws: len(p.stats.draws),
+		foe: g.foeName(p), tower: p.takenOver,
+	}
+	p.roundHurtKind, p.roundHurtWhat, p.roundKill = "", "", ""
+	p.roundCards = nil
+	p.preface = ""
 }
 
 // foeName är namnet på vandraren som p:s stridsval riktas mot, eller tomt
