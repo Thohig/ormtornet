@@ -167,7 +167,7 @@ export function miniatyr(f: Figur, kant: THREE.ColorRepresentation, storlek = 1)
   g.add(fot, modell);
   g.userData.modell = modell;
   konturera(g);
-  return { grupp: g, steg: f.steg, dor: f.dor, gor: f.gor };
+  return { grupp: g, steg: f.steg, dor: f.dor, gor: f.gor, klipp: f.klipp };
 }
 
 // SOCKEL är sockelns höjd, där figuren står.
@@ -331,6 +331,17 @@ const BLENDER: Record<string, string> = {
   ormtjusare: "ormtjusaren",
   pilgrim: "pilgrimen",
 };
+// Varelserna ur Blender, med sitt id i data/monster.json.
+const BLENDER_VARELSER: Record<string, string> = {
+  krypare: "blekkryparen",
+  yngel: "ormynglet",
+  fjallvakt: "fjallvakten",
+  gallgast: "gallgasten",
+  benvaktare: "benvaktaren",
+  fladdrare: "fladdrarna",
+  fjallhund: "fjallhunden",
+  ruvare: "ruvaren",
+};
 // Figurerna i Blender är skulpterade i samma mått (Legoknekten 2,1 enheter
 // med plymen, Tjuven 1,75); kartans vandrare är omkring 1,5. Alla skalas
 // lika, så att skulpturernas storlek mot varandra står kvar.
@@ -380,7 +391,15 @@ function hamta(fil: string): void {
 // figurNyckel är en del av nyckeln för en vandrares figur, så att kartan
 // bygger om figuren när filen har laddats. Den börjar också hämta filen.
 export function figurNyckel(klass: string): string {
-  const fil = BLENDER[klass];
+  return nyckel(BLENDER[klass]);
+}
+
+// varelseNyckel är detsamma för en varelse.
+export function varelseNyckel(typ: string): string {
+  return nyckel(BLENDER_VARELSER[typ]);
+}
+
+function nyckel(fil: string | undefined): string {
   if (!fil) return "";
   hamta(fil);
   return glb.has(fil) ? "glb" : "";
@@ -420,9 +439,9 @@ function forbered(g: GLTF): void {
 // går av sig själva; dragen (gor) och fallet (dor) ställs på den tid i
 // klippet som svarar mot hur långt rörelsen har kommit, så att de följer
 // RORELSE_MS och DOD_MS i kartan oavsett hur långa klippen är.
-function blenderFigur(g: GLTF, farg: string, foremal: string[]): Figur {
+function blenderFigur(g: GLTF, farg: string, foremal: string[], skala = BLENDER_SKALA): Figur {
   const rot = SkeletonUtils.clone(g.scene);
-  rot.scale.setScalar(BLENDER_SKALA);
+  rot.scale.setScalar(skala);
   fastIFaste(rot, foremal);
   rot.traverse((o) => {
     if (o instanceof THREE.Mesh && o.material.name.endsWith(SPELARFARG)) {
@@ -733,7 +752,21 @@ function led(fran: THREE.Vector3, kna: THREE.Vector3, fot: THREE.Vector3, r: num
 
 // varelse bygger varelsen typ, i färgen farg (modell.farg i monster.json)
 // eller sin egen.
-export function varelse(typ: string, farg?: string): Figur | null {
+// varelse bygger varelsen typ: dess figur ur Blender, eller formen i kod
+// tills filen har laddats. form är en annan varelses form i kod att låna
+// (modell.form i monster.json), och farg kroppens färg i den.
+export function varelse(typ: string, farg?: string, form?: string): Figur | null {
+  const fil = BLENDER_VARELSER[typ];
+  if (fil) hamta(fil);
+  const ur = fil ? glb.get(fil) : undefined;
+  if (ur) return blenderFigur(ur, "", [], VARELSE_SKALA);
+  return varelseIKod(form || typ, farg);
+}
+
+// Varelserna är skulpterade i samma mått som vandrarna och skalas lika.
+const VARELSE_SKALA = BLENDER_SKALA;
+
+function varelseIKod(typ: string, farg?: string): Figur | null {
   const bygg = VARELSER[typ];
   if (!bygg) return null;
   const inre = new THREE.Group();
