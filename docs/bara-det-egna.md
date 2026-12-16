@@ -164,7 +164,8 @@ som försvinner.
 ## Att bestämma
 
 1. ~~Ormens andetag~~: bestämt, de känns i det egna rummet.
-2. Spåren i rummet: behåll eller ta bort?
+2. ~~Spåren i rummet~~: bestämt, de blir kvar. De står i rummet man är
+   i och säger att någon har varit där, inte vem eller hur det gick.
 3. Varslen: kvar som kort, tecken på minikartan eller bort?
 4. Benluren: varelser bredvid på kartan, eller ett annat föremål?
 5. Prickarna: likadana för alla andra som ovan, eller inga prickar alls
