@@ -26,6 +26,8 @@ senare ändringar står i [andringar.md](andringar.md).
 - [kartritaren.md](kartritaren.md): förslaget om en starkare Kartritare
   efter bara det egna, med åtta alternativ mätta i simuleringen. G, att
   hen ser fällan i sitt rum, byggdes 2026-12-16.
+- [kistan.md](kistan.md): förslaget att kistan med två lås får ett lås
+  per vandrare, så att den går upp utan att två möts. Inget är byggt.
 - [chanskort.md](chanskort.md): förslaget att en lek som hela tornet
   delar ersätter sökandet, med klasserna och striderna. Inget är byggt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
