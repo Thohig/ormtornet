@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-16
 
+### Provspel av alla spelfunktioner
+
+- Simuleringen, robotarna och webbläsarprovet gick igenom hela spelet
+  efter bara det egna (docs/provspel/provspel-2026-12-16-2.md). Allt
+  fungerar, men Kartritaren är för svag, och kistan med två lås, den döde
+  som vandrar och kombinationerna av föremål händer nästan aldrig.
+- Kartritarens hemliga gång tar inte längre källans första mening på sitt
+  kort.
+
 ### Spelkorten efter bara det egna: Spåren, andetaget och skrikets plats
 
 - Kortet Ljud genom väggarna heter **Spåren** och har en bild med
