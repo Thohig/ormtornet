@@ -58,13 +58,12 @@ ser. De kan bli kvar eller tas bort, se frågorna.
 ### Prickarna
 
 Prickarna i översta raden säger i dag vem som lever, vem som har dött
-och vem som har gått ut, och vem som har valt drag. Under vandringen visar
-de bara det man själv vet:
+och vem som har gått ut, och vem som har valt drag.
 
-- Den egna pricken som i dag.
-- De andras prickar likadana, i sin färg, utan ✕, ◌ eller fyllning. Man
-  vet att de finns, inte hur det går för dem.
-- Har man sett någon dö eller gå ut får den pricken ✕ eller ◌.
+**Beslut 2026-12-16: under vandringen står bara den egna pricken.** De
+andras prickar syns i lobbyn och i slutet, med namnen, som i dag. Servern
+skickar inte heller de andras läge och val under vandringen (`Status` och
+`Chosen` i `playerView`), utom för dem man står i samma rum som.
 
 Tiden i översta raden räknar ned som förut. Att rundan slutar när alla
 har valt avslöjar lite (går det fort är det få kvar), men inte vem.
@@ -125,9 +124,12 @@ bort; bara de i kammaren ser vem som tog.
 
 Några föremål och klasser bygger på det som tas bort:
 
-- **Benluren** hör ljud två rum bort. Den hör i stället varelser i
-  rummen bredvid som ett tecken på kartan, som glödmasken ser dem, eller
-  byts mot något annat.
+- **Benluren** tas bort (beslut 2026-12-16): den hör ljud två rum bort,
+  och de ljuden finns inte längre (`benlur.go`, `foremal.json` på båda
+  språken, boken, bilden i `web/kort.js` och figurens föremål i
+  `klient/src/modeller.ts`). Ormens pipa fogas i dag ihop av benluren och
+  flöjten, och flöjtens text säger att tonerna "saknade ett horn". Pipan
+  behöver en annan del, eller tas bort med benluren, se frågorna.
 - **Kartritaren** ser alla rum som någon har gått i, alltså var de andra
   har varit. Det är kartan och inte ett kort, men det säger något om de
   andra. Det kan bli kvar som klassens styrka.
@@ -169,6 +171,7 @@ som försvinner.
 2. ~~Spåren i rummet~~: bestämt, de blir kvar. De står i rummet man är
    i och säger att någon har varit där, inte vem eller hur det gick.
 3. ~~Varslen~~: bestämt, de tas bort.
-4. Benluren: varelser bredvid på kartan, eller ett annat föremål?
-5. Prickarna: likadana för alla andra som ovan, eller inga prickar alls
-   för de andra under vandringen?
+4. ~~Benluren~~: bestämt, den tas bort.
+5. ~~Prickarna~~: bestämt, bara den egna under vandringen.
+6. Ormens pipa: av flöjten och ett annat föremål, eller bort med
+   benluren?
