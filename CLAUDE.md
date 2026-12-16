@@ -55,7 +55,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
 - **spelskärmen**: vyn spelet på spelarsidan. Delarna heter:
   - **översta raden**: solmätaren, **prickarna** (vandrarna i sin färg,
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
-    slutet), tiden och knappen Redo (Till salen i slutet),
+    slutet; under vandringen bara den egna), tiden och knappen Redo (Till salen i slutet),
   - **tecknen**: statusen uppe till höger på kartan (klass, liv, skatt,
     Kraft, Försvar, drycker), med ikoner ur spelkortens motiv
     (`Kort.ikon` i `web/kort.js`) och ett **märke** som +12 eller −2 en
@@ -102,10 +102,10 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     står allt man ser nu, och ändringen en stund under. Ett känt, tomt
     rum ger "Du känner igen rummet" med den korta beskrivningen
     (`har_igen`). I mörkret säger det att man inte ser (`darkRoom`), och
-    i källarvalven bara Källarvalven. Det man hörde och spåren står på
-    kortet Ljud genom väggarna, och andetagen, näven och skriket på egna
-    kort (docs/ljuden-som-kort.md); en strid som pågår hörs bara första
-    rundan (`hearFight` i `sounds.go`),
+    i källarvalven bara Källarvalven. Ormens värme står sist på kortet
+    (`varme.go`). Spåren i rummet står på kortet Ljud genom väggarna, och
+    näven och skriket på egna kort, bara för dem i samma rum; det som
+    händer i ett annat rum hörs inte (docs/bara-det-egna.md),
   - **inträdeskortet**: det stora kortet när vandringen börjar, med
     klassens bild, klassen, porten man kliver in genom, portarna man hör
     de andra gå in genom och första gången synligheten (`entryCard` och
@@ -219,8 +219,6 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   docs/kombinationer.md). Några har **två sidor** och **vänder** efter en
   nivå eller några rundor (`vander_niva` och `vander_rundor`,
   docs/tva-sidor.md).
-- **varsel**: en ledtråd om ett rum som ingen har varit i, där innehållet
-  bestäms när varslet ges (`omens.go`, `varsel` i `avslojande.json`).
 - **tornet förändras**: att fällorna ändras från nivå 3 och portarna
   sluter sig på nivå 4 (`change.go`, `forandring` i `avslojande.json`).
 - **avslöjandet**: att tornet visar vad det är i fyra nivåer som följer
@@ -237,9 +235,9 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   närmare än de andra (`plats` i `data/ormen.json`, `chamberSpots` i
   `game.go`, docs/ormens-plats.md), och flyttar när ormen vaknar; den
   gamla blir ett rum med **löst guld** (`moveChamber` i `serpent.go`,
-  `spillGold` i `guld.go`). **Andetagen** hörs genom väggen bredvid den
-  och för alla från nivå 2, och alla hör åt vilket håll någon tar en
-  näve.
+  `spillGold` i `guld.go`). **Värmen** från ormen känns på rumskortet där man
+  står, starkare närmare kammaren och utan riktning (`varme.go`), och
+  bara de i kammaren ser vem som tar en näve (docs/bara-det-egna.md).
 - **händelserna**: tornets nitton slumpade händelser, var och en med ett
   eget spelkort (`tornhandelser.go`, `data/handelser.json`,
   docs/handelser.md). De sju **händelserna mellan vandrarna** står i
@@ -297,6 +295,10 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
 - **Dagens torn**, samma torn för alla under en dag, 2026-12-14: byggt
   och parkerat 2026-12-12, sedan borttaget med saltet och listan i
   annalerna (docs/niva4.md).
+- **varslen** (ledtrådar om ett rum ingen har varit i), **benluren**,
+  **ormens pipa**, ljuden genom väggarna, andetagen genom väggen och
+  de andras prickar under vandringen, 2026-12-16: man vet bara det man
+  ser själv (docs/bara-det-egna.md).
 - Att stänga av avslöjandet, 2026-11-23. **Skottpengen** heter det
   klingande guldet.
 

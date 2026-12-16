@@ -1574,7 +1574,7 @@ function updatePanel() {
 // Ett kort som kommer medan ett annat står uppe väntar i kön: ett
 // spelkort på de stora korten, och ett stort kort på ett annat stort. Ett
 // stort kort väntar inte på spelkortet. Ett ensamt kort mellan rundorna
-// (ett varsel) läggs i raden om spelkortet står uppe.
+// (en ledtråd) läggs i raden om spelkortet står uppe.
 const CARD_MS = 8000;
 const CARD_MORE_MS = 4000; // för varje kort till i raden
 const ROW = 2;

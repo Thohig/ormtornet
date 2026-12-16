@@ -676,7 +676,7 @@ func (g *Game) knife(p *Player, m *Monster) {
 
 // flute: den sövande flöjten låter den som drar ett vakna-kort dra om.
 func (g *Game) flute(p *Player, i int) int {
-	if c := g.data.card(g.deck[i]); c == nil || !c.Vaknar || !(g.useItem(p, "flojt") || g.useItem(p, "pipa")) {
+	if c := g.data.card(g.deck[i]); c == nil || !c.Vaknar || !g.useItem(p, "flojt") {
 		return i
 	}
 	return g.rng.IntN(len(g.deck))

@@ -151,25 +151,6 @@ func TestItemCards(t *testing.T) {
 	}
 }
 
-// Ett varsel kommer mellan rundorna och visas genast som ett eget kort.
-func TestOmenCardComesAtOnce(t *testing.T) {
-	g, a, _ := startTwo(t)
-	g.level = 2
-	messagesOf[cardMsg](a, "kort")
-	g.dealOmens()
-	msgs := drain(a)
-	var got []cardMsg
-	for _, b := range msgs {
-		var c cardMsg
-		if json.Unmarshal(b, &c) == nil && c.T == "kort" {
-			got = append(got, c)
-		}
-	}
-	if len(got) != 1 || got[0].Kort.Slag != "varsel" || got[0].Kort.Text == "" || got[0].Round != g.round {
-		t.Fatalf("varslet: %+v", got)
-	}
-}
-
 // drain tar alla meddelanden som väntar hos c.
 func drain(c *Client) [][]byte {
 	var out [][]byte

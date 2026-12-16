@@ -107,18 +107,11 @@
         ]
       },
       {
-        "id": "benlur",
-        "namn": "The bone horn",
-        "hittad": "a bone horn",
-        "kort": "the bone horn",
-        "beskrivning": "Curved like a horn. You hear whether something is breathing in the rooms next door, and sounds two rooms away that others only hear through one wall."
-      },
-      {
         "id": "flojt",
         "namn": "A lulling flute",
         "hittad": "a lulling flute",
         "kort": "the flute",
-        "beskrivning": "If you draw a card that wakes the serpent, you may draw again, once. The notes sound thin, as if they lacked a horn.",
+        "beskrivning": "If you draw a card that wakes the serpent, you may draw again, once.",
         "verkar": [
           "The serpent stirs, and you play three low notes on the flute. The breathing slows again. The flute cracks. You reach for another handful."
         ]
@@ -274,22 +267,6 @@
         ]
       },
       {
-        "id": "pipa",
-        "namn": "The serpent's pipe",
-        "hittad": "the serpent's pipe",
-        "kort": "the pipe",
-        "beskrivning": "The flute, pushed into the bone horn. You hear all that the bone horn hears, and if you draw a card that wakes the serpent, you may draw again, twice.",
-        "verkar": [
-          "The serpent stirs, and you blow the pipe. The note goes through the horn and fills the chamber, and the breathing slows again. You reach for another handful."
-        ],
-        "slut": [
-          "The flute cracks loose from the horn. You still have the horn."
-        ],
-        "fogas": [
-          "The flute fits into the narrow end of the bone horn. You blow gently, and the note turns deep and low."
-        ]
-      },
-      {
         "id": "krona_parla",
         "namn": "The crown with the pearl",
         "hittad": "the crown with the pearl",
@@ -345,10 +322,6 @@
     ],
     "kniv_traff": [
       "The knife hits {varelse}."
-    ],
-    "benlur_varelse": [
-      "The bone horn catches breathing behind the wall to the {riktning}. Something is waiting there.",
-      "Through the bone horn you hear claws on stone to the {riktning}."
     ],
     "foremal_av_sig_sjalv": [
       "{foremal} works of its own accord."

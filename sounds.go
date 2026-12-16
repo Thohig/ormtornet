@@ -59,3 +59,11 @@ func (g *Game) noticeTrail(p *Player) {
 		g.hearTo(p, g.data.Text("spar", "riktning", g.data.Riktningar[t.dir]), "dim")
 	}
 }
+
+// hornToward är väderstrecket från (fx, fy) mot (tx, ty), som ett av orden
+// under "horn" i texter.json.
+func (g *Game) hornToward(fx, fy, tx, ty int) string {
+	// Samma ordning som "horn": nordväst, nordöst, sydväst, sydöst, norr, söder, väster, öster.
+	idx := map[[2]int]int{{-1, -1}: 0, {1, -1}: 1, {-1, 1}: 2, {1, 1}: 3, {0, -1}: 4, {0, 1}: 5, {-1, 0}: 6, {1, 0}: 7}[[2]int{sign(tx - fx), sign(ty - fy)}]
+	return g.data.Horn[idx]
+}

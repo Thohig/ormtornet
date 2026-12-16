@@ -316,15 +316,7 @@ func (d *Data) validate() []string {
 		}
 	}
 	a := &d.Avslojande
-	for _, t := range d.Fallor {
-		if len(a.Varsel.Fallor[t.ID]) == 0 {
-			bad("avslojande.json", "varsel: fällan %q saknar text", t.ID)
-		}
-	}
 	for _, t := range d.Monster.Typer {
-		if len(a.Varsel.Varelser[t.ID]) == 0 {
-			bad("avslojande.json", "varsel: varelsen %q saknar text", t.ID)
-		}
 		if strings.TrimSpace(t.Bok) == "" {
 			bad("monster.json", "varelsen %q: bok, hur den är för Vandrarens bok, saknas", t.ID)
 		}
@@ -338,9 +330,6 @@ func (d *Data) validate() []string {
 	}
 	if a.Forandring.PortStangsVar < 1 {
 		bad("avslojande.json", "forandring: port_stangs_var ska vara minst 1")
-	}
-	if len(a.Varsel.Tomt) == 0 || len(a.Varsel.Avstand) != 2 {
-		bad("avslojande.json", "varsel: tomt ska ha texter och avstand två ord")
 	}
 	levels := unique("svarighet.json", "förvalet", ids)
 	if d.Svarighet.Standard != "" && !levels[d.Svarighet.Standard] {

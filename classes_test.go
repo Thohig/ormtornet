@@ -360,23 +360,29 @@ func TestClassesRepeatWhenAllTaken(t *testing.T) {
 	}
 }
 
-// Pilgrimen får ett varsel mitt emellan de vanliga, så att varslen blir
-// dubbelt så många.
-func TestPilgrimOmens(t *testing.T) {
+// Pilgrimen får en ledtråd mitt emellan de vanliga, så att ledtrådarna
+// blir dubbelt så många.
+func TestPilgrimClues(t *testing.T) {
 	g, pa, pb := withClass(t, "pilgrim")
 	putInRoom(g, pa, g.center(), g.center())
 	putInRoom(g, pb, 0, 0)
 	n := g.data.Avslojande.LedtradVarNRunda
-	g.level, g.clueDeals, g.round = 2, 1, n/2
+	g.level, g.round = 2, n/2
 	if g.levelFor(g.sun) > g.level {
 		t.Skip("solen står för lågt")
 	}
+	g.resolving = true
+	pa.roundCards, pb.roundCards = nil, nil
 	g.updateLevel()
-	got := map[string]bool{}
-	for _, o := range g.omens {
-		got[o.To] = true
+	clue := func(p *Player) bool {
+		for _, c := range p.roundCards {
+			if c.Slag == "ledtrad" {
+				return true
+			}
+		}
+		return false
 	}
-	if !got[pa.Name] || got[pb.Name] {
-		t.Fatalf("varsel till %v", got)
+	if !clue(pa) || clue(pb) {
+		t.Fatalf("ledtråd till pilgrimen %v, till den andra %v", clue(pa), clue(pb))
 	}
 }

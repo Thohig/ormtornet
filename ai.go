@@ -23,7 +23,8 @@ type botBrain struct {
 	// (ai_lockelse.go).
 	lures   []botLure
 	blocked map[pos]int
-	// omens är varslen AI:n har fått: falla, varelse eller tomt per rum.
+	// omens är det AI:n vet väntar i ett rum den inte har varit i: en
+	// fälla som har visat sig (lattare.go).
 	omens map[pos]string
 	// seen är var AI:n senast såg de andra vandrarna (ai_blick.go).
 	seen map[int]botSeen
@@ -213,8 +214,8 @@ func explore(rng *rand.Rand, st *stateMsg, start pos) *botMap {
 	return bm
 }
 
-// botOmenCost är hur många rum till AI:n hellre går än in i ett rum där ett
-// varsel har lovat en fälla eller en varelse.
+// botOmenCost är hur många rum till AI:n hellre går än in i ett rum där den
+// vet att en fälla väntar.
 const botOmenCost = 4
 
 // omenCost är omvägen AI:n tar för att slippa det varslet lovar i rummet q.

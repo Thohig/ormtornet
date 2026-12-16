@@ -205,7 +205,7 @@ alla i slutet (se slutet nedan och Strider):
      musen över ett tecken eller kort, så står det vad det betyder. Styrningen ligger
      bakom **?** (eller tangenten `?` eller `H`) och visas en gång första
      vandringen, tills den tar slut. **Vandrarens bok** (B, raden B i
-     styrningen eller knappen i salen och lobbyn) säger hur spelet går till, med varslen och
+     styrningen eller knappen i salen och lobbyn) säger hur spelet går till, med
      tornet som förändras, och visar alla klasser, föremål, kombinationer,
      varelser, fällor, händelser och ormens kort, likadant för alla
      (`web/bok.js`, `bok.go`, `bok` i `data/monster.json`,
@@ -482,7 +482,7 @@ igen.
 | Örtkvinnan | 0 / 2 | börjar med två drycker, en dryck ger tre liv, en dryck hon hittar ger ett liv genast, tål gift | tappar mycket mer skatt när ormen vaknar |
 | Kartritaren | 0 / 2 | ser genom dörrarna in i rummen bredvid och ett ? på golvet där en fälla väntar, ser alla rum som någon har hittat och var någon har dött (ett x i hörnet) | flyr hen ur en strid träffar slaget mot ryggen alltid |
 | Ormtjusaren | 2 / 2 | ser i kammaren hur många vakna-kort som är kvar, ormen skadar inte hen när den vaknar | får hälften av guldet på ett myntkort i rummens lek |
-| Pilgrimen | 0 / 3 | ledtrådar och varsel dubbelt så ofta, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
+| Pilgrimen | 0 / 3 | ledtrådar dubbelt så ofta, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
 
 Kraft är hur lätt klassen träffar i strid och Försvar hur svår den är att
 träffa (se Strider). Namn, beskrivningar, texter och siffror står i `data/klasser.json`. Vad
@@ -578,7 +578,7 @@ och varelser har sin korta beskrivning som rubrik, aldrig namnet.
 - **Källarvalven** ger ett kort när du kommer upp; att du föll ner står
   på fällans kort. Försöker du gå när du sitter fast svarar panelen att
   du inte kommer vidare, och tillståndskorten visar båda.
-- **Varslen** kommer mellan
+- **Ledtrådarna** kommer mellan
   rundorna och visas genast som ett eget kort (meddelandet `kort`). Står
   ett spelkort redan uppe läggs det nya i raden på datorn; annars
   väntar det tills det första har gått undan.
@@ -785,7 +785,7 @@ dryck, ett föremål, en hemlig gång eller ingenting. Andelarna står i
 `leken.json` som delar av antalet rum: på 9 × 9 är det 15 varelser, 24
 fällor, 8 mynt, 5 föremål, 4 drycker, 4 gångar och 16 tomma. När ett slag
 är slut är det slut. Rummen bredvid portarna drar aldrig en varelse eller
-en fälla, och ett varsel drar rummets kort redan när det ges. Det finns
+en fälla. Det finns
 inget att söka efter. Läget i vandringspanelen säger hur många kort som är
 kvar, den som står i samma rum ser vad en annan vände, och Vandrarens bok
 har fliken Rummens lek med alla korten och antalen. Den som bär ena delen
@@ -824,7 +824,6 @@ inte med till nästa torn. Krönikan berättar vem som hittade vad.
 | Spegelskärva | i ett nytt rum visar den ett rum bakom en dörr som du inte har sett: fällan, varelsen och vandrarna där (tre gånger) |
 | Kastkniv | dyker en varelse upp i ditt rum tar den en skada innan striden börjar (en gång) |
 | Gillret | väntar du (V) i ett vanligt rum utan varelse och fälla, med minst två dörrar, gillrar du en fälla där (en gång). Den slår till på nästa som går in men inte på dig; du ser den på kartan och får ett kort med riktningen när den slår igen (`gillret.go`) |
-| Benluren | när du kommer in i ett rum hör du om en varelse står i ett grannrum, och åt vilket håll; ljud som andra bara hör från grannrummen hör du också två rum bort, med väderstreck |
 | Timglas av ben | när solen går ner väntar porten en runda till på dig (en gång) |
 
 Förbannade föremål ser värdefulla ut och är värda guld när man kommer ut,
@@ -858,7 +857,6 @@ vandringen i delarna verkar vidare, med sina förbannelser
 | Myntet med hål + repet | Pendeln | visar åt vilket håll närmaste guld som ligger på ett golv finns; värd 25, varelserna anfaller oftare som med myntet |
 | Spegelskärvan + extra veken | Ljusspegeln | lyktan slocknar inte, och i ett nytt rum visar den två rum bakom dörrarna (tre gånger) |
 | Fjällamuletten + ormens skinn | Fjällmanteln | varelserna anfaller hälften så ofta när du inte anfaller; värd 30, med skinnets förbannelse |
-| Benluren + den sövande flöjten | Ormens pipa | hör som benluren och drar om två gånger; sedan är det benluren igen |
 | Den svarta pärlan + kronan av rost | Kronan med pärlan | värd 100 i stället för 70, med båda förbannelserna |
 
 Namn, texter, hur ofta de dyker upp och hur länge de håller står i
@@ -912,15 +910,8 @@ man hittade i tornet och viskade med V för att bli invigd. Den togs bort
 2026-12-13 ([docs/utan-hemligheten.md](docs/utan-hemligheten.md)); kvar
 är tornet som vaknar.
 
-### Varslen
-
-Från nivå 2 är varannan ledtråd ett varsel: tornet förråder ett rum som
-ingen har varit i, två eller tre rum från vandraren, till exempel "Det
-gnisslar av järn två rum bort åt nordöst". Vad som finns i rummet bestäms
-när varslet ges, med samma chanser som annars, och blir så när någon går
-in: en fälla, en varelse eller ingenting. Varslet gäller aldrig en port
-eller kammaren. Varje vandrare får sitt eget, så det lönar sig att berätta,
-eller att låta bli. Texterna står under `varsel` i `avslojande.json`.
+Varslen, som förrådde ett rum två eller tre steg bort, togs bort
+2026-12-16: man vet bara det man ser (docs/bara-det-egna.md).
 
 ### Tornet förändras
 
@@ -1045,7 +1036,7 @@ Föremålen och klasserna visas med sina beskrivningar och behöver inget
 - `klasser.json` klasserna: namn, styrka (på klasskortet), svaghet, liv, drycker, siffror och texter, och figurens färg och storlek på kartan snett ovanifrån
 - `foremal.json` föremålen: tecken i väskan, namn, beskrivning, hur ofta, hur länge och texter
 - `avslojande.json` nivågränser, ledtrådar, texter vid nivåbyte, ekona, nya
-  förklaringar till fällorna, epilogen, varslen och hur tornet förändras. Rumsbeskrivningarna för varje
+  förklaringar till fällorna, epilogen och hur tornet förändras. Rumsbeskrivningarna för varje
   nivå (`"1"` till `"4"`) ligger i `texter.json`.
 - `spelarsidan.json` spelarsidans egna texter: introt, salen och lobbyn, styrningen, panelerna och knapparna, och Vandrarens bok (`bok_*`, med Grundernas avsnitt i ordningen under `bok_grunder`)
 - `en/` översättningarna till engelska (se Språk nedan)
@@ -1169,7 +1160,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `bok.go` Vandrarens bok: bokens innehåll på `GET /bok`, och som
   `texter/bok.<språk>.json` för salen på Pages
 - `items.go` också timglasets runda när solen har gått ner (`portGrace`)
-- `omens.go` varslen
+- `varme.go` ormens värme i det egna rummet, och hur AI:n letar efter den
 - `lattare.go` händelserna som gör vägen till kammaren lite lättare: källan, fällorna, den varma vägen, gången och varelsen som drar sig undan
 - `change.go` tornet som förändras: fällvikterna och portarna som sluter sig
 - `ai.go` datorstyrda vandrare, och `ai_lockelse.go` det de hör och går efter

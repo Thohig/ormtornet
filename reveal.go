@@ -41,21 +41,10 @@ func (g *Game) updateLevel() {
 	}
 	switch {
 	case g.round%n == 0:
-		// Från nivå 2 är varannan ledtråd ett varsel om ett rum i närheten.
-		g.clueDeals++
-		if g.level >= 2 && g.clueDeals%2 == 0 {
-			g.dealOmens()
-			return
-		}
 		g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
 	case g.round%n == n/2:
-		// Pilgrimen får ledtrådar och varsel dubbelt så ofta: mitt emellan
-		// får hen det som inte kom sist, så att varslen blir dubbelt så många.
+		// Pilgrimen får ledtrådar dubbelt så ofta: en till mitt emellan.
 		pilgrim := func(p *Player) bool { return g.is(p, "pilgrim") }
-		if g.level >= 2 && g.clueDeals%2 == 1 {
-			g.dealOmensTo(pilgrim)
-			return
-		}
 		g.dealCluesTo(g.data.Avslojande.Ledtradar, "ledtrad", "info", pilgrim)
 	}
 }

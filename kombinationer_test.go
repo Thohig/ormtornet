@@ -115,29 +115,3 @@ func TestScaleMantleCalmsCreatures(t *testing.T) {
 		t.Fatalf("lynnet %d med manteln, %d utan", got, before)
 	}
 }
-
-// Pipan drar om två gånger och blir sedan benluren igen.
-func TestPipeRedrawsTwiceThenHorn(t *testing.T) {
-	g, a, _ := startTwo(t)
-	p := a.player
-	g.give(p, "flojt")
-	g.give(p, "benlur")
-	g.combine(p)
-	if p.has("pipa") == nil || p.has("benlur") == nil {
-		t.Fatalf("väskan har %v", g.itemIDs(p))
-	}
-	wake := -1
-	for i, id := range g.deck {
-		if c := g.data.card(id); c != nil && c.Vaknar {
-			wake = i
-		}
-	}
-	g.flute(p, wake)
-	if p.has("pipa") == nil || p.has("pipa").uses != 1 {
-		t.Fatal("pipan förbrukades inte en gång")
-	}
-	g.flute(p, wake)
-	if p.has("pipa") != nil || p.has("benlur") == nil || p.has("benlur").ID != "benlur" {
-		t.Fatalf("efter två gånger har väskan %v", g.itemIDs(p))
-	}
-}

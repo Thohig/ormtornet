@@ -116,7 +116,7 @@ func (g *Game) anyHiddenTrap() bool {
 
 // showTraps ger fällorna bakom allas dörrar sina tecken. Rummen kommer med
 // på kartan hos den som står bredvid, och fällan väntar fortfarande på den
-// som går in. AI-spelarna går runt dem som runt ett varsel om en fälla.
+// som går in. AI-spelarna går runt dem.
 func (g *Game) showTraps() {
 	seen := map[*Player][]pos{}
 	for _, p := range g.inside() {

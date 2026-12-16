@@ -96,12 +96,12 @@ func TestDeckPart(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
 	g.data.Foremal.DelVikt = 1 << 20 // den andra delen väger allt
-	g.give(p, "benlur")
+	g.give(p, "mynt_hal")
 	r := putInRoom(g, p, 4, 2)
 	r.card = cardEmpty
 	g.roomDeck = []string{cardItem, cardGold}
 	g.flipRoomCard(p)
-	if p.has("pipa") == nil || len(g.roomDeck) != 1 {
+	if p.has("pendel") == nil || len(g.roomDeck) != 1 {
 		t.Fatalf("tog inte den andra delen: väskan %v, leken %v", p.items, g.roomDeck)
 	}
 }

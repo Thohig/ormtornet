@@ -319,7 +319,6 @@ type Room struct {
 	loose    int        // löst guld i rummet, som ormen eller tornet har lämnat
 	blocked  int        // rundor kvar som rummet är rasat och inte går att gå in i
 	looseKey string     // texten när någon tar det löst liggande guldet
-	omen     string     // det ett varsel har lovat: "falla:id", "varelse:id" eller "tomt"
 	Shut     bool       // porten har slutit sig (tornet förändras, nivå 4)
 	chest    int        // guldet i kistan med två lås, 0 om ingen kista står här
 	spring   int        // liven i källan som har porlat fram här, 0 om ingen (lattare.go)
@@ -522,8 +521,6 @@ type Game struct {
 	replayRooms  []replayChamber // var kammaren har legat, och från vilken runda (replay.go)
 	replayWakes  []int           // rundorna då ormen vaknade (replay.go)
 
-	clueDeals int // ledtrådar som har delats ut, för att varannan ska bli ett varsel
-	omens     []omenNote
 	portClock int // rundor sedan nivå 4 eller sedan en port stängdes
 	portNext  int // porten som ska stängas, eller -1
 }
@@ -628,12 +625,7 @@ func (g *Game) build(x, y int, spawn bool) *Room {
 		undecided = append(undecided[:i], undecided[i+1:]...)
 	}
 	g.keepWayOut(x, y)
-	// Rummets kort ur rummens lek (leken.go). Har ett varsel redan dragit
-	// det blir det så.
-	if r.omen != "" {
-		g.fulfilOmen(r, x, y)
-		return r
-	}
+	// Rummets kort ur rummens lek (leken.go).
 	g.dealRoomCard(r, x, y, spawn)
 	return r
 }
@@ -1660,7 +1652,6 @@ func (g *Game) startGame() {
 	g.trapsSleep = 0
 	g.eventCount = map[string]int{}
 	g.gazeOn, g.gazeRounds, g.gazeFrom, g.bountyOn, g.bountyRounds = 0, 0, 0, 0, 0
-	g.clueDeals, g.omens = 0, nil
 	g.portClock, g.portNext = 0, -1
 	g.buildDeck()
 	g.shuffleRoomDeck()
@@ -2221,7 +2212,6 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 		g.drinkSpring(p)
 		g.pickUp(p)
 		g.announceMonster(p)
-		g.hornListen(p)
 	}
 }
 

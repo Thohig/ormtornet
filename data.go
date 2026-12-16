@@ -610,7 +610,6 @@ type Reveal struct {
 	EpilogUte        []string            `json:"epilog_ute"`
 	EpilogForlorad   []string            `json:"epilog_forlorad"`
 	EpilogDod        []string            `json:"epilog_dod"`
-	Varsel           Omens               `json:"varsel"`     // varslen om rum som ingen har varit i
 	Forandring       Change              `json:"forandring"` // hur tornet förändras med nivåerna
 }
 
@@ -618,14 +617,6 @@ type Reveal struct {
 type Change struct {
 	Fallvikter    map[string]map[string]int `json:"fallvikter"`      // nivå -> fälla -> vikt
 	PortStangsVar int                       `json:"port_stangs_var"` // rundor mellan portarna som stängs på nivå 4
-}
-
-// Omens är texterna för varslen (se omens.go).
-type Omens struct {
-	Fallor   map[string][]string `json:"fallor"`   // per fälla
-	Varelser map[string][]string `json:"varelser"` // per varelse
-	Tomt     []string            `json:"tomt"`     // ett rum utan något
-	Avstand  []string            `json:"avstand"`  // två och tre rum bort
 }
 
 func (d *Data) roomType(id string) *RoomType {

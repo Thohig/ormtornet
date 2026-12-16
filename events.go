@@ -203,7 +203,6 @@ func (g *Game) leaveCellar(p *Player) {
 	g.describeLater(p, room, p.X, p.Y)
 	g.noticeTrail(p)
 	g.pickUp(p)
-	g.hornListen(p)
 	g.announceMonster(p)
 }
 

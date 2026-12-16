@@ -648,13 +648,6 @@ ${[30, 40, 50, 60, 70, 80].map((y) => [36, 44, 52, 60, 68].filter((x) => y > 44 
 <circle cx="18" cy="88" r="3.4" fill="${ROD}"/>
 <path d="M80 26q-2 6 0 8q2 -2 0 -8z" fill="${ROD}"/>`;
 
-  // Benluren: ett krökt horn av ben, och ljudet som kommer genom väggen.
-  BILDER.benlur = () => `${vagg()}
-<path d="M20 74q6 -34 40 -44l6 8q-28 10 -34 40z" fill="#e8e0cc" stroke="${BLAECK}" stroke-width="1.4"/>
-<path d="M60 30l6 8 10 -8 -6 -10z" fill="#d8ccb0" stroke="${BLAECK}" stroke-width="1.2"/>
-<path d="M28 66q6 -22 26 -30M34 70q4 -14 16 -22" fill="none" stroke="#b8ac90" stroke-width="1"/>
-<path d="M80 18q8 6 0 14M86 12q12 12 0 26" fill="none" stroke="#f6f2e8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>`;
-
   // En sövande flöjt av ben.
   BILDER.flojt = () => `${ljus}
 <path d="M18 74l60 -40" stroke="${BRUN}" stroke-width="10" stroke-linecap="round"/>
@@ -716,15 +709,6 @@ ${laga(46, 56, 16)}`;
 ${[0, 1, 2, 3, 4].map((r) => [0, 1, 2, 3].map((c) => `<path d="M${28 + c * 12 + (r % 2) * 6} ${36 + r * 10}q5 6 10 0" fill="none" stroke="${STEN}" stroke-width="1" opacity="0.7"/>`).join("")).join("")}
 <ellipse cx="50" cy="24" rx="7" ry="8" fill="${GRON}" stroke="${BLAECK}" stroke-width="1.2"/>
 <circle cx="50" cy="24" r="2.4" fill="none" stroke="${GULD}" stroke-width="1.2"/>`;
-
-  // Ormens pipa: flöjten instucken i benluren, och en djup ton.
-  BILDER.pipa = () => `${ljus}
-<path d="M16 80l30 -20" stroke="${BRUN}" stroke-width="9" stroke-linecap="round"/>
-<path d="M16 80l30 -20" stroke="#e6d8b8" stroke-width="6" stroke-linecap="round"/>
-${[0, 1, 2].map((i) => `<circle cx="${22 + i * 8}" cy="${f(76 - i * 5.3)}" r="1.5" fill="${BLAECK}"/>`).join("")}
-<path d="M44 62q6 -28 36 -38l6 8q-26 10 -32 36z" fill="#e8e0cc" stroke="${BLAECK}" stroke-width="1.4"/>
-<path d="M80 24l6 8 8 -8 -6 -8z" fill="#d8ccb0" stroke="${BLAECK}" stroke-width="1.2"/>
-<path d="M70 52q8 4 4 12M78 50q14 8 6 22" fill="none" stroke="${BRUN}" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>`;
 
   // Kronan med pärlan: rostkronan med den svarta pärlan mitt fram.
   BILDER.krona_parla = () => `${ljus}
@@ -789,12 +773,6 @@ ${[[30, 72], [44, 76], [58, 74], [72, 72], [38, 66], [52, 68], [66, 66], [46, 60
   BILDER.kallare = () => `<rect x="4" y="4" width="92" height="92" rx="6" fill="#1e1610" opacity="0.8"/>
 ${[0, 1, 2, 3].map((i) => { const w = 76 - i * 16, x = 50 - w / 2, y = 18 + i * 9, h = 80 - i * 14; return `<path d="M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}" fill="none" stroke="${STEN}" stroke-width="${4 - i * 0.8}" opacity="${0.9 - i * 0.2}"/>`; }).join("")}
 <path d="M14 94l14 -10h44l14 10" fill="none" stroke="${MORK_STEN}" stroke-width="2"/>`;
-
-  // Ett varsel: ett öga i dimman.
-  BILDER.varsel = () => `${[[26, 64, 18], [52, 70, 22], [76, 62, 16], [40, 40, 14], [66, 38, 12]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#b8b0a0" opacity="0.35"/>`).join("")}
-<path d="M24 50q26 -26 52 0q-26 26 -52 0z" fill="#efe6d0" stroke="${BRUN}" stroke-width="1.6"/>
-<circle cx="50" cy="50" r="10" fill="#6a7a4a"/><circle cx="50" cy="50" r="4.5" fill="${BLAECK}"/>
-<circle cx="47" cy="47" r="1.8" fill="#fff"/>`;
 
   // ---- Tornets stora kort och slutet ----
 

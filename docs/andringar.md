@@ -6,6 +6,15 @@ spelar.
 
 ## 2026-12-16
 
+### Bara det egna, steg 6: varslen, benluren och ormens pipa borta
+
+- Varslen är borta. Från nivå 2 är alla ledtrådar vanliga ledtrådar om
+  tornet, och Pilgrimen får dem dubbelt så ofta (docs/bara-det-egna.md).
+- Benluren, som hörde ljud två rum bort, och ormens pipa, som fogades av
+  benluren och flöjten, är borta ur tornet, boken och figurerna.
+- Vandrarens bok säger att ormens andetag känns som värme där man står,
+  och att man bara ser vad som händer de andra när man står där.
+
 ### Bara det egna, steg 5: ormens värme i det egna rummet
 
 - Kortet Andetagen bakom väggen är borta. I stället känns ormen som värme

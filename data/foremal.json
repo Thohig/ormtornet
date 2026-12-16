@@ -151,24 +151,13 @@
         ]
       },
       {
-        "id": "benlur",
-        "tecken": "☊",
-        "bild": "benlur",
-        "namn": "Benluren",
-        "hittad": "en lur av ben",
-        "kort": "benluren",
-        "beskrivning": "Krökt som ett horn. Du hör om något andas i rummen bredvid, och ljud två rum bort som andra bara hör genom en vägg.",
-        "vikt": 2,
-        "anvandningar": 0
-      },
-      {
         "id": "flojt",
         "tecken": "♪",
         "bild": "flojt",
         "namn": "Sövande flöjt",
         "hittad": "en sövande flöjt",
         "kort": "flöjten",
-        "beskrivning": "Drar du ett kort som väcker ormen får du dra om, en gång. Tonerna låter tunna, som om de saknade ett horn.",
+        "beskrivning": "Drar du ett kort som väcker ormen får du dra om, en gång.",
         "vikt": 1,
         "anvandningar": 1,
         "verkar": [
@@ -412,34 +401,6 @@
         ]
       },
       {
-        "id": "pipa",
-        "tecken": "♫",
-        "bild": "pipa",
-        "namn": "Ormens pipa",
-        "hittad": "ormens pipa",
-        "kort": "pipan",
-        "beskrivning": "Flöjten, instucken i benluren. Du hör allt som benluren hör, och drar du ett kort som väcker ormen får du dra om, två gånger.",
-        "vikt": 0,
-        "anvandningar": 2,
-        "av": [
-          "benlur",
-          "flojt"
-        ],
-        "behaller": [
-          "benlur"
-        ],
-        "kvar": "benlur",
-        "verkar": [
-          "Ormen rör sig, och du blåser i pipan. Tonen går genom luren och fyller kammaren, och andetagen blir långsamma igen. Du sträcker dig efter en ny näve."
-        ],
-        "slut": [
-          "Flöjten spricker loss ur luren. Luren har du kvar."
-        ],
-        "fogas": [
-          "Flöjten passar i benlurens smala ände. Du blåser försiktigt, och tonen blir djup och låg."
-        ]
-      },
-      {
         "id": "krona_parla",
         "tecken": "♚",
         "bild": "krona_parla",
@@ -508,10 +469,6 @@
     ],
     "kniv_traff": [
       "Kniven träffar {varelse}."
-    ],
-    "benlur_varelse": [
-      "Benluren fångar en andning bakom väggen åt {riktning}. Något väntar där.",
-      "Genom benluren hör du klor mot sten åt {riktning}."
     ],
     "foremal_av_sig_sjalv": [
       "{foremal} verkar av sig självt."
