@@ -1,9 +1,10 @@
 // Sidan docs/skisser/figurer.html: figurerna ur Blender (docs/figurer-ur-blender.md)
 // med spelets egen kod, så som kartan spelar dem. Den första gör dragen ett
 // i taget, den i mitten faller och reser sig igen, och den till höger är
-// klassens form i kod.
+// klassens form i kod, som den var innan figurerna kom ur Blender.
 import * as THREE from "three";
 import * as G from "../src/modeller";
+import * as T from "./modeller-tenn";
 import type { Figur } from "../src/modeller";
 import { KARTA_PPU, vy, starta } from "./scen";
 import { RORELSE_MS, rorelse } from "../src/rorelser";
@@ -19,6 +20,8 @@ const RAD = 1.9; // avståndet längs bildens vågräta linje, (1, 0, -1) från 
 const GA_MS = 1600;
 
 const $ = (id: string) => document.getElementById(id);
+const valj = $("f-klass") as HTMLSelectElement | null;
+const klass = () => (valj ? valj.value : "legoknekt");
 
 // Ett varv: vila, gång, sedan dragen med vila emellan.
 const VARV: { slag: string; ms: number }[] = [{ slag: "vila", ms: VILA_MS }, { slag: "ga", ms: GA_MS }];
@@ -57,13 +60,15 @@ if (el) {
   let dodStart = 0;
   const bygg = () => {
     if (figs) [figs.glb, figs.kod, figs.dod].forEach((f) => v.scen.remove(f.grupp));
-    const kod = G.miniatyr(G.vandrare("legoknekt", FARG, FOREMAL), FARG);
-    figs = { glb: G.vandrare("legoknekt", FARG, FOREMAL), dod: G.vandrare("legoknekt", FARG, FOREMAL), kod };
+    const k = klass();
+    const kod = T.miniatyr(T.vandrare(k, FARG, FOREMAL), FARG) as Figur;
+    figs = { glb: G.vandrare(k, FARG, FOREMAL), dod: G.vandrare(k, FARG, FOREMAL), kod };
     [figs.glb, figs.kod, figs.dod].forEach((f) => v.scen.add(f.grupp));
     dodStart = -1;
   };
-  bygg();
   G.laddaFigurer(bygg, "../../web/iso/modeller/");
+  bygg();
+  valj?.addEventListener("change", bygg);
   v.rita = (t) => {
     if (!figs) return;
     const { slag } = iVarvet(t);
@@ -88,7 +93,7 @@ if (el) {
       }
       if (r > DOD_MS + 2500) {
         // Börja om: en ny figur, som efter en ny runda i kartan.
-        const ny = G.vandrare("legoknekt", FARG, FOREMAL);
+        const ny = G.vandrare(klass(), FARG, FOREMAL);
         v.scen.remove(d.grupp);
         v.scen.add(ny.grupp);
         figs.dod = ny;

@@ -165,7 +165,12 @@ ms per bild.
    skelett, med ett eget material (`KONTUR_SKINN`) som skjuts ut 0,016 /
    0,7 så att linjen blir lika tunn efter skalningen.
 5. **De andra fem klasserna** med samma skript, när skulpturerna är
-   klara, och klippen delade om skeletten är lika.
+   klara, och klippen delade om skeletten är lika. *Byggt 2026-12-16:*
+   alla sex i `BLENDER`, skalade lika med 0,7. Klippen är inte delade:
+   varje fil har sina egna, eftersom skulpturerna rör sig olika.
+   Fästpunkterna står på samma ställen i alla sex, utom händerna, och
+   föremålen på huvudet skalas med 0,75. En fil hämtas först när en klass
+   behöver den (`hamta` i `figurNyckel` och `vandrare`).
 6. **Formerna i kod tas bort** för klasserna som har en glb.
 
 ## Kvar att rätta i Blender

@@ -88,7 +88,7 @@ function konturMaterial(bredd: number): THREE.MeshBasicMaterial {
 const KONTUR = konturMaterial(0.016);
 // Figurerna ur Blender skalas med BLENDER_SKALA (0,7); skalet skjuts ut
 // före skalningen och måste vara bredare för att linjen ska bli lika tunn.
-const KONTUR_SKINN = konturMaterial(0.016 / 0.7);
+const KONTUR_SKINN = konturMaterial(0.016 / 0.7); // 0,7 = BLENDER_SKALA
 
 // konturer slår på eller av konturen kring alla figurer.
 export function konturer(pa: boolean): void {
@@ -516,50 +516,67 @@ const VANLIG: Klass = (b, f) => {
 // (modeller/figurer/, docs/figurer-ur-blender.md). Filerna ligger i
 // klient/public/modeller/ och hamnar bredvid iso.js när det byggs. Tills en
 // fil har laddats, eller om den saknas, ritas klassens form i kod.
-const BLENDER: Record<string, string> = { legoknekt: "legoknekten" };
-// Figurerna i Blender är omkring 2,1 enheter höga; kartans vandrare 1,5.
+const BLENDER: Record<string, string> = {
+  legoknekt: "legoknekten",
+  tjuv: "tjuven",
+  ortkvinna: "ortkvinnan",
+  kartritare: "kartritaren",
+  ormtjusare: "ormtjusaren",
+  pilgrim: "pilgrimen",
+};
+// Figurerna i Blender är skulpterade i samma mått (Legoknekten 2,1 enheter
+// med plymen, Tjuven 1,75); kartans vandrare är omkring 1,5. Alla skalas
+// lika, så att skulpturernas storlek mot varandra står kvar.
 const BLENDER_SKALA = 0.7;
 // Normalkartan på full styrka gör tygen för mörka i rörelse.
 const NORMALSKALA = 0.5;
 const SPELARFARG = " spel spelarfarg"; // slutet på spelarfärgens material
 
 // Var iso.js laddades ifrån: filerna ligger i modeller/ bredvid.
-const BAS = (() => {
+let bas = (() => {
   const s = typeof document !== "undefined" ? (document.currentScript as HTMLScriptElement | null) : null;
   return s && s.src ? new URL("modeller/", s.src).href : "iso/modeller/";
 })();
 
 const glb = new Map<string, GLTF>();
+const hamtas = new Set<string>(); // filerna som har begärts
 const vantar: (() => void)[] = [];
-let laddar = false;
+let laddare: GLTFLoader | null = null;
 
-// laddaFigurer hämtar figurerna ur Blender en gång. klar anropas varje gång
-// en fil har laddats, så att kartan kan bygga om figurerna. bas är mappen
-// med filerna, om den inte ligger bredvid iso.js (skisserna).
-export function laddaFigurer(klar: () => void, bas = BAS): void {
+// laddaFigurer säger vem som ska få veta när en figur ur Blender har
+// laddats: klar anropas varje gång en fil är klar, så att kartan kan bygga
+// om figurerna. Filerna hämtas först när en klass behöver dem (figurNyckel
+// och vandrare), så att ingen laddar ned klasser som inte är med. annan
+// är mappen med filerna, om den inte ligger bredvid iso.js (skisserna).
+export function laddaFigurer(klar: () => void, annan?: string): void {
   vantar.push(klar);
-  if (laddar) return;
-  laddar = true;
-  const l = new GLTFLoader();
-  new Set(Object.values(BLENDER)).forEach((fil) => {
-    l.load(
-      bas + fil + ".glb",
-      (g) => {
-        forbered(g);
-        glb.set(fil, g);
-        vantar.forEach((f) => f());
-      },
-      undefined,
-      (e) => console.warn("Figuren " + fil + " kunde inte laddas, klassens form i kod används", e),
-    );
-  });
+  if (annan) bas = annan;
+}
+
+// hamta börjar hämta filen för en klass, en gång.
+function hamta(fil: string): void {
+  if (hamtas.has(fil)) return;
+  hamtas.add(fil);
+  laddare ??= new GLTFLoader();
+  laddare.load(
+    bas + fil + ".glb",
+    (g) => {
+      forbered(g);
+      glb.set(fil, g);
+      vantar.forEach((f) => f());
+    },
+    undefined,
+    (e) => console.warn("Figuren " + fil + " kunde inte laddas, en vanlig form används", e),
+  );
 }
 
 // figurNyckel är en del av nyckeln för en vandrares figur, så att kartan
-// bygger om figuren när filen har laddats.
+// bygger om figuren när filen har laddats. Den börjar också hämta filen.
 export function figurNyckel(klass: string): string {
   const fil = BLENDER[klass];
-  return fil && glb.has(fil) ? "glb" : "";
+  if (!fil) return "";
+  hamta(fil);
+  return glb.has(fil) ? "glb" : "";
 }
 
 // forbered byter glTF-materialen mot Lambert med samma bilder, som kartans
@@ -666,9 +683,10 @@ function blenderFigur(g: GLTF, farg: string, foremal: string[]): Figur {
 // FASTEN säger var fastPa sätter föremålen på figurerna i kod (i kroppens
 // mått, med midjan vid y 0,6) och vilket fäste i en figur ur Blender som
 // svarar mot det. Ett föremål hamnar lika långt från fästet som det sitter
-// från punkten på figuren i kod.
-const FASTEN: { ben: string; vid: [number, number, number]; nar: (p: THREE.Vector3) => boolean }[] = [
-  { ben: "faste_huvud", vid: [0, 1.46, 0], nar: (p) => p.y > 1.2 },
+// från punkten på figuren i kod. Huvudena i Blender är mindre än det i kod,
+// så det som sitter där görs mindre (skala).
+const FASTEN: { ben: string; vid: [number, number, number]; nar: (p: THREE.Vector3) => boolean; skala?: number }[] = [
+  { ben: "faste_huvud", vid: [0, 1.46, 0], nar: (p) => p.y > 1.2, skala: 0.75 },
   { ben: "faste_rygg", vid: [0, 0.86, -0.24], nar: (p) => p.z < -0.15 },
   { ben: "faste_brost", vid: [0, 0.9, 0.23], nar: (p) => p.z > 0.15 && p.y >= 0.75 },
   { ben: "faste_balte_fram", vid: [0, 0.6, 0.25], nar: (p) => p.z > 0.15 },
@@ -690,7 +708,8 @@ function fastIFaste(rot: THREE.Object3D, foremal: string[]): void {
     if (!ben) return;
     const fran = new THREE.Vector3(...f.vid);
     const till = new THREE.Vector3().setFromMatrixPosition(ben.matrixWorld);
-    o.position.sub(fran).add(till);
+    o.position.sub(fran).multiplyScalar(f.skala ?? 1).add(till);
+    o.scale.multiplyScalar(f.skala ?? 1);
     o.updateMatrixWorld(true);
     ben.attach(o);
   });
@@ -700,6 +719,7 @@ function fastIFaste(rot: THREE.Object3D, foremal: string[]): void {
 // klassen bär (modell.farg i klasser.json), annars klassens egen.
 export function vandrare(klass: string, farg: string, foremal: string[] = [], klassFarg?: string): Figur {
   const fil = BLENDER[klass];
+  if (fil) hamta(fil);
   const ur = fil ? glb.get(fil) : undefined;
   if (ur) return blenderFigur(ur, farg, foremal);
   const g = new THREE.Group();

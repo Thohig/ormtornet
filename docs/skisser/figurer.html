@@ -20,14 +20,22 @@
   canvas { display: block; border-radius: 4px; }
   .ruta { display: inline-block; border: 1px solid #2a2620; border-radius: 6px; padding: 10px; background: #12100d; margin: 4px 0; }
   .etikett { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #a89c88; margin: 0 0 6px; }
+  select { background: #1c1914; color: #e8d8b0; border: 1px solid #3a342a; font: inherit; margin-right: 12px; }
   .etikett b { color: #f0d890; font-weight: normal; }
 </style>
 </head>
 <body>
 <h1>Figurerna ur Blender på kartan</h1>
-<p class="om">Legoknekten ur <code>legoknekten.glb</code> till vänster, klassens form i kod till höger, båda fyra gånger större än i zoomen Mellan. Den i mitten faller och reser sig igen. Alla bär rostkronan, en sköld på ryggen, amuletten, kompassen, väskan och repet. Rörelserna spelas som kartan spelar dem, med längderna i <code>RORELSE_MS</code>.</p>
+<p class="om">Klassen ur Blender (<code>web/iso/modeller/</code>) till vänster, klassens form i kod som den var före den till höger, båda fyra gånger större än i zoomen Mellan. Den i mitten faller och reser sig igen. Alla bär rostkronan, en sköld på ryggen, amuletten, kompassen, väskan och repet. Rörelserna spelas som kartan spelar dem, med längderna i <code>RORELSE_MS</code>.</p>
 <div class="ruta">
-  <p class="etikett">Nu: <b id="f-slag">vila</b></p>
+  <p class="etikett"><select id="f-klass">
+    <option value="legoknekt">Legoknekten</option>
+    <option value="tjuv">Tjuven</option>
+    <option value="ortkvinna">Örtkvinnan</option>
+    <option value="kartritare">Kartritaren</option>
+    <option value="ormtjusare">Ormtjusaren</option>
+    <option value="pilgrim">Pilgrimen</option>
+  </select> Nu: <b id="f-slag">vila</b></p>
   <canvas id="f-drag"></canvas>
 </div>
 <script type="module" src="vandrarnas-grafik/figurer.js"></script>

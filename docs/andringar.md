@@ -6,6 +6,19 @@ spelar.
 
 ## 2026-12-16
 
+### Alla sex klasserna ur Blender
+
+- Tjuven, Örtkvinnan, Kartritaren, Ormtjusaren och Pilgrimen är nu också
+  figurerna ur Blender på kartan, med klippens rörelser, föremålen i
+  fästpunkterna och konturen. Alla skalas lika, så att skulpturerna står
+  lika stora mot varandra som i Blender: Legoknekten med plymen störst,
+  Tjuven och Örtkvinnan minst.
+- Kartan hämtar bara filerna för de klasser som är med i vandringen
+  (0,9–1,05 MB var).
+- Det som sitter på huvudet (rostkronan) är mindre på figurerna ur
+  Blender, vars huvuden är mindre än formens i kod.
+- Skissen `docs/skisser/figurer.html` väljer klass.
+
 ### Konturen kring Legoknekten ur Blender
 
 - Legoknekten ur Blender har nu samma mörka kontur som kartans andra
