@@ -21,6 +21,9 @@ export interface Figur {
   // sok, drick, garden, fast), efter steg och utöver hela figurens rörelse i
   // karta.ts. f går från 0 till 1 under rörelsen.
   gor?(slag: string, f: number, t: number): void;
+  // klipp säger om figuren har en egen rörelse för slag (en figur ur
+  // Blender). Då rör kartan inte hela figuren (rorelse i rorelser.ts).
+  klipp?(slag: string): boolean;
 }
 
 // ---- Delade material och geometrier ----
@@ -515,15 +518,16 @@ const vantar: (() => void)[] = [];
 let laddar = false;
 
 // laddaFigurer hämtar figurerna ur Blender en gång. klar anropas varje gång
-// en fil har laddats, så att kartan kan bygga om figurerna.
-export function laddaFigurer(klar: () => void): void {
+// en fil har laddats, så att kartan kan bygga om figurerna. bas är mappen
+// med filerna, om den inte ligger bredvid iso.js (skisserna).
+export function laddaFigurer(klar: () => void, bas = BAS): void {
   vantar.push(klar);
   if (laddar) return;
   laddar = true;
   const l = new GLTFLoader();
   new Set(Object.values(BLENDER)).forEach((fil) => {
     l.load(
-      BAS + fil + ".glb",
+      bas + fil + ".glb",
       (g) => {
         forbered(g);
         glb.set(fil, g);
@@ -572,7 +576,10 @@ function forbered(g: GLTF): void {
 }
 
 // blenderFigur gör en Figur av en laddad figur: en egen kopia av skelettet,
-// spelarfärgen i vandrarens färg, och vila och gång ur klippen.
+// spelarfärgen i vandrarens färg, och rörelserna ur klippen. Vila och gång
+// går av sig själva; dragen (gor) och fallet (dor) ställs på den tid i
+// klippet som svarar mot hur långt rörelsen har kommit, så att de följer
+// RORELSE_MS och DOD_MS i kartan oavsett hur långa klippen är.
 function blenderFigur(g: GLTF, farg: string): Figur {
   const rot = SkeletonUtils.clone(g.scene);
   rot.scale.setScalar(BLENDER_SKALA);
@@ -586,23 +593,55 @@ function blenderFigur(g: GLTF, farg: string): Figur {
   const grupp = new THREE.Group();
   grupp.add(rot);
   const mixer = new THREE.AnimationMixer(rot);
-  const klipp = (namn: string) => g.animations.find((a) => a.name === namn);
-  const vila = klipp("vila") ? mixer.clipAction(klipp("vila")!) : null;
-  const ga = klipp("ga") ? mixer.clipAction(klipp("ga")!) : null;
-  vila?.play();
-  ga?.play();
-  ga?.setEffectiveWeight(0);
+  const klipp = new Map<string, THREE.AnimationAction>();
+  g.animations.forEach((a) => {
+    const h = mixer.clipAction(a);
+    h.play();
+    h.setEffectiveWeight(a.name === "vila" ? 1 : 0);
+    // Dragen och fallet ställs för hand; vila och gång går av sig själva.
+    if (a.name !== "vila" && a.name !== "ga") h.paused = true;
+    klipp.set(a.name, h);
+  });
+  const vikt = new Map<string, number>([...klipp.keys()].map((k) => [k, k === "vila" ? 1 : 0]));
+  const stall = (namn: string, f: number) => {
+    const h = klipp.get(namn);
+    if (h) h.time = Math.max(0, Math.min(1, f)) * h.getClip().duration * 0.999;
+  };
   let forr = -1;
-  let gang = 0; // 0 står still, 1 går, med en kort övergång
+  let aktiv = ""; // draget som spelas just nu (gor)
+  let dod = false;
   return {
     grupp,
+    klipp: (slag) => klipp.has(slag),
     steg(t, gar) {
       const dt = forr < 0 ? 0 : Math.min(0.1, Math.max(0, (t - forr) / 1000));
       forr = t;
-      gang += ((gar ? 1 : 0) - gang) * Math.min(1, dt / 0.15);
-      vila?.setEffectiveWeight(1 - gang);
-      ga?.setEffectiveWeight(gang);
+      if (dod) return;
+      // Det figuren gör får vikten 1, med en kort övergång (0,15 s), så att
+      // ett drag glider in från vilan och tillbaka.
+      const mal = aktiv && klipp.has(aktiv) ? aktiv : gar && klipp.has("ga") ? "ga" : "vila";
+      const k = Math.min(1, dt / 0.15);
+      klipp.forEach((h, namn) => {
+        const v = vikt.get(namn)! + ((namn === mal ? 1 : 0) - vikt.get(namn)!) * k;
+        vikt.set(namn, v);
+        h.setEffectiveWeight(v);
+      });
       mixer.update(dt);
+    },
+    gor(slag, f) {
+      if (!klipp.has(slag)) return;
+      stall(slag, f);
+      // Efter rörelsen står klippet kvar i sin sista bild medan det tonar ut.
+      aktiv = f >= 1 ? "" : slag;
+    },
+    dor(f) {
+      // Kartan säger f = 0 medan figuren väntar på att göra klart det den
+      // gjorde; då får dragen spelas färdigt.
+      if (f <= 0 || !klipp.has("dod")) return;
+      dod = true;
+      klipp.forEach((h, namn) => h.setEffectiveWeight(namn === "dod" ? 1 : 0));
+      stall("dod", f);
+      mixer.update(0);
     },
   };
 }

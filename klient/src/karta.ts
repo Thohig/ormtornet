@@ -1321,7 +1321,7 @@ float puls() {
         a.rorelser.shift();
         a.rorelseStart = -1;
       } else {
-        rorelse(modell, slag, f, t);
+        if (!a.fig.klipp?.(slag)) rorelse(modell, slag, f, t);
         a.fig.gor?.(slag, f, t);
       }
     }

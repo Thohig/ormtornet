@@ -1,6 +1,6 @@
 // Bygger skisserna till docs/vandrarnas-grafik.md: klient/skiss/ till
 // docs/skisser/vandrarnas-grafik/ (skiss.js för vandrarnas-grafik.html och
-// valt.js för valt.html, med de delade delarna i egna filer). Skisserna bygger vandrarna med
+// valt.js för valt.html, figurer.js för figurer.html, med de delade delarna i egna filer). Skisserna bygger vandrarna med
 // spelets egen kod (src/modeller.ts) och ändrar dem efteråt, så att
 // spelet inte ändras. För att hitta delarna får varje geometri sitt namn
 // (geo i modeller.ts) i skissens bygge, inte i spelets.
@@ -18,12 +18,13 @@ export default defineConfig({
       },
     },
   ],
+  publicDir: false, // figurerna ur Blender läses ur web/iso/modeller/
   build: {
     outDir: "../docs/skisser/vandrarnas-grafik",
     emptyOutDir: true,
     target: "es2020",
     lib: {
-      entry: { skiss: "skiss/vandrarnas-grafik.ts", valt: "skiss/valt.ts" },
+      entry: { skiss: "skiss/vandrarnas-grafik.ts", valt: "skiss/valt.ts", figurer: "skiss/figurer.ts" },
       formats: ["es"],
       fileName: (_format, namn) => namn + ".js",
     },

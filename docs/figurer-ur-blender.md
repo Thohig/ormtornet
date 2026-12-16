@@ -149,7 +149,12 @@ ms per bild.
    Figuren skalas med 0,7 och normalkartan med 0,5. Den har ingen kontur
    än, och anfall, träffad och fallet ritas inte (steg 2 och 4).
 2. **Rörelserna:** `gor` och `dor` ur klippen, och `rorelse()` hoppar över
-   figurer med klipp.
+   figurer med klipp. *Byggt 2026-12-16:* `Figur.klipp` säger vilka
+   rörelser figuren har ett klipp för, och klippet ställs på den tid som
+   svarar mot hur långt rörelsen har kommit, så att längderna i
+   `RORELSE_MS` och `DOD_MS` gäller. Dragen glider in och ut på 0,15 s.
+   `docs/skisser/figurer.html` spelar alla drag och fallet bredvid formen
+   i kod.
 3. **Föremålen** i fästpunkterna.
 4. **Konturen** för skinnade figurer.
 5. **De andra fem klasserna** med samma skript, när skulpturerna är

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figurerna ur Blender på kartan</title>
+<!--
+  Figurerna ur Blender (docs/figurer-ur-blender.md) med spelets egen kod,
+  i kartans ljus och vinkel. Skriptet byggs med de andra skisserna:
+    cd klient && npx vite build -c vite.skiss.config.ts
+  Öppna från repots rot med en enkel webbserver:
+    python3 -m http.server 8095
+  och gå till http://localhost:8095/docs/skisser/figurer.html
+-->
+<style>
+  body { margin: 0; padding: 28px 32px 60px; background: #0b0c0e; color: #d8cfbf; font: 13px/1.55 Menlo, Monaco, monospace; }
+  h1 { font-size: 17px; letter-spacing: 0.3em; text-transform: uppercase; color: #f0d890; margin: 0 0 6px; }
+  p.om { max-width: 92ch; margin: 0 0 14px; color: #a89c88; }
+  code { color: #e8d8b0; }
+  canvas { display: block; border-radius: 4px; }
+  .ruta { display: inline-block; border: 1px solid #2a2620; border-radius: 6px; padding: 10px; background: #12100d; margin: 4px 0; }
+  .etikett { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #a89c88; margin: 0 0 6px; }
+  .etikett b { color: #f0d890; font-weight: normal; }
+</style>
+</head>
+<body>
+<h1>Figurerna ur Blender på kartan</h1>
+<p class="om">Legoknekten ur <code>legoknekten.glb</code> till vänster, klassens form i kod till höger, båda fyra gånger större än i zoomen Mellan. Den i mitten faller och reser sig igen. Rörelserna spelas som kartan spelar dem, med längderna i <code>RORELSE_MS</code>.</p>
+<div class="ruta">
+  <p class="etikett">Nu: <b id="f-slag">vila</b></p>
+  <canvas id="f-drag"></canvas>
+</div>
+<script type="module" src="vandrarnas-grafik/figurer.js"></script>
+</body>
+</html>

@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-16
 
+### Legoknekten ur Blender slåss och faller
+
+- Legoknektens anfall, träffad, garden, ta, sök, drick, fast och fallet
+  spelas nu ur klippen i `legoknekten.glb`, lika långa som förut, i stället
+  för att hela figuren lutas och flyttas. Skissen
+  `docs/skisser/figurer.html` visar alla drag och fallet bredvid
+  klassens form i kod.
+
 ### Legoknekten ur Blender på kartan
 
 - Legoknekten är figuren ur Blender (`legoknekten.glb`) i vila och gång,
