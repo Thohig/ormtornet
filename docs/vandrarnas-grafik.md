@@ -9,7 +9,9 @@ varelsernas och ormens rörelser (7). Säcken (5) byggs inte nu, och steg
 visar figurerna från före väg C ur en kopia
 (`klient/skiss/modeller-forr.ts`). Det som är valt och byggt visas på
 [skisser/valt.html](skisser/valt.html), med klasserna och varelserna
-ritade med spelets egen kod.
+ritade med spelets egen kod. Klasserna i väg C ersattes 2026-12-16 av
+figurerna ur Blender ([figurer-ur-blender.md](figurer-ur-blender.md));
+valt.html visar dem ur en kopia (`klient/skiss/modeller-tenn.ts`).
 
 Förslaget handlar om hur vandrarna på kartan kan bli lättare att se, känna
 igen och läsa: vem som är vem, vilken klass hen har, vad hen gör och hur

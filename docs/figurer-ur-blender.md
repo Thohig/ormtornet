@@ -1,7 +1,6 @@
 # Figurerna ur Blender
 
-Förslag 2026-12-16. Inget är byggt i spelet; förslagen under Att
-bestämma gäller inte förrän användaren har svarat.
+Förslag 2026-12-16, och byggt samma dag: alla sex stegen under Steg.
 
 Legoknekten har gått hela vägen från skulpturen i Blender till three.js,
 i ett prov utanför spelet (`modeller/figurer/`, uppdraget i
@@ -171,7 +170,13 @@ ms per bild.
    Fästpunkterna står på samma ställen i alla sex, utom händerna, och
    föremålen på huvudet skalas med 0,75. En fil hämtas först när en klass
    behöver den (`hamta` i `figurNyckel` och `vandrare`).
-6. **Formerna i kod tas bort** för klasserna som har en glb.
+6. **Formerna i kod tas bort** för klasserna som har en glb. *Byggt
+   2026-12-16:* `KLASSER` är borta ur `modeller.ts`; tills en figur har
+   laddats, eller om den inte går att ladda, står en enkel kåpa med huva
+   (`vanlig`). Klassens färg (`modell.farg` i `data/klasser.json`) används
+   inte längre för klasserna, eftersom den är bakad. Skisserna `valt.html`
+   och den högra figuren i `figurer.html` visar formerna i kod ur en kopia,
+   `klient/skiss/modeller-tenn.ts`.
 
 ## Kvar att rätta i Blender
 

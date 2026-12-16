@@ -29,7 +29,9 @@ Vandrarna och varelserna blir enkla 3D-modeller med ljus och skuggor.
   kartan, staven. Varje klass har en egen kropp (`FORM` i
   `klient/src/modeller.ts`), och alla har ögon och en mantel med kappa i
   vandrarens färg (2026-11-24). De vänder sig och går mellan rummen i
-  stället för att hoppa.
+  stället för att hoppa. Sedan 2026-12-16 är klasserna figurer ur
+  Blender (`web/iso/modeller/`, docs/figurer-ur-blender.md) med egna
+  rörelser, och formerna i kod är borta.
 - Figurerna, socklarna och ormen ser målade ut (2026-11-24): en tunn
   mörk kontur, ett mörkt skal bakom varje del (`konturera` i
   `klient/src/modeller.ts`), och en yta där det som vetter uppåt fångar
@@ -124,7 +126,8 @@ längre.
   Örtkvinnan stav med en blomma och korg, Kartritaren en kartrulle,
   Ormtjusaren en orm kring halsen och en flöjt, Spårfinnaren hatt och
   käpp, Lyktbäraren en lysande lykta och Pilgrimen bredbrättad hatt och
-  stav med kalebass. Utan klasser bär alla en huva.
+  stav med kalebass. Utan klasser bär alla en huva. Sedan 2026-12-16 är
+  det figurerna ur Blender; tills en har laddats står en kåpa med huva.
 - Varelserna: Blekkryparen med sex ben, Ormynglet rest ur dammet,
   Fjällvakten i fjällrustning med sköld och spjut, Gallgasten som en
   genomskinlig grön skepnad i trasor och Benväktaren av ben och revben. En
@@ -201,7 +204,8 @@ längre.
 - Modellerna i `data/`: varje klass i `klasser.json` och varelse i
   `monster.json` har `modell` med `farg` (#rrggbb) och `storlek` (0,5–2).
   För en varelse är färgen kroppens, för en klass färgen på det klassen
-  bär. Formerna står i koden. Ändringar gäller efter Läs om innehållet,
+  bar (sedan figurerna ur Blender, 2026-12-16, är klassens färg bakad i
+  figuren och `farg` används inte för klasserna). Formerna står i koden. Ändringar gäller efter Läs om innehållet,
   eftersom färgen och storleken följer med tillståndet. Kontrollen säger
   till om en färg eller storlek är fel.
 
@@ -251,4 +255,4 @@ fem steg. Allt ritas i koden, utan bilder.
 
 - Formerna i `data/`: modellernas delar står i `klient/src/modeller.ts`.
   En ny klass eller varelse får en vanlig figur eller sitt tecken tills
-  någon bygger en form åt den där.
+  någon bygger en form åt den där, eller en figur ur Blender (`BLENDER`).

@@ -1028,8 +1028,8 @@ float puls() {
       const km = p.klassModell || {};
       const a = this.flytta(
         "v" + p.id,
-        klass + farg + "|" + foremal.join(",") + "|" + (km.farg || "") + "|" + (km.storlek || 1) + "|" + M.figurNyckel(klass),
-        () => M.miniatyr(skala(M.vandrare(klass, farg, foremal, km.farg), km.storlek), farg, km.storlek),
+        klass + farg + "|" + foremal.join(",") + "|" + (km.storlek || 1) + "|" + M.figurNyckel(klass),
+        () => M.miniatyr(skala(M.vandrare(klass, farg, foremal), km.storlek), farg, km.storlek),
         p.x, p.y, x, z,
       );
       a.dod = dod;

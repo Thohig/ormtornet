@@ -1,8 +1,8 @@
 // Sidan docs/skisser/valt.html: det som är valt för vandrarnas grafik.
-// Klasserna och varelserna byggs med spelets egen kod (src/modeller.ts),
-// som de ser ut i spelet nu.
+// Klasserna och varelserna byggs med spelets kod som den var innan klasserna
+// kom ur Blender 2026-12-16 (modeller-tenn.ts).
 import * as THREE from "three";
-import * as G from "../src/modeller";
+import * as G from "./modeller-tenn";
 import { KARTA_PPU, vy, starta } from "./scen";
 import { RORELSE_MS, rorelse, tillstandEffekter } from "../src/rorelser";
 

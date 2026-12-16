@@ -1,9 +1,10 @@
-// Modellerna på kartan snett ovanifrån: vandrarna med det deras klass bär,
-// och varelserna. Allt är enkla low-poly-former byggda i kod. Varje modell
+// Modellerna på kartan snett ovanifrån: vandrarna med det de bär, och
+// varelserna. Vandrarna är figurer ur Blender (glTF); varelserna, föremålen
+// och tillfälliga former är enkla low-poly-former byggda i kod. Varje modell
 // tittar mot +z och står på golvet (y = 0); kartan vrider och flyttar den.
 //
 // Klasserna och varelserna hittas med sitt id i data/klasser.json och
-// data/monster.json. En klass utan modell får en vanlig huva, och en
+// data/monster.json. En klass utan figur får en vanlig huva, och en
 // varelse utan modell visas med sitt tecken (se karta.ts).
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -174,13 +175,11 @@ export const SOCKEL = 0.1;
 
 // ---- Vandrarna ----
 
-// Vandrarna är mörka tennfigurer (väg C i docs/vandrarnas-grafik.md):
-// långa och smala, med små huvuden och en lätt framåtlutning, blek hud,
-// matta färger och trasiga fållar. Klassens kännetecken är stora, och
-// vandrarens färg sitter på det största: kåpan, rocken, kjolen eller
-// capen. Kläderna är koner som vidgar sig nedåt, så att de fångar
-// facklan, som lyser uppifrån. Ett svalt kantljus snett bakifrån skiljer
-// figuren från golvet.
+// Vandrarna är figurerna ur Blender (längre ned). Delarna här bygger kåpan
+// som står i stället tills en figur har laddats, i stil med de mörka
+// tennfigurerna som klasserna var förut (väg C i docs/vandrarnas-grafik.md):
+// lång och smal, lätt framåtlutad, med trasig fåll och ett svalt kantljus
+// snett bakifrån.
 
 const HUD = 0xb4ad9c; // blek och gråaktig
 const TRA = 0x6b4f2e;
@@ -306,216 +305,24 @@ function benpar(b: Kropp, farg: THREE.ColorRepresentation, hojd = 0.56): void {
   });
 }
 
-// Klassernas egna delar. f är vandrarens färg (tonad), kf klassens färg
-// ur data/klasser.json (tonad) eller klassens egen.
-type Klass = (b: Kropp, f: THREE.Color, kf: (egen: number) => THREE.Color) => void;
-const N = {
-  morkt: ton(0x4a4038),
-  lader: ton(0x8a6440),
-  tra: ton(0x9a7048),
-  jarn: ton(0xb0b4b6),
-  linne: ton(0xeee4cc),
-  ort: ton(0x5f8a3e),
-  guld: ton(0xc9a040),
-};
-
-const KLASSER: Record<string, Klass> = {
-  // Järnhatt med brätte, vapenrock i ens färg med ett kors, rund sköld i
-  // ens färg och ett kort svärd.
-  legoknekt(b, f, kf) {
-    benpar(b, N.lader);
-    const k = b.kropp;
-    k.add(d(lathe("lk", [[0.26, 0.5], [0.2, 1.0], [0.16, 1.12], [0.1, 1.16]]), N.jarn));
-    k.add(d(trasig("lk", [[0.36, 0.42], [0.3, 0.6], [0.22, 0.95], [0.17, 1.12], [0.1, 1.16]]), f));
-    k.add(d(lada(0.06, 0.4, 0.02), N.linne, 0, 0.78, 0.3), d(lada(0.24, 0.06, 0.02), N.linne, 0, 0.84, 0.29));
-    const h = huvud();
-    h.add(d(geo("järnhatt", () => new THREE.SphereGeometry(0.19, 10, 7).scale(1, 0.8, 1)), N.jarn, 0, 0.06, 0));
-    h.add(d(cyl("brätte", 0.33, 0.33, 0.03, 14), N.jarn, 0, 0.04, 0));
-    k.add(h);
-    const v = arm(b, N.jarn, 1, 0.35);
-    const svard = new THREE.Group();
-    svard.position.set(0, -0.5, 0.02);
-    svard.rotation.x = 0.45;
-    svard.add(d(lada(0.05, 0.62, 0.015), ton(0xc8ccd0), 0, 0.36, 0), d(lada(0.2, 0.035, 0.05), N.morkt, 0, 0.05, 0), d(cyl("fäste", 0.025, 0.025, 0.12, 5), N.lader, 0, -0.02, 0));
-    v.add(svard);
-    const sk = arm(b, N.jarn, -1, 0.55, 0.12, 0.46, 0.1);
-    const skold = new THREE.Group();
-    skold.position.set(0.02, -0.4, 0.04);
-    skold.rotation.x = Math.PI / 2 - 0.9;
-    skold.add(d(cyl("sköld", 0.27, 0.27, 0.05, 16), f), d(cyl("sköldkant", 0.29, 0.29, 0.035, 16), kf(0x9a7048), 0, -0.01, 0), d(klot(0.06, 8), N.jarn, 0, 0.04, 0));
-    sk.add(skold);
-    k.add(v, sk);
-  },
-  // Huva och kort cape i ens färg, framåtlutad, dolk i varje hand och en
-  // pung vid bältet.
-  tjuv(b, f, kf) {
-    benpar(b, N.morkt, 0.52);
-    const k = b.kropp;
-    k.rotation.x = 0.12;
-    k.position.z = -0.03;
-    const tunika = ton(0x6a6058);
-    k.add(d(lathe("tj", [[0.25, 0.48], [0.2, 0.75], [0.16, 1.0], [0.1, 1.14]]), tunika));
-    k.add(d(cyl("bälte", 0.245, 0.245, 0.06, 10), N.lader, 0, 0.62, 0), d(klot(0.07, 6), kf(0x8a6440), 0.17, 0.56, 0.12));
-    k.add(d(trasig("tj", [[0.4, 0.55], [0.32, 0.8], [0.22, 1.06], [0.12, 1.18]]), f));
-    const h = huvud();
-    h.position.y = 1.32;
-    h.add(d(kon(0.23, 0.42, 10, true), f, 0, 0.12, -0.04));
-    h.add(d(klot(0.2, 10), f, 0, 0.02, -0.04));
-    k.add(h);
-    [-1, 1].forEach((s) => {
-      const a = arm(b, tunika, s, 0.45, 0.35, 0.42, 0.25);
-      const dolk = d(lada(0.035, 0.26, 0.012), ton(0xd0d4d8), 0, -0.55, 0.03);
-      dolk.rotation.x = 0.45;
-      a.add(dolk);
-      k.add(a);
-    });
-  },
-  // Lång kjol och huvudduk i ens färg, ljus sjal, korg med örter på armen
-  // och en krokig stav med en knippa som hänger.
-  ortkvinna(b, f, kf) {
-    const k = b.kropp;
-    k.add(d(trasig("ok", [[0.42, 0.0], [0.36, 0.25], [0.26, 0.65], [0.18, 0.95], [0.1, 1.13]]), f));
-    const sjal = ton(0xc8b490);
-    k.add(d(lathe("oksjal", [[0.36, 0.74], [0.28, 0.92], [0.18, 1.08], [0.1, 1.16]], 12), sjal));
-    const snibb = d(kon(0.16, 0.36, 3), sjal, 0, 0.66, -0.22);
-    snibb.rotation.x = Math.PI + 0.25;
-    k.add(snibb);
-    const h = huvud();
-    h.add(d(geo("huvudduk", () => new THREE.SphereGeometry(0.2, 10, 7).scale(1, 1.05, 0.95)), f, 0, 0.04, -0.07));
-    h.add(d(kon(0.09, 0.2, 4), f, 0, -0.12, -0.17));
-    k.add(h);
-    const v = arm(b, f, -1, 0.35, 0.35, 0.46, 0.15);
-    const korg = new THREE.Group();
-    korg.position.set(0.02, -0.5, 0.1);
-    korg.rotation.x = 0.35;
-    korg.add(d(cyl("korg", 0.16, 0.12, 0.16, 10), N.tra));
-    korg.add(d(ring(0.14, 0.018, 4, 10, Math.PI), N.tra, 0, 0.08, 0));
-    for (let i = 0; i < 5; i++) korg.add(d(kon(0.04, 0.16, 4), N.ort, Math.cos(i * 1.3) * 0.08, 0.13, Math.sin(i * 1.3) * 0.08));
-    v.add(korg);
-    const h2 = arm(b, f, 1, 0.4, 0.1, 0.46, 0.15);
-    const stav = new THREE.Group();
-    stav.position.set(0, -0.48, 0.05);
-    stav.add(d(cyl("okstav", 0.028, 0.032, 1.5, 5), N.tra, 0, 0.3, 0));
-    stav.add(d(ring(0.1, 0.028, 4, 8, Math.PI * 1.2), N.tra, -0.1, 1.05, 0));
-    const knippa = d(kon(0.06, 0.2, 5), kf(0x5f8a3e), -0.19, 0.92, 0);
-    knippa.rotation.x = Math.PI;
-    stav.add(knippa);
-    stav.rotation.x = 0.4;
-    h2.add(stav);
-    k.add(v, h2);
-  },
-  // Lång rock i ens färg, platt mössa med en fjäder, kartor under armen,
-  // en kartrulle på ryggen och en fjäderpenna i handen.
-  kartritare(b, f, kf) {
-    benpar(b, N.morkt);
-    const k = b.kropp;
-    k.add(d(trasig("kr", [[0.38, 0.28], [0.3, 0.6], [0.2, 0.98], [0.15, 1.1], [0.1, 1.15]]), f));
-    k.add(d(cyl("krbälte", 0.255, 0.27, 0.05, 10), N.lader, 0, 0.78, 0));
-    k.add(d(lada(0.1, 0.36, 0.02), N.linne, 0, 0.88, 0.22));
-    const rulle = d(cyl("kartrulle", 0.08, 0.08, 0.72, 8), N.lader, 0, 0.95, -0.27);
-    rulle.rotation.z = 0.55;
-    k.add(rulle, d(cyl("rullock", 0.085, 0.085, 0.06, 8), N.guld, 0.2, 1.24, -0.27));
-    const h = huvud();
-    const mossa = ton(0x5a4a3c);
-    h.add(d(cyl("mössa", 0.19, 0.2, 0.09, 12), mossa, 0, 0.13, 0), d(cyl("mössbrätte", 0.27, 0.27, 0.025, 12), mossa, 0, 0.09, 0));
-    const fjader = d(kon(0.04, 0.38, 4), ton(0xe8e0c8), 0.14, 0.28, -0.05);
-    fjader.rotation.z = -0.6;
-    h.add(fjader);
-    k.add(h);
-    const v = arm(b, f, -1, 0.55, 0.25, 0.46, 0.15);
-    const kartor = new THREE.Group();
-    kartor.position.set(0.05, -0.38, 0.08);
-    kartor.rotation.z = Math.PI / 2;
-    const papper = kf(0xeee4cc);
-    for (let i = 0; i < 3; i++) kartor.add(d(cyl("karta", 0.045, 0.045, 0.4, 6), i === 1 ? papper.clone().multiplyScalar(0.85) : papper, 0, 0, i * 0.08 - 0.08));
-    v.add(kartor);
-    const h2 = arm(b, f, 1, 0.9, 0.2, 0.46, 0.2);
-    const penna = d(kon(0.03, 0.3, 4), ton(0xf0ead8), 0, -0.55, 0.1);
-    penna.rotation.x = 1.0;
-    h2.add(penna);
-    k.add(v, h2);
-  },
-  // Vida byxor, väst och stor turban i ens färg med en sten, flöjten mot
-  // munnen och korgen vid fötterna med ormen som reser sig.
-  ormtjusare(b, f, kf) {
-    const k = b.kropp;
-    [-1, 1].forEach((s) => {
-      const ben = new THREE.Group();
-      ben.position.set(s * 0.11, 0.56, 0);
-      const byxa = d(lathe("byxa", [[0.06, 0.0], [0.13, 0.1], [0.12, 0.4], [0.1, 0.56]], 8), N.linne, 0, -0.56, 0);
-      ben.add(byxa);
-      b.g.add(ben);
-      b.ben.push(ben);
-    });
-    k.add(d(trasig("ot", [[0.3, 0.5], [0.24, 0.75], [0.17, 1.02], [0.1, 1.14]], 10), f));
-    k.add(d(cyl("skärp", 0.275, 0.28, 0.1, 10), N.guld, 0, 0.62, 0));
-    const h = huvud();
-    for (let i = 0; i < 3; i++) {
-      const varv = d(ring(0.17 - i * 0.025, 0.07, 6, 12), f, 0, 0.1 + i * 0.07, 0);
-      varv.rotation.x = Math.PI / 2;
-      h.add(varv);
-    }
-    h.add(d(klot(0.13, 8), f, 0, 0.24, 0), d(klot(0.04, 6), ton(0x3fc0a0), 0, 0.12, 0.2));
-    k.add(h);
-    [-1, 1].forEach((s) => k.add(arm(b, ton(0xb0703e), s, 1.45, 0.35, 0.42, 0.05)));
-    const flojt = d(cyl("flöjt", 0.022, 0.03, 0.44, 6), N.tra, 0, 1.26, 0.26);
-    flojt.rotation.x = 1.25;
-    k.add(flojt);
-    const korg = new THREE.Group();
-    korg.position.set(0.22, 0, 0.16);
-    korg.add(d(lathe("ormkorg", [[0.1, 0], [0.15, 0.08], [0.13, 0.2], [0.1, 0.22]], 10), N.tra));
-    const orm = kf(0x6d8040);
-    korg.add(d(geo("korgorm", () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, 0.18, 0], [0.02, 0.35, 0.03], [-0.03, 0.5, 0.0], [0.0, 0.58, 0.06]].map(([x, y, z]) => new THREE.Vector3(x, y, z))), 16, 0.035, 6)), orm));
-    korg.add(d(geo("korgormhuvud", () => new THREE.SphereGeometry(0.05, 6, 6).scale(1, 0.7, 1.4)), orm, 0.0, 0.6, 0.09));
-    b.g.add(korg);
-  },
-  // Lång kåpa i ens färg, axelkrage, bred hatt med en pilgrimsmussla, hög
-  // stav med en kalebass och en väska på sidan.
-  pilgrim(b, f, kf) {
-    const k = b.kropp;
-    k.add(d(trasig("pg", [[0.4, 0.0], [0.34, 0.3], [0.24, 0.72], [0.17, 1.0], [0.1, 1.12]]), f));
-    const krage = ton(0x8a7a64);
-    k.add(d(lathe("pgkrage", [[0.34, 0.8], [0.26, 0.97], [0.16, 1.1], [0.1, 1.15]], 12), krage));
-    k.add(d(lada(0.16, 0.18, 0.08), N.lader, -0.27, 0.62, 0.05));
-    const rem = d(lada(0.04, 0.7, 0.02), N.lader, -0.05, 0.9, 0.23);
-    rem.rotation.z = -0.55;
-    k.add(rem);
-    const h = huvud();
-    const hatt = kf(0x6a5a48);
-    h.add(d(cyl("pghatt", 0.16, 0.19, 0.16, 12), hatt, 0, 0.17, 0));
-    const bratte = d(cyl("pgbrätte", 0.38, 0.38, 0.03, 16), hatt, 0, 0.09, 0);
-    bratte.rotation.x = -0.25;
-    h.add(bratte);
-    h.add(d(geo("mussla", () => new THREE.SphereGeometry(0.06, 6, 6).scale(1, 1, 0.4)), ton(0xf0e6d0), 0, 0.2, 0.17));
-    k.add(h);
-    k.add(arm(b, krage, -1, 0.2, 0.2));
-    const v = arm(b, krage, 1, 0.55, 0.15, 0.46, 0.1);
-    const stav = new THREE.Group();
-    stav.position.set(0, -0.48, 0.04);
-    stav.rotation.x = 0.55;
-    stav.add(d(cyl("pgstav", 0.03, 0.03, 1.9, 5), N.tra, 0, 0.5, 0), d(geo("kalebass", () => new THREE.SphereGeometry(0.07, 8, 6).scale(1, 1.3, 1)), ton(0xb08a40), 0.07, 1.18, 0));
-    v.add(stav);
-    k.add(v);
-  },
-};
-
-// En klass utan egen form får en enkel kåpa med huva.
-const VANLIG: Klass = (b, f) => {
-  benpar(b, N.morkt);
+// Tills figuren ur Blender har laddats, eller om den inte går att ladda,
+// står en enkel kåpa med huva i vandrarens färg f (tonad).
+function vanlig(b: Kropp, f: THREE.Color): void {
+  benpar(b, ton(0x4a4038));
   const k = b.kropp;
   k.add(d(trasig("vanlig", [[0.34, 0.4], [0.28, 0.65], [0.2, 0.98], [0.1, 1.14]]), f));
   const h = huvud();
   h.add(d(kon(0.23, 0.42, 10, true), f, 0, 0.12, -0.04), d(klot(0.2, 10), f, 0, 0.02, -0.04));
   k.add(h);
   [-1, 1].forEach((s) => k.add(arm(b, f, s, 0.2, 0.18)));
-};
+}
 
 // ---- Figurerna ur Blender ----
 //
 // Klasserna vars figur är modellerad i Blender och exporterad som glTF
 // (modeller/figurer/, docs/figurer-ur-blender.md). Filerna ligger i
 // klient/public/modeller/ och hamnar bredvid iso.js när det byggs. Tills en
-// fil har laddats, eller om den saknas, ritas klassens form i kod.
+// fil har laddats, eller om den saknas, står en enkel kåpa (vanlig).
 const BLENDER: Record<string, string> = {
   legoknekt: "legoknekten",
   tjuv: "tjuven",
@@ -715,9 +522,10 @@ function fastIFaste(rot: THREE.Object3D, foremal: string[]): void {
   });
 }
 
-// vandrare bygger en vandrare i färgen farg. klassFarg är färgen på något
-// klassen bär (modell.farg i klasser.json), annars klassens egen.
-export function vandrare(klass: string, farg: string, foremal: string[] = [], klassFarg?: string): Figur {
+// vandrare bygger en vandrare i färgen farg: klassens figur ur Blender, eller
+// en enkel kåpa tills den har laddats. Klassens egen färg (modell.farg i
+// klasser.json) är bakad i figurens bild och används inte.
+export function vandrare(klass: string, farg: string, foremal: string[] = []): Figur {
   const fil = BLENDER[klass];
   if (fil) hamta(fil);
   const ur = fil ? glb.get(fil) : undefined;
@@ -730,7 +538,7 @@ export function vandrare(klass: string, farg: string, foremal: string[] = [], kl
   b.g.rotation.x = 0.07;
   b.g.add(kropp);
   g.add(b.g);
-  (KLASSER[klass] || VANLIG)(b, ton(farg, true), (egen) => ton(klassFarg || egen));
+  vanlig(b, ton(farg, true));
   const lut = kropp.rotation.x;
   foremal.forEach((id) => fastPa(kropp, id, 0.04));
 

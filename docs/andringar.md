@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-16
 
+### Klassernas former i kod borta
+
+- Vandrarna är bara figurerna ur Blender. Tills en figur har laddats, eller
+  om den inte går att ladda, står en enkel kåpa med huva i vandrarens färg.
+- Klassens färg i `data/klasser.json` (`modell.farg`) ändrar inte längre
+  figuren; färgen är bakad i figurens bild. `storlek` gäller som förut.
+- Skissen `docs/skisser/valt.html` visar klasserna som de var i kod.
+
 ### Alla sex klasserna ur Blender
 
 - Tjuven, Örtkvinnan, Kartritaren, Ormtjusaren och Pilgrimen är nu också

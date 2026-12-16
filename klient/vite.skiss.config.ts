@@ -13,7 +13,7 @@ export default defineConfig({
     {
       name: "namngivna-delar",
       transform(code, id) {
-        if (!/(src\/modeller|skiss\/modeller-forr)\.ts$/.test(id)) return null;
+        if (!/(src\/modeller|skiss\/modeller-forr|skiss\/modeller-tenn)\.ts$/.test(id)) return null;
         return code.replace("g = gor();", "g = gor();\n    g.name = k;");
       },
     },
