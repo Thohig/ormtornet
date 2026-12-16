@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-16
 
+### Förklaringarna för de nya fällorna och varelserna
+
+- Kortet Sanningen i slutet förklarar nu också den sura pölen, tänderna,
+  fladdrarna, fjällhunden och ruvaren, på båda språken. De byggdes
+  2026-12-15 utan förklaring.
+- Kontrollen av datafilerna säger till om en fälla eller varelse saknar
+  förklaring (`validate.go`).
+
 ### Ledtrådarna pekar inte mot mitten
 
 - Kammaren ligger nästan var som helst, men fyra ledtrådar, ett nivåbyte

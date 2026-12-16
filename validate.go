@@ -328,6 +328,18 @@ func (d *Data) validate() []string {
 			}
 		}
 	}
+	// Kortet Sanningen förklarar allt vandraren har mött (explanations i
+	// reveal.go), så varje fälla och varelse behöver en förklaring.
+	for _, t := range d.Fallor {
+		if strings.TrimSpace(a.Forklaringar[t.ID]) == "" {
+			bad("avslojande.json", "forklaringar: fällan %q saknar förklaring", t.ID)
+		}
+	}
+	for _, t := range d.Monster.Typer {
+		if strings.TrimSpace(a.Forklaringar[t.ID]) == "" {
+			bad("avslojande.json", "forklaringar: varelsen %q saknar förklaring", t.ID)
+		}
+	}
 	if a.Forandring.PortStangsVar < 1 {
 		bad("avslojande.json", "forandring: port_stangs_var ska vara minst 1")
 	}
