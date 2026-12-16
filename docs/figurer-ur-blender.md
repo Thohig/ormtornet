@@ -183,8 +183,9 @@ ms per bild.
    skalade med 0,7 som vandrarna, utan spelarfärg och föremål. Varje
    varelse har klippen vila, gång, upp, anfall, träffad, garden och dod.
    Filen hämtas första gången varelsen syns (`varelseNyckel`), och tills
-   dess visar kartan varelsens tecken. Storleken är 1 för alla
-   (`modell.storlek`), så att skulpturerna står som i Blender; färgen och
+   dess visar kartan varelsens tecken. Storleken är 1 för alla utom
+   Ruvaren, 1,4 (`modell.storlek`), så att skulpturerna står som i
+   Blender; en genomskinlig del (Gallgasten) kastar ingen skugga; färgen och
    den lånade formen (`modell.farg` och `modell.form`) är borta ur
    `data/monster.json`. Formerna i kod (`VARELSER`) är borta ur
    `modeller.ts`, och skissen `figurer.html` visar dem ur

@@ -28,7 +28,7 @@ const VARELSER: Record<string, { farg: string; form?: string; storlek: number }>
   benvaktare: { farg: "#e8e0cc", storlek: 1 },
   fladdrare: { form: "gallgast", farg: "#5a5040", storlek: 1 },
   fjallhund: { form: "krypare", farg: "#6a7a58", storlek: 1 },
-  ruvare: { form: "yngel", farg: "#7a6040", storlek: 1 },
+  ruvare: { form: "yngel", farg: "#7a6040", storlek: 1.4 },
 };
 const KANT_VARELSE = "#7a2418"; // som i karta.ts
 const VILA_MS = 900;

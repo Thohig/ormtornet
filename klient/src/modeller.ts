@@ -384,14 +384,15 @@ function nyckel(fil: string | undefined): string {
 }
 
 // forbered byter glTF-materialen mot Lambert med samma bilder, som kartans
-// andra figurer, och låter figuren kasta skugga.
+// andra figurer, och låter figuren kasta skugga (utom de genomskinliga delarna).
 function forbered(g: GLTF): void {
   const byten = new Map<THREE.Material, THREE.Material>();
   g.scene.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
-    o.castShadow = true;
     o.frustumCulled = false; // rörelserna går utanför vilans gränser
     const m = o.material as THREE.MeshStandardMaterial;
+    // En genomskinlig del (spöket) kastar ingen skugga; skuggan blir annars hel.
+    o.castShadow = !m.transparent;
     let n = byten.get(m);
     if (!n) {
       n = new THREE.MeshLambertMaterial({

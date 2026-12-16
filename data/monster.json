@@ -192,7 +192,7 @@
         "guld": 50,
         "tecken": "R",
         "bild": "ruvare",
-        "modell": { "storlek": 1 },
+        "modell": { "storlek": 1.4 },
         "vandrar": 0,
         "kraft": 1,
         "forsvar": 3,

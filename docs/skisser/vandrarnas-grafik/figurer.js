@@ -165,8 +165,10 @@ function Ee(e) {
 	let t = /* @__PURE__ */ new Map();
 	e.scene.traverse((e) => {
 		if (!(e instanceof d)) return;
-		e.castShadow = !0, e.frustumCulled = !1;
-		let n = e.material, r = t.get(n);
+		e.frustumCulled = !1;
+		let n = e.material;
+		e.castShadow = !n.transparent;
+		let r = t.get(n);
 		r || (r = new u({
 			name: n.name,
 			map: n.map,
@@ -479,7 +481,7 @@ var H = "#ffcc66", Ne = 1300, U = [
 	ruvare: {
 		form: "yngel",
 		farg: "#7a6040",
-		storlek: 1
+		storlek: 1.4
 	}
 }, G = "#7a2418", K = 900, q = 1.9, Ie = 1600, J = (e) => document.getElementById(e), Y = J("f-klass"), X = () => Y ? Y.value : "legoknekt", Le = () => X().startsWith("v:");
 function Z(e) {

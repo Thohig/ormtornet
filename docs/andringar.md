@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-16
 
+### Ruvaren större och spöket utan skugga
+
+- Ruvaren har storleken 1,4 igen (`modell.storlek` i `data/monster.json`):
+  i storleken 1 var den en låg klump knappt större än sockeln, fast den
+  är "något stort".
+- En genomskinlig del av en figur ur Blender kastar ingen skugga, så
+  Gallgasten kastar inte längre en hel skugga på golvet.
+
 ### Varelsernas former i kod borta
 
 - Varelserna är bara figurerna ur Blender. Tills en figur har laddats
