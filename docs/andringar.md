@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-16
 
+### Skepnaden bleknar bort igen
+
+- Den grönaktiga skepnaden stiger och bleknar bort när den dör, som
+  rumskortet säger, i stället för att sväva kvar ovanför sockeln. Den
+  bleknade med formen i kod, men inte med figuren ur Blender
+  (`BLEKNAR` i `klient/src/modeller.ts`).
+
 ### Ruvaren större och spöket utan skugga
 
 - Ruvaren har storleken 1,4 igen (`modell.storlek` i `data/monster.json`):

@@ -418,7 +418,7 @@ function forbered(g: GLTF): void {
 // går av sig själva; dragen (gor) och fallet (dor) ställs på den tid i
 // klippet som svarar mot hur långt rörelsen har kommit, så att de följer
 // RORELSE_MS och DOD_MS i kartan oavsett hur långa klippen är.
-function blenderFigur(g: GLTF, farg: string, foremal: string[], skala = BLENDER_SKALA): Figur {
+function blenderFigur(g: GLTF, farg: string, foremal: string[], skala = BLENDER_SKALA, bleknar = false): Figur {
   const rot = SkeletonUtils.clone(g.scene);
   rot.scale.setScalar(skala);
   fastIFaste(rot, foremal);
@@ -449,6 +449,26 @@ function blenderFigur(g: GLTF, farg: string, foremal: string[], skala = BLENDER_
   let forr = -1;
   let aktiv = ""; // draget som spelas just nu (gor)
   let dod = false;
+  // En figur som bleknar när den dör får egna kopior av materialen, så att
+  // inte alla av samma slag bleknar, med den genomskinlighet de hade.
+  let bleka: [THREE.Material, number][] | null = null;
+  const blekna = (f: number) => {
+    if (!bleka) {
+      bleka = [];
+      rot.traverse((o) => {
+        if (!(o instanceof THREE.Mesh)) return;
+        const m = (o.material as THREE.Material).clone();
+        bleka!.push([m, m.opacity]);
+        m.transparent = true;
+        o.material = m;
+        o.castShadow = false;
+      });
+    }
+    // Den stiger först och bleknar sedan bort, under fallets sista två tredjedelar.
+    const kvar = 1 - ut(Math.max(0, (f - 0.33) / 0.67));
+    bleka.forEach(([m, o]) => (m.opacity = o * kvar));
+    rot.visible = kvar > 0.01;
+  };
   return {
     grupp,
     klipp: (slag) => klipp.has(slag),
@@ -481,6 +501,7 @@ function blenderFigur(g: GLTF, farg: string, foremal: string[], skala = BLENDER_
       klipp.forEach((h, namn) => h.setEffectiveWeight(namn === "dod" ? 1 : 0));
       stall("dod", f);
       mixer.update(0);
+      if (bleknar) blekna(f);
     },
   };
 }
@@ -691,6 +712,9 @@ const BLENDER_VARELSER: Record<string, string> = {
   ruvare: "ruvaren",
 };
 
+// Varelserna som bleknar bort när de dör, i stället för att bli liggande.
+const BLEKNAR = new Set(["gallgast"]);
+
 // varelseNyckel är en del av nyckeln för en varelses figur, så att kartan
 // bygger om figuren när filen har laddats. Den börjar också hämta filen.
 export function varelseNyckel(typ: string): string {
@@ -704,7 +728,7 @@ export function varelse(typ: string): Figur | null {
   if (!fil) return null;
   hamta(fil);
   const ur = glb.get(fil);
-  return ur ? blenderFigur(ur, "", []) : null;
+  return ur ? blenderFigur(ur, "", [], BLENDER_SKALA, BLEKNAR.has(typ)) : null;
 }
 
 // ---- Ormen ----

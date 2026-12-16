@@ -149,19 +149,19 @@ var Se = {
 	kartritare: "kartritaren",
 	ormtjusare: "ormtjusaren",
 	pilgrim: "pilgrimen"
-}, Ce = .7, N = .5, we = " spel spelarfarg", P = (() => {
+}, N = .7, P = .5, Ce = " spel spelarfarg", F = (() => {
 	let e = typeof document < "u" ? document.currentScript : null;
 	return e && e.src ? new URL("modeller/", e.src).href : "iso/modeller/";
-})(), F = /* @__PURE__ */ new Map(), I = /* @__PURE__ */ new Set(), L = [], R = null;
-function Te(e, t) {
-	L.push(e), t && (P = t);
+})(), I = /* @__PURE__ */ new Map(), L = /* @__PURE__ */ new Set(), R = [], z = null;
+function we(e, t) {
+	R.push(e), t && (F = t);
 }
-function z(e) {
-	I.has(e) || (I.add(e), R ?? (R = new t()), R.load(P + e + ".glb", (t) => {
-		Ee(t), F.set(e, t), L.forEach((e) => e());
+function B(e) {
+	L.has(e) || (L.add(e), z ?? (z = new t()), z.load(F + e + ".glb", (t) => {
+		Te(t), I.set(e, t), R.forEach((e) => e());
 	}, void 0, (t) => console.warn("Figuren " + e + " kunde inte laddas, en vanlig form används", t)));
 }
-function Ee(e) {
+function Te(e) {
 	let t = /* @__PURE__ */ new Map();
 	e.scene.traverse((e) => {
 		if (!(e instanceof d)) return;
@@ -173,7 +173,7 @@ function Ee(e) {
 			name: n.name,
 			map: n.map,
 			normalMap: n.normalMap,
-			normalScale: new v(N, N),
+			normalScale: new v(P, P),
 			color: n.color.clone(),
 			emissive: n.emissive.clone(),
 			emissiveIntensity: n.emissiveIntensity,
@@ -183,46 +183,54 @@ function Ee(e) {
 		}), t.set(n, r)), e.material = r;
 	});
 }
-function B(t, n, r, i = Ce) {
-	let a = e(t.scene);
-	a.scale.setScalar(i), Oe(a, r), a.traverse((e) => {
-		if (e instanceof d && e.material.name.endsWith(we)) {
+function V(t, n, r, i = N, a = !1) {
+	let o = e(t.scene);
+	o.scale.setScalar(i), De(o, r), o.traverse((e) => {
+		if (e instanceof d && e.material.name.endsWith(Ce)) {
 			let t = e.material.clone();
 			t.color.set(n), e.material = t;
 		}
 	});
-	let o = new p();
-	o.add(a);
-	let s = new te(a), c = /* @__PURE__ */ new Map();
+	let s = new p();
+	s.add(o);
+	let c = new te(o), l = /* @__PURE__ */ new Map();
 	t.animations.forEach((e) => {
-		let t = s.clipAction(e);
-		t.play(), t.setEffectiveWeight(+(e.name === "vila")), e.name !== "vila" && e.name !== "ga" && (t.paused = !0), c.set(e.name, t);
+		let t = c.clipAction(e);
+		t.play(), t.setEffectiveWeight(+(e.name === "vila")), e.name !== "vila" && e.name !== "ga" && (t.paused = !0), l.set(e.name, t);
 	});
-	let l = new Map([...c.keys()].map((e) => [e, +(e === "vila")])), u = (e, t) => {
-		let n = c.get(e);
+	let u = new Map([...l.keys()].map((e) => [e, +(e === "vila")])), f = (e, t) => {
+		let n = l.get(e);
 		n && (n.time = Math.max(0, Math.min(1, t)) * n.getClip().duration * .999);
-	}, f = -1, m = "", h = !1;
+	}, m = -1, h = "", g = !1, _ = null, v = (e) => {
+		_ || (_ = [], o.traverse((e) => {
+			if (!(e instanceof d)) return;
+			let t = e.material.clone();
+			_.push([t, t.opacity]), t.transparent = !0, e.material = t, e.castShadow = !1;
+		}));
+		let t = 1 - Ne(Math.max(0, (e - .33) / .67));
+		_.forEach(([e, n]) => e.opacity = n * t), o.visible = t > .01;
+	};
 	return {
-		grupp: o,
-		klipp: (e) => c.has(e),
+		grupp: s,
+		klipp: (e) => l.has(e),
 		steg(e, t) {
-			let n = f < 0 ? 0 : Math.min(.1, Math.max(0, (e - f) / 1e3));
-			if (f = e, h) return;
-			let r = m && c.has(m) ? m : t && c.has("ga") ? "ga" : "vila", i = Math.min(1, n / .15);
-			c.forEach((e, t) => {
-				let n = l.get(t) + (+(t === r) - l.get(t)) * i;
-				l.set(t, n), e.setEffectiveWeight(n);
-			}), s.update(n);
+			let n = m < 0 ? 0 : Math.min(.1, Math.max(0, (e - m) / 1e3));
+			if (m = e, g) return;
+			let r = h && l.has(h) ? h : t && l.has("ga") ? "ga" : "vila", i = Math.min(1, n / .15);
+			l.forEach((e, t) => {
+				let n = u.get(t) + (+(t === r) - u.get(t)) * i;
+				u.set(t, n), e.setEffectiveWeight(n);
+			}), c.update(n);
 		},
 		gor(e, t) {
-			c.has(e) && (u(e, t), m = t >= 1 ? "" : e);
+			l.has(e) && (f(e, t), h = t >= 1 ? "" : e);
 		},
 		dor(e) {
-			e <= 0 || !c.has("dod") || (h = !0, c.forEach((e, t) => e.setEffectiveWeight(+(t === "dod"))), u("dod", e), s.update(0));
+			e <= 0 || !l.has("dod") || (g = !0, l.forEach((e, t) => e.setEffectiveWeight(+(t === "dod"))), f("dod", e), c.update(0), a && v(e));
 		}
 	};
 }
-var De = [
+var Ee = [
 	{
 		ben: "faste_huvud",
 		vid: [
@@ -279,22 +287,22 @@ var De = [
 		nar: () => !0
 	}
 ];
-function Oe(e, t) {
+function De(e, t) {
 	if (!t.length) return;
 	e.updateMatrixWorld(!0);
 	let n = new p();
-	t.forEach((e) => V(n, e)), [...n.children].forEach((t) => {
-		let n = De.find((e) => e.nar(t.position)), r = e.getObjectByName(n.ben);
+	t.forEach((e) => H(n, e)), [...n.children].forEach((t) => {
+		let n = Ee.find((e) => e.nar(t.position)), r = e.getObjectByName(n.ben);
 		if (!r) return;
 		let i = new s(...n.vid), a = new s().setFromMatrixPosition(r.matrixWorld);
 		t.position.sub(i).multiplyScalar(n.skala ?? 1).add(a), t.scale.multiplyScalar(n.skala ?? 1), t.updateMatrixWorld(!0), r.attach(t);
 	});
 }
-function ke(e, t, n = []) {
+function Oe(e, t, n = []) {
 	let r = Se[e];
-	r && z(r);
-	let i = r ? F.get(r) : void 0;
-	if (i) return B(i, t, n);
+	r && B(r);
+	let i = r ? I.get(r) : void 0;
+	if (i) return V(i, t, n);
 	let a = new p(), o = new p(), s = {
 		g: new p(),
 		kropp: o,
@@ -303,18 +311,18 @@ function ke(e, t, n = []) {
 	};
 	s.g.scale.set(.9, 1.1, .9), s.g.rotation.x = .07, s.g.add(o), a.add(s.g), xe(s, k(t, !0));
 	let c = o.rotation.x;
-	return n.forEach((e) => V(o, e, .04)), {
+	return n.forEach((e) => H(o, e, .04)), {
 		grupp: a,
 		steg(e, t) {
 			let n = t ? Math.sin(e / 115) : 0;
 			s.ben.forEach((e, t) => e.rotation.x = (t ? -n : n) * .6), s.armar.forEach(({ a: e, fram: t, svang: r }, i) => e.rotation.x = t + (i % 2 ? n : -n) * r), o.position.y = t ? Math.abs(n) * .04 : Math.sin(e / 800) * .01, o.rotation.x = c + (t ? .05 : 0);
 		},
 		gor(e, t, n) {
-			Ae(s, e, t, n);
+			ke(s, e, t, n);
 		}
 	};
 }
-function Ae(e, t, n, r) {
+function ke(e, t, n, r) {
 	let i = Math.sin(Math.PI * n), a = Math.max(0, Math.min(1, n * 6, (1 - n) * 6));
 	if (e.armar.forEach(({ a: e, fram: o }) => {
 		let s = e.position.x > 0;
@@ -348,7 +356,7 @@ function Ae(e, t, n, r) {
 		e.ben.forEach((e, n) => e.rotation.x = Math.max(0, Math.sin(r / 60 + n * 2.1)) * .5 * t);
 	}
 }
-function V(e, t, n = 0) {
+function H(e, t, n = 0) {
 	let r = (t, r, i, a, o = 0, s = 0, c = 0) => {
 		t.position.set(r, i, a + Math.sign(a) * n), t.rotation.set(o, s, c), e.add(t);
 	};
@@ -409,7 +417,7 @@ function V(e, t, n = 0) {
 		}
 	}
 }
-var je = {
+var Ae = {
 	krypare: "blekkryparen",
 	yngel: "ormynglet",
 	fjallvakt: "fjallvakten",
@@ -418,23 +426,26 @@ var je = {
 	fladdrare: "fladdrarna",
 	fjallhund: "fjallhunden",
 	ruvare: "ruvaren"
-};
+}, je = /* @__PURE__ */ new Set(["gallgast"]);
 function Me(e) {
-	let t = je[e];
+	let t = Ae[e];
 	if (!t) return null;
-	z(t);
-	let n = F.get(t);
-	return n ? B(n, "", []) : null;
+	B(t);
+	let n = I.get(t);
+	return n ? V(n, "", [], N, je.has(e)) : null;
+}
+function Ne(e) {
+	return 1 - (1 - Math.min(1, Math.max(0, e))) ** 3;
 }
 // skiss/figurer.ts
-var H = "#ffcc66", Ne = 1300, U = [
+var U = "#ffcc66", Pe = 1300, W = [
 	"rostkrona",
 	"skold",
 	"amulett",
 	"kompass",
 	"vaska",
 	"rep"
-], Pe = [
+], Fe = [
 	"anfall",
 	"traffad",
 	"garden",
@@ -442,12 +453,12 @@ var H = "#ffcc66", Ne = 1300, U = [
 	"sok",
 	"drick",
 	"fast"
-], Fe = [
+], Ie = [
 	"upp",
 	"anfall",
 	"traffad",
 	"garden"
-], W = {
+], G = {
 	krypare: {
 		farg: "#d8d0bf",
 		storlek: 1
@@ -483,26 +494,26 @@ var H = "#ffcc66", Ne = 1300, U = [
 		farg: "#7a6040",
 		storlek: 1.4
 	}
-}, G = "#7a2418", K = 900, q = 1.9, Ie = 1600, J = (e) => document.getElementById(e), Y = J("f-klass"), X = () => Y ? Y.value : "legoknekt", Le = () => X().startsWith("v:");
-function Z(e) {
+}, K = "#7a2418", q = 900, J = 1.9, Le = 1600, Y = (e) => document.getElementById(e), X = Y("f-klass"), Z = () => X ? X.value : "legoknekt", Re = () => Z().startsWith("v:");
+function Q(e) {
 	let t = [{
 		slag: "vila",
-		ms: K
+		ms: q
 	}, {
 		slag: "ga",
-		ms: Ie
+		ms: Le
 	}];
 	return e.forEach((e) => t.push({
 		slag: e,
 		ms: o[e] || 900
 	}, {
 		slag: "vila",
-		ms: K
+		ms: q
 	})), t;
 }
-var Re = Z(Pe), ze = Z(Fe), Be = (e) => e.reduce((e, t) => e + t.ms, 0);
-function Q(e) {
-	let t = Le() ? ze : Re, n = e % Be(t);
+var ze = Q(Fe), Be = Q(Ie), Ve = (e) => e.reduce((e, t) => e + t.ms, 0);
+function He(e) {
+	let t = Re() ? Be : ze, n = e % Ve(t);
 	for (let e of t) {
 		if (n < e.ms) return {
 			slag: e.slag,
@@ -515,33 +526,33 @@ function Q(e) {
 		f: 0
 	};
 }
-function $(e, t, n, i) {
+function Ue(e, t, n, i) {
 	let a = e.grupp;
-	if (a.position.set(i * q, 0, -i * q), a.rotation.set(0, Math.PI / 4, 0), e.steg(t, n === "ga"), n === "vila" || n === "ga") return;
-	let o = Q(t).f;
+	if (a.position.set(i * J, 0, -i * J), a.rotation.set(0, Math.PI / 4, 0), e.steg(t, n === "ga"), n === "vila" || n === "ga") return;
+	let o = He(t).f;
 	e.klipp?.(n) || r(a, n, o, t), e.gor?.(n, o, t), o > .97 && e.gor?.(n, 1, t);
 }
-var Ve = J("f-drag"), He = J("f-slag");
-if (Ve) {
-	let e = re(Ve, 960, 420, 104, new s(0, .8, 0)), t = null, r = 0, o = () => {
-		let e = X();
-		if (!e.startsWith("v:")) return ke(e, H, U);
-		let t = e.slice(2), n = W[t], r = Me(t) || {
+var We = Y("f-drag"), $ = Y("f-slag");
+if (We) {
+	let e = re(We, 960, 420, 104, new s(0, .8, 0)), t = null, r = 0, o = () => {
+		let e = Z();
+		if (!e.startsWith("v:")) return Oe(e, U, W);
+		let t = e.slice(2), n = G[t], r = Me(t) || {
 			grupp: new p(),
 			steg: () => {}
 		};
-		return r.grupp.scale.setScalar(n.storlek), ue(r, G, n.storlek);
+		return r.grupp.scale.setScalar(n.storlek), ue(r, K, n.storlek);
 	}, c = () => {
 		t && [
 			t.glb,
 			t.kod,
 			t.dod
 		].forEach((t) => e.scen.remove(t.grupp));
-		let s = X(), c;
+		let s = Z(), c;
 		if (s.startsWith("v:")) {
-			let e = W[s.slice(2)], t = a(e.form || s.slice(2), e.farg);
-			t.grupp.scale.setScalar(e.storlek), c = n(t, G, e.storlek);
-		} else c = n(i(s, H, U), H);
+			let e = G[s.slice(2)], t = a(e.form || s.slice(2), e.farg);
+			t.grupp.scale.setScalar(e.storlek), c = n(t, K, e.storlek);
+		} else c = n(i(s, U, W), U);
 		t = {
 			glb: o(),
 			dod: o(),
@@ -552,16 +563,16 @@ if (Ve) {
 			t.dod
 		].forEach((t) => e.scen.add(t.grupp)), r = -1;
 	};
-	Te(c, "../../web/iso/modeller/"), c(), Y?.addEventListener("change", c), e.rita = (n) => {
+	we(c, "../../web/iso/modeller/"), c(), X?.addEventListener("change", c), e.rita = (n) => {
 		if (!t) return;
-		let { slag: i } = Q(n);
-		He && (He.textContent = i), $(t.glb, n, i, -1), $(t.kod, n, i, 1);
+		let { slag: i } = He(n);
+		$ && ($.textContent = i), Ue(t.glb, n, i, -1), Ue(t.kod, n, i, 1);
 		let a = t.dod;
 		a.grupp.position.set(0, 0, 0), a.grupp.rotation.set(0, Math.PI / 4, 0), r < 0 && (r = n);
 		let s = (n - r) % 3900;
 		if (s < 1300) a.steg(n, !1);
 		else {
-			let i = Math.min(1, (s - 1300) / Ne);
+			let i = Math.min(1, (s - 1300) / Pe);
 			if (a.steg(n, !1), a.dor) a.dor(i);
 			else {
 				let e = 1 - (1 - i) ** 3;
