@@ -17,15 +17,12 @@ import (
 //go:embed data/*.json data/en/*.json
 var embeddedData embed.FS
 
-// ModelLook är färgen och storleken på en modell på kartan snett ovanifrån
-// (klient/src/modeller.ts). Formen står i koden; utan modell används
-// modellens egen färg och storlek.
+// ModelLook är storleken på en figur på kartan snett ovanifrån
+// (klient/src/modeller.ts). Figuren kommer ur Blender; utan modell används
+// figurens egen storlek.
 type ModelLook struct {
-	Farg    string  `json:"farg,omitempty"`    // "#rrggbb": varelsens kropp, eller det klassen bär
-	Storlek float64 `json:"storlek,omitempty"` // 1 är modellens egen storlek
-	// Form lånar formen från en annan varelse, med dess id, tills varelsen
-	// har en egen i klient/src/modeller.ts.
-	Form string `json:"form,omitempty"`
+	Farg    string  `json:"farg,omitempty"`    // "#rrggbb": det klassen bär; används inte längre av figurerna
+	Storlek float64 `json:"storlek,omitempty"` // 1 är figurens egen storlek
 }
 
 // Trap är en fälla. Vad den gör styrs av id:t i koden; siffror och texter

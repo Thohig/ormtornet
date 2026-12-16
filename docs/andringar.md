@@ -6,6 +6,12 @@ spelar.
 
 ## 2026-12-16
 
+### Varelsernas former i kod borta
+
+- Varelserna är bara figurerna ur Blender. Tills en figur har laddats
+  visar kartan varelsens tecken, som för en varelse utan figur.
+- `modell.form` finns inte längre i `data/monster.json`.
+
 ### Varelsernas storlek ur Blender
 
 - Alla åtta varelser har storleken 1 (`modell.storlek` i

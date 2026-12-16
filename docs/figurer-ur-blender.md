@@ -1,6 +1,7 @@
 # Figurerna ur Blender
 
-Förslag 2026-12-16, och byggt samma dag: alla sex stegen under Steg.
+Förslag 2026-12-16, och byggt samma dag: alla sex stegen under Steg, och
+varelserna som steg 7.
 
 Legoknekten har gått hela vägen från skulpturen i Blender till three.js,
 i ett prov utanför spelet (`modeller/figurer/`, uppdraget i
@@ -177,6 +178,18 @@ ms per bild.
    inte längre för klasserna, eftersom den är bakad. Skisserna `valt.html`
    och den högra figuren i `figurer.html` visar formerna i kod ur en kopia,
    `klient/skiss/modeller-tenn.ts`.
+7. **Varelserna** ur Blender, de åtta i `data/monster.json`. *Byggt
+   2026-12-16:* `BLENDER_VARELSER` och `varelse(typ)` i `modeller.ts`,
+   skalade med 0,7 som vandrarna, utan spelarfärg och föremål. Varje
+   varelse har klippen vila, gång, upp, anfall, träffad, garden och dod.
+   Filen hämtas första gången varelsen syns (`varelseNyckel`), och tills
+   dess visar kartan varelsens tecken. Storleken är 1 för alla
+   (`modell.storlek`), så att skulpturerna står som i Blender; färgen och
+   den lånade formen (`modell.farg` och `modell.form`) är borta ur
+   `data/monster.json`. Formerna i kod (`VARELSER`) är borta ur
+   `modeller.ts`, och skissen `figurer.html` visar dem ur
+   `modeller-tenn.ts` bredvid figurerna ur Blender. Klippet `upp` används
+   inte än: en varelse som dyker upp rör sig som förut med `rorelse()`.
 
 ## Kvar att rätta i Blender
 

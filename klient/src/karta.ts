@@ -1044,8 +1044,8 @@ float puls() {
       const mm = m.modell || {};
       this.flytta(
         "m" + m.id,
-        "m" + typ + m.glyph + "|" + (mm.farg || "") + "|" + (mm.storlek || 1) + "|" + M.varelseNyckel(typ),
-        () => M.miniatyr(skala(M.varelse(typ, mm.farg, mm.form) || this.tecknad(m.glyph), mm.storlek), KANT_VARELSE, mm.storlek),
+        "m" + typ + m.glyph + "|" + (mm.storlek || 1) + "|" + M.varelseNyckel(typ),
+        () => M.miniatyr(skala(M.varelse(typ) || this.tecknad(m.glyph), mm.storlek), KANT_VARELSE, mm.storlek),
         m.x, m.y, x, z,
       );
       sedda.add("m" + m.id);
@@ -1057,8 +1057,8 @@ float puls() {
       const mm = m.modell || {};
       const a = this.flytta(
         "m" + m.id,
-        "m" + typ + m.glyph + "|" + (mm.farg || "") + "|" + (mm.storlek || 1) + "|" + M.varelseNyckel(typ),
-        () => M.miniatyr(skala(M.varelse(typ, mm.farg, mm.form) || this.tecknad(m.glyph), mm.storlek), KANT_VARELSE, mm.storlek),
+        "m" + typ + m.glyph + "|" + (mm.storlek || 1) + "|" + M.varelseNyckel(typ),
+        () => M.miniatyr(skala(M.varelse(typ) || this.tecknad(m.glyph), mm.storlek), KANT_VARELSE, mm.storlek),
         m.x, m.y, x, z,
       );
       a.dod = true;

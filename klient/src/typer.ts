@@ -35,12 +35,11 @@ export interface Vandrare {
   tillstand?: string[]; // det som syns på figuren: gift, morker, blick, guld
 }
 
-// Modell är färgen och storleken på en modell, från modell i klasser.json
-// och monster.json.
+// Modell är storleken på en figur, från modell i klasser.json och
+// monster.json (farg i klasser.json används inte längre).
 export interface Modell {
   farg?: string;
   storlek?: number;
-  form?: string; // en annan varelses form, tills varelsen har en egen
 }
 
 export interface Varelse {

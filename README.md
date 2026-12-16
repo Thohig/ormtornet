@@ -730,8 +730,9 @@ gallgasten ofta, ruvaren aldrig).
 Varelserna är åtta. Tre är lätta: fladdrarna är svåra att träffa men
 tål bara ett slag, fjällhunden anfaller nästan alltid men tål lite, och
 ruvaren lämnar aldrig sitt rum och låter en vara men tar tid att fälla och
-bär mycket guld. En varelse utan egen form på kartan kan låna en annans
-med `modell.form` i `data/monster.json`.
+bär mycket guld. På kartan är varelserna figurer ur Blender
+(docs/figurer-ur-blender.md); `modell.storlek` i `data/monster.json`
+gör en större eller mindre.
 
 Varelserna sköts alltid av tornet. Den som dör väntar rundan inte på.
 

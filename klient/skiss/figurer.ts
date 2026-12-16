@@ -86,7 +86,8 @@ if (el) {
     const k = klass();
     if (!k.startsWith("v:")) return G.vandrare(k, FARG, FOREMAL);
     const typ = k.slice(2), m = VARELSER[typ];
-    const f = G.varelse(typ, m.farg, m.form)!;
+    // Tills filen har laddats står en tom figur på sockeln.
+    const f = G.varelse(typ) || { grupp: new THREE.Group(), steg: () => {} };
     f.grupp.scale.setScalar(m.storlek);
     return G.miniatyr(f, KANT_VARELSE, m.storlek);
   };
