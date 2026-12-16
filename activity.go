@@ -21,12 +21,12 @@ import "time"
 const closeWarning = time.Minute
 
 // seen säger att någon är där på riktigt: en spelare som gör något, eller en
-// sida som syns på skärmen. Anropas med låset taget.
+// sida som syns på skärmen. Anropas med låset taget. Varningen släpps i
+// ShouldClose, som också skickar beskedet som tar bort den.
 func (g *Game) seen() {
 	now := time.Now()
 	g.lastActive = now
 	g.lastReal = now
-	g.closeAt = time.Time{}
 }
 
 // Touch är seen för den som inte redan har låset.

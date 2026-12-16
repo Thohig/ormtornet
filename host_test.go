@@ -70,8 +70,18 @@ func TestAutostopWarnsAMinuteBefore(t *testing.T) {
 		t.Fatal("ingen varning en minut innan")
 	}
 	g.Touch()
-	if !g.closeAt.IsZero() {
+	if g.ShouldClose(10*time.Minute, 12*time.Hour) || !g.closeAt.IsZero() {
 		t.Fatal("varningen släpptes inte när någon kom tillbaka")
+	}
+	cleared := false
+	for len(a.send) > 0 {
+		m := string(<-a.send)
+		if strings.Contains(m, `"besked"`) && strings.Contains(m, `"kvar":true`) && !strings.Contains(m, "en minut") {
+			cleared = true
+		}
+	}
+	if !cleared {
+		t.Fatal("beskedet som tar bort varningen kom inte")
 	}
 }
 

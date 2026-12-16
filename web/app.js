@@ -4,6 +4,8 @@
 const $ = (id) => document.getElementById(id);
 
 let ws = null;
+// Timern som ansluter igen när förbindelsen har brutits (connect).
+let reconnectTimer = 0;
 let state = null;
 let myName = "";
 let savedName = ""; // namnet som senast sparades i fliken och webbläsaren
@@ -251,10 +253,20 @@ function send(obj) {
 }
 
 function connect() {
+  clearTimeout(reconnectTimer);
+  reconnectTimer = 0;
+  if (ws) {
+    // En gammal sockel som ännu inte har stängts: den ska inte svara mer.
+    ws.onclose = null;
+    ws.onmessage = null;
+    ws.close();
+  }
   const proto = location.protocol === "https:" ? "wss:" : "ws:";
-  ws = new WebSocket(proto + "//" + location.host + "/ws");
+  const sock = new WebSocket(proto + "//" + location.host + "/ws");
+  ws = sock;
   savedName = ""; // spara namnet igen, med ny tid, när tornet svarar
   ws.onopen = () => {
+    if (ws !== sock) return;
     $("conn").textContent = "";
     // I lobbyn lämnar den som tappar förbindelsen sin plats, och tornet tar
     // emot hen som ny med namnet och välkomsten igen (Leave i game.go).
@@ -285,7 +297,7 @@ function connect() {
       return;
     }
     $("conn").textContent = t("anslutning_bruten");
-    setTimeout(connect, 2000);
+    reconnectTimer = setTimeout(connect, 2000);
   };
 }
 
@@ -347,7 +359,9 @@ function handle(msg) {
     case "besked":
       // Något om de andra eller om tornet: en rad i lobbyn, annars en stund
       // överst på sidan (docs/utan-loggen.md).
-      if (!state || state.phase === "lobby") lobbyLine(msg.text, msg.c);
+      // Ett tomt kvar-besked tar bort det som står kvar, var man än är.
+      if (msg.kvar && !msg.text) Besked.show("", msg.c, true);
+      else if (!state || state.phase === "lobby") lobbyLine(msg.text, msg.c);
       else Besked.show(msg.text, msg.c, msg.kvar);
       break;
     case "rum":
@@ -2434,7 +2448,17 @@ const Besked = (() => {
     if (!timer) next();
     else if (stay && !queue.length) next();
   }
-  return { show };
+  // clear tar bort allt, när man lämnar tornet.
+  function clear() {
+    queue.length = 0;
+    stay = null;
+    clearTimeout(timer);
+    timer = 0;
+    const box = $("besked");
+    box.classList.remove("syns");
+    box.hidden = true;
+  }
+  return { show, clear };
 })();
 
 // lobbyLine skriver en rad under Redo i lobbyn: välkomsten och de som
@@ -2476,6 +2500,9 @@ function enterTower() {
 // dropTower stänger förbindelsen till tornet och glömmer det sidan visste
 // om det, så att nästa torn börjar rent.
 function dropTower() {
+  clearTimeout(reconnectTimer);
+  reconnectTimer = 0;
+  Besked.clear(); // det gamla tornets besked hör inte till salen
   if (ws) {
     ws.onclose = null;
     ws.onmessage = null;
@@ -2612,6 +2639,9 @@ function backToStart() {
     toHall();
     return;
   }
+  clearTimeout(reconnectTimer);
+  reconnectTimer = 0;
+  Besked.clear();
   if (ws) {
     ws.onclose = null;
     ws.close();
@@ -3206,6 +3236,12 @@ const KEYS = {
 };
 document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  // Enter och mellanslag på en knapp eller i ett fält gör det knappen eller
+  // fältet gör, inte Redo. Under vandringen är de dragen, var fokus än står.
+  if ((e.key === "Enter" || e.key === " ") && e.target.closest) {
+    if (e.target.closest("input, textarea, select")) return;
+    if ((!state || state.phase !== "spel") && e.target.closest("button, a, [role=button]")) return;
+  }
   if (pressKey(e.key)) e.preventDefault();
 });
 
