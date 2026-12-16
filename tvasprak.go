@@ -134,10 +134,37 @@ func renderJSON(b []byte, lang string) []byte {
 	if !bytes.Contains(b, jsonStart) {
 		return b
 	}
-	b = bytes.ReplaceAll(b, jsonStart, []byte{markStart})
-	b = bytes.ReplaceAll(b, jsonSep, []byte{markSep})
-	b = bytes.ReplaceAll(b, jsonEnd, []byte{markEnd})
-	return renderBytes(b, langIndex(lang))
+	return renderBytes(unescapeMarks(b), langIndex(lang))
+}
+
+// unescapeMarks gör om markörerna som json.Marshal skrev som \u0002,
+// \u001f och \u0003 till sina tecken. Den följer JSON:s escapesekvenser, så
+// att ett bakstreck som en spelare skrev (kodat \\) följt av u0002 förblir
+// text och inte blir en markör som förstör JSON:en.
+func unescapeMarks(b []byte) []byte {
+	out := make([]byte, 0, len(b))
+	for i := 0; i < len(b); i++ {
+		if b[i] != '\\' || i+1 >= len(b) {
+			out = append(out, b[i])
+			continue
+		}
+		rest := b[i:]
+		switch {
+		case bytes.HasPrefix(rest, jsonStart):
+			out = append(out, markStart)
+			i += len(jsonStart) - 1
+		case bytes.HasPrefix(rest, jsonSep):
+			out = append(out, markSep)
+			i += len(jsonSep) - 1
+		case bytes.HasPrefix(rest, jsonEnd):
+			out = append(out, markEnd)
+			i += len(jsonEnd) - 1
+		default: // en annan escapesekvens: båda tecknen som de är
+			out = append(out, b[i], b[i+1])
+			i++
+		}
+	}
+	return out
 }
 
 // eachLang gör f på texten på varje språk och lägger ihop svaren. En text

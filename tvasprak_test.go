@@ -49,6 +49,13 @@ func TestRenderJSON(t *testing.T) {
 	if got := renderJSON([]byte(`{"a":"b"}`), langEn); string(got) != `{"a":"b"}` {
 		t.Errorf("utan markörer: %s", got)
 	}
+	// Ett namn med ett bakstreck före u0002 är text, inte en markör.
+	name := `a\u0002b`
+	b, _ = json.Marshal(map[string]any{"namn": name, "text": bi("hej", "hi")})
+	var n map[string]any
+	if err := json.Unmarshal(renderJSON(b, langEn), &n); err != nil || n["namn"] != name || n["text"] != "hi" {
+		t.Errorf("bakstreck i namnet: %v %v", err, n)
+	}
 }
 
 // Den tvåspråkiga datan har båda språken, och en markör väljer samma
