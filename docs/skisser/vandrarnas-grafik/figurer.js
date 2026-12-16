@@ -2,6 +2,13 @@ import { a as e, n as t, o as n, s as r, t as i } from "./rorelser.js";
 import { V as a, a as o, o as s } from "./GLTFLoader.js";
 // skiss/figurer.ts
 var c = "#ffcc66", l = 1300, u = [
+	"rostkrona",
+	"skold",
+	"amulett",
+	"kompass",
+	"vaska",
+	"rep"
+], d = [
 	"anfall",
 	"traffad",
 	"garden",
@@ -9,24 +16,24 @@ var c = "#ffcc66", l = 1300, u = [
 	"sok",
 	"drick",
 	"fast"
-], d = 900, f = 1.9, p = 1600, m = (e) => document.getElementById(e), h = [{
+], f = 900, p = 1.9, m = 1600, h = (e) => document.getElementById(e), g = [{
 	slag: "vila",
-	ms: d
+	ms: f
 }, {
 	slag: "ga",
-	ms: p
+	ms: m
 }];
-u.forEach((e) => h.push({
+d.forEach((e) => g.push({
 	slag: e,
 	ms: i[e]
 }, {
 	slag: "vila",
-	ms: d
+	ms: f
 }));
-var g = h.reduce((e, t) => e + t.ms, 0);
-function _(e) {
-	let t = e % g;
-	for (let e of h) {
+var _ = g.reduce((e, t) => e + t.ms, 0);
+function v(e) {
+	let t = e % _;
+	for (let e of g) {
 		if (t < e.ms) return {
 			slag: e.slag,
 			f: t / e.ms
@@ -38,24 +45,24 @@ function _(e) {
 		f: 0
 	};
 }
-function v(e, n, r, i) {
+function y(e, n, r, i) {
 	let a = e.grupp;
-	if (a.position.set(i * f, 0, -i * f), a.rotation.set(0, Math.PI / 4, 0), e.steg(n, r === "ga"), r === "vila" || r === "ga") return;
-	let o = _(n).f;
+	if (a.position.set(i * p, 0, -i * p), a.rotation.set(0, Math.PI / 4, 0), e.steg(n, r === "ga"), r === "vila" || r === "ga") return;
+	let o = v(n).f;
 	e.klipp?.(r) || t(a, r, o, n), e.gor?.(r, o, n), o > .97 && e.gor?.(r, 1, n);
 }
-var y = m("f-drag"), b = m("f-slag");
-if (y) {
-	let t = s(y, 960, 420, 104, new a(0, .8, 0)), i = null, o = 0, u = () => {
+var b = h("f-drag"), x = h("f-slag");
+if (b) {
+	let t = s(b, 960, 420, 104, new a(0, .8, 0)), i = null, o = 0, d = () => {
 		i && [
 			i.glb,
 			i.kod,
 			i.dod
 		].forEach((e) => t.scen.remove(e.grupp));
-		let e = n(r("legoknekt", c), c);
+		let e = n(r("legoknekt", c, u), c);
 		i = {
-			glb: r("legoknekt", c),
-			dod: r("legoknekt", c),
+			glb: r("legoknekt", c, u),
+			dod: r("legoknekt", c, u),
 			kod: e
 		}, [
 			i.glb,
@@ -63,10 +70,10 @@ if (y) {
 			i.dod
 		].forEach((e) => t.scen.add(e.grupp)), o = -1;
 	};
-	u(), e(u, "../../web/iso/modeller/"), t.rita = (e) => {
+	d(), e(d, "../../web/iso/modeller/"), t.rita = (e) => {
 		if (!i) return;
-		let { slag: n } = _(e);
-		b && (b.textContent = n), v(i.glb, e, n, -1), v(i.kod, e, n, 1);
+		let { slag: n } = v(e);
+		x && (x.textContent = n), y(i.glb, e, n, -1), y(i.kod, e, n, 1);
 		let a = i.dod;
 		a.grupp.position.set(0, 0, 0), a.grupp.rotation.set(0, Math.PI / 4, 0), o < 0 && (o = e);
 		let s = (e - o) % 3900;
@@ -79,7 +86,7 @@ if (y) {
 				a.grupp.rotation.x += e * Math.PI * .48;
 			}
 			if (s > 3800) {
-				let n = r("legoknekt", c);
+				let n = r("legoknekt", c, u);
 				t.scen.remove(a.grupp), t.scen.add(n.grupp), i.dod = n, o = e;
 			}
 		}

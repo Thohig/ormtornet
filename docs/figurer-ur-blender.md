@@ -155,7 +155,11 @@ ms per bild.
    `RORELSE_MS` och `DOD_MS` gäller. Dragen glider in och ut på 0,15 s.
    `docs/skisser/figurer.html` spelar alla drag och fallet bredvid formen
    i kod.
-3. **Föremålen** i fästpunkterna.
+3. **Föremålen** i fästpunkterna. *Byggt 2026-12-16:* `fastIFaste` i `modeller.ts`
+   bygger föremålen med `fastPa` och flyttar vart och ett från sin punkt
+   på figuren i kod (huvudet, ryggen, bröstet, bältet fram eller en sida,
+   `FASTEN`) till motsvarande fäste. Fästena står rakt i vilan, så inga
+   förskjutningar behövde mätas.
 4. **Konturen** för skinnade figurer.
 5. **De andra fem klasserna** med samma skript, när skulpturerna är
    klara, och klippen delade om skeletten är lika.

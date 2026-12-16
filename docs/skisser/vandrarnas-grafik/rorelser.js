@@ -1,8 +1,8 @@
-import { B as e, C as t, E as n, F as r, I as i, L as a, M as o, N as s, P as c, R as l, S as u, T as d, V as f, _ as p, b as m, c as ee, g as h, h as g, m as te, r as ne, s as _, t as re, u as v, v as ie, w as y, x as ae, y as b, z as x } from "./GLTFLoader.js";
+import { B as e, C as t, E as n, F as r, I as i, L as a, M as o, N as s, P as c, R as l, S as u, T as d, V as f, _ as p, b as m, c as ee, g as h, h as g, m as _, r as te, s as v, t as ne, u as y, v as re, w as b, x as ie, y as x, z as S } from "./GLTFLoader.js";
 // src/modeller.ts
-var S = /* @__PURE__ */ new Map();
-function C(e, t = {}) {
-	let n = new g(e), r = n.getHexString() + JSON.stringify(t), i = S.get(r);
+var C = /* @__PURE__ */ new Map();
+function w(e, t = {}) {
+	let n = new g(e), r = n.getHexString() + JSON.stringify(t), i = C.get(r);
 	return i || (i = new d({
 		color: n,
 		flatShading: !0,
@@ -10,55 +10,55 @@ function C(e, t = {}) {
 		transparent: t.opacity !== void 0,
 		opacity: t.opacity ?? 1,
 		side: t.opacity === void 0 ? 0 : 2
-	}), w(i), S.set(r, i)), i;
+	}), T(i), C.set(r, i)), i;
 }
-function w(e) {
+function T(e) {
 	e.onBeforeCompile = (e) => {
 		e.fragmentShader = e.fragmentShader.replace("#include <opaque_fragment>", "{\n        vec3 mV = isOrthographic ? vec3(0.0, 0.0, 1.0) : normalize(vViewPosition);\n        float mKant = clamp(dot(normal, mV), 0.0, 1.0);\n        float mUpp = dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));\n        outgoingLight *= mix(0.3, 1.0, smoothstep(0.12, 0.6, mKant));\n        outgoingLight *= 1.0 - 0.4 * clamp(-mUpp, 0.0, 1.0);\n        outgoingLight += diffuseColor.rgb * 0.28 * smoothstep(0.45, 0.9, mUpp);\n      }\n      #include <opaque_fragment>");
 	}, e.customProgramCacheKey = () => "malad";
 }
-var oe = new y({
+var E = new b({
 	color: 1446156,
 	side: 1
 });
-oe.onBeforeCompile = (e) => {
+E.onBeforeCompile = (e) => {
 	e.vertexShader = e.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n	transformed += normalize(normal) * 0.016;");
 };
-function se(e) {
+function ae(e) {
 	let n = [];
 	e.traverse((e) => {
 		e instanceof t && !(e instanceof s) && e.material instanceof d && !e.material.transparent && n.push(e);
 	}), n.forEach((e) => {
-		let n = new t(e.geometry, oe);
+		let n = new t(e.geometry, E);
 		n.userData.kontur = !0, e.add(n);
 	});
 }
-function ce(e) {
-	let t = "lys" + new g(e).getHexString(), n = S.get(t);
-	return n || (n = new y({ color: e }), S.set(t, n)), n;
+function D(e) {
+	let t = "lys" + new g(e).getHexString(), n = C.get(t);
+	return n || (n = new b({ color: e }), C.set(t, n)), n;
 }
-var T = /* @__PURE__ */ new Map();
-function E(e, t) {
-	let n = T.get(e);
-	return n || (n = t(), n.name = e, T.set(e, n)), n;
+var O = /* @__PURE__ */ new Map();
+function k(e, t) {
+	let n = O.get(e);
+	return n || (n = t(), n.name = e, O.set(e, n)), n;
 }
-function D(e, n, r = 0, i = 0, a = 0) {
+function A(e, n, r = 0, i = 0, a = 0) {
 	let o = new t(e, n);
 	return o.position.set(r, i, a), o.castShadow = !0, o;
 }
-function le(e, t, n = 1) {
-	let r = new b(), i = new b();
-	i.add(D(E("sockel", () => new p(.45, .5, .09, 24)), C(3880755), 0, .045, 0)), i.add(D(E("sockelkant", () => new p(.505, .505, .035, 24)), C(t), 0, .03, 0)), i.add(D(E("sockeltopp", () => new p(.44, .44, .012, 24)), C(4866100), 0, .093, 0)), i.scale.setScalar(Math.max(.85, Math.min(1.6, n))), i.children.forEach((e) => e.receiveShadow = !0);
-	let a = new b();
-	return a.add(e.grupp), a.position.y = O, r.add(i, a), r.userData.modell = a, se(r), {
+function oe(e, t, n = 1) {
+	let r = new x(), i = new x();
+	i.add(A(k("sockel", () => new p(.45, .5, .09, 24)), w(3880755), 0, .045, 0)), i.add(A(k("sockelkant", () => new p(.505, .505, .035, 24)), w(t), 0, .03, 0)), i.add(A(k("sockeltopp", () => new p(.44, .44, .012, 24)), w(4866100), 0, .093, 0)), i.scale.setScalar(Math.max(.85, Math.min(1.6, n))), i.children.forEach((e) => e.receiveShadow = !0);
+	let a = new x();
+	return a.add(e.grupp), a.position.y = se, r.add(i, a), r.userData.modell = a, ae(r), {
 		grupp: r,
 		steg: e.steg,
 		dor: e.dor,
 		gor: e.gor
 	};
 }
-var O = .1, k = 11840924, ue = 7032622, de = 10132114;
-function A(e, t = !1) {
+var se = .1, j = 11840924, ce = 7032622, le = 10132114;
+function M(e, t = !1) {
 	let n = new g(e), r = {
 		h: 0,
 		s: 0,
@@ -66,8 +66,8 @@ function A(e, t = !1) {
 	};
 	return n.getHSL(r), t ? n.setHSL(r.h, r.s * .8, r.l * .72) : n.setHSL(r.h, r.s * .55, r.l * .62);
 }
-function fe(e) {
-	let t = new g(e), n = "kant" + t.getHexString(), r = S.get(n);
+function ue(e) {
+	let t = new g(e), n = "kant" + t.getHexString(), r = C.get(n);
 	if (!r) {
 		let e = new d({
 			color: t,
@@ -75,19 +75,19 @@ function fe(e) {
 		});
 		e.onBeforeCompile = (e) => {
 			e.fragmentShader = e.fragmentShader.replace("#include <opaque_fragment>", "{\n        vec3 mV = isOrthographic ? vec3(0.0, 0.0, 1.0) : normalize(vViewPosition);\n        float mKant = clamp(dot(normal, mV), 0.0, 1.0);\n        float mUpp = dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));\n        outgoingLight *= mix(0.3, 1.0, smoothstep(0.12, 0.6, mKant));\n        outgoingLight *= 1.0 - 0.4 * clamp(-mUpp, 0.0, 1.0);\n        outgoingLight += diffuseColor.rgb * 0.28 * smoothstep(0.45, 0.9, mUpp);\n        vec3 kL = normalize((viewMatrix * vec4(-0.7, 0.45, -0.7, 0.0)).xyz);\n        float kKant = pow(1.0 - mKant, 2.0);\n        outgoingLight += vec3(0.55, 0.68, 0.95) * 1.15 * kKant * clamp(dot(normal, kL) + 0.35, 0.0, 1.0);\n      }\n      #include <opaque_fragment>");
-		}, e.customProgramCacheKey = () => "maladKant", r = e, S.set(n, r);
+		}, e.customProgramCacheKey = () => "maladKant", r = e, C.set(n, r);
 	}
 	return r;
 }
-function j(e, t, n = 0, r = 0, i = 0) {
-	return D(e, t instanceof u ? t : fe(t), n, r, i);
+function N(e, t, n = 0, r = 0, i = 0) {
+	return A(e, t instanceof u ? t : ue(t), n, r, i);
 }
-function M(t, n, r = 10) {
-	return E("lathe" + t, () => new ae(n.map(([t, n]) => new e(t, n)), r));
+function P(t, n, r = 10) {
+	return k("lathe" + t, () => new ie(n.map(([t, n]) => new e(t, n)), r));
 }
-function N(t, n, r = 12) {
-	return E("trasig" + t, () => {
-		let t = new ae(n.map(([t, n]) => new e(t, n)), r), i = t.attributes.position, a = n[0][1];
+function F(t, n, r = 12) {
+	return k("trasig" + t, () => {
+		let t = new ie(n.map(([t, n]) => new e(t, n)), r), i = t.attributes.position, a = n[0][1];
 		for (let e = 0; e < i.count; e++) {
 			if (i.getY(e) > a + .001) continue;
 			let t = Math.atan2(i.getX(e), i.getZ(e));
@@ -96,181 +96,181 @@ function N(t, n, r = 12) {
 		return t.computeVertexNormals(), t;
 	});
 }
-function P(e, t, n, r, i = 8) {
-	return E(`cyl${e}|${t}|${n}|${r}|${i}`, () => new p(t, n, r, i));
+function I(e, t, n, r, i = 8) {
+	return k(`cyl${e}|${t}|${n}|${r}|${i}`, () => new p(t, n, r, i));
 }
-function F(e, t = 10) {
-	return E(`klot${e}|${t}`, () => new c(e, t, Math.max(6, t - 3)));
+function L(e, t = 10) {
+	return k(`klot${e}|${t}`, () => new c(e, t, Math.max(6, t - 3)));
 }
-function I(e, t, n) {
-	return E(`låda${e}|${t}|${n}`, () => new v(e, t, n));
+function R(e, t, n) {
+	return k(`låda${e}|${t}|${n}`, () => new y(e, t, n));
 }
-function L(e, t, n, r = !1) {
-	return E(`kon${e}|${t}|${n}|${r}`, () => new h(e, t, n, 1, r));
+function z(e, t, n, r = !1) {
+	return k(`kon${e}|${t}|${n}|${r}`, () => new h(e, t, n, 1, r));
 }
-function R(e, t, n, r, i = Math.PI * 2) {
-	return E(`ring${e}|${t}|${n}|${r}|${i}`, () => new l(e, t, n, r, i));
+function B(e, t, n, r, i = Math.PI * 2) {
+	return k(`ring${e}|${t}|${n}|${r}|${i}`, () => new l(e, t, n, r, i));
 }
-function z(e, t, n, r, i = .15, a = .46, o = .5) {
-	let s = new b();
-	return s.position.set(n * .22, 1.08, 0), s.add(j(P("arm", .06, .05, a, 6), t, 0, -a / 2, 0)), s.add(j(F(.055, 6), k, 0, -a - .02, 0)), s.rotation.set(-r, 0, n * i), e.armar.push({
+function V(e, t, n, r, i = .15, a = .46, o = .5) {
+	let s = new x();
+	return s.position.set(n * .22, 1.08, 0), s.add(N(I("arm", .06, .05, a, 6), t, 0, -a / 2, 0)), s.add(N(L(.055, 6), j, 0, -a - .02, 0)), s.rotation.set(-r, 0, n * i), e.armar.push({
 		a: s,
 		fram: -r,
 		svang: o
 	}), s;
 }
-function B() {
-	let e = new b();
-	return e.position.y = 1.36, e.scale.setScalar(.82), e.add(j(F(.17), k)), e.add(j(F(.028, 5), 1709072, -.06, .02, .15), j(F(.028, 5), 1709072, .06, .02, .15)), e;
+function H() {
+	let e = new x();
+	return e.position.y = 1.36, e.scale.setScalar(.82), e.add(N(L(.17), j)), e.add(N(L(.028, 5), 1709072, -.06, .02, .15), N(L(.028, 5), 1709072, .06, .02, .15)), e;
 }
-function V(e, t, n = .56) {
-	let r = A(4866104);
+function U(e, t, n = .56) {
+	let r = M(4866104);
 	[-1, 1].forEach((i) => {
-		let a = new b();
-		a.position.set(i * .1, n, 0), a.add(j(P("ben", .075, .065, n, 6), t, 0, -n / 2, 0)), a.add(j(I(.13, .07, .2), r, 0, -n + .035, .03)), e.g.add(a), e.ben.push(a);
+		let a = new x();
+		a.position.set(i * .1, n, 0), a.add(N(I("ben", .075, .065, n, 6), t, 0, -n / 2, 0)), a.add(N(R(.13, .07, .2), r, 0, -n + .035, .03)), e.g.add(a), e.ben.push(a);
 	});
 }
-var H = {
-	morkt: A(4866104),
-	lader: A(9069632),
-	tra: A(10121288),
-	jarn: A(11580598),
-	linne: A(15656140),
-	ort: A(6261310),
-	guld: A(13213760)
-}, pe = {
+var W = {
+	morkt: M(4866104),
+	lader: M(9069632),
+	tra: M(10121288),
+	jarn: M(11580598),
+	linne: M(15656140),
+	ort: M(6261310),
+	guld: M(13213760)
+}, de = {
 	legoknekt(e, t, n) {
-		V(e, H.lader);
+		U(e, W.lader);
 		let r = e.kropp;
-		r.add(j(M("lk", [
+		r.add(N(P("lk", [
 			[.26, .5],
 			[.2, 1],
 			[.16, 1.12],
 			[.1, 1.16]
-		]), H.jarn)), r.add(j(N("lk", [
+		]), W.jarn)), r.add(N(F("lk", [
 			[.36, .42],
 			[.3, .6],
 			[.22, .95],
 			[.17, 1.12],
 			[.1, 1.16]
-		]), t)), r.add(j(I(.06, .4, .02), H.linne, 0, .78, .3), j(I(.24, .06, .02), H.linne, 0, .84, .29));
-		let i = B();
-		i.add(j(E("järnhatt", () => new c(.19, 10, 7).scale(1, .8, 1)), H.jarn, 0, .06, 0)), i.add(j(P("brätte", .33, .33, .03, 14), H.jarn, 0, .04, 0)), r.add(i);
-		let a = z(e, H.jarn, 1, .35), o = new b();
-		o.position.set(0, -.5, .02), o.rotation.x = .45, o.add(j(I(.05, .62, .015), A(13159632), 0, .36, 0), j(I(.2, .035, .05), H.morkt, 0, .05, 0), j(P("fäste", .025, .025, .12, 5), H.lader, 0, -.02, 0)), a.add(o);
-		let s = z(e, H.jarn, -1, .55, .12, .46, .1), l = new b();
-		l.position.set(.02, -.4, .04), l.rotation.x = Math.PI / 2 - .9, l.add(j(P("sköld", .27, .27, .05, 16), t), j(P("sköldkant", .29, .29, .035, 16), n(10121288), 0, -.01, 0), j(F(.06, 8), H.jarn, 0, .04, 0)), s.add(l), r.add(a, s);
+		]), t)), r.add(N(R(.06, .4, .02), W.linne, 0, .78, .3), N(R(.24, .06, .02), W.linne, 0, .84, .29));
+		let i = H();
+		i.add(N(k("järnhatt", () => new c(.19, 10, 7).scale(1, .8, 1)), W.jarn, 0, .06, 0)), i.add(N(I("brätte", .33, .33, .03, 14), W.jarn, 0, .04, 0)), r.add(i);
+		let a = V(e, W.jarn, 1, .35), o = new x();
+		o.position.set(0, -.5, .02), o.rotation.x = .45, o.add(N(R(.05, .62, .015), M(13159632), 0, .36, 0), N(R(.2, .035, .05), W.morkt, 0, .05, 0), N(I("fäste", .025, .025, .12, 5), W.lader, 0, -.02, 0)), a.add(o);
+		let s = V(e, W.jarn, -1, .55, .12, .46, .1), l = new x();
+		l.position.set(.02, -.4, .04), l.rotation.x = Math.PI / 2 - .9, l.add(N(I("sköld", .27, .27, .05, 16), t), N(I("sköldkant", .29, .29, .035, 16), n(10121288), 0, -.01, 0), N(L(.06, 8), W.jarn, 0, .04, 0)), s.add(l), r.add(a, s);
 	},
 	tjuv(e, t, n) {
-		V(e, H.morkt, .52);
+		U(e, W.morkt, .52);
 		let r = e.kropp;
 		r.rotation.x = .12, r.position.z = -.03;
-		let i = A(6971480);
-		r.add(j(M("tj", [
+		let i = M(6971480);
+		r.add(N(P("tj", [
 			[.25, .48],
 			[.2, .75],
 			[.16, 1],
 			[.1, 1.14]
-		]), i)), r.add(j(P("bälte", .245, .245, .06, 10), H.lader, 0, .62, 0), j(F(.07, 6), n(9069632), .17, .56, .12)), r.add(j(N("tj", [
+		]), i)), r.add(N(I("bälte", .245, .245, .06, 10), W.lader, 0, .62, 0), N(L(.07, 6), n(9069632), .17, .56, .12)), r.add(N(F("tj", [
 			[.4, .55],
 			[.32, .8],
 			[.22, 1.06],
 			[.12, 1.18]
 		]), t));
-		let a = B();
-		a.position.y = 1.32, a.add(j(L(.23, .42, 10, !0), t, 0, .12, -.04)), a.add(j(F(.2, 10), t, 0, .02, -.04)), r.add(a), [-1, 1].forEach((t) => {
-			let n = z(e, i, t, .45, .35, .42, .25), a = j(I(.035, .26, .012), A(13685976), 0, -.55, .03);
+		let a = H();
+		a.position.y = 1.32, a.add(N(z(.23, .42, 10, !0), t, 0, .12, -.04)), a.add(N(L(.2, 10), t, 0, .02, -.04)), r.add(a), [-1, 1].forEach((t) => {
+			let n = V(e, i, t, .45, .35, .42, .25), a = N(R(.035, .26, .012), M(13685976), 0, -.55, .03);
 			a.rotation.x = .45, n.add(a), r.add(n);
 		});
 	},
 	ortkvinna(e, t, n) {
 		let r = e.kropp;
-		r.add(j(N("ok", [
+		r.add(N(F("ok", [
 			[.42, 0],
 			[.36, .25],
 			[.26, .65],
 			[.18, .95],
 			[.1, 1.13]
 		]), t));
-		let i = A(13153424);
-		r.add(j(M("oksjal", [
+		let i = M(13153424);
+		r.add(N(P("oksjal", [
 			[.36, .74],
 			[.28, .92],
 			[.18, 1.08],
 			[.1, 1.16]
 		], 12), i));
-		let a = j(L(.16, .36, 3), i, 0, .66, -.22);
+		let a = N(z(.16, .36, 3), i, 0, .66, -.22);
 		a.rotation.x = Math.PI + .25, r.add(a);
-		let o = B();
-		o.add(j(E("huvudduk", () => new c(.2, 10, 7).scale(1, 1.05, .95)), t, 0, .04, -.07)), o.add(j(L(.09, .2, 4), t, 0, -.12, -.17)), r.add(o);
-		let s = z(e, t, -1, .35, .35, .46, .15), l = new b();
-		l.position.set(.02, -.5, .1), l.rotation.x = .35, l.add(j(P("korg", .16, .12, .16, 10), H.tra)), l.add(j(R(.14, .018, 4, 10, Math.PI), H.tra, 0, .08, 0));
-		for (let e = 0; e < 5; e++) l.add(j(L(.04, .16, 4), H.ort, Math.cos(e * 1.3) * .08, .13, Math.sin(e * 1.3) * .08));
+		let o = H();
+		o.add(N(k("huvudduk", () => new c(.2, 10, 7).scale(1, 1.05, .95)), t, 0, .04, -.07)), o.add(N(z(.09, .2, 4), t, 0, -.12, -.17)), r.add(o);
+		let s = V(e, t, -1, .35, .35, .46, .15), l = new x();
+		l.position.set(.02, -.5, .1), l.rotation.x = .35, l.add(N(I("korg", .16, .12, .16, 10), W.tra)), l.add(N(B(.14, .018, 4, 10, Math.PI), W.tra, 0, .08, 0));
+		for (let e = 0; e < 5; e++) l.add(N(z(.04, .16, 4), W.ort, Math.cos(e * 1.3) * .08, .13, Math.sin(e * 1.3) * .08));
 		s.add(l);
-		let u = z(e, t, 1, .4, .1, .46, .15), d = new b();
-		d.position.set(0, -.48, .05), d.add(j(P("okstav", .028, .032, 1.5, 5), H.tra, 0, .3, 0)), d.add(j(R(.1, .028, 4, 8, Math.PI * 1.2), H.tra, -.1, 1.05, 0));
-		let f = j(L(.06, .2, 5), n(6261310), -.19, .92, 0);
+		let u = V(e, t, 1, .4, .1, .46, .15), d = new x();
+		d.position.set(0, -.48, .05), d.add(N(I("okstav", .028, .032, 1.5, 5), W.tra, 0, .3, 0)), d.add(N(B(.1, .028, 4, 8, Math.PI * 1.2), W.tra, -.1, 1.05, 0));
+		let f = N(z(.06, .2, 5), n(6261310), -.19, .92, 0);
 		f.rotation.x = Math.PI, d.add(f), d.rotation.x = .4, u.add(d), r.add(s, u);
 	},
 	kartritare(e, t, n) {
-		V(e, H.morkt);
+		U(e, W.morkt);
 		let r = e.kropp;
-		r.add(j(N("kr", [
+		r.add(N(F("kr", [
 			[.38, .28],
 			[.3, .6],
 			[.2, .98],
 			[.15, 1.1],
 			[.1, 1.15]
-		]), t)), r.add(j(P("krbälte", .255, .27, .05, 10), H.lader, 0, .78, 0)), r.add(j(I(.1, .36, .02), H.linne, 0, .88, .22));
-		let i = j(P("kartrulle", .08, .08, .72, 8), H.lader, 0, .95, -.27);
-		i.rotation.z = .55, r.add(i, j(P("rullock", .085, .085, .06, 8), H.guld, .2, 1.24, -.27));
-		let a = B(), o = A(5917244);
-		a.add(j(P("mössa", .19, .2, .09, 12), o, 0, .13, 0), j(P("mössbrätte", .27, .27, .025, 12), o, 0, .09, 0));
-		let s = j(L(.04, .38, 4), A(15261896), .14, .28, -.05);
+		]), t)), r.add(N(I("krbälte", .255, .27, .05, 10), W.lader, 0, .78, 0)), r.add(N(R(.1, .36, .02), W.linne, 0, .88, .22));
+		let i = N(I("kartrulle", .08, .08, .72, 8), W.lader, 0, .95, -.27);
+		i.rotation.z = .55, r.add(i, N(I("rullock", .085, .085, .06, 8), W.guld, .2, 1.24, -.27));
+		let a = H(), o = M(5917244);
+		a.add(N(I("mössa", .19, .2, .09, 12), o, 0, .13, 0), N(I("mössbrätte", .27, .27, .025, 12), o, 0, .09, 0));
+		let s = N(z(.04, .38, 4), M(15261896), .14, .28, -.05);
 		s.rotation.z = -.6, a.add(s), r.add(a);
-		let c = z(e, t, -1, .55, .25, .46, .15), l = new b();
+		let c = V(e, t, -1, .55, .25, .46, .15), l = new x();
 		l.position.set(.05, -.38, .08), l.rotation.z = Math.PI / 2;
 		let u = n(15656140);
-		for (let e = 0; e < 3; e++) l.add(j(P("karta", .045, .045, .4, 6), e === 1 ? u.clone().multiplyScalar(.85) : u, 0, 0, e * .08 - .08));
+		for (let e = 0; e < 3; e++) l.add(N(I("karta", .045, .045, .4, 6), e === 1 ? u.clone().multiplyScalar(.85) : u, 0, 0, e * .08 - .08));
 		c.add(l);
-		let d = z(e, t, 1, .9, .2, .46, .2), f = j(L(.03, .3, 4), A(15788760), 0, -.55, .1);
+		let d = V(e, t, 1, .9, .2, .46, .2), f = N(z(.03, .3, 4), M(15788760), 0, -.55, .1);
 		f.rotation.x = 1, d.add(f), r.add(c, d);
 	},
 	ormtjusare(e, t, n) {
 		let r = e.kropp;
 		[-1, 1].forEach((t) => {
-			let n = new b();
+			let n = new x();
 			n.position.set(t * .11, .56, 0);
-			let r = j(M("byxa", [
+			let r = N(P("byxa", [
 				[.06, 0],
 				[.13, .1],
 				[.12, .4],
 				[.1, .56]
-			], 8), H.linne, 0, -.56, 0);
+			], 8), W.linne, 0, -.56, 0);
 			n.add(r), e.g.add(n), e.ben.push(n);
-		}), r.add(j(N("ot", [
+		}), r.add(N(F("ot", [
 			[.3, .5],
 			[.24, .75],
 			[.17, 1.02],
 			[.1, 1.14]
-		], 10), t)), r.add(j(P("skärp", .275, .28, .1, 10), H.guld, 0, .62, 0));
-		let i = B();
+		], 10), t)), r.add(N(I("skärp", .275, .28, .1, 10), W.guld, 0, .62, 0));
+		let i = H();
 		for (let e = 0; e < 3; e++) {
-			let n = j(R(.17 - e * .025, .07, 6, 12), t, 0, .1 + e * .07, 0);
+			let n = N(B(.17 - e * .025, .07, 6, 12), t, 0, .1 + e * .07, 0);
 			n.rotation.x = Math.PI / 2, i.add(n);
 		}
-		i.add(j(F(.13, 8), t, 0, .24, 0), j(F(.04, 6), A(4178080), 0, .12, .2)), r.add(i), [-1, 1].forEach((t) => r.add(z(e, A(11563070), t, 1.45, .35, .42, .05)));
-		let a = j(P("flöjt", .022, .03, .44, 6), H.tra, 0, 1.26, .26);
+		i.add(N(L(.13, 8), t, 0, .24, 0), N(L(.04, 6), M(4178080), 0, .12, .2)), r.add(i), [-1, 1].forEach((t) => r.add(V(e, M(11563070), t, 1.45, .35, .42, .05)));
+		let a = N(I("flöjt", .022, .03, .44, 6), W.tra, 0, 1.26, .26);
 		a.rotation.x = 1.25, r.add(a);
-		let o = new b();
-		o.position.set(.22, 0, .16), o.add(j(M("ormkorg", [
+		let o = new x();
+		o.position.set(.22, 0, .16), o.add(N(P("ormkorg", [
 			[.1, 0],
 			[.15, .08],
 			[.13, .2],
 			[.1, .22]
-		], 10), H.tra));
+		], 10), W.tra));
 		let s = n(7176256);
-		o.add(j(E("korgorm", () => new x(new te([
+		o.add(N(k("korgorm", () => new S(new _([
 			[
 				0,
 				.18,
@@ -291,55 +291,55 @@ var H = {
 				.58,
 				.06
 			]
-		].map(([e, t, n]) => new f(e, t, n))), 16, .035, 6)), s)), o.add(j(E("korgormhuvud", () => new c(.05, 6, 6).scale(1, .7, 1.4)), s, 0, .6, .09)), e.g.add(o);
+		].map(([e, t, n]) => new f(e, t, n))), 16, .035, 6)), s)), o.add(N(k("korgormhuvud", () => new c(.05, 6, 6).scale(1, .7, 1.4)), s, 0, .6, .09)), e.g.add(o);
 	},
 	pilgrim(e, t, n) {
 		let r = e.kropp;
-		r.add(j(N("pg", [
+		r.add(N(F("pg", [
 			[.4, 0],
 			[.34, .3],
 			[.24, .72],
 			[.17, 1],
 			[.1, 1.12]
 		]), t));
-		let i = A(9075300);
-		r.add(j(M("pgkrage", [
+		let i = M(9075300);
+		r.add(N(P("pgkrage", [
 			[.34, .8],
 			[.26, .97],
 			[.16, 1.1],
 			[.1, 1.15]
-		], 12), i)), r.add(j(I(.16, .18, .08), H.lader, -.27, .62, .05));
-		let a = j(I(.04, .7, .02), H.lader, -.05, .9, .23);
+		], 12), i)), r.add(N(R(.16, .18, .08), W.lader, -.27, .62, .05));
+		let a = N(R(.04, .7, .02), W.lader, -.05, .9, .23);
 		a.rotation.z = -.55, r.add(a);
-		let o = B(), s = n(6969928);
-		o.add(j(P("pghatt", .16, .19, .16, 12), s, 0, .17, 0));
-		let l = j(P("pgbrätte", .38, .38, .03, 16), s, 0, .09, 0);
-		l.rotation.x = -.25, o.add(l), o.add(j(E("mussla", () => new c(.06, 6, 6).scale(1, 1, .4)), A(15787728), 0, .2, .17)), r.add(o), r.add(z(e, i, -1, .2, .2));
-		let u = z(e, i, 1, .55, .15, .46, .1), d = new b();
-		d.position.set(0, -.48, .04), d.rotation.x = .55, d.add(j(P("pgstav", .03, .03, 1.9, 5), H.tra, 0, .5, 0), j(E("kalebass", () => new c(.07, 8, 6).scale(1, 1.3, 1)), A(11569728), .07, 1.18, 0)), u.add(d), r.add(u);
+		let o = H(), s = n(6969928);
+		o.add(N(I("pghatt", .16, .19, .16, 12), s, 0, .17, 0));
+		let l = N(I("pgbrätte", .38, .38, .03, 16), s, 0, .09, 0);
+		l.rotation.x = -.25, o.add(l), o.add(N(k("mussla", () => new c(.06, 6, 6).scale(1, 1, .4)), M(15787728), 0, .2, .17)), r.add(o), r.add(V(e, i, -1, .2, .2));
+		let u = V(e, i, 1, .55, .15, .46, .1), d = new x();
+		d.position.set(0, -.48, .04), d.rotation.x = .55, d.add(N(I("pgstav", .03, .03, 1.9, 5), W.tra, 0, .5, 0), N(k("kalebass", () => new c(.07, 8, 6).scale(1, 1.3, 1)), M(11569728), .07, 1.18, 0)), u.add(d), r.add(u);
 	}
-}, me = (e, t) => {
-	V(e, H.morkt);
+}, fe = (e, t) => {
+	U(e, W.morkt);
 	let n = e.kropp;
-	n.add(j(N("vanlig", [
+	n.add(N(F("vanlig", [
 		[.34, .4],
 		[.28, .65],
 		[.2, .98],
 		[.1, 1.14]
 	]), t));
-	let r = B();
-	r.add(j(L(.23, .42, 10, !0), t, 0, .12, -.04), j(F(.2, 10), t, 0, .02, -.04)), n.add(r), [-1, 1].forEach((r) => n.add(z(e, t, r, .2, .18)));
-}, U = { legoknekt: "legoknekten" }, he = .7, W = .5, ge = " spel spelarfarg", _e = (() => {
+	let r = H();
+	r.add(N(z(.23, .42, 10, !0), t, 0, .12, -.04), N(L(.2, 10), t, 0, .02, -.04)), n.add(r), [-1, 1].forEach((r) => n.add(V(e, t, r, .2, .18)));
+}, G = { legoknekt: "legoknekten" }, pe = .7, me = .5, he = " spel spelarfarg", ge = (() => {
 	let e = typeof document < "u" ? document.currentScript : null;
 	return e && e.src ? new URL("modeller/", e.src).href : "iso/modeller/";
-})(), G = /* @__PURE__ */ new Map(), ve = [], ye = !1;
-function be(e, t = _e) {
+})(), _e = /* @__PURE__ */ new Map(), ve = [], ye = !1;
+function be(e, t = ge) {
 	if (ve.push(e), ye) return;
 	ye = !0;
-	let n = new re();
-	new Set(Object.values(U)).forEach((e) => {
+	let n = new ne();
+	new Set(Object.values(G)).forEach((e) => {
 		n.load(t + e + ".glb", (t) => {
-			xe(t), G.set(e, t), ve.forEach((e) => e());
+			xe(t), _e.set(e, t), ve.forEach((e) => e());
 		}, void 0, (t) => console.warn("Figuren " + e + " kunde inte laddas, klassens form i kod används", t));
 	});
 }
@@ -353,7 +353,7 @@ function xe(n) {
 			name: i.name,
 			map: i.map,
 			normalMap: i.normalMap,
-			normalScale: new e(W, W),
+			normalScale: new e(me, me),
 			color: i.color.clone(),
 			emissive: i.emissive.clone(),
 			emissiveIntensity: i.emissiveIntensity,
@@ -363,68 +363,135 @@ function xe(n) {
 		}), r.set(i, a)), n.material = a;
 	});
 }
-function Se(e, n) {
-	let r = ne(e.scene);
-	r.scale.setScalar(he), r.traverse((e) => {
-		if (e instanceof t && e.material.name.endsWith(ge)) {
+function Se(e, n, r) {
+	let i = te(e.scene);
+	i.scale.setScalar(pe), we(i, r), i.traverse((e) => {
+		if (e instanceof t && e.material.name.endsWith(he)) {
 			let t = e.material.clone();
 			t.color.set(n), e.material = t;
 		}
 	});
-	let i = new b();
-	i.add(r);
-	let a = new ee(r), o = /* @__PURE__ */ new Map();
+	let a = new x();
+	a.add(i);
+	let o = new ee(i), s = /* @__PURE__ */ new Map();
 	e.animations.forEach((e) => {
-		let t = a.clipAction(e);
-		t.play(), t.setEffectiveWeight(+(e.name === "vila")), e.name !== "vila" && e.name !== "ga" && (t.paused = !0), o.set(e.name, t);
+		let t = o.clipAction(e);
+		t.play(), t.setEffectiveWeight(+(e.name === "vila")), e.name !== "vila" && e.name !== "ga" && (t.paused = !0), s.set(e.name, t);
 	});
-	let s = new Map([...o.keys()].map((e) => [e, +(e === "vila")])), c = (e, t) => {
-		let n = o.get(e);
+	let c = new Map([...s.keys()].map((e) => [e, +(e === "vila")])), l = (e, t) => {
+		let n = s.get(e);
 		n && (n.time = Math.max(0, Math.min(1, t)) * n.getClip().duration * .999);
-	}, l = -1, u = "", d = !1;
+	}, u = -1, d = "", f = !1;
 	return {
-		grupp: i,
-		klipp: (e) => o.has(e),
+		grupp: a,
+		klipp: (e) => s.has(e),
 		steg(e, t) {
-			let n = l < 0 ? 0 : Math.min(.1, Math.max(0, (e - l) / 1e3));
-			if (l = e, d) return;
-			let r = u && o.has(u) ? u : t && o.has("ga") ? "ga" : "vila", i = Math.min(1, n / .15);
-			o.forEach((e, t) => {
-				let n = s.get(t) + (+(t === r) - s.get(t)) * i;
-				s.set(t, n), e.setEffectiveWeight(n);
-			}), a.update(n);
+			let n = u < 0 ? 0 : Math.min(.1, Math.max(0, (e - u) / 1e3));
+			if (u = e, f) return;
+			let r = d && s.has(d) ? d : t && s.has("ga") ? "ga" : "vila", i = Math.min(1, n / .15);
+			s.forEach((e, t) => {
+				let n = c.get(t) + (+(t === r) - c.get(t)) * i;
+				c.set(t, n), e.setEffectiveWeight(n);
+			}), o.update(n);
 		},
 		gor(e, t) {
-			o.has(e) && (c(e, t), u = t >= 1 ? "" : e);
+			s.has(e) && (l(e, t), d = t >= 1 ? "" : e);
 		},
 		dor(e) {
-			e <= 0 || !o.has("dod") || (d = !0, o.forEach((e, t) => e.setEffectiveWeight(+(t === "dod"))), c("dod", e), a.update(0));
+			e <= 0 || !s.has("dod") || (f = !0, s.forEach((e, t) => e.setEffectiveWeight(+(t === "dod"))), l("dod", e), o.update(0));
 		}
 	};
 }
-function Ce(e, t, n = [], r) {
-	let i = U[e], a = i ? G.get(i) : void 0;
-	if (a) return Se(a, t);
-	let o = new b(), s = new b(), c = {
-		g: new b(),
+var Ce = [
+	{
+		ben: "faste_huvud",
+		vid: [
+			0,
+			1.46,
+			0
+		],
+		nar: (e) => e.y > 1.2
+	},
+	{
+		ben: "faste_rygg",
+		vid: [
+			0,
+			.86,
+			-.24
+		],
+		nar: (e) => e.z < -.15
+	},
+	{
+		ben: "faste_brost",
+		vid: [
+			0,
+			.9,
+			.23
+		],
+		nar: (e) => e.z > .15 && e.y >= .75
+	},
+	{
+		ben: "faste_balte_fram",
+		vid: [
+			0,
+			.6,
+			.25
+		],
+		nar: (e) => e.z > .15
+	},
+	{
+		ben: "faste_balte_hoger",
+		vid: [
+			.27,
+			.6,
+			0
+		],
+		nar: (e) => e.x > 0
+	},
+	{
+		ben: "faste_balte_vanster",
+		vid: [
+			-.27,
+			.6,
+			0
+		],
+		nar: () => !0
+	}
+];
+function we(e, t) {
+	if (!t.length) return;
+	e.updateMatrixWorld(!0);
+	let n = new x();
+	t.forEach((e) => De(n, e)), [...n.children].forEach((t) => {
+		let n = Ce.find((e) => e.nar(t.position)), r = e.getObjectByName(n.ben);
+		if (!r) return;
+		let i = new f(...n.vid), a = new f().setFromMatrixPosition(r.matrixWorld);
+		t.position.sub(i).add(a), t.updateMatrixWorld(!0), r.attach(t);
+	});
+}
+function Te(e, t, n = [], r) {
+	let i = G[e], a = i ? _e.get(i) : void 0;
+	if (a) return Se(a, t, n);
+	let o = new x(), s = new x(), c = {
+		g: new x(),
 		kropp: s,
 		ben: [],
 		armar: []
 	};
-	c.g.scale.set(.9, 1.1, .9), c.g.rotation.x = .07, c.g.add(s), o.add(c.g), (pe[e] || me)(c, A(t, !0), (e) => A(r || e));
+	c.g.scale.set(.9, 1.1, .9), c.g.rotation.x = .07, c.g.add(s), o.add(c.g), (de[e] || fe)(c, M(t, !0), (e) => M(r || e));
 	let l = s.rotation.x;
-	return n.forEach((e) => Te(s, e, .04)), {
+	return n.forEach((e) => De(s, e, .04)), {
 		grupp: o,
 		steg(e, t) {
 			let n = t ? Math.sin(e / 115) : 0;
 			c.ben.forEach((e, t) => e.rotation.x = (t ? -n : n) * .6), c.armar.forEach(({ a: e, fram: t, svang: r }, i) => e.rotation.x = t + (i % 2 ? n : -n) * r), s.position.y = t ? Math.abs(n) * .04 : Math.sin(e / 800) * .01, s.rotation.x = l + (t ? .05 : 0);
 		},
 		gor(e, t, n) {
-			we(c, e, t, n);
+			Ee(c, e, t, n);
 		}
 	};
 }
-function we(e, t, n, r) {
+function Ee(e, t, n, r) {
 	let i = Math.sin(Math.PI * n), a = Math.max(0, Math.min(1, n * 6, (1 - n) * 6));
 	if (e.armar.forEach(({ a: e, fram: o }) => {
 		let s = e.position.x > 0;
@@ -458,61 +525,61 @@ function we(e, t, n, r) {
 		e.ben.forEach((e, n) => e.rotation.x = Math.max(0, Math.sin(r / 60 + n * 2.1)) * .5 * t);
 	}
 }
-function Te(e, t, r = 0) {
+function De(e, t, r = 0) {
 	let i = (t, n, i, a, o = 0, s = 0, c = 0) => {
 		t.position.set(n, i, a + Math.sign(a) * r), t.rotation.set(o, s, c), e.add(t);
 	};
 	switch (t) {
 		case "rep":
-			i(D(E("repring", () => new l(.1, .03, 4, 10)), C(10123850)), -.27, .6, .06, 0, Math.PI / 2, 0);
+			i(A(k("repring", () => new l(.1, .03, 4, 10)), w(10123850)), -.27, .6, .06, 0, Math.PI / 2, 0);
 			break;
 		case "amulett":
-			i(D(E("amulett", () => new n(.06, 0)), C(6271136, { emissive: 666148 })), 0, .9, .23);
+			i(A(k("amulett", () => new n(.06, 0)), w(6271136, { emissive: 666148 })), 0, .9, .23);
 			break;
 		case "veke":
-			i(D(E("veke", () => new p(.02, .02, .16, 5)), C(15788760)), .16, .6, .25, 0, 0, .4);
+			i(A(k("veke", () => new p(.02, .02, .16, 5)), w(15788760)), .16, .6, .25, 0, 0, .4);
 			break;
 		case "skold":
-			i(D(E("ryggsköld", () => new p(.24, .24, .05, 8)), C(6967344)), 0, .86, -.3, Math.PI / 2, 0, 0);
+			i(A(k("ryggsköld", () => new p(.24, .24, .05, 8)), w(6967344)), 0, .86, -.3, Math.PI / 2, 0, 0);
 			break;
 		case "vaska":
-			i(D(E("väska", () => new v(.12, .18, .2)), C(8018484)), .3, .56, 0);
+			i(A(k("väska", () => new y(.12, .18, .2)), w(8018484)), .3, .56, 0);
 			break;
 		case "kompass":
-			i(D(E("kompass", () => new p(.06, .06, .025, 10)), C(13214287)), 0, .62, .27, Math.PI / 2, 0, 0);
+			i(A(k("kompass", () => new p(.06, .06, .025, 10)), w(13214287)), 0, .62, .27, Math.PI / 2, 0, 0);
 			break;
 		case "rokpulver":
-			i(D(E("pung", () => new m(.07, 0)), C(9079434)), -.24, .55, .14);
+			i(A(k("pung", () => new m(.07, 0)), w(9079434)), -.24, .55, .14);
 			break;
 		case "spegel":
-			i(D(E("skärva", () => new a(.07, 0)), C(14214898, { emissive: 1713712 })), .2, .66, .22);
+			i(A(k("skärva", () => new a(.07, 0)), w(14214898, { emissive: 1713712 })), .2, .66, .22);
 			break;
 		case "kastkniv":
-			i(D(E("kniv", () => new v(.03, .2, .04)), C(de)), -.12, .6, .27, 0, 0, .5);
+			i(A(k("kniv", () => new y(.03, .2, .04)), w(le)), -.12, .6, .27, 0, 0, .5);
 			break;
 		case "benlur":
-			i(D(E("benlur", () => new l(.09, .025, 5, 10, Math.PI)), C(15261900)), -.22, .62, .18, 0, 0, .6);
+			i(A(k("benlur", () => new l(.09, .025, 5, 10, Math.PI)), w(15261900)), -.22, .62, .18, 0, 0, .6);
 			break;
 		case "flojt":
-			i(D(E("flöjt", () => new p(.025, .025, .36, 6)), C(ue)), .08, .95, -.27, 0, 0, .8);
+			i(A(k("flöjt", () => new p(.025, .025, .36, 6)), w(ce)), .08, .95, -.27, 0, 0, .8);
 			break;
 		case "timglas": {
-			let e = new b(), t = C(15261900), n = E("timglaskon", () => new h(.05, .07, 6)), r = D(n, t, 0, .035, 0);
-			r.rotation.x = Math.PI, e.add(r, D(n, t, 0, -.035, 0)), i(e, -.28, .62, .06);
+			let e = new x(), t = w(15261900), n = k("timglaskon", () => new h(.05, .07, 6)), r = A(n, t, 0, .035, 0);
+			r.rotation.x = Math.PI, e.add(r, A(n, t, 0, -.035, 0)), i(e, -.28, .62, .06);
 			break;
 		}
 		case "svart_parla":
-			i(D(E("pärla", () => new c(.055, 10, 8)), C(1381658)), .1, .88, .23);
+			i(A(k("pärla", () => new c(.055, 10, 8)), w(1381658)), .1, .88, .23);
 			break;
 		case "mynt_hal":
-			i(D(E("myntring", () => new l(.05, .02, 4, 10)), C(15251530)), -.1, .88, .23);
+			i(A(k("myntring", () => new l(.05, .02, 4, 10)), w(15251530)), -.1, .88, .23);
 			break;
 		case "rostkrona": {
-			let e = new b(), t = C(10506797);
-			e.add(D(E("kronring", () => new p(.15, .16, .08, 8, 1, !0)), t));
+			let e = new x(), t = w(10506797);
+			e.add(A(k("kronring", () => new p(.15, .16, .08, 8, 1, !0)), t));
 			for (let n = 0; n < 5; n++) {
 				let r = n / 5 * Math.PI * 2;
-				e.add(D(E("kronudd", () => new h(.03, .08, 4)), t, Math.sin(r) * .15, .08, Math.cos(r) * .15));
+				e.add(A(k("kronudd", () => new h(.03, .08, 4)), t, Math.sin(r) * .15, .08, Math.cos(r) * .15));
 			}
 			i(e, 0, 1.46, 0);
 			break;
@@ -522,7 +589,7 @@ function Te(e, t, r = 0) {
 function K(e) {
 	return 1 - (1 - Math.min(1, Math.max(0, e))) ** 3;
 }
-var Ee = new g(16726554), q = 15261896;
+var Oe = new g(16726554), q = 15261896;
 function J(e, t = !1) {
 	let n = new g(e);
 	t && n.lerp(new g(6969920), .25);
@@ -534,29 +601,29 @@ function J(e, t = !1) {
 	return n.getHSL(r), n.setHSL(r.h, r.s * .5, r.l * (t ? .4 : .45));
 }
 function Y(e, n) {
-	return new t(F(n * 1.3, 6), ce(new g(e).lerp(Ee, .35)));
+	return new t(L(n * 1.3, 6), D(new g(e).lerp(Oe, .35)));
 }
 function X(e, t, n, r, i, a, o = .16, s = .035) {
-	let c = j(L(s, o, 4), e, t, n, r);
+	let c = N(z(s, o, 4), e, t, n, r);
 	return c.rotation.set(i, 0, a), c;
 }
-function De(e, t, n, r, i) {
-	let a = j(P("stav", r, n, e.distanceTo(t), 5), i);
+function ke(e, t, n, r, i) {
+	let a = N(I("stav", r, n, e.distanceTo(t), 5), i);
 	return a.position.copy(e).add(t).multiplyScalar(.5), a.quaternion.setFromUnitVectors(new f(0, 1, 0), t.clone().sub(e).normalize()), a;
 }
 var Z = (e, t, n) => new f(e, t, n);
 function Q(e, t, n, r, i) {
-	let a = new b();
+	let a = new x();
 	a.position.copy(e);
 	let o = t.clone().sub(e), s = n.clone().sub(e);
-	return a.add(De(Z(0, 0, 0), o, r, r * .8, i), De(o, s, r * .8, r * .35, i), j(F(r * .9, 5), i, o.x, o.y, o.z)), a;
+	return a.add(ke(Z(0, 0, 0), o, r, r * .8, i), ke(o, s, r * .8, r * .35, i), N(L(r * .9, 5), i, o.x, o.y, o.z)), a;
 }
-function Oe(e, t) {
-	let n = Ae[e];
+function Ae(e, t) {
+	let n = Me[e];
 	if (!n) return null;
-	let r = new b(), i = n(r, new g(t || ke[e]));
+	let r = new x(), i = n(r, new g(t || je[e]));
 	r.scale.setScalar(1.12), r.rotation.x = .1;
-	let a = new b();
+	let a = new x();
 	return a.add(r), {
 		grupp: a,
 		steg: i.steg,
@@ -564,15 +631,15 @@ function Oe(e, t) {
 		gor: i.gor && ((e, t, n) => i.gor.call(i, e, t, n))
 	};
 }
-var ke = {
+var je = {
 	krypare: 14209215,
 	yngel: 7176256,
 	fjallvakt: 6457727,
 	gallgast: 9095039,
 	benvaktare: 15261900
-}, Ae = {
+}, Me = {
 	krypare(e, t) {
-		let n = J(t, !0), r = J(t.clone().multiplyScalar(.88), !0), i = new b();
+		let n = J(t, !0), r = J(t.clone().multiplyScalar(.88), !0), i = new x();
 		e.add(i), [
 			[
 				.3,
@@ -589,13 +656,13 @@ var ke = {
 				.3,
 				.3
 			]
-		].forEach(([e, t, r]) => i.add(j(E("kryparled" + e, () => new c(e, 10, 7).scale(1, .62, 1.1)), n, 0, t, r))), [-.18, .12].forEach((e) => {
-			let t = j(R(.22, .03, 4, 10, Math.PI), r, 0, .32, e);
+		].forEach(([e, t, r]) => i.add(N(k("kryparled" + e, () => new c(e, 10, 7).scale(1, .62, 1.1)), n, 0, t, r))), [-.18, .12].forEach((e) => {
+			let t = N(B(.22, .03, 4, 10, Math.PI), r, 0, .32, e);
 			t.rotation.y = Math.PI / 2, i.add(t);
 		}), [-1, 1].forEach((e) => {
-			let n = j(L(.035, .2, 4), J(t.clone().multiplyScalar(.8), !0), e * .07, .24, .48);
+			let n = N(z(.035, .2, 4), J(t.clone().multiplyScalar(.8), !0), e * .07, .24, .48);
 			n.rotation.set(Math.PI / 2, 0, -e * .5), i.add(n);
-		}), i.add(j(E("kryparmun", () => new c(.09, 8, 6).scale(1, .6, .6)), 1705990, 0, .24, .47));
+		}), i.add(N(k("kryparmun", () => new c(.09, 8, 6).scale(1, .6, .6)), 1705990, 0, .24, .47));
 		for (let e = -2; e <= 2; e++) i.add(X(J(q), e * .035, .27, .5, Math.PI, 0, .07, .014));
 		for (let e = 0; e < 6; e++) i.add(X(J(9076848), 0, .5, -.38 + e * .13, -.3, 0, .12, .02));
 		let a = [];
@@ -633,18 +700,18 @@ var ke = {
 	},
 	yngel(e, t) {
 		let n = J(t.clone().multiplyScalar(1.25)), r = J(t.clone().lerp(new g(14209168), .6));
-		e.add(j(M("damm", [
+		e.add(N(P("damm", [
 			[.56, 0],
 			[.45, .08],
 			[.22, .14],
 			[0, .16]
 		], 12), J(11049080)));
-		let i = j(R(.34, .11, 6, 16, Math.PI * 1.7), n, 0, .16, 0);
+		let i = N(B(.34, .11, 6, 16, Math.PI * 1.7), n, 0, .16, 0);
 		i.rotation.x = Math.PI / 2, e.add(i);
-		let a = new b();
+		let a = new x();
 		e.add(a);
-		let o = (e) => new te(e.map(([e, t, n]) => Z(e, t, n)));
-		a.add(j(E("yngelhals", () => new x(o([
+		let o = (e) => new _(e.map(([e, t, n]) => Z(e, t, n)));
+		a.add(N(k("yngelhals", () => new S(o([
 			[
 				.34,
 				.16,
@@ -670,7 +737,7 @@ var ke = {
 				1.22,
 				.05
 			]
-		]), 24, .1, 8)), n)), a.add(j(E("yngelbuk", () => new x(o([
+		]), 24, .1, 8)), n)), a.add(N(k("yngelbuk", () => new S(o([
 			[
 				.36,
 				.3,
@@ -692,9 +759,9 @@ var ke = {
 				.12
 			]
 		]), 16, .05, 6)), r));
-		let s = new b();
-		s.position.set(.05, 1.28, .1), s.rotation.x = .35, s.add(j(E("yngelnacke", () => new c(.24, 10, 7).scale(1, 1.15, .25)), n, 0, -.08, -.08)), s.add(j(E("yngelhuvud", () => new c(.14, 8, 6).scale(1, .6, 1.5)), n, 0, 0, .08)), [-1, 1].forEach((e) => s.add(Y(16763955, .035).translateX(e * .08).translateY(.05).translateZ(.17))), s.add(j(I(.16, .03, .2), 2754566, 0, -.06, .14)), [-1, 1].forEach((e) => s.add(X(J(q), e * .05, -.08, .2, Math.PI, 0, .1, .018)));
-		let l = j(I(.02, .01, .16), 9052192, 0, -.03, .3);
+		let s = new x();
+		s.position.set(.05, 1.28, .1), s.rotation.x = .35, s.add(N(k("yngelnacke", () => new c(.24, 10, 7).scale(1, 1.15, .25)), n, 0, -.08, -.08)), s.add(N(k("yngelhuvud", () => new c(.14, 8, 6).scale(1, .6, 1.5)), n, 0, 0, .08)), [-1, 1].forEach((e) => s.add(Y(16763955, .035).translateX(e * .08).translateY(.05).translateZ(.17))), s.add(N(R(.16, .03, .2), 2754566, 0, -.06, .14)), [-1, 1].forEach((e) => s.add(X(J(q), e * .05, -.08, .2, Math.PI, 0, .1, .018)));
+		let l = N(R(.02, .01, .16), 9052192, 0, -.03, .3);
 		return s.add(l), a.add(s), {
 			steg(e) {
 				a.rotation.y = Math.sin(e / 650) * .18, s.position.y = 1.28 + Math.sin(e / 400) * .03, l.visible = Math.sin(e / 300) > .3;
@@ -714,36 +781,36 @@ var ke = {
 		};
 	},
 	fjallvakt(e, t) {
-		let n = J(t.clone().multiplyScalar(1.3)), r = J(t.clone().multiplyScalar(.8)), i = J(12633280), a = J(2761760), s = new b();
+		let n = J(t.clone().multiplyScalar(1.3)), r = J(t.clone().multiplyScalar(.8)), i = J(12633280), a = J(2761760), s = new x();
 		e.add(s);
 		let l = [-1, 1].map((t) => {
-			let n = new b();
-			return n.position.set(t * .1, .5, 0), n.add(j(P("vaktben", .075, .065, .5, 6), r, 0, -.25, 0), j(I(.13, .07, .2), r, 0, -.465, .03)), e.add(n), n;
+			let n = new x();
+			return n.position.set(t * .1, .5, 0), n.add(N(I("vaktben", .075, .065, .5, 6), r, 0, -.25, 0), N(R(.13, .07, .2), r, 0, -.465, .03)), e.add(n), n;
 		});
-		for (let e = 0; e < 5; e++) s.add(j(L(.34 - e * .035, .2, 10, !0), e % 2 ? n : r, 0, .6 + e * .13, 0));
-		s.add(j(E("vaktaxlar", () => new c(.2, 8, 6).scale(1.2, .6, 1)), n, 0, 1.12, 0)), [-1, 1].forEach((e) => {
+		for (let e = 0; e < 5; e++) s.add(N(z(.34 - e * .035, .2, 10, !0), e % 2 ? n : r, 0, .6 + e * .13, 0));
+		s.add(N(k("vaktaxlar", () => new c(.2, 8, 6).scale(1.2, .6, 1)), n, 0, 1.12, 0)), [-1, 1].forEach((e) => {
 			for (let t = 0; t < 3; t++) s.add(X(a, e * (.22 + t * .06), 1.2 - t * .03, -.02, 0, -e * (.5 + t * .25)));
 		});
-		let u = new b();
-		u.position.y = 1.36, u.add(j(E("vakthjälm", () => new c(.17, 10, 7).scale(1, .9, 1.45)), i, 0, 0, .05)), u.add(j(I(.04, .16, .42), n, 0, .16, -.02));
+		let u = new x();
+		u.position.y = 1.36, u.add(N(k("vakthjälm", () => new c(.17, 10, 7).scale(1, .9, 1.45)), i, 0, 0, .05)), u.add(N(R(.04, .16, .42), n, 0, .16, -.02));
 		for (let e = 0; e < 4; e++) u.add(X(a, 0, .2, -.15 + e * .1, -.2, 0, .12, .025));
 		[-1, 1].forEach((e) => u.add(Y(16763972, .03).translateX(e * .08).translateZ(.2))), s.add(u);
-		let d = new b();
-		d.position.set(-.22, 1.08, 0), d.add(j(P("vaktarm", .06, .05, .46, 6), r, 0, -.23, 0)), d.rotation.set(-.4, 0, -.08);
-		let f = new b();
-		f.position.set(0, -.4, .06), f.rotation.x = -.15, f.add(j(E("vaktsköld", () => {
+		let d = new x();
+		d.position.set(-.22, 1.08, 0), d.add(N(I("vaktarm", .06, .05, .46, 6), r, 0, -.23, 0)), d.rotation.set(-.4, 0, -.08);
+		let f = new x();
+		f.position.set(0, -.4, .06), f.rotation.x = -.15, f.add(N(k("vaktsköld", () => {
 			let e = new o();
-			return e.moveTo(0, .45), e.lineTo(.24, .3), e.lineTo(.2, -.2), e.lineTo(0, -.42), e.lineTo(-.2, -.2), e.lineTo(-.24, .3), e.closePath(), new ie(e, {
+			return e.moveTo(0, .45), e.lineTo(.24, .3), e.lineTo(.2, -.2), e.lineTo(0, -.42), e.lineTo(-.2, -.2), e.lineTo(-.24, .3), e.closePath(), new re(e, {
 				depth: .05,
 				bevelEnabled: !1
 			});
 		}), r));
 		for (let e = 0; e < 3; e++) for (let t = 0; t < 3; t++) f.add(X(n, -.11 + t * .11, .22 - e * .2, .07, Math.PI, 0, .1, .06));
 		d.add(f);
-		let p = new b();
-		p.position.set(.22, 1.08, 0), p.add(j(P("vaktarm", .06, .05, .46, 6), r, 0, -.23, 0)), p.rotation.set(-.12, 0, .15);
-		let m = new b();
-		return m.position.set(0, -.48, .02), m.add(j(P("vaktspjut", .025, .025, 2, 5), J(10121288), 0, .5, 0)), m.add(j(E("spjutudd", () => new c(.07, 6, 6).scale(.6, 2.2, .25)), i, 0, 1.58, 0)), p.add(m), s.add(d, p), {
+		let p = new x();
+		p.position.set(.22, 1.08, 0), p.add(N(I("vaktarm", .06, .05, .46, 6), r, 0, -.23, 0)), p.rotation.set(-.12, 0, .15);
+		let m = new x();
+		return m.position.set(0, -.48, .02), m.add(N(I("vaktspjut", .025, .025, 2, 5), J(10121288), 0, .5, 0)), m.add(N(k("spjutudd", () => new c(.07, 6, 6).scale(.6, 2.2, .25)), i, 0, 1.58, 0)), p.add(m), s.add(d, p), {
 			steg(e, t) {
 				let n = t ? Math.sin(e / 140) : 0;
 				l[0].rotation.x = n * .45, l[1].rotation.x = -n * .45, s.position.y = t ? Math.abs(n) * .03 : Math.sin(e / 900) * .008;
@@ -769,27 +836,27 @@ var ke = {
 			opacity: .72,
 			flatShading: !0
 		});
-		w(r);
-		let i = null, a = new b();
-		a.position.y = .16, e.add(a), a.add(D(E("gastkåpa", () => {
+		T(r);
+		let i = null, a = new x();
+		a.position.y = .16, e.add(a), a.add(A(k("gastkåpa", () => {
 			let e = new h(.42, 1.25, 14, 3, !0), t = e.attributes.position;
 			for (let e = 0; e < t.count; e++) if (t.getY(e) < -.6) {
 				let n = Math.atan2(t.getX(e), t.getZ(e));
 				t.setY(e, t.getY(e) + (Math.floor((n + Math.PI) * 14 / (Math.PI * 2)) % 2 ? .16 : 0));
 			}
 			return e.computeVertexNormals(), e;
-		}), r, 0, .62, 0)), a.add(D(L(.22, .4, 10, !0), r, 0, 1.38, -.02)), a.add(new t(F(.13, 8), ce(793102)).translateY(1.28).translateZ(.04)), [-1, 1].forEach((e) => a.add(Y(14745536, .035).translateX(e * .06).translateY(1.3).translateZ(.15)));
+		}), r, 0, .62, 0)), a.add(A(z(.22, .4, 10, !0), r, 0, 1.38, -.02)), a.add(new t(L(.13, 8), D(793102)).translateY(1.28).translateZ(.04)), [-1, 1].forEach((e) => a.add(Y(14745536, .035).translateX(e * .06).translateY(1.3).translateZ(.15)));
 		let o = [-1, 1].map((e) => {
-			let t = new b();
+			let t = new x();
 			t.position.set(e * .24, 1, .12);
-			let n = D(L(.09, .45, 6, !0), r);
+			let n = A(z(.09, .45, 6, !0), r);
 			n.rotation.x = Math.PI / 2 + .7, t.add(n);
 			for (let e = -1; e <= 1; e++) t.add(X(J(13164728), e * .04, -.12, .2, Math.PI / 2 + .9, 0, .16, .016));
 			return a.add(t), t;
 		});
-		a.add(j(P("gastbälte", .3, .31, .05, 12), J(6967344), 0, .75, 0), j(I(.08, .08, .02), J(13213760), 0, .75, .31));
-		let s = j(I(.04, .3, .012), J(10528928), .28, .58, .12);
-		return s.rotation.z = .25, a.add(s, j(I(.16, .03, .04), J(5917240), .25, .73, .12)), {
+		a.add(N(I("gastbälte", .3, .31, .05, 12), J(6967344), 0, .75, 0), N(R(.08, .08, .02), J(13213760), 0, .75, .31));
+		let s = N(R(.04, .3, .012), J(10528928), .28, .58, .12);
+		return s.rotation.z = .25, a.add(s, N(R(.16, .03, .04), J(5917240), .25, .73, .12)), {
 			steg(e) {
 				a.position.y = .16 + Math.sin(e / 500) * .05, o.forEach((t, n) => t.rotation.x = Math.sin(e / 420 + n) * .12);
 			},
@@ -816,15 +883,15 @@ var ke = {
 			let r = Q(Z(t * .12, .62, 0), Z(t * .16, .34, .1), Z(t * .14, .02, .02), .045, n);
 			return e.add(r), r;
 		});
-		e.add(j(E("höft", () => new c(.14, 6, 6).scale(1.4, .6, 1)), n, 0, .62, 0));
-		for (let t = 0; t < 9; t++) e.add(j(F(.06, 5), n, 0, .7 + t * .09, -.14 + Math.sin(t / 3) * .04));
+		e.add(N(k("höft", () => new c(.14, 6, 6).scale(1.4, .6, 1)), n, 0, .62, 0));
+		for (let t = 0; t < 9; t++) e.add(N(L(.06, 5), n, 0, .7 + t * .09, -.14 + Math.sin(t / 3) * .04));
 		for (let t = 0; t < 5; t++) {
-			let r = j(R(.3 - Math.abs(t - 1.5) * .03, .028, 4, 14, Math.PI * 1.45), n, 0, .82 + t * .1, -.1);
+			let r = N(B(.3 - Math.abs(t - 1.5) * .03, .028, 4, 14, Math.PI * 1.45), n, 0, .82 + t * .1, -.1);
 			r.rotation.set(Math.PI / 2 - .25, 0, Math.PI * .5 - Math.PI * .725), e.add(r);
 		}
 		for (let t = 0; t < 7; t++) e.add(X(n, 0, .78 + t * .1, -.24, -1.2, 0, .16, .025));
-		let i = new b();
-		i.position.set(0, 1.42, .02), i.rotation.x = .25, i.add(j(E("skalle", () => new c(.15, 8, 6).scale(1, .9, 1.5)), n, 0, 0, .04)), i.add(j(I(.16, .05, .28), n, 0, -.1, .12)), [-1, 1].forEach((e) => i.add(Y(16738890, .035).translateX(e * .07).translateY(.03).translateZ(.18))), e.add(i);
+		let i = new x();
+		i.position.set(0, 1.42, .02), i.rotation.x = .25, i.add(N(k("skalle", () => new c(.15, 8, 6).scale(1, .9, 1.5)), n, 0, 0, .04)), i.add(N(R(.16, .05, .28), n, 0, -.1, .12)), [-1, 1].forEach((e) => i.add(Y(16738890, .035).translateX(e * .07).translateY(.03).translateZ(.18))), e.add(i);
 		for (let t = -2; t <= 2; t++) e.add(X(J(q), t * .035, 1.3, .2, Math.PI + .25, 0, .07, .013));
 		let a = [-1, 1].map((t) => {
 			let r = Q(Z(t * .3, 1.22, -.05), Z(t * .4, .88, .12), Z(t * .34, .6, .26), .035, n);
@@ -856,7 +923,7 @@ var ke = {
 			}
 		};
 	}
-}, je = {
+}, Ne = {
 	anfall: 650,
 	traffad: 520,
 	ta: 800,
@@ -866,7 +933,7 @@ var ke = {
 	fast: 2e3,
 	upp: 1300
 };
-function Me(e, t, n, r) {
+function Pe(e, t, n, r) {
 	let i = Math.sin(Math.PI * n);
 	switch (t) {
 		case "anfall":
@@ -891,10 +958,10 @@ function Me(e, t, n, r) {
 function $(e) {
 	return Math.max(0, Math.min(1, e * 6, (1 - e) * 6));
 }
-function Ne(e, n, a, o) {
+function Fe(e, n, a, o) {
 	if (!a.some((e) => e === "gift" || e === "blick" || e === "guld")) return n && (n.visible = !1), n;
 	if (!n) {
-		let a = new b(), o = new y({
+		let a = new x(), o = new b({
 			color: 9097290,
 			transparent: !0,
 			opacity: .8,
@@ -905,17 +972,17 @@ function Ne(e, n, a, o) {
 			n.name = "gift", n.userData.i = e, a.add(n);
 		}
 		let l = new r(new i({
-			map: _(),
+			map: v(),
 			color: 16765498,
 			transparent: !0,
 			depthWrite: !1,
 			blending: 2
 		}));
 		l.name = "blick", l.scale.set(1.3, 1.3, 1), a.add(l);
-		let u = new t(new c(.1, 8, 6), new y({ color: 16769354 }));
+		let u = new t(new c(.1, 8, 6), new b({ color: 16769354 }));
 		u.name = "blick", u.scale.set(1, .45, 1), a.add(u);
 		let d = new i({
-			map: _(),
+			map: v(),
 			color: 16769162,
 			transparent: !0,
 			depthWrite: !1,
@@ -942,4 +1009,4 @@ function Ne(e, n, a, o) {
 		}
 	}), n;
 }
-export { be as a, Oe as c, O as i, Me as n, le as o, Ne as r, Ce as s, je as t };
+export { be as a, Ae as c, se as i, Pe as n, oe as o, Fe as r, Te as s, Ne as t };

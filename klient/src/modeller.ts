@@ -580,9 +580,10 @@ function forbered(g: GLTF): void {
 // går av sig själva; dragen (gor) och fallet (dor) ställs på den tid i
 // klippet som svarar mot hur långt rörelsen har kommit, så att de följer
 // RORELSE_MS och DOD_MS i kartan oavsett hur långa klippen är.
-function blenderFigur(g: GLTF, farg: string): Figur {
+function blenderFigur(g: GLTF, farg: string, foremal: string[]): Figur {
   const rot = SkeletonUtils.clone(g.scene);
   rot.scale.setScalar(BLENDER_SKALA);
+  fastIFaste(rot, foremal);
   rot.traverse((o) => {
     if (o instanceof THREE.Mesh && o.material.name.endsWith(SPELARFARG)) {
       const m = (o.material as THREE.MeshLambertMaterial).clone();
@@ -646,12 +647,45 @@ function blenderFigur(g: GLTF, farg: string): Figur {
   };
 }
 
+// FASTEN säger var fastPa sätter föremålen på figurerna i kod (i kroppens
+// mått, med midjan vid y 0,6) och vilket fäste i en figur ur Blender som
+// svarar mot det. Ett föremål hamnar lika långt från fästet som det sitter
+// från punkten på figuren i kod.
+const FASTEN: { ben: string; vid: [number, number, number]; nar: (p: THREE.Vector3) => boolean }[] = [
+  { ben: "faste_huvud", vid: [0, 1.46, 0], nar: (p) => p.y > 1.2 },
+  { ben: "faste_rygg", vid: [0, 0.86, -0.24], nar: (p) => p.z < -0.15 },
+  { ben: "faste_brost", vid: [0, 0.9, 0.23], nar: (p) => p.z > 0.15 && p.y >= 0.75 },
+  { ben: "faste_balte_fram", vid: [0, 0.6, 0.25], nar: (p) => p.z > 0.15 },
+  { ben: "faste_balte_hoger", vid: [0.27, 0.6, 0], nar: (p) => p.x > 0 },
+  { ben: "faste_balte_vanster", vid: [-0.27, 0.6, 0], nar: () => true },
+];
+
+// fastIFaste sätter föremålen vandraren bär i fästena på en figur ur
+// Blender, så att de följer med i rörelserna. Fästena står rakt i vilan,
+// som kroppen i kod, så föremålen behåller sin vridning.
+function fastIFaste(rot: THREE.Object3D, foremal: string[]): void {
+  if (!foremal.length) return;
+  rot.updateMatrixWorld(true);
+  const tmp = new THREE.Group();
+  foremal.forEach((id) => fastPa(tmp, id));
+  [...tmp.children].forEach((o) => {
+    const f = FASTEN.find((f) => f.nar(o.position))!;
+    const ben = rot.getObjectByName(f.ben);
+    if (!ben) return;
+    const fran = new THREE.Vector3(...f.vid);
+    const till = new THREE.Vector3().setFromMatrixPosition(ben.matrixWorld);
+    o.position.sub(fran).add(till);
+    o.updateMatrixWorld(true);
+    ben.attach(o);
+  });
+}
+
 // vandrare bygger en vandrare i färgen farg. klassFarg är färgen på något
 // klassen bär (modell.farg i klasser.json), annars klassens egen.
 export function vandrare(klass: string, farg: string, foremal: string[] = [], klassFarg?: string): Figur {
   const fil = BLENDER[klass];
   const ur = fil ? glb.get(fil) : undefined;
-  if (ur) return blenderFigur(ur, farg);
+  if (ur) return blenderFigur(ur, farg, foremal);
   const g = new THREE.Group();
   const kropp = new THREE.Group();
   const b: Kropp = { g: new THREE.Group(), kropp, ben: [], armar: [] };

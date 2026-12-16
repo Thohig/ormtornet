@@ -6,6 +6,12 @@ spelar.
 
 ## 2026-12-16
 
+### Föremålen på Legoknekten ur Blender
+
+- Föremålen en Legoknekt bär sitter nu i fästpunkterna på figuren ur
+  Blender (huvudet, ryggen, bröstet och bältet) och följer med i
+  rörelserna. Skissen `docs/skisser/figurer.html` visar dem.
+
 ### Legoknekten ur Blender slåss och faller
 
 - Legoknektens anfall, träffad, garden, ta, sök, drick, fast och fallet

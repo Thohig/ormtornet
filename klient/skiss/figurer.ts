@@ -10,6 +10,9 @@ import { RORELSE_MS, rorelse } from "../src/rorelser";
 
 const FARG = "#ffcc66"; // den första färgen i PLAYER_COLORS (web/map.js)
 const DOD_MS = 1300; // som i karta.ts
+// Föremål på alla ställen fastPa sätter dem: huvudet, ryggen, bröstet, bältet
+// fram och båda sidorna.
+const FOREMAL = ["rostkrona", "skold", "amulett", "kompass", "vaska", "rep"];
 const DRAG = ["anfall", "traffad", "garden", "ta", "sok", "drick", "fast"];
 const VILA_MS = 900;
 const RAD = 1.9; // avståndet längs bildens vågräta linje, (1, 0, -1) från kameran
@@ -54,8 +57,8 @@ if (el) {
   let dodStart = 0;
   const bygg = () => {
     if (figs) [figs.glb, figs.kod, figs.dod].forEach((f) => v.scen.remove(f.grupp));
-    const kod = G.miniatyr(G.vandrare("legoknekt", FARG), FARG);
-    figs = { glb: G.vandrare("legoknekt", FARG), dod: G.vandrare("legoknekt", FARG), kod };
+    const kod = G.miniatyr(G.vandrare("legoknekt", FARG, FOREMAL), FARG);
+    figs = { glb: G.vandrare("legoknekt", FARG, FOREMAL), dod: G.vandrare("legoknekt", FARG, FOREMAL), kod };
     [figs.glb, figs.kod, figs.dod].forEach((f) => v.scen.add(f.grupp));
     dodStart = -1;
   };
@@ -85,7 +88,7 @@ if (el) {
       }
       if (r > DOD_MS + 2500) {
         // Börja om: en ny figur, som efter en ny runda i kartan.
-        const ny = G.vandrare("legoknekt", FARG);
+        const ny = G.vandrare("legoknekt", FARG, FOREMAL);
         v.scen.remove(d.grupp);
         v.scen.add(ny.grupp);
         figs.dod = ny;
