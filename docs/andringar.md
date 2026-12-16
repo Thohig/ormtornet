@@ -6,6 +6,12 @@ spelar.
 
 ## 2026-12-16
 
+### Konturen kring Legoknekten ur Blender
+
+- Legoknekten ur Blender har nu samma mörka kontur som kartans andra
+  figurer, och den böjs med skelettet i rörelserna. Den slås av med de
+  andras när kartan behöver gå lättare.
+
 ### Föremålen på Legoknekten ur Blender
 
 - Föremålen en Legoknekt bär sitter nu i fästpunkterna på figuren ur

@@ -160,7 +160,10 @@ ms per bild.
    på figuren i kod (huvudet, ryggen, bröstet, bältet fram eller en sida,
    `FASTEN`) till motsvarande fäste. Fästena står rakt i vilan, så inga
    förskjutningar behövde mätas.
-4. **Konturen** för skinnade figurer.
+4. **Konturen** för skinnade figurer. *Byggt 2026-12-16:* `konturera`
+   ger en skinnad del ett skal som `SkinnedMesh` bundet till samma
+   skelett, med ett eget material (`KONTUR_SKINN`) som skjuts ut 0,016 /
+   0,7 så att linjen blir lika tunn efter skalningen.
 5. **De andra fem klasserna** med samma skript, när skulpturerna är
    klara, och klippen delade om skeletten är lika.
 6. **Formerna i kod tas bort** för klasserna som har en glb.

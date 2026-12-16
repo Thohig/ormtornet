@@ -77,26 +77,42 @@ function malad(m: THREE.Material): void {
 // sticker ut en aning, så att det blir en tunn mörk linje kring figuren.
 // Alla skal delar ett material, så att kartan kan slå av dem på en gång
 // när den behöver gå lättare (konturer).
-const KONTUR = new THREE.MeshBasicMaterial({ color: 0x16110c, side: THREE.BackSide });
-KONTUR.onBeforeCompile = (s) => {
-  s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n\ttransformed += normalize(normal) * 0.016;");
-};
+function konturMaterial(bredd: number): THREE.MeshBasicMaterial {
+  const m = new THREE.MeshBasicMaterial({ color: 0x16110c, side: THREE.BackSide });
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n\ttransformed += normalize(normal) * " + bredd.toFixed(4) + ";");
+  };
+  m.customProgramCacheKey = () => "kontur" + bredd;
+  return m;
+}
+const KONTUR = konturMaterial(0.016);
+// Figurerna ur Blender skalas med BLENDER_SKALA (0,7); skalet skjuts ut
+// före skalningen och måste vara bredare för att linjen ska bli lika tunn.
+const KONTUR_SKINN = konturMaterial(0.016 / 0.7);
 
 // konturer slår på eller av konturen kring alla figurer.
 export function konturer(pa: boolean): void {
   KONTUR.visible = pa;
+  KONTUR_SKINN.visible = pa;
 }
 
 // konturera ger varje målad, ogenomskinlig del av o en kontur.
 function konturera(o: THREE.Object3D): void {
   const delar: THREE.Mesh[] = [];
   o.traverse((m) => {
-    // En figur ur Blender (SkinnedMesh) får ingen kontur än: en vanlig
-    // Mesh på samma geometri skulle stå kvar i vilan när figuren rör sig.
-    if (m instanceof THREE.Mesh && !(m instanceof THREE.SkinnedMesh) && m.material instanceof THREE.MeshLambertMaterial && !m.material.transparent) delar.push(m);
+    if (m instanceof THREE.Mesh && !m.userData.kontur && m.material instanceof THREE.MeshLambertMaterial && !m.material.transparent) delar.push(m);
   });
   delar.forEach((m) => {
-    const k = new THREE.Mesh(m.geometry, KONTUR);
+    let k: THREE.Mesh;
+    if (m instanceof THREE.SkinnedMesh) {
+      // En figur ur Blender: skalet måste böjas med samma skelett, annars
+      // står det kvar i vilan när figuren rör sig. Det sitter i delen och
+      // har samma läge, så samma bindning gäller.
+      const s = new THREE.SkinnedMesh(m.geometry, KONTUR_SKINN);
+      s.bind(m.skeleton, m.bindMatrix);
+      s.frustumCulled = false;
+      k = s;
+    } else k = new THREE.Mesh(m.geometry, KONTUR);
     k.userData.kontur = true;
     m.add(k);
   });
