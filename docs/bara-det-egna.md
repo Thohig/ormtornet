@@ -150,6 +150,65 @@ bara om den själv har sett rummet. Ljuden används inte av AI:n i övrigt.
 Ingenting ändras. I slutet ser alla allt: krönikan, guldböckerna och
 reprisen. Det blir där man får veta vad som hände de andra.
 
+## Rum man inte har varit i
+
+Tillägg 2026-12-16: allt som ger kunskap om ett rum man inte har varit i
+revideras, inte bara korten. En vandrare vet bara det som finns i rummet
+hen står i och det hen minns från rummen hen har gått igenom. Det som
+pekar eller ser in i andra rum får en ny verkan som handlar om det egna
+rummet. Värmen från ormen (avsnittet Ormen) är det enda som säger något
+om var något ligger, och den känns där man står.
+
+### Klasserna
+
+| Klass | I dag | Förslag |
+|---|---|---|
+| Kartritaren | ser genom dörrarna in i rummen bredvid och om en fälla väntar där (`seesDanger`), ser alla rum som någon har hittat och var någon har dött (`knowsRoom`, `Fell`) | **ser det dolda i sitt eget rum**: hittar en hemlig gång i ett nytt rum oftare (en egen chans, utöver rummens lek), och ser dörrarna i sitt rum också i mörker. Svagheten (slaget i ryggen) blir kvar. |
+| Ormtjusaren | ser i kammaren hur många vakna-kort som är kvar | som i dag, och **känner värmen ett rum längre bort** än de andra |
+| Pilgrimen | ledtrådar och varsel dubbelt så ofta | ledtrådar dubbelt så ofta (varslen finns inte längre) |
+
+Legoknekten, Tjuven och Örtkvinnan ger ingen kunskap om andra rum.
+
+### Föremålen
+
+| Föremål | I dag | Förslag |
+|---|---|---|
+| Kompass utan nord | pekar mot närmaste öppna port, också en man aldrig har sett | **pekar mot porten du kom in genom**, och mot närmaste port du har sett när den har slutit sig |
+| Pendeln | drar mot närmaste guld på ett golv var som helst | **svänger över dolt guld i rummet du står i**: i ett tomt rum hittar du 5–10 guld, tre gånger |
+| Ormens öga | pekar mot kammaren | **värmen känns två rum längre bort** så länge du bär det; baksidan (varje näve väcker ormen mer) som i dag |
+| Spegelskärvan | visar ett rum bakom dörrarna i ett nytt rum, tre gånger | **visar fällan i tid**: kliver du in i en fälla ser du den i skärvan och kliver förbi, tre gånger |
+| Ljusspegeln | lyktan slocknar inte, och skärvan visar två rum, tre gånger | lyktan slocknar inte, och skärvan som ovan |
+| Glödmasken | mörkret biter inte, och du ser varelser i rummen bredvid; baksidan: den bredvid ser dig | mörkret biter inte, och **varelsen i ditt rum syns tydligt: Kraft +1 mot varelser**; baksidan: ljuset lockar, och varelserna i ditt rum anfaller oftare |
+| Benluren | hör ljud två rum bort | tas bort (beslut ovan) |
+
+Spegelskärvan och fjällamuletten gör då nästan samma sak. Amuletten tar
+nästa fälla en gång; skärvan tre fällor men bara i nya rum. Den skillnaden
+kan räcka, eller skärvan får en annan verkan.
+
+### Händelserna
+
+| Händelse | I dag | Förslag |
+|---|---|---|
+| Fällorna visar sig | tecknen på fällorna i rummen bakom ens dörrar, och rummen kommer med på kartan | **nästa fälla var och en kliver in i syns i tid**, och man kliver förbi |
+| Den varma vägen | före nivå 2 känner alla värmen åt det håll kammaren ligger | **värmen känns två rum längre bort** i några rundor, utan riktning |
+| Gången mot kammaren | en vägg glider undan i ens rum mot kammaren; de andra hör åt vilket håll | som i dag för den som står där; de andra hör inget |
+| Ett ras | de andra hör åt vilket håll taket rasade | bara den som drabbas vet; rummet står som rasat på kartan för den som har varit där |
+| Väggen faller | en vägg mellan två vandrare rasar, och båda vet åt vilket håll den andra står | **tas bort**: den finns för att två ska hitta varandra |
+| Det klirrar, Det klingande guldet, Den döde vandrar, Tornet drar tillbaka | se Händelserna som säger något om andra | som där |
+
+Golvet vrider sig, Varelsen drar sig undan och tornets händelser som
+märks överallt ger ingen kunskap om ett visst rum och blir kvar.
+
+### Inträdeskortet
+
+Inträdeskortet säger i dag vilka portar man hör de andra gå in genom
+(`atTheGate` i `here.go`). Det tas bort: man vet bara sin egen port.
+
+### Ledtrådarna
+
+Avslöjandets ledtrådar handlar om tornet, inte om ett visst rum ("Väggarna
+är varma, och varmare ju längre in du går"). De blir kvar.
+
 ## Steg
 
 | Steg | Vad |
@@ -160,7 +219,10 @@ reprisen. Det blir där man får veta vad som hände de andra.
 | 4 | Händelserna: Tornet drar tillbaka utan namn, klirrandet, det klingande guldet och den döde |
 | 5 | Ormen: värmen på rumskortet i stället för andetagen, och näven bara i kammaren |
 | 6 | Varslen borta, benluren, och texterna i boken som säger att man hör |
-| 7 | Proven (robotarna och webbläsarprovet) och ett provspel |
+| 7 | Kartritaren, Ormtjusaren och Pilgrimen |
+| 8 | Föremålen: kompassen, pendeln, ormens öga, spegelskärvan, ljusspegeln och glödmasken |
+| 9 | Händelserna och inträdeskortet |
+| 10 | Proven (robotarna och webbläsarprovet) och ett provspel |
 
 Varje steg ändrar texter på båda språken och boken där den beskriver det
 som försvinner.
@@ -175,3 +237,7 @@ som försvinner.
 5. ~~Prickarna~~: bestämt, bara den egna under vandringen.
 6. Ormens pipa: av flöjten och ett annat föremål, eller bort med
    benluren?
+7. Kartritaren: hemliga gångar och dörrarna i mörker, eller något annat?
+8. Spegelskärvan: fällan i tid (nära amuletten), eller en annan verkan?
+9. Väggen faller: ta bort, eller en vägg som rasar i ens eget rum utan
+   att säga något om de andra?
