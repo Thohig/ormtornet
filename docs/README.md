@@ -45,6 +45,9 @@ senare ändringar står i [andringar.md](andringar.md).
 - [fria-modeller.md](fria-modeller.md): fria modeller (KayKit, Quaternius,
   Kenney) för vandrarna och varelserna, licenserna, vad som saknas och vad
   Blender och GIMP kan göra för att de ska passa. Inget är nedladdat.
+- [ledtradarna.md](ledtradarna.md): ledtrådarna efter det egna:
+  förklaringarna som saknades, en egen nivå för ledtrådarna och ledtrådar
+  som hör till det man har varit med om. Byggt 2026-12-16.
 - [du-forstar-och-sanningen.md](du-forstar-och-sanningen.md): förslaget
   att lägga kortet Du förstår i kortet Sanningen i slutet, för alla, i
   stället för på nivå 4. Byggt 2026-12-15.

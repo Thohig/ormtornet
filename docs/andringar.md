@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-16
 
+### En egen nivå för ledtrådarna
+
+- Ledtrådarna dras ur tornets nivå eller vandrarens egen, om hen har
+  kommit längre: 2 när hen känner värmen från kammaren, 3 i kammaren och 4
+  när hen har väckt ormen. Den som går förbi tornets nivå får genast en
+  ledtråd. Solen styr som förut rummen, ekona och portarna
+  (docs/ledtradarna.md).
+
 ### Förklaringarna för de nya fällorna och varelserna
 
 - Kortet Sanningen i slutet förklarar nu också den sura pölen, tänderna,

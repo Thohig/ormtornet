@@ -24,15 +24,27 @@ func (g *Game) levelFor(sun int) int {
 }
 
 // updateLevel körs efter varje runda: höjer nivån när solen har sjunkit
-// tillräckligt och delar ut nya ledtrådar med jämna mellanrum.
+// tillräckligt och delar ut nya ledtrådar med jämna mellanrum. Den som har
+// kommit närmare ormen än solen säger får en ledtråd från sin egen nivå
+// genast (clueLevelOf).
 func (g *Game) updateLevel() {
+	raised := g.raiseClueLevels()
+	dealt := map[*Player]bool{}
+	note := func(got map[*Player]string) {
+		for p := range got {
+			dealt[p] = true
+		}
+	}
+	defer func() {
+		g.dealCluesTo(g.data.Avslojande.Ledtradar, "ledtrad", "info", func(p *Player) bool { return raised[p] && !dealt[p] })
+	}()
 	next := g.levelFor(g.sun)
 	if next > g.level {
 		for g.level < next {
 			g.level++
 			g.darkenDeck(g.level) // de mörka korten i rummens lek
 		}
-		g.onLevelUp()
+		note(g.onLevelUp())
 		return
 	}
 	n := g.data.Avslojande.LedtradVarNRunda
@@ -41,28 +53,73 @@ func (g *Game) updateLevel() {
 	}
 	switch {
 	case g.round%n == 0:
-		g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
+		note(g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info"))
 	case g.round%n == n/2:
 		// Pilgrimen får ledtrådar dubbelt så ofta: en till mitt emellan.
 		pilgrim := func(p *Player) bool { return g.is(p, "pilgrim") }
-		g.dealCluesTo(g.data.Avslojande.Ledtradar, "ledtrad", "info", pilgrim)
+		note(g.dealCluesTo(g.data.Avslojande.Ledtradar, "ledtrad", "info", pilgrim))
 	}
 }
 
-func (g *Game) onLevelUp() {
+// personalLevel är hur långt p har kommit mot ormen, som en nivå för
+// ledtrådarna (docs/ledtradarna.md): 2 när hen känner värmen från
+// kammaren, 3 när hen står i kammaren och 4 när hen har väckt ormen.
+// Annars 1. Det följer det vandraren själv har varit med om, som allt
+// annat sedan bara det egna.
+func (g *Game) personalLevel(p *Player) int {
+	switch {
+	case p.Seen["ormen"]:
+		return 4
+	case p.Status == statusIn && p.Cellar == 0 && g.isChamber(p.X, p.Y):
+		return 3
+	case g.warmth(p) > 0:
+		return 2
+	}
+	return 1
+}
+
+// clueLevelOf är nivån p:s ledtrådar dras ur: tornets nivå, eller den egna
+// om hen har kommit längre. Rumsbeskrivningarna, ekona och det som händer i
+// tornet följer bara tornets nivå.
+func (g *Game) clueLevelOf(p *Player) int {
+	return max(g.level, p.clueLevel)
+}
+
+// raiseClueLevels höjer den egna nivån för var och en i tornet och svarar
+// med dem vars ledtrådar nu dras ur en högre nivå än förut.
+func (g *Game) raiseClueLevels() map[*Player]bool {
+	raised := map[*Player]bool{}
+	for _, p := range g.players {
+		if p == nil || p.Status != statusIn {
+			continue
+		}
+		lvl := g.personalLevel(p)
+		if lvl <= p.clueLevel {
+			continue
+		}
+		if lvl > g.clueLevelOf(p) {
+			raised[p] = true
+		}
+		p.clueLevel = lvl
+	}
+	return raised
+}
+
+func (g *Game) onLevelUp() map[*Player]string {
 	g.soundAll("niva")
-	changed := g.pickClues(g.data.Avslojande.Nivabyte, "nivabyte", everyone)
+	changed := g.pickClues(g.data.Avslojande.Nivabyte, "nivabyte", everyone, g.towerLevel)
 	if g.level == 2 {
 		g.warmerAll(changed)
 	}
 	g.dealEchoes(changed)
-	g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
+	got := g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
 	for _, p := range g.players {
 		if p != nil && p.Status == statusIn && g.is(p, "pilgrim") {
 			p.Potions++
 			g.lineCard(p, "dryck", "dryck", g.data.Text("kort_dryck_hittad"), g.data.Text("klass_pilgrim_dryck"), "syn", false)
 		}
 	}
+	return got
 }
 
 // dealClues ger varje spelare i tornet en text för nivån. Alla drar ur
@@ -75,7 +132,7 @@ func (g *Game) dealClues(pool map[string][]string, kind, class string) map[*Play
 // dealCluesTo delar ut ledtrådar bara till dem som want godkänner, och
 // ger texten var och en fick.
 func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want func(*Player) bool) map[*Player]string {
-	got := g.pickClues(pool, kind, want)
+	got := g.pickClues(pool, kind, want, g.clueLevelOf)
 	for p, text := range got {
 		g.lineCard(p, "ledtrad", "eko", g.data.Text("kort_ledtrad"), text, class, false)
 	}
@@ -85,21 +142,25 @@ func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want fu
 // everyone godkänner alla, för pickClues.
 func everyone(*Player) bool { return true }
 
-// pickClues drar en text ur nivåns lek för var och en som want godkänner,
-// utan att skriva den i loggen.
-func (g *Game) pickClues(pool map[string][]string, kind string, want func(*Player) bool) map[*Player]string {
-	list := pool[strconv.Itoa(g.level)]
-	if len(list) == 0 {
-		return nil
-	}
+// towerLevel är tornets nivå för alla, för pickClues.
+func (g *Game) towerLevel(*Player) int { return g.level }
+
+// pickClues drar en text ur levelOf(p):s lek för var och en som want
+// godkänner, utan att skriva den i loggen.
+func (g *Game) pickClues(pool map[string][]string, kind string, want func(*Player) bool, levelOf func(*Player) int) map[*Player]string {
 	got := map[*Player]string{}
 	for _, p := range g.players {
 		// Ledtrådarna går bara till människor; datorspelare behöver dem inte.
 		if p == nil || p.Status != statusIn || p.bot != nil || !want(p) {
 			continue
 		}
+		level := levelOf(p)
+		list := pool[strconv.Itoa(level)]
+		if len(list) == 0 {
+			continue
+		}
 		key := func(i int) string {
-			return strconv.Itoa(p.ID) + ":" + kind + ":" + strconv.Itoa(g.level) + ":" + strconv.Itoa(i)
+			return strconv.Itoa(p.ID) + ":" + kind + ":" + strconv.Itoa(level) + ":" + strconv.Itoa(i)
 		}
 		var free []int
 		for i := range list {
@@ -130,7 +191,7 @@ func (g *Game) dealEchoes(changed map[*Player]string) {
 	a := &g.data.Avslojande
 	var echoes map[*Player]string
 	if len(a.Ekon[strconv.Itoa(g.level)]) > 0 {
-		echoes = g.pickClues(a.Ekon, "eko", everyone)
+		echoes = g.pickClues(a.Ekon, "eko", everyone, g.towerLevel)
 	}
 	// Utan eko står raden om nivåbytet i loggen som förut.
 	for p, line := range changed {

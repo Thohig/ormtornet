@@ -888,6 +888,10 @@ gradvis, i fyra nivåer som följer solen:
 - Var fjärde runda, och vid varje nytt steg, får varje spelare en
   ledtråd. Alla drar ur samma texter, var och en ur sin egen lek, så att
   var och en kan förstå hela bilden själv.
+- Ledtrådarna dras ur tornets nivå, eller ur vandrarens egen om hen har
+  kommit längre: 2 när hen känner värmen från kammaren, 3 i kammaren och 4
+  när hen har väckt ormen. Den som går förbi tornets nivå får genast en
+  ledtråd (`clueLevelOf` i `reveal.go`, docs/ledtradarna.md).
 - En gång på varje nivå hör varje spelare ett **eko**, en röst från någon
   som gick i tornet förut: på nivå 1 med den första ledtråden och sedan
   när nivån byts (`ekon` och `eko_intro` i `avslojande.json`,

@@ -103,3 +103,63 @@ func TestPrefaceForgottenWhenDead(t *testing.T) {
 		t.Fatalf("resten står kvar: %q", pa.preface)
 	}
 }
+
+// Ledtrådarnas egen nivå (docs/ledtradarna.md): den som känner värmen från
+// kammaren får genast en ledtråd från nivå 2, fast tornet är på nivå 1,
+// och den som står i kammaren en från nivå 3. Rumsbeskrivningarna följer
+// tornet.
+func TestClueLevelFollowsTheWalker(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	cx, cy := g.chamber()
+	g.monsters = nil
+	near := func(x, y int) bool { return g.inBounds(x, y) && g.rooms[y][x].Kind == "rum" }
+	x, y := cx+1, cy
+	if !near(x, y) {
+		x = cx - 1
+	}
+	putInRoom(g, pa, x, y)
+	putInRoom(g, pb, g.size-1, g.size-1)
+	if g.warmth(pa) == 0 || g.warmth(pb) != 0 {
+		t.Fatalf("värmen: Alva %d, Bo %d", g.warmth(pa), g.warmth(pb))
+	}
+	logs(a)
+	logs(b)
+	g.round = 1
+	g.updateLevel()
+	in := func(lines []string, level string) bool {
+		for _, c := range g.data.Avslojande.Ledtradar[level] {
+			if containsPart(lines, c) {
+				return true
+			}
+		}
+		return false
+	}
+	if g.level != 1 || !in(logs(a), "2") {
+		t.Fatal("Alva fick ingen ledtråd från nivå 2 när hon kände värmen")
+	}
+	if in(logs(b), "1") || in(logs(b), "2") {
+		t.Fatal("Bo fick en ledtråd utan att ha känt något")
+	}
+	// Samma nivå igen ger inget nytt kort.
+	g.round = 2
+	g.updateLevel()
+	if in(logs(a), "2") {
+		t.Fatal("Alva fick en ledtråd till på samma nivå")
+	}
+	// Den vanliga ledtråden var fjärde runda dras ur hennes nivå.
+	g.round = g.data.Avslojande.LedtradVarNRunda
+	g.updateLevel()
+	if !in(logs(a), "2") || !in(logs(b), "1") {
+		t.Fatal("ledtråden var fjärde runda följer inte den egna nivån")
+	}
+	pa.X, pa.Y = cx, cy
+	g.round++
+	g.updateLevel()
+	if !in(logs(a), "3") {
+		t.Fatal("Alva fick ingen ledtråd från nivå 3 i kammaren")
+	}
+	if g.clueLevelOf(pb) != 1 {
+		t.Fatal("Bo har en egen nivå")
+	}
+}
