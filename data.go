@@ -598,12 +598,21 @@ type Personality struct {
 	Guldlust    float64   `json:"guldlust"`       // chans att gå efter guldet där någon dog (guld.go)
 }
 
+// LivedClue är en ledtråd som hör till något vandraren själv har varit med
+// om: fällan, varelsen eller ormen med id:t (docs/ledtradarna.md).
+type LivedClue struct {
+	ID   string `json:"id"`
+	Niva int    `json:"niva"`
+	Text string `json:"text"`
+}
+
 // Reveal styr hur tornet avslöjas i fyra nivåer.
 type Reveal struct {
 	Granser          []float64           `json:"granser"`
 	LedtradVarNRunda int                 `json:"ledtrad_var_n_runda"`
 	Nivabyte         map[string][]string `json:"nivabyte"`
 	Ledtradar        map[string][]string `json:"ledtradar"`
+	Upplevt          []LivedClue         `json:"upplevt"`
 	Forklaringar     map[string]string   `json:"forklaringar"`
 	ForklaringRubrik string              `json:"forklaring_rubrik"`
 	Ekon             map[string][]string `json:"ekon"`

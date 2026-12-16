@@ -55,17 +55,40 @@
         "You find a journal. The last line reads: The tower is eating us one by one."
       ],
       "4": [
-        "The portcullis that fell was no portcullis. It was teeth.",
+        "The floor beneath you is warm as skin, and it moves when it swallows.",
         "What you called vaults are ribs. You are standing in the ribcage.",
         "The treasury is the stomach. The gold is still there because it cannot be digested.",
         "The gate is a mouth, and the mouth is closing.",
         "The thudding is a heart, and now it beats faster. It is awake. It has always been awake.",
-        "The passages that twisted were bowels. They were to carry you to where you would be digested.",
+        "There are no corners in here any more. Everything is round, like the inside of something.",
         "The scales in the walls are its skin, seen from within.",
         "The stair that led nowhere is the spine."
       ]
     },
 
+    "upplevt": [
+      {"id": "fallgaller", "text": "The grate that fell on you was no grate. It was teeth."},
+      {"id": "rasande_golv", "text": "Where the floor gave way the edges were soft and damp, and the shaft you fell through closed up behind you."},
+      {"id": "roterande", "text": "The floor that turned was no floor. The passages twist to carry you further in, to where you are digested."},
+      {"id": "pilar", "text": "The arrow that struck you was no arrow. It was horn, curved and sharp as a scale."},
+      {"id": "dimma", "text": "The mist that burned you did not rise from the floor. It came in gusts, at even intervals, like someone breathing out."},
+      {"id": "ormgrop", "text": "The small snakes in the pit were not after you. They lay in a tangle, waiting to grow."},
+      {"id": "skinn", "text": "The skin that snared you was thin as paper and would not tear, and it had the same pattern of scales as the stones in the wall."},
+      {"id": "klocka", "text": "The bell in the ceiling had no clapper. The sound came from inside the walls, and it struck in time with the thudding."},
+      {"id": "morker", "text": "The wind that put out your flame was warm and damp and smelled sweet, and it came back the other way a while later."},
+      {"id": "eko", "text": "The echo did not follow you. It came from the walls around you, as if something were listening and answering."},
+      {"id": "sur_pol", "text": "The pool that ate your gold was warm. It hissed at the metal but left the stone alone, and it rose and fell with the thudding."},
+      {"id": "tander", "text": "The sharp stones stood in two rows, bent inwards, so that it was easy to step in between them and hard to get out."},
+      {"id": "krypare", "text": "The pale many-legged thing you met had never seen the sun. It lived on what ran down the walls."},
+      {"id": "yngel", "text": "The long hissing thing that rose had soft scales, like something newly hatched."},
+      {"id": "fjallvakt", "text": "The figure in scale armour had no joints. The armour had grown onto whatever wore it."},
+      {"id": "gallgast", "text": "The greenish thing you met wore remnants of clothes, and in one hand it held something that had once been a lantern."},
+      {"id": "benvaktare", "text": "The bones of the creature you met were long and curved and all alike, as if they had been taken from the same vault."},
+      {"id": "fladdrare", "text": "The small scale-winged thing was thin as a flake and crumbled to dust when it struck the wall."},
+      {"id": "fjallhund", "text": "The low thing on four legs sniffed along the floor in the same direction as the streaks in the dust, as if it followed a trail."},
+      {"id": "ruvare", "text": "The eggs under the great brooding thing were warm and translucent. Inside, something moved that looked like the hissing snakes."},
+      {"id": "ormen", "text": "When the serpent woke the whole chamber clenched, floor and walls and ceiling at once. It was not the serpent that moved. It was the room."}
+    ],
     "forklaringar": {
       "fallgaller": "The grate that crashed down was teeth snapping shut.",
       "rasande_golv": "The floor that gave way was a gullet opening, and the vaults of the cellar were its throat.",

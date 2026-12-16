@@ -142,6 +142,24 @@ func (g *Game) dealCluesTo(pool map[string][]string, kind, class string, want fu
 // everyone godkänner alla, för pickClues.
 func everyone(*Player) bool { return true }
 
+// livedClue är en ledtråd om något p själv har varit med om, för nivån
+// level, eller "" om det inte finns någon kvar (upplevt i
+// avslojande.json, docs/ledtradarna.md). Den äldsta upplevelsen kommer
+// först, och varje ledtråd kommer en gång.
+func (g *Game) livedClue(p *Player, level int) string {
+	for _, id := range p.seenOrder {
+		for _, c := range g.data.Avslojande.Upplevt {
+			key := strconv.Itoa(p.ID) + ":upplevt:" + c.ID
+			if c.ID != id || c.Niva > level || g.usedClues[key] {
+				continue
+			}
+			g.usedClues[key] = true
+			return c.Text
+		}
+	}
+	return ""
+}
+
 // towerLevel är tornets nivå för alla, för pickClues.
 func (g *Game) towerLevel(*Player) int { return g.level }
 
@@ -155,6 +173,12 @@ func (g *Game) pickClues(pool map[string][]string, kind string, want func(*Playe
 			continue
 		}
 		level := levelOf(p)
+		if kind == "ledtrad" {
+			if text := g.livedClue(p, level); text != "" {
+				got[p] = text
+				continue
+			}
+		}
 		list := pool[strconv.Itoa(level)]
 		if len(list) == 0 {
 			continue

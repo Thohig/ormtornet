@@ -52,3 +52,29 @@ Med samma 400 vandringar nådde 40 % nivå 3 eller 4 för ledtrådarna, mot
 33 % för tornet. Det är de som går mot kammaren som får de starka
 ledtrådarna tidigare, och avslöjandet blir något man kommer närmare genom
 att våga gå in.
+
+## Steg 3: ledtrådar om det man har varit med om
+
+Ledtrådarna var desamma för alla. "Gallret som föll var inget galler"
+kunde komma till den som aldrig hade sett något galler. Nu finns en
+ledtråd för varje fälla och varelse och en för ormen (`upplevt` i
+`avslojande.json`), som bara kommer till den som har gått i fällan, mött
+varelsen eller väckt ormen (`livedClue` i `reveal.go`).
+
+- Varje sådan ledtråd har en lägsta nivå (`niva`). Den kommer i stället
+  för en vanlig ledtråd när vandrarens nivå räcker, en gång, och den
+  äldsta upplevelsen först. Finns ingen kvar dras en vanlig.
+- Nivå 2 är de lättaste antydningarna: dimman kom i stötar som när någon
+  andas ut, skinnet hade samma fjäll som muren. Nivå 3 är bevisen:
+  pilen var av horn, äggen under ruvaren. Nivå 4 säger det nästan rakt ut,
+  som de vanliga ledtrådarna på nivå 4: gallret var tänder, golvet som
+  vred sig förde er dit där ni smälts, och kammaren drog ihop sig när
+  ormen vaknade.
+- Två vanliga ledtrådar på nivå 4 handlade om gallret och golvet som vred
+  sig. De blev ledtrådar om det upplevda, och nivå 4 fick två nya
+  allmänna i stället.
+- Kontrollen av datafilerna säger till om en sådan ledtråd hör till något
+  som inte finns, står två gånger eller saknar text.
+
+Med fler ledtrådar som beror på vad man varit med om blir två vandringar
+mindre lika för den som spelar ofta.

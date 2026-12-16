@@ -65,17 +65,41 @@
         "Du hittar en dagbok. Den sista raden lyder: Tornet äter oss en i taget."
       ],
       "4": [
-        "Gallret som föll var inget galler. Det var tänder.",
+        "Golvet under dig är varmt som hud, och det rör sig när det sväljer.",
         "Det ni kallade valv är revben. Ni står i bröstkorgen.",
         "Skattkammaren är magen. Guldet ligger kvar där eftersom det inte går att smälta.",
         "Porten är en mun, och munnen håller på att stängas.",
         "Dunket är ett hjärta, och nu slår det fortare. Den är vaken. Den har alltid varit vaken.",
-        "Gångarna som vred sig var tarmar. De skulle föra er dit där ni smälts.",
+        "Det finns inga hörn här inne längre. Allt är runt, som insidan av något.",
         "Fjällen i väggarna är dess hud, sedd inifrån.",
         "Trappan som inte ledde någonstans är ryggraden."
       ]
     },
 
+    "_om_upplevt": "Ledtrådar som hör till det vandraren själv har varit med om (docs/ledtradarna.md): fällan hen gick i, varelsen hen mötte eller ormen hen väckte (id). De kommer före de vanliga ledtrådarna när vandrarens nivå (clueLevelOf) är minst niva, en gång var. Före nivå 4 får de inte säga rakt ut vad tornet är.",
+    "upplevt": [
+      {"id": "fallgaller", "niva": 4, "text": "Gallret som föll över dig var inget galler. Det var tänder."},
+      {"id": "rasande_golv", "niva": 3, "text": "Där golvet gav efter var kanterna mjuka och fuktiga, och schaktet du föll genom drog ihop sig efter dig."},
+      {"id": "roterande", "niva": 4, "text": "Golvet som vred sig var inget golv. Gångarna vrider sig för att föra er längre in, dit där ni smälts."},
+      {"id": "pilar", "niva": 3, "text": "Pilen som träffade dig var ingen pil. Den var av horn, böjd och vass som ett fjäll."},
+      {"id": "dimma", "niva": 2, "text": "Dimman som brände dig kom inte ur golvet. Den kom i stötar, med jämna mellanrum, som när någon andas ut."},
+      {"id": "ormgrop", "niva": 3, "text": "De små ormarna i gropen var inte ute efter dig. De låg i en klunga och väntade på att bli stora."},
+      {"id": "skinn", "niva": 2, "text": "Skinnet som snärjde dig var tunt som papper och gick inte att riva, och det hade samma mönster av fjäll som stenarna i muren."},
+      {"id": "klocka", "niva": 3, "text": "Klockan i taket hade ingen kläpp. Ljudet kom inifrån väggarna, och det slog samtidigt som dunket."},
+      {"id": "morker", "niva": 2, "text": "Vinden som släckte din låga var varm och fuktig och luktade sött, och den kom tillbaka åt andra hållet en stund senare."},
+      {"id": "eko", "niva": 3, "text": "Ekot följde inte dig. Det kom från väggarna omkring dig, som om något lyssnade och svarade."},
+      {"id": "sur_pol", "niva": 3, "text": "Pölen som åt ditt guld var varm. Den fräste mot metallen men lät stenen vara, och den steg och sjönk med dunket."},
+      {"id": "tander", "niva": 3, "text": "De spetsiga stenarna stod i två rader, böjda inåt, så att det var lätt att kliva in mellan dem och svårt att komma ut."},
+      {"id": "krypare", "niva": 2, "text": "Det bleka mångbenta du mötte hade aldrig sett solen. Det levde av det som rann längs väggarna."},
+      {"id": "yngel", "niva": 3, "text": "Det långa väsande som reste sig hade mjuka fjäll, som på något nyss kläckt."},
+      {"id": "fjallvakt", "niva": 3, "text": "Gestalten i fjällrustning hade inga fogar. Rustningen var vuxen fast vid det som bar den."},
+      {"id": "gallgast", "niva": 3, "text": "Det grönaktiga du mötte bar rester av kläder, och i ena handen satt något som hade varit en lykta."},
+      {"id": "benvaktare", "niva": 3, "text": "Benen i väsendet du mötte var långa och böjda och alla lika, som om de hade tagits ur samma valv."},
+      {"id": "fladdrare", "niva": 2, "text": "Det lilla fjällvingade var tunt som en flaga och föll sönder till damm när det slog i väggen."},
+      {"id": "fjallhund", "niva": 2, "text": "Det låga på fyra ben nosade längs golvet åt samma håll som dammets strimmor, som om det följde ett spår."},
+      {"id": "ruvare", "niva": 3, "text": "Äggen under det stora som ruvade var varma och genomskinliga. Inuti rörde sig något som liknade de väsande ormarna."},
+      {"id": "ormen", "niva": 4, "text": "När ormen vaknade drog hela kammaren ihop sig, golvet och väggarna och taket samtidigt. Det var inte den som rörde sig. Det var rummet."}
+    ],
     "forklaringar": {
       "fallgaller": "Gallret som rasade ner var tänder som slog igen.",
       "rasande_golv": "Golvet som rasade var ett svalg som öppnade sig, och källarvalven var dess strupe.",

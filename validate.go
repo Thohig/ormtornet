@@ -328,6 +328,22 @@ func (d *Data) validate() []string {
 			}
 		}
 	}
+	// Ledtrådarna om det vandraren har varit med om hör till en fälla, en
+	// varelse eller ormen, en var, på nivå 1–4.
+	lived := map[string]bool{}
+	for _, c := range a.Upplevt {
+		switch {
+		case c.ID != "ormen" && d.trap(c.ID) == nil && d.monsterType(c.ID) == nil:
+			bad("avslojande.json", "upplevt: %q är ingen fälla, varelse eller ormen", c.ID)
+		case lived[c.ID]:
+			bad("avslojande.json", "upplevt: %q står två gånger", c.ID)
+		case c.Niva < 1 || c.Niva > 4:
+			bad("avslojande.json", "upplevt: %q ska ha niva 1–4", c.ID)
+		case strings.TrimSpace(c.Text) == "":
+			bad("avslojande.json", "upplevt: %q saknar text", c.ID)
+		}
+		lived[c.ID] = true
+	}
 	// Kortet Sanningen förklarar allt vandraren har mött (explanations i
 	// reveal.go), så varje fälla och varelse behöver en förklaring.
 	for _, t := range d.Fallor {

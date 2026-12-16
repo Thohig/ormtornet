@@ -163,3 +163,50 @@ func TestClueLevelFollowsTheWalker(t *testing.T) {
 		t.Fatal("Bo har en egen nivå")
 	}
 }
+
+// Ledtrådarna om det vandraren har varit med om (upplevt, docs/ledtradarna.md)
+// kommer före de vanliga när nivån räcker, en gång var, och bara till den
+// som har varit med om det.
+func TestLivedClues(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	lived := map[string]string{}
+	for _, c := range g.data.Avslojande.Upplevt {
+		lived[c.ID] = c.Text
+	}
+	if lived["dimma"] == "" || lived["fallgaller"] == "" {
+		t.Fatal("dimman och gallret saknar ledtrådar")
+	}
+	pa.see("fallgaller") // nivå 4
+	pa.see("dimma")      // nivå 2
+	putInRoom(g, pa, 0, 4)
+	putInRoom(g, pb, 8, 4)
+	logs(a)
+	logs(b)
+	n := g.data.Avslojande.LedtradVarNRunda
+	g.round = n
+	g.updateLevel() // nivå 1: dimmans ledtråd är för tidig
+	if la := logs(a); containsPart(la, lived["dimma"]) || containsPart(la, lived["fallgaller"]) {
+		t.Fatal("en ledtråd om det upplevda kom för tidigt")
+	}
+	g.level = 2
+	g.round = 2 * n
+	g.updateLevel()
+	if !containsPart(logs(a), lived["dimma"]) {
+		t.Fatal("Alva fick ingen ledtråd om dimman på nivå 2")
+	}
+	if containsPart(logs(b), lived["dimma"]) {
+		t.Fatal("Bo fick Alvas ledtråd")
+	}
+	g.round = 3 * n
+	g.updateLevel()
+	if containsPart(logs(a), lived["dimma"]) {
+		t.Fatal("dimmans ledtråd kom två gånger")
+	}
+	g.level = 4
+	g.round = 4 * n
+	g.updateLevel()
+	if !containsPart(logs(a), lived["fallgaller"]) {
+		t.Fatal("Alva fick ingen ledtråd om gallret på nivå 4")
+	}
+}

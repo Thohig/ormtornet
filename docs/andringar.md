@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-16
 
+### Ledtrådar om det man har varit med om
+
+- Varje fälla och varelse, och ormen, har en ledtråd som bara kommer till
+  den som har varit med om den, i stället för en vanlig ledtråd när
+  vandrarens nivå räcker (`upplevt` i `avslojande.json`,
+  docs/ledtradarna.md). Gallret och golvet som vred sig flyttade dit från
+  de vanliga ledtrådarna på nivå 4, som fick två nya.
+
 ### En egen nivå för ledtrådarna
 
 - Ledtrådarna dras ur tornets nivå eller vandrarens egen, om hen har
