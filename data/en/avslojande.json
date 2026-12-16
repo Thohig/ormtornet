@@ -19,15 +19,15 @@
         "The sun goes down. The tower swallows.",
         "The whole tower draws itself together. At last you understand where you are.",
         "The gate begins to close. It is no gate.",
-        "Everything moves now. Walls, floor and ceiling, in waves towards the middle."
+        "Everything moves now. Walls, floor and ceiling, in long, even waves."
       ]
     },
 
     "ledtradar": {
       "1": [
         "The stones in the wall are shaped like scales, not like squared blocks.",
-        "A faint, sweet smell follows you. It is strongest when you walk towards the heart of the tower.",
-        "The walls are warm, and warmer the further in you go.",
+        "A faint, sweet smell follows you. It comes and goes, as if something were breathing it out.",
+        "The walls are warm, though no fire burns anywhere.",
         "Far away there is a thud. Several seconds pass before the next one.",
         "The floor is a little soft, like leather left lying in the damp.",
         "You have seen no cobwebs, no rats, no birds. Nothing else living has moved in here.",
@@ -38,7 +38,7 @@
         "The wall beside you is moving. Out, in. Out, in.",
         "The thudding has grown clearer: two beats close together, then silence. Like a heart.",
         "The air grows warmer as you breathe in and cooler as you breathe out. But it is not your breath.",
-        "A coin you dropped has rolled away towards the heart of the tower. The floor slopes that way.",
+        "A coin you dropped does not stay where it fell. The floor bulges beneath it, and it slides away.",
         "The sweet smell has grown heavier. It calls to mind fruit that has begun to ferment.",
         "You hear a gurgling in the walls, like liquid in pipes.",
         "The ceiling sinks when you stand still. When you move, it rises again.",
@@ -48,7 +48,7 @@
         "The vaults in the ceiling come at even intervals, curved and white, and they go on in every direction. They look like ribs.",
         "The steps you have seen are all alike, hollow in the middle and stacked one upon another. Like vertebrae.",
         "You find a shoe. The leather has dissolved, and inside it are bones gone soft and translucent.",
-        "The scales in the walls overlap one another in the same direction: inwards, towards the middle.",
+        "The scales in the walls overlap one another in the same direction, as on something crawling forward.",
         "A tuft of hair is caught between two stones. The stone has grown around it.",
         "The floor is wet with a clear, sour liquid. Where it has lain long, the stone is slick and pitted.",
         "The heartbeats now come from one particular place: somewhere beneath the treasury.",
@@ -87,7 +87,7 @@
     "ekon": {
       "1": [
         "\"Day two. The walls are warm, though it is raining outside. Bertil says it is the sun that has lain on them. I do not believe him.\"",
-        "\"If you hear this: do not go towards the middle until you have heard the breathing. Listen first. There is a sound beneath everything else.\""
+        "\"If you hear this: do not go where the walls are warmest until you know what warms them. Feel first. There is a warmth beneath everything else.\""
       ],
       "2": [
         "\"The floor moves when I lie still. Up and down, slowly, as when you sleep beside someone.\"",

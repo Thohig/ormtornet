@@ -29,15 +29,15 @@
         "Solen går ner. Tornet sväljer.",
         "Hela tornet drar ihop sig. Äntligen förstår du var du är.",
         "Porten börjar stängas. Det är ingen port.",
-        "Allt rör sig nu. Väggar, golv och tak, i vågor mot mitten."
+        "Allt rör sig nu. Väggar, golv och tak, i långa, jämna vågor."
       ]
     },
 
     "ledtradar": {
       "1": [
         "Stenarna i muren är formade som fjäll, inte som kvadrar.",
-        "En svag, söt lukt följer dig. Den är starkast när du går mot tornets mitt.",
-        "Väggarna är varma, och varmare ju längre in du går.",
+        "En svag, söt lukt följer dig. Den kommer och går, som om något andas ut den.",
+        "Väggarna är varma, fast det inte brinner någon eld någonstans.",
         "Långt borta hörs ett dunk. Det kommer med flera sekunders mellanrum.",
         "Golvet är lite mjukt, som läder som har legat i fukt.",
         "Du har inte sett någon spindelväv, några råttor eller fåglar. Inget annat levande har flyttat in här.",
@@ -48,7 +48,7 @@
         "Väggen bredvid dig rör sig. Ut, in. Ut, in.",
         "Dunket har blivit tydligare: två slag tätt efter varandra, sedan tystnad. Som ett hjärta.",
         "Luften blir varmare när du andas in och svalare när du andas ut. Men det är inte din andning.",
-        "Ett mynt du tappade har rullat iväg mot tornets mitt. Golvet lutar dit.",
+        "Ett mynt du tappade ligger inte kvar där det föll. Golvet buktar sig under det, och det glider iväg.",
         "Den söta lukten har blivit tyngre. Den påminner om frukt som har börjat jäsa.",
         "Du hör ett kluckande i väggarna, som av vätska i rör.",
         "Taket sänker sig när du står still. När du rör dig höjer det sig igen.",
@@ -58,7 +58,7 @@
         "Valven i taket sitter med jämna mellanrum, krökta och vita, och de fortsätter åt alla håll. De liknar revben.",
         "Trappstegen du har sett är likadana allihop, ihåliga i mitten och staplade på varandra. Som kotor.",
         "Du hittar en sko. Lädret är upplöst, och kvar i den finns ben som har blivit mjuka och genomskinliga.",
-        "Fjällen i väggarna överlappar varandra åt samma håll: inåt, mot mitten.",
+        "Fjällen i väggarna överlappar varandra åt samma håll, som på något som kryper framåt.",
         "Mellan två stenar sitter en hårtofs fast. Stenen har vuxit runt den.",
         "Golvet är fuktigt av en klar, sur vätska. Där den har legat länge är stenen glatt och gropig.",
         "Hjärtslagen kommer nu från en bestämd plats: någonstans under skattkammaren.",
@@ -98,7 +98,7 @@
     "ekon": {
       "1": [
         "\"Dag två. Väggarna är varma, fast det regnar ute. Bertil säger att det är solen som har legat på dem. Jag tror honom inte.\"",
-        "\"Om du hör det här: gå inte mot mitten innan du har hört andetagen. Lyssna först. Det finns ett ljud under allt annat.\""
+        "\"Om du hör det här: gå inte dit där väggarna är varmast innan du vet vad som värmer dem. Känn efter först. Det finns en värme under allt annat.\""
       ],
       "2": [
         "\"Golvet rör sig när jag ligger still. Upp och ner, sakta, som när man sover bredvid någon.\"",

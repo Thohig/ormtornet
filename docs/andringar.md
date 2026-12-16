@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-16
 
+### Ledtrådarna pekar inte mot mitten
+
+- Kammaren ligger nästan var som helst, men fyra ledtrådar, ett nivåbyte
+  och ett eko sa att lukten, värmen, golvet och fjällen pekade mot tornets
+  mitt. De säger det inte längre, och ekot handlar om värmen i stället
+  för andetagen, som inte hörs sedan Bara det egna (`data/avslojande.json`
+  och `data/en/avslojande.json`).
+
 ### Kistan med två lås: ett lås var
 
 - Kistan går upp utan att två möts. Den som bänder (S) ensam får upp sitt
