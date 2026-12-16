@@ -232,7 +232,12 @@ func TestStuckPoisonCellarAndDeath(t *testing.T) {
 	p := a.player
 	putInRoom(g, p, 4, 2)
 	g.rooms[2][4].Doors[North] = true
-	g.reveal(4, 1)
+	// Inget kort ur rummens lek, ingen varelse och inga händelser i
+	// tornet: de skulle ändra livet. Bo väntar i ett lugnt rum.
+	g.reveal(4, 1).card = ""
+	g.monsters = nil
+	g.data.Handelser.Chans = 0
+	putInRoom(g, b.player, 1, 4)
 
 	// Fast: draget norrut misslyckas så länge gallret är nere.
 	g.trigger(p, g.data.trap("fallgaller"), 0)

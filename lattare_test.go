@@ -9,7 +9,8 @@ func eastRoom(g *Game, p *Player, trap string) (int, int, *Room) {
 	r := putInRoom(g, p, x, y)
 	r.Doors = [4]bool{false, true, false, false}
 	e := g.reveal(x+1, y)
-	e.Kind, e.Event, e.Mark, e.Walked = "rum", trap, "", false
+	// Inget kort ur rummens lek: källan eller boet skulle ändra livet.
+	e.Kind, e.Event, e.Mark, e.Walked, e.card, e.spring = "rum", trap, "", false, "", 0
 	e.Doors = [4]bool{false, false, false, true}
 	g.monsters = nil
 	return x, y, e
