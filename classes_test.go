@@ -138,7 +138,14 @@ func TestKartritareFleeAlwaysHit(t *testing.T) {
 	sureHits(g)
 	putInRoom(g, pa, 4, 3)
 	g.rooms[3][4].Doors[North] = true
-	g.reveal(4, 2)
+	// Rummet norrut är tomt, så att källan inte läker slaget i ryggen.
+	n := g.reveal(4, 2)
+	n.card, n.Event = cardEmpty, ""
+	for _, m := range g.monsters {
+		if m.X == 4 && m.Y == 2 {
+			g.removeMonster(m)
+		}
+	}
 	typ := &g.data.Monster.Typer[0]
 	typ.Kraft, typ.Lynne = 0, 100 // träffar annars aldrig
 	g.monsters = append(g.monsters, &Monster{ID: 50, Type: typ.ID, X: 4, Y: 3, HP: 10})
