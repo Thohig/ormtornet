@@ -6,6 +6,8 @@
 // data/monster.json. En klass utan modell får en vanlig huva, och en
 // varelse utan modell visas med sitt tecken (se karta.ts).
 import * as THREE from "three";
+import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
 
 export interface Figur {
   grupp: THREE.Group;
@@ -86,7 +88,9 @@ export function konturer(pa: boolean): void {
 function konturera(o: THREE.Object3D): void {
   const delar: THREE.Mesh[] = [];
   o.traverse((m) => {
-    if (m instanceof THREE.Mesh && m.material instanceof THREE.MeshLambertMaterial && !m.material.transparent) delar.push(m);
+    // En figur ur Blender (SkinnedMesh) får ingen kontur än: en vanlig
+    // Mesh på samma geometri skulle stå kvar i vilan när figuren rör sig.
+    if (m instanceof THREE.Mesh && !(m instanceof THREE.SkinnedMesh) && m.material instanceof THREE.MeshLambertMaterial && !m.material.transparent) delar.push(m);
   });
   delar.forEach((m) => {
     const k = new THREE.Mesh(m.geometry, KONTUR);
@@ -487,9 +491,128 @@ const VANLIG: Klass = (b, f) => {
   [-1, 1].forEach((s) => k.add(arm(b, f, s, 0.2, 0.18)));
 };
 
+// ---- Figurerna ur Blender ----
+//
+// Klasserna vars figur är modellerad i Blender och exporterad som glTF
+// (modeller/figurer/, docs/figurer-ur-blender.md). Filerna ligger i
+// klient/public/modeller/ och hamnar bredvid iso.js när det byggs. Tills en
+// fil har laddats, eller om den saknas, ritas klassens form i kod.
+const BLENDER: Record<string, string> = { legoknekt: "legoknekten" };
+// Figurerna i Blender är omkring 2,1 enheter höga; kartans vandrare 1,5.
+const BLENDER_SKALA = 0.7;
+// Normalkartan på full styrka gör tygen för mörka i rörelse.
+const NORMALSKALA = 0.5;
+const SPELARFARG = " spel spelarfarg"; // slutet på spelarfärgens material
+
+// Var iso.js laddades ifrån: filerna ligger i modeller/ bredvid.
+const BAS = (() => {
+  const s = typeof document !== "undefined" ? (document.currentScript as HTMLScriptElement | null) : null;
+  return s && s.src ? new URL("modeller/", s.src).href : "iso/modeller/";
+})();
+
+const glb = new Map<string, GLTF>();
+const vantar: (() => void)[] = [];
+let laddar = false;
+
+// laddaFigurer hämtar figurerna ur Blender en gång. klar anropas varje gång
+// en fil har laddats, så att kartan kan bygga om figurerna.
+export function laddaFigurer(klar: () => void): void {
+  vantar.push(klar);
+  if (laddar) return;
+  laddar = true;
+  const l = new GLTFLoader();
+  new Set(Object.values(BLENDER)).forEach((fil) => {
+    l.load(
+      BAS + fil + ".glb",
+      (g) => {
+        forbered(g);
+        glb.set(fil, g);
+        vantar.forEach((f) => f());
+      },
+      undefined,
+      (e) => console.warn("Figuren " + fil + " kunde inte laddas, klassens form i kod används", e),
+    );
+  });
+}
+
+// figurNyckel är en del av nyckeln för en vandrares figur, så att kartan
+// bygger om figuren när filen har laddats.
+export function figurNyckel(klass: string): string {
+  const fil = BLENDER[klass];
+  return fil && glb.has(fil) ? "glb" : "";
+}
+
+// forbered byter glTF-materialen mot Lambert med samma bilder, som kartans
+// andra figurer, och låter figuren kasta skugga.
+function forbered(g: GLTF): void {
+  const byten = new Map<THREE.Material, THREE.Material>();
+  g.scene.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    o.castShadow = true;
+    o.frustumCulled = false; // rörelserna går utanför vilans gränser
+    const m = o.material as THREE.MeshStandardMaterial;
+    let n = byten.get(m);
+    if (!n) {
+      n = new THREE.MeshLambertMaterial({
+        name: m.name,
+        map: m.map,
+        normalMap: m.normalMap,
+        normalScale: new THREE.Vector2(NORMALSKALA, NORMALSKALA),
+        color: m.color.clone(),
+        emissive: m.emissive.clone(),
+        emissiveIntensity: m.emissiveIntensity,
+        transparent: m.transparent,
+        opacity: m.opacity,
+        depthWrite: m.depthWrite,
+      });
+      byten.set(m, n);
+    }
+    o.material = n;
+  });
+}
+
+// blenderFigur gör en Figur av en laddad figur: en egen kopia av skelettet,
+// spelarfärgen i vandrarens färg, och vila och gång ur klippen.
+function blenderFigur(g: GLTF, farg: string): Figur {
+  const rot = SkeletonUtils.clone(g.scene);
+  rot.scale.setScalar(BLENDER_SKALA);
+  rot.traverse((o) => {
+    if (o instanceof THREE.Mesh && o.material.name.endsWith(SPELARFARG)) {
+      const m = (o.material as THREE.MeshLambertMaterial).clone();
+      m.color.set(farg);
+      o.material = m;
+    }
+  });
+  const grupp = new THREE.Group();
+  grupp.add(rot);
+  const mixer = new THREE.AnimationMixer(rot);
+  const klipp = (namn: string) => g.animations.find((a) => a.name === namn);
+  const vila = klipp("vila") ? mixer.clipAction(klipp("vila")!) : null;
+  const ga = klipp("ga") ? mixer.clipAction(klipp("ga")!) : null;
+  vila?.play();
+  ga?.play();
+  ga?.setEffectiveWeight(0);
+  let forr = -1;
+  let gang = 0; // 0 står still, 1 går, med en kort övergång
+  return {
+    grupp,
+    steg(t, gar) {
+      const dt = forr < 0 ? 0 : Math.min(0.1, Math.max(0, (t - forr) / 1000));
+      forr = t;
+      gang += ((gar ? 1 : 0) - gang) * Math.min(1, dt / 0.15);
+      vila?.setEffectiveWeight(1 - gang);
+      ga?.setEffectiveWeight(gang);
+      mixer.update(dt);
+    },
+  };
+}
+
 // vandrare bygger en vandrare i färgen farg. klassFarg är färgen på något
 // klassen bär (modell.farg i klasser.json), annars klassens egen.
 export function vandrare(klass: string, farg: string, foremal: string[] = [], klassFarg?: string): Figur {
+  const fil = BLENDER[klass];
+  const ur = fil ? glb.get(fil) : undefined;
+  if (ur) return blenderFigur(ur, farg);
   const g = new THREE.Group();
   const kropp = new THREE.Group();
   const b: Kropp = { g: new THREE.Group(), kropp, ben: [], armar: [] };

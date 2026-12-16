@@ -143,7 +143,11 @@ ms per bild.
 
 1. **Laddningen och en figur:** Legoknekten ur glb i vila och gång,
    Lambert och spelarfärgen; klassens form i kod som reserv. Provas med
-   webbläsarprovet och på kartan.
+   webbläsarprovet och på kartan. *Byggt 2026-12-16:* `laddaFigurer`,
+   `blenderFigur` och `BLENDER` i `klient/src/modeller.ts`, filen i
+   `klient/public/modeller/` (Vite lägger den i `web/iso/modeller/`).
+   Figuren skalas med 0,7 och normalkartan med 0,5. Den har ingen kontur
+   än, och anfall, träffad och fallet ritas inte (steg 2 och 4).
 2. **Rörelserna:** `gor` och `dor` ur klippen, och `rorelse()` hoppar över
    figurer med klipp.
 3. **Föremålen** i fästpunkterna.

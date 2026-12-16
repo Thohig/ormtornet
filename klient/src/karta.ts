@@ -352,6 +352,10 @@ export class IsoKarta {
     this.sol.shadow.mapSize.set(2048, 2048);
     this.sol.shadow.bias = -0.0006;
     this.scene.add(this.sol, this.sol.target, this.torn, this.rorligt, this.ekon, this.figurer, this.brickor, this.leken);
+    // Figurerna ur Blender: när en fil har laddats byggs figurerna om.
+    M.laddaFigurer(() => {
+      if (this.state) this.byggRorligt(this.state);
+    });
 
     this.kompass = document.createElement("div");
     this.kompass.className = "isokompass";
@@ -1024,7 +1028,7 @@ float puls() {
       const km = p.klassModell || {};
       const a = this.flytta(
         "v" + p.id,
-        klass + farg + "|" + foremal.join(",") + "|" + (km.farg || "") + "|" + (km.storlek || 1),
+        klass + farg + "|" + foremal.join(",") + "|" + (km.farg || "") + "|" + (km.storlek || 1) + "|" + M.figurNyckel(klass),
         () => M.miniatyr(skala(M.vandrare(klass, farg, foremal, km.farg), km.storlek), farg, km.storlek),
         p.x, p.y, x, z,
       );

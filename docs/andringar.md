@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-16
 
+### Legoknekten ur Blender på kartan
+
+- Legoknekten är figuren ur Blender (`legoknekten.glb`) i vila och gång,
+  i vandrarens färg, med samma ljus som kartans andra figurer. Tills
+  filen har laddats, eller om den inte går att ladda, står klassens form
+  i kod. Rörelserna i striden, föremålen och konturen kommer i nästa steg
+  (docs/figurer-ur-blender.md).
+
 ### Figurerna ur Blender: alla fjorton förberedda
 
 - `modeller/figurer/skript/forbered.sh` kör kedjan för de sex klasserna
