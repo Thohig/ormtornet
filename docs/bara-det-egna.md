@@ -131,9 +131,11 @@ Några föremål och klasser bygger på det som tas bort:
 - **Kartritaren** ser alla rum som någon har gått i, alltså var de andra
   har varit. Det är kartan och inte ett kort, men det säger något om de
   andra. Det kan bli kvar som klassens styrka.
-- **Varslen** handlar om rum ingen har varit i. De kan bli kvar som det
-  enda kortet om ett annat rum, eller bli ett tecken på minikartan i
-  stället för ett kort.
+- **Varslen** tas bort (beslut 2026-12-16). Från nivå 2 är varannan
+  ledtråd i dag ett varsel om ett rum två eller tre steg bort
+  (`dealOmens` i `omens.go`). Den blir en vanlig ledtråd, och rummen dras
+  ur rummens lek när de byggs som alla andra. AI-spelarna slutar minnas
+  varslen (`bot.omens`).
 
 ### AI-spelarna
 
@@ -155,7 +157,7 @@ reprisen. Det blir där man får veta vad som hände de andra.
 | 3 | Prickarna och beskeden visar bara det man vet |
 | 4 | Händelserna: Tornet drar tillbaka utan namn, klirrandet, det klingande guldet och den döde |
 | 5 | Ormen: värmen på rumskortet i stället för andetagen, och näven bara i kammaren |
-| 6 | Benluren, och texterna i boken som säger att man hör |
+| 6 | Varslen borta, benluren, och texterna i boken som säger att man hör |
 | 7 | Proven (robotarna och webbläsarprovet) och ett provspel |
 
 Varje steg ändrar texter på båda språken och boken där den beskriver det
@@ -166,7 +168,7 @@ som försvinner.
 1. ~~Ormens andetag~~: bestämt, de känns i det egna rummet.
 2. ~~Spåren i rummet~~: bestämt, de blir kvar. De står i rummet man är
    i och säger att någon har varit där, inte vem eller hur det gick.
-3. Varslen: kvar som kort, tecken på minikartan eller bort?
+3. ~~Varslen~~: bestämt, de tas bort.
 4. Benluren: varelser bredvid på kartan, eller ett annat föremål?
 5. Prickarna: likadana för alla andra som ovan, eller inga prickar alls
    för de andra under vandringen?
