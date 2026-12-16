@@ -312,6 +312,7 @@ type Room struct {
 	Walked   bool         // någon har gått in i rummet; en port är annars bara känd för den som började där
 	trail    trail        // den som senast gick ut ur rummet, för spåren
 	items    []string     // föremål som någon har lämnat här
+	held     []*Item      // de av dem som någon har burit, med det de har varit med om (leaveItem)
 	snare    snare        // en fälla som en vandrare har gillrat här (gillret.go)
 	gold     []leftGold   // guld som döda vandrare bar, åt den som kommer efter
 	fell     []string     // vandrarna som har dött här, för rumsblocket

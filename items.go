@@ -159,10 +159,19 @@ func (g *Game) give(p *Player, id string) bool {
 	if t == nil {
 		return false
 	}
-	if len(p.items) >= g.data.maxItems() && g.data.comboWith(id, p) == nil {
+	return g.giveItem(p, newItem(t))
+}
+
+// giveItem ger p föremålet it som det är, om det får plats.
+func (g *Game) giveItem(p *Player, it *Item) bool {
+	t := g.data.itemType(it.ID)
+	if t == nil {
 		return false
 	}
-	p.items = append(p.items, newItem(t))
+	if len(p.items) >= g.data.maxItems() && g.data.comboWith(it.ID, p) == nil {
+		return false
+	}
+	p.items = append(p.items, it)
 	p.stats.items++
 	g.chronicle("kronika_foremal", "namn", p.Name, "foremal", t.found(), "bild", cardImage(t.Bild, t.ID))
 	return true
@@ -177,7 +186,7 @@ func (g *Game) catchItem(p *Player, it *Item) {
 		return
 	}
 	if len(p.items) >= g.data.maxItems() && g.data.comboWith(it.ID, p) == nil {
-		g.rooms[p.Y][p.X].items = append(g.rooms[p.Y][p.X].items, it.ID)
+		g.rooms[p.Y][p.X].leaveItem(it)
 		g.itemLeft(p, t, g.data.Text("foremal_ligger_full", "foremal", t.found()))
 		return
 	}
@@ -236,7 +245,13 @@ func (g *Game) pickUp(p *Player) {
 			g.itemLeft(p, t, g.data.Text("pilgrim_forbannad", "foremal", t.found()))
 			continue
 		}
-		if g.give(p, id) {
+		// Ett föremål som någon har burit tas upp som det är.
+		it := room.heldItem(id)
+		if it == nil {
+			it = newItem(t)
+		}
+		if g.giveItem(p, it) {
+			room.held = slices.DeleteFunc(room.held, func(h *Item) bool { return h == it })
 			g.itemCard(p, t, g.data.Text("foremal_ligger", "foremal", t.found(), "beskrivning", t.Beskrivning))
 			g.combine(p)
 		} else {
@@ -717,9 +732,26 @@ func (g *Game) dropAll(p *Player) {
 	}
 	r := &g.rooms[p.Y][p.X]
 	for _, it := range p.items {
-		r.items = append(r.items, it.ID)
+		r.leaveItem(it)
 	}
 	p.items = nil
+}
+
+// leaveItem lägger föremålet it i rummet, med det det har varit med om:
+// användningarna, rundorna och om det har vänt.
+func (r *Room) leaveItem(it *Item) {
+	r.items = append(r.items, it.ID)
+	r.held = append(r.held, it)
+}
+
+// heldItem är ett föremål med id som någon har lämnat i rummet, eller nil.
+func (r *Room) heldItem(id string) *Item {
+	for _, it := range r.held {
+		if it.ID == id {
+			return it
+		}
+	}
+	return nil
 }
 
 // ---- Föremål med två sidor (docs/tva-sidor.md) ----
@@ -738,6 +770,9 @@ func (g *Game) ageItems(p *Player) {
 			continue
 		}
 		if (t.VanderNiva > 0 && g.level >= t.VanderNiva) || (t.VanderRundor > 0 && it.rounds >= t.VanderRundor) {
+			if it.ID == "agg" && !g.hatchRoom(p) {
+				continue // ägget väntar på ett rum där ynglet kan krypa fram
+			}
 			g.turnItem(p, it, t)
 		}
 	}
@@ -756,6 +791,14 @@ func (g *Game) turnItem(p *Player, it *Item, t *ItemType) {
 			g.addMonster(mt, p.X, p.Y)
 		}
 	}
+}
+
+// hatchRoom säger om ägget kan kläckas där p står: som när ett yngel
+// kommer (händelsen yngel), inte i kammaren, en port, källarvalven eller
+// där en varelse redan står.
+func (g *Game) hatchRoom(p *Player) bool {
+	return p.Status == statusIn && p.Cellar == 0 && g.inBounds(p.X, p.Y) &&
+		!g.isChamber(p.X, p.Y) && g.cornerIndex(p.X, p.Y) < 0 && g.monsterAt(p.X, p.Y) == nil
 }
 
 // eggRoundsLeft är rundorna tills ägget i p:s väska kläcks, eller -1.

@@ -92,3 +92,52 @@ func TestAttackForgottenBetweenWalks(t *testing.T) {
 		t.Fatal("anfallet från förra vandringen följde med")
 	}
 }
+
+// Ägget kläcks inte i kammaren: det väntar på ett rum där ynglet kan
+// krypa fram.
+func TestEggWaitsOutsideChamber(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	putInRoom(g, p, g.chamberX, g.chamberY)
+	g.give(p, "agg")
+	for range 14 {
+		g.ageItems(p)
+	}
+	if p.has("agg") == nil || g.monsterAt(g.chamberX, g.chamberY) != nil {
+		t.Fatal("ägget kläcktes i kammaren")
+	}
+	putInRoom(g, p, 4, 3)
+	g.ageItems(p)
+	if p.has("agg") != nil || g.monsterAt(4, 3) == nil {
+		t.Fatal("ägget kläcktes inte utanför kammaren")
+	}
+}
+
+// Ett föremål som tappas behåller det det har varit med om.
+func TestDroppedItemKeepsState(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	putInRoom(g, pa, 4, 3)
+	var id string
+	for _, it := range g.data.Foremal.Lista {
+		if it.Anvandningar >= 2 {
+			id = it.ID
+			break
+		}
+	}
+	if id == "" {
+		t.Skip("inget föremål med flera användningar")
+	}
+	g.give(pa, id)
+	pa.has(id).uses = 1
+	g.dropAll(pa)
+	putInRoom(g, pb, 4, 3)
+	g.pickUp(pb)
+	it := pb.has(id)
+	if it == nil || it.uses != 1 {
+		t.Fatalf("Bo fick %+v", it)
+	}
+	if len(g.rooms[3][4].held) != 0 {
+		t.Fatal("föremålet ligger kvar i rummet")
+	}
+}
