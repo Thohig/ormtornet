@@ -196,7 +196,7 @@ const Salen = (() => {
     el("tittaNamn").textContent = names[UI.sprak] || tw.namn || "?";
     el("tittaOm").textContent = [crowdText(tw), tw.svarighet_namn].filter(Boolean).join(" · ");
     el("tittaLage").textContent = phaseText(tw);
-    const folk = (tw.vandrare || []).map((p) => ({ slot: p.slot, ready: !!p.redo, bot: !!p.ai, name: p.namn }));
+    const folk = (tw.vandrare || []).map((p) => ({ slot: p.slot, ready: !!p.redo, bot: !!p.ai, name: (p.namnen && p.namnen[UI.sprak]) || p.namn }));
     const list = el("tittaVandrare");
     const key = JSON.stringify(folk) + UI.sprak;
     if (list.dataset.key !== key) {

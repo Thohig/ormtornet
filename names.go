@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math/rand/v2"
 	"strings"
 	"unicode/utf8"
 )
@@ -32,7 +33,19 @@ func firstName(name string) string {
 	return strings.ToLower(f)
 }
 
-// randomName lottar ett namn vars förnamn ingen annan vandrare har.
+// nameLen är namnets längd på det språk där det är längst. Tillnamnen är
+// översatta och står som markörer (tvasprak.go).
+func nameLen(name string) int {
+	n := 0
+	for _, l := range languages {
+		n = max(n, utf8.RuneCountInString(render(name, l)))
+	}
+	return n
+}
+
+// randomName lottar ett namn vars förnamn ingen annan vandrare har. Namnen
+// lottas med en egen slump, inte tornets: en join som avvisas mitt i
+// vandringen får inte ändra vandringen (seed.go, spelaom.go).
 func (g *Game) randomName() string {
 	used := map[string]bool{}
 	for _, p := range g.players {
@@ -41,17 +54,17 @@ func (g *Game) randomName() string {
 		}
 	}
 	n := g.data.Vandrarnamn
-	for _, i := range g.rng.Perm(len(n.Fornamn)) {
+	for _, i := range rand.Perm(len(n.Fornamn)) {
 		f := n.Fornamn[i]
 		if used[strings.ToLower(f)] {
 			continue
 		}
-		for _, j := range g.rng.Perm(len(n.Tillnamn)) {
-			if name := f + " " + n.Tillnamn[j]; utf8.RuneCountInString(name) <= maxNameLen {
+		for _, j := range rand.Perm(len(n.Tillnamn)) {
+			if name := f + " " + n.Tillnamn[j]; nameLen(name) <= maxNameLen {
 				return name
 			}
 		}
 		return f
 	}
-	return n.Fornamn[g.rng.IntN(len(n.Fornamn))] // fler vandrare än förnamn: händer inte med 8
+	return n.Fornamn[rand.IntN(len(n.Fornamn))] // fler vandrare än förnamn: händer inte med 8
 }

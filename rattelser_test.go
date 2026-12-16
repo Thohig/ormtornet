@@ -1,0 +1,94 @@
+package main
+
+import (
+	"math/rand/v2"
+	"strings"
+	"testing"
+	"time"
+)
+
+// I ett torn med båda språken får vandrarna också tillnamn, och namnet
+// känns igen på båda språken när sidan ansluter igen.
+func TestBilingualNamesHaveSurnames(t *testing.T) {
+	d, err := loadBilingual("data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := NewGame(d, Config{SunMax: 10, TurnTime: time.Hour, MinPlayers: 2})
+	withSurname := 0
+	for range 20 {
+		name := g.randomName()
+		if strings.Contains(name, " ") {
+			withSurname++
+		}
+		if nameLen(name) > maxNameLen {
+			t.Fatalf("för långt: %q", name)
+		}
+		for _, l := range languages {
+			if !sameName(name, render(name, l)) {
+				t.Fatalf("%q känns inte igen på %s", name, l)
+			}
+		}
+	}
+	if withSurname == 0 {
+		t.Fatal("inget namn fick ett tillnamn")
+	}
+}
+
+// En join som avvisas mitt i vandringen rör inte tornets slump.
+func TestRefusedJoinKeepsTowerRandom(t *testing.T) {
+	g, _, _ := twoPlaying(t, 0)
+	g.rng = rand.New(rand.NewPCG(1, 2))
+	g.Join(testClient(), "")
+	g.Join(testClient(), "Alva")
+	if g.rng.Uint64() != rand.New(rand.NewPCG(1, 2)).Uint64() {
+		t.Fatal("tornets slump ändrades av en join som avvisades")
+	}
+}
+
+// Den som kommer i slutet tar inte platsen för en vandrare som är med i
+// placeringen.
+func TestLateJoinKeepsFinishedWalkers(t *testing.T) {
+	g := testGame(t)
+	var cs []*Client
+	for _, n := range []string{"Alva", "Bo", "Cid", "Dagny", "Erik", "Frej", "Gun", "Hedda"} {
+		c := testClient()
+		g.Join(c, n)
+		cs = append(cs, c)
+	}
+	for _, c := range cs {
+		g.Ready(c)
+	}
+	if g.phase != phasePlay {
+		t.Fatal("vandringen startade inte")
+	}
+	g.mu.Lock()
+	g.endGame()
+	g.mu.Unlock()
+	before := len(g.results())
+	g.Leave(cs[1]) // Bo laddar om sidan
+	late := testClient()
+	g.Join(late, "Sen")
+	if late.player != nil {
+		t.Fatal("den som kom sent tog en plats i slutet")
+	}
+	if len(g.results()) != before {
+		t.Fatalf("placeringen har %d vandrare, förut %d", len(g.results()), before)
+	}
+	b2 := testClient()
+	g.Join(b2, "Bo")
+	if b2.player != cs[1].player {
+		t.Fatal("Bo kom inte tillbaka till sin vandring")
+	}
+}
+
+// Ett anfall från förra vandringen styr inte vem man slåss mot i nästa.
+func TestAttackForgottenBetweenWalks(t *testing.T) {
+	g, a, _ := twoPlaying(t, 0)
+	p := a.player
+	p.attackedBy, p.attackedRound = 99, 40
+	g.placeAtCorner(p)
+	if p.attackedBy != 0 || p.attackedRound != 0 {
+		t.Fatal("anfallet från förra vandringen följde med")
+	}
+}

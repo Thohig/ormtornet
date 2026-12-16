@@ -1289,6 +1289,7 @@ func (g *Game) placeAtCorner(p *Player) {
 	p.items = nil
 	p.safeDraw, p.trapSight = false, false
 	p.banked, p.pulled, p.pullOffer, p.pullTarget = 0, false, 0, 0
+	p.attackedBy, p.attackedRound = 0, 0 // förra vandringens anfall gäller inte (pickFoe)
 	p.forgetRoom()
 	g.revealPorts()
 	g.noteRoom(p)
@@ -1360,16 +1361,19 @@ func (g *Game) Join(c *Client, rawName string) {
 			break
 		}
 	}
+	// I slutet står vandringens vandrare kvar i placeringen, också den som
+	// laddar om sidan (Leave): bara den som kom efter vandringen får ge
+	// plats, och ingen datorspelare kliver åt sidan förrän i lobbyn.
 	if slot < 0 {
 		// Alla platser tagna: en vandrare som lämnat spelet får ge plats.
 		for i, p := range g.players {
-			if !p.present() {
+			if !p.present() && (g.phase != phaseEnd || p.Status == statusNew) {
 				slot = i
 				break
 			}
 		}
 	}
-	if slot < 0 {
+	if slot < 0 && g.phase != phaseEnd {
 		// Utanför spelet kliver en datorspelare åt sidan för en människa.
 		slot = g.removeBot()
 	}

@@ -64,6 +64,14 @@ func (v *vaktare) hall(w http.ResponseWriter, r *http.Request) {
 		for _, l := range languages {
 			names[l] = render(s.Name, l)
 		}
+		// Vandrarnas tillnamn är översatta: varje namn på varje språk.
+		for i, p := range s.People {
+			s.People[i].Names = map[string]string{}
+			for _, l := range languages {
+				s.People[i].Names[l] = render(p.Name, l)
+			}
+			s.People[i].Name = s.People[i].Names[languages[0]]
+		}
 		list = append(list, hallTower{Code: t.code, Key: t.playerKey, Name: names[languages[0]], Names: names,
 			Phase: s.Phase, Round: s.Round, StartsIn: s.StartsIn, Humans: s.Humans, AI: s.AI, Free: s.Free,
 			Difficulty: s.Difficulty, DiffName: render(s.DiffName, languages[0]), started: t.started,

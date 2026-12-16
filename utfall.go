@@ -72,10 +72,11 @@ type towerStatus struct {
 // statusPerson är en vandrare i tornets läge: namnet, färgen (platsen),
 // om hen är redo och om tornet styr hen.
 type statusPerson struct {
-	Name  string `json:"namn"`
-	Slot  int    `json:"slot"`
-	Ready bool   `json:"redo,omitempty"`
-	AI    bool   `json:"ai,omitempty"`
+	Name  string            `json:"namn"`
+	Names map[string]string `json:"namnen,omitempty"` // på varje språk, satt i salen (vaktare_salen.go)
+	Slot  int               `json:"slot"`
+	Ready bool              `json:"redo,omitempty"`
+	AI    bool              `json:"ai,omitempty"`
 }
 
 // noteOutcome skriver ner vandringen som just tog slut, när tornet körs i
