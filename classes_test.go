@@ -256,6 +256,28 @@ func TestKartritarePassage(t *testing.T) {
 	}
 }
 
+// Källans första mening står på källans kort, inte på kartritarens gång.
+func TestKartritarePassageBeforeSpring(t *testing.T) {
+	for i := range 200 {
+		g, pa, _ := withClass(t, "kartritare")
+		g.rng = rand.New(rand.NewPCG(uint64(i), 7))
+		pa.HP = 1
+		r := putInRoom(g, pa, 4, 4)
+		r.Doors = [4]bool{}
+		r.card = cardSpring
+		g.resolving = true
+		g.flipRoomCard(pa)
+		if r.Doors == [4]bool{} {
+			continue
+		}
+		if pa.preface == "" {
+			t.Fatal("gångens kort tog källans mening")
+		}
+		return
+	}
+	t.Fatal("ingen gång på 200 försök")
+}
+
 // Ormtjusaren ser i kammaren hur många vakna-kort som är kvar, också som
 // ett tal för korten på sömnmätaren. Andra ser bara hur djupt ormen sover.
 func TestOrmtjusareSeesWakeCards(t *testing.T) {

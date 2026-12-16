@@ -191,10 +191,12 @@ func (g *Game) flipRoomCard(p *Player) {
 	if card != cardEmpty {
 		p.stats.flipped++
 	}
-	g.turnCard(p, room, card, true)
-	if card != cardPassage && g.inBounds(p.X, p.Y) && room == &g.rooms[p.Y][p.X] {
+	// Kartritaren letar efter en hemlig gång innan kortet vänds, så att
+	// kortet inte tar det som står först på rummets nästa kort (källan).
+	if card != cardPassage {
 		g.mapmakerPassage(p)
 	}
+	g.turnCard(p, room, card, true)
 }
 
 // turnCard gör det kortet säger åt p i rummet. first är falskt för ett
