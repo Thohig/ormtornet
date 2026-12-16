@@ -24,4 +24,3 @@ func TestHornHearsMonsterNextDoor(t *testing.T) {
 		t.Fatalf("hörde inte varelsen åt väster: %q", got)
 	}
 }
-

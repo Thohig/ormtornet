@@ -21,8 +21,10 @@ func (g *Game) eventState(me *Player, st *stateMsg) {
 		st.Skottpeng = g.bountyRounds
 	}
 	if g.canPull(me) {
+		// Guldet, inte namnet: man vet inte vem som gick ut
+		// (docs/bara-det-egna.md).
 		if t := g.playerByID(me.pullTarget); t != nil {
-			st.Dra = t.Name
+			st.Dra = strconv.Itoa(t.Treasure)
 		}
 	}
 }
@@ -222,7 +224,6 @@ func (g *Game) pullBack(p *Player) {
 		return
 	}
 	e := g.data.towerEvent("tillbaka")
-	gx, gy := t.X, t.Y
 	carried := t.Treasure / 2
 	t.banked = t.Treasure - carried
 	share := int(float64(carried) * e.Andel)
@@ -258,26 +259,19 @@ func (g *Game) pullBack(p *Player) {
 	}
 	text := g.data.Text(key, "antal", strconv.Itoa(t.banked), "bar", strconv.Itoa(t.Treasure))
 	if share > 0 {
-		text += " " + g.data.Text("handelse_tillbaka_andel_du", "namn", p.Name, "guld", strconv.Itoa(share))
+		text += " " + g.data.Text("handelse_tillbaka_andel_du", "guld", strconv.Itoa(share))
 	}
 	g.soundTo(t, "ormen_ror")
 	g.cardLog(t, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: text, Stor: true})
 
 	g.giveGaze(p, g.gazeLength())
-	drog := g.data.Text("handelse_tillbaka_drog", "namn", t.Name, "rundor", strconv.Itoa(g.gazeRounds))
+	drog := g.data.Text("handelse_tillbaka_drog", "rundor", strconv.Itoa(g.gazeRounds))
 	if share > 0 {
 		drog += " " + g.data.Text("handelse_tillbaka_andel_drog", "guld", strconv.Itoa(share))
 		g.soundTo(p, "skatt")
 	}
 	g.gazeCard(p, drog)
-
-	for _, o := range g.inside() {
-		if o == p || o == t || o.Cellar > 0 {
-			continue
-		}
-		heard := g.data.Text("handelse_tillbaka_hors", "horn", g.hornToward(o.X, o.Y, gx, gy))
-		g.cardLog(o, gameCard{Slag: "handelse", Bild: e.Bild, Rubrik: e.Rubrik, Text: heard})
-	}
+	// De andra hör inte porten gå upp (docs/bara-det-egna.md).
 }
 
 // pullSpot är rummet där den som dras tillbaka hamnar: så långt in som

@@ -1522,7 +1522,7 @@ function renderNow(me) {
     // Tornet drar tillbaka: den som ligger sist kan dra in den som gick ut
     // med mest (vandrarhandelser.go).
     if (state.dra && play) {
-      line(low, t("nu_dra", { namn: state.dra }), "cond");
+      line(low, t("nu_dra", { guld: state.dra }), "cond");
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chronBack drabtn";

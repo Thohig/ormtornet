@@ -918,7 +918,7 @@ type stateMsg struct {
 	Eye         string        `json:"oga,omitempty"`
 	Blick       int           `json:"blick,omitempty"`     // rundor kvar med ormens blick (vandrarhandelser.go)
 	Skottpeng   int           `json:"skottpeng,omitempty"` // rundor kvar med ett pris på en själv
-	Dra         string        `json:"dra,omitempty"`       // den man kan dra tillbaka in i tornet
+	Dra         string        `json:"dra,omitempty"`       // guldet hos den man kan dra tillbaka in i tornet, utan namn
 	Offer       []*classView  `json:"erbjudande,omitempty"`
 	Players     []playerView  `json:"players"`
 	Rooms       []roomView    `json:"rooms"`

@@ -87,10 +87,12 @@ func TestTowerEventsMore(t *testing.T) {
 		if !g.runTowerEvent("klirrar") {
 			t.Fatal("inget klirr")
 		}
+		// Bara den som bär hör det; Bo i ett annat rum hör inget
+		// (docs/bara-det-egna.md).
 		e := g.data.towerEvent("klirrar")
-		ca, cb := a.player.roundCards[len(a.player.roundCards)-1], b.player.roundCards[len(b.player.roundCards)-1]
-		if ca.Text != e.Har[0] || !strings.Contains(cb.Text, g.hornToward(4, 4, 2, 2)) {
-			t.Fatalf("texterna: %q / %q", ca.Text, cb.Text)
+		ca := a.player.roundCards[len(a.player.roundCards)-1]
+		if ca.Text != e.Har[0] || len(b.player.roundCards) != 0 {
+			t.Fatalf("texterna: %q / %+v", ca.Text, b.player.roundCards)
 		}
 	})
 }

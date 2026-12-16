@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-16
 
+### Bara det egna, steg 4: händelserna om de andra
+
+- Tornet drar tillbaka säger inte längre vem som gick ut, bara hur mycket
+  guld hen bar: "Porten viskar om en vandrare som gick ut med 40 guld."
+  Den som dras in får inte veta vem som drog, och de andra hör inte porten
+  gå upp (docs/bara-det-egna.md).
+- Det klirrar hörs bara av den som bär pungen och den som står i samma
+  rum, inte åt vilket håll i hela tornet.
+- Det klingande guldet hörs bara av den som bär det och den som möter hen.
+- Den döde som reser sig märks bara av den som står i rummet.
+
 ### Bara det egna, steg 3: bara den egna pricken
 
 - Under vandringen står bara den egna pricken i översta raden. Man ser

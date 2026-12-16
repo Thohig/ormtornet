@@ -39,9 +39,6 @@
         "rubrik": "Den döde vandrar",
         "bok": "Ett väsen av vita ben reser sig där någon har dött.",
         "varelse": "benvaktare",
-        "text": [
-          "Åt {horn}, där någon dog, reser sig något av vita ben."
-        ],
         "har": [
           "Där någon dog reser sig något av vita ben, alldeles bredvid dig."
         ]
@@ -79,12 +76,9 @@
         "max": 2,
         "bild": "klirrar",
         "rubrik": "Det klirrar",
-        "bok": "Alla hör åt vilket håll den som bär mest guld står, men inte vem det är.",
-        "text": [
-          "Åt {horn} klirrar det av mynt i en tung pung. Någon där bär mer än alla andra."
-        ],
+        "bok": "Pungen hos den som bär mest guld klirrar högt. Bara den som står i samma rum hör det.",
         "har": [
-          "Din pung klirrar så att det ekar mellan väggarna. Alla i tornet hörde det."
+          "Din pung klirrar så att det ekar mellan väggarna. Den som står här hörde det."
         ],
         "bredvid": [
           "Pungen bredvid dig klirrar så att det ekar mellan väggarna. Den som bär den har mer än alla andra."
@@ -126,12 +120,12 @@
         "max": 1,
         "bild": "tillbaka",
         "rubrik": "Tornet drar tillbaka",
-        "bok": "Den som bär minst guld i tornet kan dra tillbaka den som gick ut med mest. Hälften av guldet är säkert ute, och hälften bär hen in igen, tre rum in längs vägen hen gick ut. En fjärdedel av det som följer med in får den som drar, och ormens blick på köpet.",
+        "bok": "Den som bär minst guld i tornet kan dra tillbaka den som gick ut med mest, utan att få veta vem det är. Hälften av guldet är säkert ute, och hälften bär hen in igen, tre rum in längs vägen hen gick ut. En fjärdedel av det som följer med in får den som drar, och ormens blick på köpet.",
         "sol_minst_rundor": 6,
         "rum_in": 3,
         "andel": 0.25,
         "har": [
-          "Porten viskar om {namn}, som gick ut med {guld} guld. Du kan dra hen tillbaka in i tornet. Hälften av guldet följer med in, och en del av det blir ditt, men ormen får syn på dig."
+          "Porten viskar om en vandrare som gick ut med {guld} guld. Du kan dra hen tillbaka in i tornet. Hälften av guldet följer med in, och en del av det blir ditt, men ormen får syn på dig."
         ]
       },
       {
@@ -157,13 +151,10 @@
         "max": 2,
         "bild": "skottpeng",
         "rubrik": "Det klingande guldet",
-        "bok": "Guldet hos den som bär mest börjar klinga, så att hela tornet hör det. Under tre rundor tar den som träffar hen dubbelt så mycket guld.",
+        "bok": "Guldet hos den som bär mest börjar klinga, så att den som möter hen hör det. Under tre rundor tar den som träffar hen dubbelt så mycket guld.",
         "rundor": 3,
-        "text": [
-          "Ett klingande hörs genom hela tornet, som av mynt som slår mot varandra. Guldet hos den som bär mest har börjat sjunga: den som träffar hen de närmaste tre rundorna tar dubbelt så mycket."
-        ],
         "har": [
-          "Guldet i din väska börjar klinga, och det tystnar inte när du håller handen över det. Hela tornet hör var du är: den som träffar dig de närmaste tre rundorna tar dubbelt så mycket guld."
+          "Guldet i din väska börjar klinga, och det tystnar inte när du håller handen över det. Den som möter dig hör det: den som träffar dig de närmaste tre rundorna tar dubbelt så mycket guld."
         ]
       },
       {

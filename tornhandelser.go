@@ -182,7 +182,7 @@ func (g *Game) runTowerEvent(id string) bool {
 		}
 		q.pullOffer, q.pullTarget = g.round+2, t.ID
 		hit = map[*Player]bool{q: true}
-		vars[q] = []string{"namn", t.Name, "guld", strconv.Itoa(t.Treasure)}
+		vars[q] = []string{"guld", strconv.Itoa(t.Treasure)}
 	case "blick":
 		p := g.gazeCandidate()
 		if p == nil {

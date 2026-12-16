@@ -25,9 +25,6 @@
         "id": "doden",
         "rubrik": "The dead walk",
         "bok": "A creature of white bones rises where someone has died.",
-        "text": [
-          "To the {horn}, where someone died, something of white bone rises."
-        ],
         "har": [
           "Where someone died, something of white bone rises right beside you."
         ]
@@ -54,12 +51,9 @@
       {
         "id": "klirrar",
         "rubrik": "A jingle",
-        "bok": "Everyone hears in which direction the one carrying the most gold stands, but not who it is.",
-        "text": [
-          "To the {horn} coins jingle in a heavy purse. Someone there carries more than anyone else."
-        ],
+        "bok": "The purse of whoever carries the most gold jingles loudly. Only those in the same room hear it.",
         "har": [
-          "Your purse jingles so loudly that it echoes between the walls. Everyone in the tower heard it."
+          "Your purse jingles so loudly that it echoes between the walls. Anyone standing here heard it."
         ],
         "bredvid": [
           "The purse beside you jingles so loudly that it echoes between the walls. Whoever carries it has more than anyone else."
@@ -90,9 +84,9 @@
       {
         "id": "tillbaka",
         "rubrik": "The tower pulls back",
-        "bok": "Whoever carries the least gold in the tower can pull back whoever went out with the most. Half the gold is safe outside, and half is carried back in, three rooms deep along the way they went out. The one who pulls gets a quarter of what comes back in, and the serpent's gaze into the bargain.",
+        "bok": "Whoever carries the least gold in the tower can pull back whoever went out with the most, without learning who it is. Half the gold is safe outside, and half is carried back in, three rooms deep along the way they went out. The one who pulls gets a quarter of what comes back in, and the serpent's gaze into the bargain.",
         "har": [
-          "The gate whispers of {namn}, who went out with {guld} gold. You can pull them back into the tower. Half the gold comes back in, and some of it becomes yours, but the serpent will catch sight of you."
+          "The gate whispers of a wanderer who went out with {guld} gold. You can pull them back into the tower. Half the gold comes back in, and some of it becomes yours, but the serpent will catch sight of you."
         ]
       },
       {
@@ -109,12 +103,9 @@
       {
         "id": "skottpeng",
         "rubrik": "The ringing gold",
-        "bok": "The gold of whoever carries the most starts to ring, so the whole tower hears it. For three rounds, anyone who hits them takes twice as much gold.",
-        "text": [
-          "A ringing sounds through the whole tower, like coins striking each other. The gold of whoever carries the most has begun to sing: anyone who hits them in the next three rounds takes twice as much."
-        ],
+        "bok": "The gold of whoever carries the most starts to ring, so anyone who meets them hears it. For three rounds, anyone who hits them takes twice as much gold.",
         "har": [
-          "The gold in your bag starts to ring, and it does not stop when you hold your hand over it. The whole tower hears where you are: anyone who hits you in the next three rounds takes twice as much gold."
+          "The gold in your bag starts to ring, and it does not stop when you hold your hand over it. Anyone who meets you hears it: anyone who hits you in the next three rounds takes twice as much gold."
         ]
       },
       {

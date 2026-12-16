@@ -1223,10 +1223,7 @@
       "{guld} guld av det som följer med in rullar till dig."
     ],
     "handelse_tillbaka_drog": [
-      "Du drar i porten, och {namn} stapplar tillbaka in i tornet. I samma stund känner du ormens blick på dig, i {rundor} rundor."
-    ],
-    "handelse_tillbaka_hors": [
-      "Åt {horn} går en port upp igen med ett tungt dån. Någon kliver in i tornet en gång till."
+      "Du drar i porten, och någon stapplar tillbaka in i tornet. I samma stund känner du ormens blick på dig, i {rundor} rundor."
     ],
     "handelse_blick_vidare": [
       "Ormens blick släpper dig och fastnar på {namn}."

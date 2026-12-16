@@ -19,8 +19,8 @@ func TestBetweenEvents(t *testing.T) {
 		if !g.runTowerEvent("tillbaka") {
 			t.Fatal("händelsen hände inte")
 		}
-		if !g.canPull(pa) || g.stateFor(pa).Dra != "Bo" {
-			t.Fatal("Alva kan inte dra tillbaka Bo")
+		if !g.canPull(pa) || g.stateFor(pa).Dra != "40" {
+			t.Fatal("Alva kan inte dra tillbaka den som gick ut med 40 guld")
 		}
 		g.Act(a, actPull, 0)
 		// Hälften är säker ute; av de 20 som följer med in får Alva en

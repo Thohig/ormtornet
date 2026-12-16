@@ -1168,10 +1168,7 @@
       "{guld} gold of what comes back in rolls to you."
     ],
     "handelse_tillbaka_drog": [
-      "You pull at the gate, and {namn} stumbles back into the tower. At the same moment you feel the serpent's gaze on you, for {rundor} rounds."
-    ],
-    "handelse_tillbaka_hors": [
-      "To the {horn} a gate opens again with a heavy boom. Someone steps into the tower once more."
+      "You pull at the gate, and someone stumbles back into the tower. At the same moment you feel the serpent's gaze on you, for {rundor} rounds."
     ],
     "handelse_blick_vidare": [
       "The serpent's gaze lets go of you and fastens on {namn}."
