@@ -325,13 +325,15 @@ func (g *Game) emptyCard(p *Player, room *Room) {
 	}
 	if g.classVal(p, "dra_vid_tomt", 0) > 0 && len(g.roomDeck) > 0 {
 		card := g.drawRoomCard(func(c string) bool { return isDanger(c) && g.nextToPort(p.X, p.Y) })
-		if card == cardEmpty {
+		if card != cardEmpty {
+			p.stats.flipped++
+			g.prefaceCard(p, g.data.DeckText("tjuv"))
+			g.turnCard(p, room, card, false)
 			return
 		}
-		p.stats.flipped++
-		g.prefaceCard(p, g.data.DeckText("tjuv"))
-		g.turnCard(p, room, card, false)
 	}
+	// Rummet är tomt: pendeln svänger över guldet under golvet.
+	g.pendulum(p, room)
 }
 
 // carriesPart är sant när p bär ena delen av en kombination.

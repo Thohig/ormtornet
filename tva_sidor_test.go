@@ -2,20 +2,18 @@ package main
 
 import "testing"
 
-// Ormens öga pekar mot kammaren och vänder på nivå 3: sedan lägger varje
-// näve ett vakna-kort i leken.
+// Med ormens öga känns värmen två rum längre bort (docs/bara-det-egna.md).
+// Ögat vänder på nivå 3: sedan lägger varje näve ett vakna-kort i leken.
 func TestSerpentsEye(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
 	putInRoom(g, p, 0, 0)
+	reach := g.warmReach(p)
 	g.give(p, "ormens_oga")
+	if got := g.warmReach(p); got != reach+2 {
+		t.Fatalf("värmen når %d rum med ögat, %d utan", got, reach)
+	}
 	cx, cy := g.chamber()
-	if got, want := g.eye(p), g.data.Text("oga_pekar", "horn", g.hornToward(0, 0, cx, cy)); got != want {
-		t.Fatalf("ögat: %q, ville ha %q", got, want)
-	}
-	if g.stateFor(p).Eye == "" {
-		t.Fatal("klienten ser inte ögat")
-	}
 	g.level = 2
 	g.ageItems(p)
 	if p.has("ormens_oga").turned {
@@ -91,29 +89,38 @@ func TestKnifeRemembers(t *testing.T) {
 	}
 }
 
-// Glödmasken håller mörkret borta och visar varelser i grannrummen, och
-// efter tio rundor syns den som bär den från grannrummet.
+// Glödmasken håller mörkret borta och ger Kraft +1 mot varelser, men
+// visar inga varelser i grannrummen. Efter tio rundor lockar ljuset
+// varelserna i rummet, och de anfaller oftare (docs/bara-det-egna.md).
 func TestGlowWorm(t *testing.T) {
 	g, a, b := startTwo(t)
 	p, o := a.player, b.player
 	openRoom(g, p, 4, 3)
+	p.known = newGrid[bool](g.size)
+	p.known[3][4] = true
+	k := g.kraftMot(p)
 	g.give(p, "glodmask")
 	g.trigger(p, g.data.trap("morker"), 0)
 	if p.Dark != 0 {
 		t.Fatal("mörkret bet på glödmasken")
 	}
+	if g.kraftMot(p) != k+1 || g.kraft(p) != k {
+		t.Fatalf("Kraft mot varelser %d, förut %d", g.kraftMot(p), k)
+	}
 	g.addMonster(g.data.monsterType("yngel"), 5, 3)
-	if !g.seesMonsterAt(p, 5, 3) {
-		t.Fatal("glödmasken visar inte varelsen bredvid")
+	if g.seesMonsterAt(p, 5, 3) {
+		t.Fatal("glödmasken visar varelsen bredvid")
 	}
+	m := &Monster{ID: 71, Type: "yngel"}
+	l0 := g.lynne(m, p)
 	putInRoom(g, o, 3, 3)
-	if g.nearLantern(o, p) {
-		t.Fatal("glödmasken lyste genom väskan för tidigt")
-	}
 	for range 10 {
 		g.ageItems(p)
 	}
-	if !g.nearLantern(o, p) {
-		t.Fatal("glödmasken lyser inte genom väskan efter tio rundor")
+	if g.nearLantern(o, p) {
+		t.Fatal("glödmasken lyser genom väskan till grannrummet")
+	}
+	if got := g.lynne(m, p); got <= l0 && l0 < 100 {
+		t.Fatalf("lynnet %d efter tio rundor, %d förut", got, l0)
 	}
 }

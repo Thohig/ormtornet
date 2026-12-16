@@ -1281,6 +1281,15 @@
     "gb_rad_kista": [
       "Prised open the chest with two locks."
     ],
+    "gb_pendel": [
+      "{nar}, the pendulum swung over a loose stone in {rum}, and beneath it lay {guld} gold."
+    ],
+    "gb_flera_pendel": [
+      "{nar}, the pendulum found gold under the floor in {antal} rooms, {guld} gold in all."
+    ],
+    "gb_rad_pendel": [
+      "The pendulum found gold under the floor in {rum}."
+    ],
     "kronika_ut": [
       "{namn} went out with {guld} gold."
     ],

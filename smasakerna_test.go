@@ -36,18 +36,24 @@ func TestCaveAndChestOnMap(t *testing.T) {
 	}
 }
 
-// Kompassen pekar bara mot portar som är öppna, och säger till när alla
-// har slutit sig (docs/smasakerna.md).
+// När porten man kom in genom har slutit sig pekar kompassen mot närmaste
+// öppna port man har sett, och säger till när ingen sådan finns
+// (docs/smasakerna.md, docs/bara-det-egna.md).
 func TestCompassSkipsShutGates(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
 	putInRoom(g, p, 2, 3)
 	g.give(p, "kompass")
-	// Närmaste port från 2,3 är nordväst (0,0); när den har slutit sig
-	// pekar kompassen mot nästa.
+	p.Corner = 0
+	p.known = newGrid[bool](g.size)
 	g.rooms[0][0].Shut = true
-	if g.compass(p) == g.data.Text("kompass_pekar", "horn", "nordväst") {
-		t.Fatal("kompassen pekar mot en stängd port")
+	if got := g.compass(p); got != g.data.Text("kompass_stangd") {
+		t.Fatalf("kompassen pekar mot en port som inte är sedd: %q", got)
+	}
+	s := g.size - 1
+	p.known[s][s] = true
+	if got, want := g.compass(p), g.data.Text("kompass_sedd", "horn", "sydöst"); got != want {
+		t.Fatalf("kompassen: %q, ville ha %q", got, want)
 	}
 	for _, cn := range g.corners() {
 		g.rooms[cn.y][cn.x].Shut = true

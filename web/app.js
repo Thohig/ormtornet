@@ -1247,8 +1247,6 @@ function renderHud(me) {
     if (state.skottpeng > 0) conds.push({ id: "skottpeng", bild: "skottpeng", n: state.skottpeng, text: t("tecken_skottpeng", { n: state.skottpeng }) });
   }
   if (state.kompass) icon("kompass", "", state.kompass, "");
-  if (state.pendel) icon("pendel", "", state.pendel, "");
-  if (state.oga) icon("ormens_oga", "", state.oga, "");
   renderPad(me);
 
   // Väskan: en plats för varje föremål man kan bära, med föremålets tecken

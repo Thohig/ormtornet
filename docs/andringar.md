@@ -6,6 +6,27 @@ spelar.
 
 ## 2026-12-16
 
+### Bara det egna, steg 8: föremålen
+
+- Kompass utan nord pekar mot porten du kom in genom. Har den slutit sig
+  pekar den mot närmaste öppna port du själv har sett, och snurrar när
+  ingen finns (docs/bara-det-egna.md).
+- Pendeln drar inte längre mot guld på golven i hela tornet. Den svänger
+  över dolt guld i rummet du står i: i ett tomt rum hittar du 5–10 guld
+  under golvet, tre gånger. Sedan nöts repet av och myntet med hål blir
+  kvar i väskan, med sin förbannelse. Guldboken berättar vad pendeln
+  hittade.
+- Ormens öga pekar inte mot kammaren. Så länge du bär det känns ormens
+  värme två rum längre bort. Baksidan är som förut.
+- Spegelskärvan och ljusspegeln visar inte rummen bakom dörrarna. Kliver
+  du in i en fälla ser du den i skärvan i tid och kliver förbi, tre
+  gånger, utom i mörkret. Ljusspegelns lykta slocknar fortfarande inte.
+- Glödmasken visar inte varelserna i rummen bredvid. Varelsen i ditt rum
+  syns tydligt i skenet: Kraft +1 mot varelser. Efter tio rundor lockar
+  ljuset, och varelserna i ditt rum anfaller oftare; de andra ser dig inte
+  längre från grannrummet.
+- Pendeln och ögat står inte längre bland tecknen.
+
 ### Bara det egna, steg 7: Kartritaren, Ormtjusaren och Pilgrimen
 
 - Kartritaren ser inte längre in i rummen bredvid, de andras rum eller var

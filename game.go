@@ -901,8 +901,6 @@ type stateMsg struct {
 	Items       []itemView    `json:"foremal,omitempty"`
 	MaxItems    int           `json:"maxForemal,omitempty"` // så många föremål man kan bära
 	Compass     string        `json:"kompass,omitempty"`
-	Pendulum    string        `json:"pendel,omitempty"`
-	Eye         string        `json:"oga,omitempty"`
 	Blick       int           `json:"blick,omitempty"`     // rundor kvar med ormens blick (vandrarhandelser.go)
 	Skottpeng   int           `json:"skottpeng,omitempty"` // rundor kvar med ett pris på en själv
 	Dra         string        `json:"dra,omitempty"`       // guldet hos den man kan dra tillbaka in i tornet, utan namn
@@ -1084,8 +1082,6 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	}
 	if g.phase == phasePlay {
 		st.Compass = g.compass(me)
-		st.Pendulum = g.pendulum(me)
-		st.Eye = g.eye(me)
 		g.eventState(me, &st)
 	}
 	if at := g.startAt(); !at.IsZero() {
@@ -2168,7 +2164,6 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 			g.darkRoom(p)
 		} else {
 			g.describeLater(p, target, nx, ny)
-			g.mirror(p)
 		}
 		if target.Event != "" {
 			ev := target.Event

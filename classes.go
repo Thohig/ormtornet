@@ -293,10 +293,10 @@ func (g *Game) seesDoorsInDark(p *Player) bool {
 	return g.classVal(p, "dorrar_i_morker", 0) > 0
 }
 
-// nearLantern är sant när o lyser, som kronan av rost och glödmasken som
-// har vänt, och står i ett grannrum till me.
+// nearLantern är sant när o lyser, som kronan av rost, och står i ett
+// grannrum till me.
 func (g *Game) nearLantern(me, o *Player) bool {
-	if !(o.has("rostkrona") != nil || g.glowing(o)) || o.Status != statusIn || o.Cellar > 0 {
+	if o.has("rostkrona") == nil || o.Status != statusIn || o.Cellar > 0 {
 		return false
 	}
 	_, ok := g.nextTo(me, o.X, o.Y)

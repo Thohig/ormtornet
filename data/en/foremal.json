@@ -60,7 +60,7 @@
         "namn": "A compass without north",
         "hittad": "a compass without north",
         "kort": "the compass",
-        "beskrivning": "The needle points to the nearest open gate.",
+        "beskrivning": "The needle points to the gate you came in through. If it has closed, it points to the nearest open gate you have seen.",
         "verkar": []
       },
       {
@@ -78,9 +78,9 @@
         "namn": "A mirror shard",
         "hittad": "a mirror shard",
         "kort": "the mirror shard",
-        "beskrivning": "When you enter a new room, the shard shows one of the rooms beyond its doors. Three times.",
+        "beskrivning": "If you step into a trap, you see it in the shard in time and step past it. Three times.",
         "verkar": [
-          "The shard in your bag catches something in the doorway to the {riktning}."
+          "Something glints in the shard the moment you step in, and you see {falla} in time. You step past it."
         ],
         "slut": [
           "The shard turns dull, as if something has breathed on it."
@@ -195,7 +195,7 @@
         "namn": "The serpent's eye",
         "hittad": "a green stone",
         "kort": "the stone",
-        "beskrivning": "It is glossy as an eye and pulls towards the treasure chamber. The lower the sun, the more it feels as if it looks back.",
+        "beskrivning": "It is glossy as an eye and warm in your hand. While you carry it, you feel the warmth in the stone two rooms further away. The lower the sun, the more it feels as if it looks back.",
         "vander": [
           "The stone turns cold in your hand, and the pupil in it turns towards you. Something sees through it now. Every handful from the chamber wakes the serpent a little more while you carry the stone."
         ]
@@ -225,9 +225,9 @@
         "namn": "The glow-worm",
         "hittad": "a lidded jar",
         "kort": "the glow-worm",
-        "beskrivning": "A glow-worm shines in the jar. Darkness has no hold on you, and you see what moves in the rooms next door. It grows and shines brighter every round.",
+        "beskrivning": "A glow-worm shines in the jar. Darkness has no hold on you, and the creature in your room stands out clearly in its light: Might +1 against creatures. It grows and shines brighter every round.",
         "vander": [
-          "The glow-worm has grown to fill the jar. Its light shines through your bag, and whoever stands in the next room sees you."
+          "The glow-worm has grown to fill the jar. Its light shines through your bag, and it draws them: the creatures in your room attack more often."
         ]
       },
       {
@@ -235,7 +235,13 @@
         "namn": "The pendulum",
         "hittad": "a pendulum",
         "kort": "the pendulum",
-        "beskrivning": "The holed coin, threaded on the rope. It pulls towards the nearest gold lying on a floor in the tower. Worth 25 gold when you get out.",
+        "beskrivning": "The holed coin, threaded on the rope. When you enter an empty room it swings over gold hidden under the floor. Three times. Worth 25 gold when you get out.",
+        "verkar": [
+          "The pendulum swings in a circle over a loose stone in the floor. Beneath it lie {guld} gold."
+        ],
+        "slut": [
+          "The rope wears through against the edge of the coin. The coin stays in your hand, but the pendulum swings no more."
+        ],
         "fogas": [
           "You thread the coin on the rope and tie it fast. When you hold it up it begins to swing, and it does not swing straight."
         ]
@@ -245,9 +251,9 @@
         "namn": "The light mirror",
         "hittad": "a light mirror",
         "kort": "the light mirror",
-        "beskrivning": "The mirror shard behind the spare wick. Your lantern does not go out while you carry it, and when you enter a new room the shard shows two of the rooms beyond its doors. Three times.",
+        "beskrivning": "The mirror shard behind the spare wick. Your lantern does not go out while you carry it, and if you step into a trap you see it in the shard in time and step past it. Three times.",
         "verkar": [
-          "The shard throws the lantern's glow through the doorway to the {riktning}."
+          "The lantern's glow glints in the shard, and you see {falla} in time. You step past it."
         ],
         "slut": [
           "The wick burns down, and the shard turns sooty and dull."
@@ -300,25 +306,16 @@
       "Here lies {foremal}, but your bag is full."
     ],
     "kompass_pekar": [
-      "The compass points towards the {horn}."
+      "The compass points to the gate you came in through, towards the {horn}."
+    ],
+    "kompass_sedd": [
+      "The gate you came in through has closed. The compass points to a gate you have seen, towards the {horn}."
     ],
     "kompass_har": [
       "The compass spins. You are standing in a gate."
     ],
     "kompass_stangd": [
-      "The compass spins and spins. There is no open gate left to point to."
-    ],
-    "spegel_ser": [
-      "In the shard you see {rum}."
-    ],
-    "spegel_falla": [
-      "Something in that room is wrong: {falla}."
-    ],
-    "spegel_varelse": [
-      "In there moves {varelse}."
-    ],
-    "spegel_vandrare": [
-      "In there stands {namn}."
+      "The compass spins and spins. No gate you have seen stands open."
     ],
     "kniv_traff": [
       "The knife hits {varelse}."
@@ -326,29 +323,8 @@
     "foremal_av_sig_sjalv": [
       "{foremal} works of its own accord."
     ],
-    "pendel_pekar": [
-      "The pendulum pulls towards the {horn}, where gold lies on the floor."
-    ],
-    "pendel_har": [
-      "The pendulum hangs straight down. There is gold here."
-    ],
-    "pendel_stilla": [
-      "The pendulum hangs still. No gold lies on any floor."
-    ],
     "ljusspegel_morker": [
       "The flame flickers, but the shard catches the light and throws it back. It does not go dark."
-    ],
-    "oga_pekar": [
-      "The stone pulls towards the {horn}."
-    ],
-    "oga_pekar_har": [
-      "The stone lies still. You are standing in the chamber."
-    ],
-    "oga_stirrar": [
-      "The stone stares towards the {horn}."
-    ],
-    "oga_stirrar_har": [
-      "The stone stares straight down into the floor."
     ],
     "kniv_minns_mer": [
       "Another notch in the knife's hilt fills. Strength +{kraft} with the knife."

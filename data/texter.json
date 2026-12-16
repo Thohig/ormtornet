@@ -1336,6 +1336,15 @@
     "gb_rad_kista": [
       "Bände upp kistan med två lås."
     ],
+    "gb_pendel": [
+      "{nar} svängde pendeln över en lös sten i {rum}, och under den låg {guld} guld."
+    ],
+    "gb_flera_pendel": [
+      "{nar} hittade pendeln guld under golvet i {antal} rum, {guld} guld i allt."
+    ],
+    "gb_rad_pendel": [
+      "Pendeln hittade guld under golvet i {rum}."
+    ],
     "kronika_ut": [
       "{namn} gick ut med {guld} guld."
     ],

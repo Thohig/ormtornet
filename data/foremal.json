@@ -86,7 +86,7 @@
         "namn": "Kompass utan nord",
         "hittad": "en kompass utan nord",
         "kort": "kompassen",
-        "beskrivning": "Nålen pekar mot närmaste öppna port.",
+        "beskrivning": "Nålen pekar mot porten du kom in genom. Har den slutit sig pekar den mot närmaste öppna port du har sett.",
         "vikt": 2,
         "anvandningar": 0,
         "verkar": []
@@ -112,11 +112,11 @@
         "namn": "Spegelskärva",
         "hittad": "en spegelskärva",
         "kort": "spegelskärvan",
-        "beskrivning": "Kommer du in i ett nytt rum visar skärvan ett av rummen bakom dörrarna. Tre gånger.",
+        "beskrivning": "Kliver du in i en fälla ser du den i skärvan i tid och kliver förbi. Tre gånger.",
         "vikt": 2,
         "anvandningar": 3,
         "verkar": [
-          "Skärvan i väskan fångar något i dörröppningen åt {riktning}."
+          "Något glimtar i skärvan i samma stund som du kliver in, och du ser {falla} i tid. Du kliver förbi."
         ],
         "slut": [
           "Skärvan blir matt, som om något har andats på den."
@@ -283,8 +283,10 @@
         "namn": "Ormens öga",
         "hittad": "en grön sten",
         "kort": "stenen",
-        "beskrivning": "Den är blank som ett öga och drar mot skattkammaren. Ju lägre solen står, desto mer känns det som om den tittar tillbaka.",
+        "beskrivning": "Den är blank som ett öga och ljum i handen. Så länge du bär den känner du värmen i stenen två rum längre bort. Ju lägre solen står, desto mer känns det som om den tittar tillbaka.",
         "vikt": 1,
+        "_om_varme_langre": "Så många rum längre bort känns värmen så länge man bär stenen (varme.go).",
+        "varme_langre": 2,
         "vander_niva": 3,
         "vander": [
           "Stenen blir kall i handen, och pupillen i den vrider sig mot dig. Något ser genom den nu. Varje näve ur kammaren väcker ormen lite mer så länge du bär stenen."
@@ -325,11 +327,13 @@
         "namn": "Glödmasken",
         "hittad": "en burk med lock",
         "kort": "glödmasken",
-        "beskrivning": "I burken lyser en glödmask. Mörkret biter inte, och du ser vad som rör sig i rummen bredvid. Den växer och lyser starkare för varje runda.",
+        "beskrivning": "I burken lyser en glödmask. Mörkret biter inte, och varelsen i ditt rum syns tydligt i skenet: Kraft +1 mot varelser. Den växer och lyser starkare för varje runda.",
         "vikt": 1,
+        "_om_kraft_varelser": "Läggs till Kraft bara mot varelser.",
+        "kraft_varelser": 1,
         "vander_rundor": 10,
         "vander": [
-          "Glödmasken har vuxit och fyller burken. Ljuset tränger genom väskan, och den som står i rummet bredvid ser dig."
+          "Glödmasken har vuxit och fyller burken. Ljuset tränger genom väskan, och det lockar: varelserna i ditt rum anfaller oftare."
         ]
       },
       {
@@ -339,8 +343,18 @@
         "namn": "Pendeln",
         "hittad": "en pendel",
         "kort": "pendeln",
-        "beskrivning": "Myntet med hål, uppträtt på repet. Det drar mot närmaste guld som ligger på ett golv i tornet. Värt 25 guld när du kommer ut.",
+        "beskrivning": "Myntet med hål, uppträtt på repet. Kommer du in i ett tomt rum svänger det över guld som ligger gömt under golvet. Tre gånger. Värt 25 guld när du kommer ut.",
         "vikt": 0,
+        "anvandningar": 3,
+        "_om_hittar_guld": "Guldet pendeln hittar under golvet i ett tomt rum, från och med till.",
+        "hittar_guld": [5, 10],
+        "verkar": [
+          "Pendeln svänger i ring över en lös sten i golvet. Under den ligger {guld} guld."
+        ],
+        "slut": [
+          "Repet nöts av mot myntets kant. Myntet blir kvar i handen, men pendeln svänger inte mer."
+        ],
+        "kvar": "mynt_hal",
         "av": [
           "mynt_hal",
           "rep"
@@ -361,7 +375,7 @@
         "namn": "Ljusspegeln",
         "hittad": "en ljusspegel",
         "kort": "ljusspegeln",
-        "beskrivning": "Spegelskärvan bakom den extra veken. Lyktan slocknar inte så länge du bär den, och kommer du in i ett nytt rum visar skärvan två av rummen bakom dörrarna. Tre gånger.",
+        "beskrivning": "Spegelskärvan bakom den extra veken. Lyktan slocknar inte så länge du bär den, och kliver du in i en fälla ser du den i skärvan i tid och kliver förbi. Tre gånger.",
         "vikt": 0,
         "anvandningar": 3,
         "av": [
@@ -369,7 +383,7 @@
           "veke"
         ],
         "verkar": [
-          "Skärvan kastar lyktans sken genom dörröppningen åt {riktning}."
+          "Lyktans sken studsar i skärvan, och du ser {falla} i tid. Du kliver förbi."
         ],
         "slut": [
           "Veken brinner ner, och skärvan blir sotig och matt."
@@ -447,25 +461,16 @@
       "Här ligger {foremal}, men din väska är full."
     ],
     "kompass_pekar": [
-      "Kompassen pekar mot {horn}."
+      "Kompassen pekar mot porten du kom in genom, åt {horn}."
+    ],
+    "kompass_sedd": [
+      "Porten du kom in genom har slutit sig. Kompassen pekar mot en port du har sett, åt {horn}."
     ],
     "kompass_har": [
       "Kompassen snurrar. Du står i en port."
     ],
     "kompass_stangd": [
-      "Kompassen snurrar och snurrar. Det finns ingen öppen port kvar att peka mot."
-    ],
-    "spegel_ser": [
-      "I skärvan ser du {rum}."
-    ],
-    "spegel_falla": [
-      "Något i rummet där är fel: {falla}."
-    ],
-    "spegel_varelse": [
-      "Där inne rör sig {varelse}."
-    ],
-    "spegel_vandrare": [
-      "Där inne står {namn}."
+      "Kompassen snurrar och snurrar. Ingen port du har sett står öppen."
     ],
     "kniv_traff": [
       "Kniven träffar {varelse}."
@@ -473,29 +478,8 @@
     "foremal_av_sig_sjalv": [
       "{foremal} verkar av sig självt."
     ],
-    "pendel_pekar": [
-      "Pendeln drar mot {horn}, där guld ligger på golvet."
-    ],
-    "pendel_har": [
-      "Pendeln hänger rakt ner. Här ligger guld."
-    ],
-    "pendel_stilla": [
-      "Pendeln hänger stilla. Inget guld ligger på något golv."
-    ],
     "ljusspegel_morker": [
       "Lågan fladdrar, men skärvan fångar ljuset och kastar det tillbaka. Det blir inte mörkt."
-    ],
-    "oga_pekar": [
-      "Stenen drar mot {horn}."
-    ],
-    "oga_pekar_har": [
-      "Stenen ligger stilla. Du står i kammaren."
-    ],
-    "oga_stirrar": [
-      "Stenen stirrar mot {horn}."
-    ],
-    "oga_stirrar_har": [
-      "Stenen stirrar rakt ner i golvet."
     ],
     "kniv_minns_mer": [
       "Ännu en skåra i knivens skaft fylls. Kraft +{kraft} med kniven."

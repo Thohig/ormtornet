@@ -115,7 +115,7 @@ func (g *Game) fightOutlook(p *Player) *fightView {
 			return nil
 		}
 		w := g.weary(m, true)
-		return &fightView{Du: hitWord(g.hitChance(g.kraft(p), t.Forsvar, w)), Den: hitWord(g.hitChance(t.Kraft, g.forsvar(p), w)), Trott: w > 0}
+		return &fightView{Du: hitWord(g.hitChance(g.kraftMot(p), t.Forsvar, w)), Den: hitWord(g.hitChance(t.Kraft, g.forsvar(p), w)), Trott: w > 0}
 	}
 	if g.pvpStatus(p) != pvpYes {
 		return nil
@@ -222,6 +222,10 @@ func (g *Game) lynne(m *Monster, p *Player) int {
 		l += 25
 	}
 	l += g.knifeScent(p)
+	if g.glowing(p) {
+		// Glödmasken som har vänt: ljuset lockar varelserna i rummet.
+		l += 25
+	}
 	if p.has("fjallmantel") != nil {
 		// Fjällmanteln: varelserna tar bäraren för något av sitt eget slag.
 		l /= 2
@@ -229,16 +233,10 @@ func (g *Game) lynne(m *Monster, p *Player) int {
 	return min(100, l)
 }
 
-// seesMonsterAt: den som bär glödmasken ser också varelser i grannrummen.
+// seesMonsterAt: vandraren ser varelserna i de rum hen känner, inte i
+// rummen bredvid (docs/bara-det-egna.md).
 func (g *Game) seesMonsterAt(me *Player, x, y int) bool {
-	if g.knowsRoom(me, x, y) {
-		return true
-	}
-	if me.has("glodmask") != nil && g.rooms[y][x].Revealed {
-		_, ok := g.nextTo(me, x, y)
-		return ok
-	}
-	return false
+	return g.knowsRoom(me, x, y)
 }
 
 // monsterVars ger varelsen och val som texterna kan använda. Varelsen har
@@ -325,7 +323,7 @@ func (g *Game) duel(p *Player, m *Monster) {
 	m.did = actAttack
 
 	w := g.weary(m, false)
-	playerHits := g.roll(g.hitChance(g.kraft(p), t.Forsvar, w))
+	playerHits := g.roll(g.hitChance(g.kraftMot(p), t.Forsvar, w))
 	monsterHits := g.roll(g.hitChance(t.Kraft, g.forsvar(p), w))
 	var result string // hur rundan gick, för spelkortet
 	switch {

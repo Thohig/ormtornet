@@ -22,10 +22,10 @@ början och sämre mot slutet, eller som blir starkare ju längre man bär dem.
 
 | Föremål | Den goda sidan | Den andra sidan |
 |---|---|---|
-| Ormens öga | ett tecken (◉) visar åt vilket håll kammaren ligger | från nivå 3 lägger varje näve ett vakna-kort i leken, som den svarta pärlan; stenen pekar fortfarande |
+| Ormens öga | ormens värme känns två rum längre bort (ändrat 2026-12-16, docs/bara-det-egna.md) | från nivå 3 lägger varje näve ett vakna-kort i leken, som den svarta pärlan |
 | Ägget | värt 50 guld när du kommer ut | efter 12 rundor i väskan kläcks det: ett yngel kryper fram i ditt rum, och ägget är borta |
 | Kniven som minns | Kraft +1 för varje varelse eller vandrare du dödar medan du bär den, högst +3 | varelsernas lynne +10 för varje dödande; kortet vänds vid det första |
-| Glödmasken | mörkret biter inte, och du ser varelser i grannrummen, som Lyktbäraren | efter 10 rundor lyser den genom väskan, och de andra ser dig från grannrummet |
+| Glödmasken | mörkret biter inte, och varelsen i ditt rum syns tydligt: Kraft +1 mot varelser (ändrat 2026-12-16) | efter 10 rundor lyser den genom väskan och lockar: varelserna i ditt rum anfaller oftare |
 
 Alla har vikt 1 i `data/foremal.json`.
 
@@ -35,7 +35,7 @@ Alla har vikt 1 i `data/foremal.json`.
   `glowing` i `items.go`.
 - Ögat i näven: `take` i `serpent.go`.
 - Kniven: `defeat` i `monster.go`, och träffen mellan vandrare i `pvp.go`.
-- Glödmasken: `keepsLight` i `items.go`, `seesMonsterAt` i `monster.go`
+- Glödmasken: `keepsLight` och `kraftMot` i `items.go`, `lynne` i `monster.go`
   och `nearLantern` i `classes.go`.
 - Ögats tecken: `oga` i tillståndet, och i `web/app.js`.
 - Bilderna ritas i `web/kort.js`, och testerna står i `tva_sidor_test.go`.

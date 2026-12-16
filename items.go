@@ -28,6 +28,14 @@ type ItemType struct {
 	Forbannelse  []string `json:"forbannelse"`
 	Kraft        int      `json:"kraft"`   // läggs till vandrarens Kraft så länge hen bär föremålet
 	Forsvar      int      `json:"forsvar"` // läggs till vandrarens Försvar
+	// KraftVarelser läggs till Kraft bara mot varelser (glödmasken).
+	KraftVarelser int `json:"kraft_varelser"`
+	// HittarGuld är guldet, från och med till, som pendeln hittar under
+	// golvet i ett tomt rum.
+	HittarGuld []int `json:"hittar_guld"`
+	// VarmeLangre är hur många rum längre bort ormens värme känns så
+	// länge man bär föremålet (ormens öga, varme.go).
+	VarmeLangre int `json:"varme_langre"`
 	// Kombinationer (docs/kombinationer.md): ett föremål med av blir till
 	// när någon bär de två föremålen samtidigt. behaller är de av delarna
 	// som verkar vidare i det nya föremålet, med sina förbannelser; de
@@ -469,63 +477,58 @@ func (g *Game) thirst(p *Player) {
 	g.damage(p, 1, false)
 }
 
-// compass är vad kompassen visar: riktningen mot närmaste port, som ett av
-// orden under "horn" i texter.json.
+// compass är vad kompassen visar (docs/bara-det-egna.md): riktningen mot
+// porten vandraren kom in genom, och när den har slutit sig mot den
+// närmaste öppna port hen själv har sett. Kompassen vet inget om portar
+// hen aldrig har sett.
 func (g *Game) compass(p *Player) string {
 	if p.has("kompass") == nil || p.Status != statusIn || p.Cellar > 0 {
 		return ""
 	}
-	best, bx, by := -1, 0, 0
-	for _, cn := range g.corners() {
-		if g.rooms[cn.y][cn.x].Shut {
-			continue // en port som har slutit sig leder inte ut (docs/smasakerna.md)
-		}
-		d := abs(cn.x-p.X) + abs(cn.y-p.Y)
-		if best < 0 || d < best {
-			best, bx, by = d, cn.x, cn.y
-		}
-	}
-	if best < 0 {
-		return g.data.Text("kompass_stangd")
-	}
-	if best == 0 {
-		return g.data.Text("kompass_har")
-	}
-	sx, sy := sign(bx-p.X), sign(by-p.Y)
-	// Samma ordning som "horn": nordväst, nordöst, sydväst, sydöst, norr, söder, väster, öster.
-	idx := map[[2]int]int{{-1, -1}: 0, {1, -1}: 1, {-1, 1}: 2, {1, 1}: 3, {0, -1}: 4, {0, 1}: 5, {-1, 0}: 6, {1, 0}: 7}[[2]int{sx, sy}]
-	return g.data.Text("kompass_pekar", "horn", g.data.Horn[idx])
-}
-
-// pendulum är vad pendeln visar: riktningen mot närmaste guld som ligger
-// på ett golv i tornet, där någon har dött eller där kammaren låg.
-func (g *Game) pendulum(p *Player) string {
-	if p.has("pendel") == nil || p.Status != statusIn || p.Cellar > 0 {
-		return ""
-	}
-	best, bx, by := -1, 0, 0
-	for y := range g.rooms {
-		for x := range g.rooms[y] {
-			r := &g.rooms[y][x]
-			gold := r.loose
-			for _, l := range r.gold {
-				gold += l.gold
+	ports := g.corners()
+	key, best, bx, by := "kompass_pekar", -1, 0, 0
+	if p.Corner >= 0 && p.Corner < len(ports) && !g.rooms[ports[p.Corner].y][ports[p.Corner].x].Shut {
+		best, bx, by = abs(ports[p.Corner].x-p.X)+abs(ports[p.Corner].y-p.Y), ports[p.Corner].x, ports[p.Corner].y
+	} else {
+		key = "kompass_sedd"
+		for _, cn := range ports {
+			if g.rooms[cn.y][cn.x].Shut || p.known == nil || !p.known[cn.y][cn.x] {
+				continue // en port som har slutit sig leder inte ut, och en okänd vet kompassen inget om
 			}
-			if gold <= 0 {
-				continue
-			}
-			if d := abs(x-p.X) + abs(y-p.Y); best < 0 || d < best {
-				best, bx, by = d, x, y
+			if d := abs(cn.x-p.X) + abs(cn.y-p.Y); best < 0 || d < best {
+				best, bx, by = d, cn.x, cn.y
 			}
 		}
 	}
 	switch {
 	case best < 0:
-		return g.data.Text("pendel_stilla")
+		return g.data.Text("kompass_stangd")
 	case best == 0:
-		return g.data.Text("pendel_har")
+		return g.data.Text("kompass_har")
 	}
-	return g.data.Text("pendel_pekar", "horn", g.hornToward(p.X, p.Y, bx, by))
+	return g.data.Text(key, "horn", g.hornToward(p.X, p.Y, bx, by))
+}
+
+// pendulum: pendeln svänger över dolt guld i rummet vandraren står i. I
+// ett nytt rum där rummets kort var tomt hittar hen guld under golvet,
+// hittar_guld, tre gånger (pendelns användningar). Sedan nöts repet av
+// och myntet blir kvar (kvar i foremal.json).
+func (g *Game) pendulum(p *Player, room *Room) {
+	t := g.data.itemType("pendel")
+	if p.has("pendel") == nil || p.Status != statusIn || p.Cellar > 0 || t == nil || len(t.HittarGuld) != 2 {
+		return
+	}
+	lo, hi := t.HittarGuld[0], t.HittarGuld[1]
+	n := lo + g.rng.IntN(max(1, hi-lo+1))
+	if n <= 0 {
+		return
+	}
+	var said, ended string
+	g.useItemWith(p, "pendel", func(text string) { said = text }, func(text string) { ended = text }, "guld", strconv.Itoa(n))
+	p.Treasure += n
+	g.goldNote(p, "pendel", n, "rum", g.roomShort(room))
+	g.soundTo(p, "skatt")
+	g.itemLine(p, "pendel", strings.TrimSpace(said+" "+ended))
 }
 
 func sign(v int) int {
@@ -592,55 +595,24 @@ func (g *Game) smoke(p *Player, d Dir) bool {
 	return g.useItem(p, "rokpulver", "riktning", g.data.Riktningar[d])
 }
 
-// mirror: i ett nytt rum visar spegelskärvan ett grannrum bakom en dörr,
-// ett som vandraren inte har sett. Ljusspegeln visar två.
-func (g *Game) mirror(p *Player) {
-	id, n := "spegel", 1
-	if p.has("ljusspegel") != nil {
-		id, n = "ljusspegel", 2
+// mirror: kliver vandraren in i en fälla ser hen den i spegelskärvan i
+// tid och kliver förbi, tre gånger (docs/bara-det-egna.md). Ljusspegeln
+// gör samma sak. I mörkret syns ingenting i skärvan. Texten går till
+// say, så att den står på fällans kort.
+func (g *Game) mirror(p *Player, t *Trap, say func(string)) bool {
+	if p.Dark > 0 {
+		return false
 	}
-	if p.has(id) == nil || p.Dark > 0 {
-		return
-	}
-	// Allt spegeln visar står på ett kort med spegelns bild.
-	var parts []string
-	shown := 0
-	for _, d := range g.rng.Perm(4) {
-		if shown == n {
-			break
-		}
-		x, y, ok := g.neighbor(p, Dir(d))
-		if !ok || p.known[y][x] {
+	for _, id := range []string{"ljusspegel", "spegel"} {
+		if p.has(id) == nil {
 			continue
 		}
-		if shown == 0 {
-			g.useItemWith(p, id, func(text string) { parts = append(parts, text) }, func(text string) { parts = append(parts, text) }, "riktning", g.data.Riktningar[d])
-		} else if t := g.data.itemType(id); t != nil {
-			if text := pick(t.Verkar); text != "" {
-				parts = append(parts, fill(text, "riktning", g.data.Riktningar[d]))
-			}
-		}
-		shown++
-		r := g.reveal(x, y)
-		p.known[y][x] = true
-		parts = append(parts, g.data.Text("spegel_ser", "rum", g.roomShort(r)))
-		if r.Event != "" {
-			if trap := g.data.trap(r.Event); trap != nil {
-				parts = append(parts, g.data.Text("spegel_falla", "falla", trap.Kort))
-			}
-		}
-		if mm := g.monsterAt(x, y); mm != nil {
-			parts = append(parts, g.data.Text("spegel_varelse", "varelse", g.data.monsterType(mm.Type).Kort))
-		}
-		for _, o := range g.players {
-			if o != nil && o != p && o.Status == statusIn && o.Cellar == 0 && o.X == x && o.Y == y {
-				parts = append(parts, g.data.Text("spegel_vandrare", "namn", o.Name))
-			}
-		}
+		var said, ended string
+		g.useItemWith(p, id, func(text string) { said = text }, func(text string) { ended = text }, "falla", t.Kort)
+		say(strings.TrimSpace(said + " " + ended))
+		return true
 	}
-	if len(parts) > 0 {
-		g.itemLine(p, id, strings.Join(parts, " "))
-	}
+	return false
 }
 
 // keepsLight: den som bär ljusspegeln eller glödmasken blir aldrig utan
@@ -802,23 +774,6 @@ func (p *Player) turnedItem(id string) bool {
 	return it != nil && it.ID == id && it.turned
 }
 
-// eye är vad ormens öga visar: riktningen mot kammaren.
-func (g *Game) eye(p *Player) string {
-	it := p.has("ormens_oga")
-	if it == nil || p.Status != statusIn || p.Cellar > 0 {
-		return ""
-	}
-	cx, cy := g.chamber()
-	key := "oga_pekar"
-	if it.turned {
-		key = "oga_stirrar"
-	}
-	if cx == p.X && cy == p.Y {
-		return g.data.Text(key + "_har")
-	}
-	return g.data.Text(key, "horn", g.hornToward(p.X, p.Y, cx, cy))
-}
-
 // eyeWakes: när ormens öga har vänt lägger varje näve ett vakna-kort i
 // leken, som den svarta pärlan.
 func (g *Game) eyeWakes(p *Player) bool {
@@ -848,9 +803,22 @@ func (g *Game) knifeScent(p *Player) int {
 	return 0
 }
 
-// glowing: glödmasken som har vänt lyser genom väskan.
+// glowing: glödmasken som har vänt lyser genom väskan, och ljuset lockar
+// varelserna i rummet (lynne i monster.go).
 func (g *Game) glowing(p *Player) bool {
 	return p.turnedItem("glodmask")
+}
+
+// kraftMot är vandrarens Kraft mot en varelse: med glödmasken syns
+// varelsen tydligt, och föremålens kraft_varelser läggs till.
+func (g *Game) kraftMot(p *Player) int {
+	n := g.kraft(p)
+	for _, it := range p.items {
+		if t := g.data.itemType(it.ID); t != nil {
+			n += t.KraftVarelser
+		}
+	}
+	return max(0, n)
 }
 
 // portGrace: när solen går ner håller porten sig öppen en runda till för

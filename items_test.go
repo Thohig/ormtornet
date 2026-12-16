@@ -144,6 +144,8 @@ func TestDoubleBottomBag(t *testing.T) {
 	}
 }
 
+// Kompassen pekar mot porten man kom in genom, också när en annan ligger
+// närmare (docs/bara-det-egna.md).
 func TestCompass(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
@@ -152,8 +154,8 @@ func TestCompass(t *testing.T) {
 		t.Fatal("kompass utan kompass")
 	}
 	g.give(p, "kompass")
-	// Närmaste port från 2,3 i ett torn på 9 är nordväst (0,0).
-	if want := g.data.Text("kompass_pekar", "horn", "nordväst"); g.compass(p) != want {
+	p.Corner = 3 // sydöst, fast nordväst ligger närmast
+	if want := g.data.Text("kompass_pekar", "horn", "sydöst"); g.compass(p) != want {
 		t.Fatalf("kompassen: %q", g.compass(p))
 	}
 	if st := g.stateFor(p); st.Compass == "" {
@@ -207,27 +209,51 @@ func TestItemActionsAreGone(t *testing.T) {
 	}
 }
 
-func TestMirrorShowsANewRoom(t *testing.T) {
+// Spegelskärvan visar fällan i tid, och man kliver förbi, tre gånger
+// (docs/bara-det-egna.md). Den visar inga andra rum.
+func TestMirrorShowsTheTrapInTime(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
 	openRoom(g, p, 4, 3)
 	p.known = newGrid[bool](g.size)
-	for d := North; d <= West; d++ {
-		p.known[3+dirDY[d]][4+dirDX[d]] = d != East
-	}
-	g.rooms[3][5].Event = "pilar"
+	p.known[3][4] = true
 	g.give(p, "spegel")
-	logs(a)
-	g.mirror(p)
-	if !p.known[3][5] || !containsPart(logs(a), g.data.Text("spegel_falla", "falla", g.data.trap("pilar").Kort)) {
-		t.Fatal("spegeln visade inte rummet österut med fällan")
+	hp := p.HP
+	for i := range 3 {
+		logs(a)
+		g.trigger(p, g.data.trap("pilar"), 0)
+		if p.HP != hp {
+			t.Fatalf("fälla %d slog till fast skärvan fanns", i+1)
+		}
+		if !containsPart(logs(a), g.data.trap("pilar").Kort) {
+			t.Fatal("fällans kort saknas")
+		}
 	}
-	if p.has("spegel").uses != 2 {
-		t.Fatal("spegeln förbrukades inte")
+	if p.has("spegel") != nil {
+		t.Fatal("skärvan finns kvar efter tre fällor")
 	}
-	g.mirror(p)
-	if p.has("spegel").uses != 2 {
-		t.Fatal("spegeln verkade fast alla grannrum var kända")
+	for d := North; d <= West; d++ {
+		if p.known[3+dirDY[d]][4+dirDX[d]] {
+			t.Fatal("skärvan visade ett grannrum")
+		}
+	}
+	g.trigger(p, g.data.trap("pilar"), 0)
+	if p.HP == hp {
+		t.Fatal("den fjärde fällan slog inte till")
+	}
+}
+
+// I mörkret syns ingenting i skärvan.
+func TestMirrorBlindInTheDark(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	openRoom(g, p, 4, 3)
+	g.give(p, "spegel")
+	p.Dark = 2
+	hp := p.HP
+	g.trigger(p, g.data.trap("pilar"), 0)
+	if p.HP == hp || p.has("spegel").uses != 3 {
+		t.Fatal("skärvan verkade i mörkret")
 	}
 }
 

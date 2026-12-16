@@ -52,22 +52,33 @@ func TestCombineKeepsShownCurse(t *testing.T) {
 	}
 }
 
-func TestPendulumPointsToGold(t *testing.T) {
+// Pendeln svänger över dolt guld i ett tomt rum, tre gånger, och sedan
+// blir myntet kvar med sin förbannelse (docs/bara-det-egna.md).
+func TestPendulumFindsHiddenGold(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
-	putInRoom(g, p, 4, 3)
+	room := putInRoom(g, p, 4, 3)
 	g.give(p, "rep")
 	g.give(p, "mynt_hal")
 	g.combine(p)
-	if got := g.pendulum(p); got != g.data.Text("pendel_stilla") {
-		t.Fatalf("pendeln utan guld: %q", got)
+	p.has("pendel").cursed = map[string]bool{"mynt_hal": true}
+	g.roomDeck = nil
+	t0 := g.data.itemType("pendel")
+	for i := range 3 {
+		before := p.Treasure
+		g.turnCard(p, room, cardEmpty, true)
+		if n := p.Treasure - before; n < t0.HittarGuld[0] || n > t0.HittarGuld[1] {
+			t.Fatalf("pendeln hittade %d guld gång %d", n, i+1)
+		}
 	}
-	g.spillGold(4, 6, 30, "guld_lost")
-	if got, want := g.pendulum(p), g.data.Text("pendel_pekar", "horn", g.data.Horn[5]); got != want {
-		t.Fatalf("pendeln: %q, ville ha %q", got, want)
+	it := p.has("mynt_hal")
+	if p.has("pendel") != nil || it == nil || it.ID != "mynt_hal" || !it.cursed["mynt_hal"] {
+		t.Fatalf("efter tre gånger: %v", g.itemIDs(p))
 	}
-	if st := g.stateFor(p); st.Pendulum == "" {
-		t.Fatal("klienten ser inte pendeln")
+	before := p.Treasure
+	g.turnCard(p, room, cardEmpty, true)
+	if p.Treasure != before {
+		t.Fatal("myntet hittade guld utan repet")
 	}
 }
 
@@ -83,20 +94,14 @@ func TestLightMirror(t *testing.T) {
 	if p.has("ljusspegel") == nil || len(p.items) != 1 {
 		t.Fatalf("väskan har %v", g.itemIDs(p))
 	}
-	g.mirror(p)
-	n := 0
-	for d := North; d <= West; d++ {
-		if p.known[3+dirDY[d]][4+dirDX[d]] {
-			n++
-		}
-	}
-	if n != 2 || p.has("ljusspegel").uses != 2 {
-		t.Fatalf("ljusspegeln visade %d rum och har %d kvar", n, p.has("ljusspegel").uses)
+	hp := p.HP
+	g.trigger(p, g.data.trap("pilar"), 0)
+	if p.HP != hp || p.has("ljusspegel").uses != 2 {
+		t.Fatalf("ljusspegeln: liv %d av %d, %d kvar", p.HP, hp, p.has("ljusspegel").uses)
 	}
 	// Mörkret biter inte, och det kostar ingen användning.
-	g.trigger(p, g.data.trap("morker"), 0)
-	if p.Dark != 0 || p.has("ljusspegel").uses != 2 {
-		t.Fatalf("mörker %d, %d kvar", p.Dark, p.has("ljusspegel").uses)
+	if !g.keepsLight(p) || p.has("ljusspegel").uses != 2 {
+		t.Fatalf("lyktan slocknar, %d kvar", p.has("ljusspegel").uses)
 	}
 }
 

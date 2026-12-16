@@ -817,10 +817,10 @@ inte med till nästa torn. Krönikan berättar vem som hittade vad.
 | Rostigt svärd | Kraft +1 |
 | Fjällbrynja | Försvar +2, men flyr du ur en strid träffar slaget mot ryggen alltid |
 | Väskan med dubbel botten | hälften av det du förlorar när ormen vaknar eller någon river guld är gömt |
-| Kompass utan nord | visar åt vilket håll närmaste öppna port ligger |
+| Kompass utan nord | visar åt vilket håll porten du kom in genom ligger, och när den har slutit sig närmaste öppna port du har sett |
 | Sövande flöjt | drar du ett kort som väcker ormen får du dra om (en gång) |
 | Rökpulver | flyr du ur en strid hinner varelsen inte slå (en gång) |
-| Spegelskärva | i ett nytt rum visar den ett rum bakom en dörr som du inte har sett: fällan, varelsen och vandrarna där (tre gånger) |
+| Spegelskärva | kliver du in i en fälla ser du den i skärvan i tid och kliver förbi, utom i mörkret (tre gånger) |
 | Kastkniv | dyker en varelse upp i ditt rum tar den en skada innan striden börjar (en gång) |
 | Gillret | väntar du (V) i ett vanligt rum utan varelse och fälla, med minst två dörrar, gillrar du en fälla där (en gång). Den slår till på nästa som går in men inte på dig; du ser den på kartan och får ett kort med riktningen när den slår igen (`gillret.go`) |
 | Timglas av ben | när solen går ner väntar porten en runda till på dig (en gång) |
@@ -840,10 +840,10 @@ eller när man har burit dem länge nog ([docs/tva-sidor.md](docs/tva-sidor.md))
 
 | Föremål | Först | Sedan |
 |---|---|---|
-| Ormens öga | visar åt vilket håll kammaren ligger | från avslöjandets nivå 3 lägger varje näve ett vakna-kort i leken |
+| Ormens öga | ormens värme känns två rum längre bort (`varme.go`) | från avslöjandets nivå 3 lägger varje näve ett vakna-kort i leken |
 | Ägget | värt 50 guld | efter 12 rundor kläcks det: ett yngel i ditt rum |
 | Kniven som minns | Kraft +1 för varje liv den tar, högst +3 | varelserna anfaller oftare, +10 i lynne för varje liv |
-| Glödmasken | mörkret biter inte, och du ser varelser i grannrummen | efter 10 rundor ser de andra dig från grannrummet |
+| Glödmasken | mörkret biter inte, och varelsen i ditt rum syns tydligt: Kraft +1 mot varelser | efter 10 rundor lockar ljuset, och varelserna i ditt rum anfaller oftare |
 
 Bär man två föremål som hör ihop fogas de ihop till ett nytt, och en
 plats i väskan blir ledig. Det går även när väskan är full. Beskrivningarna
@@ -853,8 +853,8 @@ vandringen i delarna verkar vidare, med sina förbannelser
 
 | Delarna | Blir | Vad det gör |
 |---|---|---|
-| Myntet med hål + repet | Pendeln | visar åt vilket håll närmaste guld som ligger på ett golv finns; värd 25, varelserna anfaller oftare som med myntet |
-| Spegelskärvan + extra veken | Ljusspegeln | lyktan slocknar inte, och i ett nytt rum visar den två rum bakom dörrarna (tre gånger) |
+| Myntet med hål + repet | Pendeln | i ett tomt rum svänger den över guld under golvet, 5–10 guld (tre gånger, sedan blir myntet kvar); värd 25, varelserna anfaller oftare som med myntet |
+| Spegelskärvan + extra veken | Ljusspegeln | lyktan slocknar inte, och kliver du in i en fälla ser du den i tid och kliver förbi (tre gånger) |
 | Fjällamuletten + ormens skinn | Fjällmanteln | varelserna anfaller hälften så ofta när du inte anfaller; värd 30, med skinnets förbannelse |
 | Den svarta pärlan + kronan av rost | Kronan med pärlan | värd 100 i stället för 70, med båda förbannelserna |
 

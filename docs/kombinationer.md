@@ -24,8 +24,8 @@ tillsammans blir något nytt.
 
 | Delarna | Blir | Vad det gör |
 |---|---|---|
-| Myntet med hål + repet | Pendeln | visar som ett tecken åt vilket håll närmaste guld som ligger på ett golv finns (den dödes guld, den gamla kammarens guld); värd 25, och myntets förbannelse verkar vidare |
-| Spegelskärvan + extra veken | Ljusspegeln | lyktan slocknar inte i mörkret eller i draget så länge man bär den, och i ett nytt rum visar den två rum bakom dörrarna, tre gånger |
+| Myntet med hål + repet | Pendeln | i ett tomt rum svänger den över guld under golvet, 5–10 guld, tre gånger; sedan nöts repet av och myntet blir kvar (`kvar`). Värd 25, och myntets förbannelse verkar vidare (ändrat 2026-12-16, docs/bara-det-egna.md) |
+| Spegelskärvan + extra veken | Ljusspegeln | lyktan slocknar inte i mörkret eller i draget så länge man bär den, och kliver man in i en fälla ser man den i tid och kliver förbi, tre gånger (ändrat 2026-12-16) |
 | Fjällamuletten + ormens skinn | Fjällmanteln | varelsernas lynne halveras; värd 30, och skinnets förbannelse verkar vidare |
 | Benluren + den sövande flöjten | Ormens pipa | hör som benluren och drar om ett vakna-kort två gånger; sedan blir den benluren igen |
 | Den svarta pärlan + kronan av rost | Kronan med pärlan | värd 100 i stället för 40 + 30, med båda förbannelserna |
