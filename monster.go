@@ -150,7 +150,7 @@ func (g *Game) guardMod(a string) int {
 	switch a {
 	case actWait:
 		return g.data.Monster.Traff.Garden
-	case actDrink, actTake, actPull:
+	case actDrink, actTake:
 		return g.data.Monster.Traff.Oberedd
 	}
 	return 0
@@ -567,7 +567,7 @@ func (g *Game) combatTurn(p *Player, a string) bool {
 	case a == actPull:
 		// Som drycken: draget blir av, och varelsen får ett fritt slag.
 		g.pullBack(p)
-		g.freeAttack(p, m, "inte_beredd", g.guardMod(a), false)
+		g.freeAttack(p, m, "inte_beredd", g.guardMod(actDrink), false)
 		return true
 	case a == actWait && p.Action != "":
 		// Den som väntar håller garden. Den som inte valde något står

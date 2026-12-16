@@ -15,6 +15,7 @@ type before struct {
 	draws                       int    // ormkort dragna före rundan
 	foe                         string // vandraren som stridsvalet riktades mot
 	tower                       bool   // tornet (AI:n) styrde vandraren
+	pulled                      bool   // drogs tillbaka in under rundan: bara kortet (pullBack)
 }
 
 type summaryLine struct {
@@ -90,6 +91,9 @@ func (g *Game) summarize(snap map[*Player]before, wakesBefore int) {
 			continue // en datorspelare behöver ingen krönika på skärmen
 		}
 		lines := g.summaryFor(p, b, g.wakes > wakesBefore)
+		if b.pulled {
+			lines = nil // kortet Tornet drar tillbaka säger allt; hen valde inget drag
+		}
 		room := p.roundRoom
 		p.roundRoom = nil
 		// Utan rumsblock säger Din vandring vart vandraren gick, som kortet

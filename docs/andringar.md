@@ -6,6 +6,37 @@ spelar.
 
 ## 2026-12-16
 
+### Buggar som rättades efter en genomgång av koden
+
+- Ett namn med ett bakstreck kunde göra tornets svar till ogiltig JSON
+  för alla i tornet (`renderJSON` i `tvasprak.go`).
+- Den som dras tillbaka in får kortet Tornet drar tillbaka, och blicken
+  den som drar får varar sina sex rundor. Dra tillbaka (T) blir av också
+  i ett rum med en varelse, som får ett fritt slag.
+- Den varma vägen varar de fyra rundor som boken säger. Efter Golvet
+  vrider sig tas det som ligger i det nya rummet upp.
+- Rundorna då tornet styrde står i Din vandring.
+- En join som avvisas mitt i vandringen ändrar inte tornets slump, så
+  samma frö och samma drag ger samma vandring.
+- I molnet får vandrarna tillnamn igen, och salen visar namnen på
+  läsarens språk.
+- Den som kliver in i slutet tar inte en färdig vandrares plats i
+  placeringen. Ett anfall från förra vandringen styr inte vem man slåss
+  mot i nästa.
+- Ägget kläcks inte i kammaren, en port eller där en varelse står; det
+  väntar på ett rum där ynglet kan krypa fram. Ett föremål som tappas
+  behåller sina användningar och rundor.
+- På spelarsidan: återanslutningen följer inte med ut ur tornet, beskeden
+  töms när man lämnar det, varningen Tornet stänger snart tas bort när
+  någon gör något, Enter på en knapp i lobbyn och slutet trycker på
+  knappen, ljudet kommer tillbaka efter ett torn som stängde, och ett sent
+  svar från det förra tornet får inte det nya att se stängt ut.
+- På kartan: pilarna vid kanten räknas på hela bredden, och figurernas
+  effekter samlas inte i minnet.
+- I tornväktaren: utfall och torn som stängs går inte förlorade vid ett
+  versionsbyte, ett torn efter midnatt får inte samma nummer som ett från
+  i går, och bara en WebSocket till ett torn räknas i WebSocket-takten.
+
 ### Ledtrådar om det man har varit med om
 
 - Varje fälla och varelse, och ormen, har en ledtråd som bara kommer till

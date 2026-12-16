@@ -3239,11 +3239,15 @@ const KEYS = {
 };
 document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  // Enter och mellanslag på en knapp eller i ett fält gör det knappen eller
-  // fältet gör, inte Redo. Under vandringen är de dragen, var fokus än står.
+  // Enter och mellanslag i ett fält, eller på en knapp man har gått till
+  // med Tab, gör det fältet eller knappen gör, inte Redo. En knapp man har
+  // klickat på behåller fokus utan att synas (:focus-visible), och där
+  // betyder Enter som förut Redo och Till salen. Under vandringen är de
+  // dragen, var fokus än står.
   if ((e.key === "Enter" || e.key === " ") && e.target.closest) {
     if (e.target.closest("input, textarea, select")) return;
-    if ((!state || state.phase !== "spel") && e.target.closest("button, a, [role=button]")) return;
+    const knapp = e.target.closest("button, a, [role=button]");
+    if ((!state || state.phase !== "spel") && knapp && knapp.matches(":focus-visible")) return;
   }
   if (pressKey(e.key)) e.preventDefault();
 });

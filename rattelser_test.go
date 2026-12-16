@@ -68,6 +68,9 @@ func TestLateJoinKeepsFinishedWalkers(t *testing.T) {
 	g.mu.Unlock()
 	before := len(g.results())
 	g.Leave(cs[1]) // Bo laddar om sidan
+	if f := g.Status().Free; f != 0 {
+		t.Fatalf("salen visar %d lediga platser i slutet", f)
+	}
 	late := testClient()
 	g.Join(late, "Sen")
 	if late.player != nil {

@@ -47,6 +47,9 @@ func TestBetweenEvents(t *testing.T) {
 		if !got {
 			t.Fatal("Bo fick inte kortet om att han drogs tillbaka")
 		}
+		if n := len(pb.journal); n == 0 || len(pb.journal[n-1].Lines) != 0 {
+			t.Fatalf("Din vandring har rader för rundan Bo drogs in: %+v", pb.journal)
+		}
 		if g.pullable(pb) {
 			t.Fatal("Bo kan dras tillbaka två gånger")
 		}

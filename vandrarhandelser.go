@@ -251,6 +251,9 @@ func (g *Game) pullBack(p *Player) {
 	if g.snap != nil {
 		// Hen stod ute när rundan började: med nu, så att kortet kommer fram.
 		g.snapOne(g.snap, t)
+		b := g.snap[t]
+		b.pulled = true
+		g.snap[t] = b
 	}
 	g.goldNote(t, "tillbaka", -t.banked)
 	if share > 0 {

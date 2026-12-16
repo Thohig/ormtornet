@@ -136,8 +136,18 @@ func (g *Game) Status() towerStatus {
 	n, bots := g.vandrare(), g.botCount()
 	s := towerStatus{Phase: g.phase, Humans: n - bots, AI: bots, Free: max(0, maxPlayers-n),
 		Difficulty: g.cfg.Difficulty, Lang: g.base.Lang, Round: g.round}
-	if g.cfg.Walkin {
+	if g.cfg.Walkin && g.phase != phaseEnd {
 		s.Free = max(0, maxPlayers-s.Humans) // AI-spelarna ger plats (klivin.go)
+	}
+	if g.phase == phaseEnd {
+		// I slutet står vandringens vandrare kvar: bara tomma platser och de
+		// som kom efter vandringen och har gått ger plats (Join).
+		s.Free = 0
+		for _, p := range g.players {
+			if p == nil || (!p.present() && p.Status == statusNew) {
+				s.Free++
+			}
+		}
 	}
 	if at := g.startAt(); !at.IsZero() && g.phase == phaseLobby {
 		s.StartsIn = int(math.Ceil(time.Until(at).Seconds()))
