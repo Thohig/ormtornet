@@ -2494,6 +2494,9 @@ function enterTower() {
     sessionStorage.setItem("ormtornet-intro", "1");
   } catch {}
   myName = loadName();
+  // Ljudet kan ha stängts av i ett torn som stängde (stangt): på igen,
+  // nu när man klickar sig in.
+  Sound.start();
   connect();
 }
 

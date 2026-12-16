@@ -703,8 +703,8 @@ const Sound = (() => {
       white = noiseBuffer(2, "white");
       wind();
     },
-    // stop tonar ut allt ljud och stänger av ljudet för gott, till exempel
-    // när tornet har stängts.
+    // stop tonar ut allt ljud och stänger av det, till exempel när tornet
+    // har stängts. start startar det igen, i nästa torn.
     stop() {
       if (!ctx) return;
       const t = ctx.currentTime;
@@ -712,7 +712,12 @@ const Sound = (() => {
       master.gain.setValueAtTime(master.gain.value, t);
       master.gain.linearRampToValueAtTime(0, t + 2.5);
       const closing = ctx;
+      if (storm) storm.timers.forEach(clearTimeout);
       ctx = null; // så att inga nya ljud startas
+      storm = null;
+      breathNode = null;
+      breathLevel = -1;
+      heartLevel = 0;
       if (heartTimer) clearTimeout(heartTimer);
       heartTimer = null;
       setTimeout(() => closing.close(), 2800);

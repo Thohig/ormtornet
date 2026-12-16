@@ -1058,6 +1058,10 @@ float puls() {
     this.aktorer.forEach((a, id) => {
       if (sedda.has(id)) return;
       this.figurer.remove(a.hall);
+      // Pölen och blixten har egna material; effekterna delar sina
+      // (tillstandEffekter i rorelser.ts).
+      if (a.pol) (a.pol.material as THREE.Material).dispose();
+      if (a.blixt) (a.blixt.material as THREE.Material).dispose();
       this.aktorer.delete(id);
     });
 
@@ -1160,6 +1164,7 @@ float puls() {
     }
     if (a.pol && !farg) {
       a.hall.remove(a.pol);
+      (a.pol.material as THREE.Material).dispose();
       a.pol = undefined;
     }
     if (farg && !a.pol) {
@@ -1631,7 +1636,8 @@ float puls() {
     let n = 0;
     mal.forEach((q) => {
       v.set(q.x, 0.3, q.z).project(this.cam);
-      const tx = ((v.x + 1) / 2) * W, ty = ((1 - v.y) / 2) * H;
+      // Kameran täcker hela duken; W är bara högerkanten på det som syns.
+      const tx = ((v.x + 1) / 2) * this.bredd, ty = ((1 - v.y) / 2) * H;
       if (tx >= x0 && tx <= W && ty >= 0 && ty <= H) return;
       const dx = tx - mx, dy = ty - my;
       const k = Math.min(((W - x0) / 2 - m) / Math.abs(dx || 1e-6), (my - m) / Math.abs(dy || 1e-6));

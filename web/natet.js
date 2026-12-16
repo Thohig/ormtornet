@@ -196,13 +196,16 @@ window.Natet = (() => {
       const headers = new Headers(init.headers || {});
       headers.set("X-Ormtornet-Nyckel", key);
       init.headers = headers;
+      // Ett svar från ett torn man redan har lämnat säger inget om det man
+      // står i nu.
+      const mine = tower;
       return realFetch(tower + input, init).then(
         (r) => {
-          check(r);
+          if (mine === tower) check(r);
           return r;
         },
         (err) => {
-          if (!gone) status("natet_moln_svarar_inte");
+          if (mine === tower && !gone) status("natet_moln_svarar_inte");
           throw err;
         },
       );

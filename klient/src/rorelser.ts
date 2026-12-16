@@ -52,6 +52,23 @@ function platta(f: number): number {
 // docs/vandrarnas-grafik.md): gift som gröna bubblor som stiger, ormens
 // blick som ett gult sken ovanför huvudet och det klingande guldet som
 // gnistor vid bältet.
+// Geometrin och materialen delas av alla figurer, så att inget behöver
+// släppas när en vandrare går ut ur synen och kommer tillbaka.
+let delat: { bubbla: THREE.Material; klot: THREE.BufferGeometry; blick: THREE.SpriteMaterial; pupill: THREE.BufferGeometry; pupillMat: THREE.Material; gnista: THREE.SpriteMaterial } | undefined;
+function delade() {
+  if (!delat) {
+    delat = {
+      bubbla: new THREE.MeshBasicMaterial({ color: 0x8ad04a, transparent: true, opacity: 0.8, depthWrite: false }),
+      klot: new THREE.SphereGeometry(0.075, 6, 4),
+      blick: new THREE.SpriteMaterial({ map: K.sken(), color: 0xffd23a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
+      pupill: new THREE.SphereGeometry(0.1, 8, 6),
+      pupillMat: new THREE.MeshBasicMaterial({ color: 0xffe14a }),
+      gnista: new THREE.SpriteMaterial({ map: K.sken(), color: 0xffe08a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
+    };
+  }
+  return delat;
+}
+
 export function tillstandEffekter(hall: THREE.Object3D, effekter: THREE.Group | undefined, vis: string[], t: number): THREE.Group | undefined {
   if (!vis.some((s) => s === "gift" || s === "blick" || s === "guld")) {
     if (effekter) effekter.visible = false;
@@ -59,25 +76,23 @@ export function tillstandEffekter(hall: THREE.Object3D, effekter: THREE.Group | 
   }
   if (!effekter) {
     const g = new THREE.Group();
-    const bubbla = new THREE.MeshBasicMaterial({ color: 0x8ad04a, transparent: true, opacity: 0.8, depthWrite: false });
-    const klot = new THREE.SphereGeometry(0.075, 6, 4);
+    const d = delade();
     for (let i = 0; i < 4; i++) {
-      const b = new THREE.Mesh(klot, bubbla);
+      const b = new THREE.Mesh(d.klot, d.bubbla);
       b.name = "gift";
       b.userData.i = i;
       g.add(b);
     }
-    const blick = new THREE.Sprite(new THREE.SpriteMaterial({ map: K.sken(), color: 0xffd23a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    const blick = new THREE.Sprite(d.blick);
     blick.name = "blick";
     blick.scale.set(1.3, 1.3, 1);
     g.add(blick);
-    const pupill = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffe14a }));
+    const pupill = new THREE.Mesh(d.pupill, d.pupillMat);
     pupill.name = "blick";
     pupill.scale.set(1, 0.45, 1);
     g.add(pupill);
-    const gnista = new THREE.SpriteMaterial({ map: K.sken(), color: 0xffe08a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
     for (let i = 0; i < 5; i++) {
-      const sp = new THREE.Sprite(gnista);
+      const sp = new THREE.Sprite(d.gnista);
       sp.name = "guld";
       sp.userData.i = i;
       g.add(sp);
