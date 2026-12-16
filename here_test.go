@@ -130,6 +130,9 @@ func TestRoomBlockShowsNotTells(t *testing.T) {
 	rooms(a)
 	g.tellRoom(pa)
 	want := g.data.Text("har_igen", "rum", g.roomShort(r))
+	if w, ok := g.warmPart(pa); ok {
+		want += " " + w.text // rummet ligger nära kammaren
+	}
 	if got := rooms(a); len(got) != 1 || got[0].Har != want || got[0].Text != "" {
 		t.Fatalf("ett känt, tomt rum ska ge %q, fick %+v", want, got)
 	}

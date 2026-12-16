@@ -27,6 +27,8 @@ type botBrain struct {
 	omens map[pos]string
 	// seen är var AI:n senast såg de andra vandrarna (ai_blick.go).
 	seen map[int]botSeen
+	// warm är värmen AI:n har känt i rummen (varme.go).
+	warm map[pos]warmObs
 }
 
 // heardSerpent: datorspelaren har hört ormen i rummet (x, y).

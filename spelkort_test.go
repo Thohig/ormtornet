@@ -634,7 +634,7 @@ func TestBigCardLineAndJourney(t *testing.T) {
 }
 
 // Det man hör blir spelkort (docs/ljuden-som-kort.md): skriket när någon
-// dör i samma rum, och andetagen bakom väggen. Texten står på kortet.
+// dör i samma rum. Texten står på kortet.
 func TestSoundCards(t *testing.T) {
 	g, a, b := startTwo(t)
 	pa, pb := a.player, b.player
@@ -646,13 +646,6 @@ func TestSoundCards(t *testing.T) {
 	cards := g.roundCardsOf(pa)
 	if len(cards) != 1 || cards[0].Slag != "skrik" || cards[0].Bild != "skrik" || !strings.Contains(cards[0].Text, pb.Name) {
 		t.Fatalf("skriket: %+v", cards)
-	}
-	pa.roundCards = nil
-	cx, cy := g.chamber()
-	putInRoom(g, pa, cx, cy-1)
-	g.breathThroughWall()
-	if cards := g.roundCardsOf(pa); len(cards) != 1 || cards[0].Slag != "andetag" || cards[0].Mot != "s" {
-		t.Fatalf("andetagen: %+v", cards)
 	}
 }
 
@@ -688,7 +681,7 @@ func TestCardAfterSummary(t *testing.T) {
 	putInRoom(g, p, 1, 1)
 	g.resolving = false
 	messagesOf[cardMsg](a, "kort")
-	g.breathForAll()
+	g.warmerAll()
 	if got := onlySlag(messagesOf[cardMsg](a, "kort"), "andetag"); len(got) != 1 {
 		t.Fatalf("kortet kom inte genast: %+v", got)
 	}

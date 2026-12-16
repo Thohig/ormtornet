@@ -65,7 +65,7 @@ func (g *Game) onLevelUp() {
 	g.dealEchoes(g.pickClues(g.data.Avslojande.Nivabyte, "nivabyte", everyone))
 	g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info")
 	if g.level == 2 {
-		g.breathForAll()
+		g.warmerAll()
 	}
 	for _, p := range g.players {
 		if p != nil && p.Status == statusIn && g.is(p, "pilgrim") {

@@ -96,10 +96,10 @@ func (g *Game) tellRoom(p *Player) {
 	if moved {
 		msg.Text = p.told.desc
 		msg.Har = g.sayHere(cur)
-		if msg.Text == "" && msg.Har == "" {
+		if msg.Text == "" && onlyWarmth(cur) {
 			// Ett känt, tomt rum: en kort rad, så att loggen säger att
-			// draget blev av och var vandraren står.
-			msg.Har = g.data.Text("har_igen", "rum", g.roomShort(&g.rooms[p.Y][p.X]))
+			// draget blev av och var vandraren står, och värmen efter.
+			msg.Har = strings.TrimSpace(g.data.Text("har_igen", "rum", g.roomShort(&g.rooms[p.Y][p.X])) + " " + msg.Har)
 		}
 	} else {
 		var added []herePart
@@ -109,9 +109,13 @@ func (g *Game) tellRoom(p *Player) {
 			}
 		}
 		var gone []string
+		warmNow := slices.ContainsFunc(cur, func(h herePart) bool { return strings.HasPrefix(h.key, "varme:") })
 		for key, part := range p.told.parts {
 			if _, ok := now[key]; ok || part.gone == "" {
 				continue
+			}
+			if strings.HasPrefix(key, "varme:") && warmNow {
+				continue // värmen har ändrats, inte försvunnit
 			}
 			if part.kind == "varelse" {
 				// En fälld varelse är inte borta: den som fällde den har
@@ -144,7 +148,12 @@ func (g *Game) tellRoom(p *Player) {
 // darkRoom säger på rumskortet att vandraren inte ser något, när hen går
 // in i ett rum i mörkret. Nästa block, när mörkret lättar, börjar om.
 func (g *Game) darkRoom(p *Player) {
-	g.send(p.client, roomMsg{T: "rum", Har: g.data.Text("morker_nytt"), Mork: true})
+	har := g.data.Text("morker_nytt")
+	// Värmen känns också i mörkret.
+	if w, ok := g.warmPart(p); ok {
+		har += " " + w.text
+	}
+	g.send(p.client, roomMsg{T: "rum", Har: har, Mork: true})
 	p.told = told{}
 }
 
@@ -290,7 +299,22 @@ func (g *Game) hereParts(p *Player) []herePart {
 			other("foremal:"+strconv.Itoa(i)+":"+id, g.data.Text("har_foremal", "foremal", t.found()))
 		}
 	}
+	// Värmen från ormen står sist (varme.go).
+	if w, ok := g.warmPart(p); ok {
+		parts = append(parts, w)
+	}
 	return parts
+}
+
+// onlyWarmth säger om delarna bara är värmen, så att ett känt rum ändå
+// får raden Du känner igen rummet.
+func onlyWarmth(parts []herePart) bool {
+	for _, part := range parts {
+		if !strings.HasPrefix(part.key, "varme:") {
+			return false
+		}
+	}
+	return true
 }
 
 // sayHere skriver delarna som löpande text: varelsen först, sedan

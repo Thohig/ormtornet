@@ -6,6 +6,23 @@ spelar.
 
 ## 2026-12-16
 
+### Bara det egna, steg 5: ormens värme i det egna rummet
+
+- Kortet Andetagen bakom väggen är borta. I stället känns ormen som värme
+  på rumskortet där du står, utan riktning: bredvid kammaren är väggarna
+  varma och golvet darrar, två rum bort är luften ljum, och från nivå 2
+  sitter en svag värme i stenen också tre rum bort. Man letar genom att
+  gå och känna efter, varmare eller kallare (`varme.go`,
+  docs/bara-det-egna.md). Värmen känns också i mörkret.
+- Nivå 2 säger inte längre åt vilket håll andetagen kommer, bara att
+  värmen når längre ut.
+- Näven hörs inte längre i hela tornet. Bara de som står i kammaren ser
+  vem som tar, och hör ormen röra sig.
+- AI-spelarna letar efter kammaren på samma sätt: de minns värmen i
+  rummen de har gått i och gissar var kammaren ligger.
+- Två prov om fällor föll ibland, också på main, när rummet fick källan
+  eller boet ur rummens lek; de är rättade.
+
 ### Bara det egna, steg 4: händelserna om de andra
 
 - Tornet drar tillbaka säger inte längre vem som gick ut, bara hur mycket

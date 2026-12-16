@@ -895,9 +895,6 @@
     "kort_forlorad": [
       "Solen gick ner"
     ],
-    "kort_andetag": [
-      "Något andas bakom väggen"
-    ],
     "kort_andetag_alla": [
       "Andetagen"
     ],
@@ -1170,20 +1167,23 @@
     "kort_guld_lost": [
       "Guld på golvet"
     ],
-    "nave_hors": [
-      "Åt {horn} klirrar mynt mot sten. Någon tar ur ormens hög.",
-      "Långt bort åt {horn} rasslar guld. Någon har hittat ormen."
-    ],
     "nave_ser": [
       "{namn} sträcker sig efter guldet i högen."
     ],
-    "andetag_vagg": [
-      "Genom väggen åt {riktning} andas något väldigt, långsamt och tungt.",
-      "Väggen åt {riktning} är varm, och bakom den drar något efter andan."
-    ],
     "andetag_alla": [
-      "Under alla andra ljud hör du det nu: andetag, långsamma och djupa. De kommer från {horn}.",
-      "Ormens andetag hörs genom hela tornet. De är starkast åt {horn}."
+      "Under alla andra ljud andas något djupare nu, långsamt och tungt. Värmen i stenen når längre ut än förut."
+    ],
+    "har_varme_1": [
+      "Väggarna är varma, och golvet darrar i takt med något som andas."
+    ],
+    "har_varme_2": [
+      "Luften är ljum, och golvet darrar svagt."
+    ],
+    "har_varme_3": [
+      "En svag värme sitter i stenen."
+    ],
+    "har_varme_borta": [
+      "Värmen i stenen är borta."
     ],
     "ormen_flyttar": [
       "Väsandet drar sig bort genom väggarna. Ormen har krupit till en ny plats i tornets mage.",

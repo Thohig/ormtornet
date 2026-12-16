@@ -637,16 +637,18 @@ var säkert ute ("drogs in och dog, 30 guld säkert ute").
 Kammaren kan ligga nästan var som helst i tornet: inte i den yttre ringen,
 inte närmare någon port än tre rum, och ingen har den mer än tre rum
 närmare än de andra (`plats` i `data/ormen.json`, se
-[docs/ormens-plats.md](docs/ormens-plats.md)). Står du bredvid den hör du
-ormen andas genom väggen, från nivå 2 hör alla åt vilket håll andetagen
-kommer, och golvet i korsvägarna sluttar mot den. Där kan du ta skatt (S)
+[docs/ormens-plats.md](docs/ormens-plats.md)). Ormens andetag känns som
+värme i det rum du står i, utan riktning (`varme.go`,
+docs/bara-det-egna.md): bredvid kammaren är väggarna varma och golvet
+darrar, två rum bort är luften ljum, och från nivå 2 sitter en svag värme
+i stenen också tre rum bort. Värmen står sist på rumskortet, också i
+mörkret. Golvet i korsvägarna sluttar mot kammaren. Där kan du ta skatt (S)
 en gång per runda. Varje gång
 dras ett ormkort ur en lek:
 
 - **Sover** eller **rör sig**: du får 15–45 guld och kortet tas bort ur leken.
-  Alla andra i tornet hör åt vilket håll någon tog en näve, och de i
-  kammaren ser vem (utom när Tjuven tar). Rör sig ormen märker alla det
-  också.
+  De andra i kammaren ser vem som tog (utom när Tjuven tar), och märker
+  det om ormen rör sig. Ingen annan i tornet hör näven.
 - **Vaknar**: kortet blir kvar i leken. Alla i kammaren förlorar hälften av
   sin skatt och 2 liv och kastas ut genom en slumpad öppning. Väsandet hörs
   i hela tornet.

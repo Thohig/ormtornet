@@ -840,9 +840,6 @@
     "kort_forlorad": [
       "The sun went down"
     ],
-    "kort_andetag": [
-      "Something breathes behind the wall"
-    ],
     "kort_andetag_alla": [
       "The breathing"
     ],
@@ -1115,20 +1112,23 @@
     "kort_guld_lost": [
       "Gold on the floor"
     ],
-    "nave_hors": [
-      "To the {horn} coins clink against stone. Someone is taking from the serpent's hoard.",
-      "Far off to the {horn} gold rattles. Someone has found the serpent."
-    ],
     "nave_ser": [
       "{namn} reaches for the gold in the hoard."
     ],
-    "andetag_vagg": [
-      "Through the wall to the {riktning} something vast is breathing, slow and heavy.",
-      "The wall to the {riktning} is warm, and behind it something draws breath."
-    ],
     "andetag_alla": [
-      "Beneath every other sound you hear it now: breathing, slow and deep. It comes from the {horn}.",
-      "The serpent's breathing can be heard through the whole tower. It is strongest to the {horn}."
+      "Beneath every other sound something breathes deeper now, slow and heavy. The warmth in the stone reaches further out than before."
+    ],
+    "har_varme_1": [
+      "The walls are warm, and the floor trembles in time with something breathing."
+    ],
+    "har_varme_2": [
+      "The air is lukewarm, and the floor trembles faintly."
+    ],
+    "har_varme_3": [
+      "A faint warmth lingers in the stone."
+    ],
+    "har_varme_borta": [
+      "The warmth in the stone is gone."
     ],
     "ormen_flyttar": [
       "The hissing draws away through the walls. The serpent has crawled to a new place in the belly of the tower.",

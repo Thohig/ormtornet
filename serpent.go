@@ -236,31 +236,23 @@ func (g *Game) take(p *Player) {
 	}
 	g.heardTaking(p, other)
 	if other != "" {
-		g.soundAll("ormen_ror")
+		g.soundHere(p.X, p.Y, "ormen_ror") // bara i kammaren
 	}
 }
 
-// heardTaking: när någon tar en näve hör alla andra i tornet åt vilket håll
-// det kom ifrån, och de i kammaren ser vem det var (docs/ormens-plats.md).
-// Rör sig ormen står det först. Den som är först i kammaren blir känd.
+// heardTaking: när någon tar en näve ser de andra i kammaren vem det var.
+// Ingen annan hör det (docs/bara-det-egna.md). Rör sig ormen står det
+// först.
 func (g *Game) heardTaking(p *Player, other string) {
 	for _, o := range g.players {
-		if o == nil || o == p || o.Status != statusIn {
+		if o == nil || o == p || o.Status != statusIn || o.Cellar > 0 || o.X != p.X || o.Y != p.Y {
 			continue
 		}
-		var text, mot string
-		switch {
-		case o.Cellar == 0 && o.X == p.X && o.Y == p.Y:
-			text = g.data.Text("nave_ser", "namn", p.Name)
-		default:
-			text = g.data.Text("nave_hors", "horn", g.hornToward(o.X, o.Y, p.X, p.Y))
-			mot = hornMot(o.X, o.Y, p.X, p.Y)
-		}
+		text := g.data.Text("nave_ser", "namn", p.Name)
 		if other != "" {
 			text = other + " " + text
 		}
-		o.heardSerpent(p.X, p.Y)
-		g.soundCard(o, "nave", "kort_nave", text, "info", mot)
+		g.soundCard(o, "nave", "kort_nave", text, "info", "")
 	}
 }
 
@@ -361,7 +353,8 @@ func (g *Game) moveChamber() {
 	g.chamberMoved = true // kammaren får de dörrar rummet har, inte fyra
 	for _, p := range g.players {
 		if p != nil && p.bot != nil {
-			p.bot.hasHint = false // det de hört gäller den gamla platsen
+			p.bot.hasHint = false // det de känt gäller den gamla platsen
+			p.bot.warm = nil
 		}
 	}
 	// Den gamla kammaren blir ett vanligt rum. Ett rum som ingen har sett
@@ -398,37 +391,5 @@ func (g *Game) moveChamber() {
 		if p != nil && p.Status == statusIn && p.Cellar == 0 {
 			g.lineCard(p, "ormen", "ror_sig", g.data.Text("kort_flyttar"), g.data.Text("ormen_flyttar"), "varn", false)
 		}
-	}
-}
-
-// breathThroughWall: den som står bredvid kammaren hör ormen andas genom
-// väggen, och åt vilket håll, en gång per rum (docs/ormens-plats.md).
-func (g *Game) breathThroughWall() {
-	cx, cy := g.chamber()
-	for _, p := range g.players {
-		if p == nil || p.Status != statusIn || p.Cellar > 0 {
-			continue
-		}
-		d, ok := g.nextTo(p, cx, cy)
-		here := [2]int{p.X + 1, p.Y + 1}
-		if !ok || p.breathAt == here {
-			continue
-		}
-		p.breathAt = here
-		p.heardSerpent(cx, cy)
-		g.soundCard(p, "andetag", "kort_andetag", g.data.Text("andetag_vagg", "riktning", g.data.Riktningar[d]), "info", dirMot(d))
-	}
-}
-
-// breathForAll: från nivå 2 hör alla inne ormens andetag en gång, åt vilket
-// håll de kommer.
-func (g *Game) breathForAll() {
-	cx, cy := g.chamber()
-	for _, p := range g.players {
-		if p == nil || p.Status != statusIn || p.Cellar > 0 || (p.X == cx && p.Y == cy) {
-			continue
-		}
-		p.heardSerpent(cx, cy)
-		g.soundCard(p, "andetag", "kort_andetag_alla", g.data.Text("andetag_alla", "horn", g.hornToward(p.X, p.Y, cx, cy)), "info", hornMot(p.X, p.Y, cx, cy))
 	}
 }

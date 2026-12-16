@@ -345,7 +345,6 @@ type Player struct {
 
 	lastDone  time.Time // senast människan gjorde något eller kom in (rosterna.go)
 	safeDraw  bool      // nästa näve väcker inte ormen (klockslaget i tornhandelser.go)
-	breathAt  [2]int    // rummet där vandraren senast hörde andetagen genom väggen, x+1 och y+1
 	X, Y      int
 	client    *Client
 	Ready     bool
@@ -1678,7 +1677,6 @@ func (g *Game) startGame() {
 			p.HP = g.maxHP(p) // svårigheten kan ha ändrats sedan tornet byggdes
 			p.Potions = g.startPotions(p)
 			p.awayRound, p.exitAsked, p.still = 0, 0, 0
-			p.breathAt = [2]int{}
 			if p.bot == nil && p.client == nil {
 				p.awayRound = 1 // lämnade innan vandringen började: borta från första rundan
 			}
@@ -1904,7 +1902,7 @@ func (g *Game) resolve() {
 			g.meetIfNew(p)
 		}
 	}
-	g.breathThroughWall()
+	g.feelWarmth()
 	g.tellRooms()
 	g.hearing = false
 

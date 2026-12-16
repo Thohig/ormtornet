@@ -134,8 +134,8 @@ func TestSerpentMovesWhenWaking(t *testing.T) {
 	}
 }
 
-// När någon tar en näve hör de andra åt vilket håll; tjuvens näve hörs
-// inte.
+// När någon tar en näve ser den som står i kammaren det, men ingen annan
+// hör det (docs/bara-det-egna.md).
 func TestHandfulIsHeard(t *testing.T) {
 	g, a, b := startTwo(t)
 	p, o := a.player, b.player
@@ -146,41 +146,59 @@ func TestHandfulIsHeard(t *testing.T) {
 	g.deck = []string{"sover", "sover"}
 	logs(b) // töm det Bo redan har fått
 	g.take(p)
-	want := g.hornToward(o.X, o.Y, cx, cy)
-	got := logs(b)
-	heard := false
-	for _, l := range got {
-		heard = heard || strings.Contains(l, want)
+	if got := logs(b); len(got) > 0 {
+		t.Fatalf("Bo hörde näven långt bort: %q", got)
 	}
-	if !heard {
-		t.Fatalf("Bo hörde inte näven åt %s: %q", want, got)
+	o.X, o.Y = cx, cy
+	g.take(p)
+	if got := logs(b); !containsPart(got, p.Name) {
+		t.Fatalf("Bo såg inte näven i kammaren: %q", got)
 	}
 }
 
-// Den som står bredvid kammaren hör andetagen genom väggen en gång, och
-// från nivå 2 hör alla åt vilket håll de kommer.
-func TestBreathClues(t *testing.T) {
+// Värmen från ormen känns i det egna rummet, starkare närmare kammaren och
+// utan riktning, och från nivå 2 ett rum längre bort
+// (docs/bara-det-egna.md).
+func TestWarmth(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
+	g.level = 1
 	cx, cy := g.chamber()
-	putInRoom(g, p, cx, cy-1)
-	logs(a)
-	g.breathThroughWall()
-	g.breathThroughWall()
-	n := 0
-	for _, l := range logs(a) {
-		if strings.Contains(l, g.data.Riktningar[South]) {
-			n++
+	for _, c := range []struct{ d, want int }{{1, 1}, {2, 2}, {3, 0}} {
+		putInRoom(g, p, cx, cy-c.d)
+		if p.Y < 0 {
+			continue
+		}
+		if w := g.warmth(p); w != c.want {
+			t.Errorf("%d rum bort: värmen %d, väntade %d", c.d, w, c.want)
 		}
 	}
-	if n != 1 {
-		t.Fatalf("andetagen hördes %d gånger", n)
+	g.level = 2
+	putInRoom(g, p, cx-2, cy-1)
+	if w := g.warmth(p); w != 3 {
+		t.Errorf("tre rum bort på nivå 2: värmen %d", w)
 	}
-	putInRoom(g, p, cx-3, cy)
-	g.breathForAll()
-	got := logs(a)
-	if len(got) == 0 || !strings.Contains(got[len(got)-1], g.data.Horn[7]) {
-		t.Fatalf("andetagen för alla: %q", got)
+	putInRoom(g, p, cx, cy-1)
+	part, ok := g.warmPart(p)
+	if !ok || part.text != g.data.Text("har_varme_1") {
+		t.Fatalf("rumskortet: %+v", part)
+	}
+	if !strings.Contains(g.sayHere(g.hereParts(p)), part.text) {
+		t.Fatal("värmen står inte på rumskortet")
+	}
+}
+
+// AI:n gissar var kammaren ligger av värmen den har känt.
+func TestBotWarmHint(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	p.bot = &botBrain{pers: &g.data.AI.Personligheter[0]}
+	g.level = 1
+	cx, cy := g.chamber()
+	putInRoom(g, p, cx, cy-1)
+	g.feelWarmth()
+	if !p.bot.hasHint || abs(p.bot.hint[0]-cx)+abs(p.bot.hint[1]-cy) > 2 {
+		t.Fatalf("gissningen %v, kammaren (%d, %d)", p.bot.hint, cx, cy)
 	}
 }
 
