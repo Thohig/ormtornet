@@ -225,7 +225,7 @@
         "namn": "The glow-worm",
         "hittad": "a lidded jar",
         "kort": "the glow-worm",
-        "beskrivning": "A glow-worm shines in the jar. Darkness has no hold on you, and the creature in your room stands out clearly in its light: Might +1 against creatures. It grows and shines brighter every round.",
+        "beskrivning": "A glow-worm shines in the jar. Darkness has no hold on you, and the creature in your room stands out clearly in its light: Might +1 when you fight a creature. It grows and shines brighter every round.",
         "vander": [
           "The glow-worm has grown to fill the jar. Its light shines through your bag, and it draws them: the creatures in your room attack more often."
         ]

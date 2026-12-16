@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-16
 
+### Bara det egna, steg 10: proven
+
+- Robotarna spelade 24 vandringar på svenska och engelska, och
+  webbläsarprovet gick på båda språken, efter steg 8 och 9
+  (docs/provspel/provspel-2026-12-16.md). Förslaget bara det egna är
+  byggt (docs/bara-det-egna.md).
+- Glödmaskens engelska text säger "Might +1 when you fight a creature."
+- Musikknappen i ljudvalet byter språk också när tornet byter det, så att
+  den inte står kvar på svenska i en engelsk lobby.
+
 ### Bara det egna, steg 9: händelserna och inträdeskortet
 
 - Fällorna visar sig ger inte längre tecken åt fällorna bakom allas

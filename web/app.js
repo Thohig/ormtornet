@@ -433,11 +433,12 @@ async function changeLanguage(lang, againIntro) {
 }
 
 // ownTexts skriver om de texter sidan själv har satt och som applyTexts
-// inte når: zoomens namn, knappen Tidigare rundor och spelkortets rubrik.
-// Den körs vid ett språkbyte i tornet (changeLanguage) och när sidan har
-// laddat språket man har valt (PageLang).
+// inte når: zoomens namn, knappen Tidigare rundor, spelkortets rubrik och
+// ljudvalet. Den körs vid ett språkbyte i tornet (changeLanguage) och när
+// sidan har laddat språket man har valt (PageLang).
 function ownTexts() {
   if (zoomKey) $("zoomName").textContent = t(zoomKey);
+  Ljudval.render(); // musikknappen, som tornet annars lämnar på det gamla språket
   toggleLog(document.body.classList.contains("loggenoppen"));
   const round = $("spelkort").dataset.round;
   if (round) {

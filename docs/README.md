@@ -21,7 +21,8 @@ senare ändringar står i [andringar.md](andringar.md).
   hur långt det har kommit.
 - [bara-det-egna.md](bara-det-egna.md): förslaget att spelkorten bara
   handlar om det egna och det man ser i sitt rum, utan ljud och skrik från
-  andra rum, så att man inte vet hur det går för de andra. Inget är byggt.
+  andra rum, så att man inte vet hur det går för de andra. Byggt
+  2026-12-16, alla tio steg.
 - [chanskort.md](chanskort.md): förslaget att en lek som hela tornet
   delar ersätter sökandet, med klasserna och striderna. Inget är byggt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
@@ -141,7 +142,8 @@ listan för provspelet med människor),
 [2026-12-14](provspel/provspel-2026-12-14.md),
 [2026-12-14 (2)](provspel/provspel-2026-12-14-2.md),
 [2026-12-14 (3)](provspel/provspel-2026-12-14-3.md),
-[2026-12-14 (4)](provspel/provspel-2026-12-14-4.md).
+[2026-12-14 (4)](provspel/provspel-2026-12-14-4.md),
+[2026-12-16](provspel/provspel-2026-12-16.md).
 
 ## Historik
 
