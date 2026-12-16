@@ -18,16 +18,17 @@ const FOREMAL = ["rostkrona", "skold", "amulett", "kompass", "vaska", "rep"];
 const DRAG = ["anfall", "traffad", "garden", "ta", "sok", "drick", "fast"];
 // Varelserna har bara stridens drag, och upp när de dyker upp.
 const VARELSEDRAG = ["upp", "anfall", "traffad", "garden"];
-// modell i data/monster.json: färgen och den lånade formen i kod, och storleken.
+// Formen i kod (färgen och den lånade formen, som modell i data/monster.json
+// var innan figurerna kom ur Blender) och storleken.
 const VARELSER: Record<string, { farg: string; form?: string; storlek: number }> = {
   krypare: { farg: "#d8d0bf", storlek: 1 },
   yngel: { farg: "#6d8040", storlek: 1 },
   fjallvakt: { farg: "#62897f", storlek: 1 },
   gallgast: { farg: "#8ac77f", storlek: 1 },
   benvaktare: { farg: "#e8e0cc", storlek: 1 },
-  fladdrare: { form: "gallgast", farg: "#5a5040", storlek: 0.55 },
-  fjallhund: { form: "krypare", farg: "#6a7a58", storlek: 0.8 },
-  ruvare: { form: "yngel", farg: "#7a6040", storlek: 1.4 },
+  fladdrare: { form: "gallgast", farg: "#5a5040", storlek: 1 },
+  fjallhund: { form: "krypare", farg: "#6a7a58", storlek: 1 },
+  ruvare: { form: "yngel", farg: "#7a6040", storlek: 1 },
 };
 const KANT_VARELSE = "#7a2418"; // som i karta.ts
 const VILA_MS = 900;

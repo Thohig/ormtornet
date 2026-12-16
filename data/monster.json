@@ -6,7 +6,7 @@
     "_om_traff": "Striden har bara ett val, anfall. Träffchansen i procent är bas + per_steg × (Kraft − motståndarens Försvar), inom min och max. garden läggs till när den som slås mot håller garden (väntar), oberedd när hen dricker eller tar skatt. kraft och forsvar här gäller vandrare utan klass. lynne hos en varelse är chansen i procent att den anfaller en runda då vandraren inte anfaller. Se docs/bara-anfall.md.",
     "traff": { "bas": 50, "per_steg": 15, "min": 10, "max": 95, "garden": -20, "oberedd": 15, "kraft": 1, "forsvar": 1, "trott_efter": 4, "trott_per_runda": 10 },
 
-    "_om_modell": "modell är varelsen på kartan snett ovanifrån: farg är kroppens färg som #rrggbb och storlek hur stor den är (0,5–2, 1 är vanlig storlek). Formen står i klient/src/modeller.ts, och en varelse utan form där visas med sitt tecken. form lånar en annan varelses form, med dess id, tills varelsen har en egen.",
+    "_om_modell": "modell är varelsen på kartan snett ovanifrån: storlek är hur stor den är (0,5–2, 1 är figurens egen storlek). Figuren är modellerad i Blender (modeller/figurer/, docs/figurer-ur-blender.md) med färgen bakad i bilden, och alla figurer är skulpterade i samma mått. En varelse utan figur visas med sitt tecken.",
     "typer": [
       {
         "id": "krypare",
@@ -21,7 +21,7 @@
         "guld": 10,
         "tecken": "k",
         "bild": "krypare",
-        "modell": { "farg": "#d8d0bf", "storlek": 1 },
+        "modell": { "storlek": 1 },
         "vandrar": 0.35,
         "kraft": 1, "forsvar": 0, "lynne": 25,
         "dyker_upp": [
@@ -45,7 +45,7 @@
         "guld": 15,
         "tecken": "s",
         "bild": "yngel",
-        "modell": { "farg": "#6d8040", "storlek": 1 },
+        "modell": { "storlek": 1 },
         "vandrar": 0.3,
         "kraft": 2, "forsvar": 0, "lynne": 75,
         "dyker_upp": [
@@ -69,7 +69,7 @@
         "guld": 30,
         "tecken": "V",
         "bild": "fjallvakt",
-        "modell": { "farg": "#62897f", "storlek": 1 },
+        "modell": { "storlek": 1 },
         "vandrar": 0.15,
         "kraft": 1, "forsvar": 2, "lynne": 40,
         "dyker_upp": [
@@ -93,7 +93,7 @@
         "guld": 20,
         "tecken": "g",
         "bild": "gallgast",
-        "modell": { "farg": "#8ac77f", "storlek": 1 },
+        "modell": { "storlek": 1 },
         "vandrar": 0.4,
         "kraft": 2, "forsvar": 0, "lynne": 80,
         "dyker_upp": [
@@ -117,7 +117,7 @@
         "guld": 40,
         "tecken": "B",
         "bild": "benvaktare",
-        "modell": { "farg": "#e8e0cc", "storlek": 1 },
+        "modell": { "storlek": 1 },
         "vandrar": 0.05,
         "kraft": 2, "forsvar": 2, "lynne": 50,
         "dyker_upp": [
@@ -140,11 +140,7 @@
         "guld": 5,
         "tecken": "f",
         "bild": "fladdrare",
-        "modell": {
-          "form": "gallgast",
-          "farg": "#5a5040",
-          "storlek": 0.55
-        },
+        "modell": { "storlek": 1 },
         "vandrar": 0.6,
         "kraft": 0,
         "forsvar": 2,
@@ -170,11 +166,7 @@
         "guld": 15,
         "tecken": "h",
         "bild": "fjallhund",
-        "modell": {
-          "form": "krypare",
-          "farg": "#6a7a58",
-          "storlek": 0.8
-        },
+        "modell": { "storlek": 1 },
         "vandrar": 0.5,
         "kraft": 2,
         "forsvar": 0,
@@ -200,11 +192,7 @@
         "guld": 50,
         "tecken": "R",
         "bild": "ruvare",
-        "modell": {
-          "form": "yngel",
-          "farg": "#7a6040",
-          "storlek": 1.4
-        },
+        "modell": { "storlek": 1 },
         "vandrar": 0,
         "kraft": 1,
         "forsvar": 3,

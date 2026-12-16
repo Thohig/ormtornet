@@ -814,17 +814,17 @@ var We = {
 	fladdrare: {
 		form: "gallgast",
 		farg: "#5a5040",
-		storlek: .55
+		storlek: 1
 	},
 	fjallhund: {
 		form: "krypare",
 		farg: "#6a7a58",
-		storlek: .8
+		storlek: 1
 	},
 	ruvare: {
 		form: "yngel",
 		farg: "#7a6040",
-		storlek: 1.4
+		storlek: 1
 	}
 }, Ze = "#7a2418", X = 900, Qe = 1.9, $e = 1600, Z = (e) => document.getElementById(e), Q = Z("f-klass"), $ = () => Q ? Q.value : "legoknekt", et = () => $().startsWith("v:");
 function tt(e) {

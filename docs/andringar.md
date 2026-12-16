@@ -6,6 +6,24 @@ spelar.
 
 ## 2026-12-16
 
+### Varelsernas storlek ur Blender
+
+- Alla åtta varelser har storleken 1 (`modell.storlek` i
+  `data/monster.json`): figurerna är skulpterade i samma mått som
+  vandrarna, så de står lika stora mot varandra som i Blender. Fladdrarna
+  (0,55), Fjällhunden (0,8) och Ruvaren (1,4) hade storlekar för formerna
+  de lånade i kod.
+- `modell.farg` och `modell.form` är borta ur `data/monster.json`;
+  färgen är bakad i figurens bild.
+
+### Varelserna ur Blender på kartan
+
+- De åtta varelserna är figurerna ur Blender på kartan: Blekkryparen,
+  Ormynglet, Fjällvakten, Gallgasten, Benväktaren, Fladdrarna, Fjällhunden
+  och Ruvaren, med klippen för anfall, träffad, garden och fallet. Kartan
+  hämtar en varelses fil första gången den syns.
+- Skissen `docs/skisser/figurer.html` väljer också bland varelserna.
+
 ### Klassernas former i kod borta
 
 - Vandrarna är bara figurerna ur Blender. Tills en figur har laddats, eller
