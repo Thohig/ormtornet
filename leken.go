@@ -241,7 +241,7 @@ func (g *Game) turnCard(p *Player, room *Room, card string, first bool) {
 		g.flipSeen(p, "dryck", "dryck", g.data.Text("kort_dryck_hittad"), "lek_annan_dryck")
 	case cardPassage:
 		if d, ok := g.secretPassage(p.X, p.Y); ok {
-			g.soundAll("gang")
+			g.soundHere(p.X, p.Y, "gang")
 			g.lineCard(p, "gang", "gang", g.data.Text("kort_gang"), g.data.DeckText("gang", "riktning", g.data.Riktningar[d]), "syn", false)
 			g.flipSeen(p, "gang", "gang", g.data.Text("kort_gang"), "lek_annan_gang", "riktning", g.data.Riktningar[d])
 		}
@@ -270,7 +270,7 @@ func (g *Game) turnCard(p *Player, room *Room, card string, first bool) {
 		n := max(1, g.data.Leken.KallaGuldet)
 		p.Treasure += n
 		g.goldNote(p, "mynt", n, "rum", g.roomShort(room))
-		g.soundAll("skatt")
+		g.soundHere(p.X, p.Y, "skatt")
 		text := g.data.DeckText("kalla_guldet", "antal", strconv.Itoa(n))
 		g.cardLog(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.DeckText("rubrik_kalla_guldet"), Text: text})
 		// Alla andra hör åt vilket håll mynten låg.

@@ -1036,6 +1036,17 @@ func (g *Game) soundAll(s string) {
 	}
 }
 
+// soundHere spelar ljudet s för dem som står i rummet (x, y), utom skip.
+// Det som händer i ett annat rum hörs inte (docs/bara-det-egna.md).
+func (g *Game) soundHere(x, y int, s string, skip ...*Player) {
+	for _, o := range g.players {
+		if o == nil || o.Status != statusIn || o.Cellar > 0 || o.X != x || o.Y != y || slices.Contains(skip, o) {
+			continue
+		}
+		g.soundTo(o, s)
+	}
+}
+
 // sees är sant om me får veta var o är. Andra vandrare syns bara i samma rum
 // (och nära lyktbäraren), och när vandringen är slut syns alla igen.
 func (g *Game) sees(me, o *Player) bool {
@@ -1060,6 +1071,9 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	// I mörker ser man bara sig själv och rummet man står i, utan dess
 	// dörrar och port.
 	blind := g.phase == phasePlay && me.Status == statusIn && me.Dark > 0
+	// Den döda ser ingenting av tornet medan hen väntar på slutet: inga
+	// rum, varelser eller andra vandrare (docs/bara-det-egna.md).
+	dead := g.phase == phasePlay && me.Status == statusDead
 	st.Sleep, st.Lek = -1, -1
 	if g.phase == phasePlay && me.Status == statusIn {
 		st.Lek = g.deckLeft()
@@ -1102,7 +1116,7 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		}
 	}
 	for _, p := range g.players {
-		if p == nil {
+		if p == nil || (dead && p != me) {
 			continue
 		}
 		pv := playerView{
@@ -1122,10 +1136,11 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		}
 		st.Players = append(st.Players, pv)
 	}
+	st.Rooms = []roomView{}
 	for y := range g.size {
 		for x := range g.size {
 			r := &g.rooms[y][x]
-			if !g.knowsRoom(me, x, y) || (blind && (x != me.X || y != me.Y)) {
+			if dead || !g.knowsRoom(me, x, y) || (blind && (x != me.X || y != me.Y)) {
 				continue
 			}
 			rv := roomView{X: x, Y: y, D: r.Doors, K: r.Kind, Exit: -1, Mark: r.Mark}
@@ -1158,8 +1173,11 @@ func (g *Game) stateFor(me *Player) stateMsg {
 			st.Rooms = append(st.Rooms, rv)
 		}
 	}
-	st.Monsters = g.monsterViews(me, blind)
-	st.Fallen = g.fallenViews(me, blind)
+	st.Monsters = []monsterView{}
+	if !dead {
+		st.Monsters = g.monsterViews(me, blind)
+		st.Fallen = g.fallenViews(me, blind)
+	}
 	if g.phase == phasePlay {
 		st.PvP = g.pvpStatus(me)
 		if st.PvP == pvpYes && g.monsterAt(me.X, me.Y) == nil {
@@ -2131,8 +2149,9 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 		}
 		g.endCard(p, gameCard{Slag: "ut", Bild: "ut", Rubrik: g.data.Text("kort_ut"), Text: text, Stor: true})
 		g.soundTo(p, "ut")
+		// Bara den som står i porten ser någon gå ut genom den.
 		for _, o := range g.players {
-			if o != nil && o != p {
+			if o != nil && o != p && o.Status == statusIn && o.Cellar == 0 && o.X == p.X && o.Y == p.Y {
 				g.lineCard(o, "andra_ut", "ut", p.Name, g.data.Text("andra_ut", "namn", p.Name), "info", true)
 			}
 		}

@@ -187,17 +187,11 @@
       "Everything goes black. The tower has taken you."
     ],
     "dod_andra": [
-      "A scream rings out and dies away. {namn} is dead."
-    ],
-    "dod_andra_region": [
-      "A scream rings out in the {region} part of the tower and dies away. {namn} is dead."
-    ],
-    "ljud_dod": [
-      "Through the wall to the {riktning} comes a scream, and then silence. {namn} is dead."
+      "{namn} cries out and collapses in front of you, and does not move again."
     ],
     "dod_mynt": [
-      "After the scream, coins rattle on stone.",
-      "Then comes the sound of coins rolling across a stone floor."
+      "Coins spill out across the stone floor.",
+      "Coins roll out over the floor and settle."
     ],
     "guld_kvar_du": [
       "The gold you carried, {guld} gold, lies where you fell."

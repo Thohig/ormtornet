@@ -1102,6 +1102,9 @@ function showChron() {
 function renderSide() {
   renderReady();
   Rumskort.render();
+  // Den döda ser ingenting av tornet medan hen väntar på slutet: kartan
+  // och minikartan är mörka (docs/bara-det-egna.md).
+  document.body.classList.toggle("dodvantan", !!state && state.phase === "spel" && !!myPlayer() && myPlayer().status === "dod");
   // Knappen Tidigare rundor finns bara under vandringen.
   $("logToggle").hidden = !state || state.phase !== "spel" || !myPlayer() || myPlayer().status === "dod";
   if ($("logToggle").hidden && document.body.classList.contains("loggenoppen")) toggleLog(false);

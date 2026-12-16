@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-16
 
+### Bara det egna, steg 1: döden och porten syns bara i rummet
+
+- Den som dör eller går ut genom en port syns bara för dem som står i
+  samma rum. Ingen annan får ett skrik, ett kort eller ett ljud om det
+  (docs/bara-det-egna.md).
+- Fällornas ljud, den hemliga gången och det kalla guldet hörs bara i
+  rummet.
+- Den döda ser ingenting av tornet medan hen väntar på slutet: kartan och
+  minikartan är mörka, och servern skickar inga rum, varelser eller andra
+  vandrare.
+
 ### Skepnaden bleknar bort igen
 
 - Den grönaktiga skepnaden stiger och bleknar bort när den dör, som

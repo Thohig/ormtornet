@@ -32,37 +32,22 @@ type heardDeath struct {
 	checked map[pos]bool
 }
 
-// announceDeath låter de andra höra att p dog. Den som står i rummet ser
-// det, den som står bredvid hör det genom väggen åt ett håll, och alla
-// andra hör i vilken del av tornet. Bar den döda guld hörs mynten.
+// announceDeath låter dem som står i rummet se att p dog. Ingen annan
+// får veta det förrän hen kommer dit, eller i slutet
+// (docs/bara-det-egna.md). Bar den döda guld hörs mynten.
 func (g *Game) announceDeath(p *Player) {
 	region := g.data.region(p.X, p.Y, g.size)
 	coins := p.Treasure > 0
 	for _, o := range g.players {
-		if o == nil || o == p {
+		if o == nil || o == p || o.Status != statusIn || o.Cellar > 0 || o.X != p.X || o.Y != p.Y {
 			continue
 		}
-		heard := heardDeath{x: -1, y: -1, region: region, coins: coins, name: p.Name, round: g.round}
-		var text, mot string
-		dir, hears := g.hearsFrom(o, p.X, p.Y)
-		switch {
-		case o.Status == statusIn && o.Cellar == 0 && o.X == p.X && o.Y == p.Y:
-			text = g.data.Text("dod_andra", "namn", p.Name)
-			heard.x, heard.y = p.X, p.Y
-		case hears:
-			text = g.data.Text("ljud_dod", "namn", p.Name, "riktning", dir)
-			heard.x, heard.y = p.X, p.Y
-			mot = hornMot(o.X, o.Y, p.X, p.Y)
-		default:
-			text = g.data.Text("dod_andra_region", "namn", p.Name, "region", region)
-		}
+		text := g.data.Text("dod_andra", "namn", p.Name)
 		if coins {
 			text += " " + g.data.Text("dod_mynt")
 		}
-		g.soundCard(o, "skrik", "kort_skrik", text, "varn", mot)
-		if o.Status == statusIn {
-			o.deaths = append(o.deaths, heard)
-		}
+		g.soundCard(o, "skrik", "kort_skrik", text, "varn", "")
+		o.deaths = append(o.deaths, heardDeath{x: p.X, y: p.Y, region: region, coins: coins, name: p.Name, round: g.round})
 	}
 }
 

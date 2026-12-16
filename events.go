@@ -42,7 +42,8 @@ func (g *Game) kill(p *Player) {
 	g.endCard(p, gameCard{Slag: "dod", Bild: "dod", Rubrik: g.data.Text("kort_dod"), Text: text, Stor: true})
 	g.announceDeath(p)
 	g.dropGold(p)
-	g.soundAll("dod")
+	g.soundTo(p, "dod")
+	g.soundHere(p.X, p.Y, "dod", p)
 }
 
 // trigger låter en fälla slå till mot spelaren.
@@ -85,13 +86,9 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 		g.hear(p.X, p.Y, "ljud_falla", general, "info", p)
 	}
 
-	// Ljud som hörs i hela tornet, eller bara för den som drabbas.
-	switch t.ID {
-	case "klocka", "eko", "fallgaller", "rasande_golv":
-		g.soundAll(t.ID)
-	default:
-		g.soundTo(p, t.ID)
-	}
+	// Fällans ljud hörs bara i rummet.
+	g.soundTo(p, t.ID)
+	g.soundHere(p.X, p.Y, t.ID, p)
 
 	switch t.ID {
 	case "fallgaller", "skinn":

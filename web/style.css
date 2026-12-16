@@ -670,6 +670,8 @@ body.logpakartan .isokompass { left: auto; right: 12px; bottom: 50px; }
 #zoom button:disabled { opacity: 0.4; cursor: default; }
 #zoomName { min-width: 8ch; }
 #map[hidden], #mapNone[hidden] { display: none; }
+/* Den döda ser ingenting av tornet medan hen väntar på slutet. */
+body.dodvantan #map, body.dodvantan #minikarta, body.dodvantan #zoom { visibility: hidden; }
 /* Kartan snett ovanifrån: kompassen nere till vänster och pilarna vid
    kanten för det som ligger utanför bilden (klient/src/karta.ts). */
 .isokompass {
