@@ -616,6 +616,11 @@ func TestVaktarePickName(t *testing.T) {
 	if n := v2.pickName(); n != 1 {
 		t.Fatalf("en ny dag: %d", n)
 	}
+	// Ett torn från i går som lever kvar behåller sitt nummer ensamt.
+	v2.towers = map[string]*tower{"x": {nameNo: 2}}
+	if n := v2.pickName(); n != 3 {
+		t.Fatalf("hoppade inte över ett nummer som används: %d", n)
+	}
 	d, err := loadBilingual("data")
 	if err != nil {
 		t.Fatal(err)

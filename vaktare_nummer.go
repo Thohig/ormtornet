@@ -66,6 +66,11 @@ func (v *vaktare) pickName() int {
 		v.count = towerCount{Dag: day}
 	}
 	v.count.Nr++
+	// Ett torn från i går kan leva kvar efter midnatt: inget nummer två
+	// gånger samtidigt.
+	for v.nameTaken(v.count.Nr) {
+		v.count.Nr++
+	}
 	if v.cfg.StateDir != "" {
 		if b, err := json.Marshal(v.count); err == nil {
 			_ = os.MkdirAll(v.cfg.StateDir, 0o700)
@@ -73,4 +78,14 @@ func (v *vaktare) pickName() int {
 		}
 	}
 	return v.count.Nr
+}
+
+// nameTaken säger om ett torn som lever har nummer nr. v.mu är låst.
+func (v *vaktare) nameTaken(nr int) bool {
+	for _, t := range v.towers {
+		if t.nameNo == nr {
+			return true
+		}
+	}
+	return false
 }

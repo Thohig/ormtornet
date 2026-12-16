@@ -135,6 +135,7 @@ type vaktare struct {
 	stopTick  chan struct{}
 
 	pollNow  chan struct{}         // fråga tornen nu (vaktare_utfall.go)
+	polling  int                   // frågor om utfall som pågår (pollTower)
 	finished int                   // vandringar som har tagit slut sedan start
 	recent   []json.RawMessage     // de senaste vandringarna, nyast sist
 	onResult func(json.RawMessage) // tar emot varje vandring (vaktare_repris.go)
@@ -225,7 +226,7 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// den. Allt annat räknas i förfrågningar och i byte i svaren, så att
 	// ingen kan dra mycket trafik från servern.
 	ip := clientIP(r)
-	if headerHas(r.Header, "Upgrade", "websocket") {
+	if isTowerSocket(r, rest) {
 		if !v.allow(v.wsByIP, ip, v.cfg.WSPerSec, float64(v.cfg.WSBurst)) {
 			vError(w, http.StatusTooManyRequests, errTooMany)
 			return
@@ -283,6 +284,15 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		code, path, _ := strings.Cut(rest, "/")
 		v.forward(w, r, code, "/"+path)
 	}
+}
+
+// isTowerSocket säger om r öppnar en WebSocket till ett torn: GET med
+// Upgrade till <kod>/ws. Bara den räknas i WebSocket-takten; allt annat
+// räknas i förfrågningar och byte, också med ett Upgrade-huvud.
+func isTowerSocket(r *http.Request, rest string) bool {
+	code, path, _ := strings.Cut(rest, "/")
+	return r.Method == http.MethodGet && headerHas(r.Header, "Upgrade", "websocket") &&
+		code != "" && path == "ws"
 }
 
 func vError(w http.ResponseWriter, status int, code string) {
@@ -718,7 +728,9 @@ func (v *vaktare) tick() {
 		}
 		v.pruneIPs()
 		for _, t := range v.towers {
-			if !t.stopping && time.Since(t.started) > v.cfg.Lifetime {
+			// Under ett versionsbyte stängs inga torn: den nya
+			// tornväktaren tar över dem och stänger dem i stället.
+			if !t.stopping && !v.reloading && time.Since(t.started) > v.cfg.Lifetime {
 				t.stopping = true
 				old = append(old, t)
 			}
@@ -727,7 +739,7 @@ func (v *vaktare) tick() {
 		for _, t := range old {
 			log.Printf("Ett torn har levt i %s och stängs.", short(v.cfg.Lifetime))
 			go func() {
-				v.pollTower(t)
+				v.pollTower(t, true)
 				stopTower(t)
 			}()
 		}
@@ -797,11 +809,12 @@ func (v *vaktare) Close() {
 	var wg sync.WaitGroup
 	for _, t := range all {
 		wg.Go(func() {
-			v.pollTower(t) // det sista tornet har att berätta
+			v.pollTower(t, true) // det sista tornet har att berätta
 			stopTower(t)
 		})
 	}
 	wg.Wait()
+	v.waitPolls(towerStopWait) // en fråga som pågick sparar sina vandringar
 }
 
 // runVaktare kör tornväktaren tills den får SIGTERM eller Ctrl+C.

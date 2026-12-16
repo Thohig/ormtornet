@@ -2,6 +2,7 @@ package main
 
 import (
 	"math/rand/v2"
+	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
@@ -139,5 +140,25 @@ func TestDroppedItemKeepsState(t *testing.T) {
 	}
 	if len(g.rooms[3][4].held) != 0 {
 		t.Fatal("föremålet ligger kvar i rummet")
+	}
+}
+
+// Bara en WebSocket till ett torn räknas i WebSocket-takten.
+func TestTowerSocketOnly(t *testing.T) {
+	for _, c := range []struct {
+		method, path string
+		want         bool
+	}{
+		{"GET", "abc/ws", true},
+		{"GET", "repris/abc", false},
+		{"GET", "annaler", false},
+		{"POST", "abc/ws", false},
+		{"GET", "abc/intro", false},
+	} {
+		r := httptest.NewRequest(c.method, "/ormtornet/"+c.path, nil)
+		r.Header.Set("Upgrade", "websocket")
+		if got := isTowerSocket(r, c.path); got != c.want {
+			t.Errorf("%s %s: %v", c.method, c.path, got)
+		}
 	}
 }

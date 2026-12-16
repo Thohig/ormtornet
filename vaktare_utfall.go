@@ -55,12 +55,28 @@ func (v *vaktare) pollAll() {
 	}
 	v.mu.Unlock()
 	for _, t := range list {
-		v.pollTower(t)
+		v.pollTower(t, false)
 	}
 }
 
-// pollTower hämtar läget och utfallet från ett torn.
-func (v *vaktare) pollTower(t *tower) {
+// pollTower hämtar läget och utfallet från ett torn. Tornet glömmer
+// vandringarna när de är hämtade, så en fråga som har börjat ska hinna
+// spara dem: ett versionsbyte och Close väntar på den (waitPolls). Under
+// ett byte eller när tornväktaren stänger börjar bara den sista frågan
+// till ett torn som stängs (last).
+func (v *vaktare) pollTower(t *tower, last bool) {
+	v.mu.Lock()
+	if (v.closed || v.reloading) && !last {
+		v.mu.Unlock()
+		return
+	}
+	v.polling++
+	v.mu.Unlock()
+	defer func() {
+		v.mu.Lock()
+		v.polling--
+		v.mu.Unlock()
+	}()
 	if status, ok := askTower(t, "/moln/lage"); ok && json.Valid(status) {
 		v.mu.Lock()
 		t.status = status
@@ -86,6 +102,18 @@ func (v *vaktare) pollTower(t *tower) {
 		log.Printf("En vandring tog slut (%d sedan start).", v.finishedCount())
 		if save != nil {
 			save(o)
+		}
+	}
+}
+
+// waitPolls väntar, högst limit, på frågorna om utfall som pågår.
+func (v *vaktare) waitPolls(limit time.Duration) {
+	for end := time.Now().Add(limit); time.Now().Before(end); time.Sleep(20 * time.Millisecond) {
+		v.mu.Lock()
+		n := v.polling
+		v.mu.Unlock()
+		if n == 0 {
+			return
 		}
 	}
 }

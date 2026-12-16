@@ -43,9 +43,10 @@ type towerState struct {
 	Pid     int       `json:"pid"`
 	Version string    `json:"version"`
 	Start   time.Time `json:"start"`
-	KlivIn  bool      `json:"klivin,omitempty"` // kliv in-torn (vaktare_klivin.go)
-	NamnNr  int       `json:"namn_nr"`          // tornets namn i salen (vaktare_salen.go)
-	IP      string    `json:"ip,omitempty"`     // adressen som skapade tornet (ipKey i vaktare.go)
+	KlivIn  bool      `json:"klivin,omitempty"`  // kliv in-torn (vaktare_klivin.go)
+	Stoppar bool      `json:"stoppar,omitempty"` // tornet höll på att stängas: den nya tornväktaren stänger det
+	NamnNr  int       `json:"namn_nr"`           // tornets namn i salen (vaktare_salen.go)
+	IP      string    `json:"ip,omitempty"`      // adressen som skapade tornet (ipKey i vaktare.go)
 }
 
 type vaktareState struct {
@@ -107,14 +108,36 @@ func (v *vaktare) writeState() (int, error) {
 		time.Sleep(50 * time.Millisecond)
 		v.mu.Lock()
 	}
-	st := vaktareState{Version: 1, Torn: []towerState{}}
+	// Torn som håller på att stängas får göra det klart, så att deras
+	// sista vandringar hinner sparas. Ett som inte hinner tar den nya
+	// tornväktaren över och stänger.
+	var stopping []*tower
 	for _, t := range v.towers {
 		if t.stopping {
-			continue
+			stopping = append(stopping, t)
+		}
+	}
+	v.mu.Unlock()
+	deadline := time.After(towerStopWait + 2*time.Second)
+	for _, t := range stopping {
+		select {
+		case <-t.done:
+		case <-deadline:
+		}
+	}
+	v.waitPolls(reloadWait)
+	v.mu.Lock()
+	st := vaktareState{Version: 1, Torn: []towerState{}}
+	for _, t := range v.towers {
+		select {
+		case <-t.done:
+			continue // har redan avslutats
+		default:
 		}
 		st.Torn = append(st.Torn, towerState{
 			Kod: t.code, Nyckel: t.playerKey,
 			Uttag: t.sock, Pid: t.pid, Version: t.version, Start: t.started, KlivIn: t.walkin, NamnNr: t.nameNo, IP: t.ip,
+			Stoppar: t.stopping,
 		})
 	}
 	v.mu.Unlock()
@@ -171,6 +194,12 @@ func (v *vaktare) adopt() (int, error) {
 	v.mu.Unlock()
 	for _, t := range adopted {
 		go v.watch(t)
+		if t.stopping {
+			go func() {
+				v.pollTower(t, true)
+				stopTower(t)
+			}()
+		}
 	}
 	return len(adopted), nil
 }
@@ -192,6 +221,7 @@ func (v *vaktare) adoptOne(ts towerState) *tower {
 	t := &tower{
 		code: ts.Kod, playerKey: ts.Nyckel, sock: ts.Uttag, version: ts.Version,
 		started: ts.Start, pid: ts.Pid, done: make(chan struct{}), walkin: ts.KlivIn, nameNo: ts.NamnNr, ip: ts.IP,
+		stopping:  ts.Stoppar,
 		transport: socketTransport(ts.Uttag),
 	}
 	t.wait = func() error { return waitPid(t.pid) }
