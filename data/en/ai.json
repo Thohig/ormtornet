@@ -5,13 +5,6 @@
       { "id": "djarv", "namn": "bold" },
       { "id": "forsiktig", "namn": "cautious" },
       { "id": "plundrare", "namn": "plunderer" }
-    ],
-
-    "tar_over": [
-      "{namn} seems to have fallen asleep by their lantern. Someone else now guides the steps of {namn}."
-    ],
-    "tillbaka": [
-      "{namn} is back and guides their own steps again."
     ]
   }
 }

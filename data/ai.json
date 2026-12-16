@@ -45,13 +45,6 @@
       }
     ],
 
-    "betanketid_ms": [700, 2200],
-
-    "tar_over": [
-      "{namn} verkar ha somnat vid sin lykta. Någon annan styr nu stegen åt {namn}."
-    ],
-    "tillbaka": [
-      "{namn} är tillbaka och tar själv över sina steg igen."
-    ]
+    "betanketid_ms": [700, 2200]
   }
 }

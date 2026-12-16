@@ -572,7 +572,8 @@ function trackSeen(st) {
   } else {
     st.players.forEach((p) => {
       if (p.id === st.you) return;
-      if (p.status !== "inne") delete lastSeen[p.id];
+      // Ett tomt läge är någon man inte ser och inte vet något om.
+      if (p.status && p.status !== "inne") delete lastSeen[p.id];
       else if (!p.hidden) lastSeen[p.id] = { x: p.x, y: p.y, slot: p.slot, round: st.round };
     });
   }
@@ -581,7 +582,7 @@ function trackSeen(st) {
 
 function seenTag(p) {
   if (state.phase !== "spel" || p.id === state.you) return "";
-  if (p.status !== "inne" || !p.hidden) return "";
+  if ((p.status && p.status !== "inne") || !p.hidden) return "";
   const s = lastSeen[p.id];
   return s ? t("vandrare_sags", { runda: s.round }) : t("vandrare_inte_sedd");
 }
@@ -2509,7 +2510,11 @@ function dropTower() {
 function renderCrew() {
   const box = $("crew");
   box.innerHTML = "";
+  // Under vandringen står bara den egna pricken: man vet inte hur det går
+  // för de andra förrän man ser dem (docs/bara-det-egna.md).
+  const play = state.phase === "spel";
   state.players.forEach((p) => {
+    if (play && p.id !== state.you) return;
     const d = document.createElement("span");
     d.className = "dot" + (p.id === state.you ? " me" : "") + (p.online ? "" : " off");
     d.dataset.slot = "p" + p.id;

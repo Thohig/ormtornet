@@ -1132,6 +1132,12 @@ func (g *Game) stateFor(me *Player) stateMsg {
 			pv.X, pv.Y = -1, -1
 			pv.Did, pv.Hit, pv.Marks = "", false, nil
 		}
+		// Under vandringen vet man inte om den man inte ser lever, har dött
+		// eller har gått ut, eller om hen har valt drag
+		// (docs/bara-det-egna.md). Läget är tomt.
+		if g.phase == phasePlay && p != me && pv.Hidden {
+			pv.Status, pv.Chosen, pv.AI = "", false, false
+		}
 		st.Players = append(st.Players, pv)
 	}
 	st.Rooms = []roomView{}

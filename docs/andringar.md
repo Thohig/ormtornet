@@ -6,6 +6,18 @@ spelar.
 
 ## 2026-12-16
 
+### Bara det egna, steg 3: bara den egna pricken
+
+- Under vandringen står bara den egna pricken i översta raden. Man ser
+  inte längre vilka av de andra som lever, har dött, har gått ut eller
+  har valt drag; i lobbyn och slutet står allas prickar som förut
+  (docs/bara-det-egna.md).
+- Servern skickar inte de andras läge, val eller att tornet styr dem,
+  utom för dem man står i samma rum som.
+- Beskeden om att tornet tar över en vandrare, och att hen tar tillbaka
+  sina steg, är borta: de sa att vandraren levde. Den som kommer tillbaka
+  till sidan får beskedet att hen har hittat tillbaka in i tornet.
+
 ### Bara det egna, steg 2: inga ljud genom väggarna
 
 - Striderna, fällorna, drycken, porten, varelserna och luckan ur

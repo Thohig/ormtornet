@@ -317,3 +317,22 @@ func TestOnlyOwnPortAtStart(t *testing.T) {
 		t.Fatal("Alva ser Bos port fast hon inte har varit där")
 	}
 }
+
+// Under vandringen får man inte veta om den man inte ser lever, har dött
+// eller har valt drag (docs/bara-det-egna.md). I samma rum syns det.
+func TestHiddenStatusUnknown(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	putInRoom(g, pa, 2, 3)
+	putInRoom(g, pb, 5, 3)
+	pb.Action = "n"
+	pb.Status = statusDead
+	if v := viewOf(g.stateFor(pa), pb); v.Status != "" || v.Chosen {
+		t.Fatalf("Alva vet hur det går för Bo: %+v", v)
+	}
+	pb.Status = statusIn
+	putInRoom(g, pb, 2, 3)
+	if v := viewOf(g.stateFor(pa), pb); v.Status != statusIn {
+		t.Fatalf("Bo syns inte i samma rum: %+v", v)
+	}
+}

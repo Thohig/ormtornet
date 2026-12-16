@@ -24,9 +24,6 @@ func (g *Game) takeOver(p *Player) {
 	p.takenOver = true
 	p.aiPlayed = true
 	p.still = 0
-	if len(g.data.AI.TarOver) > 0 {
-		g.noticeOthers(p, fill(pick(g.data.AI.TarOver), "namn", p.Name), "info")
-	}
 	if p.client != nil {
 		g.nowCard(p, gameCard{Slag: "ai", Rubrik: g.data.Text("kort_ai"), Text: g.data.Text("stilla_tar_over")})
 	}
@@ -77,9 +74,6 @@ func (g *Game) reclaim(p *Player) {
 	p.takenOver = false
 	p.still = 0
 	g.nowCard(p, gameCard{Slag: "ai", Rubrik: g.data.Text("kort_ai_tillbaka"), Text: g.data.Text("stilla_tillbaka")})
-	if len(g.data.AI.Tillbaka) > 0 {
-		g.noticeOthers(p, fill(pick(g.data.AI.Tillbaka), "namn", p.Name), "info")
-	}
 	g.broadcastState()
 }
 
@@ -93,9 +87,7 @@ func (g *Game) handBack(p *Player, c *Client) {
 	g.broadcastState()
 	g.nowCard(p, gameCard{Slag: "ai", Rubrik: g.data.Text("kort_ai_tillbaka"), Text: g.data.Text("tillbaka")})
 	g.retellRoom(p)
-	if len(g.data.AI.Tillbaka) > 0 {
-		g.noticeOthers(p, fill(pick(g.data.AI.Tillbaka), "namn", p.Name), "info")
-	}
+	g.noticeOthers(p, g.data.Text("atervander", "namn", p.Name), "info")
 }
 
 // releaseTakenOver körs när vandringen är slut: AI:n släpper de vandrare den

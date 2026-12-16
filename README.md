@@ -149,14 +149,16 @@ alla i slutet (se slutet nedan och Strider):
      i salen; Vandrarens bok och språkvalet står i salen. Den som väljer ett
      annat torn i listan står kvar i sitt tills hen trycker Kliv in där.
      Kartan, tecknen och rumskortet visas först när vandringen börjar,
-   - **vandringen**: kartan, solmätaren, vandrarna som prickar i sin färg
+   - **vandringen**: kartan, solmätaren, din egen prick i din färg
      i översta raden, och **vandringspanelen** med nuet, rummet och de
      tidigare rundorna (docs/vandringspanelen.md). Det finns ingen logg
      sedan 2026-12-13 (docs/utan-loggen.md): allt som händer står på
-     spelkorten, i vandringspanelen eller i ett besked. En prick är fylld när
-     vandraren har valt drag (i lobbyn när den är redo), ✕ är död och ◌
-     ute; håll musen över den, eller tryck, för namn, klass och läge. I
-     lobbyn och slutet står namnet bredvid pricken, och knappen Redo
+     spelkorten, i vandringspanelen eller i ett besked. Pricken är fylld när
+     du har valt drag (i lobbyn när du är redo), ✕ är död och ◌ ute; håll
+     musen över den för namn, klass och läge. Under vandringen står bara
+     den egna pricken, och servern skickar inte hur det går för dem man
+     inte ser (docs/bara-det-egna.md). I lobbyn och slutet står allas
+     prickar med namnet bredvid, och knappen Redo
      (Till salen i slutet) står till höger i översta raden.
      När vandringen börjar vänds **inträdeskortet** upp stort mitt på
      kartan, med klassens bild: din klass och de andras, porten du kliver
