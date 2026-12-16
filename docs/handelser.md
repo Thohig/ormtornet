@@ -39,7 +39,7 @@ den som står där får en egen text. Varje händelse står i krönikan
 | Händelse | Bild | Vad som händer |
 | --- | --- | --- |
 | Ljus genom gluggarna | `gluggar` | mörkret biter inte på någon i tre rundor |
-| Ett ras | `ras` | ett rum man har gått i går inte att gå in i på tre rundor; den som stod där tar en skada och faller ner i valven |
+| Ett ras | `ras` | ett rum man har gått i går inte att gå in i på tre rundor; den som stod där tar en skada och faller ner i valven, och bara hen vet om det (2026-12-16) |
 | Den döde vandrar | `doden` | ett väsen av vita ben reser sig där någon har dött |
 | Klockslaget | `klockslag` | solen sjunker en handsbredd, och den som står i kammaren får en säker näve |
 | Klockan stannar | `klocka_stilla` | solen sjunker inte den rundan; aldrig när solen är full |
@@ -47,9 +47,9 @@ den som står där får en egen text. Varje händelse står i krönikan
 | Yngel ur väggen | `yngel_vagg` | ett yngel kryper fram hos den som står ensam längst från portarna; bara hen märker det |
 | Ormen drömmer | `drom` | två kort läggs i ormens lek, sovkort eller vakna-kort; alla märker att ormen rör sig, och den i kammaren vet åt vilket håll |
 | Fällorna somnar | `fallor_somnar` | i tre rundor slår inga fällor till; fällan i ett nytt rum klickar och är sedan borta |
-| Fällorna visar sig | `fallor_visar` | fällorna bakom allas dörrar får sina tecken och kommer med på kartan, men väntar fortfarande |
-| Den varma vägen | `varm_vag` | före nivå 2 känner alla inne golvet bli varmt åt det håll kammaren ligger |
-| Gången mot kammaren | `gang` | en vägg glider undan i rummet där någon står, åt kammarens håll, och där finns nu en dörr |
+| Fällorna visar sig | `fallor_visar` | nästa fälla var och en kliver in i syns i tid, och man kliver förbi (2026-12-16, docs/bara-det-egna.md; förut fick fällorna bakom allas dörrar sina tecken) |
+| Den varma vägen | `varm_vag` | i fyra rundor känns ormens värme två rum längre bort, utan riktning (2026-12-16; förut kände alla före nivå 2 åt vilket håll kammaren låg) |
+| Gången mot kammaren | `gang` | en vägg glider undan i rummet där någon står, åt kammarens håll, och där finns nu en dörr; de andra hör inget (2026-12-16) |
 | Varelsen drar sig undan | `undan` | en varelse som någon har stridit mot i tre rundor eller mer drar sig undan, med sina sår, till ett rum som ingen har gått i |
 
 Händelserna gynnar bara den som drabbas eller hinner dit först, så att
@@ -60,13 +60,16 @@ Spåren glöder (mellan vandrarna) togs bort 2026-12-13, eftersom de
 påverkade spelet minst (lattare-handelser.md). Ormens skinn hittas nu
 som andra förbannade föremål. I deras ställe kom sex som gör vägen till
 kammaren lite lättare (`lattare.go`); AI-spelarna går till källan före
-vägen hem och runt fällorna som har visat sig, och letar åt det håll
-det varma golvet pekar.
+vägen hem. Sedan 2026-12-16 visar fällorna sig och värms golvet bara i
+det egna rummet, så AI:n går inte längre runt fällor eller åt ett håll
+(docs/bara-det-egna.md).
 
 ### Händelserna mellan vandrarna
 
 Åtta händelser kom till 2026-11-25, var och en med ett eget spelkort,
-där vandrarna påverkar varandra (`vandrarhandelser.go`):
+där vandrarna påverkar varandra (`vandrarhandelser.go`). Väggen faller,
+där en vägg rasade mellan två vandrare så att de hittade varandra, togs
+bort 2026-12-16 (docs/bara-det-egna.md):
 
 | Händelse | Bild | Vad som händer |
 | --- | --- | --- |
@@ -74,7 +77,6 @@ där vandrarna påverkar varandra (`vandrarhandelser.go`):
 | Ormens blick | `blick` | en vandrare får ormens blick i sex rundor: var tredje näve väcker ormen, blicken går över till den man står i samma rum som (inte tillbaka till den som just gav den, så länge de står kvar tillsammans) och räknas ner varje runda, och när den släpper tar den 10 guld |
 | Det klingande guldet (förut Skottpengen) | `skottpeng` | guldet hos den som bär mest klingar i tre rundor: den som träffar hen tar dubbelt så mycket |
 | Skatan | `skata` | ett föremål som inte är förbannat flyger från en vandrare till en annan i ett annat rum; båda vet åt vilket håll den andre står |
-| Väggen faller | `vagg_faller` | väggen mellan två vandrare i grannrum rasar, och var och en ser den andres rum på kartan |
 | Golvet vrider sig | `vrider` | två vandrare i vanliga rum utan varelser byter plats |
 
 **Tornet drar tillbaka** är aldrig frivilligt för den som dras in, men

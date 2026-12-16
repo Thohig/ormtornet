@@ -162,8 +162,8 @@ alla i slutet (se slutet nedan och Strider):
      (Till salen i slutet) står till höger i översta raden.
      När vandringen börjar vänds **inträdeskortet** upp stort mitt på
      kartan, med klassens bild: din klass och de andras, porten du kliver
-     in genom och att portar knarrar långt borta när de andra går in, och
-     första gången synligheten (`entryCard` i `here.go`).
+     in genom (bara din egen) och första gången synligheten (`entryCard` i
+     `here.go`).
      **Vandringspanelen** står nere till vänster på kartan. Uppifrån och
      ned står Nu: draget, striden och de andra i rummet, sedan
      **rumskortet**, sedan läget, och sist knappen Tidigare rundor
@@ -610,13 +610,15 @@ ur en spricka, ljus faller genom gluggarna så att mörkret inte biter, ett
 tak rasar, den döde vandrar eller en klocka slår. Klockan kan också
 stanna, en tung pung klirra, en glömd packning falla ur taket, ett yngel krypa ut ur väggen eller ormen drömma.
 En kall källa kan porla fram nära den som har minst liv, fällorna kan
-somna en stund eller visa sina tecken bakom dörrarna, golvet bli varmt åt
-kammarens håll, en ny gång öppna sig mot kammaren eller en varelse dra
-sig undan mitt i en lång strid. Oftast får alla inne ett spelkort och vet åt vilket håll det hände;
-några märker bara den det händer. Händelserna och deras texter står i
+somna en stund eller visa sig, så att var och en ser nästa fälla i tid
+och kliver förbi, golvet bli varmt så att värmen känns två rum längre
+bort en stund, en ny gång öppna sig mot kammaren eller en varelse dra
+sig undan mitt i en lång strid. Det som märks i hela tornet får alla inne
+ett spelkort om, utan att veta var; det som händer i ett rum, som ett ras
+eller en ny gång, märker bara den som står där (docs/bara-det-egna.md). Händelserna och deras texter står i
 `data/handelser.json` (se [docs/handelser.md](docs/handelser.md)).
 
-Sju händelser låter vandrarna påverka varandra (`vandrarhandelser.go`).
+Sex händelser låter vandrarna påverka varandra (`vandrarhandelser.go`).
 Porten kan låta den som bär minst guld dra tillbaka den som gick ut med
 mest (T, eller knappen Dra tillbaka), utan att säga vem det är, med hälften av guldet kvar säkert
 ute, men bara när solen räcker minst sex rundor till (`sol_minst_rundor`
@@ -625,8 +627,7 @@ fjärdedel av guldet som följer med in går till den som drar. Den som drar
 får också ormens blick, som väcker ormen lättare och går vidare till den
 man möter. Tornet kan sätta ett pris på den som bär mest (bara den och
 den som möter hen hör guldet klinga),
-en skata kan flytta ett föremål från en vandrare till en annan, en vägg
-kan rasa mellan två grannar, en kista med två lås går bara upp när två
+en skata kan flytta ett föremål från en vandrare till en annan, en kista med två lås går bara upp när två
 står i rummet, och golvet kan vrida sig så att två vandrare byter plats.
 Den som drogs in och sedan dog står i placeringen med guldet som redan
 var säkert ute ("drogs in och dog, 30 guld säkert ute").

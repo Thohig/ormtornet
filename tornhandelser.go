@@ -18,7 +18,7 @@ var eventSounds = map[string]string{
 	"klirrar": "skatt",
 	"yngel":   "monster", "drommer": "ormen_ror", "tillbaka": "ormen_ror",
 	"blick": "ormen_ror", "skottpeng": "skatt", "skata": "hitta",
-	"vagg": "rasande_golv", "vrider": "rasande_golv",
+	"vrider": "rasande_golv",
 	"somnar": "klocka", "visar": "rost", "varm": "rost",
 	"gang": "rasande_golv", "undan": "monster",
 }
@@ -78,18 +78,15 @@ func (g *Game) eventPossible(id string) bool {
 		return g.bountyOn == 0 && g.richest() != nil
 	case "skata":
 		return g.magpieAny()
-	case "vagg":
-		_, _, _, _, ok := g.wallPair()
-		return ok
 	case "vrider":
 		_, _, ok := g.swapPair()
 		return ok
 	case "somnar":
 		return g.round >= g.trapsSleep
 	case "visar":
-		return g.trapsCanShow()
+		return len(g.trapSeers()) > 0
 	case "varm":
-		return len(g.warmFeelers()) > 0
+		return g.round >= g.warmRoad && len(g.warmFeelers()) > 0
 	case "gang":
 		return len(g.passageSpots()) > 0
 	case "undan":
@@ -214,28 +211,6 @@ func (g *Game) runTowerEvent(id string) bool {
 		vars[v] = []string{"foremal", name, "horn", g.hornToward(v.X, v.Y, r.X, r.Y)}
 		vars[r] = []string{"foremal", name, "horn", g.hornToward(r.X, r.Y, v.X, v.Y)}
 		after = func() { g.catchItem(r, it) }
-	case "vagg":
-		a, b, d, next, ok := g.wallPair()
-		if !ok {
-			return false
-		}
-		nx, ny := a.X+dirDX[d], a.Y+dirDY[d]
-		g.rooms[a.Y][a.X].Doors[d] = true
-		g.rooms[ny][nx].Doors[d.Opp()] = true
-		a.known[ny][nx] = true
-		x, y = a.X, a.Y
-		hit = map[*Player]bool{a: true}
-		vars[a] = []string{"riktning", g.data.Riktningar[d], "mot", g.hornToward(a.X, a.Y, b.X, b.Y)}
-		if next {
-			// Den andra står bakom väggen: båda skymtar varandra.
-			b.known[a.Y][a.X] = true
-			hit[b] = true
-			vars[b] = []string{"riktning", g.data.Riktningar[d.Opp()]}
-		} else {
-			// Den andra står längre bort och hör väggen rasa; den vars vägg
-			// rasade hör någon röra sig åt det hållet (har_annars).
-			alt[a] = true
-		}
 	case "vrider":
 		a, b, ok := g.swapPair()
 		if !ok {
@@ -251,27 +226,25 @@ func (g *Game) runTowerEvent(id string) bool {
 	case "somnar":
 		g.trapsSleep = g.round + max(1, e.Rundor)
 	case "visar":
-		// Rummen bakom dörrarna finns oftast inte än; de skapas nu, så att
-		// fällorna där kan visa sig.
-		g.revealBehindDoors()
-		if !g.anyHiddenTrap() {
+		// Nästa fälla var och en kliver in i syns i tid (trapSight).
+		w := g.trapSeers()
+		if len(w) == 0 {
 			return false
 		}
-		g.showTraps()
+		for _, p := range w {
+			p.trapSight = true
+		}
 	case "varm":
+		// Värmen känns längre bort i några rundor, utan riktning
+		// (warmBonus i varme.go). Bara den som känner den får kortet.
 		w := g.warmFeelers()
 		if len(w) == 0 {
 			return false
 		}
-		x, y = g.chamber()
+		g.warmRoad = g.round + max(1, e.Rundor)
 		hit = map[*Player]bool{}
 		for _, p := range w {
 			hit[p] = true
-		}
-		after = func() {
-			for _, p := range w {
-				p.heardSerpent(x, y)
-			}
 		}
 	case "gang":
 		spots := g.passageSpots()

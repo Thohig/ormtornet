@@ -488,9 +488,6 @@
     "ber_handelse_skata": [
       "{nar}, a magpie took something from one bag and dropped it with someone else."
     ],
-    "ber_handelse_vagg": [
-      "{nar}, a wall collapsed between two wanderers."
-    ],
     "ber_handelse_kista": [
       "{nar}, a chest with two locks appeared in the tower."
     ],
@@ -499,11 +496,15 @@
     ],
     "ber_handelse_kalla": ["{nar}, a cold spring welled up between the stones."],
     "ber_handelse_somnar": ["{nar}, the tower's traps fell asleep for a while."],
-    "ber_handelse_visar": ["{nar}, the traps showed their signs."],
+    "ber_handelse_visar": [
+      "{nar}, the traps showed themselves, and everyone saw their next trap in time."
+    ],
     "ber_foremal": [
       "{nar}, {namn} found {foremal}."
     ],
-    "ber_handelse_varm": ["{nar}, the floor grew warm in the direction of the chamber."],
+    "ber_handelse_varm": [
+      "{nar}, the floor grew warm, and the warmth was felt further away for a while."
+    ],
     "ber_handelse_gang": ["{nar}, a wall slid aside, and a new passage opened."],
     "ber_handelse_undan": ["{nar}, a creature drew back in the middle of a fight."],
     "ber_guld_lost": [
@@ -922,12 +923,6 @@
     "valkommen": [
       "{namn}, you stand in the dusk at the foot of the tower. Somewhere in the tower, they say, a serpent sleeps around its treasure. Take what you dare, and come out before the sun goes down. Which gate you enter by, you will learn when the wandering begins."
     ],
-    "start_hor_en": [
-      "Far away, another gate creaks."
-    ],
-    "start_hor_flera": [
-      "Far away, in several directions, gates creak."
-    ],
     "start_port": [
       "You step in through the gate in the tower's {horn}."
     ],
@@ -1209,19 +1204,23 @@
     "kronika_handelse_skata": [
       "A magpie took something from one bag and dropped it with someone else."
     ],
-    "kronika_handelse_vagg": [
-      "A wall collapsed between two wanderers."
-    ],
     "kronika_handelse_vrider": [
       "The floor turned, and two wanderers swapped places."
     ],
     "kronika_kalla": ["{namn} drank from the spring."],
     "kronika_handelse_somnar": ["The traps fell asleep for a while."],
-    "kronika_handelse_visar": ["The traps showed their signs behind the doors."],
+    "kronika_handelse_visar": [
+      "The traps showed themselves, and everyone saw their next trap in time."
+    ],
+    "visar_forbi": [
+      "A pale glow falls across the floor ahead of you, and you see {falla} in time. You step past it."
+    ],
     "kronika_tillbaka": [
       "{namn} pulled {offer} back into the tower."
     ],
-    "kronika_handelse_varm": ["The floor grew warm in the direction of the chamber."],
+    "kronika_handelse_varm": [
+      "The floor grew warm, and the warmth was felt further away for a while."
+    ],
     "kronika_handelse_gang": ["A wall slid aside, and a new passage opened."],
     "kronika_handelse_undan": ["A creature drew back in the middle of a fight."],
     "kronika_blick_vidare": [

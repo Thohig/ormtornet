@@ -60,14 +60,15 @@ func TestRoomBlockAtStart(t *testing.T) {
 	if len(got) != 1 || got[0].Text == "" || got[0].Kvar {
 		t.Fatalf("vid starten väntades ett rumsblock med beskrivning, fick %+v", got)
 	}
-	// Början av vandringen står på inträdeskortet: porten och den andra
-	// vandrarens port. Solen står bara i solmätaren (docs/utan-loggen.md).
+	// Början av vandringen står på inträdeskortet: bara den egna porten,
+	// inte de andras (docs/bara-det-egna.md). Solen står bara i
+	// solmätaren (docs/utan-loggen.md).
 	if len(entry) != 1 {
 		t.Fatalf("%d inträdeskort, inte 1", len(entry))
 	}
 	port := g.data.Text("start_port", "horn", g.data.Horn[a.player.Corner])
-	if !strings.Contains(entry[0].Kort.Text, port+" "+g.data.Text("start_hor_en")) {
-		t.Errorf("inträdeskortet sa inte porten och den andras port: %q", entry[0].Kort.Text)
+	if !strings.HasSuffix(entry[0].Kort.Text, port) {
+		t.Errorf("inträdeskortet slutar inte med porten: %q", entry[0].Kort.Text)
 	}
 	if strings.Contains(got[0].Text, port) {
 		t.Errorf("porten stod i rummet också: %q", got[0].Text)

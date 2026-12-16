@@ -539,15 +539,6 @@ ${[10, 17, 24].map((r, i) => `<path d="M${76 + i * 3} ${60 - r}q${r * 0.6} ${r} 
 <path d="M54 42l6 1.6 -6 1.4z" fill="${JARN}"/>
 <circle cx="61" cy="45" r="2.6" fill="${GULD}"/><path d="M61 39v2M66 45h-2M58 41l1.4 1.4" stroke="${GULD}" stroke-width="1" stroke-linecap="round"/>`;
 
-  // Väggen faller: en mur med ett stort hål och stenar som rasar, och en
-  // vandrare på var sida.
-  BILDER.vagg_faller = () => `${golv(84)}
-<path d="M40 14h20v26l-6 10 6 12 -4 22h-16l-4 -22 6 -12 -6 -10z" fill="${MORK_STEN}" stroke="${BLAECK}" stroke-width="1.2"/>
-<path d="M44 40l6 -6 4 8 -4 8 -6 -4z" fill="#1e1610"/>
-<path d="M46 56l6 -2 2 10 -6 4z" fill="#1e1610"/>
-${[[32, 30], [68, 24], [36, 46], [64, 52], [58, 34]].map(([x, y]) => `<rect x="${x - 3}" y="${y - 2.4}" width="6" height="4.8" rx="1" fill="${STEN}" stroke="${BLAECK}" stroke-width="0.6" transform="rotate(${(x * 5) % 40 - 20} ${x} ${y})"/>`).join("")}
-${figur(22, 86, 26)}${figur(78, 86, 26)}`;
-
   // Kistan med två lås: en tung kista med två hänglås.
   BILDER.kista = () => `${golv(82)}
 <path d="M20 50h60v30H20z" fill="${BRUN}" stroke="${BLAECK}" stroke-width="1.6"/>

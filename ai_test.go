@@ -57,7 +57,7 @@ func TestBotFollowsSerpentClues(t *testing.T) {
 			bot = p
 		}
 	}
-	bot.heardSerpent(2, 6)
+	bot.bot.hint, bot.bot.hasHint = [2]int{2, 6}, true
 	if !bot.bot.hasHint || bot.bot.hint != [2]int{2, 6} {
 		t.Fatalf("ledtråden: %+v", bot.bot)
 	}

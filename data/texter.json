@@ -406,7 +406,7 @@
         {"id": "varelse", "nycklar": ["kronika_varelse"], "vikt": 3, "forst": 2, "bild": "fackla", "rubrik": "stund_varelse", "flera": "ber_flera_varelse"},
         {"id": "foremal", "nycklar": ["kronika_foremal"], "vikt": 2, "bild": "guld", "rubrik": "ber_rubrik_foremal"},
         {"id": "guld_lost", "nycklar": ["kronika_guld_lost"], "vikt": 1, "bild": "guld", "rubrik": "kort_guld_lost", "guld": ["lost", "lost_orm"]},
-        {"id": "handelse", "nycklar": ["kronika_handelse_ljus", "kronika_handelse_ras", "kronika_handelse_doden", "kronika_handelse_klockslag", "kronika_handelse_stannar", "kronika_handelse_klirrar", "kronika_handelse_yngel", "kronika_handelse_drommer", "kronika_handelse_tillbaka", "kronika_handelse_blick", "kronika_handelse_skottpeng", "kronika_handelse_skata", "kronika_handelse_vagg", "kronika_handelse_vrider", "kronika_handelse_somnar", "kronika_handelse_visar", "kronika_handelse_varm", "kronika_handelse_gang", "kronika_handelse_undan"], "vikt": 3, "bild": "andas", "rubrik": "ber_rubrik_handelse"}
+        {"id": "handelse", "nycklar": ["kronika_handelse_ljus", "kronika_handelse_ras", "kronika_handelse_doden", "kronika_handelse_klockslag", "kronika_handelse_stannar", "kronika_handelse_klirrar", "kronika_handelse_yngel", "kronika_handelse_drommer", "kronika_handelse_tillbaka", "kronika_handelse_blick", "kronika_handelse_skottpeng", "kronika_handelse_skata", "kronika_handelse_vrider", "kronika_handelse_somnar", "kronika_handelse_visar", "kronika_handelse_varm", "kronika_handelse_gang", "kronika_handelse_undan"], "vikt": 3, "bild": "andas", "rubrik": "ber_rubrik_handelse"}
       ]
     }
   },
@@ -543,9 +543,6 @@
     "ber_handelse_skata": [
       "{nar} tog en skata något ur en väska och släppte det hos någon annan."
     ],
-    "ber_handelse_vagg": [
-      "{nar} rasade en vägg mellan två vandrare."
-    ],
     "ber_handelse_kista": [
       "{nar} dök en kista med två lås upp i tornet."
     ],
@@ -554,11 +551,15 @@
     ],
     "ber_handelse_kalla": ["{nar} porlade en kall källa fram mellan stenarna."],
     "ber_handelse_somnar": ["{nar} somnade tornets fällor en stund."],
-    "ber_handelse_visar": ["{nar} visade fällorna sina tecken."],
+    "ber_handelse_visar": [
+      "{nar} visade sig fällorna, och var och en såg nästa fälla i tid."
+    ],
     "ber_foremal": [
       "{nar} hittade {namn} {foremal}."
     ],
-    "ber_handelse_varm": ["{nar} blev golvet varmt åt kammarens håll."],
+    "ber_handelse_varm": [
+      "{nar} blev golvet varmt, och värmen kändes längre bort en stund."
+    ],
     "ber_handelse_gang": ["{nar} gled en vägg undan, och en ny gång öppnade sig."],
     "ber_handelse_undan": ["{nar} drog sig en varelse undan mitt i striden."],
     "ber_guld_lost": [
@@ -977,12 +978,6 @@
     "valkommen": [
       "{namn}, du står i skymningen vid tornets fot. Någonstans i tornet sägs en orm sova kring sin skatt. Ta vad du vågar och kom ut innan solen går ner. Vilken port du går in genom får du veta när vandringen börjar."
     ],
-    "start_hor_en": [
-      "Långt borta knarrar en annan port."
-    ],
-    "start_hor_flera": [
-      "Långt borta, åt flera håll, knarrar portar."
-    ],
     "start_port": [
       "Du kliver in genom porten i tornets {horn}."
     ],
@@ -1264,19 +1259,23 @@
     "kronika_handelse_skata": [
       "En skata tog något ur en väska och släppte det hos någon annan."
     ],
-    "kronika_handelse_vagg": [
-      "En vägg rasade mellan två vandrare."
-    ],
     "kronika_handelse_vrider": [
       "Golvet vred sig, och två vandrare bytte plats."
     ],
     "kronika_kalla": ["{namn} drack ur källan."],
     "kronika_handelse_somnar": ["Fällorna somnade en stund."],
-    "kronika_handelse_visar": ["Fällornas tecken syntes bakom dörrarna."],
+    "kronika_handelse_visar": [
+      "Fällorna visade sig, och var och en såg nästa fälla i tid."
+    ],
+    "visar_forbi": [
+      "Ett blekt sken faller över golvet framför dig, och du ser {falla} i tid. Du kliver förbi."
+    ],
     "kronika_tillbaka": [
       "{namn} drog {offer} tillbaka in i tornet."
     ],
-    "kronika_handelse_varm": ["Golvet blev varmt åt kammarens håll."],
+    "kronika_handelse_varm": [
+      "Golvet blev varmt, och värmen kändes längre bort en stund."
+    ],
     "kronika_handelse_gang": ["En vägg gled undan, och en ny gång öppnade sig."],
     "kronika_handelse_undan": ["En varelse drog sig undan mitt i striden."],
     "kronika_blick_vidare": [

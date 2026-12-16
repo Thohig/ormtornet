@@ -13,10 +13,7 @@
       {
         "id": "ras",
         "rubrik": "A cave-in",
-        "bok": "A room someone has walked through cannot be entered for three rounds. Whoever stood there loses a life and falls into the vaults.",
-        "text": [
-          "To the {horn} a ceiling caves in with a roar. No one can get into that room for a while."
-        ],
+        "bok": "A room someone has walked through cannot be entered for three rounds. Whoever stood there loses a life and falls into the vaults. Only they know of the cave-in; the others see it when they get there.",
         "har": [
           "The ceiling caves in on you! The floor gives way, and you fall into the vaults."
         ]
@@ -120,20 +117,6 @@
         ]
       },
       {
-        "id": "vagg",
-        "rubrik": "The wall falls",
-        "bok": "A wall collapses towards another wanderer at most three rooms away, leaving an opening. Both know which way the other one is.",
-        "text": [
-          "To the {horn} a wall collapses with a roar."
-        ],
-        "har": [
-          "The wall to the {riktning} collapses in a cloud of dust. Through the opening you glimpse someone in the next room."
-        ],
-        "har_annars": [
-          "The wall to the {riktning} collapses in a cloud of dust. Through the opening you hear someone moving further off to the {mot}."
-        ]
-      },
-      {
         "id": "vrider",
         "rubrik": "The floor turns",
         "bok": "The floor turns under two wanderers in different rooms, and they swap places.",
@@ -155,26 +138,23 @@
       {
         "id": "visar",
         "rubrik": "The traps show themselves",
-        "bok": "The traps in the rooms behind your doors get their signs, for everyone inside. The rooms appear on the map, and the traps still wait for whoever walks in.",
+        "bok": "Everyone inside sees the next trap they step into in time, and steps past it. One trap each.",
         "text": [
-          "A pale glow creeps across the floors. Where a trap waits behind your doors, its sign now shows."
+          "A pale glow creeps across the floors and sinks into the stone. The next trap you step into, you will see in time."
         ]
       },
       {
         "id": "varm",
         "rubrik": "The warm way",
-        "bok": "Before level 2 everyone inside feels the floor grow warm in the direction of the chamber.",
+        "bok": "Everyone inside feels the floor grow warm. For four rounds the warmth is felt two rooms further away than usual, but not from which direction.",
         "har": [
-          "The floor grows lukewarm under your feet. The warmth comes from the {horn}, as if from a great ember somewhere in there."
+          "The floor grows lukewarm under your feet, as if the warmth deep inside had reached further out. For a while you feel it two rooms further away than before."
         ]
       },
       {
         "id": "gang",
         "rubrik": "The passage to the chamber",
-        "bok": "A wall slides aside in the room where someone stands, in the direction of the chamber, and there is now a door.",
-        "text": [
-          "To the {horn} stone grinds on stone, and where there was a wall there is now an opening."
-        ],
+        "bok": "A wall slides aside in the room where someone stands, in the direction of the chamber, and there is now a door. Only whoever stands there notices.",
         "har": [
           "The wall to the {riktning} slides aside with a grinding sound. There is an opening there now, and the air from it is warm."
         ]

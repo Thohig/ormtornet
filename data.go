@@ -279,6 +279,7 @@ type TowerEvent struct {
 	Andel          float64  `json:"andel,omitempty"`            // den del av guldet som följer med in som den som drar får
 	Guld           int      `json:"guld,omitempty"`             // guldet ormens blick tar när den släpper
 	Vacker         float64  `json:"vacker,omitempty"`           // chansen att en näve med ormens blick väcker ormen
+	VarmeLangre    int      `json:"varme_langre,omitempty"`     // så många rum längre bort värmen känns på den varma vägen
 	Bok            string   `json:"bok"`                        // vad händelsen gör, i ord, för Vandrarens bok
 }
 

@@ -1,5 +1,5 @@
 {
-  "_om": "Tornets slumpade händelser (tornhandelser.go, docs/handelser.md). Från runda fran_runda kan en händelse hända varje runda, med chansen chans. vikt är hur ofta just den händer och max hur många gånger per vandring. bild är spelkortets motiv (web/kort.js). text får alla som är inne i tornet, med {horn} åt det håll det hände; har får den som står där. Vad händelsen gör styrs av id:t: guld lägger guld_min–guld_max guld i ett rum, ljus låter mörkret vara i rundor rundor, ras stänger ett rum i rundor rundor och skickar den som står där ner i valven, doden låter en varelse resa sig där någon dog, och klockslag tar sol handsbredder av solen och gör nästa näve säker för den som står i kammaren. Händelserna mellan vandrarna står i vandrarhandelser.go: tillbaka låter den som bär minst dra tillbaka den som gick ut med mest, om solen räcker minst sol_minst_rundor rundor till; blick lägger ormens blick på någon i rundor rundor, där var näve väcker ormen med chansen vacker och blicken tar guld guld när den släpper; skottpeng (Det klingande guldet) låter guldet hos den som bär mest klinga i rundor rundor, så att den som träffar hen tar dubbelt; kista lägger guld_min–guld_max guld i en kista med två lås; kalla låter en källa med liv liv porla fram högst avstand dörrar från den som har minst liv; somnar låter fällorna sova i rundor rundor; visar ger fällorna bakom allas dörrar sina tecken; varm låter alla känna åt vilket håll kammaren ligger, före nivå 2; gang öppnar en dörr åt kammarens håll där någon står; undan flyttar en varelse som någon har stridit mot i minst rundor rundor till ett rum som ingen har gått i.",
+  "_om": "Tornets slumpade händelser (tornhandelser.go, docs/handelser.md). Från runda fran_runda kan en händelse hända varje runda, med chansen chans. vikt är hur ofta just den händer och max hur många gånger per vandring. bild är spelkortets motiv (web/kort.js). text får alla som är inne i tornet, med {horn} åt det håll det hände; har får den som står där. Vad händelsen gör styrs av id:t: guld lägger guld_min–guld_max guld i ett rum, ljus låter mörkret vara i rundor rundor, ras stänger ett rum i rundor rundor och skickar den som står där ner i valven, och bara den vet om det, doden låter en varelse resa sig där någon dog, och klockslag tar sol handsbredder av solen och gör nästa näve säker för den som står i kammaren. Händelserna mellan vandrarna står i vandrarhandelser.go: tillbaka låter den som bär minst dra tillbaka den som gick ut med mest, om solen räcker minst sol_minst_rundor rundor till; blick lägger ormens blick på någon i rundor rundor, där var näve väcker ormen med chansen vacker och blicken tar guld guld när den släpper; skottpeng (Det klingande guldet) låter guldet hos den som bär mest klinga i rundor rundor, så att den som träffar hen tar dubbelt; kista lägger guld_min–guld_max guld i en kista med två lås; kalla låter en källa med liv liv porla fram högst avstand dörrar från den som har minst liv; somnar låter fällorna sova i rundor rundor; visar låter var och en se nästa fälla i tid och kliva förbi; varm låter värmen kännas varme_langre rum längre bort i rundor rundor; gang öppnar en dörr åt kammarens håll där någon står, och bara den märker det; undan flyttar en varelse som någon har stridit mot i minst rundor rundor till ett rum som ingen har gått i.",
   "handelser": {
     "chans": 0.12,
     "fran_runda": 4,
@@ -22,11 +22,8 @@
         "max": 2,
         "bild": "ras",
         "rubrik": "Ett ras",
-        "bok": "Ett rum som någon har gått i går inte att gå in i på tre rundor. Den som stod där förlorar ett liv och faller ner i valven.",
+        "bok": "Ett rum som någon har gått i går inte att gå in i på tre rundor. Den som stod där förlorar ett liv och faller ner i valven. Bara den vet om raset; de andra ser det först när de kommer dit.",
         "rundor": 3,
-        "text": [
-          "Åt {horn} rasar ett tak med ett dån. Det rummet går inte att ta sig in i på en stund."
-        ],
         "har": [
           "Taket rasar över dig! Golvet ger efter, och du faller ner i valven."
         ]
@@ -172,23 +169,6 @@
         ]
       },
       {
-        "id": "vagg",
-        "vikt": 4,
-        "max": 2,
-        "bild": "vagg_faller",
-        "rubrik": "Väggen faller",
-        "bok": "En vägg rasar åt en annan vandrare som står högst tre rum bort, och där finns nu en öppning. Båda vet åt vilket håll den andra står.",
-        "text": [
-          "Åt {horn} rasar en vägg med ett dån."
-        ],
-        "har": [
-          "Väggen åt {riktning} rasar i ett moln av damm. Genom öppningen skymtar du någon i rummet bredvid."
-        ],
-        "har_annars": [
-          "Väggen åt {riktning} rasar i ett moln av damm. Genom öppningen hör du någon röra sig längre bort åt {mot}."
-        ]
-      },
-      {
         "id": "vrider",
         "vikt": 2,
         "max": 1,
@@ -220,20 +200,22 @@
         "max": 2,
         "bild": "fallor_visar",
         "rubrik": "Fällorna visar sig",
-        "bok": "Fällorna i rummen bakom ens dörrar får sina tecken, för alla som är inne. Rummen kommer med på kartan, och fällorna väntar fortfarande på den som går in.",
+        "bok": "Alla som är inne ser nästa fälla de kliver in i i tid, och kliver förbi den. Det gäller en fälla var.",
         "text": [
-          "Ett blekt sken kryper över golven. Där en fälla väntar bakom dina dörrar syns nu dess tecken."
+          "Ett blekt sken kryper över golven och sjunker in i stenen. Nästa fälla du kliver in i kommer du att se i tid."
         ]
       },
       {
         "id": "varm",
         "vikt": 3,
         "max": 1,
+        "rundor": 4,
+        "varme_langre": 2,
         "bild": "varm_vag",
         "rubrik": "Den varma vägen",
-        "bok": "Före nivå 2 känner alla inne golvet bli varmt åt det håll kammaren ligger.",
+        "bok": "Alla inne känner golvet bli varmt. I fyra rundor känns värmen två rum längre bort än annars, men inte åt vilket håll.",
         "har": [
-          "Golvet blir ljummet under dina fötter. Värmen kommer från {horn}, som från en stor glöd någonstans därinne."
+          "Golvet blir ljummet under dina fötter, som om värmen djupt därinne har letat sig längre ut. En stund känner du den två rum längre bort än förut."
         ]
       },
       {
@@ -242,10 +224,7 @@
         "max": 2,
         "bild": "gang",
         "rubrik": "Gången mot kammaren",
-        "bok": "En vägg glider undan i rummet där någon står, åt det håll kammaren ligger, och där finns nu en dörr.",
-        "text": [
-          "Åt {horn} gnisslar sten mot sten, och där det var en vägg finns nu en öppning."
-        ],
+        "bok": "En vägg glider undan i rummet där någon står, åt det håll kammaren ligger, och där finns nu en dörr. Bara den som står där märker det.",
         "har": [
           "Väggen åt {riktning} glider undan med ett gnissel. Där finns nu en öppning, och luften därifrån är varm."
         ]

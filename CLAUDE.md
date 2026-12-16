@@ -107,8 +107,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     näven och skriket på egna kort, bara för dem i samma rum; det som
     händer i ett annat rum hörs inte (docs/bara-det-egna.md),
   - **inträdeskortet**: det stora kortet när vandringen börjar, med
-    klassens bild, klassen, porten man kliver in genom, portarna man hör
-    de andra gå in genom och första gången synligheten (`entryCard` och
+    klassens bild, klassen, porten man kliver in genom och första gången
+    synligheten (`entryCard` och
     `atTheGate` i `here.go`). Det står först i Din vandring, under
     Vandringen börjar,
   - **beskeden**: det som handlar om de andra eller om tornet och inte är
@@ -238,9 +238,9 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   `spillGold` i `guld.go`). **Värmen** från ormen känns på rumskortet där man
   står, starkare närmare kammaren och utan riktning (`varme.go`), och
   bara de i kammaren ser vem som tar en näve (docs/bara-det-egna.md).
-- **händelserna**: tornets nitton slumpade händelser, var och en med ett
+- **händelserna**: tornets arton slumpade händelser, var och en med ett
   eget spelkort (`tornhandelser.go`, `data/handelser.json`,
-  docs/handelser.md). De sju **händelserna mellan vandrarna** står i
+  docs/handelser.md). De sex **händelserna mellan vandrarna** står i
   `vandrarhandelser.go`, bland dem **Tornet drar tillbaka**: den som ligger
   sist kan dra in den som gick ut med mest guld (T). Den som dras in
   hamnar tre rum in längs vägen hen gick ut (`pullSpot`), och den som

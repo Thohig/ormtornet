@@ -159,55 +159,6 @@ func TestBetweenEvents(t *testing.T) {
 			t.Fatal("inget spelkort")
 		}
 	})
-	t.Run("vagg", func(t *testing.T) {
-		g, a, b := startTwo(t)
-		pa, pb := a.player, b.player
-		ra := putInRoom(g, pa, 3, 3)
-		rb := putInRoom(g, pb, 4, 3)
-		ra.Doors[East], rb.Doors[West] = false, false
-		if !g.runTowerEvent("vagg") || !ra.Doors[East] || !rb.Doors[West] {
-			t.Fatal("väggen föll inte")
-		}
-		if !pa.known[3][4] || !pb.known[3][3] {
-			t.Fatal("rummet bredvid syns inte")
-		}
-	})
-	// Står den andra längre bort rasar väggen åt det hållet, och den vars
-	// vägg rasade hör någon längre bort.
-	t.Run("vagg_langre_bort", func(t *testing.T) {
-		g, a, b := startTwo(t)
-		pa, pb := a.player, b.player
-		ra := putInRoom(g, pa, 2, 3)
-		putInRoom(g, pb, 5, 3)
-		for x := 2; x <= 5; x++ {
-			r := &g.rooms[3][x]
-			r.Kind = "rum"
-			r.Doors[East], r.Doors[West] = false, false
-		}
-		if !g.runTowerEvent("vagg") {
-			t.Fatal("väggen föll inte")
-		}
-		// Väggen rasade i någons rum, åt den andra.
-		rb := &g.rooms[3][5]
-		if !ra.Doors[East] && !rb.Doors[West] {
-			t.Fatal("ingen vägg åt den andra rasade")
-		}
-		e := g.data.towerEvent("vagg")
-		got := 0
-		for _, p := range []*Player{pa, pb} {
-			for _, c := range p.roundCards {
-				if c.Slag == "handelse" && c.Rubrik == e.Rubrik {
-					got++
-					if strings.Contains(c.Text, "{") {
-						t.Fatalf("en platshållare står kvar: %q", c.Text)
-					}
-				}
-			}
-		}
-		if got != 2 {
-			t.Fatalf("%d av två fick kortet", got)
-		}
-	})
 	t.Run("kista", func(t *testing.T) {
 		g, a, b := startTwo(t)
 		pa, pb := a.player, b.player
@@ -251,7 +202,7 @@ func TestBetweenEvents(t *testing.T) {
 // drabbas eller för alla.
 func TestBetweenEventsData(t *testing.T) {
 	g := testGame(t)
-	for _, id := range []string{"tillbaka", "blick", "skottpeng", "skata", "vagg", "vrider"} {
+	for _, id := range []string{"tillbaka", "blick", "skottpeng", "skata", "vrider"} {
 		e := g.data.towerEvent(id)
 		if e == nil {
 			t.Fatalf("%s saknas", id)

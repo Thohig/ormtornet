@@ -6,6 +6,24 @@ spelar.
 
 ## 2026-12-16
 
+### Bara det egna, steg 9: händelserna och inträdeskortet
+
+- Fällorna visar sig ger inte längre tecken åt fällorna bakom allas
+  dörrar, och rummen kommer inte med på kartan. I stället ser var och en
+  nästa fälla hen kliver in i i tid och kliver förbi den
+  (docs/bara-det-egna.md).
+- Den varma vägen säger inte längre åt vilket håll kammaren ligger. I
+  fyra rundor känns värmen två rum längre bort, utan riktning. Den kan
+  komma också efter nivå 2.
+- Gången mot kammaren och raset hörs inte längre i hela tornet. Bara den
+  som står där märker dem; raset syns för de andra när de kommer dit.
+- Väggen faller är borta ur tornet, boken och krönikan. Den fanns för att
+  två vandrare skulle hitta varandra.
+- Inträdeskortet säger bara vilken port du själv kliver in genom, inte att
+  portar knarrar långt borta när de andra går in.
+- AI-spelarna går inte längre runt fällor de har fått se bakom dörrarna,
+  och får ingen riktning från det varma golvet.
+
 ### Bara det egna, steg 8: föremålen
 
 - Kompass utan nord pekar mot porten du kom in genom. Har den slutit sig

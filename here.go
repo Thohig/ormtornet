@@ -184,22 +184,9 @@ func (g *Game) retellRoom(p *Player) {
 }
 
 // atTheGate är början av vandringen för inträdeskortet: vid vilken port
-// vandraren kliver in, och att man hör de andra gå in genom sina.
+// vandraren kliver in. Man vet bara sin egen port (docs/bara-det-egna.md).
 func (g *Game) atTheGate(p *Player) string {
-	text := g.data.Text("start_port", "horn", g.data.Horn[p.Corner])
-	others := 0
-	for _, o := range g.players {
-		if o != nil && o != p {
-			others++
-		}
-	}
-	switch {
-	case others == 1:
-		text += " " + g.data.Text("start_hor_en")
-	case others > 1:
-		text += " " + g.data.Text("start_hor_flera")
-	}
-	return text
+	return g.data.Text("start_port", "horn", g.data.Horn[p.Corner])
 }
 
 // entryMsg är inträdeskortet, ett stort kort när vandringen börjar
@@ -212,9 +199,9 @@ type entryMsg struct {
 	ForstaText string   `json:"forstaText,omitempty"`
 }
 
-// entryCard visar inträdeskortet: klassen (och att tornet valde den), porten
-// vandraren kliver in genom och portarna man hör de andra gå in genom. Det
-// står först i Din vandring, under Vandringen börjar.
+// entryCard visar inträdeskortet: klassen (och att tornet valde den) och
+// porten vandraren kliver in genom. Det står först i Din vandring, under
+// Vandringen börjar.
 func (g *Game) entryCard(p *Player) {
 	parts := []string{}
 	if p.wishLost != "" {

@@ -23,20 +23,10 @@ type botBrain struct {
 	// (ai_lockelse.go).
 	lures   []botLure
 	blocked map[pos]int
-	// omens är det AI:n vet väntar i ett rum den inte har varit i: en
-	// fälla som har visat sig (lattare.go).
-	omens map[pos]string
 	// seen är var AI:n senast såg de andra vandrarna (ai_blick.go).
 	seen map[int]botSeen
 	// warm är värmen AI:n har känt i rummen (varme.go).
 	warm map[pos]warmObs
-}
-
-// heardSerpent: datorspelaren har hört ormen i rummet (x, y).
-func (p *Player) heardSerpent(x, y int) {
-	if p.bot != nil {
-		p.bot.hint, p.bot.hasHint = [2]int{x, y}, true
-	}
 }
 
 // AddBots fyller upp till n lediga platser med datorspelare, från sista
@@ -212,19 +202,6 @@ func explore(rng *rand.Rand, st *stateMsg, start pos) *botMap {
 		}
 	}
 	return bm
-}
-
-// botOmenCost är hur många rum till AI:n hellre går än in i ett rum där den
-// vet att en fälla väntar.
-const botOmenCost = 4
-
-// omenCost är omvägen AI:n tar för att slippa det varslet lovar i rummet q.
-func (b *botBrain) omenCost(q pos) int {
-	switch b.omens[q] {
-	case "falla", "varelse":
-		return botOmenCost
-	}
-	return 0
 }
 
 // dropBlocked tar bort vägarna genom rasade rum som AI:n vet om: rummen och
@@ -497,7 +474,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 		tx, ty = p.bot.hint[0], p.bot.hint[1]
 	}
 	toCenter := func(q pos) int {
-		return abs(q.x-tx) + abs(q.y-ty) + p.bot.omenCost(q)
+		return abs(q.x-tx) + abs(q.y-ty)
 	}
 	if d, ok := bm.toward(unknown, toCenter); ok {
 		return dirLetter[d], 0

@@ -53,11 +53,12 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 	}
 	room := &g.rooms[p.Y][p.X]
 	room.Mark = t.Tecken
-	// Spegelskärvan visar fällan i tid, och fjällamuletten tar nästa
-	// fälla. Tecknet syns ändå. Föremålets text står på fällans kort,
+	// Fällan som har visat sig (Fällorna visar sig) och spegelskärvan
+	// syns i tid, och fjällamuletten tar nästa fälla. Tecknet syns ändå. Föremålets text står på fällans kort,
 	// inte på ett eget.
 	saved := ""
-	if g.mirror(p, t, func(text string) { saved = text }) || g.useItemSay(p, "amulett", func(text string) { saved = text }, "falla", t.Kort) {
+	say := func(text string) { saved = text }
+	if g.sightOfTrap(p, t, say) || g.mirror(p, t, say) || g.useItemSay(p, "amulett", say, "falla", t.Kort) {
 		if saved == "" {
 			saved = g.data.Text("kort_forbi")
 		}

@@ -344,6 +344,7 @@ type Player struct {
 
 	lastDone  time.Time // senast människan gjorde något eller kom in (rosterna.go)
 	safeDraw  bool      // nästa näve väcker inte ormen (klockslaget i tornhandelser.go)
+	trapSight bool      // nästa fälla syns i tid (Fällorna visar sig, lattare.go)
 	X, Y      int
 	client    *Client
 	Ready     bool
@@ -505,9 +506,10 @@ type Game struct {
 	// borta, och eventCount hur många gånger varje händelse har hänt under
 	// vandringen (tornhandelser.go).
 	lightRounds int
-	// trapsSleep är den sista rundan då fällorna sover (lattare.go).
-	trapsSleep int
-	eventCount map[string]int
+	// trapsSleep är den sista rundan då fällorna sover, och warmRoad
+	// rundan då den varma vägen slutar (lattare.go).
+	trapsSleep, warmRoad int
+	eventCount           map[string]int
 	// Händelserna mellan vandrarna (vandrarhandelser.go): vem som bär ormens
 	// blick och hur länge, och vem det står ett pris på och hur länge.
 	gazeOn, gazeRounds     int
@@ -1281,7 +1283,7 @@ func (g *Game) placeAtCorner(p *Player) {
 	p.Potions, p.Stuck, p.Cellar, p.Poison, p.Dark = 0, 0, 0, 0, 0
 	p.known = newGrid[bool](g.size)
 	p.items = nil
-	p.safeDraw = false
+	p.safeDraw, p.trapSight = false, false
 	p.banked, p.pulled, p.pullOffer, p.pullTarget = 0, false, 0, 0
 	p.forgetRoom()
 	g.revealPorts()
@@ -1629,7 +1631,7 @@ func (g *Game) startGame() {
 	g.round = 1
 	g.wakes = 0
 	g.lightRounds = 0
-	g.trapsSleep = 0
+	g.trapsSleep, g.warmRoad = 0, 0
 	g.eventCount = map[string]int{}
 	g.gazeOn, g.gazeRounds, g.gazeFrom, g.bountyOn, g.bountyRounds = 0, 0, 0, 0, 0
 	g.portClock, g.portNext = 0, -1

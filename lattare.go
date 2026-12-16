@@ -1,8 +1,9 @@
 package main
 
 // Händelserna som gör vägen till kammaren lite lättare
-// (docs/lattare-handelser.md): källan, fällorna som somnar och fällorna
-// som visar sig. Händelserna själva står i tornhandelser.go.
+// (docs/lattare-handelser.md): källan, fällorna som somnar, fällorna som
+// visar sig och den varma vägen. Händelserna själva står i
+// tornhandelser.go.
 
 import "strconv"
 
@@ -38,115 +39,35 @@ func (g *Game) trapsAsleep() bool {
 
 // ---- Fällorna visar sig ----
 
-// hiddenTraps är rummen bakom dörrarna från vandraren p där en fälla
-// väntar och inget tecken syns än.
-func (g *Game) hiddenTraps(p *Player) []pos {
-	if p.Status != statusIn || p.Cellar > 0 {
-		return nil
-	}
-	var traps []pos
-	r := &g.rooms[p.Y][p.X]
-	for d := North; d <= West; d++ {
-		nx, ny := p.X+dirDX[d], p.Y+dirDY[d]
-		if !r.Doors[d] || !g.inBounds(nx, ny) {
-			continue
-		}
-		n := &g.rooms[ny][nx]
-		if n.Revealed && n.Event != "" && n.Mark == "" {
-			traps = append(traps, pos{nx, ny})
-		}
-	}
-	return traps
-}
-
-// unwalkedDoors är rummen bakom dörrarna från vandraren p som ingen har
-// gått in i. De kanske inte finns än: ett rum skapas först när någon ser in
-// i det eller går dit.
-func (g *Game) unwalkedDoors(p *Player) []pos {
-	if p.Status != statusIn || p.Cellar > 0 {
-		return nil
-	}
-	var rooms []pos
-	r := &g.rooms[p.Y][p.X]
-	for d := North; d <= West; d++ {
-		nx, ny := p.X+dirDX[d], p.Y+dirDY[d]
-		if r.Doors[d] && g.inBounds(nx, ny) && !g.rooms[ny][nx].Walked {
-			rooms = append(rooms, pos{nx, ny})
-		}
-	}
-	return rooms
-}
-
-// trapsCanShow säger om Fällorna visar sig kan hända: någon inne har en
-// fälla utan tecken bakom en dörr, eller ett rum bakom en dörr som ingen
-// har gått in i och där en fälla kan vänta.
-func (g *Game) trapsCanShow() bool {
-	if g.anyHiddenTrap() {
-		return true
-	}
+// trapSeers är de som får se nästa fälla i tid: inne, utanför valven, och
+// som inte redan väntar på en.
+func (g *Game) trapSeers() []*Player {
+	var w []*Player
 	for _, p := range g.inside() {
-		if len(g.unwalkedDoors(p)) > 0 {
-			return true
+		if p.Cellar == 0 && !p.trapSight {
+			w = append(w, p)
 		}
 	}
-	return false
+	return w
 }
 
-// revealBehindDoors skapar rummen bakom allas dörrar, som när Kartritaren
-// ser in i dem: innehållet bestäms nu, men rummen kommer inte med på
-// någons karta (peekNeighbors i classes.go).
-func (g *Game) revealBehindDoors() {
-	for _, p := range g.inside() {
-		for _, q := range g.unwalkedDoors(p) {
-			g.reveal(q.x, q.y)
-		}
+// sightOfTrap: den som har fått se nästa fälla i tid kliver förbi den, en
+// gång (docs/bara-det-egna.md). Texten går till say, så att den står på
+// fällans kort.
+func (g *Game) sightOfTrap(p *Player, t *Trap, say func(string)) bool {
+	if !p.trapSight {
+		return false
 	}
-}
-
-// anyHiddenTrap säger om någon inne har en fälla utan tecken bakom en av
-// sina dörrar.
-func (g *Game) anyHiddenTrap() bool {
-	for _, p := range g.inside() {
-		if len(g.hiddenTraps(p)) > 0 {
-			return true
-		}
-	}
-	return false
-}
-
-// showTraps ger fällorna bakom allas dörrar sina tecken. Rummen kommer med
-// på kartan hos den som står bredvid, och fällan väntar fortfarande på den
-// som går in. AI-spelarna går runt dem.
-func (g *Game) showTraps() {
-	seen := map[*Player][]pos{}
-	for _, p := range g.inside() {
-		seen[p] = g.hiddenTraps(p)
-	}
-	for p, traps := range seen {
-		for _, q := range traps {
-			r := &g.rooms[q.y][q.x]
-			if t := g.data.trap(r.Event); t != nil {
-				r.Mark = t.Tecken
-			}
-			p.known[q.y][q.x] = true
-			if p.bot != nil {
-				if p.bot.omens == nil {
-					p.bot.omens = map[pos]string{}
-				}
-				p.bot.omens[q] = "falla"
-			}
-		}
-	}
+	p.trapSight = false
+	say(g.data.Text("visar_forbi", "falla", t.Kort))
+	return true
 }
 
 // ---- Den varma vägen ----
 
 // warmFeelers är de som känner golvet bli varmt: inne, utanför valven och
-// inte i kammaren. Bara före nivå 2, då andetagen börjar höras för alla.
+// inte i kammaren.
 func (g *Game) warmFeelers() []*Player {
-	if g.level >= 2 {
-		return nil
-	}
 	var w []*Player
 	for _, p := range g.inside() {
 		if p.Cellar == 0 && !g.isChamber(p.X, p.Y) {
@@ -154,6 +75,11 @@ func (g *Game) warmFeelers() []*Player {
 		}
 	}
 	return w
+}
+
+// warmRoadOn är sant de rundor den varma vägen varar.
+func (g *Game) warmRoadOn() bool {
+	return g.phase == phasePlay && g.round < g.warmRoad
 }
 
 // ---- Gången mot kammaren ----

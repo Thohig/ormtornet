@@ -32,12 +32,18 @@ func TestTowerEvents(t *testing.T) {
 		}
 	})
 	t.Run("ras", func(t *testing.T) {
-		g, a, _ := startTwo(t)
+		g, a, b := startTwo(t)
 		p := a.player
 		putInRoom(g, p, 4, 3) // det enda rum någon har gått i
 		g.rooms[3][4].Walked = true
+		putInRoom(g, b.player, 6, 6)
+		g.rooms[6][6].Walked = false
 		if !g.runTowerEvent("ras") || g.rooms[3][4].blocked == 0 || p.Cellar == 0 {
 			t.Fatalf("raset: stängt %d, källaren %d", g.rooms[3][4].blocked, p.Cellar)
+		}
+		// Bara den som drabbas vet (docs/bara-det-egna.md).
+		if hasEventCard(b.player, "ras") {
+			t.Fatal("den andra hörde raset")
 		}
 	})
 	t.Run("doden", func(t *testing.T) {

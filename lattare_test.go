@@ -53,77 +53,68 @@ func TestTrapsAsleep(t *testing.T) {
 	}
 }
 
-// Fällorna bakom dörrarna får sina tecken och kommer med på kartan, och
-// AI:n går runt dem.
+// Fällorna visar sig: nästa fälla var och en kliver in i syns i tid, och
+// man kliver förbi. Rummen bakom dörrarna kommer inte med på kartan
+// (docs/bara-det-egna.md).
 func TestTrapsShow(t *testing.T) {
-	g, a, _ := startTwo(t)
-	p := a.player
-	p.bot = &botBrain{pers: &g.data.AI.Personligheter[0]}
+	g, a, b := startTwo(t)
+	p, o := a.player, b.player
 	x, y, east := eastRoom(g, p, "pilar")
+	putInRoom(g, o, 0, 0)
 	if !g.eventPossible("visar") || !g.runTowerEvent("visar") {
 		t.Fatal("fällorna visade sig inte")
 	}
-	if east.Mark != g.data.trap("pilar").Tecken || !p.known[y][x+1] || east.Event != "pilar" {
-		t.Fatalf("tecknet %q, på kartan %v, fällan %q", east.Mark, p.known[y][x+1], east.Event)
+	if !p.trapSight || !o.trapSight || g.eventPossible("visar") {
+		t.Fatal("alla väntar inte på nästa fälla")
 	}
-	if p.bot.omenCost(pos{x + 1, y}) == 0 {
-		t.Fatal("AI:n går inte runt fällan")
+	if p.known[y][x+1] || east.Mark != "" {
+		t.Fatal("rummet bakom dörren kom med på kartan")
 	}
-	if g.anyHiddenTrap() {
-		t.Fatal("fällan är fortfarande dold")
+	if !hasEventCard(p, "fallor_visar") || !hasEventCard(o, "fallor_visar") {
+		t.Fatal("alla fick inte kortet")
 	}
-}
-
-// Rummen bakom dörrarna finns oftast inte när Fällorna visar sig kommer.
-// Händelsen kan ändå hända: den skapar rummen, som Kartritaren ser in i
-// dem, utan att de kommer med på kartan.
-func TestTrapsShowBuildsRooms(t *testing.T) {
-	g, a, b := startTwo(t)
-	b.player.Status = statusOut
-	p := a.player
-	putInRoom(g, p, 2, 2)
-	behind := g.unwalkedDoors(p)
-	for _, q := range behind {
-		r := &g.rooms[q.y][q.x]
-		r.Revealed, r.Event, r.Mark = false, "", ""
+	hp := p.HP
+	g.move(p, East, 0)
+	if p.HP != hp || p.trapSight {
+		t.Fatalf("fällan slog till: liv %d av %d", p.HP, hp)
 	}
-	if len(behind) == 0 {
-		t.Skip("inga dörrar ut ur rummet")
-	}
-	if g.anyHiddenTrap() || !g.trapsCanShow() {
-		t.Fatal("händelsen kan inte hända fast rummen bakom dörrarna är okända")
-	}
-	g.revealBehindDoors()
-	for _, q := range behind {
-		if !g.rooms[q.y][q.x].Revealed {
-			t.Fatalf("rummet %v skapades inte", q)
-		}
-		if p.known[q.y][q.x] {
-			t.Fatalf("rummet %v kom med på kartan", q)
-		}
+	// Bara nästa fälla.
+	g.trigger(p, g.data.trap("pilar"), 0)
+	if p.HP == hp {
+		t.Fatal("också den andra fällan syntes")
 	}
 }
 
-// Den varma vägen säger åt alla åt vilket håll kammaren ligger, och AI:n
-// letar åt det hållet. Från nivå 2 händer den inte.
+// Den varma vägen: värmen känns två rum längre bort i några rundor, utan
+// riktning, och AI:n får ingen ledtråd.
 func TestWarmWay(t *testing.T) {
 	g, a, b := startTwo(t)
 	a.player.bot = &botBrain{pers: &g.data.AI.Personligheter[0]}
 	putInRoom(g, a.player, 0, g.center())
 	putInRoom(g, b.player, g.size-1, g.center())
+	reach := g.warmReach(b.player)
 	if !g.runTowerEvent("varm") {
 		t.Fatal("golvet blev inte varmt")
 	}
 	if !hasEventCard(a.player, "varm_vag") || !hasEventCard(b.player, "varm_vag") {
 		t.Fatal("alla kände inte värmen")
 	}
-	cx, cy := g.chamber()
-	if !a.player.bot.hasHint || a.player.bot.hint != [2]int{cx, cy} {
-		t.Fatal("AI:n vet inte åt vilket håll kammaren ligger")
+	if a.player.bot.hasHint {
+		t.Fatal("AI:n fick veta var kammaren ligger")
+	}
+	if got := g.warmReach(b.player); got != reach+2 {
+		t.Fatalf("värmen når %d rum, förut %d", got, reach)
+	}
+	if g.eventPossible("varm") {
+		t.Fatal("den varma vägen kan hända medan den varar")
+	}
+	g.round = g.warmRoad
+	if got := g.warmReach(b.player); got != reach {
+		t.Fatalf("värmen når %d rum efteråt", got)
 	}
 	g.level = 2
-	if g.eventPossible("varm") {
-		t.Fatal("den varma vägen kan hända på nivå 2")
+	if !g.eventPossible("varm") {
+		t.Fatal("den varma vägen kan inte hända på nivå 2")
 	}
 }
 
@@ -145,6 +136,9 @@ func TestPassage(t *testing.T) {
 	}
 	if !hasEventCard(p, "gang") {
 		t.Fatal("hen som stod där fick inget kort")
+	}
+	if hasEventCard(b.player, "gang") {
+		t.Fatal("den andra hörde gången")
 	}
 }
 

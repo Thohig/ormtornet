@@ -265,7 +265,7 @@ var cardImages = []string{
 	"ormens_oga", "agg", "kniv_minns", "glodmask", "gillret",
 	"andas", "spricka", "gluggar", "ormskinn", "ras", "doden", "klockslag",
 	"klocka_stilla", "klirrar", "packning", "yngel_vagg",
-	"drom", "tillbaka", "blick", "skottpeng", "skata", "vagg_faller", "kista", "vrider",
+	"drom", "tillbaka", "blick", "skottpeng", "skata", "kista", "vrider",
 	"kalla", "fallor_somnar", "fallor_visar", "varm_vag", "gang", "undan",
 	"kallare",
 	"andetag", "nave", "skrik", "ljud", "ai",
