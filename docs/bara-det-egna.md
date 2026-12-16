@@ -90,15 +90,33 @@ slutet som i dag.
 ### Ormen
 
 Andetagen och näven hörs i dag genom väggarna och från andra delar av
-tornet, och de visar vägen till kammaren. Tas de bort blir kammaren svår
-att hitta. Tre vägar:
+tornet, och de visar vägen till kammaren: genom väggen bredvid kammaren
+med riktning (`breathThroughWall` i `serpent.go`), och från nivå 2 för
+alla åt vilket håll (`breathForAll`).
 
-1. **Andetagen blir det egna rummet:** rumskortet säger hur varmt det är
-   och hur golvet darrar, starkare ju närmare kammaren. Det är något man
-   känner där man står, inte ett ljud från ett annat rum.
-2. **Behåll andetagen** som ett undantag: det är ormen, inte en vandrare.
-3. **Ta bort dem** och låt kompassen, varslet och spegelskärvan vara
-   vägen.
+**Beslut 2026-12-16: andetagen känns i det egna rummet.** Kortet
+Andetagen försvinner. I stället säger rumskortet hur det känns där man
+står, utan riktning, starkare ju närmare kammaren:
+
+| Rum från kammaren | Rumskortet |
+|---|---|
+| 1 (granne) | väggarna är varma, och golvet darrar i takt med något som andas |
+| 2 | luften är ljum, och golvet darrar svagt |
+| 3, från nivå 2 | en svag värme i stenen |
+| längre bort | ingenting |
+
+- Avståndet räknas i rum, rakt över, utan hänsyn till väggar och dörrar,
+  som "bredvid" i dag.
+- Raden står bland det man ser (eller känner) på rumskortet, varje gång
+  man står i rummet. Ändras den medan man står kvar (ormen vaknar och
+  kammaren flyttar, eller nivå 2 börjar) står ändringen en stund under,
+  som allt annat på rumskortet.
+- Man letar alltså genom att gå och känna efter: varmare eller kallare.
+  Minikartan minns inte värmen; den som vill komma ihåg får göra det själv.
+- I mörkret känns värmen ändå, eftersom den inte ses.
+- Ormtjusaren känner värmen ett rum längre bort än de andra.
+- Nivå 2 säger inte längre åt vilket håll ormen andas. Nivåns kort kan i
+  stället säga att stenen har börjat bli varm längre ut.
 
 Näven (att någon tar guld i kammaren) hörs i dag åt vilket håll. Den tas
 bort; bara de i kammaren ser vem som tog.
@@ -136,7 +154,7 @@ reprisen. Det blir där man får veta vad som hände de andra.
 | 2 | Ljud genom väggarna och det kalla guldets riktning borta |
 | 3 | Prickarna och beskeden visar bara det man vet |
 | 4 | Händelserna: Tornet drar tillbaka utan namn, klirrandet, det klingande guldet och den döde |
-| 5 | Ormen: andetagen och näven enligt valet |
+| 5 | Ormen: värmen på rumskortet i stället för andetagen, och näven bara i kammaren |
 | 6 | Benluren, och texterna i boken som säger att man hör |
 | 7 | Proven (robotarna och webbläsarprovet) och ett provspel |
 
@@ -145,7 +163,7 @@ som försvinner.
 
 ## Att bestämma
 
-1. Ormens andetag: det egna rummet (1), behåll (2) eller ta bort (3)?
+1. ~~Ormens andetag~~: bestämt, de känns i det egna rummet.
 2. Spåren i rummet: behåll eller ta bort?
 3. Varslen: kvar som kort, tecken på minikartan eller bort?
 4. Benluren: varelser bredvid på kartan, eller ett annat föremål?
