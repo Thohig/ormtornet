@@ -678,7 +678,7 @@
       "{antal} of {rum} cards"
     ],
     "lek_annan_kista": [
-      "{namn} finds a chest with two locks. It only opens with two in the room."
+      "{namn} finds a chest with two locks. Each of you can prise open one of the locks."
     ],
     "gb_tappade": [
       "{nar}, they fell, and {guld} gold was left lying on the floor."
@@ -968,6 +968,12 @@
     "har_fall": [
       "This is where {namn} fell. The dark stain on the stone shows where."
     ],
+    "har_kista": [
+      "In the middle of the room stands a heavy chest with two locks."
+    ],
+    "har_kista_halv": [
+      "In the middle of the room stands a heavy chest. One lock has been prised open; the other holds."
+    ],
     "har_guld_taget": [
       "Coins have lain in the dust here. Someone has already taken them."
     ],
@@ -1177,8 +1183,14 @@
     "handelse_skottpeng_slut": [
       "The gold in your bag falls silent. No one takes double from you any more."
     ],
-    "handelse_kista_ensam": [
-      "The lid does not move. The chest has two locks, and alone you can only reach one."
+    "handelse_kista_halva": [
+      "One lock gives way with a screech. You lift the lid a hand's breadth and take {guld} gold. The other lock holds, and more clinks inside."
+    ],
+    "handelse_kista_resten": [
+      "One lock has already been prised open. The other gives way for you, and you take {guld} gold, all that was left."
+    ],
+    "handelse_kista_eget": [
+      "Your lock you have already prised open. The other will not budge, however you pry."
     ],
     "handelse_kista_du": [
       "Two of you stand at the chest, and you are first: the lid gives way, and you take {guld} gold."

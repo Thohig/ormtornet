@@ -626,8 +626,8 @@ fjärdedel av guldet som följer med in går till den som drar. Den som drar
 får också ormens blick, som väcker ormen lättare och går vidare till den
 man möter. Tornet kan sätta ett pris på den som bär mest (bara den och
 den som möter hen hör guldet klinga),
-en skata kan flytta ett föremål från en vandrare till en annan, en kista med två lås går bara upp när två
-står i rummet, och golvet kan vrida sig så att två vandrare byter plats.
+en skata kan flytta ett föremål från en vandrare till en annan, en kista med två lås har ett lås för var
+och en (ensam tar man hälften, nästa tar resten, och med två i rummet tar den som bänder allt), och golvet kan vrida sig så att två vandrare byter plats.
 Den som drogs in och sedan dog står i placeringen med guldet som redan
 var säkert ute ("drogs in och dog, 30 guld säkert ute").
 

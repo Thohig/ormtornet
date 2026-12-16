@@ -18,7 +18,7 @@
       "dryck": {"rubrik": "En dryck", "om": "En dryck åt den som går in först.", "bild": "dryck"},
       "gang": {"rubrik": "En hemlig gång", "om": "Öppnar en vägg mot ett grannrum, om det går.", "bild": "gang"},
       "kallan": {"rubrik": "Källan", "om": "Ger den som går in först två liv, om hen har liv att vinna; annars porlar den kvar.", "bild": "kalla"},
-      "kistan": {"rubrik": "Kistan med två lås", "om": "30–60 guld, men den går bara upp när två står i rummet, och den som bänder upp den (S) tar allt.", "bild": "kista"},
+      "kistan": {"rubrik": "Kistan med två lås", "om": "30–60 guld bakom två lås. Den som bänder (S) ensam får upp ett av låsen och tar hälften, och nästa vandrare som bänder tar resten. Står två i rummet går båda låsen upp, och den som bänder tar allt.", "bild": "kista"},
       "fjall": {"rubrik": "Det lösa fjället", "om": "Ett sovkort till i ormens lek.", "bild": "ormskinn"},
       "boet": {"rubrik": "Boet", "om": "Från nivå 2: en varelse kryper ur väggen och anfaller första rundan.", "bild": "yngel_vagg"},
       "fallucka": {"rubrik": "Falluckan", "om": "Från nivå 2: ner i källarvalven.", "bild": "kallare"},
@@ -26,7 +26,7 @@
       "kalla_guldet": {"rubrik": "Det kalla guldet", "om": "Från nivå 3: 40 guld, men alla hör åt vilket håll mynten låg.", "bild": "guld"},
       "tomt": {"rubrik": "Ingenting", "om": "Rummet gömmer inget.", "bild": "fackla"}
     },
-    "_om_fasta": "fasta är kort som leken alltid har så många av, i stället för tomma: källan (ett liv, kallan_liv), kistan med två lås (kista_min till kista_max guld, och den går bara upp när två står i rummet) och det lösa fjället (ett sovkort till i ormens lek).",
+    "_om_fasta": "fasta är kort som leken alltid har så många av, i stället för tomma: källan (ett liv, kallan_liv), kistan med två lås (kista_min till kista_max guld; ensam får man upp ett lås och hälften, docs/kistan.md) och det lösa fjället (ett sovkort till i ormens lek).",
     "fasta": { "kallan": 1, "kistan": 1, "fjall": 1 },
     "_om_morka": "morka är de mörka korten som byts mot tomma kort i resten av leken när tornet når nivån: boet (en varelse som anfaller första rundan), falluckan (ner i källarvalven), den lösa stenen (ett vakna-kort i ormens lek) och det kalla guldet (kalla_guldet guld, och alla hör åt vilket håll).",
     "morka": {
@@ -72,7 +72,7 @@
         "Kistan med två lås"
       ],
       "kista": [
-        "Mitt i rummet står en tung kista med två lås, full av mynt av ljudet att döma. Den går inte att bända upp ensam; det behövs två i rummet."
+        "Mitt i rummet står en tung kista med två lås, full av mynt av ljudet att döma. Ett av låsen kan du bända upp själv; det andra får vänta på någon annan."
       ],
       "rubrik_fjall": [
         "Det lösa fjället"

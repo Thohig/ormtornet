@@ -1,6 +1,6 @@
 # Förslag: kistan med två lås
 
-Status: förslag 2026-12-16. Inget är byggt.
+Status: förslag 2026-12-16, byggt samma dag (A, ett lås var).
 
 ## Varför
 
@@ -77,3 +77,12 @@ Varför A och inte B:
 - Boken, README (raden om S och om kistan) och `docs/rummens-lek.md`.
 - Prov: ensam tar hälften och kan inte ta mer, nästa tar resten, två i
   rummet tar allt.
+
+## Så blev det
+
+A byggdes 2026-12-16: `openChests` och `openOneLock` i
+`vandrarhandelser.go`, och vem som har bänt upp sitt lås i `chestBy` i
+rummet, som följer med när kistan flyttar ur kammaren. Rumskortet säger
+att en kista står i rummet (`har_kista`), och att ett lås är uppbänt
+(`har_kista_halv`). AI-spelarna bänder så länge deras eget lås sitter kvar.
+Den som har tagit sin hälft och bänder igen får `handelse_kista_eget`.

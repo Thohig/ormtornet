@@ -379,9 +379,10 @@ func (g *Game) moveChamber() {
 	if gold := r.chest; gold > 0 {
 		// Kistan med två lås står inte i kammaren: tornet flyttar den
 		// (provspelet 2026-11-25, tredje).
-		r.chest = 0
+		by := r.chestBy
+		r.chest, r.chestBy = 0, nil
 		if x, y, ok := g.chestSpot(); ok {
-			g.rooms[y][x].chest = gold
+			g.rooms[y][x].chest, g.rooms[y][x].chestBy = gold, by
 		}
 	}
 	if m := g.monsterAt(n[0], n[1]); m != nil {

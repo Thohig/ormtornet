@@ -277,6 +277,14 @@ func (g *Game) hereParts(p *Player) []herePart {
 			other("falla:"+t.ID, t.SparEfter[0])
 		}
 	}
+	// Kistan med två lås, och om ett av låsen redan är uppbänt.
+	if r.chest > 0 && r.Kind == "rum" {
+		if len(r.chestBy) > 0 {
+			other("kista_halv", g.data.Text("har_kista_halv"))
+		} else {
+			other("kista", g.data.Text("har_kista"))
+		}
+	}
 	// Där någon har dött syns det, och att guldet är taget.
 	for _, name := range r.fell {
 		other("fall:"+name, g.data.Text("har_fall", "namn", name))

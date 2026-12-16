@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-16
 
+### Kistan med två lås: ett lås var
+
+- Kistan går upp utan att två möts. Den som bänder (S) ensam får upp sitt
+  lås och tar hälften av guldet; nästa vandrare som kommer tar resten.
+  Ingen kan bända upp båda låsen. Står två i rummet går båda låsen upp,
+  och den som bänder tar allt, som förut (docs/kistan.md).
+- Rumskortet säger att kistan står där, och om ett av låsen redan är
+  uppbänt, men inte av vem.
+- AI-spelarna bänder när de står vid kistan och deras eget lås sitter kvar.
+
 ### Kartritaren ser fällan i sitt rum
 
 - Kliver Kartritaren in i en fälla ser hen den i tid och kliver förbi,

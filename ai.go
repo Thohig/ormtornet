@@ -361,8 +361,9 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	if st.Dra != "" && g.botRng.Float64() < 0.6 {
 		return actPull, 0
 	}
-	// Kistan med två lås: bänd när någon annan står i rummet.
-	if known && room.Kista && len(g.foesHere(p)) > 0 {
+	// Kistan med två lås: bänd, så länge det egna låset sitter kvar, eller
+	// när någon annan står i rummet och båda låsen kan gå upp.
+	if known && room.Kista && (!g.rooms[p.Y][p.X].chestBy[p.ID] || len(g.foesHere(p)) > 0) {
 		return actTake, 0
 	}
 

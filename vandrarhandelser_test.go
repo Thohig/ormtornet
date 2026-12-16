@@ -160,24 +160,43 @@ func TestBetweenEvents(t *testing.T) {
 		}
 	})
 	t.Run("kista", func(t *testing.T) {
+		// Ett lås var (docs/kistan.md): ensam tar Alva hälften och kan inte
+		// ta mer; Bo tar resten. Med två i rummet går båda låsen upp.
 		g, a, b := startTwo(t)
 		pa, pb := a.player, b.player
 		r := putInRoom(g, pa, 3, 3)
 		g.monsters = nil
-		r.chest = 50
-		// Ensam går kistan inte upp.
+		r.chest = 51
 		putInRoom(g, pb, 5, 5)
-		step(g, a, b, actTake, actWait)
-		if r.chest != 50 {
-			t.Fatal("kistan gick upp för en")
-		}
-		putInRoom(g, pa, 3, 3)
-		putInRoom(g, pb, 3, 3)
-		g.monsters = nil
 		before := pa.Treasure
 		step(g, a, b, actTake, actWait)
+		if r.chest != 25 || pa.Treasure != before+26 {
+			t.Fatalf("första låset: kistan %d, Alva fick %d", r.chest, pa.Treasure-before)
+		}
+		g.monsters = nil
+		step(g, a, b, actTake, actWait)
+		if r.chest != 25 || pa.Treasure != before+26 {
+			t.Fatalf("Alva bände upp båda låsen: kistan %d", r.chest)
+		}
+		putInRoom(g, pa, 5, 5)
+		putInRoom(g, pb, 3, 3)
+		g.monsters = nil
+		if !strings.Contains(g.sayHere(g.hereParts(pb)), g.data.Text("har_kista_halv")) {
+			t.Fatal("Bo ser inte att ett lås är uppbänt")
+		}
+		beforeB := pb.Treasure
+		step(g, a, b, actWait, actTake)
+		if r.chest != 0 || pb.Treasure != beforeB+25 || len(r.chestBy) != 0 {
+			t.Fatalf("andra låset: kistan %d, Bo fick %d", r.chest, pb.Treasure-beforeB)
+		}
+
+		r.chest = 50
+		putInRoom(g, pa, 3, 3)
+		g.monsters = nil
+		before = pa.Treasure
+		step(g, a, b, actTake, actWait)
 		if r.chest != 0 || pa.Treasure != before+50 {
-			t.Fatalf("kistan %d, Alva bär %d", r.chest, pa.Treasure)
+			t.Fatalf("med två i rummet: kistan %d, Alva fick %d", r.chest, pa.Treasure-before)
 		}
 	})
 	t.Run("vrider", func(t *testing.T) {

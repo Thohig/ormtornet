@@ -733,7 +733,7 @@
       "{antal} av {rum} kort"
     ],
     "lek_annan_kista": [
-      "{namn} hittar en kista med två lås. Den går bara upp med två i rummet."
+      "{namn} hittar en kista med två lås. Var och en kan bända upp ett av låsen."
     ],
     "gb_tappade": [
       "{nar} föll hen, och {guld} guld blev liggande på golvet."
@@ -1023,6 +1023,12 @@
     "har_fall": [
       "Här föll {namn}. Det mörka på stenen visar var."
     ],
+    "har_kista": [
+      "Mitt i rummet står en tung kista med två lås."
+    ],
+    "har_kista_halv": [
+      "Mitt i rummet står en tung kista. Det ena låset är uppbänt, det andra sitter kvar."
+    ],
     "har_guld_taget": [
       "Några mynt har legat i dammet här. Någon har redan tagit dem."
     ],
@@ -1232,8 +1238,14 @@
     "handelse_skottpeng_slut": [
       "Guldet i din väska tystnar. Ingen tar längre dubbelt av dig."
     ],
-    "handelse_kista_ensam": [
-      "Locket rör sig inte. Kistan har två lås, och ensam når du bara det ena."
+    "handelse_kista_halva": [
+      "Det ena låset ger efter med ett gnissel. Du får upp locket en handsbredd och tar {guld} guld. Det andra låset sitter kvar, och mer klirrar därinne."
+    ],
+    "handelse_kista_resten": [
+      "Det ena låset är redan uppbänt. Det andra ger efter för dig, och du tar {guld} guld, allt som fanns kvar."
+    ],
+    "handelse_kista_eget": [
+      "Ditt lås har du redan bänt upp. Det andra rubbas inte, hur du än bänder."
     ],
     "handelse_kista_du": [
       "Ni står två vid kistan, och du hinner först: locket ger efter, och du tar {guld} guld."

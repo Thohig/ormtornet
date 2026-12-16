@@ -9,7 +9,7 @@
       "dryck": {"rubrik": "A potion", "om": "A potion for whoever goes in first."},
       "gang": {"rubrik": "A secret passage", "om": "Opens a wall to a neighbouring room, if it can."},
       "kallan": {"rubrik": "The spring", "om": "Gives whoever goes in first two lives, if they have lives to gain; otherwise it keeps welling."},
-      "kistan": {"rubrik": "The chest with two locks", "om": "30–60 gold, but it only opens when two stand in the room, and whoever prises it open (S) takes it all."},
+      "kistan": {"rubrik": "The chest with two locks", "om": "30–60 gold behind two locks. Whoever prises (S) alone opens one of the locks and takes half, and the next wanderer to prise takes the rest. With two in the room both locks give way, and whoever prises takes it all."},
       "fjall": {"rubrik": "The loose scale", "om": "One more sleep card in the serpent's deck."},
       "boet": {"rubrik": "The nest", "om": "From level 2: a creature crawls out of the wall and attacks the first round."},
       "fallucka": {"rubrik": "The trapdoor", "om": "From level 2: down into the cellar vaults."},
@@ -49,7 +49,7 @@
         "The chest with two locks"
       ],
       "kista": [
-        "In the middle of the room stands a heavy chest with two locks, full of coins by the sound of it. It cannot be prised open alone; it takes two in the room."
+        "In the middle of the room stands a heavy chest with two locks, full of coins by the sound of it. One of the locks you can prise open yourself; the other must wait for someone else."
       ],
       "rubrik_fjall": [
         "The loose scale"

@@ -306,22 +306,23 @@ type Room struct {
 	HasExit  bool
 	Kind     string // "rum", "ingang" eller "kammare"
 	TypeID   string
-	Event    string     // fälla som väntar på den som först går in
-	Mark     string     // tecken som visar att en fälla har slagit till
-	card     string     // det nedvända kortet ur rummens lek (leken.go)
-	Walked   bool       // någon har gått in i rummet; en port är annars bara känd för den som började där
-	trail    trail      // den som senast gick ut ur rummet, för spåren
-	items    []string   // föremål som någon har lämnat här
-	snare    snare      // en fälla som en vandrare har gillrat här (gillret.go)
-	gold     []leftGold // guld som döda vandrare bar, åt den som kommer efter
-	fell     []string   // vandrarna som har dött här, för rumsblocket
-	goldBy   int        // vandraren som senast tog upp guld här, 0 om ingen
-	loose    int        // löst guld i rummet, som ormen eller tornet har lämnat
-	blocked  int        // rundor kvar som rummet är rasat och inte går att gå in i
-	looseKey string     // texten när någon tar det löst liggande guldet
-	Shut     bool       // porten har slutit sig (tornet förändras, nivå 4)
-	chest    int        // guldet i kistan med två lås, 0 om ingen kista står här
-	spring   int        // liven i källan som har porlat fram här, 0 om ingen (lattare.go)
+	Event    string       // fälla som väntar på den som först går in
+	Mark     string       // tecken som visar att en fälla har slagit till
+	card     string       // det nedvända kortet ur rummens lek (leken.go)
+	Walked   bool         // någon har gått in i rummet; en port är annars bara känd för den som började där
+	trail    trail        // den som senast gick ut ur rummet, för spåren
+	items    []string     // föremål som någon har lämnat här
+	snare    snare        // en fälla som en vandrare har gillrat här (gillret.go)
+	gold     []leftGold   // guld som döda vandrare bar, åt den som kommer efter
+	fell     []string     // vandrarna som har dött här, för rumsblocket
+	goldBy   int          // vandraren som senast tog upp guld här, 0 om ingen
+	loose    int          // löst guld i rummet, som ormen eller tornet har lämnat
+	blocked  int          // rundor kvar som rummet är rasat och inte går att gå in i
+	looseKey string       // texten när någon tar det löst liggande guldet
+	Shut     bool         // porten har slutit sig (tornet förändras, nivå 4)
+	chest    int          // guldet i kistan med två lås, 0 om ingen kista står här
+	chestBy  map[int]bool // de som har bänt upp sitt lås i kistan (docs/kistan.md)
+	spring   int          // liven i källan som har porlat fram här, 0 om ingen (lattare.go)
 }
 
 // trail är spåren efter den som senast lämnade ett rum.

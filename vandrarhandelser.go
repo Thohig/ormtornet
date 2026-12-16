@@ -361,8 +361,11 @@ func (g *Game) chestSpot() (int, int, bool) {
 	return s[0], s[1], true
 }
 
-// openChests: kistan går bara upp när minst två står i rummet, och då tar
-// den av dem som bände (S) allt. Bände flera tar slumpen en av dem.
+// openChests: kistan har två lås, ett för var och en (docs/kistan.md).
+// Den som bänder (S) ensam får upp sitt lås och tar hälften av guldet;
+// nästa vandrare som bänder tar resten. Ingen kan bända upp båda låsen.
+// Står två i rummet går båda låsen upp, och den som bände tar allt som är
+// kvar; bände flera tar slumpen en av dem.
 func (g *Game) openChests(active []*Player) {
 	type pos struct{ x, y int }
 	takers := map[pos][]*Player{}
@@ -386,26 +389,52 @@ func (g *Game) openChests(active []*Player) {
 			}
 		}
 		if len(here) < 2 {
-			for _, p := range takers[at] {
-				g.lineCard(p, "handelse", "kista", g.data.DeckText("rubrik_kista"), g.data.Text("handelse_kista_ensam"), "dim", true)
-			}
+			g.openOneLock(takers[at][0], r)
 			continue
 		}
 		w := takers[at][g.rng.IntN(len(takers[at]))]
 		gold := r.chest
-		r.chest = 0
-		w.Treasure += gold
-		g.goldNote(w, "kista", gold)
-		text := g.data.Text("handelse_kista_du", "guld", strconv.Itoa(gold))
-		g.soundTo(w, "skatt")
-		g.cardLog(w, gameCard{Slag: "guld", Bild: "kista", Rubrik: g.data.DeckText("rubrik_kista"), Text: text})
-		g.chronicle("kronika_kista", "namn", w.Name, "guld", strconv.Itoa(gold))
+		r.chest, r.chestBy = 0, nil
+		g.chestGold(w, gold, "handelse_kista_du")
 		for _, o := range here {
 			if o != w {
 				g.lineCard(o, "handelse", "kista", g.data.DeckText("rubrik_kista"), g.data.Text("handelse_kista_annan", "namn", w.Name), "varn", true)
 			}
 		}
 	}
+}
+
+// openOneLock: p står ensam vid kistan och bänder upp sitt lås. Den första
+// tar hälften, avrundat uppåt, och den andra resten. Den som redan har
+// bänt upp sitt lås rubbar inte det andra.
+func (g *Game) openOneLock(p *Player, r *Room) {
+	if r.chestBy[p.ID] {
+		g.lineCard(p, "handelse", "kista", g.data.DeckText("rubrik_kista"), g.data.Text("handelse_kista_eget"), "dim", true)
+		return
+	}
+	if r.chestBy == nil {
+		r.chestBy = map[int]bool{}
+	}
+	r.chestBy[p.ID] = true
+	if len(r.chestBy) >= 2 {
+		gold := r.chest
+		r.chest, r.chestBy = 0, nil
+		g.chestGold(p, gold, "handelse_kista_resten")
+		return
+	}
+	gold := (r.chest + 1) / 2
+	r.chest -= gold
+	g.chestGold(p, gold, "handelse_kista_halva")
+}
+
+// chestGold ger p guldet ur kistan, med kortet key.
+func (g *Game) chestGold(p *Player, gold int, key string) {
+	p.Treasure += gold
+	g.goldNote(p, "kista", gold)
+	g.soundTo(p, "skatt")
+	text := g.data.Text(key, "guld", strconv.Itoa(gold))
+	g.cardLog(p, gameCard{Slag: "guld", Bild: "kista", Rubrik: g.data.DeckText("rubrik_kista"), Text: text})
+	g.chronicle("kronika_kista", "namn", p.Name, "guld", strconv.Itoa(gold))
 }
 
 // ---- Skatan, väggen och golvet ----

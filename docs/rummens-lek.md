@@ -349,8 +349,9 @@ Varje steg är en commit och kan provas för sig.
 - **De fasta korten** (`fasta` i `data/leken.json`): källan, kistan och
   det lösa fjället, ett av varje i stället för tomma kort. Källan ger två
   liv till den som vänder den med liv att vinna; har hen fullt porlar den
-  kvar för nästa. Kistan har 30–60 guld och öppnas som förut med två i
-  rummet och S. Fjället lägger ett sovkort i ormens lek.
+  kvar för nästa. Kistan har 30–60 guld och två lås: ensam bänder man upp
+  sitt lås med S och tar hälften, nästa tar resten, och med två i rummet
+  tar den som bänder allt (docs/kistan.md). Fjället lägger ett sovkort i ormens lek.
 - **De mörka korten** (`morka`): på nivå 2 två bon och två falluckor, på
   nivå 3 en lös sten och ett kallt guld, som byts mot tomma kort i resten
   av leken (`darkenDeck`). Står det redan en varelse där boet vänds blir
