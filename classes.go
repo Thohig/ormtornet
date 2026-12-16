@@ -287,6 +287,18 @@ func (g *Game) mapmakerPassage(p *Player) {
 	}
 }
 
+// mapmakerSeesTrap: kartritaren ser det dolda i sitt rum, också fällan.
+// Kliver hen in i en fälla ser hen den i tid och kliver förbi, utom i
+// mörkret (ser_fallan i klassens värden, docs/kartritaren.md). Texten går
+// till say, så att den står på fällans kort.
+func (g *Game) mapmakerSeesTrap(p *Player, t *Trap, say func(string)) bool {
+	if p.Dark > 0 || g.classVal(p, "ser_fallan", 0) <= 0 {
+		return false
+	}
+	say(g.data.Text("klass_kartritare_falla", "falla", t.Kort))
+	return true
+}
+
 // seesDoorsInDark är sant för den som ser dörrarna i sitt rum också i
 // mörkret: kartritaren.
 func (g *Game) seesDoorsInDark(p *Player) bool {

@@ -1,6 +1,6 @@
 # Förslag: en starkare Kartritare
 
-Status: förslag 2026-12-16. Inget är byggt.
+Status: förslag 2026-12-16. G är byggt samma dag (avsnittet Så blev det).
 
 ## Varför
 
@@ -87,3 +87,16 @@ vem Kartritaren är.
 - README (klasstabellen), boken (läser klassens styrka) och
   `docs/andringar.md`.
 - Ett prov: Kartritaren kliver förbi en fälla i ljus men inte i mörker.
+
+## Så blev det
+
+G byggdes 2026-12-16 (`mapmakerSeesTrap` i `classes.go`, `ser_fallan` i
+`data/klasser.json`, texten `klass_kartritare_falla`). Kartritaren ser
+fällan före Fällorna visar sig, spegelskärvan och fjällamuletten, så att
+de sparas. Mätt om med mörkret undantaget:
+
+| | Vann (4 / 6 / 2 AI) | Dog (4 / 6 / 2) | Guld/v (4 / 6 / 2) |
+|---|---|---|---|
+| Kartritaren | 22 / 14 / 39 % | 27 / 23 / 34 % | 42,3 / 46,5 / 40,9 |
+| Pilgrimen | 24 / 15 / 44 % | 15 / 15 / 18 % | 44,8 / 46,3 / 45,6 |
+| Örtkvinnan | 20 / 14 / 40 % | 23 / 20 / 25 % | 40,3 / 45,9 / 44,7 |

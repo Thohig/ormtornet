@@ -58,13 +58,13 @@
       "namn": "Kartritaren",
       "kort": "kartritaren",
       "beskrivning": "Har ritat kartor över grottor, gruvor och kloster. Ingen har ritat tornet. Än.",
-      "styrka": "Ser det dolda i rummet hen står i: hittar oftare en hemlig gång i ett nytt rum, och ser dörrarna också i mörker.",
+      "styrka": "Ser det dolda i rummet hen står i: fällan i tid så att hen kliver förbi, en hemlig gång oftare och dörrarna också i mörker.",
       "svaghet": "Inga snabba fötter: flyr hen ur en strid träffar slaget mot ryggen alltid.",
       "liv": 0,
       "kraft": 0,
       "forsvar": 2,
       "drycker": 1,
-      "varden": { "hemlig_gang": 0.25, "dorrar_i_morker": 1 }
+      "varden": { "hemlig_gang": 0.25, "dorrar_i_morker": 1, "ser_fallan": 1 }
     },
     {
       "id": "ormtjusare",
@@ -121,6 +121,10 @@
     ],
     "klass_kartritare_fly": [
       "Du vänder för långsamt och snubblar på dina egna fötter."
+    ],
+    "klass_kartritare_falla": [
+      "Golvet ligger inte som det ska. Du ser {falla} i tid och går runt.",
+      "En sten sticker upp en fingerbredd för mycket. Du ser {falla} i tid och kliver förbi."
     ],
     "klass_kartritare_morker": [
       "Dörrarna ser du ändå. Du har ritat för många rum för att inte känna var de sitter."

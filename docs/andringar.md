@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-16
 
+### Kartritaren ser fällan i sitt rum
+
+- Kliver Kartritaren in i en fälla ser hen den i tid och kliver förbi,
+  varje gång utom i mörkret. Hen hade blivit den svagaste klassen efter
+  bara det egna, och vinner nu lika ofta som Pilgrimen och Örtkvinnan
+  (docs/kartritaren.md). Spegelskärvan och fjällamuletten sparas när
+  Kartritaren ser fällan själv.
+
 ### Provspel av alla spelfunktioner
 
 - Simuleringen, robotarna och webbläsarprovet gick igenom hela spelet

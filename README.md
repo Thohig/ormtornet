@@ -478,7 +478,7 @@ igen.
 | Legoknekten | 3 / 2 | slår hårdast av alla | får hälften av guldet på ett myntkort i rummens lek |
 | Tjuven | 2 / 2 | en fjärdedel mer guld ur kammaren och dubbelt så mycket av den dödes guld (det extra kommer ur tornet), vänder ett kort till när ett rum är tomt (en gång per rum, vad det än är), ingen märker när ormen rör sig vid hens näve, river hälften i strid mot vandrare | tar aldrig en dryck hen hittar; dryckeskortet läggs underst i leken |
 | Örtkvinnan | 0 / 2 | börjar med två drycker, en dryck ger tre liv, en dryck hon hittar ger ett liv genast, tål gift | tappar mycket mer skatt när ormen vaknar |
-| Kartritaren | 0 / 2 | ser det dolda i sitt eget rum: en egen chans (en på fyra) till en hemlig gång i ett nytt rum, utöver rummens lek, och ser dörrarna också i mörker | flyr hen ur en strid träffar slaget mot ryggen alltid |
+| Kartritaren | 0 / 2 | ser det dolda i sitt eget rum: fällan i tid så att hen kliver förbi (utom i mörker), en egen chans (en på fyra) till en hemlig gång i ett nytt rum, utöver rummens lek, och dörrarna också i mörker | flyr hen ur en strid träffar slaget mot ryggen alltid |
 | Ormtjusaren | 2 / 2 | känner ormens värme ett rum längre bort än andra, ser i kammaren hur många vakna-kort som är kvar, ormen skadar inte hen när den vaknar | får hälften av guldet på ett myntkort i rummens lek |
 | Pilgrimen | 0 / 3 | ledtrådar dubbelt så ofta, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
 

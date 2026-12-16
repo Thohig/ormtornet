@@ -30,7 +30,7 @@
       "namn": "The Mapmaker",
       "kort": "the Mapmaker",
       "beskrivning": "Has drawn maps of caves, mines and cloisters. No one has drawn the tower. Yet.",
-      "styrka": "Sees what is hidden in the room they stand in: finds a secret passage in a new room more often, and sees the doors even in darkness.",
+      "styrka": "Sees what is hidden in the room they stand in: the trap in time to step past it, a secret passage more often, and the doors even in darkness.",
       "svaghet": "No quick feet: when they flee a fight, the blow at their back always lands."
     },
     {
@@ -72,6 +72,10 @@
     ],
     "klass_kartritare_fly": [
       "You turn too slowly and stumble over your own feet."
+    ],
+    "klass_kartritare_falla": [
+      "The floor does not lie as it should. You see {falla} in time and go around.",
+      "A stone stands a finger's breadth too high. You see {falla} in time and step past."
     ],
     "klass_kartritare_morker": [
       "The doors you see all the same. You have drawn too many rooms not to feel where they sit."

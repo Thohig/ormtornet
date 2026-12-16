@@ -428,3 +428,31 @@ func TestPilgrimClues(t *testing.T) {
 		t.Fatalf("ledtråd till pilgrimen %v, till den andra %v", clue(pa), clue(pb))
 	}
 }
+
+// Kartritaren ser fällan i sitt rum i tid och kliver förbi, men inte i
+// mörkret; föremålen sparas (docs/kartritaren.md).
+func TestKartritareSeesTrap(t *testing.T) {
+	g, pa, pb := withClass(t, "kartritare")
+	putInRoom(g, pa, 4, 4)
+	g.give(pa, "spegel")
+	full := pa.has("spegel").uses
+	hp := pa.HP
+	g.trigger(pa, g.data.trap("pilar"), 0)
+	if pa.HP != hp || pa.stats.traps != 0 {
+		t.Fatal("kartritaren gick i fällan")
+	}
+	if it := pa.has("spegel"); it == nil || it.uses != full {
+		t.Fatal("spegelskärvan användes")
+	}
+	pa.Dark = 2
+	pa.items = nil
+	g.trigger(pa, g.data.trap("pilar"), 0)
+	if pa.stats.traps != 1 {
+		t.Fatal("kartritaren såg fällan i mörkret")
+	}
+	putInRoom(g, pb, 2, 2)
+	g.trigger(pb, g.data.trap("pilar"), 0)
+	if pb.stats.traps != 1 {
+		t.Fatal("Bo kliver förbi som kartritaren")
+	}
+}

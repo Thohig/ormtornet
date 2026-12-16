@@ -53,12 +53,13 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 	}
 	room := &g.rooms[p.Y][p.X]
 	room.Mark = t.Tecken
-	// Fällan som har visat sig (Fällorna visar sig) och spegelskärvan
-	// syns i tid, och fjällamuletten tar nästa fälla. Tecknet syns ändå. Föremålets text står på fällans kort,
+	// Kartritaren, fällan som har visat sig (Fällorna visar sig) och
+	// spegelskärvan syns i tid, och fjällamuletten tar nästa fälla.
+	// Kartritaren först, så att föremålen sparas. Tecknet syns ändå. Föremålets text står på fällans kort,
 	// inte på ett eget.
 	saved := ""
 	say := func(text string) { saved = text }
-	if g.sightOfTrap(p, t, say) || g.mirror(p, t, say) || g.useItemSay(p, "amulett", say, "falla", t.Kort) {
+	if g.mapmakerSeesTrap(p, t, say) || g.sightOfTrap(p, t, say) || g.mirror(p, t, say) || g.useItemSay(p, "amulett", say, "falla", t.Kort) {
 		if saved == "" {
 			saved = g.data.Text("kort_forbi")
 		}
