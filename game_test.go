@@ -517,6 +517,9 @@ func TestFleeAndUnprepared(t *testing.T) {
 	p := a.player
 	g.rooms[2][4].Doors[North] = true
 	g.reveal(4, 1)
+	// Rummet norrut får inget kort: en källa där läkte ibland skadan från
+	// flykten samma runda.
+	g.rooms[1][4].card, g.rooms[1][4].spring = "", 0
 	hp := p.HP
 	// Den som dricker medan varelsen står där blir träffad, men hinner
 	// dricka.
