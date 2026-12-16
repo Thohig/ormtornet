@@ -634,17 +634,17 @@ func TestBigCardLineAndJourney(t *testing.T) {
 }
 
 // Det man hör blir spelkort (docs/ljuden-som-kort.md): skriket när någon
-// dör, och andetagen bakom väggen. Texten står på kortet.
+// dör i samma rum, och andetagen bakom väggen. Texten står på kortet.
 func TestSoundCards(t *testing.T) {
 	g, a, b := startTwo(t)
 	pa, pb := a.player, b.player
 	putInRoom(g, pa, 3, 3)
-	putInRoom(g, pb, 4, 3)
+	putInRoom(g, pb, 3, 3)
 	pa.roundCards = nil
 	drain(a)
 	g.kill(pb)
 	cards := g.roundCardsOf(pa)
-	if len(cards) != 1 || cards[0].Slag != "skrik" || cards[0].Bild != "skrik" || !strings.Contains(cards[0].Text, pb.Name) || cards[0].Mot != "o" {
+	if len(cards) != 1 || cards[0].Slag != "skrik" || cards[0].Bild != "skrik" || !strings.Contains(cards[0].Text, pb.Name) {
 		t.Fatalf("skriket: %+v", cards)
 	}
 	pa.roundCards = nil

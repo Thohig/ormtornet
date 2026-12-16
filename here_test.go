@@ -354,60 +354,28 @@ func TestRoomBlockSlainMonster(t *testing.T) {
 	}
 }
 
-// En strid som pågår hörs bara första rundan, inte runda efter runda.
-func TestOngoingFightHeardOnce(t *testing.T) {
+// En strid i grannrummet hörs inte: bara det egna rummet märks
+// (docs/bara-det-egna.md).
+func TestFightNextDoorNotHeard(t *testing.T) {
 	g, a, b := startTwo(t)
 	pa, pb := a.player, b.player
-	putInRoom(g, pa, 1, 1)
-	putInRoom(g, pb, 3, 2) // tre rum bort: inte grannar, men nära nog att höra
+	putInRoom(g, pa, 2, 2)
+	putInRoom(g, pb, 3, 2)
+	m := &Monster{ID: 72, Type: g.data.Monster.Typer[0].ID, X: 3, Y: 2, HP: 9}
+	g.monsters = append(g.monsters, m)
 	g.tellRoom(pa)
 	rooms(a)
-	heard := func() string {
-		g.hearing = true
-		g.hearFight(3, 2, pb)
-		g.hearing = false
-		pa.roundCards = nil
-		g.tellRoom(pa)
-		for _, c := range pa.roundCards {
-			if c.Slag == "ljud" {
-				return c.Text
-			}
-		}
-		return ""
-	}
-	if heard() == "" {
-		t.Fatal("striden hördes inte första rundan")
-	}
-	if h := heard(); h != "" {
-		t.Fatalf("samma strid hördes igen: %q", h)
-	}
-	// En runda tyst, sedan börjar det om och hörs igen.
-	g.tellRoom(pa)
-	if heard() == "" {
-		t.Fatal("en ny strid hördes inte")
-	}
-}
-
-// En strid längre bort än strid_hors_rum hörs inte.
-func TestFarFightNotHeard(t *testing.T) {
-	g, a, b := startTwo(t)
-	pa, pb := a.player, b.player
-	putInRoom(g, pa, 1, 1)
-	putInRoom(g, pb, 5, 5)
-	if g.data.Regler.StridHorsRum <= 0 || 8 <= g.data.Regler.StridHorsRum {
-		t.Skip("strid_hors_rum når hela vägen")
-	}
-	g.tellRoom(pa)
-	rooms(a)
-	g.hearing = true
-	g.hearFight(5, 5, pb)
-	g.hearing = false
+	logs(a)
+	g.duel(pb, m)
 	pa.roundCards = nil
 	g.tellRoom(pa)
 	for _, c := range pa.roundCards {
 		if c.Slag == "ljud" {
-			t.Fatalf("en strid åtta rum bort hördes: %q", c.Text)
+			t.Fatalf("en strid i grannrummet hördes: %q", c.Text)
 		}
+	}
+	if got := logs(a); len(got) > 0 {
+		t.Fatalf("en strid i grannrummet hördes: %q", got)
 	}
 }
 

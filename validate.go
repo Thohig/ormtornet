@@ -204,7 +204,7 @@ func (d *Data) validate() []string {
 	}
 	for _, k := range []string{"mynt", "dryck", "dryck_inte", "dryck_doft", "gang", "del", "tjuv",
 		"rubrik_kallan", "kallan", "rubrik_kista", "kista", "rubrik_fjall", "fjall", "rubrik_sten", "sten",
-		"rubrik_kalla_guldet", "kalla_guldet", "kalla_guldet_andra", "rubrik_boet", "boet", "boet_arg",
+		"rubrik_kalla_guldet", "kalla_guldet", "rubrik_boet", "boet", "boet_arg",
 		"rubrik_fallucka", "fallucka", "fallucka_rep", "ormtjusare_vakna", "ormtjusare_sova"} {
 		if len(d.Leken.Texter[k]) == 0 {
 			bad("leken.json", "texter: %q saknas", k)

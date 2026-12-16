@@ -273,18 +273,8 @@ func (g *Game) turnCard(p *Player, room *Room, card string, first bool) {
 		g.soundHere(p.X, p.Y, "skatt")
 		text := g.data.DeckText("kalla_guldet", "antal", strconv.Itoa(n))
 		g.cardLog(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.DeckText("rubrik_kalla_guldet"), Text: text})
-		// Alla andra hör åt vilket håll mynten låg.
-		for _, o := range g.inside() {
-			if o == p || o.Cellar > 0 {
-				continue
-			}
-			if o.X == p.X && o.Y == p.Y {
-				g.flipSeen(p, "guld", "guld", g.data.DeckText("rubrik_kalla_guldet"), "lek_annan_mynt")
-				continue
-			}
-			g.hearTo(o, g.data.DeckText("kalla_guldet_andra", "horn", g.hornToward(o.X, o.Y, p.X, p.Y)), "info")
-			g.botHears(o, "guld", p.X, p.Y)
-		}
+		// Bara den som står i rummet ser mynten (docs/bara-det-egna.md).
+		g.flipSeen(p, "guld", "guld", g.data.DeckText("rubrik_kalla_guldet"), "lek_annan_mynt")
 	case cardNest:
 		// Boet: en varelse kryper ur väggen och anfaller första rundan.
 		// Står det redan en där blir den rasande i stället.

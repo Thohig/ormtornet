@@ -25,23 +25,3 @@ func TestHornHearsMonsterNextDoor(t *testing.T) {
 	}
 }
 
-// Med benluren hörs ljud två rum bort med väderstreck; utan den bara
-// tornets del.
-func TestHornHearsTwoRoomsAway(t *testing.T) {
-	g, a, b := startTwo(t)
-	pa, pb := a.player, b.player
-	x, y := g.center()-1, g.center()-1
-	putInRoom(g, pa, x, y)
-	putInRoom(g, pb, x+1, y+1) // två steg bort, snett nedåt höger
-	logs(b)
-	g.hear(x, y, "ljud_falla", "ALLMÄNT", "info", pa)
-	if got := logs(b); !contains(got, "ALLMÄNT") {
-		t.Fatalf("utan benluren: %q", got)
-	}
-	g.give(pb, "benlur")
-	g.hear(x, y, "ljud_falla", "ALLMÄNT", "info", pa)
-	got := strings.Join(logs(b), "\n")
-	if strings.Contains(got, "ALLMÄNT") || !strings.Contains(got, g.data.Horn[0]) {
-		t.Fatalf("med benluren: %q", got)
-	}
-}

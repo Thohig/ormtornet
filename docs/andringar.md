@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-16
 
+### Bara det egna, steg 2: inga ljud genom väggarna
+
+- Striderna, fällorna, drycken, porten, varelserna och luckan ur
+  källarvalven hörs inte längre i grannrummen eller i andra delar av
+  tornet. Det som händer märks bara i rummet där det händer
+  (docs/bara-det-egna.md).
+- Det kalla guldet klingar bara för den som står i rummet; de andra hör
+  inte åt vilket håll mynten låg.
+- Spåren i rummet blir kvar på kortet Ljud genom väggarna.
+
 ### Bara det egna, steg 1: döden och porten syns bara i rummet
 
 - Den som dör eller går ut genom en port syns bara för dem som står i

@@ -177,10 +177,11 @@ alla i slutet (se slutet nedan och Strider):
      man ser nu, och ändringen en stund under, som "Gestalten i
      fjällrustning är borta." En varelse som någon annan fällde "ligger
      fälld på golvet". I mörkret säger kortet att man inte ser rummet,
-     och i källarvalven bara Källarvalven. Det man hörde under rundan står
-     på spelkortet Ljud genom väggarna, och andetagen bakom väggen, näven
-     och skriket på egna kort. En strid som pågår hörs bara första rundan,
-     och bara högst tre rum bort (`strid_hors_rum` i `data/fallor.json`).
+     och i källarvalven bara Källarvalven. Färska spår i rummet står på
+     spelkortet Ljud genom väggarna, och andetagen bakom väggen, näven
+     och skriket på egna kort. Det som händer i ett annat rum hörs inte:
+     strider, fällor, drycker, portar och varelser märks bara i rummet
+     där de är (docs/bara-det-egna.md).
      I striden beskrivs varelsen helt första rundan och sedan kort
      (`kort_igen` i `data/monster.json`), som "det mångbenta". Texterna
      står under `har_*` i `data/texter.json` och `spar_efter` i

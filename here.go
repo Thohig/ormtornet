@@ -71,7 +71,6 @@ func (g *Game) tellRoom(p *Player) {
 	if !g.atGate {
 		defer g.heardCard(p, heard)
 	}
-	p.fightsBefore, p.fights = p.fights, nil
 	if p.Status != statusIn || p.Cellar > 0 || p.Dark > 0 || !g.inBounds(p.X, p.Y) {
 		return
 	}

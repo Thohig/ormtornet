@@ -140,7 +140,6 @@ func (g *Game) exchange(a, b *Player) {
 	// Duellen står först på kortet för slaget (docs/utan-loggen.md).
 	g.prefaceCard(a, g.data.Text("pvp_duell", "namn", b.Name))
 	g.prefaceCard(b, g.data.Text("pvp_duell", "namn", a.Name))
-	g.fightNoise(a, b)
 	if !aHits && !bHits {
 		g.soundTo(a, "parera")
 		g.soundTo(b, "parera")
@@ -172,7 +171,6 @@ func (g *Game) ambush(a, b *Player) {
 		g.lineCard(a, "vandrare", "pilgrim", b.Name, g.data.Text("klass_pilgrim_fred", "namn", b.Name), "dim", true)
 		return
 	}
-	g.fightNoise(a, b)
 	_, fleeing := dirCodes[b.Action]
 	guard := b.Action == actWait
 	always := fleeing && g.slowFeet(b)
@@ -282,11 +280,6 @@ func (g *Game) chronicleHit(a, b *Player, gold int, bakhall bool) {
 		key += "_byte"
 	}
 	g.chronicle(key, "namn", a.Name, "offer", b.Name, "guld", strconv.Itoa(gold))
-}
-
-// fightNoise låter resten av tornet höra striden.
-func (g *Game) fightNoise(a, b *Player) {
-	g.hearFight(a.X, a.Y, a, b)
 }
 
 // fightStirsSerpent: tornet känner när det blöder inuti det. Högst ett nytt

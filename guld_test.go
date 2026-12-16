@@ -72,8 +72,9 @@ func TestDeadGoldTakenOnEntering(t *testing.T) {
 	}
 }
 
-// Skriket: den som står bredvid hör det åt ett håll, de andra i vilken del
-// av tornet, och mynten hörs när den döda bar guld.
+// Skriket hörs bara av den som står i rummet, med mynten om den döda bar
+// guld. Grannen och den långt bort får inte veta något
+// (docs/bara-det-egna.md).
 func TestDeathScreamSaysWhere(t *testing.T) {
 	g, cs := gameOf(t, 3)
 	if g.phase != phasePlay {
@@ -82,8 +83,8 @@ func TestDeathScreamSaysWhere(t *testing.T) {
 	a, b, c := cs[0].player, cs[1].player, cs[2].player
 	x, y := g.center(), g.center()-1
 	putInRoom(g, a, x, y)
-	putInRoom(g, b, x+1, y)
-	putInRoom(g, c, 0, g.size-1)
+	putInRoom(g, b, x, y)
+	putInRoom(g, c, x+1, y)
 	a.Treasure = 30
 	for _, cl := range cs {
 		logs(cl)
@@ -91,27 +92,18 @@ func TestDeathScreamSaysWhere(t *testing.T) {
 	a.HP = 1
 	g.damage(a, 1, true)
 
-	next := strings.Join(logs(cs[1]), "\n")
-	far := strings.Join(logs(cs[2]), "\n")
-	region := g.data.region(x, y, g.size)
-	if !strings.Contains(next, "åt "+g.data.Riktningar[West]) || !strings.Contains(next, "mynt") {
-		t.Fatalf("grannen hörde: %s", next)
+	here := strings.Join(logs(cs[1]), "\n")
+	if !strings.Contains(here, a.Name) || !strings.Contains(strings.ToLower(here), "mynt") {
+		t.Fatalf("den i rummet såg: %s", here)
 	}
-	if !strings.Contains(far, region) || !strings.Contains(far, "mynt") {
-		t.Fatalf("den långt bort hörde: %s", far)
+	if next := logs(cs[2]); len(next) > 0 {
+		t.Fatalf("grannen hörde: %q", next)
 	}
 	if len(b.deaths) != 1 || b.deaths[0].x != x || !b.deaths[0].coins {
-		t.Fatalf("grannen minns %+v", b.deaths)
+		t.Fatalf("den i rummet minns %+v", b.deaths)
 	}
-	if len(c.deaths) != 1 || c.deaths[0].x != -1 || c.deaths[0].region != region {
-		t.Fatalf("den långt bort minns %+v", c.deaths)
-	}
-
-	// Utan guld hörs inga mynt.
-	b.HP = 1
-	g.damage(b, 1, true)
-	if far := strings.Join(logs(cs[2]), "\n"); strings.Contains(far, "mynt") {
-		t.Fatalf("mynt utan guld: %s", far)
+	if len(c.deaths) != 0 {
+		t.Fatalf("grannen minns %+v", c.deaths)
 	}
 }
 

@@ -323,7 +323,6 @@ func (g *Game) weary(m *Monster, next bool) int {
 func (g *Game) duel(p *Player, m *Monster) {
 	t := g.data.monsterType(m.Type)
 	m.did = actAttack
-	g.hearFight(p.X, p.Y, p)
 
 	w := g.weary(m, false)
 	playerHits := g.roll(g.hitChance(g.kraft(p), t.Forsvar, w))
@@ -503,7 +502,6 @@ func (g *Game) wanderMonsters() {
 			continue
 		}
 		g.stepMonster(m, dirs[g.rng.IntN(len(dirs))])
-		g.hear(m.X, m.Y, "ljud_varelse", "", "dim")
 	}
 }
 

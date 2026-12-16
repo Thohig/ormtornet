@@ -41,9 +41,10 @@ func TestSightMeetDeadAndEnd(t *testing.T) {
 	putInRoom(g, pa, 2, 3)
 	putInRoom(g, pb, 5, 3)
 
-	// Den döda spelaren ser inte de andra medan vandringen pågår.
+	// Den döda spelaren ser inte de andra medan vandringen pågår, och
+	// får inte ens veta att de finns (docs/bara-det-egna.md).
 	pa.Status = statusDead
-	if v := viewOf(g.stateFor(pa), pb); !v.Hidden {
+	if v := viewOf(g.stateFor(pa), pb); v.ID == pb.ID {
 		t.Fatal("den döda spelaren ser Bo")
 	}
 
@@ -176,6 +177,8 @@ func TestTrail(t *testing.T) {
 	}
 }
 
+// Det som händer i grannrummet hörs inte genom väggen
+// (docs/bara-det-egna.md).
 func TestNoiseThroughWall(t *testing.T) {
 	g, a, b := startTwo(t)
 	pa, pb := a.player, b.player
@@ -184,27 +187,8 @@ func TestNoiseThroughWall(t *testing.T) {
 	pa.Potions = 1
 	logs(b)
 	g.drink(pa)
-	got := logs(b)
-	if !containsPart(got, "söder") {
-		t.Fatalf("Bo hörde inte att Alva drack: %q", got)
-	}
-
-	// Längre bort hörs det inte.
-	putInRoom(g, pb, 1, 1)
-	pa.Potions = 1
-	logs(b)
-	g.drink(pa)
 	if got := logs(b); len(got) > 0 {
-		t.Fatalf("Bo hörde något långt bort: %q", got)
-	}
-
-	// Strid i grannrummet hörs med riktning i stället för del av tornet.
-	putInRoom(g, pb, 5, 4) // öster om Alva
-	logs(b)
-	g.hear(pa.X, pa.Y, "ljud_strid", "allmän text", "dim", pa)
-	got = logs(b)
-	if containsPart(got, "allmän text") || !containsPart(got, "väster") {
-		t.Fatalf("fel stridsljud: %q", got)
+		t.Fatalf("Bo hörde Alva dricka genom väggen: %q", got)
 	}
 }
 
@@ -304,9 +288,9 @@ func TestPortSound(t *testing.T) {
 	if pa.Status != statusOut {
 		t.Fatal("Alva kom inte ut")
 	}
-	// Porten ligger väster om Bo. Raden om att Alva har gått ut säger inte riktningen.
-	if !containsPart(logs(b), "väster") {
-		t.Fatal("Bo hörde inte porten")
+	// Bo står i grannrummet och hör inte porten (docs/bara-det-egna.md).
+	if got := logs(b); len(got) > 0 {
+		t.Fatalf("Bo hörde porten genom väggen: %q", got)
 	}
 }
 

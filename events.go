@@ -52,8 +52,6 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 		return
 	}
 	room := &g.rooms[p.Y][p.X]
-	region := g.data.region(p.X, p.Y, g.size)
-	roomName := g.roomShort(room)
 	room.Mark = t.Tecken
 	// Fjällamuletten tar nästa fälla. Tecknet syns ändå.
 	// Amulettens text står på fällans kort, inte på ett eget.
@@ -73,19 +71,6 @@ func (g *Game) trigger(p *Player, t *Trap, depth int) {
 	// Fällan har inget namn för spelarna: texten säger vad som händer.
 	text := pick(t.Texter)
 	g.trapCard(p, t, text, false)
-	general := ""
-	if other := pick(t.Andra); other != "" {
-		general = fill(other, "namn", p.Name, "region", region, "rum", roomName)
-	}
-	if t.ID == "eko" || t.ID == "klocka" {
-		// Ekot och klockan hörs lika i hela tornet.
-		if general != "" {
-			g.hearOthers(p, general, "info")
-		}
-	} else {
-		g.hear(p.X, p.Y, "ljud_falla", general, "info", p)
-	}
-
 	// Fällans ljud hörs bara i rummet.
 	g.soundTo(p, t.ID)
 	g.soundHere(p.X, p.Y, t.ID, p)
@@ -219,8 +204,6 @@ func (g *Game) leaveCellar(p *Player) {
 	g.noticeTrail(p)
 	g.pickUp(p)
 	g.hornListen(p)
-	// De andra hör luckan, utan namn, på kortet Ljud genom väggarna.
-	g.hearOthers(p, g.data.Text("kallare_ut_andra", "region", g.data.region(p.X, p.Y, g.size)), "info")
 	g.announceMonster(p)
 }
 
@@ -263,5 +246,4 @@ func (g *Game) drink(p *Player) {
 		text += " " + g.data.Text("drick_gift")
 	}
 	g.cardLog(p, gameCard{Slag: "dryck", Bild: "dryck", Rubrik: g.data.Text("kort_drack"), Text: text})
-	g.hear(p.X, p.Y, "ljud_drick", "", "dim", p)
 }

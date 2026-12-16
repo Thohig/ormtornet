@@ -343,27 +343,25 @@ type Player struct {
 	wishLost    string  // den som fick klassen vandraren önskade, för inträdeskortet
 	items       []*Item // föremål i väskan
 
-	lastDone     time.Time // senast människan gjorde något eller kom in (rosterna.go)
-	safeDraw     bool      // nästa näve väcker inte ormen (klockslaget i tornhandelser.go)
-	breathAt     [2]int    // rummet där vandraren senast hörde andetagen genom väggen, x+1 och y+1
-	X, Y         int
-	client       *Client
-	Ready        bool
-	aiVote       int    // vandrare i allt, med AI-spelarna, som människan röstade på; 0 är ingen röst (klivin.go)
-	seedVote     uint64 // fröet människan röstade på i lobbyn, 0 för ingen röst (frovalet.go)
-	Action       string
-	Treasure     int
-	Status       string
-	Seen         map[string]bool // fällor och varelser spelaren har mött
-	seenOrder    []string        // samma sak i den ordning hen mötte dem (see)
-	told         told            // vad vandraren senast fick veta om sitt rum (here.go)
-	roundRoom    *roomMsg        // rumsblocket den här rundan, för Din vandring
-	heard        []string        // det vandraren har hört under rundan (sounds.go)
-	fights       map[string]bool // strider vandraren har hört den här rundan (sounds.go)
-	fightsBefore map[string]bool // och förra rundan
-	trapNow      string          // fällan som slog till mot vandraren under rundan; loggen har redan sagt det (here.go)
-	known        [][]bool        // rum vandraren själv har varit i, det enda den ser på kartan
-	bot          *botBrain       // satt för datorstyrda vandrare
+	lastDone  time.Time // senast människan gjorde något eller kom in (rosterna.go)
+	safeDraw  bool      // nästa näve väcker inte ormen (klockslaget i tornhandelser.go)
+	breathAt  [2]int    // rummet där vandraren senast hörde andetagen genom väggen, x+1 och y+1
+	X, Y      int
+	client    *Client
+	Ready     bool
+	aiVote    int    // vandrare i allt, med AI-spelarna, som människan röstade på; 0 är ingen röst (klivin.go)
+	seedVote  uint64 // fröet människan röstade på i lobbyn, 0 för ingen röst (frovalet.go)
+	Action    string
+	Treasure  int
+	Status    string
+	Seen      map[string]bool // fällor och varelser spelaren har mött
+	seenOrder []string        // samma sak i den ordning hen mötte dem (see)
+	told      told            // vad vandraren senast fick veta om sitt rum (here.go)
+	roundRoom *roomMsg        // rumsblocket den här rundan, för Din vandring
+	heard     []string        // det vandraren har hört under rundan (sounds.go)
+	trapNow   string          // fällan som slog till mot vandraren under rundan; loggen har redan sagt det (here.go)
+	known     [][]bool        // rum vandraren själv har varit i, det enda den ser på kartan
+	bot       *botBrain       // satt för datorstyrda vandrare
 
 	awayRound int  // rundan då människan lämnade mitt i vandringen, 0 om den är här
 	takenOver bool // en AI-spelare styr vandraren medan människan är borta
@@ -2155,7 +2153,6 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 				g.lineCard(o, "andra_ut", "ut", p.Name, g.data.Text("andra_ut", "namn", p.Name), "info", true)
 			}
 		}
-		g.hear(p.X, p.Y, "ljud_port", "", "dim", p)
 		return
 	}
 	if !room.Doors[d] {

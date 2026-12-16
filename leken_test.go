@@ -137,8 +137,8 @@ func TestDarkCards(t *testing.T) {
 	if pa.Treasure != gold+g.data.Leken.KallaGuldet {
 		t.Fatalf("det kalla guldet gav %d", pa.Treasure-gold)
 	}
-	if !containsPart(logs(b), g.data.DeckText("kalla_guldet_andra", "horn", g.hornToward(pb.X, pb.Y, pa.X, pa.Y))) {
-		t.Fatal("Bo hörde inte mynten")
+	if got := logs(b); len(got) > 0 {
+		t.Fatalf("Bo hörde mynten i ett annat rum: %q", got)
 	}
 
 	g.monsters = nil

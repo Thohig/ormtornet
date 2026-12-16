@@ -256,9 +256,6 @@
       "seger": [
         "Du har besegrat {monster} och tar {guld} guld."
       ],
-      "strid_andra": [
-        "Stridsljud hörs i tornets {region} del."
-      ],
       "monster_kommer": [
         "{Monster} glider in i rummet."
       ],

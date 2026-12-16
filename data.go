@@ -40,9 +40,6 @@ type Trap struct {
 	Tecken string   `json:"tecken"`
 	Bild   string   `json:"bild"` // spelkortets motiv (web/kort.js); utan bild gäller id:t
 	Texter []string `json:"texter"`
-	// Andra är det de andra vandrarna hör, utan att få veta vem eller var
-	// i rummet det hände.
-	Andra []string `json:"andra"`
 	// SparEfter är det man ser i rummet efter att fällan har slagit till,
 	// i rumsblocket (here.go). Fällans namn sägs inte där.
 	SparEfter []string `json:"spar_efter"`
@@ -55,11 +52,6 @@ type Rules struct {
 	Liv        int `json:"liv"`
 	DryckHelar int `json:"dryck_helar"`
 	SparRundor int `json:"spar_rundor"` // hur många rundor spåren efter en vandrare syns
-	// StridHorsRum: en strid hörs av den som står högst så många rum bort
-	// (räknat längs raderna och kolumnerna), så att striderna i andra
-	// delar av tornet inte fyller kortet Ljud genom väggarna. 0 är hela
-	// tornet.
-	StridHorsRum int `json:"strid_hors_rum"`
 	// Solen sjunker SolFortareSteg handsbredder per runda i stället för en
 	// när minst SolFortareAndel av vandrarna är ute eller döda och minst en
 	// av dem är en människa, så att de inte väntar så länge (provspelet

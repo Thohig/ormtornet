@@ -1,53 +1,9 @@
 package main
 
-// Spår och ljud genom väggarna. När vandrarna inte ser varandra kan de
-// ändå ana var de andra är: färska fotspår i ett rum, och ljud från
-// grannrummen med riktning men utan namn.
+// Spåren i rummet. Det som händer i ett annat rum hörs inte
+// (docs/bara-det-egna.md), men färska fotspår i det egna rummet syns.
 
 import "slices"
-
-// hear låter de andra vandrarna höra något som händer i rummet (x, y). Den
-// som står i ett grannrum hör texten key med riktningen
-// dit. Alla andra får general, om den inte är tom.
-func (g *Game) hear(x, y int, key, general, class string, skip ...*Player) {
-	for _, o := range g.players {
-		if o == nil || slices.Contains(skip, o) {
-			continue
-		}
-		if dir, ok := g.hearsFrom(o, x, y); ok {
-			g.hearTo(o, g.data.Text(key, "riktning", dir), class)
-		} else if general != "" {
-			g.hearTo(o, general, class)
-		}
-	}
-}
-
-// hearFight låter de andra höra en strid i rummet (x, y), som hear. En
-// strid som pågår hörs bara första rundan: den som hörde samma strid förra
-// rundan hör den inte igen förrän den har tystnat och börjat om. Den som
-// står längre bort än strid_hors_rum rum hör den inte alls.
-func (g *Game) hearFight(x, y int, skip ...*Player) {
-	general := g.data.MonsterText("strid_andra", "region", g.data.region(x, y, g.size))
-	key := "strid:" + itoa(x) + "," + itoa(y)
-	for _, o := range g.players {
-		if o == nil || slices.Contains(skip, o) {
-			continue
-		}
-		if o.fights == nil {
-			o.fights = map[string]bool{}
-		}
-		heard := o.fights[key] || o.fightsBefore[key]
-		o.fights[key] = true
-		if heard {
-			continue
-		}
-		if dir, ok := g.hearsFrom(o, x, y); ok {
-			g.hearTo(o, g.data.Text("ljud_strid", "riktning", dir), "dim")
-		} else if far := g.data.Regler.StridHorsRum; far <= 0 || abs(o.X-x)+abs(o.Y-y) <= far {
-			g.hearTo(o, general, "dim")
-		}
-	}
-}
 
 // hearTo låter o höra text. Under rundan samlas ljuden på kortet Ljud
 // genom väggarna (heardCard i here.go), en gång var; annars blir de ett
@@ -64,15 +20,6 @@ func (g *Game) hearTo(o *Player, text, class string) {
 	}
 	if o.Status == statusIn {
 		g.cardLog(o, gameCard{Slag: "ljud", Bild: "ljud", Rubrik: g.data.Text("kort_ljud"), Text: text})
-	}
-}
-
-// hearOthers låter alla utom p höra text, som hearTo.
-func (g *Game) hearOthers(p *Player, text, class string) {
-	for _, o := range g.players {
-		if o != nil && o != p {
-			g.hearTo(o, text, class)
-		}
 	}
 }
 

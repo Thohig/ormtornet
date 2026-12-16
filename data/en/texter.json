@@ -1037,26 +1037,6 @@
     "spar_ut": [
       "Fresh footprints lead out through the gate."
     ],
-    "ljud_strid": [
-      "From the room to the {riktning} come sounds of fighting.",
-      "Through the wall to the {riktning} you hear blows and a scream."
-    ],
-    "ljud_falla": [
-      "Something crashes in the room to the {riktning}.",
-      "A scream comes through the wall to the {riktning}, and then all is quiet."
-    ],
-    "ljud_port": [
-      "To the {riktning} a gate creaks, and a draught of cold air passes through the room.",
-      "Through the wall to the {riktning} a gate slams shut. Someone has gone out."
-    ],
-    "ljud_varelse": [
-      "Something drags itself along in the room to the {riktning}.",
-      "Through the wall to the {riktning} you hear claws on stone. Something is moving there."
-    ],
-    "ljud_drick": [
-      "In the room to the {riktning} a cork is pulled from a bottle. Someone is drinking.",
-      "Through the wall to the {riktning} you hear a few quick gulps."
-    ],
     "synlighet_egen": [
       "The tower is large and dark. You see the other wanderers only when you stand in the same room, and your map shows only the rooms you have passed through yourself. You may tell one another what you have seen, but no one has to tell the truth."
     ],

@@ -171,9 +171,6 @@
       "seger": [
         "You have defeated {monster} and take {guld} gold."
       ],
-      "strid_andra": [
-        "Sounds of fighting in the {region} part of the tower."
-      ],
       "monster_kommer": [
         "{Monster} glides into the room."
       ],

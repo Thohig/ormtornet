@@ -10,9 +10,6 @@
       "texter": [
         "A screech above you, and a grate of spiked iron bars crashes down in the doorway behind you. It takes time to prise it open.",
         "The grate slams down. The bars curve inwards and are almost sharp at the tips. You are stuck for a while."
-      ],
-      "andra": [
-        "Iron strikes stone somewhere in the {region} part of the tower."
       ]
     },
     {
@@ -24,9 +21,6 @@
       "texter": [
         "The floor gives way beneath you. You fall into the cellar vaults, where it is dark, damp and cramped.",
         "The flagstones sink as if they were soft, and you slide down through a hole in the floor. Below there is nothing but dark, narrow vaults."
-      ],
-      "andra": [
-        "A dull crash in the {region} part of the tower. Then silence."
       ]
     },
     {
@@ -38,9 +32,6 @@
       "texter": [
         "The room begins to turn with a slow, grinding sound. You lose your footing and are pushed out through an opening.",
         "The walls draw together and twist. When it is over, you are somewhere else."
-      ],
-      "andra": [
-        "A grinding sound in the {region} part of the tower."
       ]
     },
     {
@@ -52,8 +43,7 @@
       "texter": [
         "A click underfoot. Arrows whistle out of small holes in the wall. Two of them strike.",
         "Arrows shoot out of the wall. They are not wood but something bone-white and curved."
-      ],
-      "andra": []
+      ]
     },
     {
       "id": "dimma",
@@ -64,8 +54,7 @@
       "texter": [
         "A yellow-green mist wells up from the cracks in the floor. It smells sweet and burns the lungs. The poison stays in the body.",
         "The mist is warm and damp, like a breath. You cough, and the bitter taste lingers long after."
-      ],
-      "andra": []
+      ]
     },
     {
       "id": "ormgrop",
@@ -76,9 +65,6 @@
       "texter": [
         "You step into a pit full of small snakes. They bite and coil round your ankles before you get free.",
         "The pit teems with snakes, thin as worms. They bite, and it takes time to climb out."
-      ],
-      "andra": [
-        "A hissing in the {region} part of the tower, as of a hundred small snakes."
       ]
     },
     {
@@ -90,8 +76,7 @@
       "texter": [
         "A vast, translucent skin hangs across the room like a sail. You get tangled in it. The scales rustle against each other.",
         "A shed snakeskin, so large it fills the whole room. It clings to you and you must tear yourself free."
-      ],
-      "andra": []
+      ]
     },
     {
       "id": "klocka",
@@ -102,9 +87,6 @@
       "texter": [
         "You knock against a great bell hanging from the ceiling. The toll runs through the whole tower, and through the slits you see the sun sink swiftly.",
         "A bell tolls by itself as you step in. The light outside turns redder at once."
-      ],
-      "andra": [
-        "A bell tolls somewhere in the tower. The light through the slits turns redder. The sun sinks faster."
       ]
     },
     {
@@ -116,8 +98,7 @@
       "texter": [
         "A warm gust passes through the room and your lantern goes out. You see nothing. You must grope your way.",
         "Something breathes out, and your flame flutters and dies. The darkness is complete."
-      ],
-      "andra": []
+      ]
     },
     {
       "id": "eko",
@@ -128,9 +109,6 @@
       "texter": [
         "Your step echoes, and the echo goes on and grows until the whole tower rings. Now everyone knows where you are.",
         "The room catches every sound and throws it out into the passages. Everyone in the tower hears where you stand."
-      ],
-      "andra": [
-        "An echo rolls through the tower. {namn} is in {rum}, in the {region} part of the tower."
       ]
     },
     {
@@ -144,9 +122,6 @@
       "texter": [
         "You step straight into a shallow, fizzing pool. The liquid splashes into your bag, and the coins dissolve like sugar.",
         "The pool looks like water until it starts to fizz around your boots. When you climb out, your bag is lighter."
-      ],
-      "andra": [
-        "Something fizzes in the {region} part of the tower, like iron dropped in acid."
       ]
     },
     {
@@ -160,9 +135,6 @@
       "texter": [
         "The floor opens like a jaw, and two rows of pointed stones bite around your foot. It takes a while to prise it loose.",
         "The stones in the floor rise with a click and grip your leg. You get it loose, but not at once."
-      ],
-      "andra": [
-        "Stone strikes stone in the {region} part of the tower, like a jaw snapping shut."
       ]
     }
   ],
@@ -214,9 +186,6 @@
     ],
     "kallare_ut": [
       "You find a stair and climb up out of the cellar vaults. You are in {rum}."
-    ],
-    "kallare_ut_andra": [
-      "Something scrapes beneath the floor in the {region} part of the tower, and a hatch slams shut."
     ],
     "morker_nytt": [
       "You grope your way into a room you cannot see."

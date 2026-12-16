@@ -3,7 +3,6 @@
     "liv": 7,
     "dryck_helar": 2,
     "spar_rundor": 3,
-    "strid_hors_rum": 3,
     "sol_fortare_andel": 0.5,
     "sol_fortare_steg": 2,
     "kallare_upp_inom": 3,
@@ -30,9 +29,6 @@
       "texter": [
         "Ett gnissel ovanför dig, och ett galler av spetsiga järnstänger rasar ner i dörröppningen bakom dig. Det tar tid att bända upp det.",
         "Gallret slår ner med en smäll. Stängerna är krökta inåt och nästan vassa i spetsarna. Du sitter fast en stund."
-      ],
-      "andra": [
-        "Järn slår mot sten någonstans i tornets {region} del."
       ]
     },
     {
@@ -49,9 +45,6 @@
       "texter": [
         "Golvet ger efter under dig. Du faller ner i källarvalven, där det är mörkt, fuktigt och trångt.",
         "Plattorna sjunker som om de vore mjuka, och du glider ner genom ett hål i golvet. Nedanför finns bara mörka, smala valv."
-      ],
-      "andra": [
-        "Ett dovt brak hörs i tornets {region} del. Sedan är det tyst."
       ]
     },
     {
@@ -66,9 +59,6 @@
       "texter": [
         "Rummet börjar vrida sig med ett långsamt, malande ljud. Du tappar fotfästet och knuffas ut genom en öppning.",
         "Väggarna drar ihop sig och vrider sig. När det är över är du någon annanstans."
-      ],
-      "andra": [
-        "Ett malande ljud hörs i tornets {region} del."
       ]
     },
     {
@@ -84,8 +74,7 @@
       "texter": [
         "Ett klick under foten. Pilar viner ut ur små hål i väggen. Två av dem träffar.",
         "Pilar skjuter ut ur väggen. De är inte av trä utan av något benvitt och böjt."
-      ],
-      "andra": []
+      ]
     },
     {
       "id": "dimma",
@@ -101,8 +90,7 @@
       "texter": [
         "En gulgrön dimma väller upp ur springorna i golvet. Den luktar sött och svider i lungorna. Giftet stannar i kroppen.",
         "Dimman är varm och fuktig, som en utandning. Du hostar, och det smakar bittert långt efter."
-      ],
-      "andra": []
+      ]
     },
     {
       "id": "ormgrop",
@@ -118,9 +106,6 @@
       "texter": [
         "Du trampar ner i en grop full av små ormar. De biter och slingrar sig runt anklarna innan du kommer loss.",
         "Gropen kryllar av ormar, tunna som maskar. De biter, och det tar tid att ta sig upp."
-      ],
-      "andra": [
-        "Ett väsande hörs i tornets {region} del, som av hundra små ormar."
       ]
     },
     {
@@ -136,8 +121,7 @@
       "texter": [
         "Ett väldigt, genomskinligt skinn hänger över rummet som ett segel. Du trasslar in dig i det. Fjällen prasslar mot varandra.",
         "Ett ömsat ormskinn, så stort att det fyller hela rummet. Det klibbar fast vid dig och du får slita dig loss."
-      ],
-      "andra": []
+      ]
     },
     {
       "id": "klocka",
@@ -152,9 +136,6 @@
       "texter": [
         "Du stöter i en väldig klocka som hänger i taket. Klangen går genom hela tornet, och genom gluggarna ser du solen sjunka hastigt.",
         "En klocka slår av sig själv när du kliver in. Ljuset utanför blir genast rödare."
-      ],
-      "andra": [
-        "En klocka slår någonstans i tornet. Ljuset genom gluggarna blir rödare. Solen sjunker fortare."
       ]
     },
     {
@@ -170,8 +151,7 @@
       "texter": [
         "En varm vindpust drar genom rummet och lyktan slocknar. Du ser ingenting. Du får treva dig fram.",
         "Något andas ut, och din låga fladdrar och dör. Mörkret är totalt."
-      ],
-      "andra": []
+      ]
     },
     {
       "id": "eko",
@@ -185,9 +165,6 @@
       "texter": [
         "Ditt steg ekar, och ekot fortsätter och växer tills hela tornet ljuder. Nu vet alla var du är.",
         "Rummet fångar varje ljud och kastar ut det i gångarna. Alla i tornet hör var du står."
-      ],
-      "andra": [
-        "Ett eko rullar genom tornet. {namn} är i {rum}, i tornets {region} del."
       ]
     },
     {
@@ -205,9 +182,6 @@
       "texter": [
         "Du kliver rakt ner i en grund pöl som fräser. Vätskan stänker upp i väskan, och mynten löses upp som socker.",
         "Pölen ser ut som vatten tills den börjar fräsa runt kängorna. När du kommer upp är väskan lättare."
-      ],
-      "andra": [
-        "Något fräser i tornets {region} del, som när järn läggs i syra."
       ]
     },
     {
@@ -226,9 +200,6 @@
       "texter": [
         "Golvet öppnar sig som en käft, och två rader spetsiga stenar biter om din fot. Det tar en stund att bända loss den.",
         "Stenarna i golvet reser sig med ett klick och griper om benet. Du får loss det, men inte genast."
-      ],
-      "andra": [
-        "Sten slår mot sten i tornets {region} del, som när en käft slår igen."
       ]
     }
   ],
@@ -280,9 +251,6 @@
     ],
     "kallare_ut": [
       "Du hittar en trappa och kliver upp ur källarvalven. Du är i {rum}."
-    ],
-    "kallare_ut_andra": [
-      "Något skrapar under golvet i tornets {region} del, och en lucka slår igen."
     ],
     "morker_nytt": [
       "Du trevar dig in i ett rum du inte kan se."
