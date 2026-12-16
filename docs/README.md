@@ -19,6 +19,9 @@ senare ändringar står i [andringar.md](andringar.md).
   i varje nytt rum ur rummens lek, med striderna, kammaren, spelkorten och
   tre lekar med var sin klocka. Byggs från 2026-12-15; tabellen Steg säger
   hur långt det har kommit.
+- [bara-det-egna.md](bara-det-egna.md): förslaget att spelkorten bara
+  handlar om det egna och det man ser i sitt rum, utan ljud och skrik från
+  andra rum, så att man inte vet hur det går för de andra. Inget är byggt.
 - [chanskort.md](chanskort.md): förslaget att en lek som hela tornet
   delar ersätter sökandet, med klasserna och striderna. Inget är byggt.
 - [blender.md](blender.md): förslaget att modellera figurerna i Blender.
