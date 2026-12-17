@@ -409,11 +409,23 @@ func TestClassesRepeatWhenAllTaken(t *testing.T) {
 	}
 }
 
-// Pilgrimen får en ledtråd mitt emellan de vanliga, så att ledtrådarna
-// blir dubbelt så många.
-func TestPilgrimClues(t *testing.T) {
+// Pilgrimen håller garden bättre än de andra, och får inga extra
+// ledtrådar mitt emellan de vanliga.
+func TestPilgrimGuard(t *testing.T) {
 	g, pa, pb := withClass(t, "pilgrim")
-	putInRoom(g, pa, g.center(), g.center())
+	garden := g.data.Monster.Traff.Garden
+	if got := g.guardMod(pb, actWait); got != garden {
+		t.Fatalf("garden för en annan klass: %d, vill ha %d", got, garden)
+	}
+	if got := g.guardMod(pa, actWait); got >= garden {
+		t.Fatalf("pilgrimens garde %d är inte starkare än %d", got, garden)
+	}
+	if g.guardMod(pa, actDrink) != g.guardMod(pb, actDrink) {
+		t.Fatal("pilgrimen ska bara skiljas åt när hen håller garden")
+	}
+
+	// I samma rum får båda lika många ledtrådar.
+	putInRoom(g, pa, 0, 0)
 	putInRoom(g, pb, 0, 0)
 	n := g.data.Avslojande.LedtradVarNRunda
 	g.level, g.round = 2, n/2
@@ -423,16 +435,17 @@ func TestPilgrimClues(t *testing.T) {
 	g.resolving = true
 	pa.roundCards, pb.roundCards = nil, nil
 	g.updateLevel()
-	clue := func(p *Player) bool {
+	clues := func(p *Player) int {
+		k := 0
 		for _, c := range p.roundCards {
 			if c.Slag == "ledtrad" {
-				return true
+				k++
 			}
 		}
-		return false
+		return k
 	}
-	if !clue(pa) || clue(pb) {
-		t.Fatalf("ledtråd till pilgrimen %v, till den andra %v", clue(pa), clue(pb))
+	if clues(pa) != clues(pb) {
+		t.Fatalf("ledtrådar till pilgrimen %d, till den andra %d", clues(pa), clues(pb))
 	}
 }
 

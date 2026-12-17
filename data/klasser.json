@@ -90,13 +90,15 @@
       "namn": "Pilgrimen",
       "kort": "pilgrimen",
       "beskrivning": "Har gått hela vägen för att se tornet med egna ögon. Tror att det har något att berätta.",
-      "styrka": "Får ledtrådar om tornet dubbelt så ofta, en dryck varje gång tornet förändras, och känner igen förbannade föremål och låter dem ligga.",
+      "styrka": "Håller garden bättre än någon annan och är mycket svår att träffa när hen väntar i strid. Får en dryck varje gång tornet förändras, och känner igen förbannade föremål och låter dem ligga.",
       "svaghet": "Lyfter aldrig vapen mot andra vandrare: kan bara värja sig.",
       "liv": 0,
       "kraft": 0,
       "forsvar": 3,
       "drycker": 1,
-      "varden": {}
+      "varden": {
+        "garden": -15
+      }
     }
   ],
 

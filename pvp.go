@@ -174,7 +174,7 @@ func (g *Game) ambush(a, b *Player) {
 	_, fleeing := dirCodes[b.Action]
 	guard := b.Action == actWait
 	always := fleeing && g.slowFeet(b)
-	if !always && !g.roll(g.hitChance(g.kraft(a), g.forsvar(b), g.guardMod(b.Action))) {
+	if !always && !g.roll(g.hitChance(g.kraft(a), g.forsvar(b), g.guardMod(b, b.Action))) {
 		g.soundTo(a, "parera")
 		if guard {
 			g.lineCard(a, "vandrare", "", b.Name, g.data.Text("pvp_garden_miss", "namn", b.Name), "dim", true)

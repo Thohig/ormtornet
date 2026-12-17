@@ -4,6 +4,18 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som
 spelar.
 
+## 2026-12-17
+
+### Pilgrimen håller garden i stället för att få fler ledtrådar
+
+- Pilgrimen får inte längre ledtrådar dubbelt så ofta. Ledtrådarna gav
+  bara berättelse och ingen fördel i spelet.
+- I stället håller pilgrimen garden bättre än någon annan: när hen väntar
+  i strid är det 15 procentenheter svårare att träffa henom än andra som
+  håller garden (`garden` under pilgrimens `varden` i
+  `data/klasser.json`, `guardMod` i `monster.go`). Det gäller både mot
+  varelser och mot vandrare.
+
 ## 2026-12-16
 
 ### Buggar som rättades efter en genomgång av koden

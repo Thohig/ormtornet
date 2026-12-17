@@ -51,13 +51,8 @@ func (g *Game) updateLevel() {
 	if g.level == 1 && g.round == n {
 		g.dealEchoes(nil)
 	}
-	switch {
-	case g.round%n == 0:
+	if g.round%n == 0 {
 		note(g.dealClues(g.data.Avslojande.Ledtradar, "ledtrad", "info"))
-	case g.round%n == n/2:
-		// Pilgrimen får ledtrådar dubbelt så ofta: en till mitt emellan.
-		pilgrim := func(p *Player) bool { return g.is(p, "pilgrim") }
-		note(g.dealCluesTo(g.data.Avslojande.Ledtradar, "ledtrad", "info", pilgrim))
 	}
 }
 

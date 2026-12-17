@@ -480,7 +480,7 @@ igen.
 | Örtkvinnan | 0 / 2 | börjar med två drycker, en dryck ger tre liv, en dryck hon hittar ger ett liv genast, tål gift | tappar mycket mer skatt när ormen vaknar |
 | Kartritaren | 0 / 2 | ser det dolda i sitt eget rum: fällan i tid så att hen kliver förbi (utom i mörker), en egen chans (en på fyra) till en hemlig gång i ett nytt rum, utöver rummens lek, och dörrarna också i mörker | flyr hen ur en strid träffar slaget mot ryggen alltid |
 | Ormtjusaren | 2 / 2 | känner ormens värme ett rum längre bort än andra, ser i kammaren hur många vakna-kort som är kvar, ormen skadar inte hen när den vaknar | får hälften av guldet på ett myntkort i rummens lek |
-| Pilgrimen | 0 / 3 | ledtrådar dubbelt så ofta, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
+| Pilgrimen | 0 / 3 | starkare garde, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
 
 Kraft är hur lätt klassen träffar i strid och Försvar hur svår den är att
 träffa (se Strider). Namn, beskrivningar, texter och siffror står i `data/klasser.json`. Vad
