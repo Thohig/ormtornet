@@ -1,142 +1,163 @@
-# Dokumenten
+# The documents
 
-Förslagen, besluten och provspelen bakom Ormtornet. README i roten
-beskriver spelet som det är; här står varför det blev så. Ett dokument
-som säger "Allt är byggt" beskriver förslaget som det byggdes, och
-senare ändringar står i [andringar.md](andringar.md).
+The proposals, decisions and play-tests behind The Serpent Tower
+(Ormtornet). The README in the root describes the game as it is; here is
+why it turned out that way. A document that says "Allt är byggt"
+(everything is built) describes the proposal as it was built, and later
+changes are in [andringar.md](andringar.md).
 
-## Arbetet
+**The documents are in Swedish.** Only this list and the README in the
+root are in English. The list says what every document is about.
 
-- [att-gora.md](att-gora.md): det som ska provas och justeras, det som
-  återstår av förslagen och nya idéer. Inget där är bestämt.
-- [andringar.md](andringar.md): vad som är nytt, nyast först, med
-  november 2026 i [andringar/2026-11.md](andringar/2026-11.md).
-- [ideer.md](ideer.md): idéer för framtida utbyggnad, spånade
-  2026-11-25. Inget är bestämt.
-- [klasserna-efter-matningen.md](klasserna-efter-matningen.md): Kraft 1
-  för Kartritaren och Örtkvinnan, efter mätningen. Byggt 2026-12-19.
-- [bygg-forst.md](bygg-forst.md): planen för de sex punkterna under Bygg
-  först i att-gora.md, med nyttan av varje. Allt är byggt (2026-12-15).
-- [rummens-lek.md](rummens-lek.md): det samlade förslaget om B, ett kort
-  i varje nytt rum ur rummens lek, med striderna, kammaren, spelkorten och
-  tre lekar med var sin klocka. Byggs från 2026-12-15; tabellen Steg säger
-  hur långt det har kommit.
-- [fler-kort-i-leken.md](fler-kort-i-leken.md): åtta nya kort i rummens
-  lek, fem goda och tre mörka. Byggt 2026-12-19, alla fyra steg.
-- [bara-det-egna.md](bara-det-egna.md): förslaget att spelkorten bara
-  handlar om det egna och det man ser i sitt rum, utan ljud och skrik från
-  andra rum, så att man inte vet hur det går för de andra. Byggt
-  2026-12-16, alla tio steg.
-- [kartritaren.md](kartritaren.md): förslaget om en starkare Kartritare
-  efter bara det egna, med åtta alternativ mätta i simuleringen. G, att
-  hen ser fällan i sitt rum, byggdes 2026-12-16.
-- [kistan.md](kistan.md): förslaget att kistan med två lås får ett lås
-  per vandrare, så att den går upp utan att två möts. Byggt 2026-12-16.
-- [chanskort.md](chanskort.md): förslaget att en lek som hela tornet
-  delar ersätter sökandet, med klasserna och striderna. Inget är byggt.
-- [blender.md](blender.md): förslaget att modellera figurerna i Blender.
-  Inget är byggt; det vilar.
-- [figurer-ur-blender.md](figurer-ur-blender.md): provet med Legoknekten
-  från skulpturen i Blender till three.js (`modeller/figurer/`), och
-  förslaget att ta in figurerna på kartan. Inget är byggt i spelet.
-- [vandrarnas-grafik.md](vandrarnas-grafik.md): förslaget att göra
-  vandrarna på kartan lättare att se och läsa: ljuset och färgen, klassen
-  i siluetten, rörelserna, tillstånden och säcken, och varelsernas och
-  ormens rörelser, med en bedömning av
-  Blender och GIMP, och skisser i
-  [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html). Inget
-  är byggt.
-- [fria-modeller.md](fria-modeller.md): fria modeller (KayKit, Quaternius,
-  Kenney) för vandrarna och varelserna, licenserna, vad som saknas och vad
-  Blender och GIMP kan göra för att de ska passa. Inget är nedladdat.
-- [ledtradarna.md](ledtradarna.md): ledtrådarna efter det egna:
-  förklaringarna som saknades, en egen nivå för ledtrådarna och ledtrådar
-  som hör till det man har varit med om. Byggt 2026-12-16.
-- [du-forstar-och-sanningen.md](du-forstar-och-sanningen.md): förslaget
-  att lägga kortet Du förstår i kortet Sanningen i slutet, för alla, i
-  stället för på nivå 4. Byggt 2026-12-15.
-- [introt-i-blender.md](introt-i-blender.md): introts torn renderat i
-  Blender, som lager under molnen och regnet, och samma torn bakom salen.
-  Byggt 2026-12-14.
-- [klassen-i-lobbyn.md](klassen-i-lobbyn.md): förslaget att välja klass
-  i lobbyn som en önskan, som tornet fördelar när vandringen börjar. Byggt
-  2026-12-14.
-- [salen-och-lobbyn.md](salen-och-lobbyn.md): förslaget att slå ihop
-  salen och lobbyn till en vy, med listan till vänster och det valda
-  tornet till höger. Byggt 2026-12-14.
-- [tecknen-som-ikoner.md](tecknen-som-ikoner.md): förslaget att ge
-  tecknen ikoner från spelkortens motiv och ett märke när ett värde
-  ändras. Byggt 2026-12-14.
-- [panelen-som-kort.md](panelen-som-kort.md): förslaget att ersätta
-  vandringspanelen med kort på ett bord, och att kombinera spelkort, med
-  skisser i [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html)
-  och alternativet att också minikartan och tecknen blir kort i
-  [skisser/allt-som-kort.html](skisser/allt-som-kort.html).
-  Allt byggdes och togs bort 2026-12-14, och vandringspanelen kom
-  tillbaka; Så blev det står sist.
+## The work
 
-## Tornen i molnet
+- [att-gora.md](att-gora.md): what is to be tried and adjusted, what
+  remains of the proposals, and new ideas. Nothing there is decided.
+- [andringar.md](andringar.md): what is new, newest first, with November
+  2026 in [andringar/2026-11.md](andringar/2026-11.md).
+- [ideer.md](ideer.md): ideas for future expansion, brainstormed
+  2026-11-25. Nothing is decided.
+- [klasserna-efter-matningen.md](klasserna-efter-matningen.md): Strength 1
+  for the Mapmaker and the Herbwife, after the measurement. Built
+  2026-12-19.
+- [bygg-forst.md](bygg-forst.md): the plan for the six points under Bygg
+  först (build first) in att-gora.md, with the benefit of each. Everything
+  is built (2026-12-15).
+- [rummens-lek.md](rummens-lek.md): the collected proposal about B, a card
+  in every new room from the deck of rooms, with the fights, the chamber,
+  the game cards and three decks with a clock each. Built from 2026-12-15;
+  the table Steg (steps) says how far it has come.
+- [fler-kort-i-leken.md](fler-kort-i-leken.md): eight new cards in the
+  deck of rooms, five good and three dark. Built 2026-12-19, all four
+  steps.
+- [bara-det-egna.md](bara-det-egna.md): the proposal that the game cards
+  are only about your own and what you see in your room, without sounds
+  and screams from other rooms, so that you do not know how the others are
+  doing. Built 2026-12-16, all ten steps.
+- [kartritaren.md](kartritaren.md): the proposal for a stronger Mapmaker
+  after bara det egna, with eight alternatives measured in the simulation.
+  G, that they see the trap in their room, was built 2026-12-16.
+- [kistan.md](kistan.md): the proposal that the chest with two locks gets
+  one lock per wanderer, so that it opens without two meeting. Built
+  2026-12-16.
+- [chanskort.md](chanskort.md): the proposal that a deck shared by the
+  whole tower replaces the searching, with the classes and the fights.
+  Nothing is built.
+- [blender.md](blender.md): the proposal to model the figures in Blender.
+  Nothing is built; it is on hold.
+- [figurer-ur-blender.md](figurer-ur-blender.md): the trial with the
+  Sellsword from the sculpture in Blender to three.js
+  (`modeller/figurer/`), and the proposal to bring the figures onto the
+  map. Nothing is built in the game.
+- [vandrarnas-grafik.md](vandrarnas-grafik.md): the proposal to make the
+  wanderers on the map easier to see and read: the light and the colour,
+  the class in the silhouette, the movements, the conditions and the sack,
+  and the movements of the creatures and the serpent, with an assessment
+  of Blender and GIMP, and sketches in
+  [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html).
+  Nothing is built.
+- [fria-modeller.md](fria-modeller.md): free models (KayKit, Quaternius,
+  Kenney) for the wanderers and the creatures, the licences, what is
+  missing and what Blender and GIMP can do to make them fit. Nothing is
+  downloaded.
+- [ledtradarna.md](ledtradarna.md): the clues after bara det egna: the
+  explanations that were missing, a level of its own for the clues, and
+  clues that belong to what you have been through. Built 2026-12-16.
+- [du-forstar-och-sanningen.md](du-forstar-och-sanningen.md): the proposal
+  to put the card You understand into the card The truth at the end, for
+  everyone, instead of on level 4. Built 2026-12-15.
+- [introt-i-blender.md](introt-i-blender.md): the intro's tower rendered
+  in Blender, as layers under the clouds and the rain, and the same tower
+  behind the hall. Built 2026-12-14.
+- [klassen-i-lobbyn.md](klassen-i-lobbyn.md): the proposal to choose a
+  class in the lobby as a wish, which the tower deals out when the
+  wandering begins. Built 2026-12-14.
+- [salen-och-lobbyn.md](salen-och-lobbyn.md): the proposal to merge the
+  hall and the lobby into one view, with the list on the left and the
+  selected tower on the right. Built 2026-12-14.
+- [tecknen-som-ikoner.md](tecknen-som-ikoner.md): the proposal to give the
+  signs icons from the motifs of the game cards and a badge when a value
+  changes. Built 2026-12-14.
+- [panelen-som-kort.md](panelen-som-kort.md): the proposal to replace the
+  journey panel with cards on a table, and to combine game cards, with
+  sketches in [skisser/panelen-som-kort.html](skisser/panelen-som-kort.html)
+  and the alternative that the minimap and the signs also become cards in
+  [skisser/allt-som-kort.html](skisser/allt-som-kort.html). Everything was
+  built and removed 2026-12-14, and the journey panel came back; Så blev
+  det (how it turned out) is last.
 
-- [server.md](server.md): tornet i molnet (nivå 3), med tornväktaren,
-  WebSocket och utläggningen. Besluten är tagna.
-- [niva4.md](niva4.md): öppna torn, Kliv in, annalerna och delade
-  repriser (Dagens torn togs bort 2026-12-14).
-- [salen.md](salen.md): salen, med alla torn i molnet och knappen för
-  ett nytt.
-- [utan-spelledare.md](utan-spelledare.md): tornen utan spelledare och
-  värdsida, samma inställningar överallt, rösterna och det lokala läget.
-- [missbruk.md](missbruk.md): hur servern kan missbrukas och skydden i
-  fem steg.
-- [github-pages.md](github-pages.md): sidorna på GitHub Pages, bygget och
-  publiceringen.
-- [gemensam-server.md](gemensam-server.md): servern som tre spel delar.
-  Likadan i alla tre repona; ändra här och kopiera till de andra.
+## The towers in the cloud
 
-## Spelet
+- [server.md](server.md): the tower in the cloud (level 3), with the tower
+  keeper, WebSocket and the deployment. The decisions are made.
+- [niva4.md](niva4.md): open towers, Step in, the annals and shared
+  replays (Today's tower was removed 2026-12-14).
+- [salen.md](salen.md): the hall, with all the towers in the cloud and the
+  button for a new one.
+- [utan-spelledare.md](utan-spelledare.md): the towers without a game
+  master and host page, the same settings everywhere, the votes and the
+  local mode.
+- [missbruk.md](missbruk.md): how the server can be abused, and the
+  protections in five steps.
+- [github-pages.md](github-pages.md): the pages on GitHub Pages, the build
+  and the publishing.
+- [gemensam-server.md](gemensam-server.md): the server that three games
+  share. The same in all three repos; change it here and copy it to the
+  others.
 
-Alla är byggda. Avsnitten Att prova säger vad som behöver provas i spel.
+## The game
 
-- Grunden: [fler-spelare.md](fler-spelare.md) (klasser, tornets storlek
-  och upp till 8 spelare), [synlighet.md](synlighet.md) (vandrarna ser
-  bara varandra när de möts), [engelska.md](engelska.md) (engelska som
-  språk; nya texter ska in på båda), [individuell-tavling.md](individuell-tavling.md)
-  (inget belönar samarbete), [slumpade-namn.md](slumpade-namn.md)
-  (tornet ger namnen).
-- Kartan och skärmen: [isometrisk.md](isometrisk.md) (kartan snett
-  ovanifrån i `klient/`; bygg om `web/iso/iso.js` efter en ändring),
-  [utan-telefonen.md](utan-telefonen.md) (bara datorn sedan
-  2026-12-14), [minikartan.md](minikartan.md),
-  [lobbyn.md](lobbyn.md), [utan-loggen.md](utan-loggen.md) (rumskortet,
-  inträdeskortet och beskeden i stället för loggen),
-  [vandringspanelen.md](vandringspanelen.md) (Nu, rumskortet och Din
-  vandring i en panel),
-  [nya-kortsorter.md](nya-kortsorter.md) (föremålen, striden, tillstånden,
-  placeringen och epilogen som kort, med skisser i
+All of these are built. The sections Att prova (to try) say what needs to
+be tried in play.
+
+- The foundation: [fler-spelare.md](fler-spelare.md) (classes, the size of
+  the tower and up to 8 players), [synlighet.md](synlighet.md) (the
+  wanderers only see each other when they meet),
+  [engelska.md](engelska.md) (English as a language; new texts go into
+  both), [individuell-tavling.md](individuell-tavling.md) (nothing rewards
+  cooperation), [slumpade-namn.md](slumpade-namn.md) (the tower gives the
+  names).
+- The map and the screen: [isometrisk.md](isometrisk.md) (the map at an
+  angle from above in `klient/`; rebuild `web/iso/iso.js` after a change),
+  [utan-telefonen.md](utan-telefonen.md) (only the computer since
+  2026-12-14), [minikartan.md](minikartan.md), [lobbyn.md](lobbyn.md),
+  [utan-loggen.md](utan-loggen.md) (the room card, the entry card and the
+  notices instead of the log),
+  [vandringspanelen.md](vandringspanelen.md) (Now, the room card and Your
+  journey in one panel),
+  [nya-kortsorter.md](nya-kortsorter.md) (the items, the fight, the
+  conditions, the placing and the epilogue as cards, with sketches in
   [skisser/nya-kortsorter.html](skisser/nya-kortsorter.html)).
-- Spelkorten: [spelkort.md](spelkort.md), [ormkorten.md](ormkorten.md),
-  [fler-spelkort.md](fler-spelkort.md), [ljuden-som-kort.md](ljuden-som-kort.md).
-- Striden och balansen: [bara-anfall.md](bara-anfall.md),
-  [balans-2026-11-22.md](balans-2026-11-22.md),
-  [modigare-ai.md](modigare-ai.md).
-- Föremålen: [passiva-foremal.md](passiva-foremal.md),
-  [kombinationer.md](kombinationer.md), [tva-sidor.md](tva-sidor.md).
-- Ormen och tornet: [ormens-plats.md](ormens-plats.md),
-  [handelser.md](handelser.md), [lattare-handelser.md](lattare-handelser.md),
-  [den-dodes-guld.md](den-dodes-guld.md), [avslojandet.md](avslojandet.md)
-  (varslen och tornet som förändras),
-  [utan-hemligheten.md](utan-hemligheten.md) (sex klasser, utan ormens
-  namn).
-- Slutet: [berattelsen.md](berattelsen.md), [guldboken.md](guldboken.md),
-  [berattelsen-i-guldboken.md](berattelsen-i-guldboken.md) (höjdpunkterna
-  med kort i vandrarens bok), [repris.md](repris.md),
-  [vandrarens-bok.md](vandrarens-bok.md).
-- Småsakerna och proven: [smasakerna.md](smasakerna.md) (allt är
-  byggt), [manskliga-provspelare.md](manskliga-provspelare.md).
+- The game cards: [spelkort.md](spelkort.md), [ormkorten.md](ormkorten.md)
+  (the serpent cards), [fler-spelkort.md](fler-spelkort.md) (more game
+  cards), [ljuden-som-kort.md](ljuden-som-kort.md) (the sounds as cards).
+- The fight and the balance: [bara-anfall.md](bara-anfall.md) (only
+  attack), [balans-2026-11-22.md](balans-2026-11-22.md),
+  [modigare-ai.md](modigare-ai.md) (a braver AI).
+- The items: [passiva-foremal.md](passiva-foremal.md) (passive items),
+  [kombinationer.md](kombinationer.md) (combinations),
+  [tva-sidor.md](tva-sidor.md) (two sides).
+- The serpent and the tower: [ormens-plats.md](ormens-plats.md) (where the
+  serpent lies), [handelser.md](handelser.md) (events),
+  [lattare-handelser.md](lattare-handelser.md) (events that make things
+  easier), [den-dodes-guld.md](den-dodes-guld.md) (the gold of the dead),
+  [avslojandet.md](avslojandet.md) (the revelation: the omens and the
+  tower that changes), [utan-hemligheten.md](utan-hemligheten.md) (six
+  classes, without the serpent's name).
+- The end: [berattelsen.md](berattelsen.md) (the story),
+  [guldboken.md](guldboken.md) (the gold book),
+  [berattelsen-i-guldboken.md](berattelsen-i-guldboken.md) (the highlights
+  with cards in the wanderer's book), [repris.md](repris.md) (the replay),
+  [vandrarens-bok.md](vandrarens-bok.md) (The Wanderer's Book).
+- The small things and the tests: [smasakerna.md](smasakerna.md)
+  (everything is built),
+  [manskliga-provspelare.md](manskliga-provspelare.md) (human-like
+  play-testers).
 
-## Provspelen
+## The play-tests
 
-I [provspel/](provspel/), ett för varje provspel med vad som hittades
-och vad som byggdes efter det:
+In [provspel/](provspel/), one for every play-test with what was found and
+what was built after it:
 [2026-11-21](provspel/provspel-2026-11-21.md),
 [2026-11-22](provspel/provspel-2026-11-22.md),
 [2026-11-24](provspel/provspel-2026-11-24.md),
@@ -144,8 +165,8 @@ och vad som byggdes efter det:
 [2026-11-25 (2)](provspel/provspel-2026-11-25-2.md),
 [2026-11-25 (3)](provspel/provspel-2026-11-25-3.md),
 [2026-11-26](provspel/provspel-2026-11-26.md),
-[2026-12-12](provspel/provspel-2026-12-12.md) (tornet i molnet och
-listan för provspelet med människor),
+[2026-12-12](provspel/provspel-2026-12-12.md) (the tower in the cloud and
+the list for the play-test with humans),
 [2026-12-13](provspel/provspel-2026-12-13.md),
 [2026-12-13 (2)](provspel/provspel-2026-12-13-2.md),
 [2026-12-13 (3)](provspel/provspel-2026-12-13-3.md),
@@ -158,29 +179,29 @@ listan för provspelet med människor),
 [2026-12-16](provspel/provspel-2026-12-16.md),
 [2026-12-16 (2)](provspel/provspel-2026-12-16-2.md).
 
-## Historik
+## History
 
-I [historik/](historik/) ligger förslagen om det som har tagits bort
-eller ersatts. De beskriver inte spelet som det är.
+In [historik/](historik/) are the proposals about what has been removed or
+replaced. They do not describe the game as it is.
 
-- [historik/server-forslaget.md](historik/server-forslaget.md) och
+- [historik/server-forslaget.md](historik/server-forslaget.md) and
   [historik/github-pages-forslaget.md](historik/github-pages-forslaget.md):
-  förslagen till tornet i molnet och tornet i spelledarens flik, med
-  stegen som de byggdes.
-- [historik/spelledaren.md](historik/spelledaren.md) och
+  the proposals for the tower in the cloud and the tower in the game
+  master's tab, with the steps as they were built.
+- [historik/spelledaren.md](historik/spelledaren.md) and
   [historik/vardsida-tva-kolumner.md](historik/vardsida-tva-kolumner.md):
-  värdsidan, borttagen 2026-12-13.
+  the host page, removed 2026-12-13.
 - [historik/foremal-och-hemligheten.md](historik/foremal-och-hemligheten.md),
-  [historik/namnet-som-tavling.md](historik/namnet-som-tavling.md) och
-  [historik/nya-klasser.md](historik/nya-klasser.md): viskningen, tävlingen om
-  ormens namn och tre klasser, borttagna 2026-12-13.
+  [historik/namnet-som-tavling.md](historik/namnet-som-tavling.md) and
+  [historik/nya-klasser.md](historik/nya-klasser.md): the whispering, the
+  contest for the serpent's name and three classes, removed 2026-12-13.
 - [historik/nytt-granssnitt.md](historik/nytt-granssnitt.md),
   [historik/frot-och-bredden.md](historik/frot-och-bredden.md),
   [historik/samlat-forslag.md](historik/samlat-forslag.md),
   [historik/kronikans-stycken.md](historik/kronikans-stycken.md),
   [historik/farre-kommandon.md](historik/farre-kommandon.md),
-  [historik/kortare-logg.md](historik/kortare-logg.md) och
-  [historik/kort-och-loggen.md](historik/kort-och-loggen.md): gränssnittet med
-  loggen, som togs bort 2026-12-13.
-- [historik/mobilvyn.md](historik/mobilvyn.md): telefonen, som lades ner
-  2026-12-14 ([utan-telefonen.md](utan-telefonen.md)).
+  [historik/kortare-logg.md](historik/kortare-logg.md) and
+  [historik/kort-och-loggen.md](historik/kort-och-loggen.md): the
+  interface with the log, which was removed 2026-12-13.
+- [historik/mobilvyn.md](historik/mobilvyn.md): the phone, which was
+  dropped 2026-12-14 ([utan-telefonen.md](utan-telefonen.md)).

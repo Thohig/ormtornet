@@ -21,7 +21,8 @@ The game can be played in Swedish or English; see Language.
 The game was written in Swedish. The code, the file names, the fields in
 `data/` and the documents in `docs/` are in Swedish, and this README gives
 the Swedish word where it helps to find something in the code. What is new
-is listed in [docs/andringar.md](docs/andringar.md) (in Swedish).
+is listed in [docs/andringar.md](docs/andringar.md) (in Swedish), and
+[docs/README.md](docs/README.md) lists all the documents in English.
 
 ## Getting started
 

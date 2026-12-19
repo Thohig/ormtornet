@@ -9,7 +9,8 @@ engelska.
 ## Arbetssätt
 
 - Skriv på svenska, både i svar och i spelets texter. README är på
-  engelska sedan 2026-12-19; dokumenten i `docs/` är på svenska. Spelet finns också
+  engelska sedan 2026-12-19, och innehållslistan `docs/README.md` likaså;
+  de andra dokumenten i `docs/` är på svenska. Spelet finns också
   på engelska: en ny eller ändrad text ska in både i `data/` och i
   `data/en/` (se [docs/engelska.md](docs/engelska.md)).
 - Bygg i steg. Gör en commit efter varje steg och stanna sedan så att

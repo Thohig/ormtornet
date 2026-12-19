@@ -12,6 +12,8 @@ spelar.
   (the hall, Step in, Strength, Defence, The Wanderer's Book) och det
   svenska ordet där det hjälper en att hitta i koden. Koden, fälten i
   `data/` och dokumenten i `docs/` är kvar på svenska.
+- **Innehållslistan** [docs/README.md](README.md) är också på engelska,
+  så att den som inte läser svenska ser vad varje dokument handlar om.
 
 ### Lättare att hitta på GitHub
 
