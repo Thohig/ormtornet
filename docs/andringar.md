@@ -6,6 +6,17 @@ spelar.
 
 ## 2026-12-19
 
+### Kartritaren och Örtkvinnan slår bättre
+
+- **Kartritaren** och **Örtkvinnan** har Kraft 1 i stället för 0, så de
+  träffar lite oftare i strid. De låg sist bland klasserna i mätningen
+  och dog oftast, nästan alltid av varelser.
+- I simuleringen vinner Kartritaren nu 18 % av vandringarna med sex
+  AI-spelare (15 % förut) och Örtkvinnan 17 % (15 %), och de dör i 19
+  och 16 % av dem (23 och 20 % förut). De andra klasserna är som förut,
+  utom att Pilgrimen nu ligger sist på 13 %
+  ([klasserna-efter-matningen.md](klasserna-efter-matningen.md)).
+
 ### En ny mätning
 
 - Simuleringen är körd på nytt med dagens regler (1000 vandringar med

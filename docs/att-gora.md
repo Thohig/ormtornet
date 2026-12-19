@@ -80,11 +80,14 @@ Det här kan bara människor svara på:
 - Blir vandringar med AI-spelare fortfarande tama, nu när de når
   kammaren i var tredje vandring ([modigare-ai.md](modigare-ai.md))?
 
-Det här kan justeras efter mätningen, om du vill:
+Justerat efter mätningen:
 
-- **Kartritaren och Örtkvinnan** ligger sist och dör oftast. Förslag:
-  Kraft 1 för båda ([klasserna-efter-matningen.md](klasserna-efter-matningen.md)).
-  Väntar på ditt svar.
+- **Kartritaren och Örtkvinnan** låg sist och dog oftast, och har Kraft
+  1 i stället för 0 sedan 2026-12-19
+  ([klasserna-efter-matningen.md](klasserna-efter-matningen.md)).
+  Tabellerna ovan är från före ändringen. Efter den vinner klasserna
+  13–18 % med sex AI-spelare, och Pilgrimen är sist. Är hen för svag
+  med människor också?
 
 ### Väntar på ägaren
 

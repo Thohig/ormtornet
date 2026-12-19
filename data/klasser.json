@@ -45,7 +45,7 @@
       "styrka": "Börjar med två drycker, en dryck ger tre liv, en dryck hon hittar ger ett liv redan när hon tar den, och gift biter inte på henne.",
       "svaghet": "Tappar mycket mer skatt när ormen vaknar.",
       "liv": 0,
-      "kraft": 0,
+      "kraft": 1,
       "forsvar": 2,
       "drycker": 2,
       "varden": { "dryck_helar": 3, "dryck_kort_liv": 1, "extra_forlust": 0.5 }
@@ -61,7 +61,7 @@
       "styrka": "Ser det dolda i rummet hen står i: fällan i tid så att hen kliver förbi, en hemlig gång oftare och dörrarna också i mörker.",
       "svaghet": "Inga snabba fötter: flyr hen ur en strid träffar slaget mot ryggen alltid.",
       "liv": 0,
-      "kraft": 0,
+      "kraft": 1,
       "forsvar": 2,
       "drycker": 1,
       "varden": { "hemlig_gang": 0.25, "dorrar_i_morker": 1, "ser_fallan": 1 }

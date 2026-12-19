@@ -1,6 +1,6 @@
 # Förslag: Kartritaren och Örtkvinnan får Kraft 1
 
-Status: förslag 2026-12-19. Inget är byggt.
+Status: byggt 2026-12-19, efter en ommätning på andra frön (se Ommätningen).
 
 Mätningen 2026-12-19 ([att-gora.md](att-gora.md)) visade att Kartritaren
 och Örtkvinnan ligger sist bland klasserna och dör oftast. Förslaget är
@@ -62,20 +62,44 @@ Spannet blir 14–18 % med sex (14–19 % i dag) och 20–28 % med fyra
   (27 till 26 %). Det kan vara slump i mätningen; det bör mätas om på
   andra frön innan det byggs.
 
+## Ommätningen
+
+Tre nya följder av frön (20000, 40000 och 60000), 3000 vandringar var,
+snittet av de tre:
+
+| Klass | Vann med sex, förut | med Kraft 1 | Vann med fyra, förut | med Kraft 1 | Dog med sex, förut | med Kraft 1 |
+|---|---|---|---|---|---|---|
+| Legoknekten | 20 % | 18 % | 29 % | 28 % | 12 % | 12 % |
+| Tjuven | 20 % | 18 % | 30 % | 28 % | 13 % | 14 % |
+| Kartritaren | 15 % | 18 % | 24 % | 27 % | 23 % | 19 % |
+| Örtkvinnan | 15 % | 17 % | 19 % | 22 % | 20 % | 16 % |
+| Ormtjusaren | 17 % | 17 % | 27 % | 25 % | 13 % | 13 % |
+| Pilgrimen | 15 % | 13 % | 21 % | 21 % | 15 % | 15 % |
+
+- Ormtjusarens fall i den första mätningen var slump: hen ligger kvar på
+  17 % med sex.
+- Örtkvinnan når 22 % med fyra, inte 25 % som den första mätningen sa.
+  Hon är fortfarande under snittet där, men närmare.
+- Pilgrimen är nu sist, på 13 % med sex och 21 % med fyra. Hen dör inte
+  oftare än förut; de två andra vinner oftare.
+- Hela tornet: 76 % kommer ut med skatt med sex (75 % förut) och 69 %
+  med fyra (67 %), och en procentenhet färre dör.
+
 ## Det som ändras
 
 - `data/klasser.json`: `kraft` 0 → 1 för `kartritare` och `ortkvinna`.
   Klassernas texter (styrka och svaghet) nämner inte Kraft och behöver
   inte ändras, på något av språken.
 - Klasskorten och tecknen visar Kraft ur datan och följer med.
-- README och Vandrarens bok, om de räknar upp klassernas Kraft.
+- README: tabellen över klasserna. Vandrarens bok räknar inte upp
+  klassernas Kraft.
 - `docs/andringar.md` och att-gora.md.
 
 ## Att bestämma
 
 | Fråga | Förslag |
 |---|---|
-| Kraft 1 för både Kartritaren och Örtkvinnan? | Ja |
-| Mäta om på andra frön först, för Ormtjusarens skull? | Ja, det tar en minut |
+| Kraft 1 för både Kartritaren och Örtkvinnan? | Ja. Byggt 2026-12-19 |
+| Mäta om på andra frön först, för Ormtjusarens skull? | Gjort, se Ommätningen |
 | Göra något åt Pilgrimen? | Nej, vänta på ett provspel med människor |
 | Räkna upp regelversionen? | Nej, ändringen är liten |
