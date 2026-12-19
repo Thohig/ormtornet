@@ -48,6 +48,26 @@ func TestWriteSiteVersions(t *testing.T) {
 			t.Errorf("texter/bok.%s.json: %v, %s, %d klasser", lang, err, v.Sprak, len(v.Klasser))
 		}
 	}
+	// Det som sökmotorer och delade länkar läser står färdigt i sidan,
+	// på båda språken, och bilden finns med.
+	if b, err := os.ReadFile(filepath.Join(dir, "index.html")); err != nil {
+		t.Fatal(err)
+	} else {
+		for _, want := range []string{
+			`<meta name="description" content="` + data.Spelarsidan["meta_beskrivning"] + " " + en.Spelarsidan["meta_beskrivning"] + `">`,
+			`<meta property="og:title" content="` + data.Spelarsidan["meta_titel"] + ` (The Serpent Tower)">`,
+			`<meta property="og:image" content="https://thohig.github.io/ormtornet/bilder/delning.png">`,
+			`<meta property="og:locale:alternate" content="en_GB">`,
+			`<meta name="twitter:card" content="summary_large_image">`,
+		} {
+			if !strings.Contains(string(b), want) {
+				t.Errorf("index.html saknar %s", want)
+			}
+		}
+	}
+	if _, err := os.Stat(filepath.Join(dir, "bilder", "delning.png")); err != nil {
+		t.Errorf("bilden för delning: %v", err)
+	}
 	for _, page := range []string{"index.html", "repris.html"} {
 		b, err := os.ReadFile(filepath.Join(dir, page))
 		if err != nil {

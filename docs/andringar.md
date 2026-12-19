@@ -15,6 +15,10 @@ spelar.
   på engelska och en bild ur trailern på skattkammaren.
 - Bilden för delning ligger i `web/bilder/delning.png` (1280×640). Den
   laddas upp för hand under Settings → Social preview på GitHub.
+- **Sidan på GitHub Pages** säger nu vad den är för sökmotorer och när
+  länken delas: en beskrivning på svenska och engelska, och ett kort
+  med titel, text och bilden på tornet i till exempel Discord och Slack
+  (`metaTags` i `sida.go`). Det syns först när sidan har lagts ut.
 
 ### Kartritaren och Örtkvinnan slår bättre
 

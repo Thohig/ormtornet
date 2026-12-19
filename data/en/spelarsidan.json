@@ -2,6 +2,8 @@
   "_om": "Engelsk översättning av spelarsidan.json. Bara texter; siffrorna står i den svenska filen.",
   "spelarsidan": {
     "sidans_titel": "The Serpent Tower",
+    "meta_titel": "The Serpent Tower – a dungeon crawler for 1–8 players in the browser",
+    "meta_beskrivning": "A giant serpent is said to sleep around a treasure in the middle of the tower. Take as much as you dare and get out before the sun goes down. Free, for 1–8 players, nothing to install.",
 
     "intro_rubrik": "THE SERPENT TOWER",
     "intro_bild": "The tower at sunset",

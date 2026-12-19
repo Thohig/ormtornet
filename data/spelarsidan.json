@@ -3,6 +3,9 @@
   "spelarsidan": {
     "_sidan": "Fliken i webbläsaren.",
     "sidans_titel": "Ormtornet",
+    "_meta": "Det som sökmotorer och delade länkar visar om sidan på GitHub Pages (metaTags i sida.go). Får inte säga vad tornet är.",
+    "meta_titel": "Ormtornet – en dungeon crawler för 1–8 spelare i webbläsaren",
+    "meta_beskrivning": "Mitt i tornet sägs en jättelik orm sova kring en skatt. Ta så mycket du vågar och kom ut innan solen går ner. Gratis, för 1–8 spelare, utan att installera något.",
 
     "_intro": "Introt: tornet i stormen.",
     "intro_rubrik": "ORMTORNET",

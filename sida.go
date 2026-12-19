@@ -13,6 +13,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"html"
 	"io/fs"
 	"net/url"
 	"os"
@@ -114,7 +115,72 @@ func writeSite(dir string, data *Data, other ...*Data) error {
 			return err
 		}
 	}
+	if err := addMetaTags(filepath.Join(dir, "index.html"), data, other...); err != nil {
+		return err
+	}
 	return versionPages(dir, siteVersion())
+}
+
+// siteURL är spelarsidans adress på GitHub Pages, som sökmotorer och
+// delade länkar ska peka på.
+const siteURL = "https://thohig.github.io/ormtornet/"
+
+// metaTags är det som sökmotorer och delade länkar läser om spelarsidan:
+// beskrivningen, och titeln, texten och bilden (web/bilder/delning.png)
+// för ett kort i en chatt eller på ett socialt nätverk. De läser inte
+// skripten, så taggarna står färdiga i sidan. Texterna är meta_titel och
+// meta_beskrivning i data/spelarsidan.json; sidan har en enda adress för
+// båda språken, så beskrivningen står på tornets språk först och sedan på
+// de andra.
+func metaTags(data *Data, other ...*Data) string {
+	var desc []string
+	for _, d := range append([]*Data{data}, other...) {
+		if s := d.Spelarsidan["meta_beskrivning"]; s != "" {
+			desc = append(desc, s)
+		}
+	}
+	title := data.Spelarsidan["meta_titel"]
+	for _, d := range other {
+		if s := d.Spelarsidan["sidans_titel"]; s != "" && !strings.Contains(title, s) {
+			title += " (" + s + ")"
+		}
+	}
+	locale := map[string]string{langSv: "sv_SE", langEn: "en_GB"}
+	var b strings.Builder
+	tag := func(attr, name, content string) {
+		fmt.Fprintf(&b, "<meta %s=\"%s\" content=\"%s\">\n", attr, name, html.EscapeString(content))
+	}
+	tag("name", "description", strings.Join(desc, " "))
+	fmt.Fprintf(&b, "<link rel=\"canonical\" href=\"%s\">\n", siteURL)
+	tag("property", "og:type", "website")
+	tag("property", "og:site_name", data.Spelarsidan["sidans_titel"])
+	tag("property", "og:title", title)
+	tag("property", "og:description", strings.Join(desc, " "))
+	tag("property", "og:url", siteURL)
+	tag("property", "og:image", siteURL+"bilder/delning.png")
+	tag("property", "og:image:width", "1280")
+	tag("property", "og:image:height", "640")
+	tag("property", "og:image:alt", data.Spelarsidan["intro_bild"])
+	tag("property", "og:locale", locale[data.Lang])
+	for _, d := range other {
+		tag("property", "og:locale:alternate", locale[d.Lang])
+	}
+	tag("name", "twitter:card", "summary_large_image")
+	return b.String()
+}
+
+// addMetaTags lägger metaTags sist i sidans huvud.
+func addMetaTags(path string, data *Data, other ...*Data) error {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	page := string(raw)
+	if !strings.Contains(page, "</head>") {
+		return fmt.Errorf("%s har inget </head>", path)
+	}
+	page = strings.Replace(page, "</head>", metaTags(data, other...)+"</head>", 1)
+	return os.WriteFile(path, []byte(page), 0o644)
 }
 
 // siteVersion är versionsnumret för bygget: början av commiten på GitHub

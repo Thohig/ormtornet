@@ -1215,6 +1215,10 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `web/texter.js` sidornas texter: `t()`, `applyTexts()` och språkbytet
 - `ws.go` en liten websocket-implementation utan beroenden
 - `sida.go` skriver sidorna för GitHub Pages (`-sida`)
+  Det lägger också det som sökmotorer och delade länkar läser sist i
+  sidans huvud (`metaTags`): beskrivningen på båda språken
+  (`meta_titel` och `meta_beskrivning` i `data/spelarsidan.json`) och
+  bilden `web/bilder/delning.png`.
 - `verktyg/bygg-sida.sh` bygger allt för GitHub Pages till `sida/`
 - `verktyg/rendera-introt.py` bygger introts torn i Blender, sparar det i
   `modeller/intro/tornet.blend` och renderar bilderna i `web/bilder/`:
