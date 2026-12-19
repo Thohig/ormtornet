@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-19
 
+### README på engelska
+
+- **README** är översatt till engelska, med spelets egna engelska ord
+  (the hall, Step in, Strength, Defence, The Wanderer's Book) och det
+  svenska ordet där det hjälper en att hitta i koden. Koden, fälten i
+  `data/` och dokumenten i `docs/` är kvar på svenska.
+
 ### Lättare att hitta på GitHub
 
 - Repot på GitHub har **ämnen** (game, browser-game, multiplayer,

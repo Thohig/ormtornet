@@ -3,11 +3,13 @@
 En dungeon crawler för 1–8 spelare i webbläsaren, från en länk på GitHub
 Pages (<https://thohig.github.io/ormtornet/>). Tornen finns bara i molnet;
 `go run .` kör tornväktaren med sidorna på den egna datorn, för att
-utveckla (`dev.go`). README beskriver spelet, flaggorna och filerna.
+utveckla (`dev.go`). README beskriver spelet, flaggorna och filerna, på
+engelska.
 
 ## Arbetssätt
 
-- Skriv på svenska, både i svar och i spelets texter. Spelet finns också
+- Skriv på svenska, både i svar och i spelets texter. README är på
+  engelska sedan 2026-12-19; dokumenten i `docs/` är på svenska. Spelet finns också
   på engelska: en ny eller ändrad text ska in både i `data/` och i
   `data/en/` (se [docs/engelska.md](docs/engelska.md)).
 - Bygg i steg. Gör en commit efter varje steg och stanna sedan så att
@@ -44,7 +46,7 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   `toHall` i `web/app.js`). Alla torn är öppna.
 - **spelarsidan**: sidan på `/` som spelarna öppnar, med vyerna introt,
   salen, spelet och krönikan. Tornet ger varje vandrare ett namn (`names.go`, `data/namn.json`). Spelet har faserna lobbyn,
-  vandringen och slutet (`lobby`, `spel`, `slut`). README beskriver under "Vad en spelare ser"
+  vandringen och slutet (`lobby`, `spel`, `slut`). README (på engelska) beskriver under "What a player sees"
   vad en spelare möter. **Lobbyn** står till höger i salen, med tornets
   namn, vandrarna, klasskorten att önska, rösterna, läget, Redo och
   Lämna tornet, och en

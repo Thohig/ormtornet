@@ -7,7 +7,7 @@
 // bild av varje fas i båda webbläsarna. Tornet är en tornväktare på den
 // egna datorn med sidorna som på GitHub Pages (dev.go): datorn startar ett
 // nytt torn i salen och den lilla datorn går in i det från salen. Se README,
-// "Webbläsarprovet".
+// "The browser test".
 //
 //   node verktyg/webbprov.mjs [mapp] [sv|en]
 //

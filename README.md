@@ -1,1299 +1,1386 @@
-# Ormtornet
+# The Serpent Tower (Ormtornet)
 
-[![Tornet i skymningen, med texten The Serpent Tower](web/bilder/delning.png)](https://thohig.github.io/ormtornet/)
+[![The tower at dusk, with the text The Serpent Tower](web/bilder/delning.png)](https://thohig.github.io/ormtornet/)
 
-**[Spela nu](https://thohig.github.io/ormtornet/)** ·
-**[Play now](https://thohig.github.io/ormtornet/)** (The Serpent Tower)
+**[Play now](https://thohig.github.io/ormtornet/)** ·
+**[Spela nu](https://thohig.github.io/ormtornet/)** (Ormtornet)
 
-> **In English:** The Serpent Tower is a free multiplayer dungeon crawler
-> for 1–8 players, played in the browser from
-> <https://thohig.github.io/ormtornet/>. Nothing to install, no account.
-> A giant serpent is said to sleep around a treasure in the middle of the
-> tower. Take as much as you dare and get out before the sun goes down.
-> The game is in Swedish and English; this README and the docs are in
-> Swedish.
+A free dungeon crawler for 1–8 players in the browser, from
+<https://thohig.github.io/ormtornet/>. Nothing to install and no account,
+and everyone can be on a different network (see Getting started). In the
+middle of a tower of 9x9 rooms (11x11 for five or six, 13x13 for seven or
+eight) a giant serpent is said to sleep around a treasure. Take as much as
+you dare and get out before the sun goes down.
 
-En dungeon crawler för 1–8 spelare i webbläsaren, från
-<https://thohig.github.io/ormtornet/>. Inget behöver installeras, och alla
-kan sitta på olika nät (se Starta). Mitt i ett torn på 9x9 rum (11x11 för
-fem eller sex, 13x13 för sju eller åtta) sägs en jättelik orm sova kring
-en skatt. Ta så mycket du vågar och kom ut innan solen går ner.
+![Two wanderers in the treasure chamber, where the serpent sleeps on the gold](docs/bilder/skattkammaren.jpg)
 
-![Två vandrare i skattkammaren, där ormen sover på guldet](docs/bilder/skattkammaren.jpg)
+*The treasure chamber, a frame from the trailer.*
 
-*Skattkammaren, en bild ur trailern.*
+The game can be played in Swedish or English; see Language.
 
-Tornet kan spelas på svenska eller engelska (The Serpent Tower); se Språk.
+The game was written in Swedish. The code, the file names, the fields in
+`data/` and the documents in `docs/` are in Swedish, and this README gives
+the Swedish word where it helps to find something in the code. What is new
+is listed in [docs/andringar.md](docs/andringar.md) (in Swedish).
 
-Vad som är nytt står i [docs/andringar.md](docs/andringar.md).
+## Getting started
 
-## Starta
+The game is played from a link on GitHub Pages. No one needs to install
+anything or be on the same wifi.
 
-Spelet spelas från en länk på GitHub Pages. Ingen behöver installera
-något eller vara på samma wifi.
+1. Everyone opens <https://thohig.github.io/ormtornet/> in Chrome, Edge,
+   Safari or Firefox, on a computer. Since 2026-12-14 the game is made
+   only for a computer with a keyboard and a mouse; anyone who opens it on
+   a phone or tablet gets a warning on the intro and in the hall.
+2. The intro leads to **the hall** (salen), with all the towers that are
+   open right now, their names and their state. The towers are called
+   Tower 1, Tower 2 … in the order they were started during the day (Torn 1
+   in Swedish). The towers are listed on the left. A click on a tower
+   shows it on the right, with who is waiting there, without going in, and
+   **Step in** goes into it. You can also start a new one. Behind the hall
+   stands the tower at dusk, with a lantern for every wanderer in the
+   tower shown on the right. The button På svenska at the top right
+   switches to Swedish. The tower you last went into is marked "you
+   wandered here", and while it is wandering you can select it and press
+   **Go back** to come in as the same wanderer again. The tower recognises
+   you by your name, which the page remembers for twelve hours, and closes
+   ten minutes after the last human has left.
+3. Whoever starts a new tower goes into it and plays. Friends who want to
+   play together go into the same tower from the hall, where it is listed
+   by its name.
 
-1. Alla öppnar <https://thohig.github.io/ormtornet/> i Chrome, Edge,
-   Safari eller Firefox, på en dator. Spelet görs bara för en dator med
-   tangentbord och mus sedan 2026-12-14; den som öppnar det på en telefon
-   eller surfplatta får en varning på introt och i salen.
-2. Introt leder till **salen**, med alla torn som står öppna just nu, deras
-   namn och läge. Tornen heter Torn 1, Torn 2 … i den ordning de har
-   startats under dagen (Tower 1 på engelska). Tornen står till vänster.
-   Ett klick på ett torn visar det till höger, med vilka som väntar där,
-   utan att man går in, och **Kliv in** går in i det. Man kan också
-   starta ett nytt. Bakom salen står tornet i skymningen med en lykta för
-   varje vandrare i det torn som står till höger. Knappen In English uppe
-   till höger byter till engelska. Tornet man senast gick in i står med
-   "du vandrade här", och medan det vandrar kan man markera det och trycka
-   **Gå tillbaka** för att komma in som samma vandrare igen. Tornet känner
-   igen en på namnet, som sidan kommer ihåg i tolv timmar, och stänger tio
-   minuter efter att den sista människan har gått.
-3. Den som startar ett nytt torn går in i det och spelar. Vänner som ska
-   spela tillsammans går in i samma torn från salen, där det står med sitt
-   namn.
+There is no game master and there are no settings since 2026-12-13
+([docs/utan-spelledare.md](docs/utan-spelledare.md)). The towers run on a
+server, the tower keeper (tornväktaren, [docs/server.md](docs/server.md),
+[docs/salen.md](docs/salen.md)). A tower shuts itself down when no one has
+been there for ten minutes.
 
-Det finns ingen spelledare och inga inställningar sedan 2026-12-13
-([docs/utan-spelledare.md](docs/utan-spelledare.md)). Tornen ligger på en
-server, tornväktaren ([docs/server.md](docs/server.md),
-[docs/salen.md](docs/salen.md)). Ett torn stänger av sig självt när ingen
-har varit där på tio minuter.
+- Anyone who loses the connection goes into the same tower again in the
+  same browser and gets their wanderer back.
+- If the server does not answer, the intro says so, and the button becomes
+  Try again.
 
-- Den som tappar anslutningen går in i samma torn igen i samma webbläsare
-  och får tillbaka sin vandrare.
-- Svarar servern inte säger introt det, och knappen blir Försök igen.
+The tower could once run in the game master's tab, with WebRTC to the
+players. That was removed 2026-12-12. An old link to a tower in a tab
+leads to the intro, which says that such towers no longer exist.
 
-Tornet kunde förut köras i spelledarens flik, med WebRTC till spelarna.
-Det togs bort 2026-12-12. En gammal länk till ett torn i en flik leder
-till introt, som säger att sådana torn inte finns längre.
+### The towers
 
-### Tornen
+All towers are the same: the difficulty Normal, and AI players that fill
+up to four wanderers. The humans in the lobby can vote on how many AI
+wanderers should take part, with − and + under the lanterns, just as they
+vote Ready; the tower takes the middle of the votes and grows and shrinks
+with the wanderers (`klivin.go`). When a human comes into the lobby, an AI
+player steps aside. More than four humans can wander together, up to
+eight.
 
-Alla torn är likadana: svårigheten Normal, och AI-spelare som fyller upp
-till fyra vandrare. Människorna i lobbyn kan rösta om hur många
-AI-vandrare som ska vara med, med − och + under lyktorna, som de röstar
-Redo; tornet tar mitten av rösterna och växer och krymper efter
-vandrarna (`klivin.go`). När en människa kommer in i lobbyn kliver en
-AI-spelare åt sidan. Fler än fyra människor kan vandra tillsammans, upp
-till åtta.
+Below the AI wanderers everyone can type in a seed and vote for it. When
+more than half of the humans have voted for the same seed, the wandering
+gets it, and the same seed with the same number of wanderers gives the
+same tower. Such a wandering does not count in the annals. The end shows
+the seed of the wandering (`frovalet.go`).
 
-Under AI-vandrarna kan var och en skriva in ett frö och rösta på det.
-När fler än hälften av människorna har röstat på samma frö får
-vandringen det, och samma frö med samma antal vandrare ger samma torn.
-En sådan vandring räknas inte i annalerna. Slutet visar vandringens frö
-(`frovalet.go`).
+The size of the tower follows the number of wanderers: 9 × 9 rooms for up
+to four, 11 × 11 for five or six and 13 × 13 for seven or eight. The sun
+goes down after 40 rounds in a 9 × 9 tower, 50 in 11 × 11 and 60 in
+13 × 13, as many more as the way to the chamber is longer. The turn time
+is 30 seconds for up to four humans, 35 for five or six and 40 for seven
+or eight. AI players are not counted. The turn time is worked out when the
+wandering begins and stays fixed during it. The addition is small on
+purpose: the round is resolved as soon as everyone has chosen, and a
+higher limit only makes everyone wait longer for whoever is slow. The
+wanderers always choose a class, and they can always fight each other
+except in the gate rooms. The map is drawn at an angle from above in 3D; a
+device without WebGL shows a text instead of the map.
 
-Tornets storlek följer antalet vandrare: 9 × 9 rum för upp till fyra,
-11 × 11 för fem eller sex och 13 × 13 för sju eller åtta. Solen går ner
-efter 40 rundor i ett torn på 9 × 9, 50 på 11 × 11 och 60 på 13 × 13, lika
-många fler som vägen till kammaren är längre. Turtiden är 30 sekunder för
-upp till fyra människor, 35 för fem eller sex och 40 för sju eller åtta.
-AI-spelare räknas inte. Turtiden räknas ut när vandringen börjar och
-ligger fast under den. Tillägget är litet med flit: rundan avgörs så fort
-alla har valt, och ett högre tak låter bara alla vänta längre på den som
-dröjer. Vandrarna väljer alltid klass, och de kan alltid slåss med
-varandra utom i portrummen. Kartan ritas snett ovanifrån i 3D; en enhet
-utan WebGL visar en text i stället för kartan.
+If a player leaves in the middle of a wandering, an AI player takes over
+the wanderer after two rounds. The AI carries on with the wanderer's
+place, treasure and lives, and the others see the name marked "(AI)". If
+the player comes back in the same browser, they get their steps back at
+once. In the result, anyone the AI has played for is marked with "~".
+Anyone who does not come back before the wandering is over is not in the
+next one.
 
-Om en spelare lämnar mitt i en vandring tar en AI-spelare över vandraren
-efter två rundor. AI:n fortsätter med vandrarens plats, skatt och liv, och
-de andra ser namnet märkt "(AI)". Kommer spelaren tillbaka i samma
-webbläsare får den genast tillbaka sina steg. I resultatet märks den som
-AI har spelat åt med "~". Den som inte kommer tillbaka innan vandringen är
-slut är inte med i nästa.
+The same goes for someone who is still there but stands still: if you let
+the time run out without choosing a move two rounds in a row (Wait is a
+move), the AI takes over, and Now in the journey panel says that the tower
+guides your steps. The next move the player chooses gives the wanderer
+back at once.
 
-Detsamma gäller den som är kvar men står still: låter tiden gå ut utan
-att välja något drag två rundor i rad (Vänta är ett drag) tar AI:n över,
-och Nu i vandringspanelen säger att tornet styr stegen. Nästa drag spelaren själv
-väljer ger tillbaka vandraren direkt.
+If no human is connected at all, for instance when the network drops for
+everyone, the tower waits: the round is paused until someone comes back,
+so that the sun does not go down while the AI plays alone.
 
-Är ingen människa ansluten alls, till exempel när nätet försvinner för
-alla, väntar tornet: rundan står pausad tills någon kommer tillbaka, så att
-solen inte hinner gå ner medan AI:n spelar ensam.
+## Playing
 
-## Spela
+1. The start page shows the tower in a storm at sunset while rumours about
+   it fade in. Clouds drift past, it rains and lightning flashes, and
+   after every flash the thunder rolls. Click anywhere, or press Enter, to
+   hear the storm: a low, threatening note, wind, rain and thunder. The
+   browser allows no sound before you have clicked. After 5 seconds "Enter
+   the tower" fades in after a flash, and the gate begins to glimmer.
+   Click it or press Enter. Anyone who has already seen the intro in the
+   tab gets the button at once. The rumours are in `data/texter.json`
+   under `rykten`. The wait is under `intro` → `vanta` and the prompt to
+   click under `intro_ljud`.
+2. The tower gives you a name, for example "Dagny Oakfoot", and the lobby
+   says "The tower calls you Dagny Oakfoot." No one types a name.
+3. Press Enter, or Ready in the top row, when you are ready. Ready is a
+   vote: the wandering begins at once when everyone is ready, and ten
+   seconds after more than half are, and those who were not ready come
+   along. The top row shows for example "2 of 3 ready · the wandering
+   begins in 8 s". The AI players have no votes, and anyone who has done
+   nothing for two minutes is not counted when the majority is counted,
+   but is needed for the wandering to begin at once. One human alone is a
+   majority. The same goes for To the hall at the end (docs/salen.md,
+   docs/missbruk.md, docs/utan-spelledare.md).
 
-1. Startsidan visar tornet i en storm vid solnedgången medan rykten om det
-   tonar fram. Moln driver förbi, det regnar och blixtrar, och efter varje
-   blixt mullrar åskan. Klicka var som helst, eller tryck Enter, för att
-   höra stormen: en låg, hotfull ton, vind, regn och åska. Webbläsaren
-   tillåter inget ljud innan man har klickat. Efter 5 sekunder tonar
-   "Gå in i tornet" fram efter en blixt, och porten börjar glimma. Klicka
-   på den eller tryck Enter. Den som redan har sett introt i fliken får
-   knappen direkt. Ryktena står i
-   `data/texter.json` under `rykten`. Väntetiden står under `intro` → `vanta`
-   och uppmaningen att klicka under `intro_ljud`.
-2. Tornet ger dig ett namn, till exempel "Dagny Ekfot", och lobbyn säger
-   "Tornet kallar dig Dagny Ekfot." Ingen skriver något namn.
-3. Tryck Enter, eller Redo i översta raden, när du är redo. Redo är en
-   röst: vandringen börjar genast när alla är redo, och tio sekunder
-   efter att fler än hälften är det, och de som inte var redo följer med.
-   Översta raden visar till exempel "2 av 3 redo · vandringen börjar om
-   8 s". AI-spelarna har inga röster, och den som inte har gjort något
-   på två minuter räknas inte när majoriteten räknas, men behövs för att
-   vandringen ska börja genast. En människa ensam är en majoritet. Samma
-   sak gäller Till salen i slutet (docs/salen.md, docs/missbruk.md,
-   docs/utan-spelledare.md).
+### What a player sees
 
-### Vad en spelare ser
+A player who connects from another computer sees only the player page
+(`/`), with two views in turn, and the chronicle screen for everyone at
+the end (see the end below, and Fights):
 
-En spelare som ansluter från en annan dator ser bara
-spelarsidan (`/`), med två vyer i tur och ordning, och krönikans skärm för
-alla i slutet (se slutet nedan och Strider):
-
-1. **Introt**: tornet i stormen, ryktena och, efter en stund, "Gå in i
-   tornet", som leder till salen. Tornet är renderat i Blender, i
-   skymningen och i blixten, med fjällen som ett svagt lager som syns
-   tydligare i blixten (docs/introt-i-blender.md). Hela övergången in genom porten visas
-   bara första gången i fliken. När man går in i ett torn från salen, och
-   när sidan laddas om i ett torn, går den direkt in utan introt. Sidan
-   laddas inte om när man går in i ett torn eller ut ur det.
-   Uppe till höger står språkvalet och **ljudvalet**: volymen och en
-   knapp för musiken (stormen och vinden i tornet), som också står i
-   frågetecknet i tornet. Valet sparas i webbläsaren (`Ljudval` i
-   `web/app.js`).
-2. **Spelet**, där spelaren stannar resten av kvällen. Det går igenom tre faser:
-   - **lobbyn**, vid tornets fot: till höger i salen och inte ett rum i
-     tornet (docs/lobbyn.md, docs/salen-och-lobbyn.md, `renderLobby` i
-     `web/app.js`). Bakom salen står tornet i skymningen med en lykta för
-     varje vandrare i hens färg, som tänds när vandraren är redo;
-     AI-spelarna har mindre lyktor, och tomma krokar visar platserna upp
-     till fyra. I lobbyn står tornets namn, storleken, svårigheten och ungefär hur många rundor solen
-     räcker, vandrarnas namn med vad de önskar, klasskorten att önska (se
-     Klasser), läget ("2 av 3 är redo", "vandringen börjar
-     om 12 s") och en stor Redo (Enter). Under Redo står välkomsten och
-     de som kommer och går, och efter en vandring vem som vann förra
-     vandringen. Längst ner Lämna tornet, som lämnar tornet men står kvar
-     i salen; Vandrarens bok och språkvalet står i salen. Den som väljer ett
-     annat torn i listan står kvar i sitt tills hen trycker Kliv in där.
-     Kartan, tecknen och rumskortet visas först när vandringen börjar,
-   - **vandringen**: kartan, solmätaren, din egen prick i din färg
-     i översta raden, och **vandringspanelen** med nuet, rummet och de
-     tidigare rundorna (docs/vandringspanelen.md). Det finns ingen logg
-     sedan 2026-12-13 (docs/utan-loggen.md): allt som händer står på
-     spelkorten, i vandringspanelen eller i ett besked. Pricken är fylld när
-     du har valt drag (i lobbyn när du är redo), ✕ är död och ◌ ute; håll
-     musen över den för namn, klass och läge. Under vandringen står bara
-     den egna pricken, och servern skickar inte hur det går för dem man
-     inte ser (docs/bara-det-egna.md). I lobbyn och slutet står allas
-     prickar med namnet bredvid, och knappen Redo
-     (Till salen i slutet) står till höger i översta raden.
-     När vandringen börjar vänds **inträdeskortet** upp stort mitt på
-     kartan, med klassens bild: din klass och de andras, porten du kliver
-     in genom (bara din egen) och första gången synligheten (`entryCard` i
+1. **The intro**: the tower in the storm, the rumours and, after a while,
+   "Enter the tower", which leads to the hall. The tower is rendered in
+   Blender, at dusk and in the lightning, with the scales as a faint layer
+   that shows more clearly in the lightning (docs/introt-i-blender.md).
+   The whole passage in through the gate is shown only the first time in
+   the tab. When you go into a tower from the hall, and when the page is
+   reloaded in a tower, it goes straight in without the intro. The page is
+   not reloaded when you go into a tower or out of it. At the top right
+   are the language choice and the **sound choice**: the volume and a
+   button for the music (the storm, and the wind in the tower), which is
+   also behind the question mark in the tower. The choice is saved in the
+   browser (`Ljudval` in `web/app.js`).
+2. **The game**, where the player stays for the rest of the evening. It
+   goes through three phases:
+   - **the lobby**, at the foot of the tower: on the right in the hall and
+     not a room in the tower (docs/lobbyn.md, docs/salen-och-lobbyn.md,
+     `renderLobby` in `web/app.js`). Behind the hall stands the tower at
+     dusk with a lantern for every wanderer in their colour, which is lit
+     when the wanderer is ready; the AI players have smaller lanterns, and
+     empty hooks show the places up to four. The lobby shows the tower's
+     name, the size, the difficulty and roughly how many rounds the sun
+     lasts, the wanderers' names with what they wish for, the class cards
+     to wish for (see Classes), the state ("2 of 3 are ready", "the
+     wandering begins in 12 s") and a large Ready (Enter). Under Ready are
+     the welcome and those who come and go, and after a wandering who won
+     the last one. At the bottom is Leave the tower, which leaves the
+     tower but stays in the hall; The Wanderer's Book and the language
+     choice are in the hall. Anyone who selects another tower in the list
+     stays in their own until they press Step in there. The map, the signs
+     and the room card are shown only when the wandering begins,
+   - **the wandering**: the map, the sun meter, your own dot in your
+     colour in the top row, and **the journey panel** (vandringspanelen)
+     with the present, the room and the earlier rounds
+     (docs/vandringspanelen.md). There is no log since 2026-12-13
+     (docs/utan-loggen.md): everything that happens is on the game cards,
+     in the journey panel or in a notice. The dot is filled when you have
+     chosen a move (in the lobby when you are ready), ✕ is dead and ◌ is
+     out; hold the mouse over it for name, class and state. During the
+     wandering only your own dot is shown, and the server does not send
+     how things are going for those you cannot see
+     (docs/bara-det-egna.md). In the lobby and at the end everyone's dots
+     are shown with the name beside them, and the button Ready (To the
+     hall at the end) is on the right in the top row.
+     When the wandering begins, **the entry card** (inträdeskortet) is
+     turned up large in the middle of the map, with the picture of the
+     class: your class and the others', the gate you step in through (only
+     your own) and, the first time, the visibility (`entryCard` in
      `here.go`).
-     **Vandringspanelen** står nere till vänster på kartan. Uppifrån och
-     ned står Nu: draget, striden och de andra i rummet, sedan
-     **rumskortet**, sedan läget, och sist knappen Tidigare rundor
-     (`renderNow`, `Rumskort` och `toggleLog` i `web/app.js`). Den man
-     slåss mot står som ett kort ovanför panelen, med livet som prickar;
-     ett klick visar det stort. Rumskortet är rummet
-     du står i, utan namn: beskrivningen när rummet är nytt, och det man
-     ser där, beskrivet och inte förklarat: varelsens egen text, de andra
-     vandrarna, guldet, porten, spåret efter en fälla som har slagit till
-     (utan fällans namn) och föremål som någon har lämnat. Går man in i
-     ett känt, tomt rum står "Du känner igen rummet:" och rummets korta
-     beskrivning (`har_igen`). Står man kvar och något ändras står allt
-     man ser nu, och ändringen en stund under, som "Gestalten i
-     fjällrustning är borta." En varelse som någon annan fällde "ligger
-     fälld på golvet". I mörkret säger kortet att man inte ser rummet,
-     och i källarvalven bara Källarvalven. Färska spår i rummet står på
-     spelkortet Spåren, och näven och skriket i rummet på egna kort. Det
-     som händer i ett annat rum hörs inte:
-     strider, fällor, drycker, portar och varelser märks bara i rummet
-     där de är (docs/bara-det-egna.md).
-     I striden beskrivs varelsen helt första rundan och sedan kort
-     (`kort_igen` i `data/monster.json`), som "det mångbenta". Texterna
-     står under `har_*` i `data/texter.json` och `spar_efter` i
-     `data/fallor.json`. Rummen har inga namn för spelarna; där en text
-     behöver nämna ett rum står dess korta beskrivning (`kort` i
-     `data/texter.json`, till exempel "en smal gång under låga valv").
-     Uppe till vänster på kartan står bara Mörker eller Källarvalven. I
-     mörkret ritas inga murar runt rummet, så att kanterna ser okända ut i
-     stället för stängda. Kistan med två lås står på kartan och
-     minikartan, och ett rasat rum har en hög sten, när man har sett det
-     eller gått in i väggen av det.
-     Uppe till höger står statusen
-     som tecken: klassen som ett litet klasskort (ett klick visar det
-     stort), liv, skatt, Kraft, Försvar och drycker. Under dem
-     står tillstånden som fast, gift och mörker som små mörka kort så
-     länge de varar, med rundorna kvar i hörnet, och väskan med föremålen
-     som små kort och de tomma platserna som streckade ramar. Ett klick
-     på ett sådant kort visar det stort (docs/nya-kortsorter.md). Håll
-     musen över ett tecken eller kort, så står det vad det betyder. Styrningen ligger
-     bakom **?** (eller tangenten `?` eller `H`) och visas en gång första
-     vandringen, tills den tar slut. **Vandrarens bok** (B, raden B i
-     styrningen eller knappen i salen och lobbyn) säger hur spelet går till, med
-     tornet som förändras, och visar alla klasser, föremål, kombinationer,
-     varelser, fällor, händelser och ormens kort, likadant för alla
-     (`web/bok.js`, `bok.go`, `bok` i `data/monster.json`,
-     `data/fallor.json`, `data/handelser.json` och `data/ormen.json`,
+     **The journey panel** is at the bottom left of the map. From the top
+     down it has Now: the move, the fight and the others in the room, then
+     **the room card** (rumskortet), then the state, and last the button
+     Earlier rounds (`renderNow`, `Rumskort` and `toggleLog` in
+     `web/app.js`). Whoever you are fighting is shown as a card above the
+     panel, with its lives as dots; a click shows it large. The room card
+     is the room you stand in, without a name: the description when the
+     room is new, and what you see there, described and not explained: the
+     creature's own text, the other wanderers, the gold, the gate, the
+     trace of a trap that has sprung (without the trap's name) and items
+     that someone has left. If you go into a known, empty room it says
+     "You recognise the room:" and the room's short description
+     (`har_igen`). If you stay and something changes, it shows everything
+     you see now, and the change for a while below, such as "The figure in
+     scale armour is gone." A creature that someone else felled "lies
+     felled on the floor". In the darkness the card says that you cannot
+     see the room, and in the cellar vaults only The cellar vaults. Fresh
+     tracks in the room are on the game card The tracks, and the fistful
+     and the scream in the room on cards of their own. What happens in
+     another room is not heard: fights, traps, potions, gates and
+     creatures are only noticed in the room where they are
+     (docs/bara-det-egna.md).
+     In a fight the creature is described in full the first round and then
+     briefly (`kort_igen` in `data/monster.json`), such as "the
+     many-legged thing". The texts are under `har_*` in `data/texter.json`
+     and `spar_efter` in `data/fallor.json`. The rooms have no names for
+     the players; where a text needs to mention a room it uses its short
+     description (`kort` in `data/texter.json`, for example "a narrow
+     passage under low vaults").
+     At the top left of the map only Darkness or The cellar vaults is
+     shown. In the darkness no walls are drawn around the room, so that
+     the edges look unknown instead of closed. The chest with two locks is
+     shown on the map and the minimap, and a collapsed room has a heap of
+     stone, once you have seen it or walked into its wall.
+     At the top right the status is shown as signs (tecknen): the class as
+     a small class card (a click shows it large), lives, treasure,
+     Strength, Defence and potions. Below them the conditions such as
+     stuck, poison and darkness are shown as small dark cards for as long
+     as they last, with the rounds left in the corner, and the bag with
+     the items as small cards and the empty places as dashed frames. A
+     click on such a card shows it large (docs/nya-kortsorter.md). Hold
+     the mouse over a sign or a card and it says what it means. The
+     controls are behind **?** (or the key `?` or `H`) and are shown once
+     in the first wandering, until it ends. **The Wanderer's Book** (B,
+     the row B in the controls, or the button in the hall and the lobby)
+     says how the game works, with the tower that changes, and shows all
+     the classes, items, combinations, creatures, traps, events and the
+     serpent's cards, the same for everyone (`web/bok.js`, `bok.go`, `bok`
+     in `data/monster.json`, `data/fallor.json`, `data/handelser.json` and
+     `data/ormen.json`,
      [docs/vandrarens-bok.md](docs/vandrarens-bok.md)).
-     Nu i panelen visar det valda draget och striden, och läget under
-     rummet ormen i kammaren (och att S tar skatt), hur länge man sitter
-     fast eller är kvar i källarvalven och vad som väntar. Svaret på ett drag som inte
-     blev av, som en vägg, står där tills man väljer ett annat drag, och
-     det som hände när rundan avgjordes utan att bli ett kort (en vägg,
-     att du tvekade, den fulla källan) står där under nästa runda. Den som
-     har gått ut ser där hur mycket guld hen bar ut medan de andra är kvar.
-     Det som handlar om de andra eller om tornet, som att någon ansluter,
-     lämnar eller tas över av tornet, är ett **besked** som står en stund
-     överst på sidan och tonar bort; att tornet snart stängs står kvar
-     tills någon gör något (`Besked` i `web/app.js`). I lobbyn står
-     beskeden som rader under Redo.
-     Ingen text på spelskärmen är dämpad; bara det som inte går att
-     använda, som frånkopplade vandrare och tagna kort, är utgråat.
-     Kartan ställer sig i den del som panelen inte täcker, och på en
-     bred skärm (minst 760 punkter) håller den också spelkortets plats
-     till höger fri, så att kortet inte ligger över ens egen figur.
-     Tecknen uppe till höger har en mörk botten, så att facklorna inte
-     syns igenom. De är små bilder ur spelkorten: hjärtat för livet,
-     myntstapeln för guldet, svärdet för Kraft, skölden för Försvar och
-     flaskan för dryckerna. När ett värde ändras står ändringen, som +12
-     eller −2, en stund under tecknet. Knappen Tidigare rundor sist i panelen, eller L, fäller
-     ut Din vandring under nuet: rundans kort runda för runda, med den
-     senaste överst och inträdeskortet under Vandringen börjar. Panelen
-     växer uppåt och rundorna rullar i den. De fälls ihop med L, Esc eller ett klick utanför. Efter varje
-     runda vänds ett **spelkort** upp till höger på kartan med det som
-     ändrade dig (se Spelkorten): en bild och en rubrik för rundans
-     viktigaste händelse, dess text och under den rundans rader, det
-     farliga först: liv och guld du vann eller förlorade, föremål du
-     hittade, gift, mörker, vem du slogs mot och om ormen vaknade. Resten
-     av rundans kort står som små kort längst ner. Vart du gick står på rumskortet och i de
-     tidigare rundorna, och solen i översta raden, så kortet säger det bara när ett
-     steg inte gick eller i mörkret. Har inget ändrat dig kommer inget
-     kort. Kortet glider undan när du väljer nästa drag, efter åtta
-     sekunder eller vid ett klick. Rundans rader
-     står i `data/texter.json` under `sam_`,
-   - **slutet**: först epilogen som ett stort kort, och sedan en egen
-     skärm med placeringen, vandrarna som sina klasskort, där man väljer
-     en vandrare och läser hens bok, med vandringen och hur hen fick sitt guld,
-     och i den egna boken den egna vandringen runda för runda bakom
-     knappen Hela vandringen, och epilogen. Tornets dunk
-     tystnar där. Visa allas vandring
-     visar allas vägar på tornet; Visa kartan finns bara när det inte finns
-     någon repris.
-     Enter eller Till salen är slutets enda väg ut. Det är en röst: tornet
-     går tillbaka till lobbyn med ett nytt torn när alla vill, eller tio
-     sekunder efter att fler än hälften vill, och man kan önska en klass
-     igen. Samtidigt visas salen med ens torn till höger: läget med
-     rösterna, vandrarna, Tillbaka till krönikan och Lämna tornet. När
-     nästa torn är byggt står dess lobby där.
+     Now in the panel shows the chosen move and the fight, and the state
+     below the room shows the serpent in the chamber (and that S takes
+     treasure), how long you are stuck or remain in the cellar vaults, and
+     what is waiting. The answer to a move that did not happen, such as a
+     wall, stays there until you choose another move, and what happened
+     when the round was resolved without becoming a card (a wall, that you
+     hesitated, the full spring) stays there during the next round. Anyone
+     who has gone out sees there how much gold they carried out while the
+     others are still inside.
+     What concerns the others or the tower, such as someone connecting,
+     leaving or being taken over by the tower, is a **notice** (besked)
+     that stays for a while at the top of the page and fades away; that
+     the tower is about to close stays until someone does something
+     (`Besked` in `web/app.js`). In the lobby the notices are rows under
+     Ready.
+     No text on the game screen is dimmed; only what cannot be used, such
+     as disconnected wanderers and taken cards, is greyed out. The map
+     places itself in the part that the panel does not cover, and on a
+     wide screen (at least 760 points) it also keeps the place of the game
+     card on the right free, so that the card does not lie over your own
+     figure. The signs at the top right have a dark background, so that
+     the torches do not show through. They are small pictures from the
+     game cards: the heart for lives, the stack of coins for gold, the
+     sword for Strength, the shield for Defence and the bottle for
+     potions. When a value changes, the change, such as +12 or −2, is
+     shown for a while under the sign. The button Earlier rounds last in
+     the panel, or L, unfolds Your journey under the present: the cards of
+     each round, round by round, with the latest at the top and the entry
+     card under The wandering begins. The panel grows upwards and the
+     rounds scroll in it. They fold away with L, Esc or a click outside.
+     After every round a **game card** (spelkort) is turned up on the
+     right of the map with what changed you (see The game cards): a
+     picture and a heading for the most important event of the round, its
+     text and below it the rows of the round, the dangerous first: lives
+     and gold you won or lost, items you found, poison, darkness, who you
+     fought and whether the serpent woke. The rest of the round's cards
+     are shown as small cards at the bottom. Where you went is on the room
+     card and in the earlier rounds, and the sun is in the top row, so the
+     card says it only when a step failed, or in the darkness. If nothing
+     has changed you, no card comes. The card slides away when you choose
+     your next move, after eight seconds or at a click. The rows of the
+     round are in `data/texter.json` under `sam_`,
+   - **the end**: first the epilogue as a large card, and then a screen of
+     its own with the placing, the wanderers as their class cards, where
+     you choose a wanderer and read their book, with the wandering and how
+     they got their gold, and in your own book your own journey round by
+     round behind the button The whole journey, and the epilogue. The
+     tower's heartbeat falls silent there. Show everyone's journey shows
+     everyone's paths on the tower; Show the map exists only when there is
+     no replay.
+     Enter or To the hall is the only way out of the end. It is a vote:
+     the tower goes back to the lobby with a new tower when everyone wants
+     to, or ten seconds after more than half want to, and you can wish for
+     a class again. At the same time the hall is shown with your tower on
+     the right: the state with the votes, the wanderers, Back to the
+     chronicle and Leave the tower. When the next tower is built, its
+     lobby is shown there.
 
-Under spelet kan spelaren också se "tornet är stängt" när tornet stänger och "förbindelsen bröts,
-försöker igen" om förbindelsen bryts.
+During the game the player can also see "the tower is closed" when the
+tower closes and "connection lost, trying again" if the connection breaks.
 
-Spelet går i rundor. Alla väljer sitt drag samtidigt, och när alla har valt
-(eller turtiden tar slut) utförs alla drag på en gång. Du kan ändra dig tills
-dess. Den som inte hinner välja blir stående. Ett steg mot en vägg avvisas
-direkt, så att ett feltryck inte kostar rundan; i mörker syns inte dörrarna
-på kartan, och man får pröva sig fram: då står en streckad tangent vid
-varje vägg, och en vägg utan dörr ger en stöt i muren.
+The game is played in rounds. Everyone chooses their move at the same
+time, and when everyone has chosen (or the turn time runs out) all the
+moves are carried out at once. You can change your mind until then. Anyone
+who does not choose in time stays where they are. A step into a wall is
+rejected at once, so that a slip of the finger does not cost the round; in
+darkness the doors are not shown on the map and you have to feel your way:
+a dashed key is then shown at every wall, and a wall without a door gives
+a bump against the stone.
 
-| Tangent    | Drag                              |
+| Key        | Move                              |
 |------------|-----------------------------------|
-| Pilar      | gå åt det hållet                  |
-| Mellanslag | vänta (i strid: håll garden)      |
-| S          | ta skatt i skattkammaren, eller bänd upp kistan med två lås |
-| D          | drick en dryck                    |
-| A          | anfall (i strid)                  |
-| Z          | byt zoom på kartan: Nära, Mellan, Långt, Allt |
-| K          | visa och dölj minikartan          |
-| L          | tidigare rundor                   |
-| Enter      | redo / spela igen                 |
+| Arrows     | go that way                       |
+| Space      | wait (in a fight: keep your guard up) |
+| S          | take treasure in the treasure chamber, or prise open the chest with two locks |
+| D          | drink a potion                    |
+| A          | attack (in a fight)               |
+| Z          | change the zoom of the map: Near, Middle, Far, All |
+| K          | show and hide the minimap         |
+| L          | earlier rounds                    |
+| Enter      | ready / play again                |
 
-### Svaga datorer
+### Weak computers
 
-Kartan snett ovanifrån ritar högst 60 bilder i sekunden, och går den trögt
-slår den av skuggorna och ritar med lägre upplösning. `/?kvalitet=lag` i
-adressen gör det från början. Pilarna vid dörrarna på kartan går också att
-klicka på med musen.
+The map draws at most 60 frames a second, and if it runs slowly it turns
+off the shadows and draws at a lower resolution. `/?kvalitet=lag` in the
+address does that from the start. The arrows at the doors on the map can
+also be clicked with the mouse.
 
-Solen sjunker en handsbredd per runda och visas som en mätare överst.
-När hälften eller fler av vandrarna är ute eller döda, och minst en av dem
-är en människa, sjunker den två handsbredder per runda, så att de som
-väntar inte väntar så länge. De som är kvar inne får veta det ("Tornet
-känner att det blir tomt"). De tre sista rundorna går som vanligt.
-Andelen och steget står som `sol_fortare_andel` och `sol_fortare_steg` i
-`data/fallor.json` (0 stänger av det), och AI-spelarna räknar med rundorna
-som är kvar.
-Gå ut genom en port för att lämna tornet: en i varje hörn, och i ett torn
-på 11 × 11 eller mer även en mitt på varje sida. Vilken port som helst
-duger. Den som kommer
-ut med skatt räknas, och den med mest skatt vinner. Den som är kvar inne när
-solen har gått ner är förlorad. I slutet får alla en placering: först de
-som kom ut, efter skatt (tomhänt sist av dem), sedan de som blev kvar inne
-och sist de döda, och lika placering delas. Den som blev kvar med guld
-står som "förlorad med 193 guld", och hens bok nämner guldet. Var och en får veta sin
-("Du kom på plats 2 av 5"). Bär du inget guld frågar porten först:
-gå samma håll en gång till, samma eller nästa runda, om du vill ut tomhänt.
+The sun sinks one hand's breadth per round and is shown as a meter at the
+top. When half or more of the wanderers are out or dead, and at least one
+of them is a human, it sinks two hand's breadths per round, so that those
+who are waiting do not wait as long. Those still inside are told ("The
+tower feels itself emptying"). The last three rounds go as usual. The
+share and the step are `sol_fortare_andel` and `sol_fortare_steg` in
+`data/fallor.json` (0 turns it off), and the AI players count on the
+rounds that are left.
+Go out through a gate to leave the tower: one in every corner, and in a
+tower of 11 × 11 or more also one in the middle of every side. Any gate
+will do. Whoever gets out with treasure counts, and the one with the most
+treasure wins. Whoever is still inside when the sun has gone down is lost.
+At the end everyone gets a place: first those who got out, by treasure
+(empty-handed last of them), then those who were left inside and last the
+dead, and equal places are shared. Whoever was left inside with gold is
+shown as "lost with 193 gold", and their book mentions the gold. Everyone
+is told their own ("You came in place 2 of 5"). If you carry no gold, the
+gate asks first: go the same way once more, the same or the next round, if
+you want to leave empty-handed.
 
-Andras skatt och val av drag syns inte förrän spelet är slut.
+The treasure and the chosen moves of others are not shown until the game
+is over.
 
-Rummen bredvid en port har aldrig en fälla (`trygg_vid_porten` i
-`data/fallor.json`), så att ingen förlorar liv på första steget in. Varelser
-kan finnas där som förut. Två rum bredvid varandra har aldrig samma namn,
-och rumstyperna används så jämnt som möjligt, så att det går att säga till
-de andra vilket rum man står i. Ingen blir instängd: rummen byggs när någon
-ser in i dem, och skulle ett nytt rum stänga den del av tornet det hör till
-får det en dörr till mot ett okänt rum (`keepWayOut` i `game.go`).
+The rooms next to a gate never have a trap (`trygg_vid_porten` in
+`data/fallor.json`), so that no one loses lives on the first step in.
+Creatures can be there as before. Two rooms next to each other never have
+the same name, and the room types are used as evenly as possible, so that
+it is possible to tell the others which room you are in. No one gets shut
+in: the rooms are built when someone looks into them, and should a new
+room close off the part of the tower it belongs to, it gets one more door
+towards an unknown room (`keepWayOut` in `game.go`).
 
-### Vem ser vem
+### Who sees whom
 
-Du ser bara dig själv och rum du själv har gått igenom på kartan. Det är
-spelets enda läge. De andra vandrarna syns bara när ni står i samma rum, redan i
-lobbyn. Där du senast såg någon står en svag ring i dess färg, och i
-listan över vandrare står "sågs runda 12" eller "inte sedd". Tecknet
-försvinner när du ser vandraren igen, eller när den har gått ut eller dött.
+You only see yourself and rooms you have walked through yourself on the
+map. It is the only mode of the game. The other wanderers are seen only
+when you stand in the same room, already in the lobby. Where you last saw
+someone there is a faint ring in their colour, and the list of wanderers
+says "seen round 12" or "not seen". The mark disappears when you see the
+wanderer again, or when they have gone out or died.
 
-Kartan ser ut som ett spelbräde i fackelsken. Golven är huggna
-stenplattor, murarna har krön, dörrarna är av trä och portarna är
-portvalv med torn. Rummen har inredning efter sin sort, till exempel
-pelare, en brunn, bokhyllor eller en ässja. Rummet du står i lyses av en
-fackla, grannrummen ligger i dunkel och rummen längre bort nästan i
-mörker. Vandrarna och varelserna är miniatyrer på runda socklar, och en
-fälla som har slagit till syns som det den är: ett galler, ett hål i
-golvet, en klocka och så vidare. När du går in i ett rum som ingen har
-varit i faller det ner som en bricka och läggs på plats.
+The map looks like a game board in torchlight. The floors are hewn
+flagstones, the walls have copings, the doors are of wood and the gates
+are gateways with towers. The rooms are furnished after their kind, for
+example with pillars, a well, bookshelves or a forge. The room you stand
+in is lit by a torch, the neighbouring rooms lie in gloom and the rooms
+further off almost in darkness. The wanderers and the creatures are
+miniatures on round bases, and a trap that has sprung is shown as what it
+is: a grating, a hole in the floor, a bell and so on. When you go into a
+room that no one has been in, it falls down like a tile and is laid in
+place.
 
-Från början känner du bara rummet du börjar i, och kartan växer därifrån.
-Kartan följer rummet du står i: det står i mitten, med ljusare golv och
-en tunn ram i din färg. Vid tornets kanter går rutan bara lite utanför
-tornet, så att portarna syns och ett rum i hörnet inte hamnar under
-knapparna. Hur nära kartan går väljer du själv: Nära
-(3 × 3 rum), Mellan (5 × 5), Långt (9 × 9) eller Allt du känner till. Z
-går runt mellan dem, och knapparna nere till höger på kartan går en nivå
-närmare eller längre ut. Scrollhjulet zoomar gradvis, så att
-du kan stanna mellan nivåerna, och ett klick på
-nivåns namn växlar mellan din nivå och Allt. Kartan börjar på Mellan, och sidan kommer ihåg ditt val på den enheten. Ligger
-en port eller kammaren du känner till, eller en vandrare du ser, utanför
-rutan pekar en liten pil vid kanten åt det hållet, med samma tecken som
-på kartan. De andras portar är okända tills du själv går in
-i dem. Vem som börjar vid vilken port lottas när vandringen börjar,
-och var och en får bara veta sin egen. Ordningen i listan och färgen säger
-inget om porten, och när någon kommer till tornet står det inte vid vilken
-port. Står du i ett grannrum till en port när någon går ut hör du porten
-gnissla.
+At first you only know the room you start in, and the map grows from
+there. The map follows the room you stand in: it is in the middle, with a
+lighter floor and a thin frame in your colour. At the edges of the tower
+the view only goes a little outside the tower, so that the gates are
+visible and a room in the corner does not end up under the buttons. You
+choose how close the map goes: Near (3 × 3 rooms), Middle (5 × 5), Far
+(9 × 9) or All that you know. Z cycles between them, and the buttons at
+the bottom right of the map go one level closer or further out. The scroll
+wheel zooms gradually, so that you can stop between the levels, and a
+click on the name of the level switches between your level and All. The
+map starts at Middle, and the page remembers your choice on that device.
+If a gate or the chamber you know of, or a wanderer you see, lies outside
+the view, a small arrow at the edge points that way, with the same mark as
+on the map. The others' gates are unknown until you go into them yourself.
+Who starts at which gate is drawn by lot when the wandering begins, and
+everyone is told only their own. The order in the list and the colour say
+nothing about the gate, and when someone comes to the tower it does not
+say at which gate. If you stand in a room next to a gate when someone goes
+out, you hear the gate creak.
 
-Minikartan visar allt du har upptäckt, platt och vriden som kartan, så
-att norr pekar snett uppåt höger: rummen, dörrarna (ett streck mot ett
-rum du inte har varit i är en väg du inte har gått), portarna, kammaren
-när du har hittat den och var du står. En streckad ram visar vad kartan
-visar just nu. Den står uppe till vänster på kartan; ett klick
-växlar mellan din zoom och Allt, och K döljer och visar den.
+The minimap shows everything you have discovered, flat and turned like the
+map, so that north points up and to the right: the rooms, the doors (a
+line towards a room you have not been in is a way you have not gone), the
+gates, the chamber once you have found it, and where you stand. A dashed
+frame shows what the map shows right now. It is at the top left of the
+map; a click switches between your zoom and All, and K hides and shows it.
 
-Tornet berättar fortfarande när någon faller ner i källaren eller kommer
-upp, eller när en fälla slår till, men bara i vilken del av tornet och
-inte vem.
-Ekofällan visar som förut var den drabbade är.
-Att någon går ut eller dör får alla veta. Skriket när någon dör säger i
-vilken del av tornet det hördes, eller från vilket håll för den som står
-bredvid, och bar den döda guld hörs mynten rassla. Rummet minns sedan
-vem som föll där, och om någon redan har tagit guldet (`har_fall` och
-`har_guld_taget`).
+The tower still tells when someone falls down into the cellar or comes up,
+or when a trap springs, but only in which part of the tower and not who.
+The echo trap shows as before where the victim is.
+Everyone is told that someone goes out or dies. The scream when someone
+dies says in which part of the tower it was heard, or from which direction
+for anyone standing next to it, and if the dead carried gold the coins are
+heard rattling. The room then remembers who fell there, and whether
+someone has already taken the gold (`har_fall` and `har_guld_taget`).
 
-När vandringen är slut syns alla igen. Den som har dött ser inte mer än förut.
+When the wandering is over, everyone is visible again. Anyone who has died
+sees no more than before.
 
-Varje vandrare har sin egen karta. Den visar bara rum du själv har gått
-igenom, med fällornas tecken och varelserna i dem. Rummen finns ändå bara en gång i tornet: en fälla slår bara till för
-den som först går in, och den som kommer efter ser tecknet. Ljudet för ett
-nytt rum hör bara den som gick in, och tornet berättar inte om andras nya
-rum. Vill ni veta hur tornet ser ut får ni berätta för varandra. När vandringen
-är slut syns hela tornet för alla.
+Every wanderer has their own map. It shows only rooms you have walked
+through yourself, with the marks of the traps and the creatures in them.
+The rooms still exist only once in the tower: a trap springs only on the
+first to go in, and whoever comes after sees the mark. The sound of a new
+room is heard only by the one who went in, and the tower does not tell
+about others' new rooms. If you want to know what the tower looks like you
+have to tell each other. When the wandering is over the whole tower is
+visible to everyone.
 
-Även när du inte ser de andra kan du ana var de är:
+Even when you cannot see the others, you can guess where they are:
 
-- **Spår:** går du in i ett rum där någon annan har gått ut de senaste
-  3 rundorna ser du färska fotspår och åt vilket håll de leder, men inte
-  vems de är. Antalet rundor står som `spar_rundor` i `data/fallor.json`.
-  I mörker ser du inga spår.
-- **Inga ljud genom väggarna:** det som händer i ett annat rum hörs inte
-  (docs/bara-det-egna.md). Spåren står på spelkortet Spåren, och bara
-  ekofällan hörs i hela tornet.
+- **Tracks:** if you go into a room that someone else has left during the
+  last 3 rounds, you see fresh footprints and which way they lead, but not
+  whose they are. The number of rounds is `spar_rundor` in
+  `data/fallor.json`. In darkness you see no tracks.
+- **No sounds through the walls:** what happens in another room is not
+  heard (docs/bara-det-egna.md). The tracks are on the game card The
+  tracks, and only the echo trap is heard in the whole tower.
 
-Texterna står i `data/texter.json` under `spar`, `spar_ut` och `kort_spar`,
-och texterna utan port under `ansluter`, `valkommen` och
-`start_port`. AI-vandrarna som kommer och går får inget besked.
+The texts are in `data/texter.json` under `spar`, `spar_ut` and
+`kort_spar`, and the texts without a gate under `ansluter`, `valkommen`
+and `start_port`. AI wanderers who come and go get no notice.
 
-Förut gick det att välja att alla syns hela tiden, eller att kartan är
-gemensam. De valen är borttagna; se [docs/synlighet.md](docs/synlighet.md).
+It used to be possible to choose that everyone is visible all the time, or
+that the map is shared. Those choices are removed; see
+[docs/synlighet.md](docs/synlighet.md).
 
-När vandringen är slut vänds epilogen upp som ett stort kort, med ormens
-ögon och rubriken Sanningen: vad tornet var, upp till fyra förklaringar av
-det man själv har mött och ens egen mening. Ett klick låter det glida
-undan (`showEpilogCard` i `web/app.js`), och alla förklaringarna står i
-krönikan och på kortet Sanningen sist i Din vandring
-(docs/du-forstar-och-sanningen.md). Sedan står krönikan på en egen skärm.
-Överst står **placeringen**, vandrarna som sina klasskort i placeringens
-ordning, vända upp ett i taget från sista plats: platsen i hörnet (★ för
-vinnaren, vars kort är guldigt och har en större bild), klassens bild med
-ett kryss för den som dog, namnet med en rand i sin färg, en titel till
-den som ensam har mest av något (den girigaste, rövaren, jägaren,
-upptäckaren …), guldet och under det hens största stund. Ett klick på ett
-kort öppnar hens bok under raden med kortet, **guldboken** (`guldbok.go`,
-[docs/guldboken.md](docs/guldboken.md),
+When the wandering is over, the epilogue is turned up as a large card,
+with the serpent's eyes and the heading The truth: what the tower was, up
+to four explanations of what you have met yourself, and your own sentence.
+A click lets it slide away (`showEpilogCard` in `web/app.js`), and all the
+explanations are in the chronicle and on the card The truth last in Your
+journey (docs/du-forstar-och-sanningen.md). Then the chronicle is on a
+screen of its own. At the top is **the placing**, the wanderers as their
+class cards in the order of the placing, turned up one at a time from the
+last place: the place in the corner (★ for the winner, whose card is
+golden and has a larger picture), the picture of the class with a cross
+for anyone who died, the name with a stripe in their colour, a title for
+whoever alone has the most of something (the greediest, the robber, the
+hunter, the explorer …), the gold and below it their greatest moment. A
+click on a card opens their book below the row with the card, **the gold
+book** (guldboken, `guldbok.go`, [docs/guldboken.md](docs/guldboken.md),
 [docs/berattelsen-i-guldboken.md](docs/berattelsen-i-guldboken.md)).
-Den berättar vem hen var och hur det gick. Sedan kommer höjdpunkterna,
-högst fyra av krönikans tyngsta händelser som handlar om hen, var och en
-med ett spelkort bredvid och berättad med när den hände räknat från den
-förra ("Två rundor senare vaknade ormen …") (`berattelse.go`,
-[docs/berattelsen.md](docs/berattelsen.md)). Tornets egna händelser, som
-en port som sluter sig, står hos dem som var inne när de hände, men bara
-när de inte har nog med egna. Efter dem kommer guldets
-väg, från det första myntet till porten, med vad hen förlorade på vägen,
-utan det som en höjdpunkt redan har berättat, och sist slutet, där
-vinnaren har kortet Vinnaren. Bakom knappen Runda för runda står en rad
-för varje gång guldet ändrades, med plus eller minus och vad hen bar
-efteråt. Det finns ingen gemensam berättelse om vandringen; man läser
-var och ens vandring i hens bok.
+It tells who they were and how it went. Then come the highlights, at most
+four of the weightiest events of the chronicle that are about them, each
+with a game card beside it and told with when it happened counted from the
+one before ("Two rounds later the serpent woke …") (`berattelse.go`,
+[docs/berattelsen.md](docs/berattelsen.md)). The tower's own events, such
+as a gate that closes, are with those who were inside when they happened,
+but only when they do not have enough of their own. After them comes the
+way of the gold, from the first coin to the gate, with what they lost on
+the way, without what a highlight has already told, and last the ending,
+where the winner has the card The winner. Behind the button Round by round
+there is a row for every time the gold changed, with plus or minus and
+what they carried afterwards. There is no shared story of the wandering;
+you read each one's wandering in their book.
 
-Den egna boken har också knappen **Hela vandringen**, som under boken
-visar den egna vandringen runda för runda. Under placeringen står epilogen. Vilka
-händelser som räknas, hur mycket de väger och hur många som står i en
-bok står under `spelkort.berattelse` i `data/texter.json`, texterna under
-`ber_*` och böckernas under `gb_*`.
+Your own book also has the button **The whole journey**, which shows your
+own journey round by round below the book. Below the placing is the
+epilogue. Which events count, how much they weigh and how many go into a
+book is under `spelkort.berattelse` in `data/texter.json`, the texts under
+`ber_*` and those of the books under `gb_*`.
 
-Knappen **Visa allas vandring** visar **reprisen** (`replay.go`,
-`web/repris.js`, [docs/repris.md](docs/repris.md)): tornet som det blev,
-platt som minikartan, där allas vägar växer fram runda för runda i var och
-ens färg, med guldet var och en bar under kartan. Den spelar sig själv och
-går att pausa, spola och stänga med Escape.
+The button **Show everyone's journey** shows **the replay** (`replay.go`,
+`web/repris.js`, [docs/repris.md](docs/repris.md)): the tower as it turned
+out, flat like the minimap, where everyone's paths grow round by round in
+each one's colour, with the gold each one carried below the map. It plays
+by itself and can be paused, scrubbed and closed with Escape.
 
-I ett torn i molnet står **Dela reprisen** bredvid. Den kopierar en länk
-till sidan `repris.html` på GitHub Pages, där vem som helst med länken kan
-se reprisen och placeringen i 30 dagar, utan att spela
-([docs/niva4.md](docs/niva4.md), Delade repriser). Tornväktaren sparar
-varje vandring i molnet, delad eller inte.
+In a tower in the cloud, **Share the replay** is beside it. It copies a
+link to the page `repris.html` on GitHub Pages, where anyone with the link
+can watch the replay and the placing for 30 days, without playing
+([docs/niva4.md](docs/niva4.md), Delade repriser). The tower keeper saves
+every wandering in the cloud, shared or not.
 
-**Tornets annaler** står i Vandrarens bok på GitHub Pages: de tio som bar
-ut mest guld från tornen i molnet, den här veckan och någonsin, för varje
-svårighet. Bara den som kom ut och spelade hela vandringen själv räknas,
-och ens egna rader märks du. Slutskärmen säger var man kom.
+**The annals of the tower** are in The Wanderer's Book on GitHub Pages:
+the ten who carried the most gold out of the towers in the cloud, this
+week and ever, for every difficulty. Only someone who got out and played
+the whole wandering themselves counts, and your own rows are marked you.
+The end screen says where you came.
 
-Krönikan, händelserna runda för runda (`kronika_*` i `data/texter.json`),
-är det berättelsen och den största stunden byggs av. Den står inte längre
-på skärmen sedan 2026-11-24.
+The chronicle, the events round by round (`kronika_*` in
+`data/texter.json`), is what the highlights and the greatest moment are
+built from. It has not been shown on the screen since 2026-11-24.
 
-### Klasser
+### Classes
 
-I lobbyn står klasskorten i en rad (docs/klassen-i-lobbyn.md). Ett klick
-på ett kort visar det stort, och Önska under kortet gör det till ens
-önskan; ett klick till tar bort den. Korten visar hur många som önskar
-dem, och vid varje namn står vad vandraren önskar, så att en krock syns i
-tid. När vandringen börjar fördelar tornet klasserna (`onskan.go`): den
-som ensam önskade en klass får den, och önskar flera samma klass avgör en
-lott ur vandringens frö, så att samma frö och samma önskningar ger samma
-klasser. Den som förlorade lotten eller inte önskade något får en klass
-som ingen annan har, och inträdeskortet säger vem som fick ens önskan.
-Ingen klass finns två gånger i samma torn förrän alla sex är tagna; med
-sju eller åtta vandrare kommer klasserna igen. AI-spelarna får sina
-klasser sist, efter sin personlighet. Klassen står i listan över
-vandrare och gäller en vandring: i nästa torns lobby önskar alla
-igen.
+In the lobby the class cards stand in a row (docs/klassen-i-lobbyn.md). A
+click on a card shows it large, and Wish under the card makes it your
+wish; one more click removes it. The cards show how many wish for them,
+and at every name it says what the wanderer wishes for, so that a clash
+shows in time. When the wandering begins the tower deals out the classes
+(`onskan.go`): whoever alone wished for a class gets it, and if several
+wish for the same class a lot drawn from the seed of the wandering
+decides, so that the same seed and the same wishes give the same classes.
+Whoever lost the draw or did not wish for anything gets a class that no
+one else has, and the entry card says who got your wish. No class exists
+twice in the same tower until all six are taken; with seven or eight
+wanderers the classes come round again. The AI players get their classes
+last, after their personality. The class is shown in the list of wanderers
+and lasts one wandering: in the lobby of the next tower everyone wishes
+again.
 
-| Klass | Kraft / Försvar | Styrka | Svaghet |
+| Class | Strength / Defence | Advantage | Weakness |
 |---|---|---|---|
-| Legoknekten | 3 / 2 | slår hårdast av alla | får hälften av guldet på ett myntkort i rummens lek |
-| Tjuven | 2 / 2 | en fjärdedel mer guld ur kammaren och dubbelt så mycket av den dödes guld (det extra kommer ur tornet), vänder ett kort till när ett rum är tomt (en gång per rum, vad det än är), ingen märker när ormen rör sig vid hens näve, river hälften i strid mot vandrare | tar aldrig en dryck hen hittar; dryckeskortet läggs underst i leken |
-| Örtkvinnan | 1 / 2 | börjar med två drycker, en dryck ger tre liv, en dryck hon hittar ger ett liv genast, tål gift | tappar mycket mer skatt när ormen vaknar |
-| Kartritaren | 1 / 2 | ser det dolda i sitt eget rum: fällan i tid så att hen kliver förbi (utom i mörker), en egen chans (en på fyra) till en hemlig gång i ett nytt rum, utöver rummens lek, och dörrarna också i mörker | flyr hen ur en strid träffar slaget mot ryggen alltid |
-| Ormtjusaren | 2 / 2 | känner ormens värme ett rum längre bort än andra, ser i kammaren hur många vakna-kort som är kvar, ormen skadar inte hen när den vaknar | får hälften av guldet på ett myntkort i rummens lek |
-| Pilgrimen | 0 / 3 | starkare garde, en dryck när tornet förändras, känner igen förbannade föremål | slår aldrig andra vandrare, kan bara värja sig |
+| The Sellsword | 3 / 2 | hits hardest of all | gets half the gold on a coin card in the deck of rooms |
+| The Thief | 2 / 2 | a quarter more gold from the chamber and twice as much of a dead wanderer's gold (the extra comes from the tower), turns one more card when a room is empty (once per room, whatever it is), no one notices when the serpent stirs at their fistful, snatches half in a fight against wanderers | never takes a potion they find; the potion card is put at the bottom of the deck |
+| The Herbwife | 1 / 2 | starts with two potions, a potion gives three lives, a potion she finds gives one life at once, resists poison | loses far more treasure when the serpent wakes |
+| The Mapmaker | 1 / 2 | sees what is hidden in their own room: the trap in time so that they step past it (except in darkness), a chance of their own (one in four) of a secret passage in a new room, on top of the deck of rooms, and the doors in darkness too | if they flee from a fight, the blow at their back always hits |
+| The Snake Charmer | 2 / 2 | feels the serpent's warmth one room further away than others, sees in the chamber how many wake cards are left, the serpent does not hurt them when it wakes | gets half the gold on a coin card in the deck of rooms |
+| The Pilgrim | 0 / 3 | stronger guard, a potion when the tower changes, recognises cursed items | never strikes other wanderers, can only defend themselves |
 
-Kraft är hur lätt klassen träffar i strid och Försvar hur svår den är att
-träffa (se Strider). Namn, beskrivningar, texter och siffror står i `data/klasser.json`. Vad
-styrkan och svagheten gör styrs av klassens `id` i `classes.go` och där
-spelet händer. `styrka` står på klasskortet. När vandringen börjar står
-på inträdeskortet ens egen klass och de andras ("Du är pilgrimen. Med
-dig går tjuven, örtkvinnan och legoknekten.", `klass_vald`). Klasserna går
-inte att stänga av.
+Strength (Kraft) is how easily the class hits in a fight and Defence
+(Försvar) how hard it is to hit (see Fights). Names, descriptions, texts
+and numbers are in `data/klasser.json`. What the advantage and the
+weakness do is governed by the class's `id` in `classes.go` and where the
+game happens. `styrka` is on the class card. When the wandering begins,
+the entry card shows your own class and the others' ("You are the pilgrim.
+With you go the thief, the herbwife and the sellsword.", `klass_vald`).
+The classes cannot be turned off.
 
-### Strid mellan vandrare
+### Fights between wanderers
 
-Står två vandrare i samma rum utan någon varelse kan de slåss med A, som mot
-varelserna. Står flera där väljer
-tornet motståndaren: den som anföll dig förra rundan, annars den som kom
-först in i tornet. Panelen Nu säger vem. Anfaller båda slår båda, och var
-och en träffar med sin chans. Den som inte anfaller kan bli träffad även om
-den går ut ur rummet; den som väntar håller garden och är svårare att
-träffa, den som dricker eller tar skatt lättare. Varje träff kostar 1 liv och river
-åt sig en tredjedel av motståndarens guld (minst 1). Den som dödar tar allt.
-Hur mycket någon bär syns inte, men man får en vink när man möter dem,
-som också säger om hen bär mer eller mindre än du.
-Portrummen är fredade, och varje runda med strid gör ormen lite oroligare.
-AI-spelare anfaller bara människor, utom när alla vandrare är AI-spelare.
-Striden går inte att stänga av.
+If two wanderers stand in the same room with no creature, they can fight
+with A, as against the creatures. If several stand there, the tower
+chooses the opponent: whoever attacked you last round, otherwise whoever
+came into the tower first. Now in the panel says who. If both attack, both
+strike, and each hits with their own chance. Whoever does not attack can
+be hit even if they walk out of the room; whoever waits keeps their guard
+up and is harder to hit, whoever drinks or takes treasure is easier. Every
+hit costs 1 life and snatches a third of the opponent's gold (at least 1).
+Whoever kills takes everything. How much someone carries is not shown, but
+you get a hint when you meet them, which also says whether they carry more
+or less than you.
+The gate rooms are sanctuary, and every round with a fight makes the
+serpent a little more restless. AI players only attack humans, except when
+all the wanderers are AI players. The fighting cannot be turned off.
 
-### Spela mot datorn
+### Playing against the computer
 
-AI-spelare fyller upp varje torn till fyra vandrare, och den som går in
-ensam spelar mot tre. Datorspelarna står redo vid portarna och har inga
-röster; omgången börjar när människorna är redo. I prickarnas
-förklaringar står de som "(dator)".
+AI players fill every tower up to four wanderers, and whoever goes in
+alone plays against three. The computer players stand ready at the gates
+and have no votes; the round begins when the humans are ready. In the
+explanations of the dots they are shown as "(computer)".
 
-- De ser bara det en människa skulle se: kända rum, varelser i kända rum och
-  sin egen skatt. De ser inte okända rum, ormkorten eller andras skatt.
-- De utforskar mot mitten tills de har hört ormen (andetagen genom väggen,
-  andetagen på nivå 2 eller någon som tar en näve) och sedan åt det hållet,
-  tar skatt i kammaren så länge ormen sover djupt nog, och går mot närmaste
-  port när solen börjar bli låg, väskan är full eller livet tryter.
-- Har de tappat vägen ut, till exempel efter ett fall genom golvet, letar
-  de sig mot portarna i stället för mot mitten när de bär skatt eller
-  solen börjar sjunka.
-- Hur lite liv de går hem eller dricker vid står i `data/ai.json` för
-  liven i datafilerna och räknas om efter vandrarens egna liv, så att en
-  försiktig vandrare med få liv på Mardröm inte vänder redan i porten.
-- I strid anfaller de, och flyr när nästa slag kan döda dem.
-- Hör de mynt rassla när någon dör går de ibland dit, till rummet om de
-  stod bredvid och annars till den del av tornet skriket kom från, men
-  bara med minst halva livet kvar och gott om tid. Hur gärna står som
-  `guldlust` i `data/ai.json`. De ger upp efter tio rundor. På väg ut
-  tar de en omväg på högst två steg till ett rum de vet var det ligger.
-- Bär de ormens blick går de mot den vandrare de senast såg för att bli av
-  med den, och de stridslystna jagar och anfaller den som har ett pris på
-  sig (`ai_blick.go`). De vet bara var de andra är när de har sett dem,
-  och minns det i sex rundor.
-- Det finns tre personligheter som turas om: en djärv, en försiktig och
-  en plundrare.
-- Ledtrådarna om vad tornet är går bara till människor.
+- They only see what a human would see: known rooms, creatures in known
+  rooms and their own treasure. They do not see unknown rooms, the serpent
+  cards or others' treasure.
+- They explore towards the middle until they have heard the serpent (the
+  breaths through the wall, the breaths on level 2 or someone taking a
+  fistful) and then in that direction, take
+  treasure in the chamber as long as the serpent sleeps deeply enough, and
+  head for the nearest gate when the sun is getting low, the bag is full
+  or their lives are running out.
+- If they have lost the way out, for instance after a fall through the
+  floor, they search towards the gates instead of towards the middle when
+  they carry treasure or the sun is beginning to sink.
+- How few lives they go home or drink at is given in `data/ai.json` for
+  the lives in the data files and is recalculated for the wanderer's own
+  lives, so that a cautious wanderer with few lives on Nightmare does not
+  turn back in the gate.
+- In a fight they attack, and flee when the next blow can kill them.
+- If they hear coins rattle when someone dies they sometimes go there, to
+  the room if they stood next to it and otherwise to the part of the tower
+  the scream came from, but only with at least half their lives left and
+  plenty of time. How readily is `guldlust` in `data/ai.json`. They give
+  up after ten rounds. On the way out they make a detour of at most two
+  steps to a room they know the place of.
+- If they carry the serpent's gaze they go towards the wanderer they last
+  saw to get rid of it, and the aggressive ones hunt and attack whoever
+  has a price on them (`ai_blick.go`). They only know where the others are
+  when they have seen them, and remember it for six rounds.
+- There are three personalities that take turns: a bold one, a cautious
+  one and a plunderer.
+- The clues about what the tower is go only to humans.
 
-Namn, personligheter och betänketid ligger i `data/ai.json`.
+Names, personalities and thinking time are in `data/ai.json`.
 
-### Spelkorten
+### The game cards
 
-Det som händer dig under en runda blir ett kort ur samma lek som
-ormkorten (`spelkort.go`, bilderna i `web/kort.js`). Efter rundan vänds
-det viktigaste upp till höger på kartan med en bild, en rubrik och
-händelsens text, och under den står rundans rader. Händer flera saker
-samma runda står på datorn de två nästa till vänster om det i en rad,
-lika stora och med sin text, och raden står längre ju fler kort den har.
-Fler kort än tre står som små
-kort längst ner på kortet. Ordningen,
-det viktigaste först, står under `spelkort` i `data/texter.json`. En
-runda utan eget kort har Runda N som rubrik och en fackla som bild.
+What happens to you during a round becomes a card from the same deck as
+the serpent cards (`spelkort.go`, the pictures in `web/kort.js`). After
+the round the most important one is turned up on the right of the map with
+a picture, a heading and the text of the event, and below it are the rows
+of the round. If several things happen in the same round, the next two
+stand to the left of it in a row, the same size and with their text, and
+the row stays longer the more cards it has. More cards than three are
+shown as small cards at the bottom of the card. The order, the most
+important first, is under `spelkort` in `data/texter.json`. A round
+without a card of its own has Round N as its heading and a torch as its
+picture.
 
-Korten visar bara det som hände dig. Fällor
-och varelser har sin korta beskrivning som rubrik, aldrig namnet.
+The cards show only what happened to you. Traps and creatures have their
+short description as the heading, never the name.
 
-- **Fällorna** har var sin bild: gallret, golvet som ger efter, golvet som
-  vrider sig, pilarna, dimman, ormgropen, skinnet, klockan, vindpusten
-  och ekot. Klev du förbi en fälla med amuletten får du samma kort
-  nedtonat.
-- **Varelserna** har var sin bild. Kortet kommer när varelsen dyker upp,
-  med varelsens egen text, och i varje stridsrunda med hur rundan
-  gick. Fäller du den är bilden överkorsad, och kortet säger hur slaget
-  gick och vad du fick. I mörkret syns varelsen inte,
-  och då kommer inget kort när den dyker upp.
-- **Striden mot en vandrare** ger båda ett kort med två skuggor och den
-  andras namn, och hur slaget föll. Liv och guld står på kortets rader.
-- **Föremålen** har var sin bild. Kortet har föremålets namn och vad det
-  gör. Visar ett förbannat föremål
-  sin baksida vänds kortet en gång till och blir mörkt.
-- **Drycker** och **guld** du hittar när du vänder ett rums kort, och drycken du
-  dricker, ger var sitt kort. Siffrorna står på kortets rader.
-- **Källarvalven** ger ett kort när du kommer upp; att du föll ner står
-  på fällans kort. Försöker du gå när du sitter fast svarar panelen att
-  du inte kommer vidare, och tillståndskorten visar båda.
-- **Ledtrådarna** kommer mellan
-  rundorna och visas genast som ett eget kort (meddelandet `kort`). Står
-  ett spelkort redan uppe läggs det nya i raden på datorn; annars
-  väntar det tills det första har gått undan.
-- **Stora kort** mitt på kartan: uppvaknandet, en port som stängs och
-  solen när tre rundor är kvar och när den går ner visas för alla som är
-  kvar inne (meddelandet `storkort`), solen också för den som är ute
-  eller död, och att du kommer ut bara för dig. Inträdeskortet kommer
-  när vandringen börjar (meddelandet `intrade`).
-  En ny runda ersätter spelkortet som står uppe; ett stort kort väntar
-  bara på ett annat stort kort.
-- **Vandringens sista kort**, ute, död eller kvar när solen gick ner,
-  står överst i Din vandring.
-- **Bokens kort**: i vandrarens bok i slutet har varje höjdpunkt sitt
-  spelkort bredvid sig, och vinnarens bok kortet Vinnaren vid slutet.
-  Korten vänds upp ett i taget när boken öppnas.
-- **Klasskortet**: klassen står uppe till höger på kartan som ett litet
-  klasskort. Ett klick visar det stort, med styrkan och svagheten.
-- **Inträdeskortet**: när vandringen börjar, stort mitt på kartan med
-  klassens bild (se Vad en spelare ser).
-- **Minikorten**: varje runda i Din vandring har rundans kort som
-  små spelkort med bilden och rubriken. Ett klick på ett minikort, eller Enter,
-  visar kortet stort med sin text; ett klick till eller Escape stänger
-  det. På raden med siffror i Din vandring står ormkorten ihopslagna,
-  "Ormen sover ×3".
+- **The traps** each have a picture: the grating, the floor that gives
+  way, the floor that turns, the arrows, the mist, the snake pit, the
+  skin, the bell, the gust of wind and the echo. If you stepped past a
+  trap with the amulet you get the same card toned down.
+- **The creatures** each have a picture. The card comes when the creature
+  appears, with the creature's own text, and in every round of the fight
+  with how the round went. If you fell it the picture is crossed out, and
+  the card says how the blow went and what you got. In the darkness the
+  creature is not seen, and then no card comes when it appears.
+- **A fight against a wanderer** gives both a card with two shadows and
+  the other's name, and how the blow fell. Lives and gold are on the rows
+  of the card.
+- **The items** each have a picture. The card has the name of the item and
+  what it does. If a cursed item shows its other side, the card is turned
+  once more and goes dark.
+- **Potions** and **gold** you find when you turn a room's card, and the
+  potion you drink, each give a card. The numbers are on the rows of the
+  card.
+- **The cellar vaults** give a card when you come up; that you fell down
+  is on the trap's card. If you try to walk when you are stuck, the panel
+  answers that you cannot go on, and the condition cards show both.
+- **The clues** come between the rounds and are shown at once as a card of
+  their own (the message `kort`). If a game card is already up, the new
+  one is added to the row; otherwise it waits until the first has gone.
+- **Large cards** in the middle of the map: the awakening, a gate that
+  closes, and the sun when three rounds are left and when it goes down are
+  shown to everyone still inside (the message `storkort`), the sun also to
+  anyone who is out or dead, and that you get out only to you. The entry
+  card comes when the wandering begins (the message `intrade`). A new
+  round replaces the game card that is up; a large card waits only for
+  another large card.
+- **The last card of the wandering**, out, dead or left inside when the
+  sun went down, is at the top of Your journey.
+- **The cards of the book**: in a wanderer's book at the end every
+  highlight has its game card beside it, and the winner's book has the
+  card The winner at the ending. The cards are turned up one at a time
+  when the book is opened.
+- **The class card**: the class is shown at the top right of the map as a
+  small class card. A click shows it large, with the advantage and the
+  weakness.
+- **The entry card**: when the wandering begins, large in the middle of
+  the map with the picture of the class (see What a player sees).
+- **The mini cards**: every round in Your journey has the cards of the
+  round as small game cards with the picture and the heading. A click on a
+  mini card, or Enter, shows the card large with its text; one more click
+  or Escape closes it. On the row with numbers in Your journey the serpent
+  cards are merged, "The serpent sleeps ×3".
 
-### Tornets händelser
+### The tower's events
 
-Från runda 4 kan något hända i tornet i slutet av en runda: guld rasar
-ur en spricka, ljus faller genom gluggarna så att mörkret inte biter, ett
-tak rasar, den döde vandrar eller en klocka slår. Klockan kan också
-stanna, en tung pung klirra, en glömd packning falla ur taket, ett yngel krypa ut ur väggen eller ormen drömma.
-En kall källa kan porla fram nära den som har minst liv, fällorna kan
-somna en stund eller visa sig, så att var och en ser nästa fälla i tid
-och kliver förbi, golvet bli varmt så att värmen känns två rum längre
-bort en stund, en ny gång öppna sig mot kammaren eller en varelse dra
-sig undan mitt i en lång strid. Det som märks i hela tornet får alla inne
-ett spelkort om, utan att veta var; det som händer i ett rum, som ett ras
-eller en ny gång, märker bara den som står där (docs/bara-det-egna.md). Händelserna och deras texter står i
-`data/handelser.json` (se [docs/handelser.md](docs/handelser.md)).
+From round 4 something can happen in the tower at the end of a round: gold
+pours out of a crack, light falls through the loopholes so that the
+darkness does not bite, a ceiling collapses, the dead one walks or a bell
+tolls. The bell can also stop, a heavy purse clink, a forgotten pack fall
+from the ceiling, a spawn crawl out of the wall or the serpent dream. A
+cold spring can well up near whoever has the fewest lives, the traps can
+fall asleep for a while or show themselves, so that everyone sees the next
+trap in time and steps past it, the floor can turn warm so that the warmth
+is felt two rooms further away for a while, a new passage can open towards
+the chamber, or a creature can withdraw in the middle of a long fight.
+What is noticed in the whole tower gives everyone inside a game card,
+without saying where; what happens in one room, such as a collapse or a
+new passage, is noticed only by whoever stands there
+(docs/bara-det-egna.md). The events and their texts are in
+`data/handelser.json` (see [docs/handelser.md](docs/handelser.md)).
 
-Sex händelser låter vandrarna påverka varandra (`vandrarhandelser.go`).
-Porten kan låta den som bär minst guld dra tillbaka den som gick ut med
-mest (T, eller knappen Dra tillbaka), utan att säga vem det är, med hälften av guldet kvar säkert
-ute, men bara när solen räcker minst sex rundor till (`sol_minst_rundor`
-i `data/handelser.json`). Den som dras in hamnar tre rum in längs vägen hen gick ut, och en
-fjärdedel av guldet som följer med in går till den som drar. Den som drar
-får också ormens blick, som väcker ormen lättare och går vidare till den
-man möter. Tornet kan sätta ett pris på den som bär mest (bara den och
-den som möter hen hör guldet klinga),
-en skata kan flytta ett föremål från en vandrare till en annan, en kista med två lås har ett lås för var
-och en (ensam tar man hälften, nästa tar resten, och med två i rummet tar den som bänder allt), och golvet kan vrida sig så att två vandrare byter plats.
-Den som drogs in och sedan dog står i placeringen med guldet som redan
-var säkert ute ("drogs in och dog, 30 guld säkert ute").
+Six events let the wanderers affect each other (`vandrarhandelser.go`).
+The gate can let whoever carries the least gold pull back the one who went
+out with the most (T, or the button Pull back), without saying who it is,
+with half the gold staying safe outside, but only when the sun lasts at
+least six more rounds (`sol_minst_rundor` in `data/handelser.json`).
+Whoever is pulled in ends up three rooms in along the way they went out,
+and a quarter of the gold that comes back in goes to whoever pulls. The
+one who pulls also gets the serpent's gaze, which wakes the serpent more
+easily and passes on to whoever you meet. The tower can put a price on
+whoever carries the most (only they and whoever meets them hear the gold
+clink), a magpie can move an item from one wanderer to another, a chest
+with two locks has a lock for each (alone you take half and the next takes
+the rest, and with two in the room whoever prises it open takes
+everything), and the floor can turn so that two wanderers change places.
+Whoever was pulled in and then died is in the placing with the gold that
+was already safe outside ("pulled in and died, 30 gold safe outside").
 
-### Skattkammaren och ormen
+### The treasure chamber and the serpent
 
-Kammaren kan ligga nästan var som helst i tornet: inte i den yttre ringen,
-inte närmare någon port än tre rum, och ingen har den mer än tre rum
-närmare än de andra (`plats` i `data/ormen.json`, se
-[docs/ormens-plats.md](docs/ormens-plats.md)). Ormens andetag känns som
-värme i det rum du står i, utan riktning (`varme.go`,
-docs/bara-det-egna.md): bredvid kammaren är väggarna varma och golvet
-darrar, två rum bort är luften ljum, och från nivå 2 sitter en svag värme
-i stenen också tre rum bort. Värmen står sist på rumskortet, också i
-mörkret. Golvet i korsvägarna sluttar mot kammaren. Där kan du ta skatt (S)
-en gång per runda. Varje gång
-dras ett ormkort ur en lek:
+The chamber can lie almost anywhere in the tower: not in the outer ring,
+not closer to any gate than three rooms, and no one has it more than three
+rooms closer than the others (`plats` in `data/ormen.json`, see
+[docs/ormens-plats.md](docs/ormens-plats.md)). The serpent's breath is
+felt as warmth in the room you stand in, without a direction (`varme.go`,
+docs/bara-det-egna.md): next to the chamber the walls are warm and the
+floor trembles, two rooms away the air is lukewarm, and from level 2 a
+faint warmth sits in the stone three rooms away too. The warmth is last on
+the room card, in the darkness too. The floor at the crossroads slopes
+towards the chamber. There you can take treasure (S) once per round. Every
+time, a serpent card is drawn from a deck:
 
-- **Sover** eller **rör sig**: du får 15–45 guld och kortet tas bort ur leken.
-  De andra i kammaren ser vem som tog (utom när Tjuven tar), och märker
-  det om ormen rör sig. Ingen annan i tornet hör näven.
-- **Vaknar**: kortet blir kvar i leken. Alla i kammaren förlorar hälften av
-  sin skatt och 2 liv och kastas ut genom en slumpad öppning. Väsandet hörs
-  i hela tornet.
+- **Sleeps** or **stirs**: you get 15–45 gold and the card is removed from
+  the deck. The others in the chamber see who took (except when the Thief
+  takes), and notice if the serpent stirs. No one else in the tower hears
+  the fistful.
+- **Wakes**: the card stays in the deck. Everyone in the chamber loses
+  half their treasure and 2 lives and is thrown out through a random
+  opening. The hissing is heard in the whole tower.
 
-När ormen har vaknat kryper den till en ny kammare, med samma regler. Den gamla blir ett vanligt rum, där 15–45 guld ligger kvar
-på golvet åt den som kommer först, och alla i tornet hör att ormen flyttar
-sig.
+When the serpent has woken it crawls to a new chamber, with the same
+rules. The old one becomes an ordinary room, where 15–45 gold is left on
+the floor for whoever comes first, and everyone in the tower hears the
+serpent move.
 
-Eftersom bara sovkorten tas bort ökar risken för varje näve. Leken börjar med
-13 sovkort och 2 vakna-kort på Normal. När ormen har vaknat blandas en ny lek med 2
-färre sovkort än förra gången. Står du i kammaren ser du hur djupt ormen
-sover och hör andetagen bli tätare.
+Since only the sleep cards are removed, the risk grows with every fistful.
+The deck starts with 13 sleep cards and 2 wake cards on Normal. When the
+serpent has woken a new deck is shuffled with 2 fewer sleep cards than the
+last time. If you stand in the chamber you see how deeply the serpent
+sleeps and hear the breaths come faster.
 
-Korten syns så här:
+The cards are shown like this:
 
-- **Ormkortet.** Kortet du drar är rundans spelkort till höger på
-  kartan: namnet (Ormen sover, Ormen rör sig), en bild av ormen, kortets
-  text och guldet. Bara du ser det.
-- **Sömnmätaren.** I kammaren visar vandringspanelen en mätare i tre steg för
-  hur djupt ormen sover, som andas långsamt när den sover djupt och fort
-  när den är nära att vakna. Ormtjusaren ser också vakna-korten som är
-  kvar som små kort bredvid.
-- **Uppvaknandet.** När ormen vaknar ser alla kortet Ormen vaknar stort mitt
-  på kartan, med det de märkte. Den som stod i kammaren ser vad den
-  förlorade.
-- **Leken.** Bredvid guldhögen på kartan ligger leken med baksidan upp och
-  de dragna korten med framsidan upp. Står du i kammaren krymper leken och
-  de dragna korten växer, i samma tre steg som sömnmätaren. Andra ser
-  högar som inte ändras. När ormen vaknar flyger de dragna korten tillbaka
-  in i leken.
-- **Krönikan.** Din vandring visar kortet du drog med ett litet kort
-  bredvid. I slutet säger guldboken hur många nävar var och en tog och
-  vilket kort varje näve gav (Runda för runda); hela krönikan med raden
-  med siffror står inte längre där sedan 2026-11-24.
+- **The serpent card.** The card you draw is the round's game card on the
+  right of the map: the name (The serpent sleeps, The serpent stirs), a
+  picture of the serpent, the text of the card and the gold. Only you see
+  it.
+- **The sleep meter.** In the chamber the journey panel shows a meter in
+  three steps for how deeply the serpent sleeps, which breathes slowly
+  when it sleeps deeply and fast when it is close to waking. The Snake
+  Charmer also sees the wake cards that are left as small cards beside it.
+- **The awakening.** When the serpent wakes everyone sees the card The
+  serpent wakes large in the middle of the map, with what they noticed.
+  Whoever stood in the chamber sees what they lost.
+- **The deck.** Next to the heap of gold on the map lies the deck face
+  down and the drawn cards face up. If you stand in the chamber the deck
+  shrinks and the drawn cards grow, in the same three steps as the sleep
+  meter. Others see piles that do not change. When the serpent wakes the
+  drawn cards fly back into the deck.
+- **The chronicle.** Your journey shows the card you drew with a small
+  card beside it. At the end the gold book says how many fistfuls each one
+  took and which card every fistful gave (Round by round); the whole
+  chronicle with the row of numbers has not been there since 2026-11-24.
 
-Kortens namn står under `namn` i `data/ormen.json`.
+The names of the cards are under `namn` in `data/ormen.json`.
 
-### Strider
+### Fights
 
-Ett nytt rum kan i stället för en fälla ha en varelse. Den syns på kartan för
-alla. Står du i samma rum som en varelse är du i strid. Det enda stridsvalet
-är **anfall** (A): då slår både du och varelsen, och var och en träffar med
-sin chans (se [docs/bara-anfall.md](docs/bara-anfall.md)).
+A new room can have a creature instead of a trap. It is shown on the map
+for everyone. If you stand in the same room as a creature you are in a
+fight. The only choice in a fight is to **attack** (A): then both you and
+the creature strike, and each hits with its own chance (see
+[docs/bara-anfall.md](docs/bara-anfall.md)).
 
-Chansen kommer av två värden. **Kraft** är hur lätt man träffar och
-**Försvar** hur svår man är att träffa. Varje klass har sina
-(`kraft` och `forsvar` i `data/klasser.json`), och varje varelse sina
-(`data/monster.json`). Träffchansen är `bas + per_steg × (Kraft −
-motståndarens Försvar)` inom `min` och `max` (`traff` i
-`data/monster.json`). Föremål som svärdet, skölden och brynjan lägger
-till sitt (`kraft` och `forsvar` i `data/foremal.json`). Dina egna värden
-står bland tecknen (svärdet för Kraft och skölden för Försvar, gröna när
-ett föremål höjer dem)
-och på klasskorten; varelsernas ser du aldrig. Panelen Nu säger i ord hur
-striden ser ut: "Du träffar lätt · den träffar ibland".
+The chance comes from two values. **Strength** is how easily you hit and
+**Defence** how hard you are to hit. Every class has its own (`kraft` and
+`forsvar` in `data/klasser.json`), and every creature its own
+(`data/monster.json`). The chance to hit is `bas + per_steg × (Strength −
+the opponent's Defence)` within `min` and `max` (`traff` in
+`data/monster.json`). Items such as the sword, the shield and the scale
+mail add theirs (`kraft` and `forsvar` in `data/foremal.json`). Your own
+values are among the signs (the sword for Strength and the shield for
+Defence, green when an item raises them) and on the class cards; you never
+see those of the creatures. Now in the panel says in words how the fight
+looks: "You hit easily · it hits sometimes".
 
-En lång strid blir lättare åt båda hållen. När någon har stridit mot samma
-varelse fyra rundor i rad (`trott_efter`) träffar båda 10 procentenheter
-lättare för varje runda till (`trott_per_runda`), och den som strider får
-en rad om att slagen kommer lättare nu. Ett uppehåll börjar om räkningen.
+A long fight gets easier in both directions. When someone has fought the
+same creature four rounds in a row (`trott_efter`), both hit 10 percentage
+points more easily for every further round (`trott_per_runda`), and
+whoever is fighting gets a row saying that the blows come more easily now.
+A pause starts the count again.
 
-Du kan också göra något annat medan varelsen står där, men då kanske den
-anfaller. Hur ofta beror på dess **lynne** (`lynne`, i procent), så det
-lönar sig att lära sig varelserna:
+You can also do something else while the creature stands there, but then
+it may attack. How often depends on its **temper** (`lynne`, in per cent),
+so it pays to learn the creatures:
 
-- **vänta** (mellanslag) är att hålla garden: varelsen träffar sämre
-  (`garden`), och du slår inte,
-- **drick** och **ta** går, men varelsen träffar lättare (`oberedd`),
-- **gå** är att fly: varelsen kanske slår mot din rygg innan du är ute.
+- **waiting** (space) is keeping your guard up: the creature hits less
+  well (`garden`), and you do not strike,
+- **drinking** and **taking** are possible, but the creature hits more
+  easily (`oberedd`),
+- **walking** is fleeing: the creature may strike at your back before you
+  are out.
 
-Står du still utan att välja något hålls ingen garden. Besegrar du en
-varelse får du dess guld. Den som bär Myntet med hål gör varelserna mer
-lynniga.
+If you stand still without choosing anything, no guard is kept. If you
+defeat a creature you get its gold. Whoever carries The holed coin makes
+the creatures more ill-tempered.
 
-Varelserna vandrar också av sig själva. I början av varje runda kan en
-varelse gå genom en öppen dörr till ett grannrum, ibland ut i delar av
-tornet som ingen har hittat än. Där väntar den tills någon går in. En
-varelse som står hos en vandrare stannar och strider, och ingen vandrar
-på egen hand in till en vandrare. Portrummen och kammaren går varelserna
-aldrig in i. Står du bredvid kan du höra den röra sig genom väggen. Hur
-ofta de vandrar står i `vandra_chans` i `data/monster.json`, och en sort
-kan ha en egen chans i `vandrar` (benväktaren rör sig nästan aldrig,
-gallgasten ofta, ruvaren aldrig).
+The creatures also wander by themselves. At the start of every round a
+creature can go through an open door to a neighbouring room, sometimes out
+into parts of the tower that no one has found yet. There it waits until
+someone goes in. A creature that is with a wanderer stays and fights, and
+none wanders in to a wanderer on its own. The creatures never go into the
+gate rooms or the chamber. If you stand next to one you can hear it move
+through the wall. How often they wander is `vandra_chans` in
+`data/monster.json`, and a kind can have its own chance in `vandrar` (the
+Bone Keeper almost never moves, the Bile Ghast often, the Brooder never).
 
-Varelserna är åtta. Tre är lätta: fladdrarna är svåra att träffa men
-tål bara ett slag, fjällhunden anfaller nästan alltid men tål lite, och
-ruvaren lämnar aldrig sitt rum och låter en vara men tar tid att fälla och
-bär mycket guld. På kartan är varelserna figurer ur Blender
-(docs/figurer-ur-blender.md); `modell.storlek` i `data/monster.json`
-gör en större eller mindre.
+There are eight creatures. Three are easy: the Flutterers are hard to hit
+but only take one blow, the Scale Hound almost always attacks but takes
+little, and the Brooder never leaves its room and leaves you alone, but
+takes time to fell and carries a lot of gold. On the map the creatures are
+figures from Blender (docs/figurer-ur-blender.md); `modell.storlek` in
+`data/monster.json` makes one larger or smaller.
 
-Varelserna sköts alltid av tornet. Den som dör väntar rundan inte på.
+The creatures are always run by the tower. The round does not wait for
+anyone who dies.
 
-Den som dör stannar på kartan och väntar på slutskärmen (sedan
-2026-12-14): Nu säger "Du är död och väntar på slutet", och tidigare
-rundor går inte att fälla ut. Den döda ser inget om var de andra är och
-kan inte avslöja något för de levande. **Din vandring**, rundans kort
-runda för runda, står i slutet i den egna boken (Hela vandringen): där
-kortet bara säger "−2 liv" säger den vad det kom av ("Pilar ur små hål i
-väggen: −2 liv"), vad som dödade en och vilken varelse man fällde. Rundor
-där man bara stod kvar slås ihop ("Runda 10–12"), en runda då man satt
-fast säger "Du satt fast", och det står när tornet styrde vandraren.
+Whoever dies stays on the map and waits for the end screen (since
+2026-12-14): Now says "You are dead and wait for the end", and the
+earlier rounds cannot be unfolded. The dead see nothing of where the
+others are and cannot reveal anything to the living. **Your journey**, the
+cards of each round, round by round, is at the end in your own book (The
+whole journey): where the card only says "−2 lives", it says what it came
+from ("Arrows from small holes in the wall: −2 lives"), what killed you
+and which creature you felled. Rounds where you only stayed put are merged
+("Round 10–12"), a round when you were stuck says "You were stuck", and it
+says when the tower steered the wanderer.
 
-### Rum och fällor
+### Rooms and traps
 
-När någon går in i ett nytt rum kan en fälla slå till. Ett tecken i rummet
-visar sedan för alla att något har hänt där.
+When someone goes into a new room a trap can spring. A mark in the room
+then shows everyone that something has happened there.
 
-| Fälla           | Vad som händer                                      |
-|-----------------|-----------------------------------------------------|
-| Fallgaller      | du sitter fast i 2 rundor                           |
-| Rasande golv    | 1 skada, du faller ner i källarvalven i 2 rundor och kommer upp högst tre rum bort, bredvid ett rum du har varit i (`kallare_upp_inom` i `fallor.json`); ingen ser var du är |
-| Roterande rum   | du kastas ut genom en slumpad öppning               |
-| Pilar           | 2 skada                                             |
-| Giftig dimma    | 1 skada nu och 1 skada per runda i 2 rundor         |
-| Ormgrop         | 2 skada och fast i 1 runda                          |
-| Ömsat skinn     | fast i 1 runda                                      |
-| Klocka          | solen sjunker 2 extra steg för alla                 |
-| Mörker          | lyktan slocknar i 4 rundor; du ser bara ditt eget rum |
-| Eko             | alla får veta var du är                             |
-| Sur pöl         | en femtedel av guldet fräts bort, inget liv         |
-| Tänder          | 1 skada och fast i 1 runda                          |
+| Trap                 | What happens                                        |
+|----------------------|-----------------------------------------------------|
+| The Portcullis       | you are stuck for 2 rounds                          |
+| The Collapsing Floor | 1 damage, you fall down into the cellar vaults for 2 rounds and come up at most three rooms away, next to a room you have been in (`kallare_upp_inom` in `fallor.json`); no one sees where you are |
+| The Turning Room     | you are thrown out through a random opening         |
+| The Arrow Trap       | 2 damage                                            |
+| The Poison Mist      | 1 damage now and 1 damage per round for 2 rounds    |
+| The Snake Pit        | 2 damage and stuck for 1 round                      |
+| The Shed Skin        | stuck for 1 round                                   |
+| The Bell             | the sun sinks 2 extra steps for everyone            |
+| The Darkness         | the lantern goes out for 4 rounds; you only see your own room |
+| The Echoing Hall     | everyone is told where you are                      |
+| The Sour Pool        | a fifth of the gold is eaten away, no lives         |
+| The Teeth            | 1 damage and stuck for 1 round                      |
 
-Du har 7 liv på svårigheten Normal, och klassen kan ge fler (legoknekten
-har 8). Den som når noll liv dör. Alla börjar med en dryck, och
-Örtkvinnan med två.
+You have 7 lives on the difficulty Normal, and the class can give more
+(the Sellsword has 8). Whoever reaches zero lives dies. Everyone starts
+with one potion, and the Herbwife with two.
 
-**Rummens lek** (`leken.go`, `data/leken.json`, docs/rummens-lek.md):
-tornet har ett kort för varje rum utom portarna och kammaren, blandat ur
-fröet. När ett rum byggs drar det sitt kort. En varelse står där från
-början och syns innan man går in, en fälla slår till på den som går in
-först, och resten vänds av den som går in först: mynt (8–22 guld), en
-dryck, ett föremål, en hemlig gång eller ingenting. Andelarna står i
-`leken.json` som delar av antalet rum: på 9 × 9 är det 15 varelser, 24
-fällor, 8 mynt, 5 föremål, 4 drycker och 4 gångar. Leken har också ett av
-varje fast kort (`fasta`): källan, kistan med två lås, det lösa fjället,
-kartbiten (rummen runt en på den egna kartan), den torra nischen (ett liv
-för den som hittade den och väntar där, V), brynstenen (+1 Kraft i fem
-rundor), offerskålen (25–35 guld med S, och ett vakna-kort i ormens lek)
-och gömstället (S gömmer halva guldet under en lös sten, som bara den som
-gömde det kan ta fram; dör hen tar nästa som kliver in det). Resten, 8, är
-tomma. På nivå 2 och 3 byts tomma kort i resten av leken mot de mörka
-(`morka`): boet, falluckan och handen i väggen (10–20 guld till kammaren),
-och den lösa stenen, det kalla guldet, det ömsade skinnet (värmen två rum
-längre ut i tre rundor) och det sjunkande ljuset (solen en runda för
-alla, aldrig in i de fyra sista); docs/fler-kort-i-leken.md. När ett slag
-är slut är det slut. Rummen bredvid portarna drar aldrig en varelse eller
-en fälla. Det finns
-inget att söka efter. Läget i vandringspanelen säger hur många kort som är
-kvar, den som står i samma rum ser vad en annan vände, och Vandrarens bok
-har fliken Rummens lek med alla korten och antalen. Den som bär ena delen
-av en kombination och vänder ett tomt kort ser nästa kort, och är det den
-andra delen tar hen den. En dryck (D) ger tillbaka 2 liv och tar bort gift.
+**The deck of rooms** (rummens lek, `leken.go`, `data/leken.json`,
+docs/rummens-lek.md): the tower has a card for every room except the gates
+and the chamber, shuffled from the seed. When a room is built it draws its
+card. A creature stands there from the start and is seen before you go in,
+a trap springs on the first to go in, and the rest are turned by the first
+to go in: coins (8–22 gold), a potion, an item, a secret passage or
+nothing. The shares are in `leken.json` as parts of the number of rooms:
+on 9 × 9 there are 15 creatures, 24 traps, 8 coins, 5 items, 4 potions and
+4 passages. The deck also has one of every fixed card (`fasta`): the
+spring, the chest with two locks, the loose scale, the piece of map (the
+rooms around you on your own map), the dry niche (one life for whoever
+found it and waits there, V), the whetstone (+1 Strength for five rounds),
+the offering bowl (25–35 gold with S, and a wake card in the serpent's
+deck) and the hiding place (S hides half the gold under a loose stone,
+which only the one who hid it can take out; if they die, the next to step
+in takes it). The rest, 8, are empty. On levels 2 and 3 empty cards in the
+rest of the deck are swapped for the dark ones (`morka`): the nest, the
+trapdoor and the hand in the wall (10–20 gold to the chamber), and the
+loose stone, the cold gold, the shed skin (the warmth two rooms further
+out for three rounds) and the sinking light (the sun one round for
+everyone, never into the last four); docs/fler-kort-i-leken.md. When a
+kind has run out, it has run out. The rooms next to the gates never draw a
+creature or a trap. There is nothing to search for. The state in the
+journey panel says how many cards are left, whoever stands in the same
+room sees what another turned, and The Wanderer's Book has the tab Deck of
+rooms with all the cards and the numbers. Whoever carries one part of a
+combination and turns an empty card sees the next card, and if it is the
+other part they take it. A potion (D) gives back 2 lives and removes
+poison.
 
-### Föremål
+### Items
 
-Man bär högst tre föremål (`max_bara` i `data/foremal.json`). De står i
-väskan uppe till höger på kartan, under tecknen: en plats för varje
-föremål man kan bära, med föremålet som ett litet kort med sin bild, och
-under vandringen en streckad ram för varje tom plats. Ett nytt föremål
-lyser en stund. Ett klick visar föremålets kort stort, med namnet,
-beskrivningen och Kraft eller Försvar. Ett förbannat föremål blir mörkt
-med ordet förbannad först när förbannelsen har visat sig, och ett föremål
-som vänder efter några rundor har rundorna kvar i hörnet. Alla
-föremål verkar av sig själva; man använder dem aldrig. Hittar man ett
-när väskan är full blir det kvar i rummet, och den som kommer in där
-härnäst tar det. Den som dör tappar sina föremål och sitt guld i rummet.
-Den som går in där, eller står kvar där när rundan är slut, tar guldet, och
-den döda får i slutet veta om guldet kom ut och med vem. Föremålen följer
-inte med till nästa torn. Krönikan berättar vem som hittade vad.
+You carry at most three items (`max_bara` in `data/foremal.json`). They
+are in the bag at the top right of the map, below the signs: a place for
+every item you can carry, with the item as a small card with its picture,
+and during the wandering a dashed frame for every empty place. A new item
+glows for a while. A click shows the item's card large, with the name, the
+description and Strength or Defence. A cursed item goes dark with the word
+cursed only when the curse has shown itself, and an item that turns after
+some rounds has the rounds left in the corner. All items work by
+themselves; you never use them. If you find one when the bag is full it
+stays in the room, and the next to come in there takes it. Whoever dies
+drops their items and their gold in the room. Whoever goes in there, or is
+still standing there when the round is over, takes the gold, and the dead
+one is told at the end whether the gold got out and with whom. The items
+do not come along to the next tower. The chronicle tells who found what.
 
-| Föremål | Vad det gör |
+| Item | What it does |
 |---|---|
-| Rep med kroken kvar | faller du genom golvet hamnar du inte i källarvalven (en gång) |
-| Fjällamuletten | nästa fälla slår inte till, men tecknet syns (en gång) |
-| Extra veke | lyktan tål ett mörker (en gång) |
-| Bucklig sköld | Försvar +1, tills den har tagit tre träffar från varelser |
-| Rostigt svärd | Kraft +1 |
-| Fjällbrynja | Försvar +2, men flyr du ur en strid träffar slaget mot ryggen alltid |
-| Väskan med dubbel botten | hälften av det du förlorar när ormen vaknar eller någon river guld är gömt |
-| Slagruta | drar nedåt mot en dörr när det ligger guld i rummet bakom den och ingen har öppnat det (åtta gånger) |
-| Sövande flöjt | drar du ett kort som väcker ormen får du dra om (en gång) |
-| Rökpulver | flyr du ur en strid hinner varelsen inte slå (en gång) |
-| Spegelskärva | kliver du in i en fälla ser du den i skärvan i tid och kliver förbi, utom i mörkret (tre gånger) |
-| Kastkniv | dyker en varelse upp i ditt rum tar den en skada innan striden börjar (en gång) |
-| Gillret | väntar du (V) i ett vanligt rum utan varelse och fälla, med minst två dörrar, gillrar du en fälla där (en gång). Den slår till på nästa som går in men inte på dig; du ser den på kartan och får ett kort med riktningen när den slår igen (`gillret.go`) |
-| Timglas av ben | när solen går ner väntar porten en runda till på dig (en gång) |
+| A rope with its hook | if you fall through the floor you do not end up in the cellar vaults (once) |
+| The scale amulet | the next trap does not spring, but the mark is shown (once) |
+| A spare wick | the lantern withstands one darkness (once) |
+| A dented shield | Defence +1, until it has taken three hits from creatures |
+| Rusty sword | Strength +1 |
+| Scale mail | Defence +2, but if you flee from a fight the blow at your back always hits |
+| The bag with a false bottom | half of what you lose when the serpent wakes or someone snatches gold is hidden |
+| A dowsing rod | pulls down towards a door when there is gold in the room behind it and no one has opened it (eight times) |
+| A lulling flute | if you draw a card that wakes the serpent you get to draw again (once) |
+| Smoke powder | if you flee from a fight the creature has no time to strike (once) |
+| A mirror shard | if you step into a trap you see it in the shard in time and step past it, except in the darkness (three times) |
+| A throwing knife | if a creature appears in your room it takes one damage before the fight begins (once) |
+| The Snare | if you wait (V) in an ordinary room without a creature or a trap, with at least two doors, you set a trap there (once). It springs on the next to go in but not on you; you see it on the map and get a card with the direction when it snaps shut (`gillret.go`) |
+| An hourglass of bone | when the sun goes down the gate waits one more round for you (once) |
 
-Förbannade föremål ser värdefulla ut och är värda guld när man kommer ut,
-men man märker baksidan först när man bär dem:
+Cursed items look valuable and are worth gold when you get out, but you
+only notice the other side when you carry them:
 
-| Föremål | Värt | Baksidan |
+| Item | Worth | The other side |
 |---|---|---|
-| Den svarta pärlan | 40 | varje näve ur kammaren lägger ett vakna-kort i leken |
-| Myntet med hål | 25 | varelserna anfaller oftare |
-| Svärdet med rött fäste | 15 | Kraft +2, men varje runda i strid då du inte anfaller tar det ett liv |
-| Kronan av rost | 30 | den som står i grannrummet ser dig |
+| The black pearl | 40 | every fistful from the chamber puts a wake card in the deck |
+| The holed coin | 25 | the creatures attack more often |
+| The sword with the red hilt | 15 | Strength +2, but every round in a fight when you do not attack it takes a life |
+| The crown of rust | 30 | whoever stands in the neighbouring room sees you |
 
-Några föremål har två sidor: de **vänder** när solen har sjunkit en bit,
-eller när man har burit dem länge nog ([docs/tva-sidor.md](docs/tva-sidor.md)):
+Some items have two sides: they **turn** when the sun has sunk a way, or
+when you have carried them long enough
+([docs/tva-sidor.md](docs/tva-sidor.md)):
 
-| Föremål | Först | Sedan |
+| Item | First | Then |
 |---|---|---|
-| Ormens öga | ormens värme känns två rum längre bort (`varme.go`) | från avslöjandets nivå 3 lägger varje näve ett vakna-kort i leken |
-| Ägget | värt 50 guld | efter 12 rundor kläcks det: ett yngel i ditt rum |
-| Kniven som minns | Kraft +1 för varje liv den tar, högst +3 | varelserna anfaller oftare, +10 i lynne för varje liv |
-| Glödmasken | mörkret biter inte, och varelsen i ditt rum syns tydligt: Kraft +1 mot varelser | efter 10 rundor lockar ljuset, och varelserna i ditt rum anfaller oftare |
+| The serpent's eye | the serpent's warmth is felt two rooms further away (`varme.go`) | from level 3 of the revelation every fistful puts a wake card in the deck |
+| The egg | worth 50 gold | after 12 rounds it hatches: a spawn in your room |
+| The knife that remembers | Strength +1 for every life it takes, at most +3 | the creatures attack more often, +10 in temper for every life |
+| The glow-worm | the darkness does not bite, and the creature in your room is clearly seen: Strength +1 against creatures | after 10 rounds the light attracts, and the creatures in your room attack more often |
 
-Bär man två föremål som hör ihop fogas de ihop till ett nytt, och en
-plats i väskan blir ledig. Det går även när väskan är full. Beskrivningarna
-antyder vad som passar ihop, utan att säga det. Det som verkar hela
-vandringen i delarna verkar vidare, med sina förbannelser
-([docs/kombinationer.md](docs/kombinationer.md)):
+If you carry two items that belong together they are joined into a new
+one, and a place in the bag becomes free. This works even when the bag is
+full. The descriptions hint at what fits together, without saying it. What
+works through the whole wandering in the parts goes on working, with its
+curses ([docs/kombinationer.md](docs/kombinationer.md)):
 
-| Delarna | Blir | Vad det gör |
+| The parts | Becomes | What it does |
 |---|---|---|
-| Myntet med hål + repet | Pendeln | i ett tomt rum svänger den över guld under golvet, 5–10 guld (tre gånger, sedan blir myntet kvar); värd 25, varelserna anfaller oftare som med myntet |
-| Spegelskärvan + extra veken | Ljusspegeln | lyktan slocknar inte, och kliver du in i en fälla ser du den i tid och kliver förbi (tre gånger) |
-| Fjällamuletten + ormens skinn | Fjällmanteln | varelserna anfaller hälften så ofta när du inte anfaller; värd 30, med skinnets förbannelse |
-| Den svarta pärlan + kronan av rost | Kronan med pärlan | värd 100 i stället för 70, med båda förbannelserna |
+| The holed coin + the rope | The pendulum | in an empty room it swings over gold under the floor, 5–10 gold (three times, then the coin remains); worth 25, the creatures attack more often as with the coin |
+| The mirror shard + the spare wick | The light mirror | the lantern does not go out, and if you step into a trap you see it in time and step past it (three times) |
+| The scale amulet + the serpent's skin | The scale mantle | the creatures attack half as often when you do not attack; worth 30, with the curse of the skin |
+| The black pearl + the crown of rust | The crown with the pearl | worth 100 instead of 70, with both curses |
 
-Namn, texter, hur ofta de dyker upp och hur länge de håller står i
-`data/foremal.json`, och hur många föremålskort rummens lek har under
-`andelar` → `foremal` i `leken.json`.
+Names, texts, how often they turn up and how long they last are in
+`data/foremal.json`, and how many item cards the deck of rooms has under
+`andelar` → `foremal` in `leken.json`.
 
-Om du laddar om sidan får du tillbaka din vandrare: sidan kommer ihåg namnet
-tornet gav dig, i fliken och i webbläsaren. Efter 12 timmar utan spel glöms
-namnet, så att varje kväll ger ett nytt.
-I lobbyn startar vandringen inte förrän tio sekunder efter att någon har
-gått, så att den som laddar om sidan hinner tillbaka.
+If you reload the page you get your wanderer back: the page remembers the
+name the tower gave you, in the tab and in the browser. After 12 hours
+without playing the name is forgotten, so that every evening gives a new
+one.
+In the lobby the wandering does not start until ten seconds after someone
+has left, so that anyone who reloads the page has time to get back.
 
-## Avslöjandet (spoilervarning)
+## The revelation (spoiler warning)
 
-Läs inte det här om du ska spela utan att veta.
+Do not read this if you are going to play without knowing.
 
-Tornet är ormen. Väggarna är dess kropp, valven dess revben, trappan dess
-ryggrad, skattkammaren dess mage och porten dess mun. Spelarna upptäcker det
-gradvis, i fyra nivåer som följer solen:
+The tower is the serpent. The walls are its body, the vaults its ribs, the
+stairs its spine, the treasure chamber its stomach and the gate its mouth.
+The players discover it gradually, in four levels that follow the sun:
 
-| Nivå | När (andel sol kvar) | Text | Bild | Ljud |
-|------|----------------------|------|------|------|
-| 1 | över 70 % | små konstigheter: varma väggar, söt lukt, fjällformade stenar | vanliga väggar | ett svagt, långsamt dunk |
-| 2 | 70–40 % | tornet andas | kritstrecken sväller och krymper | dunket blir ett hjärta |
-| 3 | 40–15 % | bevis: revben, kotor, halvt upplösta kvarlevor | väggar som revben, köttfärg, hjärtslag i vågor | snabbare hjärta, kluckande |
-| 4 | under 15 % | det sägs nästan rakt ut; porten stänger sig | rött, porten blir en mun med tänder | starkt och snabbt hjärta |
+| Level | When (share of sun left) | Text | Picture | Sound |
+|-------|--------------------------|------|---------|-------|
+| 1 | over 70 % | small oddities: warm walls, a sweet smell, scale-shaped stones | ordinary walls | a faint, slow thud |
+| 2 | 70–40 % | the tower breathes | the chalk lines swell and shrink | the thud becomes a heart |
+| 3 | 40–15 % | evidence: ribs, vertebrae, half-dissolved remains | walls like ribs, the colour of flesh, heartbeats in waves | a faster heart, gurgling |
+| 4 | under 15 % | it is almost said outright; the gate closes | red, the gate becomes a mouth with teeth | a loud, fast heart |
 
-- Varje rum har beskrivningar för alla fyra nivåerna, och spelare som står i
-  samma rum kan få olika texter.
-- Var fjärde runda, och vid varje nytt steg, får varje spelare en
-  ledtråd. Alla drar ur samma texter, var och en ur sin egen lek, så att
-  var och en kan förstå hela bilden själv.
-- Ledtrådarna dras ur tornets nivå, eller ur vandrarens egen om hen har
-  kommit längre: 2 när hen känner värmen från kammaren, 3 i kammaren och 4
-  när hen har väckt ormen. Den som går förbi tornets nivå får genast en
-  ledtråd (`clueLevelOf` i `reveal.go`, docs/ledtradarna.md).
-- Den som har gått i en fälla, mött en varelse eller väckt ormen får en
-  ledtråd om just det i stället för en vanlig, när nivån räcker (`upplevt`
-  i `avslojande.json`, `livedClue` i `reveal.go`).
-- En gång på varje nivå hör varje spelare ett **eko**, en röst från någon
-  som gick i tornet förut: på nivå 1 med den första ledtråden och sedan
-  när nivån byts (`ekon` och `eko_intro` i `avslojande.json`,
-  `dealEchoes` i `reveal.go`). Ekona tog över brevens texter 2026-12-13.
-  Ekot kommer också som ett spelkort, som står i Din vandring: Ett eko
-  på nivå 1, och Tornet förändras med raden om nivåbytet när nivån byts
-  (`kort_eko` och `kort_forandras`).
-- Solmätaren har en skåra vid var och en av gränserna (`granser`), och
-  skåran tänds när solen har passerat den och tornet har förändrats.
-- När spelet är slut säger epilogen rakt ut vad tornet var, och porten
-  stängs. Epilogen förklarar också för var och en de fällor och varelser
-  hen har mött (gallret som rasade ner var tänderna, de roterande rummen
-  tarmarna ...), ormen först och resten i den ordning hen mötte dem
-  (`explanations` i `reveal.go`). Det gäller alla, också den som gick ut
-  tidigt.
+- Every room has descriptions for all four levels, and players standing in
+  the same room can get different texts.
+- Every fourth round, and at every new step, every player gets a clue.
+  Everyone draws from the same texts, each from their own deck, so that
+  each one can understand the whole picture by themselves.
+- The clues are drawn from the tower's level, or from the wanderer's own
+  if they have come further: 2 when they feel the warmth from the chamber,
+  3 in the chamber and 4 when they have woken the serpent. Whoever passes
+  the tower's level gets a clue at once (`clueLevelOf` in `reveal.go`,
+  docs/ledtradarna.md).
+- Whoever has walked into a trap, met a creature or woken the serpent gets
+  a clue about just that instead of an ordinary one, when the level is
+  high enough (`upplevt` in `avslojande.json`, `livedClue` in
+  `reveal.go`).
+- Once on every level every player hears an **echo**, a voice from someone
+  who walked in the tower before: on level 1 with the first clue and then
+  when the level changes (`ekon` and `eko_intro` in `avslojande.json`,
+  `dealEchoes` in `reveal.go`). The echoes took over the texts of the
+  letters 2026-12-13. The echo also comes as a game card, which is in Your
+  journey: An echo on level 1, and The tower changes with the row about
+  the change of level when the level changes (`kort_eko` and
+  `kort_forandras`).
+- The sun meter has a notch at each of the limits (`granser`), and the
+  notch lights up when the sun has passed it and the tower has changed.
+- When the game is over the epilogue says outright what the tower was, and
+  the gate closes. The epilogue also explains to each one the traps and
+  creatures they have met (the grating that crashed down was the teeth,
+  the turning rooms the bowels ...), the serpent first and the rest in the
+  order they met them (`explanations` in `reveal.go`). This goes for
+  everyone, including whoever went out early.
 
-Tornet hade förut en hemlighet att tävla om: ormens namn i tre delar, som
-man hittade i tornet och viskade med V för att bli invigd. Den togs bort
-2026-12-13 ([docs/utan-hemligheten.md](docs/utan-hemligheten.md)); kvar
-är tornet som vaknar.
+The tower once had a secret to compete for: the serpent's name in three
+parts, which you found in the tower and whispered with V to become
+initiated. It was removed 2026-12-13
+([docs/utan-hemligheten.md](docs/utan-hemligheten.md)); what remains is
+the tower that wakes.
 
-Varslen, som förrådde ett rum två eller tre steg bort, togs bort
-2026-12-16: man vet bara det man ser (docs/bara-det-egna.md).
+The omens, which gave away a room two or three steps away, were removed
+2026-12-16: you only know what you see (docs/bara-det-egna.md).
 
-### Tornet förändras
+### The tower changes
 
-Tornet förändras:
+The tower changes:
 
-- Från nivå 3 blir fällorna som hör till ormens kropp vanligare i nya rum:
-  det rasande golvet, det roterande rummet, ormgropen och det ömsade
-  skinnet (`forandring.fallvikter`).
-- På nivå 4 sluter sig portarna en i taget, var tredje runda
-  (`port_stangs_var`), först den som ligger längst från vandrarna. Rundan
-  innan får alla som är inne en varning. Den sista porten stängs aldrig.
-  Kartan visar en stängd port med dörrarna stängda och röda järnband, och
-  ingen kommer ut genom den.
+- From level 3 the traps that belong to the serpent's body become more
+  common in new rooms: the collapsing floor, the turning room, the snake
+  pit and the shed skin (`forandring.fallvikter`).
+- On level 4 the gates close one at a time, every third round
+  (`port_stangs_var`), first the one that lies furthest from the
+  wanderers. The round before, everyone inside gets a warning. The last
+  gate never closes. The map shows a closed gate with the doors shut and
+  red iron bands, and no one gets out through it.
 
-Avslöjandet går inte att stänga av (sedan 2026-11-23).
+The revelation cannot be turned off (since 2026-11-23).
 
-## Utveckla på den egna datorn
+## Developing on your own computer
 
-Tornen finns bara i molnet; det går inte att spela på ett lokalt nätverk
-sedan 2026-12-13 ([docs/utan-spelledare.md](docs/utan-spelledare.md)). För
-att prova en ändring utan att pusha till `main` startar `go run .` (eller
-`./starta.sh`, som också bygger om kartan när `klient/` har ändrats) en
-tornväktare på den egna datorn med sidorna, byggda som för GitHub Pages
-(`dev.go`):
+The towers only exist in the cloud; it has not been possible to play on a
+local network since 2026-12-13
+([docs/utan-spelledare.md](docs/utan-spelledare.md)). To try a change
+without pushing to `main`, `go run .` (or `./starta.sh`, which also
+rebuilds the map when `klient/` has changed) starts a tower keeper on your
+own computer with the pages, built as for GitHub Pages (`dev.go`):
 
 ```bash
 ./starta.sh
 ```
 
-Öppna <http://localhost:8080/>. Introt, salen, Kliv in och tornen
-fungerar som på länken, och tornen läser `data/` när de startar, så en
-ändring där gäller i nästa torn. Sidorna i `web/` byggs in i programmet,
-så efter en ändring där behöver det startas om. Det kräver Go (`brew
-install go`). Stäng med Ctrl+C.
+Open <http://localhost:8080/>. The intro, the hall, Step in and the towers
+work as on the link, and the towers read `data/` when they start, so a
+change there applies in the next tower. The pages in `web/` are built into
+the program, so after a change there it needs to be restarted. It requires
+Go (`brew install go`). Stop it with Ctrl+C.
 
-Kortare vandringar för den som provar ges till tornen med
+Shorter wanderings for testing are given to the towers with
 `-torn-flaggor`:
 
 ```bash
 go run . -torn-flaggor "-sol 12 -turtid 5s"
 ```
 
-Ett bortglömt torn stänger av sig självt:
+A forgotten tower shuts itself down:
 
-- efter 10 minuter utan någon ansluten spelare,
-- senast när ingen har gjort något på 12 timmar, även om flikar står öppna,
-  och
-- i lobbyn och slutet när ingen människa har gjort ett drag, tryckt Redo,
-  valt klass på 30 minuter, även om förbindelser står öppna.
+- after 10 minutes without any connected player,
+- at the latest when no one has done anything for 12 hours, even if tabs
+  are open, and
+- in the lobby and at the end when no human has made a move, pressed Ready
+  or chosen a class for 30 minutes, even if connections are open.
 
-En minut innan får alla som är anslutna en varning. Tiderna ändras med
-`-autostopp`, `-autostopp-max` och `-autostopp-lobby`, och `0` stänger av
-regeln.
+One minute before, everyone connected gets a warning. The times are
+changed with `-autostopp`, `-autostopp-max` and `-autostopp-lobby`, and
+`0` turns the rule off.
 
-### Flaggor
+### Flags
 
-Utan läge kör programmet tornväktaren för utveckling (se ovan).
+Without a mode the program runs the tower keeper for development (see
+above).
 
-- `-addr 127.0.0.1:8080` adress och port (för ett torn: `unix:/sökväg`)
-- `-data data` mapp med datafilerna
-- `-torn-flaggor "…"` fler flaggor till tornen, för den som provar, till exempel `"-sol 12 -turtid 3s -min 1"`
-- `-sol 0` (till tornen) antal rundor innan solen går ner; `0` är automatiskt efter tornets storlek (40 på 9 × 9, 50 på 11 × 11, 60 på 13 × 13), och två rundor till för varje rum som kammaren ligger längre från en port än mitten gör
-- `-turtid 0` (till tornen) längsta tid att välja drag per runda; `0` är automatiskt efter antalet människor (30–40 sekunder)
-- `-min 2` (till tornen) minsta antal vandrare för att börja, datorspelare inräknade
-- `-fro 0` (till tornen) frö för den första vandringen. Varje vandring skriver sitt frö i terminalen. Startar du med samma frö och vandrarna gör samma drag blir tornet detsamma, rum för rum, så att en konstig vandring kan spelas upp igen. `0` ger ett slumpat frö. En vandring med ett valt frö räknas inte i annalerna
-- `-spara-drag fil` (till tornen) sparar varje vandrings drag i filen, så att vandringen kan spelas upp igen; den senaste vandringen skriver över den förra
-- `-spela-om fil` spelar vandringen i filen en gång till och säger om det gick likadant (se Spela upp en vandring igen nedan)
-- `-autostopp 10m`, `-autostopp-max 12h` och `-autostopp-lobby 30m` när tornen stänger av sig själva (se ovan; `0` = aldrig)
-- `-simulera 500` spelar 500 vandringar med bara AI-spelare och skriver hur det gick (se Simulera nedan), med `-ai 4`, `-svarighet normal` och `-sprak sv`
-- `-kontrollera` kontrollerar datafilerna och avslutar
-- `-sida mapp` skriver sidorna för GitHub Pages till mappen och avslutar. Använd hellre `verktyg/bygg-sida.sh` (se Sidan för GitHub Pages nedan)
-- `-moln` kör ett torn åt tornväktaren ([docs/server.md](docs/server.md)): språket läses som JSON på stdin, och tornet skriver en rad `{"t":"redo",…}` när det lyssnar. Används med `-addr unix:/sökväg`
-- `-vaktare` kör tornväktaren på servern, som startar tornen i molnläge och skickar `/ormtornet/<kod>/` dit ([docs/server.md](docs/server.md)). Den har egna flaggor: `-origins` (webbplatserna som får använda tornen, standard `https://thohig.github.io`), `-uttag` (mappen för tornens uttag), `-tillstand` (mappen för utfallen och repriserna, standard `STATE_DIRECTORY` från systemd), `-max-torn 20` och `-livslangd 24h` (ett torn stängs senast då), och `-torn-flaggor` och de tre `-autostopp` går vidare till tornen
-- `-version` skriver tornets version (början av commiten när det är byggt på GitHub, annars `utveckling`) och avslutar
+- `-addr 127.0.0.1:8080` address and port (for a tower: `unix:/path`)
+- `-data data` the folder with the data files
+- `-torn-flaggor "…"` more flags for the towers, for testing, for example `"-sol 12 -turtid 3s -min 1"`
+- `-sol 0` (to the towers) the number of rounds before the sun goes down; `0` is automatic by the size of the tower (40 on 9 × 9, 50 on 11 × 11, 60 on 13 × 13), and two more rounds for every room that the chamber lies further from a gate than the middle does
+- `-turtid 0` (to the towers) the longest time to choose a move per round; `0` is automatic by the number of humans (30–40 seconds)
+- `-min 2` (to the towers) the smallest number of wanderers to begin, computer players included
+- `-fro 0` (to the towers) the seed of the first wandering. Every wandering writes its seed in the terminal. If you start with the same seed and the wanderers make the same moves, the tower is the same, room by room, so that an odd wandering can be played again. `0` gives a random seed. A wandering with a chosen seed does not count in the annals
+- `-spara-drag file` (to the towers) saves the moves of every wandering in the file, so that the wandering can be played again; the latest wandering overwrites the one before
+- `-spela-om file` plays the wandering in the file once more and says whether it went the same way (see Playing a wandering again below)
+- `-autostopp 10m`, `-autostopp-max 12h` and `-autostopp-lobby 30m` when the towers shut themselves down (see above; `0` = never)
+- `-simulera 500` plays 500 wanderings with only AI players and writes how it went (see Simulating below), with `-ai 4`, `-svarighet normal` and `-sprak sv`
+- `-kontrollera` checks the data files and exits
+- `-sida folder` writes the pages for GitHub Pages to the folder and exits. Prefer `verktyg/bygg-sida.sh` (see The site for GitHub Pages below)
+- `-moln` runs a tower for the tower keeper ([docs/server.md](docs/server.md)): the language is read as JSON on stdin, and the tower writes a line `{"t":"redo",…}` when it is listening. Used with `-addr unix:/path`
+- `-vaktare` runs the tower keeper on the server, which starts the towers in cloud mode and passes `/ormtornet/<code>/` on to them ([docs/server.md](docs/server.md)). It has flags of its own: `-origins` (the sites that may use the towers, default `https://thohig.github.io`), `-uttag` (the folder for the towers' sockets), `-tillstand` (the folder for the outcomes and the replays, default `STATE_DIRECTORY` from systemd), `-max-torn 20` and `-livslangd 24h` (a tower is closed by then at the latest), and `-torn-flaggor` and the three `-autostopp` are passed on to the towers
+- `-version` writes the tower's version (the start of the commit when it is built on GitHub, otherwise `utveckling`) and exits
 
-## Ändra innehåll
+## Changing the content
 
-Allt innehåll ligger i mappen `data/`. På länken gäller innehållet i
-`main` när sidan senast byggdes, så en ändring syns där först efter en
-push. På den egna datorn (se Utveckla på den egna datorn) läser varje
-nytt torn filerna när det startar.
+All the content is in the folder `data/`. On the link, the content in
+`main` when the site was last built applies, so a change shows there only
+after a push. On your own computer (see Developing on your own computer)
+every new tower reads the files when it starts.
 
-Tornet kontrollerar filerna när det startar och vägrar starta om något är
-fel. Felet står i terminalen med filen och fältet, till exempel ett
-felstavat fält, en chans som inte ligger mellan 0 och 1, ett id som finns
-två gånger eller en klass i `ai.json` som inte finns i `klasser.json`.
-Fält som börjar med `_` är kommentarer och får stå var som helst.
+The tower checks the files when it starts and refuses to start if
+something is wrong. The error is written in the terminal with the file and
+the field, for example a misspelt field, a chance that is not between 0
+and 1, an id that exists twice or a class in `ai.json` that is not in
+`klasser.json`. Fields that begin with `_` are comments and may stand
+anywhere.
 
-Rum, fällor och varelser har inga namn för spelarna. `namn` står bara i
-filerna och i simuleringen. Spelarna får beskrivningen och det de ser och hör, och där en
-text behöver nämna något står dess korta beskrivning: `kort` för rummen
-("en smal gång under låga valv") och fällorna ("ett galler av spetsiga
-järnstänger"), och `kort`, `kort_bestamd` och `kort_igen` för varelserna
-("något blekt och mångbent", "det bleka mångbenta", "det mångbenta").
-`kort_igen` används i striden från andra rundan. Ett test kräver att alla
-har dem på båda språken.
+Rooms, traps and creatures have no names for the players. `namn` is only
+in the files and in the simulation. The players get the description and
+what they see and hear, and where a text needs to mention something it
+uses its short description: `kort` for the rooms ("a narrow passage under
+low vaults") and the traps ("a grate of spiked iron bars"), and `kort`,
+`kort_bestamd` and `kort_igen` for the creatures ("something pale and
+many-legged", "the pale many-legged thing", "the many-legged thing").
+`kort_igen` is used in the fight from the second round. A test requires
+that all of them have these in both languages.
 
-Fällor, varelser, föremål och klasser har ett fält `bild`: motivet på
-deras spelkort eller klasskort, ett av dem som `web/kort.js` kan rita. Tornet säger till om
-bilden inte finns. `verktyg/kortbilder.html` visar alla motiv; öppna den
-med `python3 -m http.server 8095` i repots rot och
-<http://localhost:8095/verktyg/kortbilder.html>.
+Traps, creatures, items and classes have a field `bild`: the motif on
+their game card or class card, one of those that `web/kort.js` can draw.
+The tower says so if the picture does not exist. `verktyg/kortbilder.html`
+shows all the motifs; open it with `python3 -m http.server 8095` in the
+root of the repo and <http://localhost:8095/verktyg/kortbilder.html>.
 
-Varelser, fällor, händelser och ormkort har ett fält `bok`: vad de gör
-eller hur de är, i ord, för Vandrarens bok (`data/monster.json`,
-`data/fallor.json`, `data/handelser.json` och `data/ormen.json`). Tornet
-vägrar starta om någon saknar det. Texten får inte nämna namnen eller
-säga rakt ut vad tornet är, och inga chanser i siffror. Siffror som skada och
-rundor är skrivna i texten, så de ska ändras där när de ändras i fälten.
-Föremålen och klasserna visas med sina beskrivningar och behöver inget
-`bok`. Se [docs/vandrarens-bok.md](docs/vandrarens-bok.md).
+Creatures, traps, events and serpent cards have a field `bok`: what they
+do or what they are like, in words, for The Wanderer's Book
+(`data/monster.json`, `data/fallor.json`, `data/handelser.json` and
+`data/ormen.json`). The tower refuses to start if any of them lacks it.
+The text must not mention the names or say outright what the tower is, and
+no chances in numbers. Numbers such as damage and rounds are written in
+the text, so they have to be changed there when they are changed in the
+fields. The items and the classes are shown with their descriptions and
+need no `bok`. See [docs/vandrarens-bok.md](docs/vandrarens-bok.md).
 
-- `texter.json` rum, beskrivningar, allmänna texter och introts väntetid. Varje rumstyp har sin inredning på kartan under `modell.inredning`, med namnen i `klient/src/inredning.ts`
-- `fallor.json` regler (liv, drycker, hur länge spåren syns, solen som sjunker fortare när hälften är ute eller döda och hur nära man kommer upp ur källarvalven) och fällor
-- `leken.json` rummens lek: andelen av varje slag av kort, guldet på ett myntkort och texterna när ett kort vänds
-- `ormen.json` ormkorten, skatten i kammaren och vad som händer när ormen vaknar
-- `handelser.json` tornets slumpade händelser och deras spelkort (se
+- `texter.json` rooms, descriptions, general texts and the wait in the intro. Every room type has its furnishing on the map under `modell.inredning`, with the names in `klient/src/inredning.ts`
+- `fallor.json` rules (lives, potions, how long the tracks are visible, the sun that sinks faster when half are out or dead, and how close you come up from the cellar vaults) and traps
+- `leken.json` the deck of rooms: the share of every kind of card, the gold on a coin card and the texts when a card is turned
+- `ormen.json` the serpent cards, the treasure in the chamber and what happens when the serpent wakes
+- `handelser.json` the tower's random events and their game cards (see
   [docs/handelser.md](docs/handelser.md))
-- `monster.json` varelserna (liv, skada, guld, Kraft, Försvar och lynne, hur ofta de vandrar, texter, och modellens färg och storlek på kartan snett ovanifrån) och striderna
-- `ai.json` datorspelarnas namn, personligheter och betänketid
-- `svarighet.json` förvalen för svårighet (se nedan)
-- `klasser.json` klasserna: namn, styrka (på klasskortet), svaghet, liv, drycker, siffror och texter, och figurens färg och storlek på kartan snett ovanifrån
-- `foremal.json` föremålen: tecken i väskan, namn, beskrivning, hur ofta, hur länge och texter
-- `avslojande.json` nivågränser, ledtrådar, texter vid nivåbyte, ekona, nya
-  förklaringar till fällorna, epilogen och hur tornet förändras. Rumsbeskrivningarna för varje
-  nivå (`"1"` till `"4"`) ligger i `texter.json`.
-- `spelarsidan.json` spelarsidans egna texter: introt, salen och lobbyn, styrningen, panelerna och knapparna, och Vandrarens bok (`bok_*`, med Grundernas avsnitt i ordningen under `bok_grunder`)
-- `en/` översättningarna till engelska (se Språk nedan)
+- `monster.json` the creatures (lives, damage, gold, Strength, Defence and temper, how often they wander, texts, and the colour and size of the model on the map) and the fights
+- `ai.json` the names, personalities and thinking time of the computer players
+- `svarighet.json` the presets for difficulty (see below)
+- `klasser.json` the classes: name, advantage (on the class card), weakness, lives, potions, numbers and texts, and the colour and size of the figure on the map
+- `foremal.json` the items: mark in the bag, name, description, how often, how long and texts
+- `avslojande.json` level limits, clues, texts at a change of level, the
+  echoes, new explanations of the traps, the epilogue and how the tower
+  changes. The room descriptions for every level (`"1"` to `"4"`) are in
+  `texter.json`.
+- `spelarsidan.json` the player page's own texts: the intro, the hall and the lobby, the controls, the panels and the buttons, and The Wanderer's Book (`bok_*`, with the sections of the Basics in the order under `bok_grunder`)
+- `en/` the translations into English (see Language below)
 
-### Språk
+### Language
 
-Tornet kan visas på svenska eller engelska, och varje vandrare ser det på
-sitt eget språk, också när två står i samma rum. Introt och salen har
-knappen **In English** (**På svenska**) uppe till höger, och inne i tornet
-står samma val i frågetecknet. Valet sparas i webbläsaren; utan val blir
-det svenska om webbläsarens första språk är svenska, annars engelska
-(`PageLang` i `web/app.js`). Byts språket mitt i en vandring står
-rumskortet och korten som redan står kvar, och resten kommer på det nya
-språket. Salen visar
-tornets namn på ens eget språk och det andra svagare under.
+The tower can be shown in Swedish or English, and every wanderer sees it
+in their own language, even when two stand in the same room. The intro and
+the hall have the button **På svenska** (**In English**) at the top right,
+and inside the tower the same choice is behind the question mark. The
+choice is saved in the browser; without a choice it is Swedish if the
+browser's first language is Swedish, otherwise English (`PageLang` in
+`web/app.js`). If the language is changed in the middle of a wandering,
+the room card and the cards that are already there stay as they are, and
+the rest comes in the new language. The hall shows the name of the tower
+in your own language and the other one fainter below.
 
-Tornet läser datafilerna på båda språken och lägger ihop dem till en Data
-där varje text som skiljer sig står på båda språken som en markör
-(`tvasprak.go`). Spelets kod använder texterna som vanligt, och språket
-väljs för varje mottagare när något skickas. Utfallen och repriserna
-sparas med båda språken, och tornväktaren lämnar ut annalerna och en
-delad repris på läsarens språk (parametern `sprak`). Simuleringen läser
-ett språk (`-sprak`). Bygget lägger spelarsidans texter på båda språken i
-`texter/`, med introts rykten.
+The tower reads the data files in both languages and merges them into one
+Data where every text that differs is in both languages as a marker
+(`tvasprak.go`). The game code uses the texts as usual, and the language
+is chosen for every recipient when something is sent. The outcomes and the
+replays are saved with both languages, and the tower keeper hands out the
+annals and a shared replay in the reader's language (the parameter
+`sprak`). The simulation reads one language (`-sprak`). The build puts the
+player page's texts in both languages in `texter/`, with the rumours of
+the intro.
 
-De svenska filerna är grunden. Översättningen ligger i `data/en/` med samma
-filnamn och innehåller bara texter. Siffror och val står bara i de svenska
-filerna, så att en ändring av balansen görs på ett ställe. Listor som
-klasser, varelser, fällor och svårigheter kopplas ihop med sina id:n:
+The Swedish files are the base. The translation is in `data/en/` with the
+same file names and contains only texts. Numbers and choices are only in
+the Swedish files, so that a change to the balance is made in one place.
+Lists such as classes, creatures, traps and difficulties are joined by
+their ids:
 
 ```json
 { "klasser": [ { "id": "kartritare", "namn": "The Mapmaker" } ] }
 ```
 
-Det som inte är översatt visas på svenska. Tornet vägrar starta på
-engelska om översättningen har ett fält som inte finns på svenska, ett id
-som inte finns, ett tal, eller en platshållare som `{namn}` som den
-svenska texten inte har. `-kontrollera` skriver hur många texter i varje
-fil som är översatta, och ett test kräver att allt är översatt.
+What is not translated is shown in Swedish. The tower refuses to start in
+English if the translation has a field that does not exist in Swedish, an
+id that does not exist, a number, or a placeholder such as `{namn}` that
+the Swedish text does not have. `-kontrollera` writes how many texts in
+every file are translated, and a test requires that everything is
+translated.
 
-Sidorna hämtar sina texter från `/texter/spelarsidan.js?sprak=en` (se
-`web/texter.js`), och `/intro` och `/bok` tar samma parameter. HTML:en har bara nycklar
-(`data-t="nyckel"`), och skripten skriver texter med `t("nyckel")`. Byts
-språket hämtar öppna sidor de nya texterna utan att laddas om.
+The pages fetch their texts from `/texter/spelarsidan.js?sprak=en` (see
+`web/texter.js`), and `/intro` and `/bok` take the same parameter. The
+HTML has only keys (`data-t="nyckel"`), and the scripts write texts with
+`t("nyckel")`. If the language is changed, open pages fetch the new texts
+without being reloaded.
 
-Undantaget är sidornas titel. Den står som "Ormtornet" redan i HTML:en,
-så att en delad länk visar namnet och fliken har ett namn medan sidan
-laddar. Sedan byts den mot titeln på tornets språk:
+The exception is the title of the pages. It is "Ormtornet" already in the
+HTML, so that a shared link shows the name and the tab has a name while
+the page is loading. Then it is replaced by the title in the tower's
+language:
 
-| Sida | Svenska | Engelska |
+| Page | Swedish | English |
 |---|---|---|
-| Spelarsidan | Ormtornet | The Serpent Tower |
+| The player page | Ormtornet | The Serpent Tower |
 
-Titeln är `sidans_titel` i `data/spelarsidan.json`.
+The title is `sidans_titel` in `data/spelarsidan.json`.
 
 
-### Svårighet
+### Difficulty
 
-`svarighet.json` har fyra förval: Lätt, Normal, Svår och Mardröm. Ett förval
-kan ändra antal liv (`liv`), andelen fällor (`fallchans`) och varelser
-(`varelsechans`) i rummens lek, antalet sovkort (`sovkort`) och
-vakna-kort (`vaknakort`) i ormleken, skadan när ormen vaknar (`ormskada`)
-och hur stor andel av skatten som går förlorad (`skatt_forlust`). `skada`
-läggs till skadan från alla fällor och varelser som skadar (ingen skadar
-mindre än 1), och `sol` gångrar solens rundor när solen är automatisk
-(1,25 ger 50 rundor i stället för 40). `kammarskatt` gångrar guldet i
-varje näve ur skattkammaren. Det som inte
-står med i ett förval tas från de andra datafilerna. Normal står därför tom,
-och då gäller filerna som de är. `standard` är förvalet som gäller när inget
-annat är valt. När vandringen börjar får alla veta svårigheten och hur många
-liv de har.
+`svarighet.json` has four presets: Easy, Normal, Hard and Nightmare. A
+preset can change the number of lives (`liv`), the share of traps
+(`fallchans`) and creatures (`varelsechans`) in the deck of rooms, the
+number of sleep cards (`sovkort`) and wake cards (`vaknakort`) in the
+serpent deck, the damage when the serpent wakes (`ormskada`) and how large
+a share of the treasure is lost (`skatt_forlust`). `skada` is added to the
+damage from all traps and creatures that do damage (none does less than
+1), and `sol` multiplies the rounds of the sun when the sun is automatic
+(1.25 gives 50 rounds instead of 40). `kammarskatt` multiplies the gold in
+every fistful from the treasure chamber. What is not in a preset is taken
+from the other data files. Normal is therefore empty, and then the files
+apply as they are. `standard` is the preset that applies when nothing else
+is chosen. When the wandering begins everyone is told the difficulty and
+how many lives they have.
 
-| Förval  | Liv | Fälla | Varelse | Skada | Sol    | Sovkort | Vakna-kort | Ormskada | Förlust | Näven  |
-|---------|-----|-------|---------|-------|--------|---------|------------|----------|---------|--------|
-| Lätt    | 8   | 35 %  | 12 %    |       | × 1,25 | 17      | 2          | 1        | 35 %    | 15–45  |
-| Normal  | 7   | 45 %  | 20 %    |       |        | 13      | 2          | 2        | 50 %    | 15–45  |
-| Svår    | 5   | 50 %  | 24 %    |       |        | 11      | 2          | 2        | 60 %    | 19–56  |
-| Mardröm | 6   | 60 %  | 30 %    | +1    |        | 9       | 3          | 3        | 75 %    | 23–68  |
+| Preset    | Lives | Trap | Creature | Damage | Sun    | Sleep cards | Wake cards | Serpent damage | Loss | Fistful |
+|-----------|-------|------|----------|--------|--------|-------------|------------|----------------|------|---------|
+| Easy      | 8     | 35 % | 12 %     |        | × 1.25 | 17          | 2          | 1              | 35 % | 15–45   |
+| Normal    | 7     | 45 % | 20 %     |        |        | 13          | 2          | 2              | 50 % | 15–45   |
+| Hard      | 5     | 50 % | 24 %     |        |        | 11          | 2          | 2              | 60 % | 19–56   |
+| Nightmare | 6     | 60 % | 30 %     | +1     |        | 9           | 3          | 3              | 75 % | 23–68   |
 
-För varje fälla kan du ändra namn, vikt (hur ofta den dyker upp), skada,
-antal rundor, tecknet på kartan och texterna. Vad fällan gör styrs av dess
-`id` i `events.go`. I texterna kan du använda
-`{namn}`, `{horn}`, `{riktning}`, `{region}` och `{rum}` där de passar.
-Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
+For every trap you can change the name, the weight (how often it turns
+up), the damage, the number of rounds, the mark on the map and the texts.
+What the trap does is governed by its `id` in `events.go`. In the texts
+you can use `{namn}`, `{horn}`, `{riktning}`, `{region}` and `{rum}` where
+they fit. The descriptions of the rooms are under the levels `"1"` to
+`"4"`.
 
-## Struktur
+## Structure
 
-- `main.go` läser flaggorna och startar tornväktaren, ett torn eller ett verktyg
-- `dev.go` tornväktaren med sidorna på den egna datorn, för utveckling
-- `game.go` tornet, rummen, vandrarna, rundorna och vad var och en ser
-- `seed.go` fröet: varje vandrings frö
-- `settings.go` tornets inställningar och AI-spelarna som fyller upp
-- `klivin.go` tornens fasta inställningar och AI-spelarna som ger plats
-- `rosterna.go` rösterna: när vandringen börjar och när en vandring till börjar
-- `host.go` sidornas adresser i tornet: `/intro`, `/bok` och `/texter/`
-- `activity.go` autostopp för ett bortglömt torn
-- `takeover.go` AI tar över en frånvarande vandrare eller en som står still
-- `pvp.go` strid mellan vandrare
-- `events.go` fällor och drycker
-- `leken.go` rummens lek: korten, hur de dras och vänds
-- `serpent.go` skattkammaren och ormkorten
-- `monster.go` varelser, strider och hur varelserna vandrar
-- `reveal.go` avslöjandet: nivåer, ledtrådar och epilog
-- `chronicle.go` krönikan över vandringen
-- `here.go` rumskortet: rummets beskrivning och vad som finns där, och inträdeskortet
-- `sounds.go` spår och ljud från grannrummen
-- `summary.go` rundans sammanfattning, raderna på spelkortet
-- `spelkort.go` spelkorten: rundans kort i ordning, korten mellan
-  rundorna och de stora korten (bilderna i `web/kort.js`)
-- `berattelse.go` höjdpunkterna i vandrarnas böcker, titlarna och den
-  största stunden i slutet
-- `guldbok.go` guldboken: vandrarens bok i slutet, med höjdpunkterna och
-  hur hen fick sitt guld
-- `vaktare_annaler.go` Tornets annaler: listorna och `GET /ormtornet/annaler`
-- `vaktare_repris.go` tornväktarens repriser: `utfall.jsonl`,
-  `repriser/<id>.json.gz`, städningen och `GET /ormtornet/repris/<id>`
-- `replay.go` reprisen: var alla stod runda för runda, i slutet
-- `difficulty.go` förvalen för svårighet
-- `classes.go` klasserna och valet av klass
-- `items.go` föremålen
-- `bok.go` Vandrarens bok: bokens innehåll på `GET /bok`, och som
-  `texter/bok.<språk>.json` för salen på Pages
-- `items.go` också timglasets runda när solen har gått ner (`portGrace`)
-- `varme.go` ormens värme i det egna rummet, och hur AI:n letar efter den
-- `lattare.go` händelserna som gör vägen till kammaren lite lättare: källan, fällorna, den varma vägen, gången och varelsen som drar sig undan
-- `change.go` tornet som förändras: fällvikterna och portarna som sluter sig
-- `ai.go` datorstyrda vandrare, och `ai_lockelse.go` det de hör och går efter
-- `data.go` läser in datafilerna
-- `validate.go` kontrollerar datafilerna när tornet startar
-- `simulate.go` simulerar vandringar med bara AI-spelare (`-simulera`)
-- `verktyg/provspelare.mjs` en robot som provspelar som människa över
-  websocketen och samlar alla texter (se Provspela med robotar)
-- `verktyg/provsammanfattning.mjs` räknar ihop vad provspelarna såg och
-  säger vad som aldrig syntes
-- `verktyg/textkontroll.mjs` reglerna som märker trasiga texter, och
-  `verktyg/textkontroll.prov.mjs` som provar dem
-- `verktyg/webbprov.mjs` webbläsarprovet: en kort vandring på två datorer
-  i Chromium (se Webbläsarprovet)
-- `verktyg/kortbilder.html` visar alla spelkortens och klasskortens bilder
-- `lang.go` språken: översättningarna i `data/en/` läggs över de svenska texterna
-- `tvasprak.go` varje vandrare sitt språk: datan med båda språken som markörer, och språket som väljs när något skickas
-- `web/texter.js` sidornas texter: `t()`, `applyTexts()` och språkbytet
-- `ws.go` en liten websocket-implementation utan beroenden
-- `sida.go` skriver sidorna för GitHub Pages (`-sida`).
-  Det lägger också det som sökmotorer och delade länkar läser sist i
-  sidans huvud (`metaTags`): beskrivningen på båda språken
-  (`meta_titel` och `meta_beskrivning` i `data/spelarsidan.json`) och
-  bilden `web/bilder/delning.png`.
-- `verktyg/bygg-sida.sh` bygger allt för GitHub Pages till `sida/`
-- `verktyg/rendera-introt.py` bygger introts torn i Blender, sparar det i
-  `modeller/intro/tornet.blend` och renderar bilderna i `web/bilder/`:
+- `main.go` reads the flags and starts the tower keeper, a tower or a tool
+- `dev.go` the tower keeper with the pages on your own computer, for development
+- `game.go` the tower, the rooms, the wanderers, the rounds and what each one sees
+- `seed.go` the seed: the seed of every wandering
+- `settings.go` the tower's settings and the AI players that fill up
+- `klivin.go` the towers' fixed settings and the AI players that make room
+- `rosterna.go` the votes: when the wandering begins and when another wandering begins
+- `host.go` the addresses of the pages in the tower: `/intro`, `/bok` and `/texter/`
+- `activity.go` the automatic shutdown of a forgotten tower
+- `takeover.go` the AI takes over an absent wanderer or one who stands still
+- `pvp.go` fights between wanderers
+- `events.go` traps and potions
+- `leken.go` the deck of rooms: the cards, how they are drawn and turned
+- `serpent.go` the treasure chamber and the serpent cards
+- `monster.go` creatures, fights and how the creatures wander
+- `reveal.go` the revelation: levels, clues and epilogue
+- `chronicle.go` the chronicle of the wandering
+- `here.go` the room card: the description of the room and what is there, and the entry card
+- `sounds.go` tracks and sounds from the neighbouring rooms
+- `summary.go` the summary of the round, the rows on the game card
+- `spelkort.go` the game cards: the cards of the round in order, the cards
+  between the rounds and the large cards (the pictures in `web/kort.js`)
+- `berattelse.go` the highlights in the wanderers' books, the titles and
+  the greatest moment at the end
+- `guldbok.go` the gold book: the wanderer's book at the end, with the
+  highlights and how they got their gold
+- `vaktare_annaler.go` the annals of the tower: the lists and `GET /ormtornet/annaler`
+- `vaktare_repris.go` the tower keeper's replays: `utfall.jsonl`,
+  `repriser/<id>.json.gz`, the clean-up and `GET /ormtornet/repris/<id>`
+- `replay.go` the replay: where everyone stood round by round, at the end
+- `difficulty.go` the presets for difficulty
+- `classes.go` the classes and the choice of class
+- `items.go` the items
+- `bok.go` The Wanderer's Book: the contents of the book on `GET /bok`,
+  and as `texter/bok.<language>.json` for the hall on Pages
+- `items.go` also the hourglass's round when the sun has gone down (`portGrace`)
+- `varme.go` the serpent's warmth in your own room, and how the AI searches for it
+- `lattare.go` the events that make the way to the chamber a little easier: the spring, the traps, the warm way, the passage and the creature that withdraws
+- `change.go` the tower that changes: the trap weights and the gates that close
+- `ai.go` computer-controlled wanderers, and `ai_lockelse.go` what they hear and go after
+- `data.go` reads the data files
+- `validate.go` checks the data files when the tower starts
+- `simulate.go` simulates wanderings with only AI players (`-simulera`)
+- `verktyg/provspelare.mjs` a robot that play-tests as a human over the
+  websocket and collects all the texts (see Play-testing with robots)
+- `verktyg/provsammanfattning.mjs` adds up what the play-testers saw and
+  says what was never seen
+- `verktyg/textkontroll.mjs` the rules that flag broken texts, and
+  `verktyg/textkontroll.prov.mjs` which tests them
+- `verktyg/webbprov.mjs` the browser test: a short wandering on two
+  computers in Chromium (see The browser test)
+- `verktyg/kortbilder.html` shows all the pictures of the game cards and class cards
+- `lang.go` the languages: the translations in `data/en/` are laid over the Swedish texts
+- `tvasprak.go` every wanderer their own language: the data with both languages as markers, and the language that is chosen when something is sent
+- `web/texter.js` the texts of the pages: `t()`, `applyTexts()` and the change of language
+- `ws.go` a small websocket implementation without dependencies
+- `sida.go` writes the pages for GitHub Pages (`-sida`).
+  It also puts what search engines and shared links read last in the head
+  of the page (`metaTags`): the description in both languages
+  (`meta_titel` and `meta_beskrivning` in `data/spelarsidan.json`) and
+  the picture `web/bilder/delning.png`.
+- `verktyg/bygg-sida.sh` builds everything for GitHub Pages into `sida/`
+- `verktyg/rendera-introt.py` builds the intro's tower in Blender, saves
+  it in `modeller/intro/tornet.blend` and renders the pictures in
+  `web/bilder/`:
   `/Applications/Blender.app/Contents/MacOS/Blender --background
   --factory-startup --python verktyg/rendera-introt.py`
   (docs/introt-i-blender.md)
-- `verktyg/anpassa-kaykit.py` anpassar KayKit Knight (CC0) till spelets stil
-  i Blender, som ett prov; modellen ligger inte i repot (docs/fria-modeller.md)
-- `.github/workflows/kontroll.yml` kontrollerar formateringen, testerna och
-  skripten vid varje push, och `sida.yml` publicerar på GitHub Pages vid
-  varje push till `main`
-- `web/` klienten: HTML, CSS och JavaScript utan ramverk
-  - `index.html` och `app.js` spelarsidan: introt, salen med lobbyn
-    och spelet
-  - `natet.js` vägen till tornet i molnet från GitHub Pages och från
-    tornväktaren på den egna datorn
-  - `salen.js` salen med alla torn i molnet
-  - `map.js` räknar ut kartans utsnitt och zoom, så att kartan följer
-    rummet vandraren står i. Den skapar kartan snett ovanifrån, eller visar en
-    text där WebGL saknas
-  - `minikarta.js` minikartan med allt vandraren har upptäckt
-  - `repris.js` reprisen på slutskärmen
-  - `repris.html` och `repris-sida.js` en delad repris från tornet i
-    molnet, på GitHub Pages
-  - `bok.js` Vandrarens bok: flikarna och korten
-  - `audio.js` allt ljud, skapat med Web Audio API, även stormen i introt,
-    och volymen och musiken som spelaren väljer
-  - `kort.js` spelkortens och klasskortens bilder, ritade som SVG, och
-    minikorten
-  - `bilder/` tornet i introt och bakom salen, renderat i Blender av
-    `verktyg/rendera-introt.py` (rör dem inte för hand)
-  - `style.css` utseendet
-  - `ikon.svg`, `ikon.png`, `ikon-32.png` och `favicon.ico` tornets ikon
-    i flikarna och på hemskärmen. De små ritas av `verktyg/appikon`
-    (`icon_32x32.png`), eftersom Safari inte använder SVG:n
-  - `iso/iso.js` kartan snett ovanifrån, byggd från `klient/` (rör den inte
-    för hand). Den läser utsnittet från `map.js`
-- `klient/` kartan snett ovanifrån i TypeScript med Three.js (se
-  [docs/isometrisk.md](docs/isometrisk.md)), byggd med Vite. Kartan är `src/karta.ts` (tornet,
-  ljuset, brickorna och ormleken), `src/modeller.ts` (vandrarna,
-  varelserna, socklarna och fällorna), `src/inredning.ts` (rummens
-  inredning) och `src/krita.ts` (texturerna: sten, murverk, trä, krita och
-  korten). Det byggda skriptet `web/iso/iso.js` checkas in, så att
-  spelet byggs utan Node. Efter en
-  ändring i `klient/src/`:
+- `verktyg/anpassa-kaykit.py` adapts KayKit Knight (CC0) to the style of
+  the game in Blender, as a trial; the model is not in the repo
+  (docs/fria-modeller.md)
+- `.github/workflows/kontroll.yml` checks the formatting, the tests and
+  the scripts at every push, and `sida.yml` publishes on GitHub Pages at
+  every push to `main`
+- `web/` the client: HTML, CSS and JavaScript without a framework
+  - `index.html` and `app.js` the player page: the intro, the hall with
+    the lobby, and the game
+  - `natet.js` the way to the tower in the cloud from GitHub Pages and
+    from the tower keeper on your own computer
+  - `salen.js` the hall with all the towers in the cloud
+  - `map.js` works out the view and zoom of the map, so that the map
+    follows the room the wanderer stands in. It creates the map, or shows
+    a text where WebGL is missing
+  - `minikarta.js` the minimap with everything the wanderer has discovered
+  - `repris.js` the replay on the end screen
+  - `repris.html` and `repris-sida.js` a shared replay from the tower in
+    the cloud, on GitHub Pages
+  - `bok.js` The Wanderer's Book: the tabs and the cards
+  - `audio.js` all the sound, made with the Web Audio API, including the
+    storm in the intro, and the volume and the music that the player
+    chooses
+  - `kort.js` the pictures of the game cards and class cards, drawn as
+    SVG, and the mini cards
+  - `bilder/` the tower in the intro and behind the hall, rendered in
+    Blender by `verktyg/rendera-introt.py` (do not touch them by hand)
+  - `style.css` the look
+  - `ikon.svg`, `ikon.png`, `ikon-32.png` and `favicon.ico` the tower's
+    icon in the tabs and on the home screen. The small ones are drawn by
+    `verktyg/appikon` (`icon_32x32.png`), since Safari does not use the
+    SVG
+  - `iso/iso.js` the map at an angle from above, built from `klient/` (do
+    not touch it by hand). It reads the view from `map.js`
+- `klient/` the map at an angle from above in TypeScript with Three.js
+  (see [docs/isometrisk.md](docs/isometrisk.md)), built with Vite. The map
+  is `src/karta.ts` (the tower, the light, the tiles and the serpent
+  deck), `src/modeller.ts` (the wanderers, the creatures, the bases and
+  the traps), `src/inredning.ts` (the furnishing of the rooms) and
+  `src/krita.ts` (the textures: stone, masonry, wood, chalk and the
+  cards). The built script `web/iso/iso.js` is checked in, so that the
+  game builds without Node. After a change in `klient/src/`:
 
   ```bash
   cd klient && npm install && npm run bygg
   ```
 
-  `starta.sh` bygger om skriptet av sig själv när källkoden är nyare och
-  Node finns.
+  `starta.sh` rebuilds the script by itself when the source is newer and
+  Node is available.
 
-## Testa lokalt
+## Testing locally
 
-Starta tornväktaren på den egna datorn (se Utveckla på den egna datorn)
-och öppna `http://localhost:8080` i två flikar: den ena startar ett nytt
-torn i salen och den andra går in i det. Varje flik i samma webbläsare är
-en egen vandrare. För ett snabbt test passar
-`go run . -torn-flaggor "-sol 8 -turtid 10s"`.
+Start the tower keeper on your own computer (see Developing on your own
+computer) and open `http://localhost:8080` in two tabs: one starts a new
+tower in the hall and the other goes into it. Every tab in the same
+browser is a wanderer of its own. For a quick test,
+`go run . -torn-flaggor "-sol 8 -turtid 10s"` is suitable.
 
-Spellogiken har tester:
+The game logic has tests:
 
 ```bash
 go test ./...
 ```
 
-### Sidan för GitHub Pages
+### The site for GitHub Pages
 
-Från GitHub Pages ligger tornen på servern, hos tornväktaren
-([docs/server.md](docs/server.md), [docs/salen.md](docs/salen.md)).
-Sidorna får serverns adress från miljövariabeln `ORMTORNET_MOLN` när de
-byggs, och `web/natet.js` skickar tornets `fetch` och WebSocket dit när
-länken har `&moln=1`. Utan länk visar introt salen. `go run .` gör
-detta av sig självt (dev.go); för hand blir det:
+From GitHub Pages the towers are on the server, with the tower keeper
+([docs/server.md](docs/server.md), [docs/salen.md](docs/salen.md)). The
+pages get the address of the server from the environment variable
+`ORMTORNET_MOLN` when they are built, and `web/natet.js` sends the tower's
+`fetch` and WebSocket there when the link has `&moln=1`. Without a link
+the intro shows the hall. `go run .` does this by itself (dev.go); by hand
+it is:
 
 ```bash
 go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000
@@ -1307,28 +1394,29 @@ ORMTORNET_MOLN=http://127.0.0.1:8790/ormtornet verktyg/bygg-sida.sh
 python3 -m http.server 8000 -d sida
 ```
 
-Öppna `http://localhost:8000/`. Bygget sätter ett versionsnummer (`?v=`)
-på sidornas skript, stilar och bilder, så att en ny version slår igenom på
-en gång trots att Pages låter webbläsaren spara filerna en stund.
+Open `http://localhost:8000/`. The build puts a version number (`?v=`) on
+the pages' scripts, styles and pictures, so that a new version takes
+effect at once even though Pages lets the browser keep the files for a
+while.
 
-Vid varje push till `main` bygger GitHub Action `Sida`
-(`.github/workflows/sida.yml`) samma sak och publicerar den på GitHub
-Pages, på `https://<namn>.github.io/ormtornet/`. Det kräver att repot är
-publikt och att Pages är påslaget i repots inställningar (Settings, Pages,
-Source: GitHub Actions).
+At every push to `main` the GitHub Action `Sida`
+(`.github/workflows/sida.yml`) builds the same thing and publishes it on
+GitHub Pages, at `https://<name>.github.io/ormtornet/`. This requires that
+the repo is public and that Pages is turned on in the repo's settings
+(Settings, Pages, Source: GitHub Actions).
 
-Samma arbetsflöde lägger ut tornväktaren på servern i jobbet
-`tornvaktaren`, före sidan, med filerna i `deploy/`
-([docs/server.md](docs/server.md), Utläggningen). Jobbet hoppas över så
-länge hemligheterna saknas. Misslyckas
-utläggningen publiceras sidan inte, utom när arbetsflödet körs för hand
-med valet `utan-servern`.
+The same workflow deploys the tower keeper to the server in the job
+`tornvaktaren`, before the site, with the files in `deploy/`
+([docs/server.md](docs/server.md), Utläggningen). The job is skipped as
+long as the secrets are missing. If the deployment fails the site is not
+published, except when the workflow is run by hand with the choice
+`utan-servern`.
 
-### Spela upp en vandring igen
+### Playing a wandering again
 
-Tornet skriver ner varje vandrares drag runda för runda, också
-AI-spelarnas, så att en vandring kan spelas upp igen på den egna datorn
-och samma sak hända (`spelaom.go`):
+The tower writes down every wanderer's moves round by round, the AI
+players' too, so that a wandering can be played again on your own computer
+and the same thing happen (`spelaom.go`):
 
 ```bash
 go run . -torn-flaggor "-spara-drag /tmp/drag.json"
@@ -1338,124 +1426,131 @@ go run . -torn-flaggor "-spara-drag /tmp/drag.json"
 go run . -spela-om /tmp/drag.json
 ```
 
-Uppspelningen skriver var varje vandrare står och vad hen väljer varje
-runda, och sist om det gick som när vandringen spelades. Den varnar om
-tornets version eller reglerna (`version` under `regler`) har ändrats
-sedan dess; då kan det gå annorlunda, och det är så man prövar en
-rättelse på en vandring som verkligen spelades. I molnet står dragen i
-utfallet, och tornväktaren sparar dem i reprisens fil men lämnar inte ut
-dem. `-spela-om` läser också en sådan fil, packad eller inte.
+The playback writes where every wanderer stands and what they choose every
+round, and last whether it went as when the wandering was played. It warns
+if the tower's version or the rules (`version` under `regler`) have
+changed since then; then it can go differently, and that is how you try a
+fix on a wandering that was really played. In the cloud the moves are in
+the outcome, and the tower keeper saves them in the replay's file but does
+not hand them out. `-spela-om` also reads such a file, packed or not.
 
-AI-spelarna väljer sina drag med en egen slump (`botRng`), skild från
-tornets, eftersom de väljer när deras tidtagare går. Tornets slump beror
-därför bara på fröet och dragen.
+The AI players choose their moves with a randomness of their own
+(`botRng`), separate from the tower's, since they choose when their timer
+runs out. The tower's randomness therefore depends only on the seed and
+the moves.
 
-### Simulera
+### Simulating
 
-För att se hur siffrorna i `data/` verkar kan tornet spela många
-vandringar med bara AI-spelare, utan webbläsare och utan väntetider:
+To see how the numbers in `data/` work, the tower can play many wanderings
+with only AI players, without a browser and without waiting:
 
 ```bash
 go run . -simulera 500 -ai 4 -svarighet svar
 ```
 
-Det tar under en sekund. Utskriften säger hur många som kom ut med och
-utan skatt, dog eller blev kvar i mörkret, hur mycket skatt de bar, vad de
-dog av, hur ofta ormen vaknade och hur det gick för varje klass.
-Inställningarna kommer från `-ai`, `-svarighet`, `-sprak` och `-sol`. Vandringarna får frön i följd
-från `-fro`, så samma kommando ger samma resultat, och en enskild vandring
-kan köras om med `-simulera 1 -fro` och dess frö.
+It takes less than a second. The output says how many got out with and
+without treasure, died or were left in the dark, how much treasure they
+carried, what they died of, how often the serpent woke and how it went for
+every class. The settings come from `-ai`, `-svarighet`, `-sprak` and
+`-sol`. The wanderings get seeds in sequence from `-fro`, so the same
+command gives the same result, and a single wandering can be run again
+with `-simulera 1 -fro` and its seed.
 
-I simuleringen får AI-spelarna klasserna i tur och ordning i stället för
-efter sin personlighet, så att varje klass spelas lika ofta och lika ofta
-av varje personlighet. Tabellen Personligheterna visar hur det gick för
-den djärva, den försiktiga och plundraren, med andelen som vann (hade
-mest skatt av dem som kom ut), guld per vandrare och andelen som nådde
-kammaren (tog minst en näve). Tabellen Klasserna
-har längst till höger en kolumn per personlighet med andelen som kom ut
-med skatt, och två tabeller till visar guld per vandrare och andelen som
-vann för varje klass och personlighet. Med `-ai 6` spelar varje
-personlighet lika ofta. I riktiga vandringar väljer AI-spelarna
-fortfarande efter sin personlighet.
+In the simulation the AI players get the classes in turn instead of after
+their personality, so that every class is played equally often and equally
+often by every personality. The table Personligheterna shows how it went
+for the bold one, the cautious one and the plunderer, with the share that
+won (had the most treasure of those who got out), gold per wanderer and
+the share that reached the chamber (took at least one fistful). The table
+Klasserna has furthest to the right a column per personality with the
+share that got out with treasure, and two more tables show gold per
+wanderer and the share that won for every class and personality. With
+`-ai 6` every personality plays equally often. In real wanderings the AI
+players still choose after their personality.
 
-### Provspela med robotar
+### Play-testing with robots
 
-Simuleringen spelar inne i Go-koden. För att prova det en människa möter,
-med anslutningen, lobbyn med önskan, slutet och alla texter, finns en
-robot som ansluter som en människa över websocketen:
+The simulation plays inside the Go code. To test what a human meets, with
+the connection, the lobby with the wish, the end and all the texts, there
+is a robot that connects as a human over the websocket:
 
 ```bash
 go run . -addr 127.0.0.1:8096 -torn-flaggor "-turtid 15s"
 ```
 
-och i en annan terminal, en robot per spelare:
+and in another terminal, one robot per player:
 
 ```bash
 ORMTORNET_ANTAL=2 node verktyg/provspelare.mjs 8096 Alva 10 provlogg.txt & ORMTORNET_ANTAL=2 node verktyg/provspelare.mjs 8096 Bertil 10 provlogg.txt & wait
 ```
 
-Robotarna går in med Kliv in och hamnar i samma torn, och väntar med Redo
-tills så många som `ORMTORNET_ANTAL` är där (förval 1); AI-spelare fyller
-upp till fyra. Med `ORMTORNET_SPRAK=en` spelar de på engelska. Varje robot
-spelar tio vandringar och skriver allt den får till `provlogg.txt`, med
-namnet först på varje rad: spelkorten (`▣` med rubriken), rumskortet
-(`▢`), beskeden (`»`) och svaren i Nu i vandringspanelen (`…`). Rader som ser trasiga ut
-märks med `<<< MISSTÄNKT` och regeln, till exempel en platshållare som
-står kvar, "1 rundor", "1 lives", samma ord två gånger eller svenska ord
-i en engelsk vandring. Texterna i rundans kort, spelkorten, krönikan och
-resten av det tornet skickar kontrolleras också, och en trasig text där
-står en gång på en rad som börjar med `MISSTÄNKT`, så att
-`grep MISSTÄNKT provlogg.txt` visar allt. Reglerna står i
-`verktyg/textkontroll.mjs`; lägg till ett fel i
-`verktyg/textkontroll.prov.mjs` när en regel behöver bli skarpare, och kör
-`node verktyg/textkontroll.prov.mjs` (det görs också i CI). Resultatet av varje vandring står på en
-rad som börjar med `RESULTAT`.
+The robots go in with Step in and end up in the same tower, and wait with
+Ready until as many as `ORMTORNET_ANTAL` are there (default 1); AI players
+fill up to four. With `ORMTORNET_SPRAK=en` they play in English. Every
+robot plays ten wanderings and writes everything it gets to
+`provlogg.txt`, with the name first on every line: the game cards (`▣`
+with the heading), the room card (`▢`), the notices (`»`) and the answers
+in Now in the journey panel (`…`). Lines that look broken are marked with
+`<<< MISSTÄNKT` and the rule, for example a placeholder that is left, "1
+rundor", "1 lives", the same word twice or Swedish words in an English
+wandering. The texts in the cards of the round, the game cards, the
+chronicle and the rest of what the tower sends are also checked, and a
+broken text there is written once on a line that begins with `MISSTÄNKT`,
+so that `grep MISSTÄNKT provlogg.txt` shows everything. The rules are in
+`verktyg/textkontroll.mjs`; add an error to
+`verktyg/textkontroll.prov.mjs` when a rule needs to be sharper, and run
+`node verktyg/textkontroll.prov.mjs` (it is also done in CI). The result
+of every wandering is on a line that begins with `RESULTAT`.
 
-Varje robot har ett **lynne** som avgör hur den spelar: `forsiktig` går ut
-tidigt och flyr ur strider, `girig` tar nävar tills ormen nästan vaknar,
-`nyfiken` går in i alla okända rum bredvid och går efter allt den hör, `vild` slåss med alla
-och drar tillbaka den som gick ut, och `vilsen` går ofta fel. Lynnet står
-efter namnet (`Alva:girig`) eller i `ORMTORNET_LYNNE`, och annars lottas
-det. Alla lynnen lyssnar: en riktning i det de hör drar dem dit, och det
-står på en rad som börjar med `HÖR` (docs/manskliga-provspelare.md).
-Med `ORMTORNET_TAKT=manniska` tänker robotarna som människor, oftast 2–8
-sekunder och ibland så länge att rundan går ut (`HANN INTE`), och låter
-ibland tiden välja klass; förval är den snabba takten. I båda takterna
-trycker de ibland fel, mot en vägg, S i ett vanligt rum eller tomhänta mot
-porten, eller ändrar sig, på en rad som börjar med `FELSTEG`; raden efter
-visar vad tornet svarade.
+Every robot has a **temperament** (lynne) that decides how it plays:
+`forsiktig` goes out early and flees from fights, `girig` takes fistfuls
+until the serpent almost wakes, `nyfiken` goes into all the unknown rooms
+next to it and goes after everything it hears, `vild` fights everyone and
+pulls back whoever went out, and `vilsen` often goes the wrong way. The
+temperament is given after the name (`Alva:girig`) or in
+`ORMTORNET_LYNNE`, and otherwise it is drawn by lot. All temperaments
+listen: a direction in what they hear draws them there, and it is written
+on a line that begins with `HÖR` (docs/manskliga-provspelare.md).
+With `ORMTORNET_TAKT=manniska` the robots think like humans, mostly 2–8
+seconds and sometimes so long that the round runs out (`HANN INTE`), and
+sometimes let the time choose the class; the default is the fast pace. At
+both paces they sometimes press the wrong key, into a wall, S in an
+ordinary room or empty-handed towards the gate, or change their mind, on a
+line that begins with `FELSTEG`; the line after shows what the tower
+answered.
 
-Med chansen `ORMTORNET_FRANVARO` per vandring (förval 0.3, 0 stänger av)
-gör en robot dessutom något som människor gör: står still tills AI:n tar
-över och tar sedan tillbaka vandraren (`STILLA`), stänger sidan och
-kommer tillbaka efter 10–30 sekunder (`BORTA` och `TILLBAKA`) eller byter
-språk mitt i vandringen (`SPRÅK`). I slutet går den ibland Till salen och
-kliver in i ett nytt torn (`TILL SALEN`). Med `ORMTORNET_SEN=<sekunder>`
-väntar roboten och går sedan in i ett öppet torn i salen där det redan
-finns människor, eller kliver in om det inte kommer något inom en minut
-(`SEN`). Hinner vandringen börja innan den kommer in, säger tornet att
-vandringen redan har börjat, och roboten går tillbaka till salen och letar
-igen. En robot som inte har fler i lobbyn blir redo efter 20 sekunder.
+With the chance `ORMTORNET_FRANVARO` per wandering (default 0.3, 0 turns
+it off) a robot also does something that humans do: stands still until the
+AI takes over and then takes the wanderer back (`STILLA`), closes the page
+and comes back after 10–30 seconds (`BORTA` and `TILLBAKA`) or changes
+language in the middle of the wandering (`SPRÅK`). At the end it sometimes
+goes To the hall and steps into a new tower (`TILL SALEN`). With
+`ORMTORNET_SEN=<seconds>` the robot waits and then goes into an open tower
+in the hall where there are already humans, or steps in if nothing comes
+within a minute (`SEN`). If the wandering begins before it gets in, the
+tower says that the wandering has already begun, and the robot goes back
+to the hall and looks again. A robot that has no one else in the lobby
+becomes ready after 20 seconds.
 
-Efter varje vandring skriver roboten en rad `SÅG` med spelkorten den
-fick, tillstånden, föremålen, om den nådde kammaren och hur det slutade.
-Räkna ihop dem efteråt:
+After every wandering the robot writes a line `SÅG` with the game cards it
+got, the conditions, the items, whether it reached the chamber and how it
+ended. Add them up afterwards:
 
 ```bash
 node verktyg/provsammanfattning.mjs provlogg.txt
 ```
 
-Sammanfattningen säger hur ofta robotarna nådde kammaren, vad de gjorde
-som människor och vilka händelser, föremål och spelkort som aldrig
-syntes, alltså vad provet inte har provat.
-Kräver Node 22 eller senare. Provspelet 2026-11-21
-beskrivs i [docs/provspel/provspel-2026-11-21.md](docs/provspel/provspel-2026-11-21.md).
+The summary says how often the robots reached the chamber, what they did
+as humans and which events, items and game cards were never seen, that is,
+what the test has not tested.
+Requires Node 22 or later. The play-test of 2026-11-21 is described in
+[docs/provspel/provspel-2026-11-21.md](docs/provspel/provspel-2026-11-21.md).
 
-### Molnprovet
+### The cloud test
 
-`verktyg/molnprov.mjs` öppnar många torn på en tornväktare på samma dator,
-låter robotarna spela i dem och mäter minnet och processortiden per torn
-([docs/server.md](docs/server.md)):
+`verktyg/molnprov.mjs` opens many towers on a tower keeper on the same
+computer, lets the robots play in them and measures the memory and the
+processor time per tower ([docs/server.md](docs/server.md)):
 
 ```bash
 go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000 -torn-flaggor "-turtid 3s -min 1"
@@ -1465,72 +1560,75 @@ go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000 -torn-flag
 node verktyg/molnprov.mjs --torn 20 --ai 7 --vandringar 2
 ```
 
-Med `--robotar 8 --ai 0` spelar åtta robotar i varje torn, och med
-`--klivin 8` kliver åtta robotar dessutom in med Kliv in. Till sist provas
-att tornväktaren har sparat repriserna och att annalerna svarar. Robotarnas
-loggar hamnar i en tillfällig mapp (eller `--loggar`), och till sist står
-antalet vandringar, misstänkta rader och en tabell över minnet. En robot
-kan också ansluta till ett torn i molnet för sig, med hela adressen i
-stället för porten:
-`node verktyg/provspelare.mjs "ws://127.0.0.1:8790/ormtornet/<kod>/ws?nyckel=<nyckel>" Alva 1`.
+With `--robotar 8 --ai 0` eight robots play in every tower, and with
+`--klivin 8` eight more robots step in with Step in. Finally it tests that
+the tower keeper has saved the replays and that the annals answer. The
+robots' logs end up in a temporary folder (or `--loggar`), and at the end
+come the number of wanderings, suspect lines and a table of the memory. A
+robot can also connect to a tower in the cloud by itself, with the whole
+address instead of the port:
+`node verktyg/provspelare.mjs "ws://127.0.0.1:8790/ormtornet/<code>/ws?nyckel=<key>" Alva 1`.
 
-### Webbläsarprovet
+### The browser test
 
-Robotarna ser bara det tornet skickar. Det som går fel på sidan, som ett
-minikort som inte går att klicka på eller tangenterna vid dörrarna som
-ligger över varandra, hittar webbläsarprovet:
+The robots only see what the tower sends. What goes wrong on the page,
+such as a mini card that cannot be clicked or the keys at the doors lying
+over each other, is found by the browser test:
 
 ```bash
 node verktyg/webbprov.mjs webbprov sv
 ```
 
-Det bygger och startar tornväktaren på den egna datorn (solen 8 rundor)
-och spelar en vandring i två webbläsare samtidigt, en stor dator
-(1440 × 900) och en liten (1024 × 700). Den stora startar ett nytt torn i
-salen och den lilla går in i det från salen; AI-spelare fyller upp till
-fyra. Den stora spelar med piltangenterna och den lilla klickar med musen
-på tangenterna vid dörrarna. Under vägen letar det efter
+It builds and starts the tower keeper on your own computer (the sun 8
+rounds) and plays a wandering in two browsers at the same time, a large
+computer (1440 × 900) and a small one (1024 × 700). The large one starts a
+new tower in the hall and the small one goes into it from the hall; AI
+players fill up to four. The large one plays with the arrow keys and the
+small one clicks with the mouse on the keys at the doors. Along the way it
+looks for
 
-- fel i skripten och i konsolen, och filer som inte går att hämta,
-- trasiga texter på sidan (samma regler som robotarna),
-- en sida som är bredare än skärmen,
-- tangenter vid dörrarna som ligger över varandra, eller som inte går att
-  klicka på (med det som låg över, eller varför klicket inte gick),
-- ett minikort som inte öppnar kortvisningen, och att mellanslag
-  spelar efter att kortvisningen har stängts,
-- en omladdning mitt i vandringen som inte berättar rummet igen,
-- och vandrare som saknas i resultatet.
+- errors in the scripts and in the console, and files that cannot be
+  fetched,
+- broken texts on the page (the same rules as the robots),
+- a page that is wider than the screen,
+- keys at the doors that lie over each other, or that cannot be clicked
+  (with what lay over them, or why the click did not go through),
+- a mini card that does not open the card view, and that space plays after
+  the card view has been closed,
+- a reload in the middle of the wandering that does not tell the room
+  again,
+- and wanderers that are missing from the result.
 
-Det tar en bild av varje fas i båda webbläsarna (introt, salen, lobbyn,
-vandringen, kortvisningen, omladdningen och slutet) och
-skriver allt det hittade till `rapport.txt` i mappen (`webbprov/` om
-ingen anges; den checkas inte in). Går något inte att klicka på för den
-lilla datorn, för att till exempel spelkortet ligger över, står det på en
-rad som börjar med `OBS` och säger vad som låg över; det räknas inte som
-ett fynd, och provet trycker på tangenten i stället. Ett klick som inte går
-igenom på tio sekunder, till exempel på en vandrare på slutskärmen, blir
-ett fynd som säger vad som låg över eller varför. Med `en` spelas vandringen på
-engelska. Det slutar med 1 om något hittades och tar ett par minuter.
-Det körs också vid varje push, som jobbet `webbprov` i Kontroll
-(`.github/workflows/kontroll.yml`), och hittar det något sparas bilderna
-som artefakten `webbprov` i två veckor.
+It takes a picture of every phase in both browsers (the intro, the hall,
+the lobby, the wandering, the card view, the reload and the end) and
+writes everything it found to `rapport.txt` in the folder (`webbprov/` if
+none is given; it is not checked in). If something cannot be clicked on
+the small computer, for instance because the game card lies over it, it is
+written on a line that begins with `OBS` and says what lay over it; that
+does not count as a finding, and the test presses the key instead. A click
+that does not go through in ten seconds, for instance on a wanderer on the
+end screen, becomes a finding that says what lay over it or why. With `en`
+the wandering is played in English. It exits with 1 if something was found
+and takes a couple of minutes. It is also run at every push, as the job
+`webbprov` in Kontroll (`.github/workflows/kontroll.yml`), and if it finds
+something the pictures are saved as the artifact `webbprov` for two weeks.
 
-Provet kräver Go, Node 22 och Playwright med Chromium. Har du inte
-Playwright:
+The test requires Go, Node 22 and Playwright with Chromium. If you do not
+have Playwright:
 
 ```bash
 cd klient && npm install --no-save playwright && npx playwright install chromium
 ```
 
-## Licens
+## Licence
 
-Ormtornet har MIT-licensen ([LICENSE](LICENSE)): koden, texterna i `data/`
-och bilderna får användas, ändras och spridas fritt, så länge
-upphovsrätten och licenstexten följer med.
+The Serpent Tower has the MIT licence ([LICENSE](LICENSE)): the code, the
+texts in `data/` and the pictures may be used, changed and distributed
+freely, as long as the copyright and the licence text come along.
 
-Det som kommer från andra har sina egna villkor:
+What comes from others has its own terms:
 
-- Kartan använder [three.js](https://threejs.org/) (MIT, Copyright ©
-  2010–2026 three.js authors), som är inbyggt i `web/iso/iso.js`.
-- Figurerna bygger på modeller från KayKit och Quaternius, som är CC0
-  ([docs/fria-modeller.md](docs/fria-modeller.md)).
+- The map uses [three.js](https://threejs.org/) (MIT, Copyright ©
+  2010–2026 three.js authors), which is built into `web/iso/iso.js`.
+- The figures are based on models from KayKit and Quaternius, which are
+  CC0 ([docs/fria-modeller.md](docs/fria-modeller.md)).

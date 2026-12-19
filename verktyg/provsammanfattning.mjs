@@ -2,7 +2,7 @@
 // loggen från verktyg/provspelare.mjs) och det de gjorde som människor
 // (FELSTEG, STILLA, BORTA, SPRÅK, TILL SALEN, SEN, HANN INTE, HÖR), och
 // säger vilka händelser, föremål och spelkort som aldrig syntes, alltså
-// vad provet inte har provat. Se README, "Provspela med robotar", och
+// vad provet inte har provat. Se README, "Play-testing with robots", och
 // docs/manskliga-provspelare.md.
 //
 //   node verktyg/provsammanfattning.mjs provlogg.txt [fler loggar]

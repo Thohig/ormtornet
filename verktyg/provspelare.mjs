@@ -6,8 +6,8 @@
 // rundans kort, spelkorten, krönikan och resten av tillståndet kontrolleras
 // också; en trasig text där skrivs en gång på en rad som börjar med
 // MISSTÄNKT. Den används för att hitta fel i texter och lägen som
-// sällan dyker upp när man spelar för hand. Se README, "Provspela med
-// robotar", och docs/provspel/provspel-2026-11-21.md.
+// sällan dyker upp när man spelar för hand. Se README, "Play-testing
+// with robots", och docs/provspel/provspel-2026-11-21.md.
 //
 //   node verktyg/provspelare.mjs <port> <namn> <antal vandringar> [loggfil]
 //
