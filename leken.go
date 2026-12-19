@@ -32,6 +32,18 @@ type RoomDeck struct {
 	KistaMin    int                       `json:"kista_min"`
 	KistaMax    int                       `json:"kista_max"`
 	KallaGuldet int                       `json:"kalla_guldet"`
+	// De nya korten (docs/fler-kort-i-leken.md).
+	KartbitRing int `json:"kartbit_ring"` // hur många rum ut kartbiten visar
+	NischLiv    int `json:"nisch_liv"`    // liven den torra nischen ger
+	BryneKraft  int `json:"bryne_kraft"`  // Kraften brynstenen ger
+	BryneRundor int `json:"bryne_rundor"` // rundorna den varar
+	SkalMin     int `json:"skal_min"`     // guldet i offerskålen
+	SkalMax     int `json:"skal_max"`
+	HandMin     int `json:"hand_min"` // guldet handen i väggen tar
+	HandMax     int `json:"hand_max"`
+	SkinnRundor int `json:"skinn_rundor"` // rundorna det ömsade skinnet varar
+	SkinnVarme  int `json:"skinn_varme"`  // hur många rum längre ut värmen känns
+	LjusetSol   int `json:"ljuset_sol"`   // solen sjunker inte in i så här många sista rundor
 }
 
 // DeckBook är ett kort i rummens lek som boken visar det.
@@ -77,6 +89,9 @@ const (
 	cardSpring = "kallan"
 	cardChest  = "kistan"
 	cardScale  = "fjall"
+	cardMap    = "kartbit"
+	cardNiche  = "nisch"
+	cardWhet   = "bryne"
 	// De mörka korten.
 	cardNest     = "boet"
 	cardHatch    = "fallucka"
@@ -86,7 +101,7 @@ const (
 
 // fixedKinds och darkKinds är korten i fasta och morka.
 var (
-	fixedKinds = []string{cardSpring, cardChest, cardScale}
+	fixedKinds = []string{cardSpring, cardChest, cardScale, cardMap, cardNiche, cardWhet}
 	darkKinds  = []string{cardNest, cardHatch, cardStone, cardColdGold}
 )
 
@@ -267,6 +282,15 @@ func (g *Game) turnCard(p *Player, room *Room, card string, first bool) {
 		g.calmSerpent()
 		g.lineCard(p, "ormen", "ormskinn", g.data.DeckText("rubrik_fjall"), g.data.DeckText("fjall"), "syn", false)
 		g.charmerFeels(false)
+	case cardMap:
+		g.mapPiece(p)
+	case cardNiche:
+		room.niche = p.ID
+		g.lineCard(p, "handelse", "nisch", g.data.DeckText("rubrik_nisch"), g.data.DeckText("nisch"), "syn", false)
+	case cardWhet:
+		p.Whet = max(1, g.data.Leken.BryneRundor)
+		g.soundTo(p, "hitta")
+		g.lineCard(p, "handelse", "bryne", g.data.DeckText("rubrik_bryne"), g.data.DeckText("bryne"), "syn", false)
 	case cardStone:
 		g.stirSerpent()
 		g.lineCard(p, "ormen", "spricka", g.data.DeckText("rubrik_sten"), g.data.DeckText("sten"), "varn", false)
@@ -430,4 +454,44 @@ func (g *Game) darkenDeck(level int) {
 		}
 	}
 	g.rng.Shuffle(len(g.roomDeck), func(i, j int) { g.roomDeck[i], g.roomDeck[j] = g.roomDeck[j], g.roomDeck[i] })
+}
+
+// mapPiece: kartbiten visar rummen runt p, en ring ut och också snett, på
+// hens egen karta. Bara rummen och dörrarna; det som ligger i dem vänds
+// först när någon går in (docs/fler-kort-i-leken.md).
+func (g *Game) mapPiece(p *Player) {
+	ring := max(1, g.data.Leken.KartbitRing)
+	for dy := -ring; dy <= ring; dy++ {
+		for dx := -ring; dx <= ring; dx++ {
+			x, y := p.X+dx, p.Y+dy
+			// Kammaren visar kartbiten inte: den får man hitta genom värmen.
+			if (dx == 0 && dy == 0) || !g.inBounds(x, y) || g.isChamber(x, y) {
+				continue
+			}
+			g.reveal(x, y)
+			p.known[y][x] = true
+		}
+	}
+	g.lineCard(p, "handelse", "kartbit", g.data.DeckText("rubrik_kartbit"), g.data.DeckText("kartbit"), "syn", false)
+}
+
+// restInNiche: den som väntar (V) i den torra nischen hen själv hittade
+// får ett liv, en gång, om ingen varelse står i rummet.
+func (g *Game) restInNiche(p *Player) {
+	r := &g.rooms[p.Y][p.X]
+	if r.niche != p.ID || g.monsterAt(p.X, p.Y) != nil || p.HP >= g.maxHP(p) {
+		return
+	}
+	r.niche = 0
+	n := max(1, g.data.Leken.NischLiv)
+	p.HP = min(g.maxHP(p), p.HP+n)
+	g.lineCard(p, "handelse", "nisch", g.data.DeckText("rubrik_nisch"), g.data.DeckText("nisch_vila"), "info", false)
+}
+
+// whetBonus är Kraften brynstenen ger medan p är slipad.
+func (g *Game) whetBonus(p *Player) int {
+	if p.Whet > 0 {
+		return g.data.Leken.BryneKraft
+	}
+	return 0
 }

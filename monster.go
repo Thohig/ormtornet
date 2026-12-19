@@ -81,7 +81,7 @@ func (g *Game) kraft(p *Player) int {
 		n = c.Kraft
 	}
 	k, _ := g.itemBonus(p)
-	return max(0, n+k)
+	return max(0, n+k+g.whetBonus(p))
 }
 
 func (g *Game) forsvar(p *Player) int {

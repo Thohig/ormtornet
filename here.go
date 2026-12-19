@@ -285,6 +285,10 @@ func (g *Game) hereParts(p *Player) []herePart {
 			other("kista", g.data.Text("har_kista"))
 		}
 	}
+	// Den torra nischen, för den som hittade den (leken.go).
+	if r.niche == p.ID && r.Kind == "rum" {
+		other("nisch", g.data.Text("har_nisch"))
+	}
 	// Där någon har dött syns det, och att guldet är taget.
 	for _, name := range r.fell {
 		other("fall:"+name, g.data.Text("har_fall", "namn", name))

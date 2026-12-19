@@ -324,6 +324,7 @@ type Room struct {
 	chest    int          // guldet i kistan med två lås, 0 om ingen kista står här
 	chestBy  map[int]bool // de som har bänt upp sitt lås i kistan (docs/kistan.md)
 	spring   int          // liven i källan som har porlat fram här, 0 om ingen (lattare.go)
+	niche    int          // vandraren som kan vila i den torra nischen här, 0 om ingen (leken.go)
 }
 
 // trail är spåren efter den som senast lämnade ett rum.
@@ -396,6 +397,7 @@ type Player struct {
 	Cellar  int // rundor kvar i källarvalven
 	Poison  int // rundor kvar med gift i kroppen
 	Dark    int // rundor kvar utan ljus
+	Whet    int // rundor kvar slipad (brynstenen i rummens lek)
 
 	stats    chronStats     // det krönikan räknar
 	journal  []journeyRound // rundans kort, runda för runda, för krönikan på egen skärm
@@ -910,6 +912,7 @@ type stateMsg struct {
 	Compass     string        `json:"kompass,omitempty"`
 	Blick       int           `json:"blick,omitempty"`     // rundor kvar med ormens blick (vandrarhandelser.go)
 	Skottpeng   int           `json:"skottpeng,omitempty"` // rundor kvar med ett pris på en själv
+	Slipad      int           `json:"slipad,omitempty"`    // rundor kvar slipad (brynstenen, leken.go)
 	Dra         string        `json:"dra,omitempty"`       // guldet hos den man kan dra tillbaka in i tornet, utan namn
 	Offer       []*classView  `json:"erbjudande,omitempty"`
 	Players     []playerView  `json:"players"`
@@ -1082,6 +1085,8 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	st.Class = viewOfClass(g.classOf(me))
 	st.Kraft, st.Forsvar = g.kraft(me), g.forsvar(me)
 	st.KraftPlus, st.ForsvarPlus = g.itemBonus(me)
+	st.KraftPlus += g.whetBonus(me)
+	st.Slipad = me.Whet
 	st.Strid = g.fightOutlook(me)
 	st.Items = g.itemViews(me)
 	if g.phase == phasePlay && me.Status == statusIn {
@@ -1285,7 +1290,7 @@ func (g *Game) placeAtCorner(p *Player) {
 	p.Ready = p.bot != nil // datorspelare är alltid redo
 	p.HP = g.maxHP(p)
 	p.Seen, p.seenOrder, p.clueLevel = map[string]bool{}, nil, 0
-	p.Potions, p.Stuck, p.Cellar, p.Poison, p.Dark = 0, 0, 0, 0, 0
+	p.Potions, p.Stuck, p.Cellar, p.Poison, p.Dark, p.Whet = 0, 0, 0, 0, 0, 0
 	p.known = newGrid[bool](g.size)
 	p.items = nil
 	p.safeDraw, p.trapSight = false, false
@@ -2037,7 +2042,7 @@ func (g *Game) playTurn(p *Player) {
 		// Att man är kvar i källarvalven står i panelen Nu (state.cellar).
 		return
 	}
-	wasStuck, wasPoisoned, wasDark := p.Stuck > 0, p.Poison > 0, p.Dark > 0
+	wasStuck, wasPoisoned, wasDark, wasWhet := p.Stuck > 0, p.Poison > 0, p.Dark > 0, p.Whet > 0
 	a := p.Action
 	if a == "" {
 		a = actWait
@@ -2051,7 +2056,8 @@ func (g *Game) playTurn(p *Player) {
 		// Striden mot en annan vandrare är redan avgjord i resolveFights.
 	case a == actWait:
 		if p.Action == actWait {
-			g.laySnare(p) // bara den som väntar med flit (gillret.go)
+			g.laySnare(p)    // bara den som väntar med flit (gillret.go)
+			g.restInNiche(p) // den torra nischen (leken.go)
 		}
 	case a == actTake:
 		g.take(p)
@@ -2086,6 +2092,9 @@ func (g *Game) playTurn(p *Player) {
 		}
 		p.hurt("gift", "")
 		g.damage(p, 1, false)
+	}
+	if wasWhet && p.Whet > 0 {
+		p.Whet--
 	}
 	if wasDark && p.Dark > 0 {
 		p.Dark--

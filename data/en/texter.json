@@ -968,6 +968,9 @@
     "har_fall": [
       "This is where {namn} fell. The dark stain on the stone shows where."
     ],
+    "har_nisch": [
+      "In the wall is the dry niche where you can rest (V)."
+    ],
     "har_kista": [
       "In the middle of the room stands a heavy chest with two locks."
     ],

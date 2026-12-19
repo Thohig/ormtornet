@@ -15,6 +15,9 @@
       "fallucka": {"rubrik": "The trapdoor", "om": "From level 2: down into the cellar vaults."},
       "sten": {"rubrik": "The loose stone", "om": "From level 3: a waking card in the serpent's deck."},
       "kalla_guldet": {"rubrik": "The cold gold", "om": "From level 3: 40 gold, but everyone hears which way the coins lay."},
+      "kartbit": {"rubrik": "The map scrap", "om": "The rooms around you, one ring out and diagonally too, appear on your map. Only the rooms and their doors, not what lies in them."},
+      "nisch": {"rubrik": "The dry niche", "om": "If you wait (V) there with no creature in the room, you gain a life, once. Only whoever found the niche can rest in it."},
+      "bryne": {"rubrik": "The whetstone", "om": "Sharpened: +1 Strength for five rounds."},
       "tomt": {"rubrik": "Nothing", "om": "The room hides nothing."}
     },
     "texter": {
@@ -92,6 +95,27 @@
       ],
       "ormtjusare_sova": [
         "You feel it in your fingers: the serpent's sleep grew deeper."
+      ],
+      "rubrik_kartbit": [
+        "The map scrap"
+      ],
+      "kartbit": [
+        "Under a stone lies a scrap of parchment, worn at the edges. Someone has drawn the rooms around here in charcoal, and now they are on your map."
+      ],
+      "rubrik_nisch": [
+        "The dry niche"
+      ],
+      "nisch": [
+        "In the wall is a dry niche, just big enough for a wanderer to sit in. Here you can rest a while (V)."
+      ],
+      "nisch_vila": [
+        "You sit in the niche and close your eyes for a while. The stone is dry and cool, and you gain a life."
+      ],
+      "rubrik_bryne": [
+        "The whetstone"
+      ],
+      "bryne": [
+        "On a ledge lies a whetstone, worn smooth. You draw your edge along it until it bites. Strength +1 for five rounds."
       ],
       "gang": [
         "A stone in the wall gives when you lean on it. A secret passage opens to the {riktning}.",

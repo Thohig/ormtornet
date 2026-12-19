@@ -545,6 +545,28 @@ ${[10, 17, 24].map((r, i) => `<path d="M${76 + i * 3} ${60 - r}q${r * 0.6} ${r} 
 ${[38, 62].map((x) => `<path d="M${x - 4} 56q0 -6 4 -6t4 6" fill="none" stroke="${JARN}" stroke-width="1.8"/><rect x="${x - 5.5}" y="56" width="11" height="9" rx="1.6" fill="${JARN}" stroke="${BLAECK}" stroke-width="0.8"/><circle cx="${x}" cy="60" r="1.2" fill="${BLAECK}"/>`).join("")}
 <path d="M44 44l4 -6M56 44l-4 -6" stroke="${GULD}" stroke-width="1.2" opacity="0.8"/>`;
 
+  // Kartbiten: en sliten bit pergament med rum ritade i kol.
+  BILDER.kartbit = () => `${golv(84)}
+<path d="M18 24l30 -6 34 8 -4 28 4 26 -34 -4 -28 6 4 -30z" fill="#e8dcbc" stroke="${BRUN}" stroke-width="1.4"/>
+${[[30, 32], [48, 32], [66, 34], [30, 50], [48, 50], [66, 52], [30, 66], [48, 66]].map(([x, y]) => `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="none" stroke="${BLAECK}" stroke-width="1.3" opacity="0.8"/>`).join("")}
+${[[36, 32], [48, 38], [54, 50], [36, 66], [30, 56]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#e8dcbc"/>`).join("")}
+<circle cx="48" cy="50" r="2.4" fill="${ROD}"/>`;
+
+  // Den torra nischen: ett välvt hål i muren, lagom stort att sitta i.
+  BILDER.nisch = () => `${vagg()}
+<path d="M30 80V44a20 20 0 0 1 40 0V80z" fill="#1e1610" opacity="0.85"/>
+<path d="M30 80V44a20 20 0 0 1 40 0V80" fill="none" stroke="${STEN}" stroke-width="3"/>
+<path d="M26 80h48" stroke="${MORK_STEN}" stroke-width="4"/>
+<path d="M40 76q10 -4 20 0" fill="none" stroke="${STEN}" stroke-width="1.2" opacity="0.6"/>`;
+
+  // Brynstenen: en avlång sten och en klinga som dras mot den.
+  BILDER.bryne = () => `${golv(80)}
+<path d="M20 70q0 -8 8 -8h44q8 0 8 8t-8 8H28q-8 0 -8 -8z" fill="${MORK_STEN}" stroke="${BLAECK}" stroke-width="1.4"/>
+<path d="M28 66h40" stroke="${STEN}" stroke-width="1.4" opacity="0.7"/>
+<path d="M30 52L76 22l4 4 -42 34z" fill="#c9c4b8" stroke="${JARN}" stroke-width="1.4"/>
+<path d="M30 52l-8 6 4 4 8 -6" fill="${BRUN}" stroke="${BLAECK}" stroke-width="1.2"/>
+${[[58, 40], [64, 34], [52, 46]].map(([x, y]) => `<path d="M${x} ${y}l4 -7" stroke="#fff6dc" stroke-width="1.2" stroke-linecap="round"/>`).join("")}`;
+
   // Golvet vrider sig: en rund golvsten med två pilar som vrider sig runt
   // varandra, och en vandrare på var sida.
   BILDER.vrider = () => `${vagg()}

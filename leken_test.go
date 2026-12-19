@@ -161,3 +161,59 @@ func TestDarkCards(t *testing.T) {
 		t.Fatalf("leken efter nivå 2: %v", cnt)
 	}
 }
+
+// Kartbiten visar rummen runt den som vänder den, men inte kammaren
+// (docs/fler-kort-i-leken.md).
+func TestMapPiece(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	p.X, p.Y = g.center(), g.center()-2
+	if g.isChamber(p.X, p.Y) {
+		p.Y++
+	}
+	g.reveal(p.X, p.Y)
+	g.mapPiece(p)
+	seen := 0
+	for dy := -1; dy <= 1; dy++ {
+		for dx := -1; dx <= 1; dx++ {
+			x, y := p.X+dx, p.Y+dy
+			if (dx != 0 || dy != 0) && g.inBounds(x, y) && !g.isChamber(x, y) {
+				if !g.knowsRoom(p, x, y) {
+					t.Fatalf("ser inte rummet %d,%d", x, y)
+				}
+				seen++
+			}
+			if g.isChamber(x, y) && g.knowsRoom(p, x, y) {
+				t.Fatal("kartbiten visade kammaren")
+			}
+		}
+	}
+	if seen == 0 {
+		t.Fatal("inga rum")
+	}
+}
+
+// Den torra nischen ger den som hittade den ett liv när hen väntar, en
+// gång. Brynstenen ger Kraft i fem rundor.
+func TestNicheAndWhetstone(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	room := &g.rooms[pa.Y][pa.X]
+	g.turnCard(pa, room, cardNiche, true)
+	pa.HP, pb.HP = 1, 1
+	pb.X, pb.Y = pa.X, pa.Y
+	g.restInNiche(pb)
+	if pb.HP != 1 {
+		t.Fatal("en annan vilade i nischen")
+	}
+	g.restInNiche(pa)
+	g.restInNiche(pa)
+	if pa.HP != 1+g.data.Leken.NischLiv {
+		t.Fatalf("liv %d", pa.HP)
+	}
+	k := g.kraft(pa)
+	g.turnCard(pa, room, cardWhet, true)
+	if g.kraft(pa) != k+g.data.Leken.BryneKraft || pa.Whet != g.data.Leken.BryneRundor {
+		t.Fatalf("kraft %d -> %d, rundor %d", k, g.kraft(pa), pa.Whet)
+	}
+}

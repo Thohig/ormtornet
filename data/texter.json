@@ -1023,6 +1023,9 @@
     "har_fall": [
       "Här föll {namn}. Det mörka på stenen visar var."
     ],
+    "har_nisch": [
+      "I väggen finns den torra nischen där du kan vila (V)."
+    ],
     "har_kista": [
       "Mitt i rummet står en tung kista med två lås."
     ],

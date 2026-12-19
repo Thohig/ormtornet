@@ -24,10 +24,13 @@
       "fallucka": {"rubrik": "Falluckan", "om": "Från nivå 2: ner i källarvalven.", "bild": "kallare"},
       "sten": {"rubrik": "Den lösa stenen", "om": "Från nivå 3: ett vakna-kort i ormens lek.", "bild": "spricka"},
       "kalla_guldet": {"rubrik": "Det kalla guldet", "om": "Från nivå 3: 40 guld, men alla hör åt vilket håll mynten låg.", "bild": "guld"},
+      "kartbit": {"rubrik": "Kartbiten", "om": "Rummen runt dig, en ring ut och också snett, syns på din karta. Bara rummen och dörrarna, inte det som ligger i dem.", "bild": "kartbit"},
+      "nisch": {"rubrik": "Den torra nischen", "om": "Väntar du (V) där, utan någon varelse i rummet, får du ett liv, en gång. Bara den som hittade nischen kan vila i den.", "bild": "nisch"},
+      "bryne": {"rubrik": "Brynstenen", "om": "Slipad: +1 Kraft i fem rundor.", "bild": "bryne"},
       "tomt": {"rubrik": "Ingenting", "om": "Rummet gömmer inget.", "bild": "fackla"}
     },
-    "_om_fasta": "fasta är kort som leken alltid har så många av, i stället för tomma: källan (ett liv, kallan_liv), kistan med två lås (kista_min till kista_max guld; ensam får man upp ett lås och hälften, docs/kistan.md) och det lösa fjället (ett sovkort till i ormens lek).",
-    "fasta": { "kallan": 1, "kistan": 1, "fjall": 1 },
+    "_om_fasta": "fasta är kort som leken alltid har så många av, i stället för tomma: källan (ett liv, kallan_liv), kistan med två lås (kista_min till kista_max guld; ensam får man upp ett lås och hälften, docs/kistan.md) och det lösa fjället (ett sovkort till i ormens lek), och från 2026-12-19 kartbiten, den torra nischen och brynstenen (docs/fler-kort-i-leken.md).",
+    "fasta": { "kallan": 1, "kistan": 1, "fjall": 1, "kartbit": 1, "nisch": 1, "bryne": 1 },
     "_om_morka": "morka är de mörka korten som byts mot tomma kort i resten av leken när tornet når nivån: boet (en varelse som anfaller första rundan), falluckan (ner i källarvalven), den lösa stenen (ett vakna-kort i ormens lek) och det kalla guldet (kalla_guldet guld, och alla hör åt vilket håll).",
     "morka": {
       "2": { "boet": 2, "fallucka": 2 },
@@ -37,6 +40,17 @@
     "kista_min": 30,
     "kista_max": 60,
     "kalla_guldet": 40,
+    "kartbit_ring": 1,
+    "nisch_liv": 1,
+    "bryne_kraft": 1,
+    "bryne_rundor": 5,
+    "skal_min": 25,
+    "skal_max": 35,
+    "hand_min": 10,
+    "hand_max": 20,
+    "skinn_rundor": 3,
+    "skinn_varme": 2,
+    "ljuset_sol": 4,
     "_om_mynt": "Guldet på ett myntkort, från mynt_min till mynt_max.",
     "mynt_min": 8,
     "mynt_max": 22,
@@ -115,6 +129,27 @@
       ],
       "ormtjusare_sova": [
         "Du känner det i fingrarna: ormens sömn blev djupare."
+      ],
+      "rubrik_kartbit": [
+        "Kartbiten"
+      ],
+      "kartbit": [
+        "Under en sten ligger en bit pergament, sliten i kanterna. Någon har ritat rummen här omkring med kol, och nu står de på din karta."
+      ],
+      "rubrik_nisch": [
+        "Den torra nischen"
+      ],
+      "nisch": [
+        "I väggen finns en torr nisch, lagom stor för en vandrare att sitta i. Här kan du vila en stund (V)."
+      ],
+      "nisch_vila": [
+        "Du sitter i nischen och blundar en stund. Stenen är torr och sval, och du får ett liv."
+      ],
+      "rubrik_bryne": [
+        "Brynstenen"
+      ],
+      "bryne": [
+        "På en avsats ligger en brynsten, blank av slitning. Du drar eggen mot den tills den biter. Kraft +1 i fem rundor."
       ],
       "gang": [
         "En sten i väggen ger efter när du lutar dig mot den. En hemlig gång öppnar sig åt {riktning}.",
