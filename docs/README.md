@@ -20,8 +20,7 @@ senare ändringar står i [andringar.md](andringar.md).
   tre lekar med var sin klocka. Byggs från 2026-12-15; tabellen Steg säger
   hur långt det har kommit.
 - [fler-kort-i-leken.md](fler-kort-i-leken.md): åtta nya kort i rummens
-  lek, fem goda och tre mörka. Valt 2026-12-19; tabellen Steg säger hur
-  långt det har kommit.
+  lek, fem goda och tre mörka. Byggt 2026-12-19, alla fyra steg.
 - [bara-det-egna.md](bara-det-egna.md): förslaget att spelkorten bara
   handlar om det egna och det man ser i sitt rum, utan ljud och skrik från
   andra rum, så att man inte vet hur det går för de andra. Byggt

@@ -115,8 +115,8 @@ func simulateOne(d *Data, cfg Config, n int, seed uint64) (simResult, error) {
 			}
 		}
 		for _, e := range p.goldLog {
-			if e.amount > 0 {
-				w.found[simGoldSource(e.kind)] += e.amount
+			if src := simGoldSource(e.kind); e.amount > 0 && src != "" {
+				w.found[src] += e.amount
 			}
 		}
 		res.walkers = append(res.walkers, w)
@@ -460,13 +460,15 @@ func writeSimRow(out io.Writer, name string, t *simTally, extra []string) {
 // simGoldSource sorterar guldbokens slag efter var guldet kom ifrån.
 func simGoldSource(kind string) string {
 	switch kind {
-	case "mynt":
+	case "mynt", "skal":
 		return "rummens lek"
+	case "hamtat":
+		return "" // eget guld ur gömstället, som redan är räknat
 	case "varelse":
 		return "varelser"
 	case "kammaren":
 		return "kammaren"
-	case "slag", "dodade", "dod_guld":
+	case "slag", "dodade", "dod_guld", "gomt_annan":
 		return "andra vandrare"
 	}
 	return "annat"

@@ -4,6 +4,27 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som
 spelar.
 
+## 2026-12-19
+
+### Åtta nya kort i rummens lek
+
+- Fem goda kort i stället för tomma: **kartbiten** visar rummen runt dig
+  på din karta (inte kammaren), **den torra nischen** ger dig ett liv när
+  du väntar där (V), en gång, **brynstenen** ger tillståndskortet Slipad
+  (+1 Kraft i fem rundor), **offerskålen** har 25–35 guld som du tar med
+  S, men då sover ormen lättare, och i **gömstället** kan du gömma halva
+  ditt guld under en lös sten (S) och ta fram det igen. Gömt guld kan
+  ingen ta i strid, och du tappar det inte när du dör; då tar nästa som
+  kliver in det.
+- Tre mörka kort: **handen i väggen** (nivå 2) tar 10–20 guld ur väskan
+  och lägger dem i kammaren, **det ömsade skinnet** (nivå 3) låter dig
+  känna värmen två rum längre ut i tre rundor, och **det sjunkande
+  ljuset** (nivå 3) får solen att sjunka en runda för alla, men aldrig in
+  i de fyra sista.
+- Leken har nu 8 tomma kort på 9 × 9 i stället för 16. Faran är
+  densamma i simuleringen, och guldet ur leken är 20 % (17 % förut).
+- Regelversionen är 4 (docs/fler-kort-i-leken.md).
+
 ## 2026-12-17
 
 ### Pilgrimen håller garden i stället för att få fler ledtrådar

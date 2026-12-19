@@ -1,6 +1,6 @@
 # Förslag: fler kort i rummens lek
 
-Status: valt 2026-12-19 (ägaren: "gör alla 8"); byggs i stegen nedan.
+Status: valt och byggt 2026-12-19 (ägaren: "gör alla 8"), alla fyra steg.
 
 Åtta nya kort i rummens lek ([rummens-lek.md](rummens-lek.md)). Alla tar
 ett tomt korts plats, så antalet varelser och fällor är detsamma. Inget
@@ -54,4 +54,27 @@ leken; finns inga kvar blir de inte med.
 | 1 | Kartbiten, den torra nischen och brynstenen, med texter på båda språken, bilder och boken. AI:n vilar i nischen. | Byggt 2026-12-19. |
 | 2 | Offerskålen och gömstället: S i ett vanligt rum, rumskortet, läget och styrningen, och guldboken. AI:n tar oftast ur skålen. Flyttar kammaren dit går skålen tillbaka i leken och det gömda guldet blir löst guld i kammaren. | Byggt 2026-12-19. |
 | 3 | Handen i väggen, det ömsade skinnet (tillståndskortet Skinnet) och det sjunkande ljuset, med texter, bild och guldboken. | Byggt 2026-12-19. |
-| 4 | Simulering, provspelen, regelversion 4 och ändringarna. | |
+| 4 | Simulering, provspelen, regelversion 4 och ändringarna. | Byggt 2026-12-19, se nedan. |
+
+### Steg 4 som det byggdes
+
+Simuleringen, 1000 vandringar med fröet 1, före och efter de åtta korten:
+
+| | Före | Efter |
+| --- | --- | --- |
+| Kom ut med skatt | 67 % | 67 % |
+| Dog | 19 % | 19 % |
+| Kvar i mörkret | 12 % | 13 % |
+| Skatt hos dem med skatt | 71,5 | 71,8 |
+| Ormen vaknade | 0,7 | 0,8 |
+| Vända kort per vandrare | 3,2 | 3,8 |
+| Guld ur rummens lek | 17 % | 20 % |
+
+Faran är densamma, och guldet ur leken ligger mitt i målet 15–25 %.
+Simuleringen räknar nu offerskålens guld till rummens lek, det gömda
+guldet som någon annan hittar till andra vandrare, och inte guldet man
+tar fram ur sitt eget gömställe. AI:n gömmer inget, så gömstället mäts
+bara i provspelen. Antalen ändrades inte.
+
+Robotarna (sex vandringar på svenska och sex på engelska) och
+webbläsarprovet hittade inga trasiga texter. Regelversionen är 4.

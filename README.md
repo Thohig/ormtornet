@@ -782,7 +782,18 @@ början och syns innan man går in, en fälla slår till på den som går in
 först, och resten vänds av den som går in först: mynt (8–22 guld), en
 dryck, ett föremål, en hemlig gång eller ingenting. Andelarna står i
 `leken.json` som delar av antalet rum: på 9 × 9 är det 15 varelser, 24
-fällor, 8 mynt, 5 föremål, 4 drycker, 4 gångar och 16 tomma. När ett slag
+fällor, 8 mynt, 5 föremål, 4 drycker och 4 gångar. Leken har också ett av
+varje fast kort (`fasta`): källan, kistan med två lås, det lösa fjället,
+kartbiten (rummen runt en på den egna kartan), den torra nischen (ett liv
+för den som hittade den och väntar där, V), brynstenen (+1 Kraft i fem
+rundor), offerskålen (25–35 guld med S, och ett vakna-kort i ormens lek)
+och gömstället (S gömmer halva guldet under en lös sten, som bara den som
+gömde det kan ta fram; dör hen tar nästa som kliver in det). Resten, 8, är
+tomma. På nivå 2 och 3 byts tomma kort i resten av leken mot de mörka
+(`morka`): boet, falluckan och handen i väggen (10–20 guld till kammaren),
+och den lösa stenen, det kalla guldet, det ömsade skinnet (värmen två rum
+längre ut i tre rundor) och det sjunkande ljuset (solen en runda för
+alla, aldrig in i de fyra sista); docs/fler-kort-i-leken.md. När ett slag
 är slut är det slut. Rummen bredvid portarna drar aldrig en varelse eller
 en fälla. Det finns
 inget att söka efter. Läget i vandringspanelen säger hur många kort som är
