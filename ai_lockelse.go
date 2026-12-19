@@ -36,6 +36,20 @@ func (g *Game) botHears(p *Player, id string, x, y int) {
 	p.bot.lures = append(p.bot.lures, l)
 }
 
+// botLureAt är sant om AI:n har hört något i just rummet (x, y), som när
+// slagrutan drog dit, och inte har bestämt sig för att låta bli.
+func (g *Game) botLureAt(p *Player, x, y int) bool {
+	if p.bot == nil {
+		return false
+	}
+	for _, l := range p.bot.lures {
+		if l.x == x && l.y == y && l.chase >= 0 && l.kind != "kalla" && g.round-l.round <= botChaseRounds {
+			return true
+		}
+	}
+	return false
+}
+
 // botBlocked: AI-spelaren gick in i väggen av ett rasat rum, och minns det
 // lika länge som raset varar.
 func (g *Game) botBlocked(p *Player, x, y int) {

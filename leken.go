@@ -430,6 +430,12 @@ func (g *Game) botOpenNeighbour(p *Player, bm *botMap, room roomView) (Dir, bool
 	if len(doors) == 0 {
 		return 0, false
 	}
+	// Ett rum som slagrutan drog mot, och som AI:n vill till, går först.
+	for _, d := range doors {
+		if g.botLureAt(p, p.X+dirDX[d], p.Y+dirDY[d]) {
+			return d, true
+		}
+	}
 	return doors[g.botRng.IntN(len(doors))], true
 }
 

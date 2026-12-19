@@ -15,8 +15,11 @@ spelar.
   har öppnat det än (mynten, kistan, offerskålen eller det kalla guldet).
   Den drar bara genom dörrar, bara en gång mot samma rum och räcker åtta
   gånger. Står guld åt flera håll säger den det.
-- Kompassen står inte längre bland tecknen. AI-spelarna bär slagrutan men
-  går inte efter den; i simuleringen är siffrorna desamma som förut.
+- Kompassen står inte längre bland tecknen.
+- AI-spelarna går efter slagrutan: rummet den drar mot blir något de har
+  hört, som guldet ur sprickan, och det rummet öppnar de först bland de
+  okända grannrummen (`botLureAt` i `ai_lockelse.go`). I simuleringen är
+  siffrorna desamma som förut, för slagrutan är ovanlig.
 
 ### Åtta nya kort i rummens lek
 

@@ -195,3 +195,38 @@ func TestBotFollowsLures(t *testing.T) {
 		t.Fatal("vägen går genom det rasade rummet")
 	}
 }
+
+// En AI-spelare med slagrutan går först in i rummet den drar mot.
+func TestBotFollowsDowsingRod(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	p.bot = &botBrain{pers: &g.data.AI.Personligheter[0]}
+	g.chamberX, g.chamberY = 0, 8
+	r := putInRoom(g, p, 4, 4)
+	r.Doors = [4]bool{true, true, true, true}
+	for d := North; d <= West; d++ {
+		n := g.reveal(4+dirDX[d], 4+dirDY[d])
+		n.Kind, n.Event, n.Walked, n.card = "rum", "", false, cardEmpty
+		n.Doors[d.Opp()] = true
+	}
+	g.monsters = nil
+	g.rooms[5][4].card = cardGold // söder
+	g.give(p, "slagruta")
+	g.dowse(p)
+	if !g.botLureAt(p, 4, 5) {
+		t.Fatal("AI:n hörde inte slagrutan")
+	}
+	st := g.stateFor(p)
+	bm := explore(g.botRng, &st, pos{4, 4})
+	var room roomView
+	for _, v := range st.Rooms {
+		if v.X == 4 && v.Y == 4 {
+			room = v
+		}
+	}
+	for range 20 {
+		if d, ok := g.botOpenNeighbour(p, bm, room); !ok || d != South {
+			t.Fatalf("gick %v, ville ha söder", d)
+		}
+	}
+}

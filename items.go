@@ -498,7 +498,8 @@ func (g *Game) thirst(p *Player) {
 // rummet än. Den läser det nedvända kortet ur rummens lek (leken.go) och
 // bygger grannrummen som kartbiten gör, utan att de syns på kartan. Varje
 // rum drar den bara en gång för samma vandrare, och den förbrukar en
-// användning när den drar.
+// användning när den drar. En AI-spelare får rummet som något den har hört
+// och kan gå efter.
 func (g *Game) dowse(p *Player) {
 	if p.has("slagruta") == nil || p.Status != statusIn || p.Cellar > 0 {
 		return
@@ -522,7 +523,9 @@ func (g *Game) dowse(p *Player) {
 		p.dowsed = map[int]bool{}
 	}
 	for _, d := range dirs {
-		p.dowsed[(p.Y+dirDY[d])*g.size+p.X+dirDX[d]] = true
+		x, y := p.X+dirDX[d], p.Y+dirDY[d]
+		p.dowsed[y*g.size+x] = true
+		g.botHears(p, "guld", x, y) // AI:n går dit om guldlusten vill (ai_lockelse.go)
 	}
 	key := "slagruta_en"
 	if len(dirs) > 1 {
