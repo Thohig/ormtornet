@@ -233,6 +233,7 @@ func (g *Game) pickUp(p *Player) {
 		return
 	}
 	g.pickUpGold(p)
+	g.deadsHiddenGold(p)
 	room := &g.rooms[p.Y][p.X]
 	var left []string
 	for _, id := range room.items {

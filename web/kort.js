@@ -567,6 +567,22 @@ ${[[36, 32], [48, 38], [54, 50], [36, 66], [30, 56]].map(([x, y]) => `<circle cx
 <path d="M30 52l-8 6 4 4 8 -6" fill="${BRUN}" stroke="${BLAECK}" stroke-width="1.2"/>
 ${[[58, 40], [64, 34], [52, 46]].map(([x, y]) => `<path d="M${x} ${y}l4 -7" stroke="#fff6dc" stroke-width="1.2" stroke-linecap="round"/>`).join("")}`;
 
+  // Offerskålen: en grund skål på en låg sten, full av mynt.
+  BILDER.skal = () => `${ljus}${golv(84)}
+<path d="M30 82l4 -16h32l4 16z" fill="${MORK_STEN}" stroke="${BLAECK}" stroke-width="1.4"/>
+<path d="M18 58q32 24 64 0z" fill="${STEN}" stroke="${BLAECK}" stroke-width="1.6"/>
+${[[34, 56], [44, 54], [54, 54], [64, 56], [40, 51], [50, 50], [60, 51]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="2.8" fill="${GULD}" stroke="#7a5a1a" stroke-width="0.8"/>`).join("")}
+<path d="M18 58h64" stroke="${BLAECK}" stroke-width="1.6"/>`;
+
+  // Gömstället: en lös sten som lyfts, och en börs i hålrummet under.
+  BILDER.gomstalle = () => `<rect x="4" y="4" width="92" height="92" rx="6" fill="${STEN}" opacity="0.3"/>
+${[[8, 60, 26], [36, 64, 24], [62, 60, 30], [10, 80, 30], [42, 84, 26], [70, 82, 22]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="14" rx="2" fill="${STEN}" stroke="${MORK_STEN}" stroke-width="1"/>`).join("")}
+<path d="M30 64h40l-4 16H34z" fill="#1e1610"/>
+<path d="M40 76q-2 -10 10 -10t10 10z" fill="${BRUN}" stroke="${BLAECK}" stroke-width="1.2"/>
+<path d="M46 66l4 -4 4 4" fill="none" stroke="${BLAECK}" stroke-width="1.2"/>
+<circle cx="50" cy="72" r="2" fill="${GULD}"/>
+<path d="M28 56l40 -14 4 10 -40 14z" fill="${STEN}" stroke="${BLAECK}" stroke-width="1.4"/>`;
+
   // Golvet vrider sig: en rund golvsten med två pilar som vrider sig runt
   // varandra, och en vandrare på var sida.
   BILDER.vrider = () => `${vagg()}

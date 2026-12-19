@@ -971,6 +971,54 @@
     "har_nisch": [
       "In the wall is the dry niche where you can rest (V)."
     ],
+    "har_skal": [
+      "In the middle of the room stands a bowl full of coins."
+    ],
+    "har_gom": [
+      "A stone in the floor is loose, with a hollow beneath."
+    ],
+    "har_gom_ditt": [
+      "Under the loose stone lies your gold, {antal}."
+    ],
+    "lek_annan_skal": [
+      "{namn} empties the bowl into their bag."
+    ],
+    "gb_skal": [
+      "{nar} they emptied the offering bowl in {rum} of {guld} gold."
+    ],
+    "gb_flera_skal": [
+      "{nar} they emptied {antal} offering bowls of {guld} gold."
+    ],
+    "gb_rad_skal": [
+      "Emptied the offering bowl in {rum}."
+    ],
+    "gb_gomt": [
+      "{nar} they hid {guld} gold under a stone in {rum}."
+    ],
+    "gb_flera_gomt": [
+      "{nar} they hid gold {antal} times, {guld} in all."
+    ],
+    "gb_rad_gomt": [
+      "Hid gold under a stone in {rum}."
+    ],
+    "gb_hamtat": [
+      "{nar} they took out the {guld} gold they had hidden."
+    ],
+    "gb_flera_hamtat": [
+      "{nar} they took out hidden gold {antal} times, {guld} in all."
+    ],
+    "gb_rad_hamtat": [
+      "Took out the hidden gold."
+    ],
+    "gb_gomt_annan": [
+      "{nar} they found {guld} gold that someone else had hidden under a stone in {rum}."
+    ],
+    "gb_flera_gomt_annan": [
+      "{nar} they found hidden gold {antal} times, {guld} in all."
+    ],
+    "gb_rad_gomt_annan": [
+      "Found hidden gold in {rum}."
+    ],
     "har_kista": [
       "In the middle of the room stands a heavy chest with two locks."
     ],

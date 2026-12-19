@@ -1026,6 +1026,54 @@
     "har_nisch": [
       "I väggen finns den torra nischen där du kan vila (V)."
     ],
+    "har_skal": [
+      "Mitt i rummet står en skål full av mynt."
+    ],
+    "har_gom": [
+      "En sten i golvet ligger lös, med ett hålrum under."
+    ],
+    "har_gom_ditt": [
+      "Under den lösa stenen ligger ditt guld, {antal}."
+    ],
+    "lek_annan_skal": [
+      "{namn} tömmer skålen i sin väska."
+    ],
+    "gb_skal": [
+      "{nar} tömde hen offerskålen i {rum} på {guld} guld."
+    ],
+    "gb_flera_skal": [
+      "{nar} tömde hen {antal} offerskålar på {guld} guld."
+    ],
+    "gb_rad_skal": [
+      "Tömde offerskålen i {rum}."
+    ],
+    "gb_gomt": [
+      "{nar} gömde hen {guld} guld under en sten i {rum}."
+    ],
+    "gb_flera_gomt": [
+      "{nar} gömde hen guld {antal} gånger, {guld} i allt."
+    ],
+    "gb_rad_gomt": [
+      "Gömde guld under en sten i {rum}."
+    ],
+    "gb_hamtat": [
+      "{nar} tog hen fram de {guld} guld hen hade gömt."
+    ],
+    "gb_flera_hamtat": [
+      "{nar} tog hen fram gömt guld {antal} gånger, {guld} i allt."
+    ],
+    "gb_rad_hamtat": [
+      "Tog fram det gömda guldet."
+    ],
+    "gb_gomt_annan": [
+      "{nar} hittade hen {guld} guld som någon annan hade gömt under en sten i {rum}."
+    ],
+    "gb_flera_gomt_annan": [
+      "{nar} hittade hen gömt guld {antal} gånger, {guld} i allt."
+    ],
+    "gb_rad_gomt_annan": [
+      "Hittade gömt guld i {rum}."
+    ],
     "har_kista": [
       "Mitt i rummet står en tung kista med två lås."
     ],

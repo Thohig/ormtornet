@@ -52,6 +52,6 @@ leken; finns inga kvar blir de inte med.
 | Steg | Vad | Läge |
 | --- | --- | --- |
 | 1 | Kartbiten, den torra nischen och brynstenen, med texter på båda språken, bilder och boken. AI:n vilar i nischen. | Byggt 2026-12-19. |
-| 2 | Offerskålen och gömstället: S i ett vanligt rum, läget och styrningen. AI:n tar ur skålen när ormen sover djupt. | |
+| 2 | Offerskålen och gömstället: S i ett vanligt rum, rumskortet, läget och styrningen, och guldboken. AI:n tar oftast ur skålen. Flyttar kammaren dit går skålen tillbaka i leken och det gömda guldet blir löst guld i kammaren. | Byggt 2026-12-19. |
 | 3 | Handen i väggen, det ömsade skinnet och det sjunkande ljuset. | |
 | 4 | Simulering, provspelen, regelversion 4 och ändringarna. | |

@@ -267,7 +267,7 @@ var cardImages = []string{
 	"klocka_stilla", "klirrar", "packning", "yngel_vagg",
 	"drom", "tillbaka", "blick", "skottpeng", "skata", "kista", "vrider",
 	"kalla", "fallor_somnar", "fallor_visar", "varm_vag", "gang", "undan",
-	"kallare", "kartbit", "nisch", "bryne",
+	"kallare", "kartbit", "nisch", "bryne", "skal", "gomstalle",
 	"nave", "skrik", "spar", "ai",
 	"ut", "dod", "sol", "port",
 	"legoknekt", "tjuv", "ortkvinna", "kartritare", "ormtjusare", "pilgrim",

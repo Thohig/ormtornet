@@ -92,6 +92,8 @@ const (
 	cardMap    = "kartbit"
 	cardNiche  = "nisch"
 	cardWhet   = "bryne"
+	cardBowl   = "skal"
+	cardHide   = "gomstalle"
 	// De mörka korten.
 	cardNest     = "boet"
 	cardHatch    = "fallucka"
@@ -101,7 +103,7 @@ const (
 
 // fixedKinds och darkKinds är korten i fasta och morka.
 var (
-	fixedKinds = []string{cardSpring, cardChest, cardScale, cardMap, cardNiche, cardWhet}
+	fixedKinds = []string{cardSpring, cardChest, cardScale, cardMap, cardNiche, cardWhet, cardBowl, cardHide}
 	darkKinds  = []string{cardNest, cardHatch, cardStone, cardColdGold}
 )
 
@@ -291,6 +293,13 @@ func (g *Game) turnCard(p *Player, room *Room, card string, first bool) {
 		p.Whet = max(1, g.data.Leken.BryneRundor)
 		g.soundTo(p, "hitta")
 		g.lineCard(p, "handelse", "bryne", g.data.DeckText("rubrik_bryne"), g.data.DeckText("bryne"), "syn", false)
+	case cardBowl:
+		lo, hi := g.data.Leken.SkalMin, g.data.Leken.SkalMax
+		room.bowl = max(1, lo+g.rng.IntN(max(1, hi-lo+1)))
+		g.lineCard(p, "handelse", "skal", g.data.DeckText("rubrik_skal"), g.data.DeckText("skal", "antal", strconv.Itoa(room.bowl)), "syn", false)
+	case cardHide:
+		room.hide = true
+		g.lineCard(p, "handelse", "gomstalle", g.data.DeckText("rubrik_gomstalle"), g.data.DeckText("gomstalle"), "syn", false)
 	case cardStone:
 		g.stirSerpent()
 		g.lineCard(p, "ormen", "spricka", g.data.DeckText("rubrik_sten"), g.data.DeckText("sten"), "varn", false)
@@ -494,4 +503,75 @@ func (g *Game) whetBonus(p *Player) int {
 		return g.data.Leken.BryneKraft
 	}
 	return 0
+}
+
+// hideState är gömstället i r som p ser det: "tom" när p kan gömma halva
+// sitt guld där, "ditt" när p:s guld ligger under stenen, och annars inget.
+func (g *Game) hideState(p *Player, r *Room) string {
+	switch {
+	case p == nil || !r.hide || r.Kind != "rum":
+		return ""
+	case r.hideBy == 0 && p.Treasure >= 2:
+		return "tom"
+	case r.hideBy == p.ID && r.hideGold > 0:
+		return "ditt"
+	}
+	return ""
+}
+
+// takeHere: S i ett vanligt rum. Ur offerskålen tar man guldet, och ett
+// vakna-kort läggs i ormens lek. Vid gömstället gömmer man halva sitt guld
+// under stenen, eller tar fram det man har gömt (docs/fler-kort-i-leken.md).
+func (g *Game) takeHere(p *Player) {
+	if p.Status != statusIn || p.Cellar > 0 {
+		return
+	}
+	r := &g.rooms[p.Y][p.X]
+	if r.Kind != "rum" {
+		return
+	}
+	if n := r.bowl; n > 0 {
+		r.bowl = 0
+		p.Treasure += n
+		g.goldNote(p, "skal", n, "rum", g.roomShort(r))
+		g.soundTo(p, "skatt")
+		g.stirSerpent()
+		g.cardLog(p, gameCard{Slag: "guld", Bild: "skal", Rubrik: g.data.DeckText("rubrik_skal"), Text: g.data.DeckText("skal_tagen", "antal", strconv.Itoa(n))})
+		g.flipSeen(p, "guld", "skal", g.data.DeckText("rubrik_skal"), "lek_annan_skal")
+		g.charmerFeels(true)
+		return
+	}
+	switch g.hideState(p, r) {
+	case "tom":
+		n := p.Treasure / 2
+		p.Treasure -= n
+		r.hideBy, r.hideGold = p.ID, n
+		g.goldNote(p, "gomt", -n, "rum", g.roomShort(r))
+		g.lineCard(p, "handelse", "gomstalle", g.data.DeckText("rubrik_gomstalle"), g.data.DeckText("gomstalle_gomt", "antal", strconv.Itoa(n), "skatt", strconv.Itoa(p.Treasure)), "info", false)
+	case "ditt":
+		n := r.hideGold
+		r.hideBy, r.hideGold = 0, 0
+		p.Treasure += n
+		g.goldNote(p, "hamtat", n, "rum", g.roomShort(r))
+		g.soundTo(p, "skatt")
+		g.cardLog(p, gameCard{Slag: "guld", Bild: "gomstalle", Rubrik: g.data.DeckText("rubrik_gomstalle"), Text: g.data.DeckText("gomstalle_hamtat", "antal", strconv.Itoa(n), "skatt", strconv.Itoa(p.Treasure))})
+	}
+}
+
+// deadsHiddenGold: den som kliver in där en död vandrare har gömt guld
+// hittar det under stenen.
+func (g *Game) deadsHiddenGold(p *Player) {
+	r := &g.rooms[p.Y][p.X]
+	if r.hideGold == 0 || r.hideBy == p.ID {
+		return
+	}
+	if o := g.playerByID(r.hideBy); o == nil || o.Status != statusDead {
+		return
+	}
+	n := r.hideGold
+	r.hideBy, r.hideGold = 0, 0
+	p.Treasure += n
+	g.goldNote(p, "gomt_annan", n, "rum", g.roomShort(r))
+	g.soundTo(p, "skatt")
+	g.cardLog(p, gameCard{Slag: "guld", Bild: "gomstalle", Rubrik: g.data.DeckText("rubrik_gomstalle"), Text: g.data.DeckText("gomstalle_annan", "antal", strconv.Itoa(n))})
 }

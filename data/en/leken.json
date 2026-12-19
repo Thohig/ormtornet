@@ -18,6 +18,8 @@
       "kartbit": {"rubrik": "The map scrap", "om": "The rooms around you, one ring out and diagonally too, appear on your map. Only the rooms and their doors, not what lies in them."},
       "nisch": {"rubrik": "The dry niche", "om": "If you wait (V) there with no creature in the room, you gain a life, once. Only whoever found the niche can rest in it."},
       "bryne": {"rubrik": "The whetstone", "om": "Sharpened: +1 Strength for five rounds."},
+      "skal": {"rubrik": "The offering bowl", "om": "25–35 gold in a stone bowl. If you take them (S), a waking card goes into the serpent's deck. If you leave them, the bowl stays for the next."},
+      "gomstalle": {"rubrik": "The hiding place", "om": "A loose stone. The first to press S hides half their gold under it, and only they can take it out again (S). Hidden gold is not lost when you die, and no one can take it in a fight. If you die, the next to step in finds it; if you leave without it, it stays in the tower."},
       "tomt": {"rubrik": "Nothing", "om": "The room hides nothing."}
     },
     "texter": {
@@ -116,6 +118,30 @@
       ],
       "bryne": [
         "On a ledge lies a whetstone, worn smooth. You draw your edge along it until it bites. Strength +1 for five rounds."
+      ],
+      "rubrik_skal": [
+        "The offering bowl"
+      ],
+      "skal": [
+        "On a low stone in the middle of the room stands a shallow bowl full of coins, {antal} gold. Someone has laid them there as a gift, and the stone around the bowl is warm."
+      ],
+      "skal_tagen": [
+        "You empty the bowl into your bag, {antal} gold. The stone beneath it cools, and it feels as if something has noticed."
+      ],
+      "rubrik_gomstalle": [
+        "The hiding place"
+      ],
+      "gomstalle": [
+        "A stone in the floor is loose. Beneath it is a hollow, dry and just big enough for a purse."
+      ],
+      "gomstalle_gomt": [
+        "You put {antal} gold under the stone and press it back into place. Only you know they are there. You carry {skatt}."
+      ],
+      "gomstalle_hamtat": [
+        "You lift the stone and take out your gold, {antal}. You carry {skatt}."
+      ],
+      "gomstalle_annan": [
+        "A stone in the floor lies crooked. Beneath it is a purse that someone hid and never came back for. {antal} gold."
       ],
       "gang": [
         "A stone in the wall gives when you lean on it. A secret passage opens to the {riktning}.",

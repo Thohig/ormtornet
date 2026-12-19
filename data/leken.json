@@ -27,10 +27,12 @@
       "kartbit": {"rubrik": "Kartbiten", "om": "Rummen runt dig, en ring ut och också snett, syns på din karta. Bara rummen och dörrarna, inte det som ligger i dem.", "bild": "kartbit"},
       "nisch": {"rubrik": "Den torra nischen", "om": "Väntar du (V) där, utan någon varelse i rummet, får du ett liv, en gång. Bara den som hittade nischen kan vila i den.", "bild": "nisch"},
       "bryne": {"rubrik": "Brynstenen", "om": "Slipad: +1 Kraft i fem rundor.", "bild": "bryne"},
+      "skal": {"rubrik": "Offerskålen", "om": "25–35 guld i en stenskål. Tar du dem (S) läggs ett vakna-kort i ormens lek. Lämnar du dem står skålen kvar för nästa.", "bild": "skal"},
+      "gomstalle": {"rubrik": "Gömstället", "om": "En lös sten. Den första som trycker S gömmer halva sitt guld under den, och bara hen kan ta fram det igen (S). Gömt guld tappar man inte när man dör, och ingen kan ta det i strid. Dör du hittar nästa som kliver in det; går du ut utan det blir det kvar i tornet.", "bild": "gomstalle"},
       "tomt": {"rubrik": "Ingenting", "om": "Rummet gömmer inget.", "bild": "fackla"}
     },
-    "_om_fasta": "fasta är kort som leken alltid har så många av, i stället för tomma: källan (ett liv, kallan_liv), kistan med två lås (kista_min till kista_max guld; ensam får man upp ett lås och hälften, docs/kistan.md) och det lösa fjället (ett sovkort till i ormens lek), och från 2026-12-19 kartbiten, den torra nischen och brynstenen (docs/fler-kort-i-leken.md).",
-    "fasta": { "kallan": 1, "kistan": 1, "fjall": 1, "kartbit": 1, "nisch": 1, "bryne": 1 },
+    "_om_fasta": "fasta är kort som leken alltid har så många av, i stället för tomma: källan (ett liv, kallan_liv), kistan med två lås (kista_min till kista_max guld; ensam får man upp ett lås och hälften, docs/kistan.md) och det lösa fjället (ett sovkort till i ormens lek), och från 2026-12-19 kartbiten, den torra nischen, brynstenen, offerskålen och gömstället (docs/fler-kort-i-leken.md).",
+    "fasta": { "kallan": 1, "kistan": 1, "fjall": 1, "kartbit": 1, "nisch": 1, "bryne": 1, "skal": 1, "gomstalle": 1 },
     "_om_morka": "morka är de mörka korten som byts mot tomma kort i resten av leken när tornet når nivån: boet (en varelse som anfaller första rundan), falluckan (ner i källarvalven), den lösa stenen (ett vakna-kort i ormens lek) och det kalla guldet (kalla_guldet guld, och alla hör åt vilket håll).",
     "morka": {
       "2": { "boet": 2, "fallucka": 2 },
@@ -150,6 +152,30 @@
       ],
       "bryne": [
         "På en avsats ligger en brynsten, blank av slitning. Du drar eggen mot den tills den biter. Kraft +1 i fem rundor."
+      ],
+      "rubrik_skal": [
+        "Offerskålen"
+      ],
+      "skal": [
+        "På en låg sten mitt i rummet står en grund skål full av mynt, {antal} guld. Någon har lagt dem där som en gåva, och stenen runt skålen är varm."
+      ],
+      "skal_tagen": [
+        "Du tömmer skålen i väskan, {antal} guld. Stenen under den svalnar, och det känns som om något har märkt det."
+      ],
+      "rubrik_gomstalle": [
+        "Gömstället"
+      ],
+      "gomstalle": [
+        "En sten i golvet ligger lös. Under den finns ett hålrum, torrt och lagom stort för en börs."
+      ],
+      "gomstalle_gomt": [
+        "Du lägger {antal} guld under stenen och trycker den på plats. Bara du vet att de ligger där. Du bär {skatt}."
+      ],
+      "gomstalle_hamtat": [
+        "Du lyfter stenen och tar fram ditt guld, {antal}. Du bär {skatt}."
+      ],
+      "gomstalle_annan": [
+        "En sten i golvet ligger snett. Under den ligger en börs som någon gömde och aldrig kom tillbaka efter. {antal} guld."
       ],
       "gang": [
         "En sten i väggen ger efter när du lutar dig mot den. En hemlig gång öppnar sig åt {riktning}.",

@@ -325,6 +325,10 @@ type Room struct {
 	chestBy  map[int]bool // de som har bänt upp sitt lås i kistan (docs/kistan.md)
 	spring   int          // liven i källan som har porlat fram här, 0 om ingen (lattare.go)
 	niche    int          // vandraren som kan vila i den torra nischen här, 0 om ingen (leken.go)
+	bowl     int          // guldet i offerskålen här, 0 om ingen (leken.go)
+	hide     bool         // gömstället, en lös sten i golvet (leken.go)
+	hideBy   int          // vandraren som har gömt guld här, 0 om ingen
+	hideGold int          // guldet under stenen
 }
 
 // trail är spåren efter den som senast lämnade ett rum.
@@ -851,6 +855,8 @@ type roomView struct {
 	In    []string `json:"in,omitempty"`     // inredningen på kartan snett ovanifrån
 	Shut  bool     `json:"stangd,omitempty"` // porten har slutit sig
 	Kista bool     `json:"kista,omitempty"`  // kistan med två lås står här
+	Skal  bool     `json:"skal,omitempty"`   // offerskålen med guld står här (leken.go)
+	Gom   string   `json:"gom,omitempty"`    // gömstället: "tom" att gömma i, "ditt" med ens eget guld
 	Rasat bool     `json:"rasat,omitempty"`  // rummet har rasat och går inte att gå in i
 }
 
@@ -1155,6 +1161,10 @@ func (g *Game) stateFor(me *Player) stateMsg {
 				rv.In = t.Modell.Inredning
 			}
 			rv.Kista = r.chest > 0 && g.phase == phasePlay
+			rv.Skal = r.bowl > 0 && g.phase == phasePlay
+			if g.phase == phasePlay {
+				rv.Gom = g.hideState(me, r)
+			}
 			rv.Rasat = r.blocked > 0 && g.phase == phasePlay
 			if r.HasExit {
 				rv.Exit = int(r.Exit)
@@ -1808,7 +1818,7 @@ func (g *Game) actPlayer(p *Player, a string, monsterID int) {
 			return
 		}
 	case actTake:
-		if room.Kind != "kammare" && room.chest == 0 {
+		if room.Kind != "kammare" && room.chest == 0 && room.bowl == 0 && g.hideState(p, room) == "" {
 			g.answerTo(p, g.data.Text("ingen_skatt_har"), "dim")
 			return
 		}
@@ -2061,6 +2071,7 @@ func (g *Game) playTurn(p *Player) {
 		}
 	case a == actTake:
 		g.take(p)
+		g.takeHere(p) // offerskålen och gömstället (leken.go)
 	case a == actPull:
 		g.pullBack(p)
 	case a == actDrink:

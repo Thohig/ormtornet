@@ -285,6 +285,16 @@ func (g *Game) hereParts(p *Player) []herePart {
 			other("kista", g.data.Text("har_kista"))
 		}
 	}
+	// Offerskålen och gömstället (leken.go).
+	if r.bowl > 0 && r.Kind == "rum" {
+		other("skal", g.data.Text("har_skal"))
+	}
+	switch g.hideState(p, r) {
+	case "ditt":
+		other("gom_ditt:"+itoa(r.hideGold), g.data.Text("har_gom_ditt", "antal", itoa(r.hideGold)))
+	case "tom":
+		other("gom", g.data.Text("har_gom"))
+	}
 	// Den torra nischen, för den som hittade den (leken.go).
 	if r.niche == p.ID && r.Kind == "rum" {
 		other("nisch", g.data.Text("har_nisch"))

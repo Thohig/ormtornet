@@ -367,6 +367,11 @@ func (g *Game) botDecide(p *Player) (string, int) {
 		return actTake, 0
 	}
 
+	// Offerskålen (leken.go): oftast tar AI:n guldet, fast ormen sover
+	// lättare för det.
+	if known && room.Skal && g.botRng.Float64() < 0.7 {
+		return actTake, 0
+	}
 	// Den torra nischen (leken.go): vila där med liv att vinna.
 	if r := &g.rooms[p.Y][p.X]; r.niche == p.ID && st.HP < st.MaxHP && g.monsterAt(p.X, p.Y) == nil {
 		return actWait, 0

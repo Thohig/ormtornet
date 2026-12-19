@@ -361,7 +361,7 @@ func (g *Game) chestSpot() (int, int, bool) {
 	for y := range g.size {
 		for x := range g.size {
 			r := &g.rooms[y][x]
-			if r.Kind == "rum" && r.Walked && r.blocked == 0 && r.chest == 0 && !g.playerIn(x, y) && g.monsterAt(x, y) == nil {
+			if r.Kind == "rum" && r.Walked && r.blocked == 0 && r.chest == 0 && r.bowl == 0 && !r.hide && !g.playerIn(x, y) && g.monsterAt(x, y) == nil {
 				spots = append(spots, [2]int{x, y})
 			}
 		}

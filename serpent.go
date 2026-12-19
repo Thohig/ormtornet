@@ -373,6 +373,15 @@ func (g *Game) moveChamber() {
 		g.returnRoomCard(cardTrap)
 	}
 	g.returnRoomCard(r.card)
+	// Offerskålen går tillbaka i leken, och guldet under gömstället blir
+	// löst guld i kammaren (leken.go).
+	if r.bowl > 0 {
+		g.returnRoomCard(cardBowl)
+	}
+	if r.hideGold > 0 {
+		g.spillGold(n[0], n[1], r.hideGold, "ormen_guld_kvar")
+	}
+	r.bowl, r.hide, r.hideBy, r.hideGold, r.niche = 0, false, 0, 0, 0
 	r.Event, r.card = "", ""
 	// Delar som bara nådde den gamla kammaren får en väg vidare.
 	g.keepAllWaysOut()

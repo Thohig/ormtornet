@@ -217,3 +217,45 @@ func TestNicheAndWhetstone(t *testing.T) {
 		t.Fatalf("kraft %d -> %d, rundor %d", k, g.kraft(pa), pa.Whet)
 	}
 }
+
+// Offerskålen ger guldet och ett vakna-kort i ormens lek. Gömstället tar
+// halva guldet, och bara den som gömde det kan ta fram det; dör hen får
+// nästa som kliver in det.
+func TestBowlAndHidingPlace(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	room := &g.rooms[pa.Y][pa.X]
+	room.Kind = "rum"
+	g.turnCard(pa, room, cardBowl, true)
+	gold, deck := pa.Treasure, len(g.deck)
+	n := room.bowl
+	g.takeHere(pa)
+	if pa.Treasure != gold+n || room.bowl != 0 || len(g.deck) != deck+1 {
+		t.Fatalf("skålen: guld %d -> %d, leken %d -> %d", gold, pa.Treasure, deck, len(g.deck))
+	}
+
+	g.turnCard(pa, room, cardHide, true)
+	pa.Treasure = 41
+	g.takeHere(pa)
+	if pa.Treasure != 21 || room.hideGold != 20 || room.hideBy != pa.ID {
+		t.Fatalf("gömt: bär %d, under stenen %d", pa.Treasure, room.hideGold)
+	}
+	pb.X, pb.Y, pb.Treasure = pa.X, pa.Y, 10
+	if g.hideState(pb, room) != "" {
+		t.Fatal("den andra kan ta vid stenen")
+	}
+	g.takeHere(pb)
+	if pb.Treasure != 10 || room.hideGold != 20 {
+		t.Fatal("den andra tog det gömda")
+	}
+	g.takeHere(pa)
+	if pa.Treasure != 41 || room.hideGold != 0 {
+		t.Fatalf("hämtat: bär %d", pa.Treasure)
+	}
+	g.takeHere(pa)
+	pa.Status = statusDead
+	g.deadsHiddenGold(pb)
+	if pb.Treasure != 30 {
+		t.Fatalf("den som kom efter fick %d", pb.Treasure-10)
+	}
+}

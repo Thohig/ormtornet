@@ -502,7 +502,7 @@ function renderPad(me) {
     // S bara i kammaren eller vid kistan med två lås.
     if (el.dataset.skatt && !el.hidden) {
       const here = me && (state.rooms || []).find((r) => r.x === me.x && r.y === me.y);
-      const ok = here && (el.dataset.skatt === "kammare" ? here.k === "kammare" : here.kista);
+      const ok = here && (el.dataset.skatt === "kammare" ? here.k === "kammare" : here.kista || here.skal || here.gom);
       if (!ok) el.hidden = true;
     }
   });
@@ -1528,6 +1528,13 @@ function renderNow(me) {
     }
     if (!foe && state.cellar === 0 && here && here.kista && play) {
       line(low, t("nu_kista", { tryck: pressWord("S") }), "dimline");
+    }
+    // Offerskålen och gömstället i rummens lek (leken.go).
+    if (!foe && state.cellar === 0 && here && here.skal && play) {
+      line(low, t("nu_skal", { tryck: pressWord("S") }), "dimline");
+    }
+    if (!foe && state.cellar === 0 && here && here.gom && play) {
+      line(low, t(here.gom === "ditt" ? "nu_gom_ditt" : "nu_gom", { tryck: pressWord("S") }), "dimline");
     }
     // Hur många kort som är kvar i rummens lek, men inte vilka (leken.go).
     if (play && state.lek >= 0) {
