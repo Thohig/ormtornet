@@ -1,10 +1,27 @@
 # Ormtornet
 
+[![Tornet i skymningen, med texten The Serpent Tower](web/bilder/delning.png)](https://thohig.github.io/ormtornet/)
+
+**[Spela nu](https://thohig.github.io/ormtornet/)** ·
+**[Play now](https://thohig.github.io/ormtornet/)** (The Serpent Tower)
+
+> **In English:** The Serpent Tower is a free multiplayer dungeon crawler
+> for 1–8 players, played in the browser from
+> <https://thohig.github.io/ormtornet/>. Nothing to install, no account.
+> A giant serpent is said to sleep around a treasure in the middle of the
+> tower. Take as much as you dare and get out before the sun goes down.
+> The game is in Swedish and English; this README and the docs are in
+> Swedish.
+
 En dungeon crawler för 1–8 spelare i webbläsaren, från
 <https://thohig.github.io/ormtornet/>. Inget behöver installeras, och alla
 kan sitta på olika nät (se Starta). Mitt i ett torn på 9x9 rum (11x11 för
 fem eller sex, 13x13 för sju eller åtta) sägs en jättelik orm sova kring
 en skatt. Ta så mycket du vågar och kom ut innan solen går ner.
+
+![Två vandrare i skattkammaren, där ormen sover på guldet](docs/bilder/skattkammaren.jpg)
+
+*Skattkammaren, en bild ur trailern.*
 
 Tornet kan spelas på svenska eller engelska (The Serpent Tower); se Språk.
 

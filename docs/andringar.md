@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-19
 
+### Lättare att hitta på GitHub
+
+- Repot på GitHub har **ämnen** (game, browser-game, multiplayer,
+  dungeon-crawler med flera) och en **beskrivning på engelska** som
+  stämmer: 1–8 spelare i webbläsaren, inget att installera.
+- **README** börjar med tornet i skymningen, länken Spela nu, en ingress
+  på engelska och en bild ur trailern på skattkammaren.
+- Bilden för delning ligger i `web/bilder/delning.png` (1280×640). Den
+  laddas upp för hand under Settings → Social preview på GitHub.
+
 ### Kartritaren och Örtkvinnan slår bättre
 
 - **Kartritaren** och **Örtkvinnan** har Kraft 1 i stället för 0, så de
