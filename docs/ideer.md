@@ -6,12 +6,14 @@ individuella tävlingen (docs/individuell-tavling.md), och ingen säger
 tornets hemlighet rakt ut. Numren står kvar, eftersom andra dokument
 hänvisar till dem.
 
-Städat 2026-12-15 efter en utvärdering mot koden och besluten. Omdömena
-står i kursiv: *bygg först*, *stort* (behöver ett eget förslag) eller
-*tveksam* (liknar något som redan finns). Idéer från
+Städat 2026-12-15 efter en utvärdering mot koden och besluten, och
+2026-12-19 mot att man bara vet det man ser själv
+([bara-det-egna.md](bara-det-egna.md), 2026-12-16). Omdömena står i
+kursiv: *stort* (behöver ett eget förslag), *tveksam* (liknar något som
+redan finns eller går emot ett beslut) eller *inaktuell*. Idéer från
 [att-gora.md](att-gora.md) som säger samma sak är ihopslagna här.
 
-Byggt: idé 7, ett pris på huvudet (som en av händelserna mellan
+Byggt: idé 5, fällor man lägger själv (gillret, 2026-12-15), 7, ett pris på huvudet (som en av händelserna mellan
 vandrarna, docs/handelser.md), 14, föremålen med två sidor
 (docs/tva-sidor.md), 15, kombinationerna (docs/kombinationer.md), och 17,
 reprisen (docs/repris.md). Idé 13, de nya klasserna, byggdes 2026-11-25
@@ -42,21 +44,17 @@ sedan 2026-12-13, när spelledaren, värdsidan och de invigda togs bort
 
 ## Vandrarna mot varandra
 
-5. **Fällor man lägger själv.** Man gillrar en fälla i ett rum, och nästa
-   som går in, vem det än är, går i den. Spåret säger kanske att någon
-   har varit där. *Bygg först:* passar tävlingen och använder fällorna
-   som finns. *Byggt 2026-12-15: gillret.*
-6. **Falska spår.** Ett föremål som lämnar spår åt fel håll eller låter
-   som någon annan. Hit hör också fällan Rösterna ("viskningar i
-   väggarna", ett falskt ljud från ett grannrum, kanske bara från nivå
-   3), och Märken på väggen i [att-gora.md](att-gora.md) är ett annat
-   sätt att lura.
+6. **Falska spår.** Ett föremål som lämnar spår åt fel håll. Spåren i
+   rummet finns kvar (kortet Spåren), så det går att bygga på dem.
+   Märken på väggen i [att-gora.md](att-gora.md) är ett annat sätt att
+   lura. Fällan Rösterna, ett falskt ljud från ett grannrum, hörde hit
+   men är *inaktuell*: inget hörs från andra rum längre.
 8. **Byteshandel.** När två möts kan de byta föremål eller guld. Det är
    ett utbyte, inte samarbete, och kan vara en lögn. Hit hör också att
    släppa ett föremål med flit
    ([historik/foremal-och-hemligheten.md](historik/foremal-och-hemligheten.md)).
 9. **Lögnen.** En vandrare kan skicka ett falskt varsel till den hen
-   möter. Varslen finns redan (`omens.go`), så det är litet att bygga.
+   möter. *Inaktuell* sedan 2026-12-16: varslen är borta.
 
 ## Ormen
 
@@ -78,9 +76,9 @@ sedan 2026-12-13, när spelledaren, värdsidan och de invigda togs bort
 18. **Åskådare.** Den som har dött ser hela tornet och kan, en gång,
     viska en ledtråd till en levande. I dag väntar den döde på kartan
     utan att göra något. Viskningen får inte bli samarbete; den kunde
-    lika gärna leda fel.
+    lika gärna leda fel. *Tveksam* sedan 2026-12-16: den levande skulle
+    få veta något hen inte ser själv, och att någon har dött.
 
 Förslaget 2026-11-25 var att börja med fällor man lägger själv (5), fler
-ormar (10) och reprisen (17). Reprisen är byggd. Efter utvärderingen
-2026-12-15 står fällor man lägger själv bland det som byggs först (Bygg
-först i [att-gora.md](att-gora.md)), och fler ormar är *stort*.
+ormar (10) och reprisen (17). Reprisen och fällorna är byggda, och fler
+ormar är *stort*.

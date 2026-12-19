@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-19
 
+### Att göra och idéerna städade
+
+- [att-gora.md](att-gora.md) och [ideer.md](ideer.md) är genomgångna mot
+  koden. Det som är byggt är struket, och idéerna som bygger på ljud
+  eller varsel från andra rum (smyga eller springa, rösterna, lögnen)
+  står som inaktuella sedan bara det egna. Inget i spelet är ändrat.
+
 ### Slagrutan i stället för kompassen
 
 - **Kompass utan nord** är borta. Den visade porten du kom in genom, som

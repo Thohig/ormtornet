@@ -14,7 +14,7 @@ senare ändringar står i [andringar.md](andringar.md).
 - [ideer.md](ideer.md): idéer för framtida utbyggnad, spånade
   2026-11-25. Inget är bestämt.
 - [bygg-forst.md](bygg-forst.md): planen för de sex punkterna under Bygg
-  först i att-gora.md, med nyttan av varje. Inget är byggt.
+  först i att-gora.md, med nyttan av varje. Allt är byggt (2026-12-15).
 - [rummens-lek.md](rummens-lek.md): det samlade förslaget om B, ett kort
   i varje nytt rum ur rummens lek, med striderna, kammaren, spelkorten och
   tre lekar med var sin klocka. Byggs från 2026-12-15; tabellen Steg säger
