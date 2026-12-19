@@ -114,6 +114,8 @@
     "nu_skal": "En skål full av mynt. {tryck} för att ta dem",
     "nu_gom": "En lös sten. {tryck} för att gömma halva ditt guld under den",
     "nu_gom_ditt": "Ditt guld under stenen. {tryck} för att ta fram det",
+    "tillstand_skinnet": "Skinnet",
+    "tecken_skinnet": "Värmen sitter kvar i dina händer i {n} rundor till: du känner den två rum längre ut.",
     "tillstand_kallare": "Källarvalven",
     "tillstand_fast": "Du sitter fast",
     "tillstand_gift": "Förgiftad",

@@ -1260,6 +1260,7 @@ function renderHud(me) {
     if (state.dark > 0) conds.push({ id: "morker", bild: "morker", text: t("tecken_morker") });
     if (state.blick > 0) conds.push({ id: "blick", bild: "blick", n: state.blick, text: t("tecken_blick", { n: state.blick }) });
     if (state.skottpeng > 0) conds.push({ id: "skottpeng", bild: "skottpeng", n: state.skottpeng, text: t("tecken_skottpeng", { n: state.skottpeng }) });
+    if (state.skinnet > 0) conds.push({ id: "skinnet", bild: "ormskinn", n: state.skinnet, text: t("tecken_skinnet", { n: state.skinnet }) });
     if (state.slipad > 0) conds.push({ id: "slipad", bild: "bryne", n: state.slipad, text: t("tecken_slipad", { n: state.slipad }) });
   }
   if (state.kompass) icon("kompass", "", state.kompass, "");

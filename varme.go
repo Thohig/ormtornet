@@ -23,6 +23,9 @@ func (g *Game) warmReach(p *Player) int {
 // till medan den varma vägen varar (varme_langre i händelsen).
 func (g *Game) warmBonus(p *Player) int {
 	n := int(g.classVal(p, "varme_langre", 0))
+	if p.Skin > 0 {
+		n += g.data.Leken.SkinnVarme // det ömsade skinnet (leken.go)
+	}
 	if g.warmRoadOn() {
 		if e := g.data.towerEvent("varm"); e != nil {
 			n += e.VarmeLangre

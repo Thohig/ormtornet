@@ -99,12 +99,15 @@ const (
 	cardHatch    = "fallucka"
 	cardStone    = "sten"
 	cardColdGold = "kalla_guldet"
+	cardHand     = "handen"
+	cardSkin     = "skinnet"
+	cardDusk     = "ljuset"
 )
 
 // fixedKinds och darkKinds är korten i fasta och morka.
 var (
 	fixedKinds = []string{cardSpring, cardChest, cardScale, cardMap, cardNiche, cardWhet, cardBowl, cardHide}
-	darkKinds  = []string{cardNest, cardHatch, cardStone, cardColdGold}
+	darkKinds  = []string{cardNest, cardHatch, cardStone, cardColdGold, cardHand, cardSkin, cardDusk}
 )
 
 // deckKinds är korten i den ordning de räknas fram; tomma fyller ut.
@@ -300,6 +303,13 @@ func (g *Game) turnCard(p *Player, room *Room, card string, first bool) {
 	case cardHide:
 		room.hide = true
 		g.lineCard(p, "handelse", "gomstalle", g.data.DeckText("rubrik_gomstalle"), g.data.DeckText("gomstalle"), "syn", false)
+	case cardHand:
+		g.wallHand(p, room)
+	case cardSkin:
+		p.Skin = max(1, g.data.Leken.SkinnRundor)
+		g.lineCard(p, "handelse", "ormskinn", g.data.DeckText("rubrik_skinnet"), g.data.DeckText("skinnet"), "varn", false)
+	case cardDusk:
+		g.sinkingLight(p)
 	case cardStone:
 		g.stirSerpent()
 		g.lineCard(p, "ormen", "spricka", g.data.DeckText("rubrik_sten"), g.data.DeckText("sten"), "varn", false)
@@ -574,4 +584,39 @@ func (g *Game) deadsHiddenGold(p *Player) {
 	g.goldNote(p, "gomt_annan", n, "rum", g.roomShort(r))
 	g.soundTo(p, "skatt")
 	g.cardLog(p, gameCard{Slag: "guld", Bild: "gomstalle", Rubrik: g.data.DeckText("rubrik_gomstalle"), Text: g.data.DeckText("gomstalle_annan", "antal", strconv.Itoa(n))})
+}
+
+// wallHand: en hand ur väggen tar guld ur p:s väska, och guldet blir löst
+// guld i kammaren, åt den som kliver in där härnäst.
+func (g *Game) wallHand(p *Player, room *Room) {
+	lo, hi := g.data.Leken.HandMin, g.data.Leken.HandMax
+	n := min(p.Treasure, lo+g.rng.IntN(max(1, hi-lo+1)))
+	if n <= 0 {
+		g.lineCard(p, "handelse", "hand", g.data.DeckText("rubrik_handen"), g.data.DeckText("handen_tom"), "varn", false)
+		return
+	}
+	p.Treasure -= n
+	g.goldNote(p, "hand", -n, "rum", g.roomShort(room))
+	cx, cy := g.chamber()
+	g.spillGold(cx, cy, n, "hand_guld")
+	g.lineCard(p, "handelse", "hand", g.data.DeckText("rubrik_handen"), g.data.DeckText("handen", "antal", strconv.Itoa(n), "skatt", strconv.Itoa(p.Treasure)), "varn", false)
+}
+
+// sinkingLight: solen sjunker en runda för alla, men aldrig in i de sista
+// rundorna (ljuset_sol). Solen hör till hela tornet, så alla inne får
+// kortet (docs/bara-det-egna.md).
+func (g *Game) sinkingLight(p *Player) {
+	rubrik := g.data.DeckText("rubrik_ljuset")
+	if g.sunRoundsLeft() <= g.data.Leken.LjusetSol {
+		g.lineCard(p, "sol", "sol", rubrik, g.data.DeckText("ljuset_inte"), "dim", false)
+		return
+	}
+	g.sun--
+	for _, o := range g.inside() {
+		key := "ljuset_andra"
+		if o == p {
+			key = "ljuset"
+		}
+		g.lineCard(o, "sol", "sol", rubrik, g.data.DeckText(key), "varn", false)
+	}
 }

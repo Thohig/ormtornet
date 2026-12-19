@@ -105,6 +105,8 @@
     "nu_skal": "A bowl full of coins. {tryck} to take them",
     "nu_gom": "A loose stone. {tryck} to hide half your gold under it",
     "nu_gom_ditt": "Your gold under the stone. {tryck} to take it out",
+    "tillstand_skinnet": "The skin",
+    "tecken_skinnet": "The warmth stays in your hands for {n} more rounds: you feel it two rooms further out.",
     "tillstand_kallare": "The cellar vaults",
     "tillstand_fast": "Held fast",
     "tillstand_gift": "Poisoned",

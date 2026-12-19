@@ -1074,6 +1074,18 @@
     "gb_rad_gomt_annan": [
       "Hittade gömt guld i {rum}."
     ],
+    "hand_guld": [
+      "Mitt på golvet ligger några mynt som ingen tycks ha saknat, {antal} guld."
+    ],
+    "gb_hand": [
+      "{nar} tog en hand ur väggen {guld} guld ur hens väska."
+    ],
+    "gb_flera_hand": [
+      "{nar} tog händer ur väggen guld ur hens väska {antal} gånger, {guld} i allt."
+    ],
+    "gb_rad_hand": [
+      "En hand ur väggen tog guld i {rum}."
+    ],
     "har_kista": [
       "Mitt i rummet står en tung kista med två lås."
     ],

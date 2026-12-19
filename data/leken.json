@@ -29,14 +29,17 @@
       "bryne": {"rubrik": "Brynstenen", "om": "Slipad: +1 Kraft i fem rundor.", "bild": "bryne"},
       "skal": {"rubrik": "Offerskålen", "om": "25–35 guld i en stenskål. Tar du dem (S) läggs ett vakna-kort i ormens lek. Lämnar du dem står skålen kvar för nästa.", "bild": "skal"},
       "gomstalle": {"rubrik": "Gömstället", "om": "En lös sten. Den första som trycker S gömmer halva sitt guld under den, och bara hen kan ta fram det igen (S). Gömt guld tappar man inte när man dör, och ingen kan ta det i strid. Dör du hittar nästa som kliver in det; går du ut utan det blir det kvar i tornet.", "bild": "gomstalle"},
+      "handen": {"rubrik": "Handen i väggen", "om": "Från nivå 2: en hand ur väggen tar 10–20 guld ur din väska. Guldet hamnar i kammaren, åt den som kliver in där härnäst.", "bild": "hand"},
+      "skinnet": {"rubrik": "Det ömsade skinnet", "om": "Från nivå 3: i tre rundor känns värmen två rum längre ut för dig.", "bild": "ormskinn"},
+      "ljuset": {"rubrik": "Det sjunkande ljuset", "om": "Från nivå 3: solen sjunker en runda för alla, men aldrig in i de fyra sista rundorna.", "bild": "sol"},
       "tomt": {"rubrik": "Ingenting", "om": "Rummet gömmer inget.", "bild": "fackla"}
     },
     "_om_fasta": "fasta är kort som leken alltid har så många av, i stället för tomma: källan (ett liv, kallan_liv), kistan med två lås (kista_min till kista_max guld; ensam får man upp ett lås och hälften, docs/kistan.md) och det lösa fjället (ett sovkort till i ormens lek), och från 2026-12-19 kartbiten, den torra nischen, brynstenen, offerskålen och gömstället (docs/fler-kort-i-leken.md).",
     "fasta": { "kallan": 1, "kistan": 1, "fjall": 1, "kartbit": 1, "nisch": 1, "bryne": 1, "skal": 1, "gomstalle": 1 },
-    "_om_morka": "morka är de mörka korten som byts mot tomma kort i resten av leken när tornet når nivån: boet (en varelse som anfaller första rundan), falluckan (ner i källarvalven), den lösa stenen (ett vakna-kort i ormens lek) och det kalla guldet (kalla_guldet guld, och alla hör åt vilket håll).",
+    "_om_morka": "morka är de mörka korten som byts mot tomma kort i resten av leken när tornet når nivån: boet (en varelse som anfaller första rundan), falluckan (ner i källarvalven), den lösa stenen (ett vakna-kort i ormens lek) och det kalla guldet (kalla_guldet guld), och från 2026-12-19 handen i väggen (hand_min till hand_max guld till kammaren), det ömsade skinnet (värmen skinn_varme rum längre ut i skinn_rundor rundor) och det sjunkande ljuset (solen en runda, aldrig in i de ljuset_sol sista; docs/fler-kort-i-leken.md).",
     "morka": {
-      "2": { "boet": 2, "fallucka": 2 },
-      "3": { "sten": 1, "kalla_guldet": 1 }
+      "2": { "boet": 2, "fallucka": 2, "handen": 1 },
+      "3": { "sten": 1, "kalla_guldet": 1, "skinnet": 1, "ljuset": 1 }
     },
     "kallan_liv": 2,
     "kista_min": 30,
@@ -176,6 +179,33 @@
       ],
       "gomstalle_annan": [
         "En sten i golvet ligger snett. Under den ligger en börs som någon gömde och aldrig kom tillbaka efter. {antal} guld."
+      ],
+      "rubrik_handen": [
+        "Handen i väggen"
+      ],
+      "handen": [
+        "Ur en springa i väggen sträcker sig en hand, grå och torr, och griper i din väska innan du hinner vända dig. {antal} guld är borta, och springan sluter sig. Du bär {skatt}."
+      ],
+      "handen_tom": [
+        "Ur en springa i väggen sträcker sig en hand, grå och torr, och trevar i din tomma väska. Den drar sig tillbaka, och springan sluter sig."
+      ],
+      "rubrik_skinnet": [
+        "Det ömsade skinnet"
+      ],
+      "skinnet": [
+        "I ett hörn ligger ett skinn, torrt och genomskinligt och långt som rummet. Det är varmt, och värmen sitter kvar i dina händer en lång stund efter."
+      ],
+      "rubrik_ljuset": [
+        "Det sjunkande ljuset"
+      ],
+      "ljuset": [
+        "Golvet sjunker en aning under dig, och ljuset i gluggarna vacklar och blir rödare, som om solen hade tagit ett steg närmare kanten."
+      ],
+      "ljuset_andra": [
+        "Ljuset i gluggarna vacklar och blir rödare, som om solen hade tagit ett steg närmare kanten."
+      ],
+      "ljuset_inte": [
+        "Golvet sjunker en aning under dig, och ljuset i gluggarna vacklar, men det håller."
       ],
       "gang": [
         "En sten i väggen ger efter när du lutar dig mot den. En hemlig gång öppnar sig åt {riktning}.",

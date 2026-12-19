@@ -259,3 +259,36 @@ func TestBowlAndHidingPlace(t *testing.T) {
 		t.Fatalf("den som kom efter fick %d", pb.Treasure-10)
 	}
 }
+
+// Handen i väggen lägger guldet i kammaren, skinnet gör att värmen når
+// längre och ljuset får solen att sjunka, men inte in i de sista rundorna.
+func TestDarkHandSkinAndLight(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	room := &g.rooms[p.Y][p.X]
+	cx, cy := g.chamber()
+	p.Treasure = 15
+	before := g.rooms[cy][cx].loose
+	g.turnCard(p, room, cardHand, true)
+	took := 15 - p.Treasure
+	if took < 1 || g.rooms[cy][cx].loose != before+took {
+		t.Fatalf("handen tog %d, kammaren %d -> %d", took, before, g.rooms[cy][cx].loose)
+	}
+
+	reach := g.warmReach(p)
+	g.turnCard(p, room, cardSkin, true)
+	if g.warmReach(p) != reach+g.data.Leken.SkinnVarme {
+		t.Fatalf("värmen %d -> %d", reach, g.warmReach(p))
+	}
+
+	g.sun = 10
+	g.turnCard(p, room, cardDusk, true)
+	if g.sun != 9 {
+		t.Fatalf("solen %d", g.sun)
+	}
+	g.sun = g.data.Leken.LjusetSol
+	g.turnCard(p, room, cardDusk, true)
+	if g.sun != g.data.Leken.LjusetSol {
+		t.Fatalf("solen sjönk in i de sista rundorna: %d", g.sun)
+	}
+}

@@ -20,6 +20,9 @@
       "bryne": {"rubrik": "The whetstone", "om": "Sharpened: +1 Strength for five rounds."},
       "skal": {"rubrik": "The offering bowl", "om": "25–35 gold in a stone bowl. If you take them (S), a waking card goes into the serpent's deck. If you leave them, the bowl stays for the next."},
       "gomstalle": {"rubrik": "The hiding place", "om": "A loose stone. The first to press S hides half their gold under it, and only they can take it out again (S). Hidden gold is not lost when you die, and no one can take it in a fight. If you die, the next to step in finds it; if you leave without it, it stays in the tower."},
+      "handen": {"rubrik": "The hand in the wall", "om": "From level 2: a hand from the wall takes 10–20 gold from your bag. The gold ends up in the chamber, for whoever steps in there next."},
+      "skinnet": {"rubrik": "The shed skin", "om": "From level 3: for three rounds you feel the warmth two rooms further out."},
+      "ljuset": {"rubrik": "The sinking light", "om": "From level 3: the sun sinks one round for everyone, but never into the last four rounds."},
       "tomt": {"rubrik": "Nothing", "om": "The room hides nothing."}
     },
     "texter": {
@@ -142,6 +145,33 @@
       ],
       "gomstalle_annan": [
         "A stone in the floor lies crooked. Beneath it is a purse that someone hid and never came back for. {antal} gold."
+      ],
+      "rubrik_handen": [
+        "The hand in the wall"
+      ],
+      "handen": [
+        "From a crack in the wall a hand reaches out, grey and dry, and grabs at your bag before you can turn. {antal} gold is gone, and the crack closes. You carry {skatt}."
+      ],
+      "handen_tom": [
+        "From a crack in the wall a hand reaches out, grey and dry, and gropes in your empty bag. It draws back, and the crack closes."
+      ],
+      "rubrik_skinnet": [
+        "The shed skin"
+      ],
+      "skinnet": [
+        "In a corner lies a skin, dry and translucent and as long as the room. It is warm, and the warmth stays in your hands long afterwards."
+      ],
+      "rubrik_ljuset": [
+        "The sinking light"
+      ],
+      "ljuset": [
+        "The floor sinks a little beneath you, and the light in the windows wavers and turns redder, as if the sun had taken a step closer to the edge."
+      ],
+      "ljuset_andra": [
+        "The light in the windows wavers and turns redder, as if the sun had taken a step closer to the edge."
+      ],
+      "ljuset_inte": [
+        "The floor sinks a little beneath you, and the light in the windows wavers, but it holds."
       ],
       "gang": [
         "A stone in the wall gives when you lean on it. A secret passage opens to the {riktning}.",

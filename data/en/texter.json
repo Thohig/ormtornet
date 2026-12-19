@@ -1019,6 +1019,18 @@
     "gb_rad_gomt_annan": [
       "Found hidden gold in {rum}."
     ],
+    "hand_guld": [
+      "In the middle of the floor lie a few coins that no one seems to have missed, {antal} gold."
+    ],
+    "gb_hand": [
+      "{nar} a hand from the wall took {guld} gold from their bag."
+    ],
+    "gb_flera_hand": [
+      "{nar} hands from the wall took gold from their bag {antal} times, {guld} in all."
+    ],
+    "gb_rad_hand": [
+      "A hand from the wall took gold in {rum}."
+    ],
     "har_kista": [
       "In the middle of the room stands a heavy chest with two locks."
     ],

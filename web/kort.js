@@ -583,6 +583,12 @@ ${[[8, 60, 26], [36, 64, 24], [62, 60, 30], [10, 80, 30], [42, 84, 26], [70, 82,
 <circle cx="50" cy="72" r="2" fill="${GULD}"/>
 <path d="M28 56l40 -14 4 10 -40 14z" fill="${STEN}" stroke="${BLAECK}" stroke-width="1.4"/>`;
 
+  // Handen i väggen: en grå hand ur en springa i muren, som griper efter mynt.
+  BILDER.hand = () => `${vagg()}
+<path d="M14 40q6 -4 10 0t8 0" fill="none" stroke="#1e1610" stroke-width="6" stroke-linecap="round"/>
+<path d="M18 40q16 4 30 2l8 -10q4 -4 6 0l-4 10 14 -8q4 -2 4 2l-14 10 16 -2q4 0 2 4l-16 6 12 2q2 4 -2 4l-20 0q-16 2 -36 -6z" fill="#a8a090" stroke="${BLAECK}" stroke-width="1.4" stroke-linejoin="round"/>
+${[[60, 78], [70, 82], [54, 86]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="2.6" fill="${GULD}" stroke="#7a5a1a" stroke-width="0.8"/>`).join("")}`;
+
   // Golvet vrider sig: en rund golvsten med två pilar som vrider sig runt
   // varandra, och en vandrare på var sida.
   BILDER.vrider = () => `${vagg()}
