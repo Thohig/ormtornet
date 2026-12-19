@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestCarryThreeAndLeaveInRoom(t *testing.T) {
 	g, a, b := startTwo(t)
@@ -144,22 +147,45 @@ func TestDoubleBottomBag(t *testing.T) {
 	}
 }
 
-// Kompassen pekar mot porten man kom in genom, också när en annan ligger
-// närmare (docs/bara-det-egna.md).
-func TestCompass(t *testing.T) {
+// Slagrutan drar mot guld i ett grannrum som ingen har öppnat, bara
+// genom en dörr och bara en gång per rum, och förbrukar en användning när
+// den drar (docs/bara-det-egna.md, leken.go).
+func TestDowsingRod(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
-	putInRoom(g, p, 2, 3)
-	if g.compass(p) != "" {
-		t.Fatal("kompass utan kompass")
+	openRoom(g, p, 4, 4)
+	for d := North; d <= West; d++ {
+		n := &g.rooms[4+dirDY[d]][4+dirDX[d]]
+		n.Walked, n.card = false, cardEmpty
 	}
-	g.give(p, "kompass")
-	p.Corner = 3 // sydöst, fast nordväst ligger närmast
-	if want := g.data.Text("kompass_pekar", "horn", "sydöst"); g.compass(p) != want {
-		t.Fatalf("kompassen: %q", g.compass(p))
+	g.chamberX, g.chamberY = 0, 8
+	g.rooms[4][5].card = cardGold                             // öster: drar
+	g.rooms[3][4].card, g.rooms[3][4].Walked = cardBowl, true // norr: någon har redan gått där
+	g.dowse(p)
+	if len(g.roundCardsOf(p)) != 0 {
+		t.Fatal("slagruta utan slagruta")
 	}
-	if st := g.stateFor(p); st.Compass == "" {
-		t.Fatal("klienten ser inte kompassen")
+	g.give(p, "slagruta")
+	full := p.has("slagruta").uses
+	g.dowse(p)
+	cards := g.roundCardsOf(p)
+	if len(cards) != 1 || !strings.Contains(cards[0].Text, g.data.Riktningar[East]) || p.has("slagruta").uses != full-1 {
+		t.Fatalf("slagrutan: %+v, %d kvar", cards, p.has("slagruta").uses)
+	}
+	g.dowse(p) // samma rum drar inte igen
+	if len(g.roundCardsOf(p)) != 1 || p.has("slagruta").uses != full-1 {
+		t.Fatal("slagrutan drog två gånger mot samma rum")
+	}
+	g.rooms[4][3].card = cardChest // väster, men utan dörr
+	g.rooms[4][4].Doors[West] = false
+	g.dowse(p)
+	if len(g.roundCardsOf(p)) != 1 {
+		t.Fatal("slagrutan drog genom väggen")
+	}
+	g.rooms[4][4].Doors[West] = true
+	g.dowse(p)
+	if c := g.roundCardsOf(p); len(c) != 2 || !strings.Contains(c[1].Text, g.data.Riktningar[West]) {
+		t.Fatalf("kistan: %+v", c)
 	}
 }
 
@@ -202,7 +228,7 @@ func TestSmokeFleesWithoutBlow(t *testing.T) {
 func TestItemActionsAreGone(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
-	g.give(p, "kompass")
+	g.give(p, "slagruta")
 	g.actPlayer(p, "f1E", 0)
 	if p.Action != "" {
 		t.Fatalf("draget med föremål togs emot: %q", p.Action)

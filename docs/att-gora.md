@@ -185,7 +185,8 @@ i [rummens-lek.md](rummens-lek.md). *Rummens lek ersätter sökandet sedan
 - Två föremål som hör ihop med chanskorten (föreslogs 2026-11-22):
   **Slagrutan** säger när du kommer in i ett osökt rum om det lönar sig
   att söka, åtta rum, och går bäst ihop med en lek där utfallet bestäms
-  i förväg. **Ormtanden** gör att dina träffar mot varelser tar två liv,
+  i förväg. *Byggd 2026-12-19 i kompassens ställe: den drar mot guld i
+  ett oöppnat grannrum.* **Ormtanden** gör att dina träffar mot varelser tar två liv,
   tre gånger; *tveksam*, för lik Kniven som minns.
 
 ### Tekniskt

@@ -56,12 +56,15 @@
         ]
       },
       {
-        "id": "kompass",
-        "namn": "A compass without north",
-        "hittad": "a compass without north",
-        "kort": "the compass",
-        "beskrivning": "The needle points to the gate you came in through. If it has closed, it points to the nearest open gate you have seen.",
-        "verkar": []
+        "id": "slagruta",
+        "namn": "A dowsing rod",
+        "hittad": "a dowsing rod",
+        "kort": "the dowsing rod",
+        "beskrivning": "A forked hazel twig. It dips when gold lies in a room next to you that nobody has opened. Eight times.",
+        "verkar": [],
+        "slut": [
+          "The twig dries and splits in your hand. It dips no more."
+        ]
       },
       {
         "id": "rokpulver",
@@ -305,17 +308,12 @@
     "foremal_ligger_full": [
       "Here lies {foremal}, but your bag is full."
     ],
-    "kompass_pekar": [
-      "The compass points to the gate you came in through, towards the {horn}."
+    "slagruta_en": [
+      "The twig dips in your hand, towards the door to the {riktning}. Beyond it lies gold nobody has touched.",
+      "The dowsing rod jerks and points to the {riktning}. Somewhere in there something glints."
     ],
-    "kompass_sedd": [
-      "The gate you came in through has closed. The compass points to a gate you have seen, towards the {horn}."
-    ],
-    "kompass_har": [
-      "The compass spins. You are standing in a gate."
-    ],
-    "kompass_stangd": [
-      "The compass spins and spins. No gate you have seen stands open."
+    "slagruta_flera": [
+      "The twig cannot decide. It pulls several ways, strongest to the {riktning}."
     ],
     "kniv_traff": [
       "The knife hits {varelse}."

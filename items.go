@@ -493,36 +493,51 @@ func (g *Game) thirst(p *Player) {
 	g.damage(p, 1, false)
 }
 
-// compass är vad kompassen visar (docs/bara-det-egna.md): riktningen mot
-// porten vandraren kom in genom, och när den har slutit sig mot den
-// närmaste öppna port hen själv har sett. Kompassen vet inget om portar
-// hen aldrig har sett.
-func (g *Game) compass(p *Player) string {
-	if p.has("kompass") == nil || p.Status != statusIn || p.Cellar > 0 {
-		return ""
+// dowse: slagrutan drar nedåt när det ligger guld i ett rum bakom en av
+// dörrarna i rummet vandraren just gick in i, och ingen har öppnat det
+// rummet än. Den läser det nedvända kortet ur rummens lek (leken.go) och
+// bygger grannrummen som kartbiten gör, utan att de syns på kartan. Varje
+// rum drar den bara en gång för samma vandrare, och den förbrukar en
+// användning när den drar.
+func (g *Game) dowse(p *Player) {
+	if p.has("slagruta") == nil || p.Status != statusIn || p.Cellar > 0 {
+		return
 	}
-	ports := g.corners()
-	key, best, bx, by := "kompass_pekar", -1, 0, 0
-	if p.Corner >= 0 && p.Corner < len(ports) && !g.rooms[ports[p.Corner].y][ports[p.Corner].x].Shut {
-		best, bx, by = abs(ports[p.Corner].x-p.X)+abs(ports[p.Corner].y-p.Y), ports[p.Corner].x, ports[p.Corner].y
-	} else {
-		key = "kompass_sedd"
-		for _, cn := range ports {
-			if g.rooms[cn.y][cn.x].Shut || p.known == nil || !p.known[cn.y][cn.x] {
-				continue // en port som har slutit sig leder inte ut, och en okänd vet kompassen inget om
-			}
-			if d := abs(cn.x-p.X) + abs(cn.y-p.Y); best < 0 || d < best {
-				best, bx, by = d, cn.x, cn.y
-			}
+	var dirs []Dir
+	for d := North; d <= West; d++ {
+		x, y, ok := g.neighbor(p, d)
+		if !ok || g.isChamber(x, y) || (p.dowsed != nil && p.dowsed[y*g.size+x]) {
+			continue
 		}
+		r := g.reveal(x, y)
+		if r.Walked || !goldCard(r.card) {
+			continue
+		}
+		dirs = append(dirs, d)
 	}
-	switch {
-	case best < 0:
-		return g.data.Text("kompass_stangd")
-	case best == 0:
-		return g.data.Text("kompass_har")
+	if len(dirs) == 0 {
+		return
 	}
-	return g.data.Text(key, "horn", g.hornToward(p.X, p.Y, bx, by))
+	if p.dowsed == nil {
+		p.dowsed = map[int]bool{}
+	}
+	for _, d := range dirs {
+		p.dowsed[(p.Y+dirDY[d])*g.size+p.X+dirDX[d]] = true
+	}
+	key := "slagruta_en"
+	if len(dirs) > 1 {
+		key = "slagruta_flera"
+	}
+	text := g.data.Text(key, "riktning", g.data.Riktningar[dirs[0]])
+	var ended string
+	g.useItemWith(p, "slagruta", func(string) {}, func(t string) { ended = t })
+	g.itemLine(p, "slagruta", strings.TrimSpace(text+" "+ended))
+}
+
+// goldCard är sant för de kort i rummens lek som har guld: mynten, kistan,
+// offerskålen och det kalla guldet.
+func goldCard(card string) bool {
+	return card == cardGold || card == cardChest || card == cardBowl || card == cardColdGold
 }
 
 // pendulum: pendeln svänger över dolt guld i rummet vandraren står i. I

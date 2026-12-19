@@ -28,9 +28,10 @@ upp förstår vad svärdet bland tecknen är.
 | Drycker | ⚱ | `dryck` | |
 | Död | ✕ | `dod` | |
 
-Kompassen (✧), som står bland tecknen när man bär den, får sitt föremåls
-motiv (`kompass`) på samma sätt. Pendeln och ögat stod där också tills de
-slutade peka in i andra rum 2026-12-16 (docs/bara-det-egna.md).
+Kompassen (✧) stod bland tecknen när man bar den, med sitt föremåls
+motiv, tills slagrutan ersatte den 2026-12-19. Pendeln och ögat stod där
+också tills de slutade peka in i andra rum 2026-12-16
+(docs/bara-det-egna.md).
 
 Motiven ritas med ett ljus bakom (`ljus`) och ibland en vägg eller ett
 golv, som blir en suddig fläck i 18 punkter. En ny funktion,

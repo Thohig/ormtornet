@@ -6,6 +6,18 @@ spelar.
 
 ## 2026-12-19
 
+### Slagrutan i stället för kompassen
+
+- **Kompass utan nord** är borta. Den visade porten du kom in genom, som
+  redan står på din karta.
+- **Slagrutan** tar dess plats i rummens lek: en kluven hasselkvist som
+  drar nedåt mot en dörr när det ligger guld i rummet bakom den och ingen
+  har öppnat det än (mynten, kistan, offerskålen eller det kalla guldet).
+  Den drar bara genom dörrar, bara en gång mot samma rum och räcker åtta
+  gånger. Står guld åt flera håll säger den det.
+- Kompassen står inte längre bland tecknen. AI-spelarna bär slagrutan men
+  går inte efter den; i simuleringen är siffrorna desamma som förut.
+
 ### Åtta nya kort i rummens lek
 
 - Fem goda kort i stället för tomma: **kartbiten** visar rummen runt dig

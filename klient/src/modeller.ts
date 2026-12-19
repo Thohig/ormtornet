@@ -648,8 +648,8 @@ function fastPa(kropp: THREE.Group, id: string, bredd = 0): void {
     case "vaska":
       satt(del(geo("väska", () => new THREE.BoxGeometry(0.12, 0.18, 0.2)), lam(0x7a5a34)), 0.3, 0.56, 0);
       break;
-    case "kompass":
-      satt(del(geo("kompass", () => new THREE.CylinderGeometry(0.06, 0.06, 0.025, 10)), lam(0xc9a24f)), 0, 0.62, 0.27, Math.PI / 2, 0, 0);
+    case "slagruta":
+      satt(del(geo("slagruta", () => new THREE.CylinderGeometry(0.012, 0.012, 0.3, 5)), lam(0x8a6a40)), 0.18, 0.62, 0.24, 0, 0, 0.5);
       break;
     case "rokpulver":
       satt(del(geo("pung", () => new THREE.IcosahedronGeometry(0.07, 0)), lam(0x8a8a8a)), -0.24, 0.55, 0.14);

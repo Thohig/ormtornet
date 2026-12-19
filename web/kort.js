@@ -320,14 +320,14 @@ ${laga(40, 28, 14)}`;
 <ellipse cx="44" cy="80" rx="3" ry="1.4" fill="${GULD}"/><ellipse cx="54" cy="81" rx="3" ry="1.4" fill="${GULD}"/>
 <rect x="46" y="44" width="8" height="6" rx="1" fill="${GULD}"/>`;
 
-  // En kompass utan nord: nålen pekar snett.
-  BILDER.kompass = () => `${ljus}
-<circle cx="50" cy="52" r="28" fill="#a8823a" stroke="${BLAECK}" stroke-width="1.6"/>
-<circle cx="50" cy="52" r="23" fill="#efe6d0"/>
-${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = (i * Math.PI) / 4; return `<path d="M${f(50 + Math.cos(a) * 19)} ${f(52 + Math.sin(a) * 19)}L${f(50 + Math.cos(a) * 22)} ${f(52 + Math.sin(a) * 22)}" stroke="${BRUN}" stroke-width="1.2"/>`; }).join("")}
-<path d="M50 52l14 -12 -10 15z" fill="${ROD}"/><path d="M50 52l-14 12 10 -15z" fill="${JARN}"/>
-<circle cx="50" cy="52" r="2" fill="${BLAECK}"/>
-<path d="M44 22h12" stroke="#a8823a" stroke-width="4" stroke-linecap="round"/>`;
+  // Slagrutan: en kluven hasselkvist vars spets drar nedåt mot guld.
+  BILDER.slagruta = () => `${ljus}
+<path d="M22 22q12 14 26 30M78 18q-12 16 -28 34" fill="none" stroke="#7a5a34" stroke-width="5" stroke-linecap="round"/>
+<path d="M22 22q12 14 26 30M78 18q-12 16 -28 34" fill="none" stroke="#a88456" stroke-width="2" stroke-linecap="round"/>
+<path d="M49 52q2 12 -2 22" fill="none" stroke="#7a5a34" stroke-width="5" stroke-linecap="round"/>
+<path d="M28 26l-4 -2M72 22l4 -3" stroke="#6a8a4a" stroke-width="3" stroke-linecap="round"/>
+<path d="M40 80q8 4 16 0" fill="none" stroke="${GULD}" stroke-width="1.4" stroke-dasharray="2 3"/>
+${[[38, 88], [50, 90], [62, 87]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="2.4" fill="${GULD}" stroke="#7a5a1a" stroke-width="1"/>`).join("")}`;
 
   // Rökpulver: en liten pung och rök.
   BILDER.rokpulver = () => `${ljus}

@@ -197,7 +197,7 @@ alla i slutet (se slutet nedan och Strider):
      eller gått in i väggen av det.
      Uppe till höger står statusen
      som tecken: klassen som ett litet klasskort (ett klick visar det
-     stort), liv, skatt, Kraft, Försvar, drycker och kompassen. Under dem
+     stort), liv, skatt, Kraft, Försvar och drycker. Under dem
      står tillstånden som fast, gift och mörker som små mörka kort så
      länge de varar, med rundorna kvar i hörnet, och väskan med föremålen
      som små kort och de tomma platserna som streckade ramar. Ett klick
@@ -828,7 +828,7 @@ inte med till nästa torn. Krönikan berättar vem som hittade vad.
 | Rostigt svärd | Kraft +1 |
 | Fjällbrynja | Försvar +2, men flyr du ur en strid träffar slaget mot ryggen alltid |
 | Väskan med dubbel botten | hälften av det du förlorar när ormen vaknar eller någon river guld är gömt |
-| Kompass utan nord | visar åt vilket håll porten du kom in genom ligger, och när den har slutit sig närmaste öppna port du har sett |
+| Slagruta | drar nedåt mot en dörr när det ligger guld i rummet bakom den och ingen har öppnat det (åtta gånger) |
 | Sövande flöjt | drar du ett kort som väcker ormen får du dra om (en gång) |
 | Rökpulver | flyr du ur en strid hinner varelsen inte slå (en gång) |
 | Spegelskärva | kliver du in i en fälla ser du den i skärvan i tid och kliver förbi, utom i mörkret (tre gånger) |

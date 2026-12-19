@@ -368,6 +368,7 @@ type Player struct {
 	heard     []string        // det vandraren har hört under rundan (sounds.go)
 	trapNow   string          // fällan som slog till mot vandraren under rundan; loggen har redan sagt det (here.go)
 	known     [][]bool        // rum vandraren själv har varit i, det enda den ser på kartan
+	dowsed    map[int]bool    // rum slagrutan redan har dragit mot (dowse i items.go), y*size+x
 	bot       *botBrain       // satt för datorstyrda vandrare
 
 	awayRound int  // rundan då människan lämnade mitt i vandringen, 0 om den är här
@@ -916,12 +917,11 @@ type stateMsg struct {
 	Class       *classView    `json:"klass,omitempty"`
 	Items       []itemView    `json:"foremal,omitempty"`
 	MaxItems    int           `json:"maxForemal,omitempty"` // så många föremål man kan bära
-	Compass     string        `json:"kompass,omitempty"`
-	Blick       int           `json:"blick,omitempty"`     // rundor kvar med ormens blick (vandrarhandelser.go)
-	Skottpeng   int           `json:"skottpeng,omitempty"` // rundor kvar med ett pris på en själv
-	Slipad      int           `json:"slipad,omitempty"`    // rundor kvar slipad (brynstenen, leken.go)
-	Skinnet     int           `json:"skinnet,omitempty"`   // rundor kvar med det ömsade skinnets värme
-	Dra         string        `json:"dra,omitempty"`       // guldet hos den man kan dra tillbaka in i tornet, utan namn
+	Blick       int           `json:"blick,omitempty"`      // rundor kvar med ormens blick (vandrarhandelser.go)
+	Skottpeng   int           `json:"skottpeng,omitempty"`  // rundor kvar med ett pris på en själv
+	Slipad      int           `json:"slipad,omitempty"`     // rundor kvar slipad (brynstenen, leken.go)
+	Skinnet     int           `json:"skinnet,omitempty"`    // rundor kvar med det ömsade skinnets värme
+	Dra         string        `json:"dra,omitempty"`        // guldet hos den man kan dra tillbaka in i tornet, utan namn
 	Offer       []*classView  `json:"erbjudande,omitempty"`
 	Players     []playerView  `json:"players"`
 	Rooms       []roomView    `json:"rooms"`
@@ -1101,7 +1101,6 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		g.curse(me, "rostkrona") // kronan syns redan första rundan
 	}
 	if g.phase == phasePlay {
-		st.Compass = g.compass(me)
 		g.eventState(me, &st)
 	}
 	if at := g.startAt(); !at.IsZero() {
@@ -2229,6 +2228,7 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 		g.drinkSpring(p)
 		g.pickUp(p)
 		g.announceMonster(p)
+		g.dowse(p)
 	}
 }
 

@@ -126,10 +126,10 @@ func TestItemCards(t *testing.T) {
 	g, a, _ := startTwo(t)
 	p := a.player
 	r := putInRoom(g, p, 4, 4)
-	r.items = []string{"kompass"}
+	r.items = []string{"slagruta"}
 	g.pickUp(p)
 	cards := g.roundCardsOf(p)
-	typ := g.data.itemType("kompass")
+	typ := g.data.itemType("slagruta")
 	// Kortet säger först hur man fick föremålet och sedan vad det gör.
 	if len(cards) != 1 || cards[0].Slag != "foremal" || cards[0].Rubrik != typ.Namn || !strings.HasSuffix(cards[0].Text, " "+typ.Beskrivning) || !strings.Contains(cards[0].Text, typ.found()) {
 		t.Fatalf("föremålet: %+v", cards)

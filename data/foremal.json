@@ -80,16 +80,19 @@
         ]
       },
       {
-        "id": "kompass",
-        "tecken": "⊕",
-        "bild": "kompass",
-        "namn": "Kompass utan nord",
-        "hittad": "en kompass utan nord",
-        "kort": "kompassen",
-        "beskrivning": "Nålen pekar mot porten du kom in genom. Har den slutit sig pekar den mot närmaste öppna port du har sett.",
+        "id": "slagruta",
+        "tecken": "Ψ",
+        "bild": "slagruta",
+        "namn": "Slagruta",
+        "hittad": "en slagruta",
+        "kort": "slagrutan",
+        "beskrivning": "En kluven hasselkvist. Den drar nedåt när det ligger guld i ett rum bredvid som ingen har öppnat. Åtta gånger.",
         "vikt": 2,
-        "anvandningar": 0,
-        "verkar": []
+        "anvandningar": 8,
+        "verkar": [],
+        "slut": [
+          "Kvisten torkar och spricker i handen. Den drar inte mer."
+        ]
       },
       {
         "id": "rokpulver",
@@ -460,17 +463,12 @@
     "foremal_ligger_full": [
       "Här ligger {foremal}, men din väska är full."
     ],
-    "kompass_pekar": [
-      "Kompassen pekar mot porten du kom in genom, åt {horn}."
+    "slagruta_en": [
+      "Kvisten drar nedåt i handen, mot dörren åt {riktning}. Där bortom ligger guld som ingen har rört.",
+      "Slagrutan rycker till och pekar åt {riktning}. Någonstans där inne glimmar det."
     ],
-    "kompass_sedd": [
-      "Porten du kom in genom har slutit sig. Kompassen pekar mot en port du har sett, åt {horn}."
-    ],
-    "kompass_har": [
-      "Kompassen snurrar. Du står i en port."
-    ],
-    "kompass_stangd": [
-      "Kompassen snurrar och snurrar. Ingen port du har sett står öppen."
+    "slagruta_flera": [
+      "Kvisten vet inte vart den ska. Den drar åt flera håll, starkast åt {riktning}."
     ],
     "kniv_traff": [
       "Kniven träffar {varelse}."

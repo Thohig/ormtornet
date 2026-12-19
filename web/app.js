@@ -1263,7 +1263,6 @@ function renderHud(me) {
     if (state.skinnet > 0) conds.push({ id: "skinnet", bild: "ormskinn", n: state.skinnet, text: t("tecken_skinnet", { n: state.skinnet }) });
     if (state.slipad > 0) conds.push({ id: "slipad", bild: "bryne", n: state.slipad, text: t("tecken_slipad", { n: state.slipad }) });
   }
-  if (state.kompass) icon("kompass", "", state.kompass, "");
   renderPad(me);
 
   // Väskan: en plats för varje föremål man kan bära, med föremålets tecken
