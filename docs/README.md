@@ -13,6 +13,9 @@ senare ändringar står i [andringar.md](andringar.md).
   november 2026 i [andringar/2026-11.md](andringar/2026-11.md).
 - [ideer.md](ideer.md): idéer för framtida utbyggnad, spånade
   2026-11-25. Inget är bestämt.
+- [klasserna-efter-matningen.md](klasserna-efter-matningen.md): förslag
+  2026-12-19 om Kraft 1 för Kartritaren och Örtkvinnan, efter mätningen.
+  Inget är byggt.
 - [bygg-forst.md](bygg-forst.md): planen för de sex punkterna under Bygg
   först i att-gora.md, med nyttan av varje. Allt är byggt (2026-12-15).
 - [rummens-lek.md](rummens-lek.md): det samlade förslaget om B, ett kort

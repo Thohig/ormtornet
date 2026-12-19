@@ -82,7 +82,9 @@ Det här kan bara människor svara på:
 
 Det här kan justeras efter mätningen, om du vill:
 
-- **Kartritaren och Örtkvinnan** ligger sist och dör oftast.
+- **Kartritaren och Örtkvinnan** ligger sist och dör oftast. Förslag:
+  Kraft 1 för båda ([klasserna-efter-matningen.md](klasserna-efter-matningen.md)).
+  Väntar på ditt svar.
 
 ### Väntar på ägaren
 
