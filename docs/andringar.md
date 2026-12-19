@@ -19,6 +19,10 @@ spelar.
   länken delas: en beskrivning på svenska och engelska, och ett kort
   med titel, text och bilden på tornet i till exempel Discord och Slack
   (`metaTags` i `sida.go`). Det syns först när sidan har lagts ut.
+- Spelet har **MIT-licensen** (`LICENSE`): koden, texterna och bilderna
+  får användas, ändras och spridas fritt. README säger under Licens vad
+  som kommer från andra (three.js, och modellerna från KayKit och
+  Quaternius).
 
 ### Kartritaren och Örtkvinnan slår bättre
 

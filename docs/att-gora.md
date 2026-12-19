@@ -91,10 +91,8 @@ Justerat efter mätningen:
 
 ### Väntar på ägaren
 
-Steg 9 i [smasakerna.md](smasakerna.md):
-
-- Repot är publikt sedan 2026-11-21 men har ingen `LICENSE`. Bestäm om
-  spelet ska ha en licens.
+Inget från steg 9 i [smasakerna.md](smasakerna.md): repot har
+MIT-licensen sedan 2026-12-19 (`LICENSE`).
 
 (De fem gamla grenarna `claude/...` finns inte längre på GitHub; bara
 `main` är kvar, kontrollerat 2026-12-19.)

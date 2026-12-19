@@ -1,7 +1,7 @@
 # En dryck till och småsakerna
 
 Förslag 2026-12-13. Steg 1–8 byggdes och lades ut samma dag; se Stegen
-som byggdes sist. Av steg 9 väntar licensen på ägarens beslut; de gamla
+som byggdes sist. Steg 9 är klart: repot har MIT-licensen och de gamla
 grenarna är borta från GitHub (2026-12-19).
 
 Det som återstod efter de lättare händelserna (lattare-handelser.md),
@@ -134,6 +134,7 @@ Det mäts i simuleringen.
   ingen annan använda koden.
   - Det är ditt val: till exempel MIT för allt, eller MIT för koden och
     CC BY-NC för texterna och bilderna i `data/` och `web/kort.js`.
+  - *Det blev MIT för allt, 2026-12-19 (`LICENSE`).*
 
 ## Att bestämma
 
@@ -144,7 +145,7 @@ Det mäts i simuleringen.
 | Spelkortet på telefonen nedanför rummet, eller borta vid ett tryck? | Provas, det som syns bäst. Blev: mindre, nere till höger |
 | AI:n och blicken (steg 6)? | Ja, mät först |
 | Ta bort de fem grenarna på GitHub? | Klart: de är borta (2026-12-19) |
-| Vilken licens? | Ditt val |
+| Vilken licens? | Klart: MIT för allt (2026-12-19) |
 
 Varje steg får en commit, och README, boken, `docs/andringar.md` och
 att-gora.md skrivs om när det är byggt. Testerna, robotarna och

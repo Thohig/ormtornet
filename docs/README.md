@@ -130,8 +130,8 @@ Alla är byggda. Avsnitten Att prova säger vad som behöver provas i spel.
   [berattelsen-i-guldboken.md](berattelsen-i-guldboken.md) (höjdpunkterna
   med kort i vandrarens bok), [repris.md](repris.md),
   [vandrarens-bok.md](vandrarens-bok.md).
-- Småsakerna och proven: [smasakerna.md](smasakerna.md) (steg 9 väntar
-  på ägarens beslut), [manskliga-provspelare.md](manskliga-provspelare.md).
+- Småsakerna och proven: [smasakerna.md](smasakerna.md) (allt är
+  byggt), [manskliga-provspelare.md](manskliga-provspelare.md).
 
 ## Provspelen
 

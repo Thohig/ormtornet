@@ -1214,7 +1214,7 @@ Beskrivningarna för rummen ligger under nivåerna `"1"` till `"4"`.
 - `tvasprak.go` varje vandrare sitt språk: datan med båda språken som markörer, och språket som väljs när något skickas
 - `web/texter.js` sidornas texter: `t()`, `applyTexts()` och språkbytet
 - `ws.go` en liten websocket-implementation utan beroenden
-- `sida.go` skriver sidorna för GitHub Pages (`-sida`)
+- `sida.go` skriver sidorna för GitHub Pages (`-sida`).
   Det lägger också det som sökmotorer och delade länkar läser sist i
   sidans huvud (`metaTags`): beskrivningen på båda språken
   (`meta_titel` och `meta_beskrivning` i `data/spelarsidan.json`) och
@@ -1521,3 +1521,16 @@ Playwright:
 ```bash
 cd klient && npm install --no-save playwright && npx playwright install chromium
 ```
+
+## Licens
+
+Ormtornet har MIT-licensen ([LICENSE](LICENSE)): koden, texterna i `data/`
+och bilderna får användas, ändras och spridas fritt, så länge
+upphovsrätten och licenstexten följer med.
+
+Det som kommer från andra har sina egna villkor:
+
+- Kartan använder [three.js](https://threejs.org/) (MIT, Copyright ©
+  2010–2026 three.js authors), som är inbyggt i `web/iso/iso.js`.
+- Figurerna bygger på modeller från KayKit och Quaternius, som är CC0
+  ([docs/fria-modeller.md](docs/fria-modeller.md)).

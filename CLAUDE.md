@@ -338,8 +338,7 @@ Det här styr arbetet:
   texter i `verktyg/textkontroll.mjs`) och webbläsarprovet
   (`verktyg/webbprov.mjs`), se README. Kör båda efter en ändring i
   texterna eller på spelarsidan. Provspelen skrivs i `docs/provspel/`.
-- Väntar på ägaren: steg 9 i [docs/smasakerna.md](docs/smasakerna.md)
-  (licensen), förslaget i
+- Väntar på ägaren: förslaget i
   [docs/blender.md](docs/blender.md) och fällorna och varelserna vid
   porten i [docs/lattare-handelser.md](docs/lattare-handelser.md), som
   bara är mätta. Fråga innan.
