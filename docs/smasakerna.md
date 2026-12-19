@@ -1,8 +1,8 @@
 # En dryck till och småsakerna
 
 Förslag 2026-12-13. Steg 1–8 byggdes och lades ut samma dag; se Stegen
-som byggdes sist. Steg 9, grenarna på GitHub och licensen, väntar på
-ägarens beslut.
+som byggdes sist. Av steg 9 väntar licensen på ägarens beslut; de gamla
+grenarna är borta från GitHub (2026-12-19).
 
 Det som återstod efter de lättare händelserna (lattare-handelser.md),
 provspelarna (manskliga-provspelare.md) och provspelet 2026-12-13, och
@@ -128,10 +128,8 @@ Det mäts i simuleringen.
 ### 9. Städning på GitHub (bara med ditt klartecken)
 
 - **Grenarna.** Fem gamla grenar på GitHub, `claude/...` från 2026-11-21,
-  har inga commits som inte redan finns i `main`.
-  - Förslag: jag kollar det igen och tar bort dem.
-  - Det ändrar repot på GitHub och går inte att ångra utan
-    commit-numren.
+  hade inga commits som inte redan fanns i `main`. *De är borta: bara
+  `main` finns på GitHub, kontrollerat 2026-12-19.*
 - **Licensen.** Repot är publikt men har ingen `LICENSE`. Utan licens får
   ingen annan använda koden.
   - Det är ditt val: till exempel MIT för allt, eller MIT för koden och
@@ -145,7 +143,7 @@ Det mäts i simuleringen.
 | Solgränsen 6 rundor? | Ja |
 | Spelkortet på telefonen nedanför rummet, eller borta vid ett tryck? | Provas, det som syns bäst. Blev: mindre, nere till höger |
 | AI:n och blicken (steg 6)? | Ja, mät först |
-| Ta bort de fem grenarna på GitHub? | Ditt klartecken |
+| Ta bort de fem grenarna på GitHub? | Klart: de är borta (2026-12-19) |
 | Vilken licens? | Ditt val |
 
 Varje steg får en commit, och README, boken, `docs/andringar.md` och

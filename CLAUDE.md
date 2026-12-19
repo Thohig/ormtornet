@@ -339,7 +339,7 @@ Det här styr arbetet:
   (`verktyg/webbprov.mjs`), se README. Kör båda efter en ändring i
   texterna eller på spelarsidan. Provspelen skrivs i `docs/provspel/`.
 - Väntar på ägaren: steg 9 i [docs/smasakerna.md](docs/smasakerna.md)
-  (grenarna på GitHub och licensen), förslaget i
+  (licensen), förslaget i
   [docs/blender.md](docs/blender.md) och fällorna och varelserna vid
   porten i [docs/lattare-handelser.md](docs/lattare-handelser.md), som
   bara är mätta. Fråga innan.
