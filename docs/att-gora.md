@@ -24,26 +24,65 @@ Ingenting nytt står på tur; nästa väljs bland idéerna nedan.
 
 ## Att göra
 
-### Mät om
+### Mätningen 2026-12-19
 
-Siffrorna nedan är från före bytet till bara anfall, de modigare
-AI-spelarna, klassen i lobbyn, rummens lek och bara det egna.
-En ny simulering (`go run . -simulera 1000`) ger dagens.
+Mätt med regelversion 4, efter bara anfall, de modigare AI-spelarna,
+klassen i lobbyn, rummens lek, bara det egna och slagrutan. Kör om med
+`go run . -simulera 1000` (och `-ai 6` för sex AI-spelare).
+
+| | 4 AI-spelare, 1000 vandringar | 6 AI-spelare, 3000 vandringar |
+|---|---|---|
+| Kom ut med skatt | 69 % | 75 % |
+| Dog | 17 % | 16 % |
+| Blev kvar i mörkret | 12 % | 7 % |
+| Nådde kammaren | 29 % | 31 % |
+| Skatt hos dem med skatt | 72 | 72 |
+| Rundor | 42 | 50 |
+| Ormen vaknade | 0,7 | 1,0 |
+
+Klasserna, andel som vann (jämnt vore 25 % med fyra och 17 % med sex):
+
+| Klass | 4 AI-spelare | 6 AI-spelare | Dog (6) |
+|---|---|---|---|
+| Legoknekten | 30 % | 20 % | 12 % |
+| Tjuven | 29 % | 18 % | 13 % |
+| Ormtjusaren | 26 % | 18 % | 13 % |
+| Pilgrimen | 23 % | 16 % | 14 % |
+| Kartritaren | 24 % | 14 % | 23 % |
+| Örtkvinnan | 18 % | 15 % | 19 % |
+
+Det mätningen säger:
+
+- Balansen på Normal är som 2026-11-23: 69 % kommer ut med skatt, och 17
+  % dör (14 % då). Med 7 liv dör de flesta av varelser; fällorna står för
+  några få procent av dödsfallen.
+- Nästan var tredje når kammaren, och guldet kommer lika mycket från
+  kammaren som från varelserna (31 % var), 20 % ur rummens lek.
+- Klasserna vinner 14–20 % med sex AI-spelare (13–21 % den 2026-11-24).
+  Legoknekten och Tjuven ligger överst, Kartritaren och Örtkvinnan
+  sist. Kartritaren dör oftast (23 %), nästan dubbelt så ofta som
+  Legoknekten.
+- Den som startar närmast kammaren vinner oftare än den som startar
+  längst bort: 32 % mot 20 % med fyra, 21 % mot 12 % med sex. Med sex
+  är det som när kammarens plats bestämdes (21 % mot 13 %,
+  [ormens-plats.md](ormens-plats.md)).
+- Den djärva AI-spelaren dör tre gånger så ofta som de andra (29 % mot 9
+  %) men vinner oftast med sex (22 % mot 14 %).
 
 ### Justera efter provet
 
-- Balansen på Normal, som alla torn har: med 4 AI-spelare (2026-11-23)
-  kom 69 % ut med skatt och 14 % dog. Normal har 7 liv. Är det lagom med
-  människor, och går någon till kammaren för guldets skull?
+Det här kan bara människor svara på:
+
+- Är 7 liv på Normal lagom, och går någon till kammaren för guldets
+  skull?
 - Rummen bredvid porterna är utan fällor sedan 2026-11-21. Känns början
   lagom?
-- Klasserna efter 2026-11-24 (3000 vandringar, 6 AI-spelare): alla vinner
-  13–21 %. Se [bara-anfall.md](bara-anfall.md) och
-  [handelser.md](handelser.md). Klasserna har ändrats sedan dess (fem
-  togs bort 2026-12-13, och man önskar klass i lobbyn).
-- AI-spelarna blev modigare och når kammaren oftare 2026-12-13
-  ([modigare-ai.md](modigare-ai.md)). Blir vandringar med AI-spelare
-  fortfarande tama?
+- Blir vandringar med AI-spelare fortfarande tama, nu när de når
+  kammaren i var tredje vandring ([modigare-ai.md](modigare-ai.md))?
+
+Det här kan justeras efter mätningen, om du vill:
+
+- **Kartritaren och Örtkvinnan** ligger sist och dör oftast.
 
 ### Väntar på ägaren
 

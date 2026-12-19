@@ -6,6 +6,14 @@ spelar.
 
 ## 2026-12-19
 
+### En ny mätning
+
+- Simuleringen är körd på nytt med dagens regler (1000 vandringar med
+  fyra AI-spelare och 3000 med sex), och siffrorna står i
+  [att-gora.md](att-gora.md). Balansen är som i november: 69 % kommer ut
+  med skatt och 17 % dör. Klasserna vinner 14–20 % med sex, med
+  Legoknekten överst och Kartritaren sist. Inget i spelet är ändrat.
+
 ### Att göra och idéerna städade
 
 - [att-gora.md](att-gora.md) och [ideer.md](ideer.md) är genomgångna mot
