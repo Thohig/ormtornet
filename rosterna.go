@@ -158,11 +158,31 @@ func (g *Game) voteStop() {
 	}
 }
 
-// recount räknar rösterna igen när någon har kommit, så att nedräkningen
-// stannar om det inte längre är en majoritet.
-func (g *Game) recount() {
-	if g.phase == phaseLobby || g.phase == phaseEnd {
-		g.checkStart()
+// recount räknar rösterna igen när någon har kommit eller gått, eller har
+// stått still, så att nedräkningen stannar om det inte längre är en
+// majoritet och börjar om det har blivit en. Ändras nedräkningen skickas
+// läget igen, så att sidorna räknar som tornet. Den svarar sant om nästa
+// fas började.
+func (g *Game) recount() bool {
+	if g.phase != phaseLobby && g.phase != phaseEnd {
+		return false
+	}
+	before := g.vote
+	if g.checkStart() {
+		return true
+	}
+	if g.vote != before {
+		g.broadcastState()
+	}
+	return false
+}
+
+// stopLostVote stoppar nedräkningen när den som gick tog majoriteten med
+// sig. Den startar aldrig något: det väntar på den som laddar om sidan
+// (startAfterLeave).
+func (g *Game) stopLostVote() {
+	if _, _, active, ready := g.votes(); g.vote != nil && !majority(ready, active) {
+		g.voteStop()
 	}
 }
 

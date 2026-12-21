@@ -263,5 +263,10 @@ const Repris = (() => {
     });
   }
 
-  return { open, close };
+  // oppen är sant medan reprisen ligger över sidan.
+  function oppen() {
+    return !!box && !box.hidden;
+  }
+
+  return { open, close, oppen };
 })();

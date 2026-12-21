@@ -432,6 +432,7 @@ type Client struct {
 	player *Player
 	closed bool
 	lang   string // språket vandraren ser tornet på (tvasprak.go)
+	page   string // sidans eget märke, så att den känns igen när den ansluter igen (oldSelf)
 }
 
 type Game struct {
@@ -1333,6 +1334,24 @@ func (g *Game) knowsRoom(me *Player, x, y int) bool {
 	return me.known != nil && me.known[y][x]
 }
 
+// oldSelf är sant när vandrarens förbindelse är samma sidas förra. Bryts
+// nätet utan att förbindelsen stängs, som när datorn byter nät, kan sidan
+// vara tillbaka innan tornet har märkt att den gamla är död. Sidan skickar
+// därför ett eget märke med join, så att den inte tas för en annan flik.
+func oldSelf(p *Player, c *Client) bool {
+	return p.client != nil && c.page != "" && p.client.page == c.page
+}
+
+// dropOld skiljer vandraren från sin gamla förbindelse och stänger den.
+// Leave för den gamla rör sedan inte vandraren.
+func (g *Game) dropOld(p *Player) {
+	old := p.client
+	p.client, old.player = nil, nil
+	if old.conn != nil {
+		old.conn.Close()
+	}
+}
+
 func (g *Game) Join(c *Client, rawName string) {
 	if c.player != nil {
 		return
@@ -1348,6 +1367,9 @@ func (g *Game) Join(c *Client, rawName string) {
 	// nya ett eget namn.
 	for _, p := range g.players {
 		if p != nil && sameName(p.Name, name) {
+			if oldSelf(p, c) {
+				g.dropOld(p)
+			}
 			if p.client != nil || (p.bot != nil && !p.takenOver) {
 				name = g.randomName()
 				break
@@ -1364,6 +1386,7 @@ func (g *Game) Join(c *Client, rawName string) {
 			g.noticeTo(p, g.data.Text("tillbaka"), "syn")
 			g.retellRoom(p)
 			g.noticeOthers(p, g.data.Text("atervander", "namn", p.Name), "info")
+			g.recount()
 			return
 		}
 	}
@@ -1442,6 +1465,7 @@ func (g *Game) Leave(c *Client) {
 	}
 	g.noticeOthers(p, g.data.Text("lamnar", "namn", p.Name), "dim")
 	g.checkAwait()
+	g.stopLostVote()
 	if g.phase == phaseEnd {
 		// I slutet står man kvar i resultatet och krönikan, så att den som
 		// laddar om sidan, eller vars telefon somnar, kommer tillbaka till
@@ -1480,7 +1504,7 @@ func (g *Game) startAfterLeave() {
 		g.mu.Lock()
 		defer g.mu.Unlock()
 		if g.phase == phaseLobby || g.phase == phaseEnd {
-			if !g.checkStart() {
+			if !g.recount() {
 				g.walkinEmptyEnd()
 			}
 		}
@@ -2238,6 +2262,7 @@ type clientMsg struct {
 	A     string `json:"a"`
 	M     int    `json:"m"`
 	Sprak string `json:"sprak"` // med join och sprak: vandrarens språk
+	Sida  string `json:"sida"`  // med join: sidans eget märke (oldSelf)
 }
 
 // serve sköter en websocket-anslutning tills den stängs.
@@ -2295,6 +2320,7 @@ func (g *Game) serve(conn msgConn) {
 			if m.Sprak != "" {
 				c.lang = langOrDefault(m.Sprak)
 			}
+			c.page = m.Sida
 			g.Join(c, m.Name)
 		case "sprak":
 			// Vandraren byter språk: det nya gäller från det som skickas nu.

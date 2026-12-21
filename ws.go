@@ -22,10 +22,21 @@ const (
 	wsMaxMessage = 1 << 16
 )
 
+// Tornet frågar varje förbindelse med ping om den lever, och webbläsaren
+// svarar själv med pong. Den som har varit tyst i wsSilence är borta, fast
+// förbindelsen aldrig stängdes (som när nätet försvinner), och stängs, så
+// att vandraren blir fri. Variabler, så att testerna kan korta dem.
+var (
+	wsPing    = 20 * time.Second
+	wsSilence = 60 * time.Second
+)
+
 type wsConn struct {
 	conn net.Conn
 	br   *bufio.Reader
 	wmu  sync.Mutex
+	done chan struct{} // stängs med förbindelsen
+	once sync.Once
 }
 
 func headerHas(h http.Header, name, token string) bool {
@@ -67,13 +78,33 @@ func wsUpgrade(w http.ResponseWriter, r *http.Request) (*wsConn, error) {
 		conn.Close()
 		return nil, err
 	}
-	return &wsConn{conn: conn, br: brw.Reader}, nil
+	c := &wsConn{conn: conn, br: brw.Reader, done: make(chan struct{})}
+	go c.keepAlive(wsPing)
+	return c, nil
+}
+
+// keepAlive skickar ping tills förbindelsen stängs.
+func (c *wsConn) keepAlive(every time.Duration) {
+	tick := time.NewTicker(every)
+	defer tick.Stop()
+	for {
+		select {
+		case <-c.done:
+			return
+		case <-tick.C:
+			if c.writeFrame(0x9, nil) != nil {
+				c.Close()
+				return
+			}
+		}
+	}
 }
 
 // ReadMessage returnerar nästa hela data-meddelande.
 func (c *wsConn) ReadMessage() ([]byte, error) {
 	var msg []byte
 	for {
+		c.conn.SetReadDeadline(time.Now().Add(wsSilence))
 		var hdr [2]byte
 		if _, err := io.ReadFull(c.br, hdr[:]); err != nil {
 			return nil, err
@@ -159,4 +190,11 @@ func (c *wsConn) writeFrame(op byte, payload []byte) error {
 
 func (c *wsConn) WriteText(b []byte) error { return c.writeFrame(0x1, b) }
 
-func (c *wsConn) Close() error { return c.conn.Close() }
+func (c *wsConn) Close() error {
+	c.once.Do(func() {
+		if c.done != nil {
+			close(c.done)
+		}
+	})
+	return c.conn.Close()
+}

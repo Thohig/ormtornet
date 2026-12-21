@@ -57,7 +57,8 @@ server, the tower keeper (tornväktaren, [docs/server.md](docs/server.md),
 been there for ten minutes.
 
 - Anyone who loses the connection goes into the same tower again in the
-  same browser and gets their wanderer back.
+  same browser and gets their wanderer back. If the wandering began, or
+  the tower filled up, while they were away in the lobby, the page says so.
 - If the server does not answer, the intro says so, and the button becomes
   Try again.
 
@@ -1296,7 +1297,8 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
 - `lang.go` the languages: the translations in `data/en/` are laid over the Swedish texts
 - `tvasprak.go` every wanderer their own language: the data with both languages as markers, and the language that is chosen when something is sent
 - `web/texter.js` the texts of the pages: `t()`, `applyTexts()` and the change of language
-- `ws.go` a small websocket implementation without dependencies
+- `ws.go` a small websocket implementation without dependencies; it pings
+  every connection and closes one that has been silent for a minute
 - `sida.go` writes the pages for GitHub Pages (`-sida`).
   It also puts what search engines and shared links read last in the head
   of the page (`metaTags`): the description in both languages

@@ -173,7 +173,9 @@ ligger på servern:
 - `fetch("/intro")` blir `fetch(MOLN + "/<kod>/intro")` med huvudet
   `X-Ormtornet-Nyckel`.
 - `new WebSocket(".../ws")` blir en WebSocket till
-  `wss://…/ormtornet/<kod>/ws?nyckel=…`. `app.js` återansluter själv.
+  `wss://…/ormtornet/<kod>/ws?nyckel=…`. `app.js` återansluter själv,
+  med sidans eget märke (`sida` i `join`), så att tornet känner igen den
+  också medan den gamla förbindelsen ser levande ut.
 - `MOLN` är serverns adress. Den skrivs in i `texter/*.js` av `sida.go`
   från miljövariabeln `ORMTORNET_MOLN` när sidan byggs, som
   `window.ORMTORNET_MOLN`.

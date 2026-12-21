@@ -4,6 +4,25 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som
 spelar.
 
+## 2026-12-21
+
+### Anslutningen och lobbyn (buggrättning, steg 1)
+
+- Den som tappar nätet får **sin vandrare tillbaka** genast, också när
+  tornet inte har märkt att den gamla förbindelsen är död. Förut kunde
+  man bli utelåst tills man laddade om sidan. Sidan har ett eget märke
+  som den skickar när den ansluter (`oldSelf` i `game.go`), och tornet
+  stänger en förbindelse som har varit tyst i en minut (`ws.go`).
+- Hinner vandringen börja, eller tornet bli fullt, medan man är borta
+  **säger sidan det**, med en väg tillbaka till salen. Förut stod man
+  kvar i en lobby där Redo inte gjorde något.
+- **Nedräkningen** i lobbyn och slutet stämmer när någon kommer eller
+  går: den försvinner när det inte längre är en majoritet som är redo,
+  och syns när det blir en (`recount` i `rosterna.go`).
+- **Enter och mellanslag** lägger undan ett stort kort, som epilogen, i
+  stället för att trycka på Till salen under det. Under reprisen gäller
+  tangenterna bara reprisen, så piltangenterna flyttar nu dess reglage.
+
 ## 2026-12-19
 
 ### README på engelska

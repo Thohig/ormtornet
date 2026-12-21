@@ -32,6 +32,10 @@ function saveName(name) {
   } catch {}
 }
 let joined = false;
+// Sidans eget märke, nytt för varje sidladdning och aldrig sparat: tornet
+// känner igen sidan när den ansluter igen, också innan det har märkt att
+// den förra förbindelsen är död (oldSelf i game.go).
+const pageMark = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
 let mapReady = false;
 let mapSize = 0; // tornets storlek när kartan ritades upp
 let towerClosed = false; // tornet har stängt
@@ -274,7 +278,7 @@ function connect() {
     // två gånger.
     $("lobbyRader").innerHTML = "";
     // Varje vandrare ser tornet på sitt språk (docs/utan-spelledare.md).
-    send({ t: "join", name: myName, sprak: PageLang.chosen() });
+    send({ t: "join", name: myName, sprak: PageLang.chosen(), sida: pageMark });
   };
   ws.onmessage = (ev) => {
     let msg;
@@ -286,6 +290,7 @@ function connect() {
     handle(msg);
   };
   ws.onclose = () => {
+    if (ws !== sock) return;
     if (!joined) {
       // Tornet svarade inte: säg det, med en knapp tillbaka.
       $("nameerr").textContent = t("anslutning_ingen");
@@ -412,15 +417,15 @@ function handle(msg) {
       MapView.ping(msg.x, msg.y, msg.slot);
       break;
     case "error":
-      if (!joined) {
-        $("nameerr").textContent = msg.text;
-        show("namescreen");
-        $("back").focus();
-        ws.onclose = null;
-        ws.close();
-      } else {
-        Besked.show(msg.text, "varn");
-      }
+      // Tornet säger bara nej till den som vill in, också till den som var
+      // inne och ansluter igen när platsen är borta. Då står man inte kvar i
+      // en lobby som inte svarar, utan får veta varför, med en väg tillbaka.
+      hideCardPopup();
+      Repris.close();
+      dropTower();
+      $("nameerr").textContent = msg.text;
+      show("namescreen");
+      $("back").focus();
       break;
   }
 }
@@ -1914,15 +1919,24 @@ function openMini(e) {
 }
 document.addEventListener("click", openMini, true);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !$("kortvisning").hidden) {
+  // Enter och mellanslag lägger undan kortet, som ett klick, och når inte
+  // spelet under det: Enter vore annars en röst för Till salen innan man
+  // har sett krönikan. En tangent som hålls nere räknas inte.
+  if (["Escape", "Enter", " "].includes(e.key) && !$("kortvisning").hidden) {
     e.preventDefault();
     e.stopPropagation();
-    hideCardPopup();
+    if (!e.repeat) hideCardPopup();
     return;
   }
   if (e.key === "Escape" && Repris.close()) {
     e.preventDefault();
     e.stopPropagation();
+    return;
+  }
+  // Under reprisen gäller tangenterna bara dess egna knappar.
+  if (Repris.oppen()) {
+    e.stopPropagation();
+    if ((e.key === "Enter" || e.key === " ") && !e.target.closest("#repris")) e.preventDefault();
     return;
   }
   if ((e.key === "Enter" || e.key === " ") && openMini(e)) return;
