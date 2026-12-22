@@ -1,14 +1,18 @@
 package main
 
+import "slices"
+
 // AI-spelarna och händelserna mellan vandrarna (docs/smasakerna.md, steg
 // 6): den som bär ormens blick söker upp en annan vandrare för att bli av
 // med den, och den stridslystna jagar den som har ett pris på sig. AI:n
 // vet bara var de andra är när den har sett dem, och minns det några
 // rundor.
 
-// botSeen är var AI:n senast såg en annan vandrare, och vilken runda.
+// botSeen är var AI:n senast såg en annan vandrare, vilken runda, och om
+// det klingande guldet syntes på hen.
 type botSeen struct {
 	x, y, round int
+	gold        bool
 }
 
 // botSeenRounds är hur länge AI:n litar på var den såg någon.
@@ -24,7 +28,7 @@ func (g *Game) botNoteOthers(p *Player, st *stateMsg) {
 	}
 	for _, o := range st.Players {
 		if o.ID != p.ID && !o.Hidden && o.Status == statusIn && o.X >= 0 {
-			p.bot.seen[o.ID] = botSeen{o.X, o.Y, g.round}
+			p.bot.seen[o.ID] = botSeen{o.X, o.Y, g.round, slices.Contains(o.Marks, "guld")}
 		}
 	}
 }
@@ -47,12 +51,13 @@ func (g *Game) botShedGaze(p *Player, bm *botMap) (Dir, bool) {
 		return 0, false
 	}
 	best, bestRound := 0, -1
-	for id, s := range p.bot.seen {
-		o := g.playerByID(id)
-		if id == g.gazeFrom || o == nil || o.Status != statusIn || s.round <= bestRound {
+	for _, o := range g.players { // i ordning, så att samma frö ger samma val
+		if o == nil || o.ID == g.gazeFrom || o.Status != statusIn {
 			continue
 		}
-		best, bestRound = id, s.round
+		if s, ok := p.bot.seen[o.ID]; ok && s.round > bestRound {
+			best, bestRound = o.ID, s.round
+		}
 	}
 	if best == 0 {
 		return 0, false
@@ -76,6 +81,9 @@ func (g *Game) botHunt(p *Player, bm *botMap) (string, int, bool) {
 				return actAttack, -h.ID, true
 			}
 		}
+	}
+	if !p.bot.seen[h.ID].gold {
+		return "", 0, false // AI:n har inte sett att hen har guldet
 	}
 	if d, ok := g.botTowardSeen(p, bm, h.ID); ok {
 		return dirLetter[d], 0, true

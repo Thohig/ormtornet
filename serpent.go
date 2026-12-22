@@ -405,7 +405,11 @@ func (g *Game) moveChamber() {
 	if r.hideGold > 0 {
 		g.spillGold(n[0], n[1], r.hideGold, "ormen_guld_kvar")
 	}
-	r.bowl, r.hide, r.hideBy, r.hideGold, r.niche = 0, false, 0, 0, 0
+	if r.spring > 0 {
+		g.returnRoomCard(cardSpring)
+	}
+	r.bowl, r.hide, r.hideBy, r.hideGold, r.niche, r.spring = 0, false, 0, 0, 0, 0
+	r.snare = snare{} // i kammaren finns inga fällor
 	r.Event, r.card = "", ""
 	// Delar som bara nådde den gamla kammaren får en väg vidare.
 	g.keepAllWaysOut()

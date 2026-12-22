@@ -105,13 +105,17 @@ func TestBotShedsGazeAndHunts(t *testing.T) {
 	boldBot(t, g, pa)
 	pa.HP, pa.Treasure = g.maxHP(pa), 0
 	g.sun = g.sunMax
-	pa.bot.seen = map[int]botSeen{pb.ID: {x + 1, y, g.round}}
+	pa.bot.seen = map[int]botSeen{pb.ID: {x: x + 1, y: y, round: g.round}}
 	g.giveGaze(pa, 4)
 	if a, _ := g.botDecide(pa); a != "E" {
 		t.Fatalf("med blicken: %s", a)
 	}
 	g.gazeOn, g.gazeRounds = 0, 0
 	g.bountyOn, g.bountyRounds = pb.ID, 4
+	if _, _, ok := g.botHunt(pa, nil); ok {
+		t.Fatal("jagar priset fast hen inte har sett det")
+	}
+	pa.bot.seen[pb.ID] = botSeen{x: x + 1, y: y, round: g.round, gold: true}
 	if a, _ := g.botDecide(pa); a != "E" {
 		t.Fatalf("mot priset: %s", a)
 	}

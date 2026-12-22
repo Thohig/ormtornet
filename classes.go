@@ -193,7 +193,7 @@ func (g *Game) botChooseClass(p *Player) {
 	if len(free) == 0 {
 		return
 	}
-	pick := free[g.rng.IntN(len(free))]
+	pick := free[g.classRng.IntN(len(free))]
 	if p.bot != nil && p.bot.pers != nil {
 		for _, want := range p.bot.pers.Klasser {
 			if slices.Contains(free, want) {
@@ -223,7 +223,7 @@ func (g *Game) ensureClasses() {
 		if p.bot == nil && p.wishLost == "" {
 			p.classRandom = true // står på inträdeskortet
 		}
-		g.chooseClass(p, free[g.rng.IntN(len(free))])
+		g.chooseClass(p, free[g.classRng.IntN(len(free))])
 	}
 	g.botsChoose()
 }

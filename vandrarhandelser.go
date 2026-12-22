@@ -340,7 +340,8 @@ func (g *Game) pullSpot(t *Player) (int, int, bool) {
 // pullRoomOK säger om den som dras tillbaka kan hamna i rummet (x, y).
 func (g *Game) pullRoomOK(x, y int) bool {
 	r := &g.rooms[y][x]
-	return r.Kind == "rum" && r.blocked == 0 && !g.isChamber(x, y) && g.cornerIndex(x, y) < 0 &&
+	// Walked: kartbiten visar också rum som ingen har gått i, med fällan kvar.
+	return r.Kind == "rum" && r.Walked && r.blocked == 0 && !g.isChamber(x, y) && g.cornerIndex(x, y) < 0 &&
 		g.monsterAt(x, y) == nil && !g.playerIn(x, y)
 }
 

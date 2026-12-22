@@ -442,6 +442,7 @@ async function changeLanguage(lang, againIntro) {
     renderTop();
     renderOverlay();
     renderLobby();
+    renderChron();
     restoreTip();
   }
   if (!againIntro) return;
@@ -628,6 +629,7 @@ function showPhase() {
   const chron = wantsChron();
   if (chron && chron !== chronWas) chronMap = false; // en ny anledning att visa krönikan
   const ended = chron === "slut" && chronWas !== "slut";
+  if (chronWas === "slut" && chron !== "slut") closeLayers(); // nästa lobby står redan där
   chronWas = chron;
   renderChron();
   // Lobbyn står i salen, till höger om tornen (docs/salen-och-lobbyn.md),
@@ -642,6 +644,13 @@ function showPhase() {
   }
   show(want);
   if (want === "game") MapView.resize();
+}
+
+// closeLayers stänger reprisen och det stora kortet, som ligger över sidan
+// och hör till vandringen som var.
+function closeLayers() {
+  Repris.close();
+  hideCardPopup();
 }
 
 // showEpilogCard vänder upp epilogen som det sista stora kortet när
@@ -875,7 +884,7 @@ function renderPeople(end) {
   const res = end ? state.results || [] : [];
   const people = state.vandrarna || [];
   const books = state.guldbok || [];
-  const key = JSON.stringify([res, people, books, goldOpen, goldRowsOpen, chronRestOpen, myName]);
+  const key = JSON.stringify([res, people, books, goldOpen, goldRowsOpen, chronRestOpen, myName, UI.sprak]);
   $("chronPick").hidden = !books.length;
   if (box.dataset.key === key) return;
   box.dataset.key = key;
@@ -1297,13 +1306,17 @@ function renderHud(me) {
   const walking = state.phase === "spel" && me.status === "inne";
   const slots = walking ? Math.max(items.length, state.maxForemal || 3) : items.length;
   const now = performance.now();
+  // Bara ett föremål som inte fanns i väskan förut lyser som nytt: de andra
+  // byter plats när ett försvinner.
+  const before = bagIds.slice(), beforeAt = bagNewAt.slice();
+  bagIds.length = bagNewAt.length = slots;
   for (let i = 0; i < slots; i++) {
     const it = items[i];
     const id = it ? it.id : "";
-    if (bagIds[i] !== id) {
-      if (id && bagIds[i] !== undefined) bagNewAt[i] = now;
-      bagIds[i] = id;
-    }
+    const j = id ? before.indexOf(id) : -1;
+    bagIds[i] = id;
+    bagNewAt[i] = j >= 0 ? beforeAt[j] : id && before.length ? now : 0;
+    if (j >= 0) before[j] = null;
     const b = document.createElement("span");
     b.dataset.slot = "f" + i;
     if (!it) {
@@ -1413,8 +1426,8 @@ function livEl(c) {
 }
 function renderFoeCard(f) {
   const el = $("motstand");
-  clearTimeout(foeTimer);
   if (!f) {
+    // Kortet kan redan vara på väg bort: låt tidtagaren gå klart.
     foeKey = "";
     if (!el.hidden && !el.classList.contains("leaving")) {
       el.classList.add("leaving");
@@ -1426,6 +1439,7 @@ function renderFoeCard(f) {
     }
     return;
   }
+  clearTimeout(foeTimer);
   const c = foeCardData(f);
   const key = f.bild + "|" + f.rubrik;
   if (key !== foeKey || el.hidden) {
@@ -2454,7 +2468,8 @@ const Besked = (() => {
       $("besked").classList.remove("syns");
       timer = setTimeout(() => {
         timer = 0;
-        if (!queue.length && !stay) $("besked").hidden = true;
+        if (queue.length || stay) next(); // kom medan det förra tonade bort
+        else $("besked").hidden = true;
       }, 400);
     }
   }
@@ -2542,6 +2557,8 @@ function dropTower() {
   nowAnswer = null;
   chronWas = "";
   chronMap = false;
+  slutISalen = false;
+  closeLayers();
   mapReady = false;
   $("conn").textContent = "";
   $("overlay").hidden = true;
@@ -3247,6 +3264,9 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     Intro.poke();
   } else if (e.key === "Enter" || e.key === " ") {
+    // Boken och språket, när man har gått till dem med Tab.
+    const knapp = e.target.closest && e.target.closest("button, a, [role=button]");
+    if (knapp && knapp.id !== "enter" && knapp.matches(":focus-visible")) return;
     e.preventDefault();
     Intro.enter();
   }
@@ -3321,7 +3341,9 @@ function pressKey(key) {
   }
   const a = KEYS[key];
   if (!a) return false;
-  if (!state || state.phase !== "spel") return true;
+  // Utanför vandringen rullar pilarna och mellanslag sidan, men en knapp man
+  // har klickat på trycks inte in igen.
+  if (!state || state.phase !== "spel") return key === " " && !!document.activeElement && document.activeElement.matches("button, a, [role=button]");
   send({ t: "act", a }); // mot en annan vandrare väljer tornet vem
   return true;
 }

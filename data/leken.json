@@ -23,7 +23,7 @@
       "boet": {"rubrik": "Boet", "om": "Från nivå 2: en varelse kryper ur väggen och anfaller första rundan.", "bild": "yngel_vagg"},
       "fallucka": {"rubrik": "Falluckan", "om": "Från nivå 2: ner i källarvalven.", "bild": "kallare"},
       "sten": {"rubrik": "Den lösa stenen", "om": "Från nivå 3: ett vakna-kort i ormens lek.", "bild": "spricka"},
-      "kalla_guldet": {"rubrik": "Det kalla guldet", "om": "Från nivå 3: 40 guld, men alla hör åt vilket håll mynten låg.", "bild": "guld"},
+      "kalla_guldet": {"rubrik": "Det kalla guldet", "om": "Från nivå 3: 40 guld, som klingar för alla som står i rummet.", "bild": "guld"},
       "kartbit": {"rubrik": "Kartbiten", "om": "Rummen runt dig, en ring ut och också snett, syns på din karta. Bara rummen och dörrarna, inte det som ligger i dem.", "bild": "kartbit"},
       "nisch": {"rubrik": "Den torra nischen", "om": "Väntar du (V) där, utan någon varelse i rummet, får du ett liv, en gång. Bara den som hittade nischen kan vila i den.", "bild": "nisch"},
       "bryne": {"rubrik": "Brynstenen", "om": "Slipad: +1 Kraft i fem rundor.", "bild": "bryne"},

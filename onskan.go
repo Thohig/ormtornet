@@ -80,7 +80,7 @@ func (g *Game) grantWishes() {
 		}
 		win := want[0]
 		if len(want) > 1 {
-			win = want[g.rng.IntN(len(want))]
+			win = want[g.classRng.IntN(len(want))]
 		}
 		g.chooseClass(win, id)
 		for _, p := range want {

@@ -987,37 +987,37 @@
       "{namn} empties the bowl into their bag."
     ],
     "gb_skal": [
-      "{nar} they emptied the offering bowl in {rum} of {guld} gold."
+      "{nar}, they emptied the offering bowl in {rum} of {guld} gold."
     ],
     "gb_flera_skal": [
-      "{nar} they emptied {antal} offering bowls of {guld} gold."
+      "{nar}, they emptied {antal} offering bowls of {guld} gold."
     ],
     "gb_rad_skal": [
       "Emptied the offering bowl in {rum}."
     ],
     "gb_gomt": [
-      "{nar} they hid {guld} gold under a stone in {rum}."
+      "{nar}, they hid {guld} gold under a stone in {rum}."
     ],
     "gb_flera_gomt": [
-      "{nar} they hid gold {antal} times, {guld} in all."
+      "{nar}, they hid gold {antal} times, {guld} in all."
     ],
     "gb_rad_gomt": [
       "Hid gold under a stone in {rum}."
     ],
     "gb_hamtat": [
-      "{nar} they took out the {guld} gold they had hidden."
+      "{nar}, they took out the {guld} gold they had hidden."
     ],
     "gb_flera_hamtat": [
-      "{nar} they took out hidden gold {antal} times, {guld} in all."
+      "{nar}, they took out hidden gold {antal} times, {guld} in all."
     ],
     "gb_rad_hamtat": [
       "Took out the hidden gold."
     ],
     "gb_gomt_annan": [
-      "{nar} they found {guld} gold that someone else had hidden under a stone in {rum}."
+      "{nar}, they found {guld} gold that someone else had hidden under a stone in {rum}."
     ],
     "gb_flera_gomt_annan": [
-      "{nar} they found hidden gold {antal} times, {guld} in all."
+      "{nar}, they found hidden gold {antal} times, {guld} in all."
     ],
     "gb_rad_gomt_annan": [
       "Found hidden gold in {rum}."
@@ -1026,10 +1026,10 @@
       "In the middle of the floor lie a few coins that no one seems to have missed, {antal} gold."
     ],
     "gb_hand": [
-      "{nar} a hand from the wall took {guld} gold from their bag."
+      "{nar}, a hand from the wall took {guld} gold from their bag."
     ],
     "gb_flera_hand": [
-      "{nar} hands from the wall took gold from their bag {antal} times, {guld} in all."
+      "{nar}, hands from the wall took gold from their bag {antal} times, {guld} in all."
     ],
     "gb_rad_hand": [
       "A hand from the wall took gold in {rum}."
@@ -1305,28 +1305,28 @@
       "{namn} prised open the chest with two locks and took {guld} gold."
     ],
     "gb_tillbaka": [
-      "{nar} they were pulled back into the tower; {guld} gold stayed safe outside."
+      "{nar}, they were pulled back into the tower; {guld} gold stayed safe outside."
     ],
     "gb_flera_tillbaka": [
-      "{nar} they were pulled back into the tower {antal} times."
+      "{nar}, they were pulled back into the tower {antal} times."
     ],
     "gb_rad_tillbaka": [
       "Pulled back into the tower; the gold that was safe outside."
     ],
     "gb_tillbaka_andel": [
-      "{nar} the gate took {guld} gold of what they carried back in, for whoever pulled them back."
+      "{nar}, the gate took {guld} gold of what they carried back in, for whoever pulled them back."
     ],
     "gb_flera_tillbaka_andel": [
-      "{nar} the gate took {guld} gold of what they carried back in, {antal} times."
+      "{nar}, the gate took {guld} gold of what they carried back in, {antal} times."
     ],
     "gb_rad_tillbaka_andel": [
       "The gate took its share of the gold that came back in."
     ],
     "gb_drog": [
-      "{nar} they pulled {namn} back into the tower and got {guld} gold from it."
+      "{nar}, they pulled {namn} back into the tower and got {guld} gold from it."
     ],
     "gb_flera_drog": [
-      "{nar} they pulled wanderers back {antal} times and got {guld} gold."
+      "{nar}, they pulled wanderers back {antal} times and got {guld} gold."
     ],
     "gb_rad_drog": [
       "Pulled {namn} back into the tower."
@@ -1338,19 +1338,19 @@
       "Outside again, with the gold that had been safe."
     ],
     "gb_blick": [
-      "{nar} the serpent's gaze let go of them and took {guld} gold."
+      "{nar}, the serpent's gaze let go of them and took {guld} gold."
     ],
     "gb_flera_blick": [
-      "{nar} the serpent's gaze took {guld} gold, {antal} times."
+      "{nar}, the serpent's gaze took {guld} gold, {antal} times."
     ],
     "gb_rad_blick": [
       "The serpent's gaze let go and took gold."
     ],
     "gb_kista": [
-      "{nar} they prised open the chest with two locks and got {guld} gold."
+      "{nar}, they prised open the chest with two locks and got {guld} gold."
     ],
     "gb_flera_kista": [
-      "{nar} they prised open {antal} chests and got {guld} gold."
+      "{nar}, they prised open {antal} chests and got {guld} gold."
     ],
     "gb_rad_kista": [
       "Prised open the chest with two locks."

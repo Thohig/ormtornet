@@ -191,7 +191,7 @@ func TestBotsForgetTheLastWandering(t *testing.T) {
 	p := a.player
 	pers := &g.data.AI.Personligheter[0]
 	p.bot = &botBrain{pers: pers, hasHint: true, lures: []botLure{{}}, blocked: map[pos]int{{4, 4}: 27},
-		seen: map[int]botSeen{2: {1, 1, 25}}, warm: map[pos]warmObs{{1, 1}: {}}}
+		seen: map[int]botSeen{2: {x: 1, y: 1, round: 25}}, warm: map[pos]warmObs{{1, 1}: {}}}
 	p.dowsed, p.did, p.hit = map[int]bool{5: true}, actAttack, true
 	g.placeAtCorner(p)
 	if b := p.bot; b.pers != pers || b.hasHint || b.lures != nil || b.blocked != nil || b.seen != nil || b.warm != nil {

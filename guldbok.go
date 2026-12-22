@@ -139,7 +139,7 @@ func (g *Game) goldStory(p *Player, r resultView) []storyPart {
 		biggest := -1
 		gains := 0
 		for i, e := range road {
-			if e.amount > 0 {
+			if e.amount > 0 && e.kind != "hamtat" { // det egna gömda guldet är ingen fångst
 				gains++
 				if biggest < 0 || e.amount > road[biggest].amount {
 					biggest = i

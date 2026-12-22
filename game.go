@@ -476,6 +476,7 @@ type Game struct {
 	fallen        []*Monster // varelserna som föll den här rundan, för kartan
 	nextMonsterID int
 	rng           *rand.Rand // tornets slump; samma frö ger samma torn
+	classRng      *rand.Rand // klassernas egen slump, så att önskningarna inte ändrar tornet
 	// botRng är AI-spelarnas slump när de väljer drag, ur samma frö. Den är
 	// skild från tornets, eftersom AI:n väljer när dess tidtagare går och
 	// ordningen mellan AI-spelarna beror på klockan. Så beror tornets slump
@@ -2120,6 +2121,9 @@ func (g *Game) playTurn(p *Player) {
 	case p.thrown:
 		// Ormen vaknade före hens tur: draget gällde rummet hen kastades ut ur.
 	case g.combatTurn(p, a):
+		if a == actTake {
+			p.did = "" // varelsen kom emellan, och kistan rörs inte (openChests)
+		}
 	case isCombatAction(a):
 		// Striden mot en annan vandrare är redan avgjord i resolveFights.
 	case a == actWait:

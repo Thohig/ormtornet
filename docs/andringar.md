@@ -6,6 +6,30 @@ spelar.
 
 ## 2026-12-22
 
+### De små felen (buggrättning, steg 4)
+
+- **Föremålen:** rökpulvret går inte åt när man sitter fast eller möter
+  ett ras, kastkniven kastas också mot den döde som reser sig och ynglet
+  ur ägget, myntet från en utsliten pendel fogas ihop med ett rep, och
+  väskan med dubbel botten säger inte längre "0 guld ligger kvar".
+- **Kistan** går inte att bända upp medan man slåss i rummet.
+- **Den nya kammaren** har ingen gillrad fälla och ingen källa kvar.
+- **Tornet drar tillbaka** lämnar aldrig någon i ett rum som ingen har
+  gått i.
+- **Fröet:** klasserna har en egen slump, så att önskningarna inte ändrar
+  tornet. Ett frö från förut ger ett annat torn nu.
+- **AI-spelarna** jagar det klingande guldet bara när de har sett det på
+  någon, och samma frö ger samma val med ormens blick.
+- **Texterna:** boken säger rätt om det kalla guldet, engelskan har fått
+  komman i guldboken och "Strength" på glasburken med lysmasken, och ens
+  eget gömda guld kallas inte ens största fångst.
+- **Sidan:** reprisen och det stora kortet stängs när nästa lobby kommer,
+  placeringen byter språk, bara nya föremål lyser i väskan, motståndaren
+  ligger inte kvar osynlig, ett besked försvinner inte medan det förra
+  tonar bort, den som går in i samma torn i slutet ser krönikan, Enter i
+  introt gör det knappen man står på gör, och pilarna rullar sidan
+  utanför vandringen.
+
 ### Servern (buggrättning, steg 4)
 
 - **Ping:** en ping med mer än 125 byte stänger förbindelsen, och ping och

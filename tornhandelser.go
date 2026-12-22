@@ -388,7 +388,7 @@ func (g *Game) eventHere(p *Player, id string) {
 		if g.rooms[p.Y][p.X].Kind == "kammare" {
 			p.safeDraw = true
 		}
-	case "yngel":
+	case "yngel", "doden":
 		g.announceMonster(p)
 	}
 }

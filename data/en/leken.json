@@ -14,7 +14,7 @@
       "boet": {"rubrik": "The nest", "om": "From level 2: a creature crawls out of the wall and attacks the first round."},
       "fallucka": {"rubrik": "The trapdoor", "om": "From level 2: down into the cellar vaults."},
       "sten": {"rubrik": "The loose stone", "om": "From level 3: a waking card in the serpent's deck."},
-      "kalla_guldet": {"rubrik": "The cold gold", "om": "From level 3: 40 gold, but everyone hears which way the coins lay."},
+      "kalla_guldet": {"rubrik": "The cold gold", "om": "From level 3: 40 gold, ringing out to everyone in the room."},
       "kartbit": {"rubrik": "The map scrap", "om": "The rooms around you, one ring out and diagonally too, appear on your map. Only the rooms and their doors, not what lies in them."},
       "nisch": {"rubrik": "The dry niche", "om": "If you wait (V) there with no creature in the room, you gain a life, once. Only whoever found the niche can rest in it."},
       "bryne": {"rubrik": "The whetstone", "om": "Sharpened: +1 Strength for five rounds."},

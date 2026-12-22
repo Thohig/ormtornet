@@ -447,6 +447,9 @@ func (g *Game) hiddenShare(p *Player, loss int) int {
 		return loss
 	}
 	kept := loss / 2
+	if kept == 0 {
+		return loss // ett enda guld går inte att dela
+	}
 	g.useItem(p, "vaska", "antal", strconv.Itoa(kept))
 	return loss - kept
 }
@@ -563,6 +566,7 @@ func (g *Game) pendulum(p *Player, room *Room) {
 	g.goldNote(p, "pendel", n, "rum", g.roomShort(room))
 	g.soundTo(p, "skatt")
 	g.itemLine(p, "pendel", strings.TrimSpace(said+" "+ended))
+	g.combine(p) // myntet som blir kvar kan höra ihop med något i väskan
 }
 
 func sign(v int) int {
@@ -623,7 +627,10 @@ func (g *Game) smoke(p *Player, d Dir) bool {
 	if p.has("rokpulver") == nil {
 		return false
 	}
-	if _, _, ok := g.neighbor(p, d); !ok {
+	// Den som sitter fast eller möts av ett ras kommer ingenstans, och då
+	// blir pulvret kvar.
+	x, y, ok := g.neighbor(p, d)
+	if !ok || p.Stuck > 0 || g.rooms[y][x].blocked > 0 {
 		return false
 	}
 	return g.useItem(p, "rokpulver", "riktning", g.data.Riktningar[d])
@@ -808,6 +815,7 @@ func (g *Game) turnItem(p *Player, it *Item, t *ItemType) {
 		g.dropItem(p, it)
 		if mt := g.data.monsterType("yngel"); mt != nil && p.Status == statusIn && p.Cellar == 0 {
 			g.addMonster(mt, p.X, p.Y)
+			g.announceMonster(p)
 		}
 	}
 }
