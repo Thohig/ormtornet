@@ -4,6 +4,29 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som
 spelar.
 
+## 2026-12-22
+
+### Reglerna (buggrättning, steg 2)
+
+- Den som **kastas ut ur kammaren** när ormen vaknar gör inget mer den
+  rundan. Förut kunde samma tryck på S också ta offerskålen, bända kistan
+  eller gömma halva ens guld i rummet man hamnade i, och den som hade
+  valt en dörr gick vidare därifrån.
+- **Upp ur källarvalven:** kommer man upp i ett rum ingen har gått i vänder
+  man rummets kort, som när man går in. Förut var kortet borta för alla.
+  Är kortet en fara (boet eller falluckan) går det tillbaka i leken.
+- **Kammaren som flyttar** syns inte längre på kartan för den som har varit
+  i det rummet förut. Rummet ser ut som man minns det tills man går dit;
+  värmen visar vägen. Den gamla kammaren blir ett vanligt rum på kartan
+  genast, som förut. AI-spelarna vet inte heller var den ligger.
+- **Pilgrimen** som går mot en annan vandrare väcker inte ormen, eftersom
+  ingen strid blir av. AI-spelare som är pilgrimer försöker inte.
+- **Fällorna somnar** gäller nu alla fällor: ett gillre ligger kvar och
+  slår till när rundorna är över, och en fälla som Tjuven drar ur leken
+  klickar bara.
+- **AI-spelarna** börjar varje vandring utan minnen av den förra, och
+  slagrutan drar mot guldet också i nästa vandring.
+
 ## 2026-12-21
 
 ### Anslutningen och lobbyn (buggrättning, steg 1)

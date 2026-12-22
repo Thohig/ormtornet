@@ -368,6 +368,7 @@ type Player struct {
 	heard     []string        // det vandraren har hört under rundan (sounds.go)
 	trapNow   string          // fällan som slog till mot vandraren under rundan; loggen har redan sagt det (here.go)
 	known     [][]bool        // rum vandraren själv har varit i, det enda den ser på kartan
+	oldRoom   *roomView       // kammarens nya rum som vandraren minns det (rememberRoom)
 	dowsed    map[int]bool    // rum slagrutan redan har dragit mot (dowse i items.go), y*size+x
 	bot       *botBrain       // satt för datorstyrda vandrare
 
@@ -395,6 +396,9 @@ type Player struct {
 	// sok, drick) och hit att hen blev skadad, för figuren på kartan.
 	did string
 	hit bool
+	// thrown: ormen vaknade och kastade ut vandraren den här rundan. Draget
+	// gällde kammaren och görs inte i rummet hen hamnade i.
+	thrown bool
 
 	HP      int
 	Potions int
@@ -1147,31 +1151,10 @@ func (g *Game) stateFor(me *Player) stateMsg {
 	st.Rooms = []roomView{}
 	for y := range g.size {
 		for x := range g.size {
-			r := &g.rooms[y][x]
 			if dead || !g.knowsRoom(me, x, y) || (blind && (x != me.X || y != me.Y)) {
 				continue
 			}
-			rv := roomView{X: x, Y: y, D: r.Doors, K: r.Kind, Exit: -1, Mark: r.Mark}
-			if t := g.data.trapByMark(r.Mark); t != nil {
-				rv.MarkI = t.ID
-			}
-			// Den som gillrade ser sitt gillra på kartan.
-			if t := g.data.trap(r.snare.trap); t != nil && r.snare.by == me.ID && g.phase == phasePlay {
-				rv.Mark, rv.MarkI = t.Tecken, t.ID
-			}
-			if t := g.data.roomType(r.TypeID); r.Kind == "rum" && t.Modell != nil {
-				rv.In = t.Modell.Inredning
-			}
-			rv.Kista = r.chest > 0 && g.phase == phasePlay
-			rv.Skal = r.bowl > 0 && g.phase == phasePlay
-			if g.phase == phasePlay {
-				rv.Gom = g.hideState(me, r)
-			}
-			rv.Rasat = r.blocked > 0 && g.phase == phasePlay
-			if r.HasExit {
-				rv.Exit = int(r.Exit)
-				rv.Shut = r.Shut
-			}
+			rv := g.roomViewFor(me, x, y)
 			if blind && !st.DarkDoors {
 				// I mörkret ser man inte dörrarna eller porten och får pröva
 				// sig fram (actPlayer): kartan ritar hela murar och en svag
@@ -1215,6 +1198,38 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		}
 	}
 	return st
+}
+
+// roomViewFor är rummet som me ser det på sin karta. Har kammaren flyttat
+// till ett rum hen känner ser hen rummet som det var tills hen går dit
+// (rememberRoom i serpent.go).
+func (g *Game) roomViewFor(me *Player, x, y int) roomView {
+	if v := me.oldRoom; v != nil && v.X == x && v.Y == y && g.phase == phasePlay {
+		return *v
+	}
+	r := &g.rooms[y][x]
+	rv := roomView{X: x, Y: y, D: r.Doors, K: r.Kind, Exit: -1, Mark: r.Mark}
+	if t := g.data.trapByMark(r.Mark); t != nil {
+		rv.MarkI = t.ID
+	}
+	// Den som gillrade ser sitt gillra på kartan.
+	if t := g.data.trap(r.snare.trap); t != nil && r.snare.by == me.ID && g.phase == phasePlay {
+		rv.Mark, rv.MarkI = t.Tecken, t.ID
+	}
+	if t := g.data.roomType(r.TypeID); r.Kind == "rum" && t.Modell != nil {
+		rv.In = t.Modell.Inredning
+	}
+	rv.Kista = r.chest > 0 && g.phase == phasePlay
+	rv.Skal = r.bowl > 0 && g.phase == phasePlay
+	if g.phase == phasePlay {
+		rv.Gom = g.hideState(me, r)
+	}
+	rv.Rasat = r.blocked > 0 && g.phase == phasePlay
+	if r.HasExit {
+		rv.Exit = int(r.Exit)
+		rv.Shut = r.Shut
+	}
+	return rv
 }
 
 func (g *Game) broadcastState() {
@@ -1308,6 +1323,13 @@ func (g *Game) placeAtCorner(p *Player) {
 	p.safeDraw, p.trapSight = false, false
 	p.banked, p.pulled, p.pullOffer, p.pullTarget = 0, false, 0, 0
 	p.attackedBy, p.attackedRound = 0, 0 // förra vandringens anfall gäller inte (pickFoe)
+	// Tornet är nytt: slagrutans rum, det kartan minns och det figuren gjorde
+	// sist hör till förra vandringen, liksom det AI:n har sett och känt.
+	p.dowsed, p.oldRoom = nil, nil
+	p.did, p.hit, p.thrown = "", false, false
+	if p.bot != nil {
+		*p.bot = botBrain{pers: p.bot.pers}
+	}
 	p.forgetRoom()
 	g.revealPorts()
 	g.noteRoom(p)
@@ -1317,6 +1339,9 @@ func (g *Game) placeAtCorner(p *Player) {
 func (g *Game) noteRoom(p *Player) {
 	if p.Status == statusIn && p.Cellar == 0 && g.inBounds(p.X, p.Y) {
 		p.known[p.Y][p.X] = true
+		if v := p.oldRoom; v != nil && v.X == p.X && v.Y == p.Y {
+			p.oldRoom = nil // nu ser hen att det är kammaren
+		}
 	}
 }
 
@@ -2086,6 +2111,8 @@ func (g *Game) playTurn(p *Player) {
 		}
 	}
 	switch {
+	case p.thrown:
+		// Ormen vaknade före hens tur: draget gällde rummet hen kastades ut ur.
 	case g.combatTurn(p, a):
 	case isCombatAction(a):
 		// Striden mot en annan vandrare är redan avgjord i resolveFights.
@@ -2096,7 +2123,9 @@ func (g *Game) playTurn(p *Player) {
 		}
 	case a == actTake:
 		g.take(p)
-		g.takeHere(p) // offerskålen och gömstället (leken.go)
+		if !p.thrown {
+			g.takeHere(p) // offerskålen och gömstället (leken.go)
+		}
 	case a == actPull:
 		g.pullBack(p)
 	case a == actDrink:

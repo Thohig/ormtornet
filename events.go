@@ -198,6 +198,7 @@ func (g *Game) leaveCellar(p *Player) {
 	p.X, p.Y = s[0], s[1]
 	room := g.reveal(p.X, p.Y)
 	room.Event = "" // ingen ny fälla direkt efter källaren
+	isNew := !room.Walked
 	room.Walked = true
 	g.noteRoom(p)
 	g.newRoomSound(p)
@@ -205,6 +206,16 @@ func (g *Game) leaveCellar(p *Player) {
 	g.cardLog(p, gameCard{Slag: "kallare", Bild: "kallare", Rubrik: g.data.Text("kort_kallare_upp"), Text: text})
 	g.describeLater(p, room, p.X, p.Y)
 	g.noticeTrail(p)
+	// Är hen den första i rummet vänder hen dess kort, som den som går in.
+	// En fara går tillbaka i leken: ingen faller rakt ner igen.
+	if isNew {
+		if isDanger(room.card) {
+			g.returnRoomCard(room.card)
+			room.card = ""
+		}
+		g.flipRoomCard(p)
+	}
+	g.drinkSpring(p)
 	g.pickUp(p)
 	g.announceMonster(p)
 }

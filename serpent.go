@@ -307,6 +307,7 @@ func (g *Game) wakeSerpent() {
 		}
 		if len(doors) > 0 {
 			p.Stuck = 0
+			p.thrown = true
 			g.move(p, doors[g.rng.IntN(len(doors))], 2)
 		}
 	}
@@ -339,6 +340,22 @@ func (g *Game) wakeLine(p *Player, name, text string) {
 	g.journeyCard(p, c)
 }
 
+// rememberRoom låter de som känner rummet kammaren flyttar till minnas det
+// som det var, så att kartan inte visar kammaren förrän de går dit: den får
+// man hitta genom värmen (docs/bara-det-egna.md).
+func (g *Game) rememberRoom(x, y int) {
+	for _, p := range g.players {
+		if p == nil {
+			continue
+		}
+		p.oldRoom = nil // förra gången ormen flyttade
+		if p.known != nil && p.known[y][x] {
+			v := g.roomViewFor(p, x, y)
+			p.oldRoom = &v
+		}
+	}
+}
+
 // moveChamber: när ormen har vaknat kryper den till en ny kammare, med
 // samma regler som när den placerades (chamberSpots). Den gamla blir ett vanligt rum med lite guld
 // kvar på golvet, och alla i tornet hör att ormen flyttar sig.
@@ -357,6 +374,7 @@ func (g *Game) moveChamber() {
 			p.bot.warm = nil
 		}
 	}
+	g.rememberRoom(n[0], n[1])
 	// Den gamla kammaren blir ett vanligt rum. Ett rum som ingen har sett
 	// byggs först, med vanliga dörrar.
 	old := &g.rooms[oy][ox]

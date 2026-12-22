@@ -118,8 +118,10 @@ func (g *Game) botWarmHint(p *Player) {
 	best, bestD := pos{}, -1
 	for y := range g.size {
 		for x := range g.size {
-			if p.known != nil && p.known[y][x] && g.rooms[y][x].Kind != "kammare" {
-				continue // ett rum den har varit i och som inte var kammaren
+			if !g.chamberMoved && p.known != nil && p.known[y][x] && g.rooms[y][x].Kind != "kammare" {
+				// Ett rum den har varit i och som inte var kammaren. Har ormen
+				// flyttat kan den ligga där nu, och bara värmen säger var.
+				continue
 			}
 			ok := true
 			for q, o := range p.bot.warm {

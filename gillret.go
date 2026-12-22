@@ -5,8 +5,9 @@ package main
 // eller gillra gillrar det där, och föremålet är förbrukat, som alla
 // föremål av sig självt. Fällan är en av de vanliga, lottad ur fröet, och
 // slår till på den som går in i rummet härnäst, vem det än är, utom den som
-// gillrade. Rummet ska ha minst två dörrar. Hen ser den på sin karta och får veta när den slår igen, och
-// åt vilket håll.
+// gillrade. Medan fällorna sover (lattare.go) sover gillret också, och
+// ligger kvar. Rummet ska ha minst två dörrar. Hen ser den på sin karta och
+// får veta när den slår igen, och åt vilket håll.
 
 // snare är ett gillrat rum: fällan och vem som gillrade den.
 type snare struct {
@@ -45,8 +46,8 @@ func (g *Game) snareTrap() *Trap {
 func (g *Game) springSnare(p *Player) {
 	r := &g.rooms[p.Y][p.X]
 	s := r.snare
-	if s.trap == "" || s.by == p.ID {
-		return
+	if s.trap == "" || s.by == p.ID || g.trapsAsleep() {
+		return // sover fällorna ligger gillret kvar tills någon går in efteråt
 	}
 	r.snare = snare{}
 	t := g.data.trap(s.trap)

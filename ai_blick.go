@@ -63,7 +63,7 @@ func (g *Game) botShedGaze(p *Player, bm *botMap) (Dir, bool) {
 // botHunt: den stridslystna går mot den som har ett pris på sig, och
 // anfaller hen när de står i samma rum. Svarar med draget och vem.
 func (g *Game) botHunt(p *Player, bm *botMap) (string, int, bool) {
-	if g.bountyOn == 0 || g.bountyOn == p.ID || p.bot.pers.Stridslust < botBold {
+	if g.bountyOn == 0 || g.bountyOn == p.ID || p.bot.pers.Stridslust < botBold || g.is(p, "pilgrim") {
 		return "", 0, false
 	}
 	h := g.playerByID(g.bountyOn)

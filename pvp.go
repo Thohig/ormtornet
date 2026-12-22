@@ -55,8 +55,8 @@ func (g *Game) pvpStatus(p *Player) string {
 // människor, utom när det inte finns någon människa bland vandrarna: då får
 // de slåss med varandra som vilka vandrare som helst.
 func (g *Game) botFoe(p *Player) *Player {
-	if g.pvpStatus(p) != pvpYes {
-		return nil
+	if g.pvpStatus(p) != pvpYes || g.is(p, "pilgrim") {
+		return nil // pilgrimen slår aldrig en vandrare
 	}
 	humans := false
 	for _, o := range g.players {
@@ -117,10 +117,17 @@ func (g *Game) resolveFights(active []*Player) {
 			g.answerNext(p, g.data.Text("pvp_borta"), "dim")
 			continue
 		}
-		fought = true
 		done[p] = true
-		foe.attackedBy, foe.attackedRound = p.ID, g.round
-		if isCombatAction(foe.Action) && foe.target == p.ID && !done[foe] {
+		mutual := isCombatAction(foe.Action) && foe.target == p.ID && !done[foe]
+		if g.is(p, "pilgrim") && (!mutual || g.is(foe, "pilgrim")) {
+			g.ambush(p, foe) // säger bara att pilgrimen inte slår: ingen strid, och ormen märker inget
+			continue
+		}
+		fought = true
+		if !g.is(p, "pilgrim") {
+			foe.attackedBy, foe.attackedRound = p.ID, g.round
+		}
+		if mutual {
 			done[foe] = true
 			g.exchange(p, foe)
 		} else {

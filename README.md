@@ -406,7 +406,7 @@ out, you hear the gate creak.
 The minimap shows everything you have discovered, flat and turned like the
 map, so that north points up and to the right: the rooms, the doors (a
 line towards a room you have not been in is a way you have not gone), the
-gates, the chamber once you have found it, and where you stand. A dashed
+gates, the chamber once you have found it (and found it again, when it has moved), and where you stand. A dashed
 frame shows what the map shows right now. It is at the top left of the
 map; a click switches between your zoom and All, and K hides and shows it.
 
@@ -720,7 +720,8 @@ time, a serpent card is drawn from a deck:
   the fistful.
 - **Wakes**: the card stays in the deck. Everyone in the chamber loses
   half their treasure and 2 lives and is thrown out through a random
-  opening. The hissing is heard in the whole tower.
+  opening, and does nothing more that round. The hissing is heard in the
+  whole tower.
 
 When the serpent has woken it crawls to a new chamber, with the same
 rules. The old one becomes an ordinary room, where 15–45 gold is left on
@@ -838,7 +839,7 @@ then shows everyone that something has happened there.
 | Trap                 | What happens                                        |
 |----------------------|-----------------------------------------------------|
 | The Portcullis       | you are stuck for 2 rounds                          |
-| The Collapsing Floor | 1 damage, you fall down into the cellar vaults for 2 rounds and come up at most three rooms away, next to a room you have been in (`kallare_upp_inom` in `fallor.json`); no one sees where you are |
+| The Collapsing Floor | 1 damage, you fall down into the cellar vaults for 2 rounds and come up at most three rooms away, next to a room you have been in (`kallare_upp_inom` in `fallor.json`), and turn the card of the room if no one has been there; no one sees where you are |
 | The Turning Room     | you are thrown out through a random opening         |
 | The Arrow Trap       | 2 damage                                            |
 | The Poison Mist      | 1 damage now and 1 damage per round for 2 rounds    |

@@ -263,7 +263,7 @@ func (g *Game) monsterVars(m *Monster, p *Player, extra ...string) []string {
 // spelaren ser står i rumsblocket.
 func (g *Game) announceMonster(p *Player) {
 	m := g.monsterAt(p.X, p.Y)
-	if m == nil || p.Status != statusIn {
+	if m == nil || p.Status != statusIn || p.Cellar > 0 {
 		return
 	}
 	p.see(m.Type)
@@ -534,7 +534,7 @@ func (g *Game) viewsOf(ms []*Monster, me *Player, blind bool) []monsterView {
 func (g *Game) clearMoves() {
 	for _, p := range g.players {
 		if p != nil {
-			p.did, p.hit = "", false
+			p.did, p.hit, p.thrown = "", false, false
 		}
 	}
 	for _, m := range g.monsters {

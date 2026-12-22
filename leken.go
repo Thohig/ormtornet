@@ -234,7 +234,10 @@ func (g *Game) turnCard(p *Player, room *Room, card string, first bool) {
 			g.monsters[len(g.monsters)-1].born = g.round
 		}
 	case cardTrap:
-		if t := g.randomTrap(); t != nil {
+		// Tjuven drar en fälla direkt ur leken: sover fällorna klickar den bara.
+		if g.trapsAsleep() {
+			g.lineCard(p, "falla", "fallor_somnar", g.data.Text("kort_somnar_falla"), g.data.Text("falla_sover"), "dim", true)
+		} else if t := g.randomTrap(); t != nil {
 			g.trigger(p, t, 0)
 		}
 	case cardGold:

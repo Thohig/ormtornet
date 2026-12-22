@@ -46,7 +46,7 @@ den som står där får en egen text. Varje händelse står i krönikan
 | Det klirrar | `klirrar` | alla hör åt vilket håll den som bär mest står, men inte vem; den rike och de bredvid får egna texter |
 | Yngel ur väggen | `yngel_vagg` | ett yngel kryper fram hos den som står ensam längst från portarna; bara hen märker det |
 | Ormen drömmer | `drom` | två kort läggs i ormens lek, sovkort eller vakna-kort; alla märker att ormen rör sig, och den i kammaren vet åt vilket håll |
-| Fällorna somnar | `fallor_somnar` | i tre rundor slår inga fällor till; fällan i ett nytt rum klickar och är sedan borta |
+| Fällorna somnar | `fallor_somnar` | i tre rundor slår inga fällor till; fällan i ett nytt rum klickar och är sedan borta; ett gillre ligger kvar och slår till efteråt |
 | Fällorna visar sig | `fallor_visar` | nästa fälla var och en kliver in i syns i tid, och man kliver förbi (2026-12-16, docs/bara-det-egna.md; förut fick fällorna bakom allas dörrar sina tecken) |
 | Den varma vägen | `varm_vag` | i fyra rundor känns ormens värme två rum längre bort, utan riktning (2026-12-16; förut kände alla före nivå 2 åt vilket håll kammaren låg) |
 | Gången mot kammaren | `gang` | en vägg glider undan i rummet där någon står, åt kammarens håll, och där finns nu en dörr; de andra hör inget (2026-12-16) |

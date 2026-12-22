@@ -234,9 +234,13 @@ func TestCellarCards(t *testing.T) {
 	}
 	p.roundCards = nil
 	g.leaveCellar(p)
-	cards = g.roundCardsOf(p)
-	if len(cards) == 0 || cards[0].Slag != "kallare" || cards[0].Text == "" {
-		t.Fatalf("upp ur källaren: %+v", cards)
+	// Rummets eget kort kan vändas samtidigt och stå först (reglerna_test.go).
+	up := false
+	for _, c := range g.roundCardsOf(p) {
+		up = up || (c.Slag == "kallare" && c.Text != "")
+	}
+	if !up {
+		t.Fatalf("upp ur källaren: %+v", g.roundCardsOf(p))
 	}
 }
 

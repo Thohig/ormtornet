@@ -383,7 +383,7 @@ func (g *Game) openChests(active []*Player) {
 	takers := map[pos][]*Player{}
 	var order []pos
 	for _, p := range active {
-		if p.Status != statusIn || p.Cellar > 0 || p.did != actTake || g.rooms[p.Y][p.X].chest == 0 {
+		if p.Status != statusIn || p.Cellar > 0 || p.did != actTake || p.thrown || g.rooms[p.Y][p.X].chest == 0 {
 			continue
 		}
 		at := pos{p.X, p.Y}
