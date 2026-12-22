@@ -288,7 +288,9 @@ async function gaIn(s) {
       // Försök igen, och första trycket frågar bara om: tryck igen.
       let ute = false;
       for (let tryck = 0; tryck < 3 && !ute; tryck++) {
-        if (s.musen) await s.page.click("#enter");
+        // Har sidan hunnit lämna introt finns knappen inte kvar: då
+        // väntar klicket inte på den.
+        if (s.musen) await s.page.click("#enter", { timeout: 3000 }).catch(() => {});
         else await s.page.keyboard.press("Enter");
         ute = await s.page.waitForFunction(() => joined || !document.getElementById("start").classList.contains("active"), null, { timeout: 6000 }).then(() => true, () => false);
       }

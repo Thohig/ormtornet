@@ -168,6 +168,22 @@ const Rumskort = (() => {
   return { show, clear, render };
 })();
 
+// narrow är sant på en smal skärm, där mobilvyn gäller (docs/mobilvyn.md,
+// reglerna sist i style.css).
+const narrow = () => !!(window.matchMedia && matchMedia("(max-width: 700px)").matches);
+
+// Skivan: vandringspanelen i mobilvyn står längst ned, och knappen överst
+// på den drar upp den över kartan och fäller ned den igen.
+function setSheet(up) {
+  document.body.classList.toggle("skivauppe", up);
+  const b = $("skivknapp");
+  b.setAttribute("aria-expanded", up ? "true" : "false");
+  b.textContent = (up ? "▾ " : "▴ ") + t(up ? "skiva_mindre" : "skiva_mer");
+  MapView.resize();
+}
+$("skivknapp").addEventListener("click", () => setSheet(!document.body.classList.contains("skivauppe")));
+$("miniBtn").addEventListener("click", () => Minikarta.toggle());
+
 // placeSide ställer vandringspanelen och tecknen på kartan, så att kartan
 // får hela bredden.
 function placeSide() {
@@ -184,8 +200,13 @@ placeSide();
 // under den.
 function measureBars() {
   document.documentElement.style.setProperty("--topp", $("top").offsetHeight + "px");
+  // --hudh är tecknens höjd, för det som står under dem i mobilvyn.
+  document.documentElement.style.setProperty("--hudh", $("hud").offsetHeight + 6 + "px");
 }
-if (window.ResizeObserver) new ResizeObserver(measureBars).observe($("top"));
+if (window.ResizeObserver) {
+  new ResizeObserver(measureBars).observe($("top"));
+  new ResizeObserver(measureBars).observe($("hud"));
+}
 window.addEventListener("resize", measureBars);
 measureBars();
 
@@ -249,8 +270,11 @@ $("logToggle").addEventListener("click", () => toggleLog());
 // Ett klick utanför panelen fäller ihop rundorna.
 document.addEventListener("pointerdown", (e) => {
   if (document.body.classList.contains("loggenoppen") && !e.target.closest("#side") && !e.target.closest("#kortvisning")) toggleLog(false);
+  // Skivan i mobilvyn fälls ned av ett tryck på kartan.
+  if (document.body.classList.contains("skivauppe") && !e.target.closest("#side") && !e.target.closest("#kortvisning")) setSheet(false);
 });
 toggleLog(false);
+setSheet(false);
 
 function send(obj) {
   if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj));
@@ -490,6 +514,7 @@ async function changeLanguage(lang, againIntro) {
 // sidan har laddat språket man har valt (PageLang).
 function ownTexts() {
   if (zoomKey) $("zoomName").textContent = t(zoomKey);
+  setSheet(document.body.classList.contains("skivauppe"));
   Ljudval.render(); // musikknappen, som tornet annars lämnar på det gamla språket
   toggleLog(document.body.classList.contains("loggenoppen"));
   const round = $("spelkort").dataset.round;
@@ -2150,6 +2175,9 @@ $("introBok").addEventListener("click", (e) => {
 });
 let helpOffered = false;
 function firstHelp() {
+  // Styrningen räknar upp tangenterna: på en smal skärm öppnas den inte av
+  // sig själv, där täcker den kartan.
+  if (narrow()) return;
   if (helpOffered || state.phase !== "spel") return;
   helpOffered = true;
   let seen = false;

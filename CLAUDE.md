@@ -283,8 +283,8 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
 - **den gamla mobilversionen**, 2026-12-14: telefonens layout, knapparna
   under kartan, zoomen Rummet, den stora minikartan och telefonen i
   webbläsarprovet är borta. Sedan 2026-12-22 byggs en ny **mobilvy** i
-  fem steg ([docs/mobilvyn.md](docs/mobilvyn.md)): steg 1, introt, salen
-  och lobbyn, är byggt. Den som öppnar spelet på en pekskärm får en
+  fem steg ([docs/mobilvyn.md](docs/mobilvyn.md)): steg 1 (introt, salen
+  och lobbyn) och steg 2 (spelskärmens layout) är byggda. Den som öppnar spelet på en pekskärm får en
   varning på introt och i salen (`telefon_varning`) tills det går att
   spela med fingret (steg 3). Bygg inte tillbaka de gamla delarna; följ
   stegen i dokumentet.

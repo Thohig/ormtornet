@@ -260,6 +260,7 @@
             <p class="hint" data-t="hjalp_tips"></p>
           </div>
           <div id="zoom" data-t-aria="zoom_rad">
+            <button type="button" id="miniBtn" data-t="zoom_minikarta" data-t-aria="minikarta_namn"></button>
             <button type="button" id="zoomOut" data-t-aria="zoom_ut">−</button>
             <button type="button" id="zoomName" data-t-title="zoom_vaxla"></button>
             <button type="button" id="zoomIn" data-t-aria="zoom_in">+</button>
@@ -277,6 +278,9 @@
         <!-- Motståndarkortet: den man slåss mot, ovanför vandringspanelen
              (renderFoeCard i app.js, docs/nya-kortsorter.md). -->
         <div id="motstand" class="okort" role="button" tabindex="0" hidden></div>
+        <!-- Mobilvyn (docs/mobilvyn.md): vandringspanelen är en skiva
+             längst ned, och knappen drar upp den och fäller ned den. -->
+        <button type="button" id="skivknapp" aria-expanded="false"></button>
         <section id="panel" hidden>
           <h2 data-t="panel_nu"></h2>
           <div id="me"></div>

@@ -17,10 +17,7 @@ finger (en uppmaning som säger tryck) frågar efter `pointer: coarse`.
 Varje steg är en commit, och ägaren provar innan nästa.
 
 1. **Introt, salen och lobbyn.** Byggt 2026-12-22, se nedan.
-2. **Spelskärmens layout.** Kartan fyller skärmen, tecknen står på en
-   egen rad under översta raden, vandringspanelen är en skiva längst ned
-   som dras upp, spelkortet visas ett i taget och minikartan öppnas med
-   en knapp.
+2. **Spelskärmens layout.** Byggt 2026-12-23, se nedan.
 3. **Pekstyrningen.** Större pilar vid dörrarna, tre knappar nere till
    höger (Vänta, Anfall i strid, Drick med en dryck) och två fingrar som
    zoomar. Varningen `telefon_varning` tas bort här, när det går att
@@ -44,6 +41,34 @@ Varje steg är en commit, och ägaren provar innan nästa.
   trycka på, och Redo ligger kvar i nederkanten medan man rullar.
 
 Varningen om att spelet fungerar bäst på en dator står kvar till steg 3.
+
+## Steg 2: spelskärmen
+
+- **Översta raden** är en rad: solmätaren, rundan och tiden. Titeln är
+  dold.
+- **Tecknen** och väskan står som en mörk rad över kartans överkant, med
+  frågetecknet sist. Raden mäts (`--hudh`, `measureBars` i `web/app.js`),
+  så att det som står under den vet var den slutar.
+- **Kartan** fyller resten av skärmen. Zoomen börjar på Nära på en smal
+  skärm (`loadLevel` i `web/map.js`), eftersom fem rum i bredd blir för
+  små på en stående telefon.
+- **Skivan:** vandringspanelen ligger över kartans nederkant. Hopfälld
+  visar den nuet och rummets två första rader. Knappen överst på den
+  (`#skivknapp`, `setSheet` i `web/app.js`, "mer" och "mindre") drar upp
+  den med hela rumskortet, läget och Tidigare rundor, och ett tryck på
+  kartan fäller ned den. Tidigare rundor fyller kartan under tecknen.
+- **Spelkortet** står uppe till höger under tecknen, ett i taget med
+  resten som minikort; raden med flera kort ryms inte.
+- **Zoomen** står uppe till vänster under tecknen, med knappen Karta
+  (`#miniBtn`) som visar och döljer **minikartan**. Den är dold från
+  början på en smal skärm.
+- **Tangenterna vid dörrarna** hålls mellan tecknen och skivan
+  (`freeBand` i `web/map.js`).
+- **Styrningen** bakom frågetecknet öppnas inte av sig själv på en smal
+  skärm, eftersom den räknar upp tangenterna.
+
+Kvar till steg 3: pilarna vid dörrarna är små, och vänta, anfall och
+drick går inte att välja utan tangentbord.
 
 ## Kostnaden
 

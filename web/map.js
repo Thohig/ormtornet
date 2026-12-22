@@ -46,13 +46,14 @@ const MapView = (() => {
   let nextGlide = false; // nästa nya ruta nås med en kort glidning
 
   // loadLevel ger nivån som valdes senast på den här enheten, annars
-  // Mellan, så att tecknen går att läsa.
+  // Mellan, så att tecknen går att läsa. På en smal skärm (mobilvyn) är
+  // det Nära: fem rum i bredd blir för små på en stående telefon.
   function loadLevel() {
     try {
       const n = parseFloat(localStorage.getItem(ZOOM_KEY));
       if (n >= minLevel() && n <= ALL) return n;
     } catch {}
-    return 1;
+    return window.matchMedia && matchMedia("(max-width: 700px)").matches ? 0 : 1;
   }
 
   // setLevel sätter zoomen. smooth betyder att den kommer från hjulet, så
@@ -307,7 +308,9 @@ const MapView = (() => {
     coverRight = 0;
     // I trailerläget syns bara kartan.
     if (document.body.classList.contains("trailer")) return;
-    if (side && box && side.parentElement === box && box.clientWidth > 0) {
+    // En panel över hela bredden (skivan i mobilvyn) står under kartan
+    // eller över hela den, och skjuter inte utsnittet åt sidan.
+    if (side && box && side.parentElement === box && box.clientWidth > 0 && side.offsetWidth < box.clientWidth * 0.9) {
       cover = Math.min(0.45, (side.offsetLeft + side.offsetWidth + 8) / box.clientWidth);
     }
     if (card && box && card.parentElement === box && box.clientWidth >= 760) {
@@ -322,7 +325,20 @@ const MapView = (() => {
   // raden. Tangenterna vid dörrarna hålls där.
   function freeBand() {
     const top = document.getElementById("top");
-    return { topp: top ? top.getBoundingClientRect().bottom : 0, botten: window.innerHeight };
+    const band = { topp: top ? top.getBoundingClientRect().bottom : 0, botten: window.innerHeight };
+    // I mobilvyn står tecknen som en rad över kartans överkant och
+    // vandringspanelen som en skiva över nederkanten: tangenterna hålls
+    // mellan dem.
+    const box = document.getElementById("mapbox");
+    const wide = (e) => e && box && e.parentElement === box && e.offsetWidth >= box.clientWidth * 0.9;
+    const hud = document.getElementById("hud");
+    const side = document.getElementById("side");
+    if (wide(hud)) band.topp = Math.max(band.topp, hud.getBoundingClientRect().bottom);
+    if (wide(side) && !document.body.classList.contains("skivauppe") && !document.body.classList.contains("loggenoppen")) {
+      const panel = document.getElementById("skivknapp").getBoundingClientRect();
+      if (panel.height) band.botten = Math.min(band.botten, panel.top);
+    }
+    return band;
   }
 
   function resize() {

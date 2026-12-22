@@ -24,11 +24,15 @@ const Minikarta = (() => {
   let on = load();
   let lastState = null, lastView = null, lastColor = "";
 
+  // På en smal skärm (mobilvyn) är minikartan dold tills man ber om den;
+  // på datorn syns den tills man döljer den.
   function load() {
+    const smal = window.matchMedia && matchMedia("(max-width: 700px)").matches;
     try {
-      return localStorage.getItem(KEY) !== "av";
+      const v = localStorage.getItem(KEY);
+      return v ? v !== "av" : !smal;
     } catch {
-      return true;
+      return !smal;
     }
   }
 

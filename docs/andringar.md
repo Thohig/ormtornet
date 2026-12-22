@@ -4,6 +4,33 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som
 spelar.
 
+## 2026-12-23
+
+### Mobilvyn, steg 2: spelskärmen
+
+Spelskärmen har en layout för en stående telefon
+([mobilvyn.md](mobilvyn.md)):
+
+- **Tecknen** och väskan står som en rad över kartans överkant, och
+  översta raden är en enda rad.
+- **Vandringspanelen** är en skiva över nederkanten: hopfälld visar den
+  nuet och rummets första rader, och knappen "mer" drar upp den.
+- **Spelkortet** står uppe till höger, ett i taget. **Zoomen** står uppe
+  till vänster, med knappen Karta för **minikartan**, som är dold från
+  början.
+- Kartan börjar på Nära, och styrningen öppnas inte av sig själv.
+
+Nya texter på båda språken: `zoom_minikarta`, `skiva_mer` och
+`skiva_mindre`. Datorn är oförändrad; reglerna gäller en skärm som är
+högst 700 punkter bred. Det går ännu inte att spela med fingret: pilarna
+vid dörrarna är små, och vänta, anfall och drick kräver tangentbord. Det
+är steg 3.
+
+Provat med bilder på 390 × 844 och på 1440 × 900; `go test ./...` går
+igenom och webbläsarprovet gick utan fynd på svenska. Provets klick på
+introt väntar inte längre en halv minut på en knapp som redan är borta
+(`verktyg/webbprov.mjs`); det fällde två körningar på en belastad dator.
+
 ## 2026-12-22
 
 ### Mobilvyn, steg 1: introt, salen och lobbyn
