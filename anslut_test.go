@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"io"
 	"net"
+	"strings"
 	"testing"
 	"time"
 )
@@ -161,5 +162,98 @@ func TestSilentConnectionCloses(t *testing.T) {
 			<-read
 		}
 		cli.Close()
+	}
+}
+
+// frame är en maskad ram från en webbläsare.
+func frame(first byte, payload []byte) []byte {
+	b := []byte{first}
+	if n := len(payload); n < 126 {
+		b = append(b, 0x80|byte(n))
+	} else {
+		b = append(b, 0x80|126, byte(n>>8), byte(n))
+	}
+	return append(append(b, 0, 0, 0, 0), payload...)
+}
+
+// Tornet svarar på en vanlig ping, men stänger för den som skickar stora,
+// delade eller alltför många, så att ingen kan dra trafik med dem.
+func TestPingLimits(t *testing.T) {
+	read := func(in []byte) (pongs int, err error) {
+		srv, cli := net.Pipe()
+		c := &wsConn{conn: srv, br: bufio.NewReader(srv), done: make(chan struct{})}
+		count := make(chan int)
+		go func() {
+			n := 0
+			var hdr [2]byte
+			for {
+				if _, err := io.ReadFull(cli, hdr[:]); err != nil {
+					count <- n
+					return
+				}
+				io.CopyN(io.Discard, cli, int64(hdr[1]&0x7f))
+				if hdr[0] == 0x8A {
+					n++
+				}
+			}
+		}()
+		go cli.Write(in)
+		_, err = c.ReadMessage()
+		c.Close()
+		return <-count, err
+	}
+	text := frame(0x81, []byte("hej"))
+	if n, err := read(append(frame(0x89, []byte("x")), text...)); n != 1 || err != nil {
+		t.Errorf("en vanlig ping: %d svar, %v", n, err)
+	}
+	if n, err := read(append(frame(0x89, make([]byte, 126)), text...)); n != 0 || err == nil {
+		t.Errorf("en stor ping: %d svar, %v", n, err)
+	}
+	if n, err := read(append(frame(0x09, nil), text...)); n != 0 || err == nil {
+		t.Errorf("en delad ping: %d svar, %v", n, err)
+	}
+	var many []byte
+	for range 500 {
+		many = append(many, frame(0x89, nil)...)
+	}
+	if n, err := read(append(many, text...)); n > 2*msgBurst || err != nil {
+		t.Errorf("500 ping på en gång: %d svar, %v", n, err)
+	}
+}
+
+// Den som kommer in under tornets sista minut får veta att det stänger.
+func TestNewcomerIsWarned(t *testing.T) {
+	g := walkinGame(t)
+	g.cfg.IdleClose = 30 * time.Minute
+	a, b := testClient(), testClient()
+	g.Join(a, "Alva")
+	g.phaseSince = time.Now().Add(-29*time.Minute - 30*time.Second)
+	g.lastDone = g.phaseSince
+	g.ShouldClose(0, 0)
+	for len(a.send) > 0 {
+		<-a.send
+	}
+	g.Join(b, "Bo")
+	for name, c := range map[string]*Client{"Alva": a, "Bo": b} {
+		last := ""
+		for len(c.send) > 0 {
+			var m noticeMsg
+			if json.Unmarshal(<-c.send, &m) == nil && m.T == "besked" {
+				last = m.Text
+			}
+		}
+		if last != g.data.Text("stanger_snart_stilla") {
+			t.Errorf("%s fick sist %q", name, last)
+		}
+	}
+	// I en vanlig lobby kommer ingen varning.
+	g.lastDone = time.Now()
+	g.ShouldClose(0, 0)
+	c := testClient()
+	g.Join(c, "Cid")
+	for _, raw := range drainAll(c) {
+		if strings.Contains(raw, g.data.Text("stanger_snart_stilla")) {
+			t.Error("varningen kom fast tornet inte stänger")
+		}
 	}
 }

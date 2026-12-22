@@ -6,6 +6,22 @@ spelar.
 
 ## 2026-12-22
 
+### Servern (buggrättning, steg 4)
+
+- **Ping:** en ping med mer än 125 byte stänger förbindelsen, och ping och
+  delar av meddelanden har en egen takt. Förut skickade tornet tillbaka
+  hur mycket som helst ([docs/missbruk.md](missbruk.md)).
+- **Takten för nya förbindelser** gick att kringgå med en POST. Nu öppnas
+  en WebSocket bara med GET till tornets `/ws`.
+- **Tornet utan människor** går tillbaka till lobbyn också när den sista
+  gick under vandringen. Förut stod det kvar i slutet.
+- **Den som kommer in under tornets sista minut** får veta att det stänger.
+- **Efter en utläggning** minns tornväktaren vilka torn som har stängt, så
+  att en gammal sida får "Tornet är stängt". Det gäller från den andra
+  utläggningen, eftersom den gamla versionen inte skriver ner dem.
+- Robotarna i `verktyg/provspelare.mjs` kommer vidare när de var borta i
+  slutet av en vandring.
+
 ### Rumskortet (buggrättning, steg 3)
 
 - **Det som är borta står inte kvar.** En varelse man har fällt, en skål

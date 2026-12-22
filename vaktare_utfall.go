@@ -4,7 +4,8 @@ package main
 // slut (docs/niva4.md, Från tornet till tornväktaren; tornets sida står i
 // utfall.go). Frågorna går genom uttaget, så de tål ett versionsbyte: den
 // nya tornväktaren tar över tornen och frågar dem som förut, och tornet
-// håller vandringarna tills någon har hämtat dem.
+// håller vandringarna tills någon frågar. Sedan glömmer det dem: kommer
+// svaret inte fram, eller går det inte att spara, är de borta.
 
 import (
 	"context"

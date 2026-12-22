@@ -74,8 +74,10 @@ och vem som helst kunde välja sin egen adress för alla gränserna.
   sekunden, med plats för 40 på en gång. Det som kommer fortare än så
   kastas, och efter tio sekunder i sträck stängs förbindelsen. En människa
   skickar några få i sekunden när hen håller in en piltangent. Hinken står
-  i `takt.go` och gäller också tornet på den egna datorn. Ping räknas
-  inte; Go svarar på dem billigt.
+  i `takt.go` och gäller också tornet på den egna datorn. Ping och
+  delar av meddelanden har en egen hink med samma takt i `ws.go`, och en
+  ping med mer än 125 byte stänger förbindelsen (sedan 2026-12-22). Förut
+  räknades de inte, och tornet skickade tillbaka lika mycket som det fick.
 - **`CPUQuota=150%`** i `deploy/ormtornet.service`, så att Ormtornet
   aldrig tar mer än en och en halv av serverns två processorer. Det ändrar
   servern och läggs bara ut efter ägarens klartecken (`installera.sh`

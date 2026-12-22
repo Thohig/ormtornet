@@ -1382,6 +1382,7 @@ func (g *Game) Join(c *Client, rawName string) {
 	if c.player != nil {
 		return
 	}
+	defer g.warnNewcomer()
 	// Spelarsidan skickar namnet tornet gav den förra gången, eller inget.
 	// Utan namn lottar tornet ett (names.go).
 	name := cleanName(rawName)
@@ -2089,6 +2090,11 @@ func (g *Game) endGame() {
 	g.noteOutcome(res)
 	g.soundAll("slut")
 	g.broadcastState()
+	if g.cfg.Walkin && g.humansPresent() == 0 {
+		// Den sista människan gick under vandringen: tornet blir lobby
+		// igen, om hen inte är tillbaka om en stund.
+		g.startAfterLeave()
+	}
 }
 
 // playTurn utför en spelares drag för rundan, och räknar ner det som

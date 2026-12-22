@@ -194,6 +194,10 @@ func TestVaktareReload(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(socks, stateFile)); !os.IsNotExist(err) {
 		t.Fatal("vaktare.json ligger kvar efter bytet")
 	}
+	// Den som kommer tillbaka till tornet A får veta att det har stängt.
+	if code, m := get("/ormtornet/"+kodA+"/intro", vReq{key: nyckelA}); code != 410 || m["fel"] != errClosed {
+		t.Fatalf("det stängda tornet A efter bytet: %d %v", code, m)
+	}
 
 	// SIGTERM stänger allt.
 	cmd.Process.Signal(syscall.SIGTERM)

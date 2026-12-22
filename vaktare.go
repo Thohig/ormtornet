@@ -670,6 +670,12 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 	}
 
 	ws := headerHas(r.Header, "Upgrade", "websocket")
+	if ws && (r.Method != http.MethodGet || path != "/ws") {
+		// Bara det som isTowerSocket räknar i WebSocket-takten får öppna en,
+		// annars gick takten att kringgå med en POST.
+		vError(w, http.StatusBadRequest, errBadReq)
+		return
+	}
 	if ws {
 		v.mu.Lock()
 		if v.connsIP[ip] >= v.cfg.ConnsPerIP || t.conns >= v.cfg.ConnsPerTower {

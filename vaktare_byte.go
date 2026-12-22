@@ -19,6 +19,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"maps"
 	"net/http"
 	"os"
 	"os/exec"
@@ -52,6 +53,9 @@ type towerState struct {
 type vaktareState struct {
 	Version int          `json:"version"` // filens format
 	Torn    []towerState `json:"torn"`
+	// Stangda är tornen som har stängt, på kod (closedAt i vaktare.go), så
+	// att en sida som kommer tillbaka efter bytet får veta det.
+	Stangda map[string]time.Time `json:"stangda,omitempty"`
 }
 
 func (v *vaktare) statePath() string {
@@ -127,7 +131,7 @@ func (v *vaktare) writeState() (int, error) {
 	}
 	v.waitPolls(reloadWait)
 	v.mu.Lock()
-	st := vaktareState{Version: 1, Torn: []towerState{}}
+	st := vaktareState{Version: 1, Torn: []towerState{}, Stangda: maps.Clone(v.closedAt)}
 	for _, t := range v.towers {
 		select {
 		case <-t.done:
@@ -176,18 +180,26 @@ func (v *vaktare) adopt() (int, error) {
 	}
 	var mu sync.Mutex
 	var adopted []*tower
+	var gone []string // tornen som stängde under bytet
 	var wg sync.WaitGroup
 	for _, ts := range st.Torn {
 		wg.Go(func() {
-			if t := v.adoptOne(ts); t != nil {
-				mu.Lock()
+			t := v.adoptOne(ts)
+			mu.Lock()
+			defer mu.Unlock()
+			if t != nil {
 				adopted = append(adopted, t)
-				mu.Unlock()
+			} else {
+				gone = append(gone, ts.Kod)
 			}
 		})
 	}
 	wg.Wait()
 	v.mu.Lock()
+	maps.Copy(v.closedAt, st.Stangda)
+	for _, code := range gone {
+		v.closedAt[code] = time.Now()
+	}
 	for _, t := range adopted {
 		v.towers[t.code] = t
 	}

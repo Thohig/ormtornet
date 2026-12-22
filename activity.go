@@ -36,6 +36,18 @@ func (g *Game) Touch() {
 	g.seen()
 }
 
+// warnNewcomer säger igen att tornet stänger snart, när någon kommer in
+// under den sista minuten: att komma in räknas inte som att göra något
+// (docs/missbruk.md, steg 2), och beskedet om den nya ersatte varningen.
+func (g *Game) warnNewcomer() {
+	if g.cfg.IdleClose <= 0 || g.closeAt.IsZero() || (g.phase != phaseLobby && g.phase != phaseEnd) {
+		return
+	}
+	if g.cfg.IdleClose-time.Since(later(g.lastDone, g.phaseSince)) <= closeWarning {
+		g.noticeStay(g.data.Text("stanger_snart_stilla"), "varn")
+	}
+}
+
 // ShouldClose säger om tornet ska stänga nu. empty är tiden utan spelare och
 // synliga sidor, abandoned tiden utan någon aktivitet alls (0 = regeln gäller
 // inte). En minut innan varnas alla som är anslutna.

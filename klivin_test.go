@@ -171,3 +171,22 @@ func TestLastHumanLeavesEnd(t *testing.T) {
 		t.Fatalf("redo efter att den andra gick: fas %s", g.phase)
 	}
 }
+
+// Går den sista människan medan AI-spelarna vandrar blir tornet lobby när
+// vandringen tar slut.
+func TestLastHumanLeftBeforeEnd(t *testing.T) {
+	g := walkinGame(t)
+	g.leaveWait = 0
+	a := testClient()
+	g.Join(a, "Alva")
+	g.ForceStart()
+	g.startGame()
+	a.player.Status = statusDead
+	g.Leave(a)
+	if g.phase == phasePlay {
+		g.endGame()
+	}
+	if g.phase != phaseLobby || g.humansPresent() != 0 {
+		t.Fatalf("efter slutet: %s, %d människor", g.phase, g.humansPresent())
+	}
+}

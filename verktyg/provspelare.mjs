@@ -445,6 +445,15 @@ function tag(msg) {
     setTimeout(() => { if (st && st.phase === "lobby") tag(st); }, 20000);
   }
   if (st.phase !== "lobby") lobbySedan = 0;
+  if (st.phase === "lobby" && spelade) {
+    // Roboten var borta när vandringen tog slut: den räknas, och nästa
+    // lobby är en ny.
+    spelade = false;
+    readySent = "";
+    played++;
+    w("MISSADE slutet av vandringen");
+    if (played >= games) { setTimeout(() => process.exit(0), 500); return; }
+  }
   const vantat = lobbySedan && Date.now() - lobbySedan >= 19500;
   if (st.phase === "lobby" && readySent !== "lobby" + played && (humans >= Number(process.env.ORMTORNET_ANTAL || 1) || vantat)) {
     readySent = "lobby" + played;

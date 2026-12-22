@@ -20,6 +20,7 @@ import (
 const (
 	wsGUID       = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 	wsMaxMessage = 1 << 16
+	wsMaxControl = 125 // ping, pong och close, enligt RFC 6455
 )
 
 // Tornet frågar varje förbindelse med ping om den lever, och webbläsaren
@@ -37,6 +38,9 @@ type wsConn struct {
 	wmu  sync.Mutex
 	done chan struct{} // stängs med förbindelsen
 	once sync.Once
+	// frames är takten för ramar som inte är ett helt meddelande: ping och
+	// delar av meddelanden. Meddelandena räknar tornet (serve i game.go).
+	frames msgLimit
 }
 
 func headerHas(h http.Header, name, token string) bool {
@@ -51,7 +55,7 @@ func headerHas(h http.Header, name, token string) bool {
 }
 
 func wsUpgrade(w http.ResponseWriter, r *http.Request) (*wsConn, error) {
-	if !headerHas(r.Header, "Connection", "upgrade") || !headerHas(r.Header, "Upgrade", "websocket") {
+	if r.Method != http.MethodGet || !headerHas(r.Header, "Connection", "upgrade") || !headerHas(r.Header, "Upgrade", "websocket") {
 		http.Error(w, "websocket krävs", http.StatusBadRequest)
 		return nil, errors.New("inte en websocket-förfrågan")
 	}
@@ -130,6 +134,19 @@ func (c *wsConn) ReadMessage() ([]byte, error) {
 		if n > wsMaxMessage {
 			return nil, errors.New("för stort meddelande")
 		}
+		// Tornet svarar på ping med samma innehåll, så en stor ping skulle
+		// låta vem som helst dra trafik från servern (docs/missbruk.md).
+		if op >= 0x8 && (n > wsMaxControl || !fin) {
+			return nil, errors.New("trasig kontrollram")
+		}
+		answer := true
+		if op >= 0x8 || !fin {
+			ok, flood := c.frames.allow(time.Now())
+			if flood {
+				return nil, errors.New("för många ramar")
+			}
+			answer = ok
+		}
 		var mask [4]byte
 		if masked {
 			if _, err := io.ReadFull(c.br, mask[:]); err != nil {
@@ -150,7 +167,9 @@ func (c *wsConn) ReadMessage() ([]byte, error) {
 			c.writeFrame(0x8, nil)
 			return nil, io.EOF
 		case 0x9: // ping
-			c.writeFrame(0xA, payload)
+			if answer {
+				c.writeFrame(0xA, payload)
+			}
 		case 0xA: // pong
 		case 0x0, 0x1, 0x2:
 			msg = append(msg, payload...)

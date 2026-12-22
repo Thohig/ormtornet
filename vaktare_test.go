@@ -786,3 +786,16 @@ func TestVaktareWSRate(t *testing.T) {
 		t.Fatalf("en tredje ny förbindelse: %d", code)
 	}
 }
+
+// Takten för WebSocket går inte att kringgå med en annan metod eller väg.
+func TestVaktareUpgradeOnlyGet(t *testing.T) {
+	_, srv := testVaktare(t, vaktareConfig{})
+	kod, nyckel := createTower(t, srv, "")
+	for _, try := range [][2]string{{"POST", "/ws"}, {"GET", "/intro"}} {
+		code, m := do(t, srv, vReq{method: try[0], path: "/ormtornet/" + kod + try[1], key: nyckel, header: map[string]string{
+			"Connection": "Upgrade", "Upgrade": "websocket", "Sec-WebSocket-Key": "dGhlIHNhbXBsZSBub25jZQ==", "Sec-WebSocket-Version": "13"}})
+		if code != 400 || m["fel"] != errBadReq {
+			t.Errorf("%v: %d %v", try, code, m)
+		}
+	}
+}
