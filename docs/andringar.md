@@ -27,6 +27,29 @@ och kartbiten:
 - OBS-raderna om tangenten vid dörren på den lilla datorn (`#spelkort`
   låg över) kom i två av tre körningar. De undersöks för sig.
 
+### Tangenten vid dörren under ett kort (undersökt, inget ändrat)
+
+OBS-raderna i webbläsarprovet säger att tangenten vid dörren inte går
+att klicka på för att `#spelkort` eller `#storkort` ligger över. Det är
+mätt med en vandrare som spelar ensam med AI-spelare, 20 sekunder per
+runda:
+
+- **Det fanns före grenen.** På 1024 × 700 låg ett kort över minst en
+  tangent i 10 av 20 rundor på main och i 19 av 35 på grenen. Grenen har
+  inte rört stilen, sidan eller kartan.
+- **På den lilla skärmen ligger raden över ens rum.** Spelkortet med
+  två kort till i raden går från x 475 till 990, och ens rum står mitt
+  på kartan vid x 570–620. Då ligger raden över rummet och två eller tre
+  av tangenterna. Rör man ingenting står den kvar i 8 till 16 sekunder.
+  På 1440 × 900 når raden inte rummet; där är det bara det stora kortet
+  mitt på kartan som ligger över, i 5 sekunder.
+- **För en spelare** går inget drag förlorat: pilarna på tangentbordet
+  gäller hela tiden, och ett klick på kortet tar bort det, så att nästa
+  klick träffar tangenten (9 av 9 gånger när kortet väl var borta). Men
+  på en liten skärm ser den som spelar med musen inte sitt rum eller
+  tangenterna förrän hen har klickat bort raden, och ligger ett spelkort
+  bakom ett stort kort krävs två klick.
+
 ### Buggjakten (22 fel rättade)
 
 - **Lobbyn** hänger sig inte på den som står still, gör en sak under
