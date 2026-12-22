@@ -106,7 +106,7 @@ func (g *Game) pickFoe(p *Player, wanted int) *Player {
 // om den sedan går ut ur rummet: ett slag i ryggen.
 func (g *Game) resolveFights(active []*Player) {
 	done := map[*Player]bool{}
-	fought := false
+	fought := map[[2]int]bool{} // rummen där det slogs
 	for _, p := range active {
 		if done[p] || p.Status != statusIn || !isCombatAction(p.Action) || g.monsterAt(p.X, p.Y) != nil {
 			continue
@@ -123,7 +123,7 @@ func (g *Game) resolveFights(active []*Player) {
 			g.ambush(p, foe) // säger bara att pilgrimen inte slår: ingen strid, och ormen märker inget
 			continue
 		}
-		fought = true
+		fought[[2]int{p.X, p.Y}] = true
 		if !g.is(p, "pilgrim") {
 			foe.attackedBy, foe.attackedRound = p.ID, g.round
 		}
@@ -134,8 +134,8 @@ func (g *Game) resolveFights(active []*Player) {
 			g.ambush(p, foe)
 		}
 	}
-	if fought {
-		g.fightStirsSerpent(active)
+	if len(fought) > 0 {
+		g.fightStirsSerpent(active, fought)
 	}
 }
 
@@ -290,11 +290,12 @@ func (g *Game) chronicleHit(a, b *Player, gold int, bakhall bool) {
 }
 
 // fightStirsSerpent: tornet känner när det blöder inuti det. Högst ett nytt
-// vakna-kort per runda.
-func (g *Game) fightStirsSerpent(active []*Player) {
+// vakna-kort per runda. Bara de som står i ett rum där det slogs märker
+// det (docs/bara-det-egna.md).
+func (g *Game) fightStirsSerpent(active []*Player, rooms map[[2]int]bool) {
 	g.stirSerpent()
 	for _, p := range active {
-		if p.Status == statusIn && p.Cellar == 0 && (isCombatAction(p.Action) || len(g.foesHere(p)) > 0) {
+		if p.Status == statusIn && p.Cellar == 0 && rooms[[2]int{p.X, p.Y}] {
 			g.lineCard(p, "ormen", "ror_sig", g.data.Text("kort_golvet"), g.data.Text("pvp_tornet_kanner"), "info", false)
 		}
 	}

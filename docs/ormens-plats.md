@@ -13,7 +13,8 @@ ska inte avgöra vandringen.
   allas avstånd från sina portar (`fri_skillnad`). Avståndet räknas i rum
   (rakt, inte genom dörrarna, som inte finns förrän rummen hittas).
 - Platsen väljs när portarna har lottats, efter vandringens frö. När ormen
-  vaknar kryper den till en ny plats med samma regler.
+  vaknar kryper den till en ny plats med samma regler, men aldrig till ett
+  rum där en vandrare står.
 - Med `plats` `mitten` ligger kammaren som förut inom `spridning` från
   mitten; testerna använder det.
 - Solen: med automatisk sol får vandringen två rundor till för varje rum

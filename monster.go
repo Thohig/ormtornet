@@ -235,9 +235,13 @@ func (g *Game) lynne(m *Monster, p *Player) int {
 }
 
 // seesMonsterAt: vandraren ser varelserna i de rum hen känner, inte i
-// rummen bredvid (docs/bara-det-egna.md).
+// rummen bredvid (docs/bara-det-egna.md), och inte i rum hen bara har
+// fått på kartan av kartbiten (mapOnly) förrän hen har stått där.
 func (g *Game) seesMonsterAt(me *Player, x, y int) bool {
-	return g.knowsRoom(me, x, y)
+	if !g.knowsRoom(me, x, y) {
+		return false
+	}
+	return me == nil || g.phase == phaseEnd || me.mapOnly == nil || !me.mapOnly[y][x]
 }
 
 // monsterVars ger varelsen och val som texterna kan använda. Varelsen har
@@ -505,26 +509,34 @@ func (g *Game) wanderMonsters() {
 }
 
 func (g *Game) monsterViews(me *Player, blind bool) []monsterView {
-	return g.viewsOf(g.monsters, me, blind)
+	return g.viewsOf(g.monsters, me, blind, false)
 }
 
 // fallenViews är varelserna som föll under rundan och som me ser, så att
 // kartan kan låta dem falla. Rundan efter är de borta.
 func (g *Game) fallenViews(me *Player, blind bool) []monsterView {
-	return g.viewsOf(g.fallen, me, blind)
+	return g.viewsOf(g.fallen, me, blind, true)
 }
 
-func (g *Game) viewsOf(ms []*Monster, me *Player, blind bool) []monsterView {
+// viewsOf: i sitt eget rum ser vandraren allt om varelsen. I ett annat
+// känt rum ser hen bara att den står där: inte vad den gör, om den blir
+// träffad, dess liv eller att den faller, som skulle visa vad en annan
+// vandrare gör där (docs/bara-det-egna.md). hereOnly utelämnar de andra
+// rummen helt. När vandringen är slut syns allt.
+func (g *Game) viewsOf(ms []*Monster, me *Player, blind, hereOnly bool) []monsterView {
 	var out []monsterView
 	for _, m := range ms {
-		if !g.seesMonsterAt(me, m.X, m.Y) || (blind && (m.X != me.X || m.Y != me.Y)) {
+		here := g.phase == phaseEnd || (m.X == me.X && m.Y == me.Y)
+		if !g.seesMonsterAt(me, m.X, m.Y) || ((blind || hereOnly) && !here) {
 			continue
 		}
 		t := g.data.monsterType(m.Type)
-		out = append(out, monsterView{
-			ID: m.ID, Name: t.KortBestamd, Glyph: t.Tecken, Type: m.Type, Model: t.Modell, X: m.X, Y: m.Y, HP: m.HP, MaxHP: t.Liv,
-			Did: m.did, Hit: m.hit, New: m.born > 0 && m.born == g.round-1, Weary: g.weary(m, true) > 0,
-		})
+		v := monsterView{ID: m.ID, Name: t.KortBestamd, Glyph: t.Tecken, Type: m.Type, Model: t.Modell, X: m.X, Y: m.Y}
+		if here {
+			v.HP, v.MaxHP = m.HP, t.Liv
+			v.Did, v.Hit, v.New, v.Weary = m.did, m.hit, m.born > 0 && m.born == g.round-1, g.weary(m, true) > 0
+		}
+		out = append(out, v)
 	}
 	return out
 }

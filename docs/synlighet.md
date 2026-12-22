@@ -77,7 +77,11 @@ Du ser bara rum du själv har varit i eller tittat in i.
   in i det, kommer upp ur källaren där eller hittar en hemlig gång dit.
 - Rummen finns fortfarande en gång i tornet. Fällan i ett rum slår bara till
   för den första som går in, och den som kommer efter ser fällans tecken.
-- Varelser syns bara i rum du känner till.
+- Varelser syns bara i rum du känner till. I ett annat rum än ditt eget
+  syns bara att varelsen står där: inte vad den gör, om den blir träffad,
+  dess liv eller att den faller (`viewsOf` i `monster.go`, 2026-12-22).
+  I rum du bara har fått på kartan av kartbiten syns varelserna först när
+  du själv har stått där (`mapOnly`, `seesMonsterAt`).
 - Ljudet för nytt rum spelas bara för den som går in. Loggraden om nya rum
   tas bort.
 - Mörkret döljer fortfarande allt utom rummet du står i.

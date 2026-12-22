@@ -497,6 +497,14 @@ func (g *Game) mapPiece(p *Player) {
 				continue
 			}
 			g.reveal(x, y)
+			if !p.known[y][x] {
+				// Rummet är bara ritat: varelserna där ser hen först när
+				// hen själv har stått i det (seesMonsterAt).
+				if p.mapOnly == nil {
+					p.mapOnly = newGrid[bool](g.size)
+				}
+				p.mapOnly[y][x] = true
+			}
 			p.known[y][x] = true
 		}
 	}

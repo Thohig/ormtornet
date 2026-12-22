@@ -145,7 +145,8 @@ func (g *Game) runTowerEvent(id string) bool {
 		g.sun = max(0, g.sun-max(1, e.Sol))
 		x, y = g.chamber()
 	case "stannar":
-		g.sun = min(g.sunMax, g.sun+max(1, e.Sol))
+		// Hela rundans steg tillbaka, också när solen sjunker fortare (sunStep).
+		g.sun = min(g.sunMax, g.sun+max(1, e.Sol, g.sunSank))
 	case "klirrar":
 		p := g.richest()
 		if p == nil {

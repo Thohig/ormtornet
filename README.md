@@ -425,6 +425,8 @@ sees no more than before.
 
 Every wanderer has their own map. It shows only rooms you have walked
 through yourself, with the marks of the traps and the creatures in them.
+Of a creature in another room you see only that it stands there, not what
+it does, its life or that it falls.
 The rooms still exist only once in the tower: a trap springs only on the
 first to go in, and whoever comes after sees the mark. The sound of a new
 room is heard only by the one who went in, and the tower does not tell

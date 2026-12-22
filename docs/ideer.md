@@ -42,6 +42,11 @@ sedan 2026-12-13, när spelledaren, värdsidan och de invigda togs bort
    och som man kan sälja eller ta. *Tveksam:* kistan med två lås gör redan
    något liknande.
 
+21. **Varelsen som man minns den.** En varelse i ett annat känt rum syns
+    bara stå där (2026-12-22), men när den försvinner ur rummet vet man
+    ändå att något hände där. Att täppa den luckan kräver att var och en
+    minns varelsen som hen senast såg den.
+
 ## Vandrarna mot varandra
 
 6. **Falska spår.** Ett föremål som lämnar spår åt fel håll. Spåren i

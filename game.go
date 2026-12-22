@@ -368,6 +368,7 @@ type Player struct {
 	heard     []string        // det vandraren har hört under rundan (sounds.go)
 	trapNow   string          // fällan som slog till mot vandraren under rundan; loggen har redan sagt det (here.go)
 	known     [][]bool        // rum vandraren själv har varit i, det enda den ser på kartan
+	mapOnly   [][]bool        // rum hen bara har fått på kartan av kartbiten och inte stått i (mapPiece)
 	described [][]bool        // rummen hen har fått beskrivna (firstLook i here.go)
 	oldRoom   *roomView       // kammarens nya rum som vandraren minns det (rememberRoom)
 	dowsed    map[int]bool    // rum slagrutan redan har dragit mot (dowse i items.go), y*size+x
@@ -517,6 +518,7 @@ type Game struct {
 	books        []goldBook // allas guldbok, när vandringen är slut (guldbok.go)
 
 	graceUsed bool // porten har redan väntat på den som bär timglaset
+	sunSank   int  // så mycket solen sjönk den här rundan, för händelsen Klockan stannar (runTowerEvent)
 	sunFaster bool // solen sjunker fortare, eftersom många är ute eller döda (sunStep)
 	// chamberX och chamberY är kammarens rum; chamberMoved att ormen har
 	// flyttat den, så att rummet har de dörrar det redan hade.
@@ -1321,7 +1323,7 @@ func (g *Game) placeAtCorner(p *Player) {
 	p.HP = g.maxHP(p)
 	p.Seen, p.seenOrder, p.clueLevel = map[string]bool{}, nil, 0
 	p.Potions, p.Stuck, p.Cellar, p.Poison, p.Dark, p.Whet, p.Skin = 0, 0, 0, 0, 0, 0, 0
-	p.known, p.described = newGrid[bool](g.size), newGrid[bool](g.size)
+	p.known, p.described, p.mapOnly = newGrid[bool](g.size), newGrid[bool](g.size), nil
 	p.items = nil
 	p.safeDraw, p.trapSight = false, false
 	p.banked, p.pulled, p.pullOffer, p.pullTarget = 0, false, 0, 0
@@ -1342,6 +1344,9 @@ func (g *Game) placeAtCorner(p *Player) {
 func (g *Game) noteRoom(p *Player) {
 	if p.Status == statusIn && p.Cellar == 0 && g.inBounds(p.X, p.Y) {
 		p.known[p.Y][p.X] = true
+		if p.mapOnly != nil {
+			p.mapOnly[p.Y][p.X] = false
+		}
 		if v := p.oldRoom; v != nil && v.X == p.X && v.Y == p.Y {
 			p.oldRoom = nil // nu ser hen att det är kammaren
 		}
@@ -1708,7 +1713,7 @@ func (g *Game) drawCorners() {
 		i++
 		cn := g.corners()[p.Corner]
 		p.X, p.Y = cn.x, cn.y
-		p.known, p.described = newGrid[bool](g.size), newGrid[bool](g.size)
+		p.known, p.described, p.mapOnly = newGrid[bool](g.size), newGrid[bool](g.size), nil
 		g.reveal(cn.x, cn.y)
 	}
 }
@@ -1977,11 +1982,11 @@ func (g *Game) resolve() {
 	g.tellRooms()
 	g.hearing = false
 
-	g.sun -= g.sunStep()
-	if g.sun < 0 {
-		g.sun = 0
-	}
+	before := g.sun
+	g.sun = max(0, g.sun-g.sunStep())
+	g.sunSank = before - g.sun
 	g.towerEventTick()
+	g.sunSank = 0
 	g.replayNote()
 	g.summarize(snap, wakes)
 	g.snap = nil

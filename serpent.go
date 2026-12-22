@@ -137,6 +137,16 @@ func (g *Game) wakeRisk() int {
 	return (wake*100 + len(deck)/2) / len(deck)
 }
 
+// deckHasSleep är sant om leken har något kort som inte väcker ormen.
+func (g *Game) deckHasSleep() bool {
+	for _, id := range g.deck {
+		if c := g.data.card(id); c != nil && !c.Vaknar {
+			return true
+		}
+	}
+	return false
+}
+
 // take låter spelaren ta en näve skatt och drar ett ormkort.
 func (g *Game) take(p *Player) {
 	if g.rooms[p.Y][p.X].Kind != "kammare" {
@@ -146,7 +156,10 @@ func (g *Game) take(p *Player) {
 		g.buildDeck()
 	}
 	i := g.rng.IntN(len(g.deck))
-	i = g.flute(p, i)
+	// Flöjten spelas inte när klockslagets säkra näve ändå skyddar.
+	if !(p.safeDraw && g.deckHasSleep()) {
+		i = g.flute(p, i)
+	}
 	// Ormens skinn: ormen känner lukten, och ibland väcker näven den.
 	if p.has("skinn") != nil && g.curse(p, "skinn") && g.rng.Float64() < 0.25 {
 		for j, id := range g.deck {
@@ -364,6 +377,17 @@ func (g *Game) moveChamber() {
 	spots := g.chamberSpots(ox, oy)
 	if len(spots) == 0 || (len(spots) == 1 && spots[0] == [2]int{ox, oy}) {
 		return
+	}
+	// Aldrig in i ett rum där en vandrare står: hen skulle stå i kammaren
+	// utan att ha gått dit. Finns inget annat rum gäller den gamla regeln.
+	var free [][2]int
+	for _, s := range spots {
+		if !g.playerIn(s[0], s[1]) {
+			free = append(free, s)
+		}
+	}
+	if len(free) > 0 {
+		spots = free
 	}
 	n := spots[g.rng.IntN(len(spots))]
 
