@@ -1,5 +1,6 @@
 // Provar att felet efter Starta ett nytt torn står kvar i salen när den
-// ritas om (web/salen.js), mot ett låtsat DOM:
+// ritas om, och att salen säger till när takten har stoppat frågan om
+// tornen (429), mot ett låtsat DOM (web/salen.js):
 //
 //   node verktyg/salen.prov.mjs
 //
@@ -28,6 +29,9 @@ const document = {
 const timers = [];
 let nu = 1000000;
 let svar = "for_manga";
+// Det tornväktaren svarar på frågan om tornen: listan, for_manga när
+// takten stoppade frågan (429, web/natet.js) eller null när den inte svarar.
+let tornen = { torn: [], plats: 5 };
 const ctx = {
   document, console, performance,
   Date: { now: () => nu },
@@ -37,7 +41,7 @@ const ctx = {
   PageLang: { onChange() {} }, MapView: { PLAYER_COLORS: [] },
 };
 ctx.window = { Natet: { kod: "", molnet: {
-  salen: async () => ({ torn: [], plats: 5 }),
+  salen: async () => tornen,
   senaste: () => "",
   nytt: async () => {
     if (svar) throw new Error(svar);
@@ -78,6 +82,38 @@ svar = "";
 await els.get("salenNytt").onclick();
 tick();
 ska("efter ett försök som gick", note(), "");
+
+// Takten stoppar frågan om tornen (429): salen säger det, och inte att
+// tornen inte svarar eller att det är fullt. Listan och platserna från
+// förra svaret står kvar, och raden går bort när frågan går igen.
+const fraga = async () => {
+  timers.findLast((x) => x.ms === 5000).f();
+  await new Promise((r) => setTimeout(r, 10));
+};
+nu += 60000;
+tornen = { torn: [], plats: 0 };
+await fraga();
+ska("fullt", note(), "salen_fullt");
+tornen = { torn: [], plats: 5 };
+await fraga();
+tornen = { for_manga: true };
+await fraga();
+ska("429 på frågan om tornen", note(), "natet_moln_for_manga");
+tick();
+ska("429, efter en omritning", note(), "natet_moln_for_manga");
+// Felet efter Starta ett nytt torn går före, så länge det står.
+svar = "start";
+await els.get("salenNytt").onclick();
+ska("429 och ett fel efter Starta", note(), "intro_moln_fel");
+nu += 60000;
+tick();
+ska("429 när felet har gått ut", note(), "natet_moln_for_manga");
+tornen = null;
+await fraga();
+ska("tornväktaren svarar inte", note(), "salen_svarar_inte");
+tornen = { torn: [], plats: 5 };
+await fraga();
+ska("frågan går igen", note(), "");
 
 if (fel) process.exit(1);
 console.log("salen.prov: allt gick");

@@ -27,6 +27,33 @@ och kartbiten:
 - OBS-raderna om tangenten vid dörren på den lilla datorn (`#spelkort`
   låg över) kom i två av tre körningar. De undersöks för sig.
 
+### Tre ändringar på sidan provade i en webbläsare
+
+Inget i spelet är ändrat. De tre ändringarna från buggjakten som bara
+hade gått genom webbläsarprovet är provade för hand, mot sidan byggd som
+för Pages (`verktyg/bygg-sida.sh`) och en tornväktare med molnets gränser
+på en annan adress:
+
+- **429 i salen:** när takten stoppar `GET /ormtornet/torn` står "För
+  många försök från ditt nät …" i salen, och raden går bort när frågan
+  går igen. Sidan får läsa svaret från en annan adress; det blir inte
+  "tornen svarar inte". Fallet står nu i `verktyg/salen.prov.mjs`,
+  som också provar att felet efter Starta ett nytt torn går före och
+  att listan står kvar. Provet faller utan rättningen.
+- **Felet efter Starta ett nytt torn** (det tredje tornet från samma
+  adress) står kvar i drygt åtta sekunder, och går bort direkt när man
+  väljer ett annat torn och trycker Kliv in.
+- **Stormen på väg in i ett torn:** med en länk till ett torn och en
+  server som dröjer fyra sekunder startar varken klick eller Enter
+  stormen medan sidan ansluter. Ett klick medan sidan ännu väntar på
+  tornets svar om introt startar den, och den stillas när svaret kommer.
+  Med koden från main startar samma klick stormen, och ingen stillar den.
+
+Sett på vägen, inte rättat: en server som tar emot förbindelsen men
+aldrig svarar lämnar sidan på introt utan knapp, och en storm som har
+startats där fortsätter (frågan om introt till tornet har ingen
+tidsgräns, `web/natet.js`). Det fanns före grenen.
+
 ### Tangenten vid dörren under ett kort (undersökt, inget ändrat)
 
 OBS-raderna i webbläsarprovet säger att tangenten vid dörren inte går
