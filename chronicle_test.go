@@ -69,8 +69,9 @@ func TestChronicle(t *testing.T) {
 	}
 }
 
-// Den som dör ser sin egen vandring, men inget om de andra utom hur många
-// som är kvar. Den som lever ser den inte förrän vandringen är slut.
+// Den som dör ser sin egen vandring, men inget om de andra, inte heller
+// hur många som är kvar (docs/bara-det-egna.md). Den som lever ser den
+// inte förrän vandringen är slut.
 func TestJourneyForTheDead(t *testing.T) {
 	g, a, b := startTwo(t)
 	pa, pb := a.player, b.player
@@ -89,7 +90,7 @@ func TestJourneyForTheDead(t *testing.T) {
 	if !strings.Contains(st.Journey.Death, "Bo dog av pilar ur små hål i väggen") {
 		t.Errorf("döden: %q", st.Journey.Death)
 	}
-	if st.Journey.In != 1 || st.Journey.Out != 0 {
+	if st.Journey.In != 0 || st.Journey.Out != 0 {
 		t.Errorf("kvar %d, ute %d", st.Journey.In, st.Journey.Out)
 	}
 	if !strings.Contains(st.Journey.Stats, "Bo:") {

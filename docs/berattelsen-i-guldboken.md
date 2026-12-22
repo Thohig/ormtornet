@@ -113,7 +113,11 @@ vinnarens bok, som höjdpunkten i slutet.
 - `guld` under varje slag i `spelkort.berattelse` säger vilka av
   guldbokens slag höjdpunkten redan berättar i samma runda: slaget med
   byte (`slag`, `slagen`), den dödes guld (`dod_guld`), löst guld
-  (`lost`, `lost_orm`) och döden när den döda bar guld (`tappade`). Har
+  (`lost`, `lost_orm`) och döden när den döda bar guld (`tappade`). För
+  slaget och den dödes guld gäller det bara raden med samma motpart
+  (`goldTold`): den som slog och blev slagen i samma runda har båda i
+  boken. Fick tjuven mer än den döde bar säger höjdpunkten det också
+  (`kronika_guld_kvar_mer`). Har
   allt guld redan berättats står inget stycke om guldets väg, och inte
   heller "Hen hittade aldrig något guld".
 - `berattelse` i tillståndet, `storyIntro`, `storyEnd`, rubriken

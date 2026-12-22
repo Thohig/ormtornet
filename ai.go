@@ -27,6 +27,9 @@ type botBrain struct {
 	seen map[int]botSeen
 	// warm är värmen AI:n har känt i rummen (varme.go).
 	warm map[pos]warmObs
+	// way är rummen AI:n har gått genom i tur och ordning, utan slingor,
+	// så att den i mörkret kan treva sig tillbaka samma väg (botGrope).
+	way []pos
 }
 
 // AddBots fyller upp till n lediga platser med datorspelare, från sista
@@ -319,6 +322,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	st.Sun = g.sunRoundsLeft()
 	pers := p.bot.pers
 	here := pos{p.X, p.Y}
+	p.bot.walked(here)
 	bm := explore(g.botRng, &st, here)
 	bm.dropBlocked(p.bot.blocked, g.round)
 	room, known := bm.rooms[here]
@@ -491,6 +495,12 @@ func (g *Game) botDecide(p *Player) (string, int) {
 		return dirLetter[d], 0
 	}
 
+	// I mörkret syns inga dörrar, men den som trevar kommer fram ändå.
+	if p.Dark > 0 && !g.seesDoorsInDark(p) && p.Stuck == 0 {
+		out := p.Treasure > 0 || hurt || st.Sun <= 2*g.size
+		return dirLetter[g.botGrope(p, out)], 0
+	}
+
 	// Ingen väg framåt: gå åt något håll, eller vänta.
 	if known {
 		var doors []Dir
@@ -504,6 +514,46 @@ func (g *Game) botDecide(p *Player) (string, int) {
 		}
 	}
 	return actWait, 0
+}
+
+// walked skriver in rummet AI:n står i på vägen den har gått. Ett rum den
+// redan har på vägen kortar vägen dit, och ett rum som inte ligger intill
+// det förra (ett fall, ett kast ur kammaren) börjar en ny väg.
+func (b *botBrain) walked(here pos) {
+	for i, q := range b.way {
+		if q == here {
+			b.way = b.way[:i+1]
+			return
+		}
+	}
+	if n := len(b.way); n > 0 && abs(b.way[n-1].x-here.x)+abs(b.way[n-1].y-here.y) != 1 {
+		b.way = nil
+	}
+	b.way = append(b.way, here)
+}
+
+// botGrope väljer en riktning i mörkret, där AI:n som en människa inte
+// ser dörrarna: tillbaka genom dörren den kom in, när den vill ut och
+// minns vägen, och annars en riktning på måfå ur fröet. Den som inte
+// vill ut prövar inte porten.
+func (g *Game) botGrope(p *Player, out bool) Dir {
+	if n := len(p.bot.way); out && n >= 2 {
+		back := p.bot.way[n-2]
+		for d := North; d <= West; d++ {
+			if p.X+dirDX[d] == back.x && p.Y+dirDY[d] == back.y {
+				return d
+			}
+		}
+	}
+	room := &g.rooms[p.Y][p.X]
+	var dirs []Dir
+	for d := North; d <= West; d++ {
+		if !out && room.HasExit && room.Exit == d {
+			continue
+		}
+		dirs = append(dirs, d)
+	}
+	return dirs[g.botRng.IntN(len(dirs))]
 }
 
 // botTakeChance är chansen att datorspelaren tar en näve i kammaren, efter

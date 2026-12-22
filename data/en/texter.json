@@ -1204,6 +1204,9 @@
     "kronika_guld_kvar": [
       "{namn} picked up the {guld} gold that {dod} had carried."
     ],
+    "kronika_guld_kvar_mer": [
+      "There was {guld} gold more, for one who knew where the dead hide the best of it."
+    ],
     "kronika_kammaren": [
       "{namn} reached the treasure chamber first."
     ],

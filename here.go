@@ -345,9 +345,14 @@ func (g *Game) hereParts(p *Player) []herePart {
 	if r.goldBy != 0 && r.goldBy != p.ID && len(r.gold) == 0 {
 		other("guld_taget", g.data.Text("har_guld_taget"))
 	}
-	for i, id := range r.items {
+	// Nyckeln är föremålet och vilket i ordningen av samma slag det är,
+	// inte platsen i listan: tas ett annat föremål ligger det här kvar
+	// och är inte nytt.
+	same := map[string]int{}
+	for _, id := range r.items {
 		if t := g.data.itemType(id); t != nil {
-			other("foremal:"+strconv.Itoa(i)+":"+id, g.data.Text("har_foremal", "foremal", t.found()))
+			other("foremal:"+id+":"+strconv.Itoa(same[id]), g.data.Text("har_foremal", "foremal", t.found()))
+			same[id]++
 		}
 	}
 	// Värmen från ormen står sist (varme.go).

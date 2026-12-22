@@ -1259,6 +1259,9 @@
     "kronika_guld_kvar": [
       "{namn} tog upp guldet som {dod} hade burit, {guld} guld."
     ],
+    "kronika_guld_kvar_mer": [
+      "Där fanns {guld} guld till, för den som visste var de döda gömmer det bästa."
+    ],
     "kronika_kammaren": [
       "{namn} nådde skattkammaren först."
     ],

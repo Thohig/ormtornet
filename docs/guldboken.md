@@ -71,8 +71,9 @@ placeringens ordning, och den skickas som `guldbok` i tillståndet:
   fångsten pekas ut (`gb_storst`, `gb_storst_av`), och efter en förlust
   står vad som var kvar (`gb_kvar`). Ändringar som en höjdpunkt redan har
   berättat i samma runda hoppas över (`guld` under slagen i
-  `spelkort.berattelse`), och har allt redan berättats står inget stycke
-  här. Utan guld står `gb_aldrig`. Det sista (`slut`) är slutet: det porten lade till, vem som tog upp guldet efter den
+  `spelkort.berattelse`; för ett slag och den dödes guld bara raden med
+  samma motpart, så att ett annat slag i samma runda står kvar), och har
+  allt redan berättats står inget stycke här. Utan guld står `gb_aldrig`. Det sista (`slut`) är slutet: det porten lade till, vem som tog upp guldet efter den
   som dog, att guldet blev kvar i tornet (`gb_kvar_slut`, också för den
   som står som förlorad när solen har gått ner, sedan provspelet
   2026-11-26), summan och placeringen för den som kom ut med guld.

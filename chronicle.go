@@ -210,8 +210,8 @@ type journeyView struct {
 	Stats  string         `json:"siffror"`
 	Cards  []cardTag      `json:"kort,omitempty"`     // ormkorten vandraren har dragit
 	Last   *gameCard      `json:"slutkort,omitempty"` // vandringens sista kort: ute, död eller kvar
-	In     int            `json:"inne"`               // vandrare kvar i tornet
-	Out    int            `json:"ute"`                // vandrare som har gått ut
+	In     int            `json:"inne"`               // vandrare kvar i tornet, bara i slutet
+	Out    int            `json:"ute"`                // vandrare som har gått ut, bara i slutet
 }
 
 func (g *Game) journeyOf(me *Player) *journeyView {
@@ -221,6 +221,11 @@ func (g *Game) journeyOf(me *Player) *journeyView {
 	v := &journeyView{Rounds: me.journal, Death: me.death, Stats: g.statsLine(me), Cards: g.cardTags(me), Last: me.lastCard}
 	if v.Rounds == nil {
 		v.Rounds = []journeyRound{}
+	}
+	// Under vandringen vet man inte vilka av de andra som lever eller har
+	// gått ut (docs/bara-det-egna.md): talen står bara i slutet.
+	if g.phase != phaseEnd {
+		return v
 	}
 	for _, p := range g.players {
 		if p == nil {

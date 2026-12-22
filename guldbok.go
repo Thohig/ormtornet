@@ -50,11 +50,13 @@ type goldBook struct {
 	Rows  []goldRow   `json:"rader"`
 }
 
-// goldTold är en ändring av guldet som en höjdpunkt redan berättar: rundan
-// och guldbokens slag.
+// goldTold är en ändring av guldet som en höjdpunkt redan berättar: rundan,
+// guldbokens slag och den andra (radens namn), så att en annan ändring av
+// samma slag i samma runda står kvar i guldets väg.
 type goldTold struct {
 	round int
 	kind  string
+	name  string
 }
 
 // goldVars är radens variabler med guldet som ett positivt tal.
@@ -129,7 +131,7 @@ func (g *Game) goldStory(p *Player, r resultView) []storyPart {
 			continue
 		}
 		had = true
-		if !told[goldTold{e.round, e.kind}] {
+		if !told[goldTold{e.round, e.kind, varOf(e.vars, "namn")}] {
 			road = append(road, e)
 		}
 	}

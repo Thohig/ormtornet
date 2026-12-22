@@ -343,13 +343,35 @@ func (g *Game) storyHighlights(p *Player, told map[goldTold]bool) []storyPart {
 		}
 		said[shape] = true
 		guld := k.Guld
+		// Tjuven fick mer än den döde bar (pickUpGold).
+		if mer := varOf(e.vars, "mer"); mer != "" {
+			text += " " + g.data.Text("kronika_guld_kvar_mer", "guld", mer)
+		}
 		if burit := varOf(e.vars, "burit"); burit != "" {
 			text += " " + g.data.Text("ber_dod_guld", "guld", burit)
 		} else if k.ID == "dod" {
 			guld = nil // döden säger inget om guldet utan burit
 		}
 		for _, kind := range guld {
-			told[goldTold{e.round, kind}] = true
+			// Höjdpunkten berättar bara p:s egen rad med den andra i
+			// händelsen: slaget hen slog eller slaget hen fick, inte ett
+			// annat slag i samma runda.
+			var other string
+			switch kind {
+			case "slag":
+				if e.who != p.Name {
+					continue
+				}
+				other = varOf(e.vars, "offer")
+			case "slagen":
+				if varOf(e.vars, "offer") != p.Name {
+					continue
+				}
+				other = e.who
+			case "dod_guld":
+				other = varOf(e.vars, "dod")
+			}
+			told[goldTold{e.round, kind, other}] = true
 		}
 		if k.Flera != "" && count[c.kind] > 1 && lastOf[c.kind] == ci {
 			text += " " + g.data.Text(k.Flera, "antal", g.tal(count[c.kind]))

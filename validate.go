@@ -205,7 +205,11 @@ func (d *Data) validate() []string {
 	for _, k := range []string{"mynt", "dryck", "dryck_inte", "dryck_doft", "gang", "del", "tjuv",
 		"rubrik_kallan", "kallan", "rubrik_kista", "kista", "rubrik_fjall", "fjall", "rubrik_sten", "sten",
 		"rubrik_kalla_guldet", "kalla_guldet", "rubrik_boet", "boet", "boet_arg",
-		"rubrik_fallucka", "fallucka", "fallucka_rep", "ormtjusare_vakna", "ormtjusare_sova"} {
+		"rubrik_fallucka", "fallucka", "fallucka_rep", "ormtjusare_vakna", "ormtjusare_sova",
+		"rubrik_handen", "handen", "handen_tom", "rubrik_skal", "skal", "skal_tagen",
+		"rubrik_nisch", "nisch", "nisch_vila", "rubrik_kartbit", "kartbit", "rubrik_bryne", "bryne",
+		"rubrik_gomstalle", "gomstalle", "gomstalle_gomt", "gomstalle_hamtat", "gomstalle_annan",
+		"rubrik_skinnet", "skinnet", "rubrik_ljuset", "ljuset", "ljuset_andra", "ljuset_inte"} {
 		if len(d.Leken.Texter[k]) == 0 {
 			bad("leken.json", "texter: %q saknas", k)
 		}
@@ -319,6 +323,10 @@ func (d *Data) validate() []string {
 	for _, t := range d.Monster.Typer {
 		if strings.TrimSpace(t.Bok) == "" {
 			bad("monster.json", "varelsen %q: bok, hur den är för Vandrarens bok, saknas", t.ID)
+		}
+		// Utan dyker_upp står varelsen inte på rumskortet (hereParts).
+		if len(t.DykerUpp) == 0 {
+			bad("monster.json", "varelsen %q: dyker_upp saknas", t.ID)
 		}
 	}
 	for lvl, w := range a.Forandring.Fallvikter {

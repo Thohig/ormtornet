@@ -102,7 +102,15 @@ func (g *Game) pickUpGold(p *Player) {
 			text += " " + g.data.Text("klass_tjuv_dod_guld", "antal", strconv.Itoa(extra))
 		}
 		g.cardLog(p, gameCard{Slag: "guld", Bild: "guld", Rubrik: g.data.Text("kort_guld_kvar"), Text: text})
-		g.chronicle("kronika_guld_kvar", "namn", p.Name, "dod", l.name, "guld", n)
+		if extra > 0 {
+			// Krönikan säger också det tjuven fick utöver det den döde
+			// bar, så att summan går ihop i boken och på placeringen.
+			mer := strconv.Itoa(extra)
+			g.chronicle("kronika_guld_kvar", "namn", p.Name, "dod", l.name, "guld", n, "mer", mer)
+			g.chron[len(g.chron)-1].text += " " + g.data.Text("kronika_guld_kvar_mer", "guld", mer)
+		} else {
+			g.chronicle("kronika_guld_kvar", "namn", p.Name, "dod", l.name, "guld", n)
+		}
 		if dead := g.playerByID(l.by); dead != nil {
 			dead.goldTakenBy = append(dead.goldTakenBy, p.ID)
 		}
