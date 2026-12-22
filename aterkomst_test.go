@@ -5,6 +5,21 @@ import (
 	"time"
 )
 
+// stopTimers stoppar tornets tidtagare när provet är slut, så att ingen
+// går ut under nästa prov.
+func stopTimers(t *testing.T, g *Game) {
+	t.Cleanup(func() {
+		g.mu.Lock()
+		defer g.mu.Unlock()
+		for _, tm := range []*time.Timer{g.leaveTimer, g.stillTimer} {
+			if tm != nil {
+				tm.Stop()
+			}
+		}
+		g.leaveTimer, g.stillTimer = nil, nil
+	})
+}
+
 // waitPhase väntar högst d på att tornet kommer till fasen.
 func waitPhase(g *Game, phase string, d time.Duration) bool {
 	for end := time.Now().Add(d); time.Now().Before(end); time.Sleep(10 * time.Millisecond) {
@@ -52,6 +67,7 @@ func TestStillAgainAfterCountdown(t *testing.T) {
 // väntan startar inte vandringen strax efter ett nytt avbrott.
 func TestLeaveWaitFromLastLeave(t *testing.T) {
 	g := walkinGame(t)
+	stopTimers(t, g)
 	g.leaveWait = 300 * time.Millisecond
 	a, b := testClient(), testClient()
 	g.Join(a, "Alva")
@@ -80,6 +96,7 @@ func TestLeaveWaitFromLastLeave(t *testing.T) {
 // vandrare för att den första väntan går ut.
 func TestLeaveWaitFromLastLeaveEnd(t *testing.T) {
 	g := walkinGame(t)
+	stopTimers(t, g)
 	g.leaveWait = 300 * time.Millisecond
 	a := testClient()
 	g.Join(a, "Alva")

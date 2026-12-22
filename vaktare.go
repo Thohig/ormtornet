@@ -229,6 +229,20 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		h.Set("Access-Control-Allow-Origin", origin)
 		h.Set("Vary", "Origin")
 	}
+	// Förhandsfrågan svarar före takten: ett 429 på den kan webbläsaren
+	// inte läsa, och frågan efter den räknas ändå.
+	if r.Method == http.MethodOptions {
+		if !allowed {
+			vError(w, http.StatusForbidden, errOrigin)
+			return
+		}
+		h := w.Header()
+		h.Set("Access-Control-Allow-Methods", "GET, POST")
+		h.Set("Access-Control-Allow-Headers", "Content-Type, X-Ormtornet, "+headerKey)
+		h.Set("Access-Control-Max-Age", "600")
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
 	// Takten per adress (takt.go, docs/missbruk.md). En WebSocket räknas
 	// när den öppnas, eftersom varje ny vandrare i ett torn får alla andra
 	// där att få ett meddelande; sedan begränsar tornet det som skickas på
@@ -248,18 +262,6 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		cw := &countWriter{ResponseWriter: w}
 		defer func() { v.spendBytes(ip, cw.n) }()
 		w = cw
-	}
-	if r.Method == http.MethodOptions {
-		if !allowed {
-			vError(w, http.StatusForbidden, errOrigin)
-			return
-		}
-		h := w.Header()
-		h.Set("Access-Control-Allow-Methods", "GET, POST")
-		h.Set("Access-Control-Allow-Headers", "Content-Type, X-Ormtornet, "+headerKey)
-		h.Set("Access-Control-Max-Age", "600")
-		w.WriteHeader(http.StatusNoContent)
-		return
 	}
 	if rest == "halsa" && r.Method == http.MethodGet {
 		v.health(w, r.URL.Query().Has("detaljer") && fromThisMachine(r))

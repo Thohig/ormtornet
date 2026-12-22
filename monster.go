@@ -526,7 +526,7 @@ func (g *Game) fallenViews(me *Player, blind bool) []monsterView {
 func (g *Game) viewsOf(ms []*Monster, me *Player, blind, hereOnly bool) []monsterView {
 	var out []monsterView
 	for _, m := range ms {
-		here := g.phase == phaseEnd || (m.X == me.X && m.Y == me.Y)
+		here := g.phase == phaseEnd || (m.X == me.X && m.Y == me.Y && me.Status == statusIn && me.Cellar == 0)
 		if !g.seesMonsterAt(me, m.X, m.Y) || ((blind || hereOnly) && !here) {
 			continue
 		}

@@ -216,3 +216,33 @@ func TestClockStopsTheFasterSun(t *testing.T) {
 		t.Fatalf("solen 10 -> %d fast klockan stannade", g.sun)
 	}
 }
+
+// Den som är i källarvalven under rummet, eller har gått ut genom det, står
+// inte där och ser inte striden.
+func TestCreatureUnseenFromCellarAndOutside(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	putInRoom(g, pa, 5, 5)
+	putInRoom(g, pb, 5, 5)
+	g.addMonster(g.data.monsterType("yngel"), 5, 5)
+	m := g.monsterAt(5, 5)
+	m.did, m.hit = actAttack, true
+	g.fallen = []*Monster{{ID: 900, Type: "yngel", X: 5, Y: 5, did: actAttack}}
+	check := func(what string) {
+		t.Helper()
+		st := g.stateFor(pa)
+		for _, v := range st.Monsters {
+			if v.Did != "" || v.Hit || v.HP != 0 {
+				t.Errorf("%s: ser vad varelsen gör: %+v", what, v)
+			}
+		}
+		if len(st.Fallen) != 0 {
+			t.Errorf("%s: ser varelsen falla", what)
+		}
+	}
+	pa.Cellar = 2
+	check("i källarvalven")
+	pa.Cellar = 0
+	pa.Status = statusOut
+	check("ute")
+}

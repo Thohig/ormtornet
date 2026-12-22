@@ -218,6 +218,13 @@ func TestBotGropesInTheDark(t *testing.T) {
 		g, a, _ := startTwo(t)
 		p := a.player
 		p.bot = &botBrain{pers: &g.data.AI.Personligheter[0]}
+		// Vägen går genom dörrar: AI:n minns bara en sådan väg.
+		for x := 2; x <= 4; x++ {
+			g.reveal(x, 4)
+		}
+		for x := 2; x < 4; x++ {
+			g.rooms[4][x].Doors[East], g.rooms[4][x+1].Doors[West] = true, true
+		}
 		putInRoom(g, p, 2, 4)
 		g.botDecide(p)
 		putInRoom(g, p, 3, 4)
@@ -263,6 +270,35 @@ func TestBotGropesInTheDark(t *testing.T) {
 	for range 60 {
 		if act, _ := g.botDecide(p); act == dirLetter[c.exit] {
 			t.Fatalf("AI:n trevade ut genom porten utan att vilja ut")
+		}
+	}
+}
+
+// Med lite guld och hela dagen kvar trevar AI:n inte ut genom porten.
+func TestBotDoesNotGropeOutEarly(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	p.bot = &botBrain{pers: &g.data.AI.Personligheter[0]}
+	var x, y int
+	found := false
+	for yy := range g.rooms {
+		for xx := range g.rooms[yy] {
+			if g.rooms[yy][xx].HasExit && !found {
+				x, y, found = xx, yy, true
+			}
+		}
+	}
+	if !found {
+		t.Skip("inget portrum byggt")
+	}
+	putInRoom(g, p, x, y)
+	p.Dark, p.Treasure = 4, 1
+	g.sun = 4 * g.size
+	exit := dirLetter[g.rooms[y][x].Exit]
+	for range 60 {
+		p.bot.way = nil
+		if act, _ := g.botDecide(p); act == exit {
+			t.Fatalf("AI:n trevade ut genom porten (%s) med 1 guld och hela dagen kvar", act)
 		}
 	}
 }

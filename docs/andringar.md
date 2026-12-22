@@ -6,6 +6,57 @@ spelar.
 
 ## 2026-12-22
 
+### Buggjakten (22 fel rättade)
+
+- **Lobbyn** hänger sig inte på den som står still, gör en sak under
+  nedräkningen och sedan står still igen.
+- **Väntan på den som har gått** räknas från det senaste avbrottet. Två
+  avbrott inom tio sekunder kunde starta vandringen utan en, eller i
+  slutet ta ens placering, guldbok och repris.
+- **Rundan avgörs genast** när den som kommer tillbaka redan har valt.
+- **Det som händer i ett annat rum syns inte.** En varelse i ett rum du
+  känner men inte står i syns bara stå där: inte att den anfaller eller
+  blir träffad, inte dess liv och inte att den faller. Det gäller också
+  den som är i källarvalven eller har gått ut. Kvar: en varelse som
+  försvinner ur ett känt rum visar ändå att något hände (idé 21 i
+  docs/ideer.md).
+- **Kartbiten** ritar rummen runt dig, men varelserna där syns först när
+  du själv har stått i rummet.
+- **Golvet rycker till** efter en strid mellan vandrare bara för dem i
+  rummet där det slogs.
+- **Kammaren** flyttar aldrig in i ett rum där en vandrare står.
+- **Den sövande flöjten** går inte åt på en näve som klockslaget redan
+  har gjort säker.
+- **Klockan stannar** håller solen still också när den sjunker två
+  handsbredder per runda.
+- **Din vandring** skickar inte längre hur många som är inne och ute
+  under vandringen.
+- **Guldboken** har båda slagen för den som slog någon och blev slagen
+  av en annan i samma runda, och tjuvens bok säger hela summan hen tog
+  efter en död.
+- **Rumskortet:** ett föremål som ligger kvar när någon tar ett annat
+  står inte som nytt.
+- **AI-spelarna står inte still i mörkret:** de trevar sig tillbaka
+  samma väg när de vill ut, och prövar annars en riktning. Porten prövar
+  bara den som skulle gå ut också i ljus.
+- **Kontrollen av `data/`** säger till när en text saknas för rummens
+  nyare kort eller när en varelse saknar `dyker_upp`.
+- **Salen:** felet efter Starta ett nytt torn står kvar i åtta sekunder
+  eller tills du kliver in eller försöker igen, och den som frågar för
+  ofta får veta det i stället för att tornen "inte svarar".
+- **Kliv in** (`POST /ormtornet/kliv-in`) räknas per adress när den
+  öppnar ett torn: två samtidigt och fem i timmen.
+- **Rätt språk** på felskärmen och i salen för den som öppnar en länk
+  till ett torn som är borta.
+- **Rundans kort** står kvar efter Ormen vaknar när draget redan är
+  valt.
+- **Stormen** startar inte när man klickar medan sidan går in i ett
+  torn.
+- **H och ?** gäller bara på spelskärmen.
+
+Regelversionen är inte uppräknad. Kammaren, klockan och flöjten är de
+ändringar som märks i reglerna.
+
 ### De små felen (buggrättning, steg 4)
 
 - **Föremålen:** rökpulvret går inte åt när man sitter fast eller möter

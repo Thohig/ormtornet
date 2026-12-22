@@ -19,6 +19,8 @@ const Salen = (() => {
   let room = 1; // lediga platser för nya torn
   let fetchedAt = 0;
   let failed = false;
+  // tooMany: takten stoppade frågan om tornen (429).
+  let tooMany = false;
   let busy = false;
   // Felet efter Starta ett nytt torn: nyckeln till texten och hur länge
   // den står kvar, så att nästa omritning inte tar bort den.
@@ -54,7 +56,8 @@ const Salen = (() => {
     if (!here()) return;
     const r = await window.Natet.molnet.salen();
     failed = !r;
-    if (r) {
+    tooMany = !!(r && r.for_manga);
+    if (r && !tooMany) {
       towers = r.torn || [];
       room = r.plats;
       fetchedAt = performance.now();
@@ -170,7 +173,7 @@ const Salen = (() => {
     if (el("salenKlivIn").textContent !== label) el("salenKlivIn").textContent = label;
     if (!busy) {
       if (fel && Date.now() >= fel.till) fel = null;
-      el("salenNote").textContent = fel ? t(fel.nyckel) : failed ? t("salen_svarar_inte") : !(room > 0) ? t("salen_fullt") : "";
+      el("salenNote").textContent = fel ? t(fel.nyckel) : tooMany ? t("natet_moln_for_manga") : failed ? t("salen_svarar_inte") : !(room > 0) ? t("salen_fullt") : "";
     }
   }
 
@@ -278,7 +281,9 @@ const Salen = (() => {
   };
   el("salenKlivIn").onclick = () => {
     const tw = chosenTower();
-    if (!busy && tw) window.Natet.molnet.spela(tw);
+    if (busy || !tw) return;
+    fel = null;
+    window.Natet.molnet.spela(tw);
   };
 
   // Språket byts i salen: knappen och raderna på det nya språket.

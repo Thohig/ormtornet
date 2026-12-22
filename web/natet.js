@@ -85,10 +85,12 @@ window.Natet = (() => {
         }
       },
       // salen ger alla torn i molnet och hur många nya som får plats, eller
-      // null om tornväktaren inte svarar (docs/salen.md).
+      // null om tornväktaren inte svarar (docs/salen.md), eller for_manga
+      // när takten har stoppat frågan.
       async salen() {
         try {
           const r = await get("/torn");
+          if (r.status === 429) return { for_manga: true };
           return r.ok ? await r.json() : null;
         } catch {
           return null;

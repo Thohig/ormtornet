@@ -3071,7 +3071,8 @@ const Intro = (() => {
   }
 
   function listen() {
-    if (heard) return;
+    // På väg in i ett torn startar ingen storm: ingen stillar den sedan.
+    if (heard || (done && !choosing)) return;
     heard = true;
     Sound.start();
     Sound.storm();

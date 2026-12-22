@@ -322,6 +322,9 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	st.Sun = g.sunRoundsLeft()
 	pers := p.bot.pers
 	here := pos{p.X, p.Y}
+	if n := len(p.bot.way); n > 0 && p.bot.way[n-1] != here && !g.doorBetween(p.bot.way[n-1], here) {
+		p.bot.way = nil // inte genom en dörr: en ny väg
+	}
 	p.bot.walked(here)
 	bm := explore(g.botRng, &st, here)
 	bm.dropBlocked(p.bot.blocked, g.round)
@@ -497,8 +500,8 @@ func (g *Game) botDecide(p *Player) (string, int) {
 
 	// I mörkret syns inga dörrar, men den som trevar kommer fram ändå.
 	if p.Dark > 0 && !g.seesDoorsInDark(p) && p.Stuck == 0 {
-		out := p.Treasure > 0 || hurt || st.Sun <= 2*g.size
-		return dirLetter[g.botGrope(p, out)], 0
+		low := hurt || st.Sun <= 2*g.size
+		return dirLetter[g.botGrope(p, low || p.Treasure > 0, low || p.Treasure >= pers.SkattMal)], 0
 	}
 
 	// Ingen väg framåt: gå åt något håll, eller vänta.
@@ -532,15 +535,25 @@ func (b *botBrain) walked(here pos) {
 	b.way = append(b.way, here)
 }
 
+// doorBetween: rummen ligger intill varandra med en dörr emellan.
+func (g *Game) doorBetween(a, b pos) bool {
+	for d := North; d <= West; d++ {
+		if a.x+dirDX[d] == b.x && a.y+dirDY[d] == b.y {
+			return g.rooms[a.y][a.x].Doors[d]
+		}
+	}
+	return false
+}
+
 // botGrope väljer en riktning i mörkret, där AI:n som en människa inte
 // ser dörrarna: tillbaka genom dörren den kom in, när den vill ut och
-// minns vägen, och annars en riktning på måfå ur fröet. Den som inte
-// vill ut prövar inte porten.
-func (g *Game) botGrope(p *Player, out bool) Dir {
-	if n := len(p.bot.way); out && n >= 2 {
-		back := p.bot.way[n-2]
+// minns vägen (back), och annars en riktning på måfå ur fröet. Porten
+// prövar bara den som skulle gå ut också i ljus (leave).
+func (g *Game) botGrope(p *Player, back, leave bool) Dir {
+	if n := len(p.bot.way); back && n >= 2 {
+		prev := p.bot.way[n-2]
 		for d := North; d <= West; d++ {
-			if p.X+dirDX[d] == back.x && p.Y+dirDY[d] == back.y {
+			if p.X+dirDX[d] == prev.x && p.Y+dirDY[d] == prev.y {
 				return d
 			}
 		}
@@ -548,7 +561,7 @@ func (g *Game) botGrope(p *Player, out bool) Dir {
 	room := &g.rooms[p.Y][p.X]
 	var dirs []Dir
 	for d := North; d <= West; d++ {
-		if !out && room.HasExit && room.Exit == d {
+		if !leave && room.HasExit && room.Exit == d {
 			continue
 		}
 		dirs = append(dirs, d)
