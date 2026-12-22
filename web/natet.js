@@ -59,6 +59,8 @@ window.Natet = (() => {
         "font-size:13px;color:var(--warn,#e0b060);background:rgba(0,0,0,.85);z-index:1000";
       document.body.appendChild(el);
     }
+    // Nyckeln står kvar, så att raden följer med när sidan byter språk.
+    el.dataset.t = key;
     el.textContent = typeof t === "function" ? t(key) : key;
   }
 

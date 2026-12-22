@@ -1661,6 +1661,9 @@ function showRoundCard(msg, now) {
     cardQueue.push(msg);
   }
   nextCard();
+  // Fick kortet vänta bakom ett stort kort har läget för den nya rundan
+  // hunnit komma när det visas, och då följer det draget som är valt.
+  if (cardQueue.includes(msg)) msg.ny = false;
 }
 // joinRow lägger ett ensamt kort i raden med spelkortet som står uppe.
 function joinRow(msg) {
@@ -2038,7 +2041,8 @@ function toggleHelp(open) {
   const show = open === undefined ? box.hidden : open;
   box.hidden = !show;
   $("helpBtn").setAttribute("aria-expanded", String(show));
-  if (show) {
+  // Sedd är den först när den syns, alltså på spelskärmen.
+  if (show && $("game").classList.contains("active")) {
     try { localStorage.setItem("ormtornet-styrning", "1"); } catch {}
   }
 }
@@ -3095,7 +3099,11 @@ const Intro = (() => {
     .then((choose) => {
       if (!choose) {
         return fetch("/intro?sprak=" + PageLang.chosen() + (document.visibilityState === "visible" ? "&synlig" : ""), { cache: "no-store" })
-          .then((r) => r.json());
+          .then((r) => r.json())
+          .catch(() => ({}))
+          // Ett torn som är borta säger inget språk. Felet och salen ska
+          // ändå stå på det språk besökaren har valt.
+          .then((info) => (info && info.sprak ? info : PageLang.load(PageLang.chosen()).then(() => info || {})));
       }
       // Inget torn finns än; det som introt behöver står i texterna, på
       // det språk besökaren har valt.
@@ -3173,6 +3181,11 @@ const Intro = (() => {
     // Fliken kommer ihåg sitt eget namn, så att två flikar i samma
     // webbläsare inte byter vandrare med varandra.
     myName = loadName();
+    // Den som klickade medan sidan väntade på tornet startade stormen
+    // (listen); den följer inte med in i tornet.
+    clearTimeout(flashTimer);
+    clearTimeout(readyTimer);
+    Sound.calm(3);
     connect();
   }
 
@@ -3304,7 +3317,8 @@ function pressKey(key) {
     return true;
   }
   if (!joined) return false;
-  if (key === "?" || key === "h" || key === "H") {
+  // Styrningen ligger på kartan och finns bara på spelskärmen.
+  if ((key === "?" || key === "h" || key === "H") && $("game").classList.contains("active")) {
     toggleHelp();
     return true;
   }
