@@ -801,3 +801,23 @@ func TestVaktareUpgradeOnlyGet(t *testing.T) {
 		}
 	}
 }
+
+// Nedräkningen i salen räknas om från lägets ålder: tornväktaren frågar
+// tornen var femte sekund, och salen ska inte visa den tiden för mycket.
+func TestStartsInNowAges(t *testing.T) {
+	for _, c := range []struct {
+		in   int
+		age  time.Duration
+		want int
+	}{
+		{0, 3 * time.Second, 0},
+		{20, 0, 20},
+		{20, 900 * time.Millisecond, 20},
+		{20, 4500 * time.Millisecond, 16},
+		{3, 5 * time.Second, 1},
+	} {
+		if got := startsInNow(c.in, c.age); got != c.want {
+			t.Errorf("startsInNow(%d, %v) = %d, väntade %d", c.in, c.age, got, c.want)
+		}
+	}
+}

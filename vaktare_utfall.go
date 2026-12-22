@@ -81,6 +81,7 @@ func (v *vaktare) pollTower(t *tower, last bool) {
 	if status, ok := askTower(t, "/moln/lage"); ok && json.Valid(status) {
 		v.mu.Lock()
 		t.status = status
+		t.statusAt = time.Now()
 		v.mu.Unlock()
 	}
 	body, ok := askTower(t, "/moln/utfall")

@@ -106,6 +106,7 @@ type tower struct {
 	wait      func() error // väntar tills tornet avslutas
 	transport *http.Transport
 	status    json.RawMessage // tornets läge, senast tornväktaren frågade (vaktare_utfall.go)
+	statusAt  time.Time       // när läget hämtades: nedräkningen i det åldras (startsInNow)
 	walkin    bool            // öppnat av Kliv in, som fyller det med andra (vaktare_klivin.go)
 	nameNo    int             // tornets nummer under dagen, för namnet i salen (vaktare_nummer.go)
 	conns     int

@@ -509,8 +509,15 @@ try {
             if (!(await s.page.locator("#panel #me").isVisible().catch(() => false))) fynna(s.namn, "nuet syns inte när rundorna är utfällda");
             await granska(s, "tidigare rundor");
             await bild(s, "4-tidigare-rundor");
-            await klicka(s, s.page.locator("#logToggle"), "knappen Dölj rundorna");
-            if (await s.page.locator("#logJourney").isVisible().catch(() => false)) fynna(s.namn, "Dölj rundorna fäller inte ihop rundorna");
+            // Tar vandringen slut just nu ligger epilogen över hela sidan,
+            // och då finns det ingen knapp att prova: det är inget fynd.
+            const dolj = s.page.locator("#logToggle");
+            const fel = await dolj.click({ timeout: 10000 }).then(() => null, (e) => e);
+            if (fel && (await s.page.evaluate(() => state.phase !== "spel"))) {
+              logga(`${s.namn}: vandringen tog slut medan rundorna var utfällda; Dölj rundorna provades inte`);
+            } else if (fel) {
+              fynna(s.namn, "knappen Dölj rundorna gick inte att klicka på" + (await iVagen(dolj, fel)));
+            } else if (await s.page.locator("#logJourney").isVisible().catch(() => false)) fynna(s.namn, "Dölj rundorna fäller inte ihop rundorna");
             continue;
           } else fynna(s.namn, "knappen Tidigare rundor syns inte");
         }

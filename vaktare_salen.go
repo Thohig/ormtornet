@@ -48,6 +48,17 @@ func hallOrder(a, b hallTower) int {
 	return a.started.Compare(b.started)
 }
 
+// startsInNow är nedräkningen till att ett torn startar, räknad om från
+// läget tornväktaren hämtade för age sedan. Tornen tillfrågas var femte
+// sekund, och utan det visade salen upp till så mycket för lång tid. Ett
+// torn som borde ha börjat men ännu står i lobbyn har en sekund kvar.
+func startsInNow(startsIn int, age time.Duration) int {
+	if startsIn <= 0 {
+		return startsIn
+	}
+	return max(1, startsIn-int(age.Seconds()))
+}
+
 // hall ger alla torn med deras läge.
 func (v *vaktare) hall(w http.ResponseWriter, r *http.Request) {
 	list := []hallTower{}
@@ -73,7 +84,7 @@ func (v *vaktare) hall(w http.ResponseWriter, r *http.Request) {
 			s.People[i].Name = s.People[i].Names[languages[0]]
 		}
 		list = append(list, hallTower{Code: t.code, Key: t.playerKey, Name: names[languages[0]], Names: names,
-			Phase: s.Phase, Round: s.Round, StartsIn: s.StartsIn, Humans: s.Humans, AI: s.AI, Free: s.Free,
+			Phase: s.Phase, Round: s.Round, StartsIn: startsInNow(s.StartsIn, time.Since(t.statusAt)), Humans: s.Humans, AI: s.AI, Free: s.Free,
 			Difficulty: s.Difficulty, DiffName: render(s.DiffName, languages[0]), started: t.started,
 			People: s.People,
 			Open:   (s.Phase == phaseLobby || s.Phase == phaseEnd) && s.Free > 0})

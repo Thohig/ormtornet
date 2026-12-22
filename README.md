@@ -1306,6 +1306,11 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
   also run by `go test` when node is installed)
 - `verktyg/webbprov.mjs` the browser test: a short wandering on two
   computers in Chromium (see The browser test)
+- `verktyg/klientjakt.mjs` the edge cases on the player page in a browser
+  that the browser test does not walk through (a lost connection, two
+  tabs, a tower that closes, the language button, cards shown large). It
+  prints observations to read by hand and is not part of Kontroll; the
+  header lists the cases and the tower flags each one needs.
 - `verktyg/kortbilder.html` shows all the pictures of the game cards and class cards
 - `lang.go` the languages: the translations in `data/en/` are laid over the Swedish texts
 - `tvasprak.go` every wanderer their own language: the data with both languages as markers, and the language that is chosen when something is sent
@@ -1576,10 +1581,10 @@ go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000 -torn-flag
 ```
 
 ```bash
-node verktyg/molnprov.mjs --torn 20 --ai 7 --vandringar 2
+node verktyg/molnprov.mjs --torn 20 --vandringar 2
 ```
 
-With `--robotar 8 --ai 0` eight robots play in every tower, and with
+With `--robotar 8` eight robots play in every tower, and with
 `--klivin 8` eight more robots step in with Step in. Finally it tests that
 the tower keeper has saved the replays and that the annals answer. The
 robots' logs end up in a temporary folder (or `--loggar`), and at the end

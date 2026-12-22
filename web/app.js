@@ -1786,9 +1786,15 @@ function renderRoundCard(msg) {
 // första, lika stora och med sin text, och de som inte får plats som
 // minikort på framsidan. mini: korten som ska stå som minikort, för det
 // stora kortet.
+// rowShown är hur många kort raden fick plats med när den ritades. Ett
+// kort som läggs till en rad som står uppe (joinRow) räknar med samma
+// antal: mäts platsen om kan den ha ändrats, och då hoppas ett kort över
+// eller står två gånger.
+let rowShown = 0;
 function renderRow(el, front, cards, from, mini) {
+  if (from <= 1) rowShown = rowSize();
   // Ett stort kort har ingen rad, och då mäts inget.
-  const row = cards.length > 1 ? cards.slice(1, 1 + rowSize()) : [];
+  const row = cards.length > 1 ? cards.slice(1, 1 + rowShown) : [];
   row.forEach((c, i) => {
     if (i + 1 < from) return;
     const b = document.createElement("div");

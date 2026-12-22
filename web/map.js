@@ -242,7 +242,12 @@ const MapView = (() => {
   }
 
   // focusRoom ger rummet kartan följer, eller null.
+  // focusRoom är rummet kartan följer. På nivån Allt följer den ingen:
+  // då står allt man känner till mitt i bilden, och inget skärs av. Följde
+  // den vandraren hamnade bortre delen av tornet utanför bilden när man
+  // stod i kanten av det man känner, till exempel vid sin port.
   function focusRoom() {
+    if (level >= ALL) return null;
     const p = lastState && focus(lastState);
     return p ? { x: p.x, y: p.y } : null;
   }

@@ -6,6 +6,61 @@ spelar.
 
 ## 2026-12-22
 
+### Utläggningen startar en tornväktare som har stannat
+
+Fynd 2 och 3 ur
+[provspel/provspel-2026-12-22-3.md](provspel/provspel-2026-12-22-3.md),
+i `deploy/ormtornet-deploy` efter ägarens klartecken:
+
+- **Samma version igen, och tornväktaren går inte:** skriptet startar
+  den och väntar på att den svarar. Förut sa det "oförändrad" och lät den
+  ligga nere. Går den, händer ingenting, som förut.
+- **Väntan på den nya versionen** är högst 15 sekunder på klockan. Förut
+  räknades femton försök, och med en hälsa som hängde blev det 50
+  sekunder.
+
+Provat mot en tillfällig mapp med låtsad hälsa och `systemctl`: första
+utläggningen, samma version med en tornväktare som går, som är nere och
+som inte går att starta (fel efter 15 sekunder), en ny version, och en ny
+version där hälsan hänger (tillbaka till den förra). Ändringen gäller
+först när filen ligger på servern, som byts med `deploy/installera.sh`.
+Servern är inte rörd.
+
+### Genomgången av det som var kvar
+
+Det som stod som inte belagt eller inte läst efter buggjakten:
+
+- **Raden med spelkort** tappade ett kort när fönstret ändrade storlek
+  medan raden stod uppe och ett kort till lades i den. Felet kom med
+  `rowSize` tidigare i dag. Raden räknar nu med det antal den ritades med
+  (`rowShown` i `web/app.js`).
+- **Zoomen Allt** visar allt man känner till. Förut följde kartan
+  vandraren också där, så att bortre delen av tornet hamnade utanför
+  bilden när man stod i kanten, till exempel vid sin port
+  (`focusRoom` i `web/map.js`). Kartan ritas då som när den inte följer
+  någon, utan mörkret kring ens eget ljus.
+- **Nedräkningen i salen** visade upp till fem sekunder för mycket,
+  eftersom tornväktaren frågar tornen var femte sekund. Den räknas nu om
+  från lägets ålder (`startsInNow` i `vaktare_salen.go`).
+- **Molnprovets kommandon** i README och `docs/server.md` hade kvar
+  `--ai`, som inte finns, och gick inte att köra.
+- **Webbläsarprovet** ger inte längre ett fynd när vandringen tar slut
+  medan Tidigare rundor är utfällda.
+
+Återskapat men inte rättat: kortet Dina steg igen visas aldrig i ett torn
+där alla andra är AI-spelare, och klasskortet bland tecknen håller
+tillbaka rundans kort i tolv sekunder. Sex fynd till i molnprovet är
+följda i koden men inte körda
+([provspel/provspel-2026-12-22-2.md](provspel/provspel-2026-12-22-2.md)).
+
+Provskriptet för kantfallen på spelarsidan ligger nu i repot,
+`verktyg/klientjakt.mjs`: det skriver iakttagelser att läsa för hand och
+hör inte till Kontroll.
+
+Tangenterna är provade i WebKit, Safaris motor: Enter hela vägen in,
+Redo efter språkknappen, och ett drag efter ett musklick på en knapp.
+Firefox gick inte att starta i provmiljön.
+
 ### Åtta fynd till på spelarsidan
 
 Fynd 5–10 och 12 ur
