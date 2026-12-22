@@ -284,7 +284,8 @@ bygg -> tornvaktaren -> publicera
   på det, lägger det i en ny versionsmapp, byter länken `aktuell` och gör
   `reload`. Svarar `/ormtornet/halsa` inte med den nya versionen inom 15
   sekunder läggs länken tillbaka och tornväktaren laddas om igen, och
-  jobbet misslyckas. Är programmet oförändrat händer ingenting. Skriptet
+  jobbet misslyckas. Är programmet oförändrat händer ingenting, om inte
+  tornväktaren har stannat: då startas den. Skriptet
   gör `restart`, som stoppar tornen, bara när tjänsten inte går eller
   inte svarar på hälsan på tre försök.
 - **Serverns värdnyckel** i `ORMTORNET_SSH_KNOWN_HOSTS` och
@@ -377,7 +378,7 @@ På Macen lägger tornväktaren uttagen i en tillfällig mapp.
 spela:
 
 ```bash
-node verktyg/molnprov.mjs --moln http://127.0.0.1:8790/ormtornet --torn 20 --ai 7
+node verktyg/molnprov.mjs --moln http://127.0.0.1:8790/ormtornet --torn 20
 ```
 
 - Bara lokalt tar tornväktaren emot `-torn-flaggor "-sol 12 -turtid 3s -min 1"`,

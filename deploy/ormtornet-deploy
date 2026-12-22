@@ -4,7 +4,8 @@
 # versionsmapp, flyttar länken aktuell dit och laddar om tornväktaren.
 # Svarar den inte med den nya versionen inom 15 sekunder läggs länken
 # tillbaka och tornväktaren laddas om igen. Versioner som inget torn kör
-# längre tas bort. docs/server.md, Utläggningen.
+# längre tas bort. Är programmet oförändrat händer ingenting, om inte
+# tornväktaren har stannat: då startas den. docs/server.md, Utläggningen.
 #
 # Miljövariablerna ORMTORNET_* finns för att prova skriptet lokalt; SSH
 # släpper inte igenom miljövariabler till ett tvingat kommando.
@@ -43,17 +44,6 @@ if ! "$NEW" -kontrollera > /dev/null 2>&1; then
   exit 1
 fi
 
-# Samma version och samma innehåll ger samma mapp.
-CK=$(cksum < "$NEW" | cut -d ' ' -f 1)
-TARGET="versioner/$VER-$CK"
-PREV=$(readlink aktuell 2> /dev/null || true)
-if [ "$PREV" = "$TARGET" ]; then
-  echo "oförändrad ($VER), ingen omladdning"
-  exit 0
-fi
-mkdir -p "$TARGET"
-mv -f "$NEW" "$TARGET/ormtornet"
-
 # link pekar aktuell på mappen, i ett steg där det går.
 link() {
   ln -sfn "$1" aktuell.ny
@@ -63,19 +53,22 @@ link() {
   fi
 }
 
-# health väntar på att tornväktaren svarar med versionen och skriver svaret.
+# health väntar högst VANTA sekunder på att tornväktaren svarar med
+# versionen, och skriver svaret. Tiden räknas på klockan: ett svar som
+# dröjer äter av samma tid, så att väntan inte blir längre än den.
 health() {
-  i=0
-  while [ "$i" -lt "$VANTA" ]; do
-    sleep 1
-    SVAR=$(curl -fsS -m 2 "$HALSA" 2> /dev/null || true)
+  slut=$(($(date +%s) + VANTA))
+  while :; do
+    kvar=$((slut - $(date +%s)))
+    [ "$kvar" -gt 0 ] || return 1
+    [ "$kvar" -lt 2 ] || kvar=2
+    SVAR=$(curl -fsS -m "$kvar" "$HALSA" 2> /dev/null || true)
     if printf '%s' "$SVAR" | grep -q "\"version\":\"$1\""; then
       printf '%s' "$SVAR"
       return 0
     fi
-    i=$((i + 1))
+    sleep 1
   done
-  return 1
 }
 
 # answers säger om tornväktaren svarar på hälsan. Den får tre försök, så
@@ -101,6 +94,28 @@ swap() {
     $SYSTEMCTL restart ormtornet
   fi
 }
+
+# Samma version och samma innehåll ger samma mapp.
+CK=$(cksum < "$NEW" | cut -d ' ' -f 1)
+TARGET="versioner/$VER-$CK"
+PREV=$(readlink aktuell 2> /dev/null || true)
+if [ "$PREV" = "$TARGET" ]; then
+  if $AKTIV; then
+    echo "oförändrad ($VER), ingen omladdning"
+    exit 0
+  fi
+  # Samma version, men tornväktaren går inte: utan det här sa utläggningen
+  # "oförändrad" och lät den ligga nere.
+  $SYSTEMCTL restart ormtornet
+  if ! health "$VER" > /dev/null; then
+    echo "fel: tornväktaren gick inte, och svarar inte med $VER efter en start" >&2
+    exit 1
+  fi
+  echo "oförändrad ($VER), men tornväktaren gick inte: startad"
+  exit 0
+fi
+mkdir -p "$TARGET"
+mv -f "$NEW" "$TARGET/ormtornet"
 
 link "$TARGET"
 swap
