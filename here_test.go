@@ -128,6 +128,7 @@ func TestRoomBlockShowsNotTells(t *testing.T) {
 	pa := a.player
 	r := putInRoom(g, pa, 3, 3)
 	pa.told = told{}
+	pa.described[3][3] = true
 	rooms(a)
 	g.tellRoom(pa)
 	want := g.data.Text("har_igen", "rum", g.roomShort(r))
@@ -157,8 +158,18 @@ func TestRoomBlockWaitsInTheDark(t *testing.T) {
 	pa.Dark = 2
 	rooms(a)
 	g.tellRoom(pa)
+	if got := rooms(a); len(got) != 1 || !got[0].Mork || got[0].Text != "" {
+		t.Fatalf("i mörkret ska kortet bara säga att man inte ser, fick %+v", got)
+	}
+	g.tellRoom(pa)
 	if got := rooms(a); len(got) != 0 {
-		t.Fatalf("i mörkret ska inget block komma, fick %+v", got)
+		t.Fatalf("i mörkret ska inget mer block komma, fick %+v", got)
+	}
+	// När ljuset är tillbaka beskrivs rummet, som hen aldrig har sett.
+	pa.Dark = 0
+	g.tellRoom(pa)
+	if got := rooms(a); len(got) != 1 || got[0].Text == "" || strings.Contains(got[0].Har, "känner igen") {
+		t.Fatalf("när ljuset är tillbaka: %+v", got)
 	}
 }
 
@@ -167,7 +178,6 @@ func TestJourneyRoundHasRoom(t *testing.T) {
 	pa := a.player
 	putInRoom(g, pa, 4, 4)
 	putInRoom(g, b.player, 2, 2)
-	g.describeLater(pa, &g.rooms[4][4], 4, 4)
 	step(g, a, b, actWait, actWait)
 	if len(pa.journal) == 0 {
 		t.Fatal("ingen runda i vandringen")
@@ -435,4 +445,124 @@ func TestOwnGateIsKnown(t *testing.T) {
 		}
 	}
 	t.Skip("hittade ingen väg ut ur porten och tillbaka")
+}
+
+// En varelse man har fällt och en skål man har tömt står inte kvar på
+// rumskortet, fast ingen text säger att de är borta.
+func TestRoomCardForgetsWhatIsGone(t *testing.T) {
+	g, a, _ := startTwo(t)
+	pa := a.player
+	r := putInRoom(g, pa, 4, 4)
+	r.bowl = 30
+	m := &Monster{ID: 5, Type: g.data.Monster.Typer[0].ID, X: 4, Y: 4, HP: 1}
+	g.monsters = []*Monster{m}
+	g.tellRoom(pa)
+	rooms(a)
+	bowl := g.data.Text("har_skal")
+	g.defeat(pa, m)
+	g.tellRoom(pa)
+	if got := rooms(a); len(got) != 1 || !got[0].Kvar || got[0].Har != "" || !strings.HasPrefix(got[0].Nu, bowl) {
+		t.Fatalf("efter segern: %+v", got)
+	}
+	pa.roundRoom = nil
+	g.takeHere(pa)
+	g.tellRoom(pa)
+	if got := rooms(a); len(got) != 1 || strings.Contains(got[0].Nu, bowl) {
+		t.Fatalf("efter skålen: %+v", got)
+	}
+	if pa.roundRoom != nil && pa.roundRoom.Har == "" {
+		t.Fatal("Din vandring fick ett tomt rum")
+	}
+	g.tellRoom(pa)
+	if got := rooms(a); len(got) != 0 {
+		t.Fatalf("inget har ändrats: %+v", got)
+	}
+}
+
+// Ett rum andra har gått i är nytt för den som kommer dit första gången,
+// och känt nästa gång. Blir ett känt rum tomt säger kortet var man står.
+func TestRoomIsNewToEachWanderer(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	putInRoom(g, pa, 4, 4)
+	g.tellRoom(pa)
+	pa.X = 3
+	r := putInRoom(g, pb, 4, 4)
+	rooms(b)
+	g.tellRoom(pb)
+	if got := rooms(b); len(got) != 1 || got[0].Text == "" || strings.Contains(got[0].Har, "känner igen") {
+		t.Fatalf("Bo har aldrig varit här: %+v", got)
+	}
+	// Alva kommer tillbaka och möter Bo, som sedan går.
+	pa.told, pa.X = told{ok: true}, 4
+	rooms(a)
+	g.tellRoom(pa)
+	if got := rooms(a); len(got) != 1 || got[0].Text != "" {
+		t.Fatalf("Alva har varit här: %+v", got)
+	}
+	pb.X = 5
+	g.tellRoom(pa)
+	known := g.data.Text("har_igen", "rum", g.roomShort(r))
+	if got := rooms(a); len(got) != 1 || !strings.HasPrefix(got[0].Nu, known) || got[0].Har != g.data.Text("har_vandrare_borta", "namn", "Bo") {
+		t.Fatalf("när Bo har gått: %+v", got)
+	}
+}
+
+// En fälla som kastar en vidare tar inte med sig förra rummets beskrivning.
+func TestTurningRoomKeepsDescriptionsApart(t *testing.T) {
+	for range 20 {
+		g, a, _ := startTwo(t)
+		pa := a.player
+		openRoom(g, pa, 4, 3)
+		g.monsters = nil
+		g.tellRoom(pa)
+		for d := North; d <= West; d++ {
+			pa.described[3+dirDY[d]][4+dirDX[d]] = true
+		}
+		target := &g.rooms[2][4]
+		target.Doors = [4]bool{false, false, true, false} // bara vägen tillbaka
+		target.Walked, target.Event = false, "roterande"
+		pa.described[2][4] = false
+		rooms(a)
+		g.move(pa, North, 0)
+		g.tellRoom(pa)
+		if pa.X == 4 && pa.Y == 2 {
+			continue // tillbaka i det nya rummet
+		}
+		for _, m := range rooms(a) {
+			if m.Text != "" {
+				t.Fatalf("ett känt rum fick beskrivningen %q", m.Text)
+			}
+		}
+		if pa.described[2][4] {
+			t.Fatal("rummet hen kastades ut ur räknas som sett")
+		}
+	}
+}
+
+// Den som dör eller faller genom golvet har inte gått.
+func TestGoneIsNotAlwaysLeft(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	left := g.data.Text("har_vandrare_borta", "namn", "Bo")
+	meet := func() {
+		putInRoom(g, pa, 4, 4)
+		putInRoom(g, pb, 4, 4)
+		pa.told = told{}
+		g.tellRoom(pa)
+		rooms(a)
+	}
+	meet()
+	pb.Cellar = 2
+	g.tellRoom(pa)
+	if got := rooms(a); len(got) != 1 || got[0].Har != g.data.Text("har_vandrare_foll", "namn", "Bo") || strings.Contains(got[0].Nu, "Bo") {
+		t.Fatalf("Bo föll genom golvet: %+v", got)
+	}
+	pb.Cellar = 0
+	meet()
+	g.kill(pb)
+	g.tellRoom(pa)
+	if got := rooms(a); len(got) != 1 || strings.Contains(got[0].Har, left) || !strings.Contains(got[0].Har, "Här föll Bo") {
+		t.Fatalf("Bo dog: %+v", got)
+	}
 }

@@ -375,6 +375,12 @@ func (g *Game) moveChamber() {
 		}
 	}
 	g.rememberRoom(n[0], n[1])
+	for _, p := range g.players {
+		if p != nil && p.described != nil {
+			// Båda rummen är andra rum nu, och beskrivs på nytt.
+			p.described[oy][ox], p.described[n[1]][n[0]] = false, false
+		}
+	}
 	// Den gamla kammaren blir ett vanligt rum. Ett rum som ingen har sett
 	// byggs först, med vanliga dörrar.
 	old := &g.rooms[oy][ox]

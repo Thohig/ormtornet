@@ -368,6 +368,7 @@ type Player struct {
 	heard     []string        // det vandraren har hört under rundan (sounds.go)
 	trapNow   string          // fällan som slog till mot vandraren under rundan; loggen har redan sagt det (here.go)
 	known     [][]bool        // rum vandraren själv har varit i, det enda den ser på kartan
+	described [][]bool        // rummen hen har fått beskrivna (firstLook i here.go)
 	oldRoom   *roomView       // kammarens nya rum som vandraren minns det (rememberRoom)
 	dowsed    map[int]bool    // rum slagrutan redan har dragit mot (dowse i items.go), y*size+x
 	bot       *botBrain       // satt för datorstyrda vandrare
@@ -1318,7 +1319,7 @@ func (g *Game) placeAtCorner(p *Player) {
 	p.HP = g.maxHP(p)
 	p.Seen, p.seenOrder, p.clueLevel = map[string]bool{}, nil, 0
 	p.Potions, p.Stuck, p.Cellar, p.Poison, p.Dark, p.Whet, p.Skin = 0, 0, 0, 0, 0, 0, 0
-	p.known = newGrid[bool](g.size)
+	p.known, p.described = newGrid[bool](g.size), newGrid[bool](g.size)
 	p.items = nil
 	p.safeDraw, p.trapSight = false, false
 	p.banked, p.pulled, p.pullOffer, p.pullTarget = 0, false, 0, 0
@@ -1684,7 +1685,7 @@ func (g *Game) drawCorners() {
 		i++
 		cn := g.corners()[p.Corner]
 		p.X, p.Y = cn.x, cn.y
-		p.known = newGrid[bool](g.size)
+		p.known, p.described = newGrid[bool](g.size), newGrid[bool](g.size)
 		g.reveal(cn.x, cn.y)
 	}
 }
@@ -1743,7 +1744,6 @@ func (g *Game) startGame() {
 		if p != nil {
 			g.noteRoom(p) // efter klasserna: kartritaren ser in i grannrummen
 			p.forgetRoom()
-			g.describeLater(p, &g.rooms[p.Y][p.X], p.X, p.Y)
 			g.atGate = true // inget kort med ljud före inträdeskortet (tellRoom)
 			g.tellRoom(p)
 			g.atGate = false
@@ -2244,17 +2244,12 @@ func (g *Game) move(p *Player, d Dir, depth int) {
 	target.Walked = true
 	p.X, p.Y = nx, ny
 	g.noteRoom(p)
-	if !isNew && p.Dark > 0 {
+	if p.Dark > 0 {
 		g.darkRoom(p) // också ett känt rum är mörkt
 	}
 
 	if isNew {
 		g.newRoomSound(p)
-		if p.Dark > 0 {
-			g.darkRoom(p)
-		} else {
-			g.describeLater(p, target, nx, ny)
-		}
 		if target.Event != "" {
 			ev := target.Event
 			target.Event = ""

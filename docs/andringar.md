@@ -6,6 +6,22 @@ spelar.
 
 ## 2026-12-22
 
+### Rumskortet (buggrättning, steg 3)
+
+- **Det som är borta står inte kvar.** En varelse man har fällt, en skål
+  man har tömt och en vandrare som har gått försvinner från kortet genast.
+  Förut kunde det stå "Bo står i rummet" bredvid "Bo har gått".
+- **Ett rum är nytt för var och en.** Den som kommer första gången till
+  ett rum där andra har varit får beskrivningen, i stället för "Du känner
+  igen rummet". Det gäller också rummet man trevade sig in i, när ljuset
+  kommer tillbaka, och kammaren när ormen har flyttat.
+- **Rummet som vrider sig** tar inte längre med sig sin beskrivning till
+  rummet man kastas ut i.
+- **Slocknar ljuset** i rummet man går in i säger kortet att man inte ser,
+  i stället för att visa förra rummet.
+- Den som **dör** i ens rum sägs inte längre ha gått, och den som faller
+  genom golvet står inte kvar på kortet: "Golvet öppnade sig under Bo."
+
 ### Reglerna (buggrättning, steg 2)
 
 - Den som **kastas ut ur kammaren** när ormen vaknar gör inget mer den

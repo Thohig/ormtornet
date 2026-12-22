@@ -95,7 +95,7 @@ const Rumskort = (() => {
     const me = myPlayer();
     const inne = state && state.phase === "spel" && me && me.status === "inne";
     const cellar = inne && state.cellar > 0;
-    b.hidden = !inne || (!cellar && !desc && !har && !hor);
+    b.hidden = !inne || (!cellar && !desc && !har && !change && !hor);
     updatePanel();
     if (b.hidden) return;
     b.innerHTML = "";
@@ -140,7 +140,7 @@ const Rumskort = (() => {
   function show(msg) {
     if (msg.kvar) {
       // Samma rum: allt man ser nu, och det som ändrades en stund.
-      har = msg.nu || har;
+      har = msg.nu || ""; // tomt när det sista man såg är borta och beskrivningen räcker
       // Är allt man ser nytt, som ett galler som slår igen i ett tomt rum,
       // är ändringen samma mening som det man ser: då står den en gång.
       change = msg.har && msg.har !== msg.nu ? msg.har : "";

@@ -202,8 +202,9 @@ the end (see the end below, and Fights):
      creature's own text, the other wanderers, the gold, the gate, the
      trace of a trap that has sprung (without the trap's name) and items
      that someone has left. If you go into a known, empty room it says
-     "You recognise the room:" and the room's short description
-     (`har_igen`). If you stay and something changes, it shows everything
+     "You know this room:" and the room's short description (`har_igen`).
+     A room is new to you until you have seen it yourself, also when others
+     have been there. If you stay and something changes, it shows everything
      you see now, and the change for a while below, such as "The figure in
      scale armour is gone." A creature that someone else felled "lies
      felled on the floor". In the darkness the card says that you cannot

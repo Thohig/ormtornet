@@ -956,6 +956,9 @@
     "har_vandrare_borta": [
       "{namn} has gone."
     ],
+    "har_vandrare_foll": [
+      "The floor opened under {namn}."
+    ],
     "har_kammare": [
       "Gold lies heaped in the middle of the room, and something breathes beneath it."
     ],

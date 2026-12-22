@@ -34,7 +34,7 @@ type told struct {
 	ok    bool
 	x, y  int
 	parts map[string]herePart // det som syntes, på nyckel
-	desc  string              // beskrivningen som väntar på nästa block
+	desc  bool                // beskrivningen står på kortet
 }
 
 // herePart är en sak man ser i rummet: en varelse, en vandrare eller
@@ -44,9 +44,14 @@ type herePart struct {
 	key, kind, name, text, gone string
 }
 
-// describeLater sparar rummets beskrivning till nästa rumsblock.
-func (g *Game) describeLater(p *Player, r *Room, x, y int) {
-	p.told.desc = g.describe(p, r, x, y)
+// firstLook ger rummets beskrivning första gången p ser det, också när
+// andra har varit där före, och sedan inget.
+func (g *Game) firstLook(p *Player) string {
+	if p.described[p.Y][p.X] {
+		return ""
+	}
+	p.described[p.Y][p.X] = true
+	return g.describe(p, &g.rooms[p.Y][p.X], p.X, p.Y)
 }
 
 // tellRooms skickar rumsblocken i slutet av en runda.
@@ -62,7 +67,7 @@ func (g *Game) tellRooms() {
 // annat rum eller om det som syns i rummet har ändrats. Står hen kvar säger
 // blocket bara det som har ändrats: det som har kommit och det som har
 // gått. I mörkret och i källarvalven ser vandraren inget, och då väntar
-// blocket.
+// blocket; slocknar ljuset i rummet hen just gick in i säger kortet det.
 func (g *Game) tellRoom(p *Player) {
 	// Rundans spår står på kortet Spåren, efter rumsblocket
 	// (docs/ljuden-som-kort.md).
@@ -71,7 +76,13 @@ func (g *Game) tellRoom(p *Player) {
 	if !g.atGate {
 		defer g.heardCard(p, heard)
 	}
-	if p.Status != statusIn || p.Cellar > 0 || p.Dark > 0 || !g.inBounds(p.X, p.Y) {
+	if p.Status != statusIn || p.Cellar > 0 || !g.inBounds(p.X, p.Y) {
+		return
+	}
+	if p.Dark > 0 {
+		if p.told.ok && (p.told.x != p.X || p.told.y != p.Y) {
+			g.darkRoom(p) // annars stod förra rummet kvar på kortet
+		}
 		return
 	}
 	all := g.hereParts(p)
@@ -89,17 +100,20 @@ func (g *Game) tellRoom(p *Player) {
 	p.trapNow = ""
 	moved := !p.told.ok || p.told.x != p.X || p.told.y != p.Y
 	msg := roomMsg{T: "rum", Kvar: !moved}
+	described := !moved && p.told.desc
+	vanished := false // något man såg finns inte längre
 	if g.atGate {
 		// Portarna man hör de andra gå in genom hör till inträdet.
 		msg.Hor = strings.Join(heard, " ")
 	}
 	if moved {
-		msg.Text = p.told.desc
+		msg.Text = g.firstLook(p)
+		described = msg.Text != ""
 		msg.Har = g.sayHere(cur)
 		if msg.Text == "" && onlyWarmth(cur) {
-			// Ett känt, tomt rum: en kort rad, så att loggen säger att
-			// draget blev av och var vandraren står, och värmen efter.
-			msg.Har = strings.TrimSpace(g.data.Text("har_igen", "rum", g.roomShort(&g.rooms[p.Y][p.X])) + " " + msg.Har)
+			// Ett känt, tomt rum: en kort rad om var vandraren står, och
+			// värmen efter.
+			msg.Har = g.sayKnown(p, msg.Har)
 		}
 	} else {
 		var added []herePart
@@ -111,7 +125,11 @@ func (g *Game) tellRoom(p *Player) {
 		var gone []string
 		warmNow := slices.ContainsFunc(cur, func(h herePart) bool { return strings.HasPrefix(h.key, "varme:") })
 		for key, part := range p.told.parts {
-			if _, ok := now[key]; ok || part.gone == "" {
+			if _, ok := now[key]; ok {
+				continue
+			}
+			vanished = true
+			if part.gone == "" {
 				continue
 			}
 			if strings.HasPrefix(key, "varme:") && warmNow {
@@ -128,21 +146,40 @@ func (g *Game) tellRoom(p *Player) {
 					continue
 				}
 			}
+			if part.kind == "vandrare" {
+				if _, ok := now["fall:"+part.name]; ok {
+					continue // hen dog här, och det säger rummet
+				}
+				id, _ := strconv.Atoi(strings.TrimPrefix(key, "vandrare:"))
+				if o := g.playerByID(id); o != nil && o.Cellar > 0 && o.X == p.X && o.Y == p.Y {
+					gone = append(gone, g.data.Text("har_vandrare_foll", "namn", part.name))
+					continue
+				}
+			}
 			gone = append(gone, part.gone)
 		}
-		if len(added) == 0 && len(gone) == 0 {
+		if len(added) == 0 && !vanished {
 			return
 		}
 		slices.Sort(gone)
 		msg.Har = strings.TrimSpace(strings.Join(append(gone, g.sayHere(added)), " "))
 		msg.Nu = g.sayHere(cur)
+		if !described && onlyWarmth(cur) {
+			msg.Nu = g.sayKnown(p, msg.Nu) // rummet blev tomt
+		}
 	}
-	p.told = told{ok: true, x: p.X, y: p.Y, parts: now}
-	if msg.Text == "" && msg.Har == "" && msg.Hor == "" {
-		return // vandraren står kvar och inget har ändrats
-	}
+	p.told = told{ok: true, x: p.X, y: p.Y, parts: now, desc: described}
+	// Har kan vara tomt: den som själv fällde varelsen eller tog skålen vet
+	// det redan, och bara det som syns nu är nytt.
 	g.send(p.client, msg)
-	p.roundRoom = &msg
+	if msg.Text != "" || msg.Har != "" || msg.Hor != "" {
+		p.roundRoom = &msg
+	}
+}
+
+// sayKnown är raden för ett känt, tomt rum, med värmen efter.
+func (g *Game) sayKnown(p *Player, warmth string) string {
+	return strings.TrimSpace(g.data.Text("har_igen", "rum", g.roomShort(&g.rooms[p.Y][p.X])) + " " + warmth)
 }
 
 // darkRoom säger på rumskortet att vandraren inte ser något, när hen går
@@ -181,6 +218,8 @@ func (g *Game) retellRoom(p *Player) {
 	r := &g.rooms[p.Y][p.X]
 	msg := roomMsg{T: "rum", Text: g.describe(p, r, p.X, p.Y), Har: g.sayHere(g.hereParts(p))}
 	g.send(p.client, msg)
+	p.described[p.Y][p.X] = true
+	p.told.desc = true
 }
 
 // atTheGate är början av vandringen för inträdeskortet: vid vilken port
@@ -257,7 +296,7 @@ func (g *Game) hereParts(p *Player) []herePart {
 		}
 	}
 	for _, o := range g.players {
-		if o != nil && o != p && o.X == p.X && o.Y == p.Y && g.sees(p, o) {
+		if o != nil && o != p && o.X == p.X && o.Y == p.Y && o.Cellar == 0 && g.sees(p, o) {
 			parts = append(parts, herePart{key: "vandrare:" + strconv.Itoa(o.ID), kind: "vandrare", name: o.Name,
 				gone: g.data.Text("har_vandrare_borta", "namn", o.Name)})
 		}

@@ -204,7 +204,7 @@ func (g *Game) leaveCellar(p *Player) {
 	g.newRoomSound(p)
 	text := g.data.Text("kallare_ut", "rum", g.roomShort(room))
 	g.cardLog(p, gameCard{Slag: "kallare", Bild: "kallare", Rubrik: g.data.Text("kort_kallare_upp"), Text: text})
-	g.describeLater(p, room, p.X, p.Y)
+	p.described[p.Y][p.X] = false // rummet beskrivs efter valven, också ett känt
 	g.noticeTrail(p)
 	// Är hen den första i rummet vänder hen dess kort, som den som går in.
 	// En fara går tillbaka i leken: ingen faller rakt ner igen.

@@ -1011,6 +1011,9 @@
     "har_vandrare_borta": [
       "{namn} har gått."
     ],
+    "har_vandrare_foll": [
+      "Golvet öppnade sig under {namn}."
+    ],
     "har_kammare": [
       "Guld ligger i en hög mitt i rummet, och något andas under den."
     ],

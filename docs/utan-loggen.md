@@ -100,8 +100,9 @@ under kartan på telefonen.
   rummet är nytt och det man ser, eller "Du känner igen rummet" och den
   korta beskrivningen.
 - Det byts när man går in i ett nytt rum, och ändras när det man ser
-  ändras (en varelse faller, någon kommer in). Det finns bara ett: det
-  rum man står i.
+  ändras (en varelse faller, någon kommer in). Det som är borta står inte
+  kvar, och blir ett känt rum tomt står det att man känner igen det. Det
+  finns bara ett: det rum man står i.
 - På telefonen är det hopfällt till första meningen, och ett tryck visar
   hela, som kortvisningen.
 - Rumskortet står inte i Din vandring; rundans kort säger vad som hände.
