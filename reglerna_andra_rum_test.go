@@ -289,9 +289,18 @@ func TestMapPieceHidesWhatLiesInTheRooms(t *testing.T) {
 	if v := view(); v.Kista || v.Skal || v.Mark != "" || v.Gom != "" || len(v.In) > 0 {
 		t.Fatalf("kartbiten visar vad som ligger i rummet: %+v", v)
 	}
+	// Inte heller att rummet är kammaren.
+	r.Kind = "kammare"
+	if v := view(); v.K != "rum" {
+		t.Fatalf("kartbiten visar att rummet är %q", v.K)
+	}
 	p.X, p.Y = 3, 3
 	g.noteRoom(p)
 	p.X, p.Y = 2, 2
+	if v := view(); v.K != "kammare" {
+		t.Fatalf("kammaren syns inte när vandraren har stått där: %q", v.K)
+	}
+	r.Kind = "rum"
 	if v := view(); !v.Kista || !v.Skal || v.Mark == "" {
 		t.Fatalf("det som ligger i rummet syns inte när vandraren har stått där: %+v", v)
 	}

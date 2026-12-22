@@ -23,6 +23,7 @@ spelar.
 - **Kartbiten** ritar rummen, dörrarna och portarna runt dig. Det som
   ligger i rummen (varelser, kistan, offerskålen, gömstället, fällornas
   tecken och inredningen) syns först när du själv har stått där.
+  Inte heller syns det att ett ritat rum är kammaren.
 - **Golvet rycker till** efter en strid mellan vandrare bara för dem i
   rummet där det slogs.
 - **Kammaren** flyttar aldrig in i ett rum där en vandrare står.
