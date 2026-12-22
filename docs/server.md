@@ -284,7 +284,9 @@ bygg -> tornvaktaren -> publicera
   på det, lägger det i en ny versionsmapp, byter länken `aktuell` och gör
   `reload`. Svarar `/ormtornet/halsa` inte med den nya versionen inom 15
   sekunder läggs länken tillbaka och tornväktaren laddas om igen, och
-  jobbet misslyckas. Är programmet oförändrat händer ingenting.
+  jobbet misslyckas. Är programmet oförändrat händer ingenting. Skriptet
+  gör `restart`, som stoppar tornen, bara när tjänsten inte går eller
+  inte svarar på hälsan på tre försök.
 - **Serverns värdnyckel** i `ORMTORNET_SSH_KNOWN_HOSTS` och
   `StrictHostKeyChecking=yes`.
 - **Hemligheterna** `ORMTORNET_SSH_KEY`, `ORMTORNET_SSH_KNOWN_HOSTS` och

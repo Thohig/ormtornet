@@ -6,6 +6,21 @@ spelar.
 
 ## 2026-12-22
 
+### Utläggningen startar inte om tornväktaren för ett trögt svar
+
+`deploy/ormtornet-deploy`, efter ägarens klartecken (fynd 1 i
+[provspel/provspel-2026-12-22-3.md](provspel/provspel-2026-12-22-3.md)).
+En omstart stoppar alla torn, så den görs nu bara när tjänsten inte går
+(`systemctl is-active`) eller går men inte svarar på hälsan på tre försök
+om fem sekunder. Förut räckte ett svar som tog över två sekunder.
+
+Provat mot en tillfällig mapp med låtsad hälsa och `systemctl`: första
+utläggningen startar tjänsten, ett svar efter tre eller sju sekunder ger
+omladdning, och en tjänst som aldrig svarar startas om.
+
+**Gäller först när filen ligger på servern.** Skriptet där byts med
+`deploy/installera.sh`, som ägaren kör; servern är inte rörd.
+
 ### Den andra buggjakten: deploy (rapport, inget ändrat)
 
 Inget är ändrat och servern är inte rörd. `deploy/` är läst, och

@@ -12,6 +12,8 @@ set -eu
 DIR="${ORMTORNET_DIR:-/opt/ormtornet}"
 HALSA="${ORMTORNET_HALSA:-http://127.0.0.1:8790/ormtornet/halsa}"
 SYSTEMCTL="${ORMTORNET_SYSTEMCTL:-sudo -n /usr/bin/systemctl}"
+# Frågan om tjänsten går kräver inte root.
+AKTIV="${ORMTORNET_AKTIV:-/usr/bin/systemctl is-active --quiet ormtornet}"
 VANTA="${ORMTORNET_VANTA:-15}"
 MAX=40000000
 
@@ -76,10 +78,24 @@ health() {
   return 1
 }
 
-# swap laddar om en tornväktare som svarar (tornen kör vidare) och startar
-# en som inte gör det (första gången, eller om den har stannat).
+# answers säger om tornväktaren svarar på hälsan. Den får tre försök, så
+# att ett enda trögt svar på en belastad server inte räknas som att den
+# har stannat.
+answers() {
+  n=0
+  while [ "$n" -lt 3 ]; do
+    if curl -fsS -m 5 "$HALSA" > /dev/null 2>&1; then return 0; fi
+    n=$((n + 1))
+    sleep 1
+  done
+  return 1
+}
+
+# swap laddar om en tornväktare som går och svarar (tornen kör vidare). En
+# omstart stoppar alla torn, så den görs bara när tjänsten inte går (första
+# gången, eller om den har stannat) eller går men inte svarar på tre försök.
 swap() {
-  if curl -fsS -m 2 "$HALSA" > /dev/null 2>&1; then
+  if $AKTIV && answers; then
     $SYSTEMCTL reload ormtornet
   else
     $SYSTEMCTL restart ormtornet
