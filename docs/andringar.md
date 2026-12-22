@@ -6,6 +6,27 @@ spelar.
 
 ## 2026-12-22
 
+### Slutläget provat efter buggjakten
+
+Inget i spelet är ändrat. Grenen är provad som den står, efter flöjten
+och kartbiten:
+
+- `go test ./...` går igenom.
+- **Robotarna:** två robotar (en girig, en nyfiken) spelade tio
+  vandringar var i samma torn, utan en enda misstänkt rad och utan fel i
+  tornets logg. Fyra nådde kammaren och ormen vaknade tio gånger.
+  Kartbiten syntes två gånger. Ingen robot bar flöjten, så flöjten som
+  spelas sist är bara provad av `go test`.
+- **Webbläsarprovet** gick igenom utan fynd på svenska (två gånger) och
+  engelska, också efter att kammaren doldes på kartbiten. En första
+  körning på svenska stannade på introt medan robotarna spelade på samma
+  dator: Enter tog inte sidan till salen inom 15 sekunder. Det gick inte
+  att återskapa. Troligen hann tornväktaren inte svara på introts fråga
+  inom tre sekunder, och då frågar Enter bara om (`askCloud` i
+  `web/app.js`, oförändrad på grenen), men det är inte belagt.
+- OBS-raderna om tangenten vid dörren på den lilla datorn (`#spelkort`
+  låg över) kom i två av tre körningar. De undersöks för sig.
+
 ### Buggjakten (22 fel rättade)
 
 - **Lobbyn** hänger sig inte på den som står still, gör en sak under
