@@ -88,6 +88,7 @@ func (g *Game) handBack(p *Player, c *Client) {
 	g.nowCard(p, gameCard{Slag: "ai", Rubrik: g.data.Text("kort_ai_tillbaka"), Text: g.data.Text("tillbaka")})
 	g.retellRoom(p)
 	g.noticeOthers(p, g.data.Text("atervander", "namn", p.Name), "info")
+	g.resolveIfChosen()
 }
 
 // releaseTakenOver körs när vandringen är slut: AI:n släpper de vandrare den

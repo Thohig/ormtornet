@@ -144,6 +144,9 @@ func (g *Game) voteCount(ready, active int) {
 		if n >= g.leastPlayers() && majority(ready, active) {
 			g.launch()
 		} else {
+			// Den som stod still gjorde något under nedräkningen: vakta
+			// tills hen står still igen, annars räknar ingen om.
+			g.watchStill()
 			g.broadcastState()
 		}
 	})

@@ -500,6 +500,7 @@ type Game struct {
 	lastDone   time.Time          // senast en människa gjorde ett drag, var redo, valde klass eller viskade (activity.go)
 	phaseSince time.Time          // när fasen började (setPhase)
 	stillTimer *time.Timer        // räknar rösterna igen när någon blir stilla (rosterna.go)
+	leaveTimer *time.Timer        // väntan på den som har gått, bara den senaste (startAfterLeave)
 	closeAt    time.Time          // när tornet stänger om ingen kommer, satt under sista minuten
 	snap       map[*Player]before // rundans ögonblicksbild medan den avgörs (snapshot)
 
@@ -1415,6 +1416,7 @@ func (g *Game) Join(c *Client, rawName string) {
 			g.retellRoom(p)
 			g.noticeOthers(p, g.data.Text("atervander", "namn", p.Name), "info")
 			g.recount()
+			g.resolveIfChosen()
 			return
 		}
 	}
@@ -1515,6 +1517,14 @@ func (g *Game) Leave(c *Client) {
 	g.broadcastState()
 }
 
+// resolveIfChosen avgör rundan när den som kom tillbaka hävde pausen och
+// alla redan har valt, så att rundan inte står tills tiden är ute.
+func (g *Game) resolveIfChosen() {
+	if g.phase == phasePlay && !g.paused && g.allChosen() {
+		g.resolve()
+	}
+}
+
 // leaveWait är hur länge lobbyn och slutet väntar på den som har gått innan
 // vandringen kan starta utan hen.
 const leaveWait = 10 * time.Second
@@ -1528,15 +1538,26 @@ func (g *Game) startAfterLeave() {
 		}
 		return
 	}
-	time.AfterFunc(g.leaveWait, func() {
+	// Bara den senaste väntan gäller: den som tappar förbindelsen en gång
+	// till ska få hela tiden på sig, räknat från det senaste avbrottet.
+	if g.leaveTimer != nil {
+		g.leaveTimer.Stop()
+	}
+	var t *time.Timer
+	t = time.AfterFunc(g.leaveWait, func() {
 		g.mu.Lock()
 		defer g.mu.Unlock()
+		if g.leaveTimer != t {
+			return
+		}
+		g.leaveTimer = nil
 		if g.phase == phaseLobby || g.phase == phaseEnd {
 			if !g.recount() {
 				g.walkinEmptyEnd()
 			}
 		}
 	})
+	g.leaveTimer = t
 }
 
 // Ready markerar att spelaren vill börja (eller spela igen).
