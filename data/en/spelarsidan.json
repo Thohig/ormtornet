@@ -290,6 +290,7 @@
     "natet_moln_for_manga": "Too many attempts from your network. Wait a minute and reload the page.",
     "natet_gammal_version": "The game has been updated since the tower was opened, and something may look odd. The next tower gets the new version.",
     "anslutning_stangt": "the tower is closed",
+    "anslutning_stangt_vandring": "The tower has closed. The walk is over.",
     "bok_rubrik": "The Wanderer's Book",
     "bok_stang": "Close the book",
     "bok_laddar": "Leafing through the book …",

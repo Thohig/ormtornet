@@ -6,6 +6,30 @@ spelar.
 
 ## 2026-12-22
 
+### Fyra fel på spelarsidan rättade
+
+De fyra största fynden ur den andra buggjakten
+([provspel/provspel-2026-12-22.md](provspel/provspel-2026-12-22.md)):
+
+- **Tornet stänger under vandringen.** Den som står i vandringen får nu
+  skärmen "Tornet har stängt. Vandringen är över." med knappen Tillbaka,
+  som leder till salen. Förut stod kartan kvar utan väg ut
+  (`closedMidWalk` i `web/app.js`, texten `anslutning_stangt_vandring` på
+  båda språken).
+- **Klasskortet i lobbyn.** Ett kort som visas stort läggs undan när
+  vandringen börjar, så att inträdeskortet syns (`showPhase`).
+- **Minikartan.** Ett klick på ett rum byter zoomen varje gång, 12 av
+  12 i provet mot 0–1 förut. Klicken tas av rutan och inte av rummen,
+  som byggs om hela tiden (`web/style.css`).
+- **Ditt torn i salen.** Ett torn står som "du vandrade här" först när
+  det har släppt in en, och glöms om det säger nej (`inne` och `glom` i
+  `web/natet.js`).
+
+Provat i en webbläsare med samma fall som hittade felen, och
+`go test ./...` går igenom. Webbläsarprovet gav inget rent svar: tre
+körningar föll på olika tidsberoende ställen medan datorn var hårt
+belastad av annat arbete, som tidigare under dagen.
+
 ### Den andra buggjakten: klienten (rapport, inget ändrat)
 
 Inget i spelet är ändrat. Spelarsidan är körd i en webbläsare efter att

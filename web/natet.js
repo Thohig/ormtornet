@@ -267,13 +267,26 @@ window.Natet = (() => {
       // href ger en adress till en annan av tornets sidor, med länken.
       href: (path) => (hash ? path.split("#")[0] + "#" + hash : path),
       // byt går in i tornet t ({kod, nyckel}): fetch och WebSocket går dit,
-      // länken står i adressfältet och tornet sparas, så att salen kan låta
-      // en gå tillbaka in i det (senaste).
+      // och länken står i adressfältet. Tornet sparas först när det har
+      // släppt in en (inne).
       byt(t) {
         use(t);
         history.replaceState(history.state, "", location.pathname + location.search + "#" + hash);
+      },
+      // inne sparar tornet som det man senast gick in i, så att salen kan
+      // låta en gå tillbaka in i det (senaste). Spelarsidan säger till när
+      // tornet har svarat med ett läge.
+      inne() {
+        if (!code) return;
         try {
-          localStorage.setItem(LAST_KEY, JSON.stringify({ kod: t.kod, tid: Date.now() }));
+          localStorage.setItem(LAST_KEY, JSON.stringify({ kod: code, tid: Date.now() }));
+        } catch {}
+      },
+      // glom tar bort det sparade tornet om det är det här: tornet sa nej.
+      glom() {
+        try {
+          const v = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+          if (v && v.kod === code) localStorage.removeItem(LAST_KEY);
         } catch {}
       },
       // lamna lämnar tornet: ingen länk, och fetch och WebSocket går inte

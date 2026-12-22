@@ -299,6 +299,7 @@ function connect() {
     }
     if (towerClosed) {
       $("conn").textContent = t("anslutning_stangt");
+      closedMidWalk();
       return;
     }
     $("conn").textContent = t("anslutning_bruten");
@@ -324,6 +325,8 @@ function handle(msg) {
       state.receivedAt = performance.now();
       if (msg.sprak && msg.sprak !== UI.sprak) changeLanguage(msg.sprak, true);
       trackSeen(state);
+      // Tornet har släppt in en: nu är det ens torn i salen (web/natet.js).
+      if (!joined && window.Natet && window.Natet.inne) window.Natet.inne();
       joined = true;
       {
         // Namnet tornet gav, så att sidan kommer tillbaka till samma vandrare.
@@ -408,6 +411,7 @@ function handle(msg) {
       towerClosed = true;
       $("conn").textContent = t("anslutning_stangt");
       Sound.stop();
+      closedMidWalk();
       break;
     case "vaknar":
       MapView.wake();
@@ -420,14 +424,31 @@ function handle(msg) {
       // Tornet säger bara nej till den som vill in, också till den som var
       // inne och ansluter igen när platsen är borta. Då står man inte kvar i
       // en lobby som inte svarar, utan får veta varför, med en väg tillbaka.
-      hideCardPopup();
-      Repris.close();
-      dropTower();
-      $("nameerr").textContent = msg.text;
-      show("namescreen");
-      $("back").focus();
+      // Tornet blev inte ens (web/natet.js): salen ska inte bjuda en
+      // tillbaka in i ett torn som sa nej.
+      if (window.Natet && window.Natet.glom) window.Natet.glom();
+      refuse(msg.text);
       break;
   }
+}
+
+// refuse visar felskärmen med texten och knappen Tillbaka, och släpper
+// tornet.
+function refuse(text) {
+  hideCardPopup();
+  Repris.close();
+  dropTower();
+  $("nameerr").textContent = text;
+  show("namescreen");
+  $("back").focus();
+}
+
+// closedMidWalk ger den som står i vandringen när tornet stänger en väg
+// ut: spelskärmen har ingen knapp till salen. I lobbyn och i slutet finns
+// Lämna tornet och Till salen.
+function closedMidWalk() {
+  if (!state || state.phase !== "spel" || !$("game").classList.contains("active")) return;
+  refuse(t("anslutning_stangt_vandring"));
 }
 
 // Byte av språk: servern säger vandrarens språk i läget och i svaret från
@@ -625,6 +646,7 @@ function playerTag(p) {
 // Klassvalet har en egen skärm mellan lobbyn och vandringen. Kartan ritas
 // om när spelskärmen syns igen, eftersom den inte har någon storlek medan
 // den är dold.
+let phaseWas = "";
 function showPhase() {
   const chron = wantsChron();
   if (chron && chron !== chronWas) chronMap = false; // en ny anledning att visa krönikan
@@ -635,6 +657,10 @@ function showPhase() {
   // Lobbyn står i salen, till höger om tornen (docs/salen-och-lobbyn.md),
   // och slutet också, när man har tryckt Till salen.
   if (state.phase !== "slut") slutISalen = false;
+  // Ett kort som visas stort i lobbyn (ett klasskort) läggs undan när
+  // vandringen börjar, så att det inte ligger över inträdeskortet.
+  if (state.phase === "spel" && phaseWas === "lobby") hideCardPopup();
+  phaseWas = state.phase;
   const want = state.phase === "lobby" || slutISalen ? "salen" : chron && !chronMap ? "chronscreen" : "game";
   if (ended) showEpilogCard();
   if ($(want).classList.contains("active")) return;
@@ -2584,6 +2610,7 @@ function dropTower() {
   lobbyLyktorNyckel = "";
   nowAnswer = null;
   chronWas = "";
+  phaseWas = "";
   chronMap = false;
   slutISalen = false;
   closeLayers();

@@ -739,7 +739,9 @@ body.dodvantan #map, body.dodvantan #minikarta, body.dodvantan #zoom { visibilit
 }
 #minikarta:hover { border-color: var(--chalk); }
 #minikarta[hidden] { display: none; }
-#minikarta svg { display: block; }
+/* Bilden byggs om hela tiden, så klicken tas av rutan och inte av rummen i
+   den: ett rum som försvinner mellan tryck och släpp ger inget klick. */
+#minikarta svg { display: block; pointer-events: none; }
 #minikarta .mk-rum { fill: rgba(169, 166, 157, 0.28); stroke: var(--chalk); stroke-width: 1; stroke-opacity: 0.7; }
 #minikarta .mk-rum.mk-kammare { fill: rgba(255, 204, 102, 0.45); stroke: var(--hi); stroke-opacity: 0.9; }
 #minikarta line { stroke-linecap: round; }
