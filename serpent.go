@@ -156,10 +156,6 @@ func (g *Game) take(p *Player) {
 		g.buildDeck()
 	}
 	i := g.rng.IntN(len(g.deck))
-	// Flöjten spelas inte när klockslagets säkra näve ändå skyddar.
-	if !(p.safeDraw && g.deckHasSleep()) {
-		i = g.flute(p, i)
-	}
 	// Ormens skinn: ormen känner lukten, och ibland väcker näven den.
 	if p.has("skinn") != nil && g.curse(p, "skinn") && g.rng.Float64() < 0.25 {
 		for j, id := range g.deck {
@@ -178,6 +174,11 @@ func (g *Game) take(p *Player) {
 				break
 			}
 		}
+	}
+	// Flöjten spelas sist, också mot skinnet och blicken, men inte när
+	// klockslagets säkra näve ändå skyddar.
+	if !(p.safeDraw && g.deckHasSleep()) {
+		i = g.flute(p, i)
 	}
 	// Klockslaget (tornhandelser.go): nästa näve väcker inte ormen, om leken
 	// har något sovkort kvar. Leken är densamma för de andra.

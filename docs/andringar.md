@@ -20,13 +20,16 @@ spelar.
   den som är i källarvalven eller har gått ut. Kvar: en varelse som
   försvinner ur ett känt rum visar ändå att något hände (idé 21 i
   docs/ideer.md).
-- **Kartbiten** ritar rummen runt dig, men varelserna där syns först när
-  du själv har stått i rummet.
+- **Kartbiten** ritar rummen, dörrarna och portarna runt dig. Det som
+  ligger i rummen (varelser, kistan, offerskålen, gömstället, fällornas
+  tecken och inredningen) syns först när du själv har stått där.
 - **Golvet rycker till** efter en strid mellan vandrare bara för dem i
   rummet där det slogs.
 - **Kammaren** flyttar aldrig in i ett rum där en vandrare står.
 - **Den sövande flöjten** går inte åt på en näve som klockslaget redan
   har gjort säker.
+- **Flöjten spelas sist:** också när ormens skinn eller ormens blick
+  tvingar fram ett kort som väcker ormen får du dra om.
 - **Klockan stannar** håller solen still också när den sjunker två
   handsbredder per runda.
 - **Din vandring** skickar inte längre hur många som är inne och ute

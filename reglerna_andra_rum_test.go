@@ -246,3 +246,53 @@ func TestCreatureUnseenFromCellarAndOutside(t *testing.T) {
 	pa.Status = statusOut
 	check("ute")
 }
+
+// Flöjten spelas sist: också när ormens blick tvingar fram ett kort som
+// väcker ormen får vandraren dra om.
+func TestFluteAnswersTheGaze(t *testing.T) {
+	for range 20 {
+		g, a, _ := startTwo(t)
+		p := a.player
+		cx, cy := g.chamber()
+		g.reveal(cx, cy)
+		p.X, p.Y = cx, cy
+		g.deck = []string{"vaknar", "sover", "sover", "sover", "sover", "sover", "sover", "sover", "sover", "sover"}
+		g.give(p, "flojt")
+		g.gazeOn, g.gazeRounds = p.ID, 3
+		g.data.towerEvent("blick").Vacker = 1
+		g.take(p)
+		if p.has("flojt") != nil {
+			t.Fatal("flöjten spelades inte när blicken väckte ormen")
+		}
+	}
+}
+
+// Kartbiten ritar rummet, men inte kistan, skålen eller fällans tecken där
+// förrän vandraren har stått i rummet.
+func TestMapPieceHidesWhatLiesInTheRooms(t *testing.T) {
+	g, a, _ := startTwo(t)
+	p := a.player
+	putInRoom(g, p, 2, 2)
+	g.noteRoom(p)
+	r := g.reveal(3, 3)
+	r.Kind, r.chest, r.bowl, r.Mark = "rum", 1, 1, "x"
+	g.mapPiece(p)
+	view := func() roomView {
+		for _, v := range g.stateFor(p).Rooms {
+			if v.X == 3 && v.Y == 3 {
+				return v
+			}
+		}
+		t.Fatal("rummet snett intill är inte på kartan")
+		return roomView{}
+	}
+	if v := view(); v.Kista || v.Skal || v.Mark != "" || v.Gom != "" || len(v.In) > 0 {
+		t.Fatalf("kartbiten visar vad som ligger i rummet: %+v", v)
+	}
+	p.X, p.Y = 3, 3
+	g.noteRoom(p)
+	p.X, p.Y = 2, 2
+	if v := view(); !v.Kista || !v.Skal || v.Mark == "" {
+		t.Fatalf("det som ligger i rummet syns inte när vandraren har stått där: %+v", v)
+	}
+}

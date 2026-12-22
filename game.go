@@ -1214,6 +1214,16 @@ func (g *Game) roomViewFor(me *Player, x, y int) roomView {
 	}
 	r := &g.rooms[y][x]
 	rv := roomView{X: x, Y: y, D: r.Doors, K: r.Kind, Exit: -1, Mark: r.Mark}
+	// Ett rum som kartbiten bara har ritat: rummet, dörrarna och porten,
+	// inte vad som ligger i det (docs/fler-kort-i-leken.md).
+	if me.mapOnly != nil && me.mapOnly[y][x] && g.phase == phasePlay {
+		rv.Mark = ""
+		rv.Rasat = r.blocked > 0
+		if r.HasExit {
+			rv.Exit, rv.Shut = int(r.Exit), r.Shut
+		}
+		return rv
+	}
 	if t := g.data.trapByMark(r.Mark); t != nil {
 		rv.MarkI = t.ID
 	}
