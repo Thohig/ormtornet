@@ -1950,3 +1950,56 @@ body.trailer:not(.visa-spelkort) #spelkort, body.trailer:not(.visa-storkort) #st
 body.trailer:not(.visa-motstand) #motstand, body.trailer:not(.visa-sol) #top { display: none !important; }
 body.trailer.visa-sol #top { background: transparent; border: 0; }
 body.trailer.visa-sol #top > :not(#solmatare) { visibility: hidden; }
+
+/* Mobilvyn (docs/mobilvyn.md): en smal skärm, som en stående telefon.
+   Steg 1 är introt, salen och lobbyn. Datorn rörs inte av reglerna här. */
+@media (max-width: 700px) {
+  /* Språket och ljudet på en rad överst, i stället för under varandra
+     över rubriken. */
+  #ljudVal { top: 10px; left: 12px; right: auto; }
+  #sprakVal { top: 8px; right: 12px; padding: 8px 12px; }
+  .ljudval-musik { padding: 8px 10px; }
+  .ljudval input[type="range"] { width: 84px; height: 28px; }
+
+  /* Introt: knappen är stor nog för ett finger. */
+  #intro { padding-top: 44px; }
+  #enter { min-height: 48px; padding: 10px 14px; }
+  #introBok { min-height: 44px; }
+
+  /* Salen: en kolumn under raden med språket och ljudet. */
+  #salenYta { width: calc(100% - 24px); margin: 60px auto 32px; gap: 18px; }
+  #salenBox h1 { letter-spacing: 0.3em; }
+  #salenTorn { padding: 16px 12px 18px; }
+  .salenKnappar button, #salenKlivIn, #lobbySalen, #slutBox button { min-height: 44px; }
+  /* Den som står i ett torn har lobbyn (eller slutet) överst, och salens
+     lista under: annars ligger Redo en skärm ned. */
+  #salenYta:has(#lobbyBox:not([hidden])) #salenTorn,
+  #salenYta:has(#slutBox:not([hidden])) #salenTorn { order: -1; }
+  #salenYta:has(#lobbyBox:not([hidden])) #salenBox > h1,
+  #salenYta:has(#lobbyBox:not([hidden])) #salenBox > .salenText,
+  #salenYta:has(#slutBox:not([hidden])) #salenBox > h1,
+  #salenYta:has(#slutBox:not([hidden])) #salenBox > .salenText { display: none; }
+
+  /* Lobbyn: klasskorten i två rader om tre, stora nog att läsa och
+     trycka på. */
+  #lobbyKlasser { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; }
+  .lobbyKlass .minikort { width: 60px; height: 84px; }
+  .lk-namn { font-size: 12px; letter-spacing: 0; }
+  .lk-antal { font-size: 11px; }
+  .lk-onska { font-size: 13px; min-height: 40px; padding: 6px 14px; }
+  #lobbyAI button { width: 44px; height: 44px; }
+  #lobbyFro { flex-wrap: wrap; }
+  #lobbyFro button { min-height: 40px; padding: 6px 14px; }
+  #lobbyFroText { min-height: 40px; }
+  /* Redo står kvar i nederkanten medan man rullar i lobbyn. Enter finns
+     inte på en telefon. */
+  #lobbyRedo {
+    position: sticky;
+    bottom: 10px;
+    z-index: 2;
+    width: 100%;
+    min-height: 52px;
+    background: rgba(10, 10, 12, 0.96);
+  }
+  #lobbyRedo .key { display: none; }
+}

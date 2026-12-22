@@ -280,11 +280,14 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
 - **skalet**, tornet i spelledarens flik med WebAssembly och WebRTC, och
   de privata tornen, 2026-12-12 (docs/server.md, docs/salen.md).
 - **märket Mött** i boken, 2026-12-13.
-- **mobilversionen**, 2026-12-14: spelet görs bara för en dator med
-  tangentbord och mus. Telefonens layout, knapparna under kartan, zoomen
-  Rummet, den stora minikartan och telefonen i webbläsarprovet är borta.
-  Den som öppnar spelet på en pekskärm får en varning på introt och i
-  salen (`telefon_varning`). Föreslå inga telefonanpassningar.
+- **den gamla mobilversionen**, 2026-12-14: telefonens layout, knapparna
+  under kartan, zoomen Rummet, den stora minikartan och telefonen i
+  webbläsarprovet är borta. Sedan 2026-12-22 byggs en ny **mobilvy** i
+  fem steg ([docs/mobilvyn.md](docs/mobilvyn.md)): steg 1, introt, salen
+  och lobbyn, är byggt. Den som öppnar spelet på en pekskärm får en
+  varning på introt och i salen (`telefon_varning`) tills det går att
+  spela med fingret (steg 3). Bygg inte tillbaka de gamla delarna; följ
+  stegen i dokumentet.
 - **panelen Nu** som rad under kartan och **lådan** Din vandring,
   2026-12-13: allt står i vandringspanelen (docs/vandringspanelen.md).
 - **Bordet** (draget, rummet, läget och högen som kort i vandringspanelens

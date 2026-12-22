@@ -2998,6 +2998,12 @@ const Intro = (() => {
   let cloud = "fragar";
   let cloudWhy = "";
 
+  // listenText är uppmaningen under knappen: på en pekskärm trycker man,
+  // man klickar inte.
+  function listenText(info) {
+    if (!info.ljud) return "";
+    return window.matchMedia && matchMedia("(pointer: coarse)").matches ? t("intro_ljud_tryck") : info.ljud;
+  }
   function renderChoice() {
     if (!choosing) return;
     $("enter").textContent = t(cloud === "nej" ? "intro_forsok_igen" : "intro_ga_in");
@@ -3205,7 +3211,7 @@ const Intro = (() => {
         next = 0;
         $("rumor").textContent = rumors[0] || "";
         next = 1;
-        $("listen").textContent = info.ljud || "";
+        $("listen").textContent = listenText(info);
         renderChoice();
       });
       return PageLang.load(PageLang.chosen()).then(() => {
@@ -3233,7 +3239,7 @@ const Intro = (() => {
         finish();
         return;
       }
-      $("listen").textContent = info.ljud || "";
+      $("listen").textContent = listenText(info);
       if (state && mapReady) MapView.draw(state);
       rumors = (info.rykten || []).slice().sort(() => Math.random() - 0.5);
       showRumor();
@@ -3461,8 +3467,9 @@ document.addEventListener("click", (e) => {
   pressKey(s.dataset.key);
 }, true);
 
-// Spelet görs för en dator. Den som öppnar det på en telefon eller en
-// annan pekskärm får veta det på introt och i salen.
+// Spelet görs för en dator, och mobilvyn byggs i steg (docs/mobilvyn.md).
+// Till dess att det går att spela med fingret får den som öppnar det på
+// en telefon eller en annan pekskärm veta det på introt och i salen.
 if (window.matchMedia && matchMedia("(pointer: coarse)").matches) {
   document.querySelectorAll(".telefonvarning").forEach((el) => (el.hidden = false));
 }

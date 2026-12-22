@@ -30,9 +30,12 @@ The game is played from a link on GitHub Pages. No one needs to install
 anything or be on the same wifi.
 
 1. Everyone opens <https://thohig.github.io/ormtornet/> in Chrome, Edge,
-   Safari or Firefox, on a computer. Since 2026-12-14 the game is made
-   only for a computer with a keyboard and a mouse; anyone who opens it on
-   a phone or tablet gets a warning on the intro and in the hall.
+   Safari or Firefox, on a computer. The game is made for a computer
+   with a keyboard and a mouse; anyone who opens it on a phone or tablet
+   gets a warning on the intro and in the hall. A phone view is being
+   built in five steps (`docs/mobilvyn.md`): so far the intro, the hall
+   and the lobby fit a narrow screen, but the game itself cannot yet be
+   played with a finger.
 2. The intro leads to **the hall** (salen), with all the towers that are
    open right now, their names and their state. The towers are called
    Tower 1, Tower 2 … in the order they were started during the day (Torn 1

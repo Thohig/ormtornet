@@ -112,6 +112,10 @@ const Salen = (() => {
         if (!free(now)) return;
         chosen = now.kod;
         render();
+        // På en smal skärm står det valda tornet under listan: rulla dit.
+        if (window.matchMedia && matchMedia("(max-width: 700px)").matches) {
+          el("salenTorn").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       };
       row.dataset.kod = tw.kod;
       rows.set(tw.kod, row);

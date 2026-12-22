@@ -120,7 +120,8 @@ be tried in play.
 - The map and the screen: [isometrisk.md](isometrisk.md) (the map at an
   angle from above in `klient/`; rebuild `web/iso/iso.js` after a change),
   [utan-telefonen.md](utan-telefonen.md) (only the computer since
-  2026-12-14), [minikartan.md](minikartan.md), [lobbyn.md](lobbyn.md),
+  2026-12-14), [mobilvyn.md](mobilvyn.md) (the new phone view, built in
+  five steps since 2026-12-22), [minikartan.md](minikartan.md), [lobbyn.md](lobbyn.md),
   [utan-loggen.md](utan-loggen.md) (the room card, the entry card and the
   notices instead of the log),
   [vandringspanelen.md](vandringspanelen.md) (Now, the room card and Your

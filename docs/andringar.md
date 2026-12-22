@@ -6,6 +6,33 @@ spelar.
 
 ## 2026-12-22
 
+### Mobilvyn, steg 1: introt, salen och lobbyn
+
+Spelet får en vy för en stående telefon, i fem steg
+([mobilvyn.md](mobilvyn.md)). Det första är byggt:
+
+- **Språket och ljudet** står på en rad överst på en smal skärm.
+- **Introt** har en knapp som är stor nog för ett finger, och säger
+  "tryck för att höra stormen" på en pekskärm (`intro_ljud_tryck`, på
+  båda språken).
+- **Salen** står i en kolumn, och tornet man väljer rullas fram.
+- **Lobbyn** står överst när man är i ett torn, med klasskorten i två
+  rader om tre, större knappar och Redo kvar i nederkanten.
+
+Provat på en telefonstor skärm (390 × 844) med bilder av introt, salen,
+ett valt torn och lobbyn; `go test ./...` och salens prov går igenom.
+Webbläsarprovet på datorns skärmar gick inte att få rent i kväll: två
+körningar föll på tidsgränser medan datorn hade belastning 36 av annat
+arbete. Bilden från den ena visar datorns lobby som förut.
+
+Före mobilvyn spelade fyra robotar tio vandringar var på grenen, två på
+svenska och två på engelska: 40 vandringar utan misstänkta rader, utan
+avbrutna robotar och utan fel i tornens loggar.
+
+Datorn är oförändrad: reglerna gäller en skärm som är högst 700 punkter
+bred. Själva spelet går ännu inte att spela med fingret, och varningen
+på introt och i salen står kvar till steg 3.
+
 ### Utläggningen startar en tornväktare som har stannat
 
 Fynd 2 och 3 ur
