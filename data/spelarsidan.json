@@ -27,6 +27,7 @@
     "salen_tom": "Inga torn står i dimman just nu. Res det första.",
     "salen_fullt": "Det finns inte plats för fler torn just nu. Gå in i ett som väntar, eller försök igen om en stund.",
     "salen_svarar_inte": "Salen går inte att nå just nu. Tornen kan stå kvar; försök igen om en stund.",
+    "salen_for_manga": "För många frågor från ditt nät just nu. Salen frågar igen om en stund.",
     "salen_vantar": "väntar",
     "salen_borjar_om": "börjar om {sek} s",
     "salen_vandrar": "vandrar, runda {runda}",

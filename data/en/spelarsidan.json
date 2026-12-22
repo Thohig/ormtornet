@@ -23,6 +23,7 @@
     "salen_tom": "No towers stand in the mist right now. Raise the first.",
     "salen_fullt": "There is no room for more towers right now. Enter one that is waiting, or try again in a while.",
     "salen_svarar_inte": "The hall cannot be reached right now. The towers may still stand; try again in a while.",
+    "salen_for_manga": "Too many requests from your network right now. The hall asks again in a moment.",
     "salen_vantar": "waiting",
     "salen_borjar_om": "begins in {sek} s",
     "salen_vandrar": "wandering, round {runda}",

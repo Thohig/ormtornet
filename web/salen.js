@@ -173,7 +173,7 @@ const Salen = (() => {
     if (el("salenKlivIn").textContent !== label) el("salenKlivIn").textContent = label;
     if (!busy) {
       if (fel && Date.now() >= fel.till) fel = null;
-      el("salenNote").textContent = fel ? t(fel.nyckel) : tooMany ? t("natet_moln_for_manga") : failed ? t("salen_svarar_inte") : !(room > 0) ? t("salen_fullt") : "";
+      el("salenNote").textContent = fel ? t(fel.nyckel) : tooMany ? t("salen_for_manga") : failed ? t("salen_svarar_inte") : !(room > 0) ? t("salen_fullt") : "";
     }
   }
 

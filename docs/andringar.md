@@ -27,6 +27,14 @@ och kartbiten:
 - OBS-raderna om tangenten vid dörren på den lilla datorn (`#spelkort`
   låg över) kom i två av tre körningar. De undersöks för sig.
 
+### Salen har en egen text när takten stoppar frågan om tornen
+
+- **Salen** säger "För många frågor från ditt nät just nu. Salen frågar
+  igen om en stund." när takten stoppar frågan om tornen (429). Förut
+  stod där att man skulle vänta en minut och ladda om sidan, vilket inte
+  behövs: salen frågar själv igen var femte sekund (`salen_for_manga`).
+  Raden längst ner på sidan inne i ett torn har kvar sin text.
+
 ### Raden med spelkort når inte ens rum på en liten skärm
 
 - **Raden med rundans kort** är kortare på en liten skärm. Förut låg
