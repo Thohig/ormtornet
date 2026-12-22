@@ -6,6 +6,27 @@ spelar.
 
 ## 2026-12-22
 
+### Den andra buggjakten: verktygen (rapport, inget ändrat)
+
+Inget i spelet är ändrat. Fem fynd i `verktyg/` är återskapade och står i
+[provspel/provspel-2026-12-22-2.md](provspel/provspel-2026-12-22-2.md).
+Ett av dem är ett fel i spelet som proven inte ser:
+
+- **Tillståndskorten säger "i 1 rundor till"** (och "for 1 more rounds")
+  när ormens blick, det klingande guldet, skinnets värme eller den
+  slipade eggen har en runda kvar.
+- En robot vars torn dör avslutar med kod 0, som om provet gick bra.
+- Webbläsarprovet stannar på introt om tornväktaren svarar trögt, vilket
+  förklarar dagens körningar som stannade där.
+- Textkontrollen larmar på glödmaskens "Kraft +1 mot varelser".
+- Sammanfattningen går inte i en mapp med mellanslag i namnet.
+
+**Webbläsarprovet efter de fyra rättningarna på spelarsidan** gick utan
+fynd på engelska och, i den andra körningen, på svenska. Den första
+svenska gav två tidsberoende fynd (nuet under utfällda rundor och en
+kortvisning som låg över), samma som kom före rättningarna när datorn var
+belastad. `deploy/` återstår.
+
 ### Fyra fel på spelarsidan rättade
 
 De fyra största fynden ur den andra buggjakten
