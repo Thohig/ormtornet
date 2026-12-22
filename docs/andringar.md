@@ -6,6 +6,25 @@ spelar.
 
 ## 2026-12-22
 
+### Den andra buggjakten: klienten (rapport, inget ändrat)
+
+Inget i spelet är ändrat. Spelarsidan är körd i en webbläsare efter att
+tre granskare hade läst var sitt område, och tolv fynd gick att
+återskapa. De står i
+[provspel/provspel-2026-12-22.md](provspel/provspel-2026-12-22.md) med
+scenario och allvar, och väntar på ägaren. De största:
+
+- Ett torn som stänger under vandringen lämnar en frusen karta utan väg
+  till salen.
+- Ett klasskort som visas stort i lobbyn ligger kvar över spelet när
+  vandringen börjar.
+- Klick på ett rum på minikartan tappas nästan alltid.
+- Ett torn man inte kom in i står som "du vandrade här".
+
+Åtta saker från granskarna gick inte att återskapa eller hann inte
+provas; de står sist i rapporten som inte belagda. Verktygen och
+`deploy/` återstår.
+
 ### Slutläget provat efter buggjakten
 
 Inget i spelet är ändrat. Grenen är provad som den står, efter flöjten
