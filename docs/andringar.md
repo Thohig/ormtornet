@@ -27,6 +27,12 @@ och kartbiten:
 - OBS-raderna om tangenten vid dörren på den lilla datorn (`#spelkort`
   låg över) kom i två av tre körningar. De undersöks för sig.
 
+### Salens prov är ett eget steg i Kontroll
+
+- `verktyg/salen.prov.mjs` körs som steget Salen i
+  `.github/workflows/kontroll.yml`, efter textkontrollen. Förut kördes
+  det bara genom `go test`, som hoppar över det när node saknas.
+
 ### Den som kommer tillbaka efter AI:n hinner byta drag
 
 - **Den som kommer tillbaka** efter att AI:n tog över får hinna byta

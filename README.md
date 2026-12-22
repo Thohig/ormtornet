@@ -1302,8 +1302,8 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
   `verktyg/textkontroll.prov.mjs` which tests them
 - `verktyg/salen.prov.mjs` tests that an error after Start a new tower
   stays in the hall, and that the hall says so when the rate limit stops
-  the question about the towers (429) (also run by `go test` when node is
-  installed)
+  the question about the towers (429) (a step of its own in Kontroll, and
+  also run by `go test` when node is installed)
 - `verktyg/webbprov.mjs` the browser test: a short wandering on two
   computers in Chromium (see The browser test)
 - `verktyg/kortbilder.html` shows all the pictures of the game cards and class cards

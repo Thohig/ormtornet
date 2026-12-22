@@ -52,6 +52,9 @@ jobs:
       - name: Textkontrollen
         run: node verktyg/textkontroll.prov.mjs
 
+      - name: Salen
+        run: node verktyg/salen.prov.mjs
+
   webbprov:
     runs-on: ubuntu-latest
     timeout-minutes: 20
