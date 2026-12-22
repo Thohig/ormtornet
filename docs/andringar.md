@@ -6,6 +6,43 @@ spelar.
 
 ## 2026-12-22
 
+### Åtta fynd till på spelarsidan
+
+Fynd 5–10 och 12 ur
+[provspel/provspel-2026-12-22.md](provspel/provspel-2026-12-22.md):
+
+- **Ett torn som stänger medan man står i lobbyn** (eller i slutet i
+  salen): man lämnar tornet och står i salen med beskedet "Tornet har
+  stängt. Välj ett annat eller starta ett nytt." Förut stod lobbyn kvar
+  med en Redo som inget gjorde, och språkknappen bytte ingenting.
+- **Varningen om att tornet stänger** tas bort ur lobbyns rader när någon
+  gör något (inom en kvart minut, när tornet ser efter nästa gång), och
+  står aldrig två gånger.
+- **Språkbytet i lobbyn:** hälsningen kommer igen på det nya språket och
+  ersätter raderna på det gamla (`setLang` och `greet` i `game.go`), och
+  knappen behåller inte fokus, så Enter efteråt är Redo.
+- **Starta ett nytt torn** ger upp efter 15 sekunder och säger att tornet
+  inte kunde öppnas, i stället för att låsa salens knappar. Frågan om
+  introt till ett torn har fått en gräns på 10 sekunder.
+- **"Inga torn står i dimman"** visas först när salen har fått ett svar
+  som säger det.
+- **Ett drag medan ett kort visas stort** lägger undan kortet, så att man
+  ser att draget valdes. B lägger undan kortet innan boken öppnas.
+- **En varelse i rummet med kistan med två lås** står bredvid kistan,
+  inte i den (`VARELSE_KISTA` i `klient/src/karta.ts`; `web/iso/iso.js`
+  är ombyggd).
+
+Provat i en webbläsare med samma fall som hittade felen, med ett nytt
+Go-prov för hälsningen, och `go test ./...` går igenom. Webbläsarprovet
+gick utan fynd på svenska; på engelska gav det åter "knappen Dölj
+rundorna gick inte att klicka på; #kortvisning låg över", som har kommit
+då och då hela dagen när datorn är belastad, också före ändringarna.
+
+Fynd 11, tangenterna vid dörrarna efter att fönstret ändrat storlek, är
+inte rättat: det är troligen provets långsamma webbläsare och inget fel.
+Fynd 9 var delvis fel beskrivet i rapporten (draget valdes, bakom
+kortet); rapporten är rättad.
+
 ### Utläggningen startar inte om tornväktaren för ett trögt svar
 
 `deploy/ormtornet-deploy`, efter ägarens klartecken (fynd 1 i

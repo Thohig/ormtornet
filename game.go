@@ -1009,6 +1009,28 @@ func (g *Game) noticeTo(p *Player, text, class string) {
 	}
 }
 
+// greet säger vandrarens namn och hälsar hen välkommen till tornets fot.
+// Raderna kommer när man går in, och igen på det nya språket när man byter
+// språk i lobbyn (sidan byter då ut de gamla raderna).
+func (g *Game) greet(p *Player) {
+	g.noticeTo(p, g.data.Text("namn_givet", "namn", p.Name), "rost")
+	g.noticeTo(p, g.data.Text("valkommen", "namn", p.Name, "horn", g.data.Horn[p.Slot]), "syn")
+}
+
+// setLang byter vandrarens språk: det nya gäller från det som skickas nu.
+// I lobbyn kommer hälsningen igen på det nya språket. Anropas med låset
+// taget.
+func (g *Game) setLang(c *Client, lang string) {
+	c.lang = langOrDefault(lang)
+	if c.player == nil {
+		return
+	}
+	g.send(c, g.stateFor(c.player))
+	if g.phase == phaseLobby {
+		g.greet(c.player)
+	}
+}
+
 func (g *Game) noticeOthers(except *Player, text, class string) {
 	for _, p := range g.players {
 		if p != nil && p != except {
@@ -1491,8 +1513,7 @@ func (g *Game) Join(c *Client, rawName string) {
 
 	g.broadcastState()
 	g.soundAll("ansluter")
-	g.noticeTo(p, g.data.Text("namn_givet", "namn", name), "rost")
-	g.noticeTo(p, g.data.Text("valkommen", "namn", name, "horn", horn), "syn")
+	g.greet(p)
 	// Portrummet beskrivs först när vandringen börjar (atTheGate i here.go).
 	// AI-vandrarna och hur man blir redo står inte i loggen: prickarna och
 	// texten om Enter på kartan visar det (docs/historik/kortare-logg.md).
@@ -2397,11 +2418,7 @@ func (g *Game) serve(conn msgConn) {
 			c.page = m.Sida
 			g.Join(c, m.Name)
 		case "sprak":
-			// Vandraren byter språk: det nya gäller från det som skickas nu.
-			c.lang = langOrDefault(m.Sprak)
-			if c.player != nil {
-				g.send(c, g.stateFor(c.player))
-			}
+			g.setLang(c, m.Sprak)
 		case "act":
 			g.Act(c, m.A, m.M)
 		case "ready":

@@ -295,6 +295,7 @@
     "natet_gammal_version": "The game has been updated since the tower was opened, and something may look odd. The next tower gets the new version.",
     "anslutning_stangt": "the tower is closed",
     "anslutning_stangt_vandring": "The tower has closed. The walk is over.",
+    "anslutning_stangt_salen": "The tower has closed. Choose another or start a new one.",
     "bok_rubrik": "The Wanderer's Book",
     "bok_stang": "Close the book",
     "bok_laddar": "Leafing through the book …",

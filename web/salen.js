@@ -165,7 +165,8 @@ const Salen = (() => {
       const row = rowFor(tw);
       if (list.children[i] !== row) list.insertBefore(row, list.children[i] || null);
     });
-    el("salenTom").hidden = towers.length > 0 || failed;
+    // "Inga torn" står först när salen har fått ett svar som säger det.
+    el("salenTom").hidden = towers.length > 0 || failed || !fetchedAt;
     el("salenNytt").disabled = busy || !(room > 0);
     renderSide();
     // Ens eget torn som vandrar: Kliv in heter Gå tillbaka.

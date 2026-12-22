@@ -336,6 +336,8 @@ window.Bok = (() => {
     if (!skriver && (e.key === "b" || e.key === "B")) {
       e.preventDefault();
       e.stopImmediatePropagation();
+      // Ett kort som visas stort ligger över boken: det läggs undan först.
+      if (typeof hideCardPopup === "function") hideCardPopup();
       open();
     }
   }, true);

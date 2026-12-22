@@ -25,6 +25,8 @@ const SLOTS = [[2, 1], [5, 1], [2, 3], [5, 3], [1, 2], [6, 2], [3, 1], [4, 3]];
 // diagonalen, så i (4, 2) stod den precis framför vandraren i (2, 1) och
 // skymde henom helt. Härifrån står ingen vandrare rakt bakom den.
 const VARELSE = [3.5, 2.5];
+// I rummet med kistan med två lås står kistan där: varelsen står bredvid den.
+const VARELSE_KISTA = [2.2, 2.3];
 
 const FARG = {
   okand: "#6a6e76",
@@ -1028,8 +1030,13 @@ float puls() {
       this.egenRing(a, p.id === state.you && !dod && !a.tillstand.includes("morker") ? farg : "");
       sedda.add("v" + p.id);
     });
+    const kistor = new Set(state.rooms.filter((r) => r.kista).map((r) => r.x + "," + r.y));
+    const varelsePlats = (m: { x: number; y: number }): [number, number] => {
+      const c = kistor.has(m.x + "," + m.y) ? VARELSE_KISTA : VARELSE;
+      return plats(m.x, m.y, c[0], c[1]);
+    };
     (state.monsters || []).forEach((m) => {
-      const [x, z] = plats(m.x, m.y, VARELSE[0], VARELSE[1]);
+      const [x, z] = varelsePlats(m);
       const typ = m.typ || "";
       const mm = m.modell || {};
       this.flytta(
@@ -1042,7 +1049,7 @@ float puls() {
     });
     // Varelserna som föll under rundan står kvar tills de har fallit.
     (state.fallna || []).forEach((m) => {
-      const [x, z] = plats(m.x, m.y, VARELSE[0], VARELSE[1]);
+      const [x, z] = varelsePlats(m);
       const typ = m.typ || "";
       const mm = m.modell || {};
       const a = this.flytta(

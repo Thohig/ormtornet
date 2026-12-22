@@ -368,8 +368,10 @@ function handle(msg) {
       // Något om de andra eller om tornet: en rad i lobbyn, annars en stund
       // överst på sidan (docs/utan-loggen.md).
       // Ett tomt kvar-besked tar bort det som står kvar, var man än är.
-      if (msg.kvar && !msg.text) Besked.show("", msg.c, true);
-      else if (!state || state.phase === "lobby") lobbyLine(msg.text, msg.c);
+      if (msg.kvar && !msg.text) {
+        Besked.show("", msg.c, true);
+        lobbyLine("", "", true); // varningen som stod som en rad i lobbyn
+      } else if (!state || state.phase === "lobby") lobbyLine(msg.text, msg.c, msg.kvar);
       else Besked.show(msg.text, msg.c, msg.kvar);
       break;
     case "rum":
@@ -447,8 +449,17 @@ function refuse(text) {
 // ut: spelskärmen har ingen knapp till salen. I lobbyn och i slutet finns
 // Lämna tornet och Till salen.
 function closedMidWalk() {
-  if (!state || state.phase !== "spel" || !$("game").classList.contains("active")) return;
-  refuse(t("anslutning_stangt_vandring"));
+  if (!state) return;
+  if (state.phase === "spel" && $("game").classList.contains("active")) {
+    refuse(t("anslutning_stangt_vandring"));
+    return;
+  }
+  // I salen (lobbyn, eller slutet efter Till salen) lämnar man tornet, så
+  // att ingen lobby med en död Redo står kvar, och får veta varför.
+  if ($("salen").classList.contains("active") && window.Natet && window.Natet.lamna) {
+    toHall();
+    Besked.show(t("anslutning_stangt_salen"), "varn");
+  }
 }
 
 // Byte av språk: servern säger vandrarens språk i läget och i svaret från
@@ -1995,6 +2006,9 @@ document.addEventListener("keydown", (e) => {
     if (!e.repeat) hideCardPopup();
     return;
   }
+  // Ett drag medan ett kort visas stort lägger undan kortet och väljs:
+  // kortet ska inte svälja en pil utan att säga det.
+  if (!$("kortvisning").hidden && state && state.phase === "spel" && e.key in KEYS && !e.metaKey && !e.ctrlKey && !e.altKey) hideCardPopup();
   if (e.key === "Escape" && Repris.close()) {
     e.preventDefault();
     e.stopPropagation();
@@ -2113,6 +2127,7 @@ function switchLanguage() {
   const lang = UI.sprak === "en" ? "sv" : "en";
   PageLang.save(lang);
   changeLanguage(lang, false).then(() => PageLang.changed());
+  if (state && state.phase === "lobby") lobbyNyttSprak = true;
   send({ t: "sprak", sprak: lang });
 }
 $("helpSprak").addEventListener("click", switchLanguage);
@@ -2554,11 +2569,23 @@ const Besked = (() => {
 
 // lobbyLine skriver en rad under Redo i lobbyn: välkomsten och de som
 // kommer och går. De senaste åtta står kvar.
-function lobbyLine(text, cls) {
-  if (!text) return;
+// lobbyLine lägger en rad under Redo i lobbyn. kvar är ett besked som står
+// tills tornet tar bort det (varningen om att tornet stänger): det finns
+// högst en sådan rad, och ett tomt kvar-besked tar bort den.
+let lobbyNyttSprak = false;
+function lobbyLine(text, cls, kvar) {
   const box = $("lobbyRader");
+  if (kvar) box.querySelectorAll(".lobbyRad[data-kvar]").forEach((r) => r.remove());
+  if (!text) return;
+  // Efter ett språkbyte skickar tornet hälsningen igen på det nya språket:
+  // raderna på det gamla tas bort när den kommer.
+  if (lobbyNyttSprak) {
+    lobbyNyttSprak = false;
+    box.textContent = "";
+  }
   const d = document.createElement("div");
   d.className = "lobbyRad " + (cls || "");
+  if (kvar) d.dataset.kvar = "1";
   paintNames(d, text);
   box.appendChild(d);
   while (box.children.length > 8) box.firstElementChild.remove();
@@ -2891,6 +2918,9 @@ const PageLang = (() => {
     b.hidden = false;
     $("ljudVal").hidden = false;
     b.onclick = () => {
+      // Knappen behåller inte fokus: Enter efteråt är Redo i lobbyn, inte
+      // ett språkbyte till.
+      b.blur();
       // I ett torn får tornet veta språket också (switchLanguage).
       if (joined) {
         switchLanguage();
@@ -3150,7 +3180,9 @@ const Intro = (() => {
   Promise.resolve(!!(window.Natet && !window.Natet.moln))
     .then((choose) => {
       if (!choose) {
-        return fetch("/intro?sprak=" + PageLang.chosen() + (document.visibilityState === "visible" ? "&synlig" : ""), { cache: "no-store" })
+        // Med en gräns, så att ett torn som aldrig svarar ger felskärmen i
+        // stället för ett intro utan knapp.
+        return fetch("/intro?sprak=" + PageLang.chosen() + (document.visibilityState === "visible" ? "&synlig" : ""), { cache: "no-store", signal: AbortSignal.timeout(10000) })
           .then((r) => r.json())
           .catch(() => ({}))
           // Ett torn som är borta säger inget språk. Felet och salen ska

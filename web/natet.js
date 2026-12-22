@@ -135,6 +135,8 @@ window.Natet = (() => {
             cache: "no-store",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ sprak }),
+            // Utan gräns låser en server som aldrig svarar salens knappar.
+            signal: AbortSignal.timeout(15000),
           });
         } catch {
           throw new Error("svarar_inte");
