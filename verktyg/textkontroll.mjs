@@ -42,6 +42,9 @@ const svPlural = new RegExp(
 );
 // Ord i svPlural som har samma form i singular. Där blir regeln fel om de
 // inte har ett pluraladjektiv framför, så de kontrolleras bara med ett.
+// En preposition mellan ettan och pluralordet hör inte ihop med talet:
+// "Kraft +1 mot varelser" är rätt.
+const svMellan = new Set(["mot", "av", "i", "på", "till", "för", "från", "med", "per", "åt", "om", "bland"]);
 const svSammaForm = new Set([
   "sår", "mynt", "steg", "kort", "föremål", "vandrare", "rum", "spelare",
   "liv", "guldmynt",
@@ -76,7 +79,7 @@ export function kontrollera(text, sprak = "sv") {
     else if (svenskaOrd.test(text)) fel.push("svenskt ord");
   } else {
     const m = text.match(svPlural);
-    if (m && (!svSammaForm.has(m[3]) || (m[2] && /a $/.test(m[2])))) {
+    if (m && !(m[2] && svMellan.has(m[2].trim().toLowerCase())) && (!svSammaForm.has(m[3]) || (m[2] && /a $/.test(m[2])))) {
       fel.push("1 med plural");
     }
   }

@@ -1516,7 +1516,10 @@ so that `grep MISSTÄNKT provlogg.txt` shows everything. The rules are in
 `verktyg/textkontroll.mjs`; add an error to
 `verktyg/textkontroll.prov.mjs` when a rule needs to be sharper, and run
 `node verktyg/textkontroll.prov.mjs` (it is also done in CI). The result
-of every wandering is on a line that begins with `RESULTAT`.
+of every wandering is on a line that begins with `RESULTAT`. A robot whose
+tower closes or dies before it has played all its wanderings writes a line
+that begins with `AVBRUTEN` and exits with code 1, and the summary counts
+those lines.
 
 Every robot has a **temperament** (lynne) that decides how it plays:
 `forsiktig` goes out early and flees from fights, `girig` takes fistfuls

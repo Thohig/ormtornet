@@ -284,9 +284,15 @@ async function gaIn(s) {
     if (var_ === "introt") {
       if (steg) fynna(s.namn, "introt visades igen i tornet");
       await bild(s, steg ? "1-introt-i-tornet" : "1-introt");
-      if (s.musen) await s.page.click("#enter");
-      else await s.page.keyboard.press("Enter");
-      await s.page.waitForFunction(() => joined || !document.getElementById("start").classList.contains("active"), null, { timeout: 15000 });
+      // Svarade tornväktaren trögt på introts första fråga säger knappen
+      // Försök igen, och första trycket frågar bara om: tryck igen.
+      let ute = false;
+      for (let tryck = 0; tryck < 3 && !ute; tryck++) {
+        if (s.musen) await s.page.click("#enter");
+        else await s.page.keyboard.press("Enter");
+        ute = await s.page.waitForFunction(() => joined || !document.getElementById("start").classList.contains("active"), null, { timeout: 6000 }).then(() => true, () => false);
+      }
+      if (!ute) throw new Error("introt gick inte att lämna med tre tryck");
       continue;
     }
     await s.page.locator("#salenNytt:not([disabled])").waitFor({ timeout: 15000 });

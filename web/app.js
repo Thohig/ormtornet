@@ -1298,10 +1298,10 @@ function renderHud(me) {
     if (state.stuck > 0) conds.push({ id: "fast", bild: "fallgaller", n: state.stuck, text: t(state.stuck === 1 ? "tecken_fast_en" : "tecken_fast_flera", { n: state.stuck }) });
     if (state.poison > 0) conds.push({ id: "gift", bild: "dimma", text: t("tecken_gift") });
     if (state.dark > 0) conds.push({ id: "morker", bild: "morker", text: t("tecken_morker") });
-    if (state.blick > 0) conds.push({ id: "blick", bild: "blick", n: state.blick, text: t("tecken_blick", { n: state.blick }) });
-    if (state.skottpeng > 0) conds.push({ id: "skottpeng", bild: "skottpeng", n: state.skottpeng, text: t("tecken_skottpeng", { n: state.skottpeng }) });
-    if (state.skinnet > 0) conds.push({ id: "skinnet", bild: "ormskinn", n: state.skinnet, text: t("tecken_skinnet", { n: state.skinnet }) });
-    if (state.slipad > 0) conds.push({ id: "slipad", bild: "bryne", n: state.slipad, text: t("tecken_slipad", { n: state.slipad }) });
+    if (state.blick > 0) conds.push({ id: "blick", bild: "blick", n: state.blick, text: t(state.blick === 1 ? "tecken_blick_en" : "tecken_blick", { n: state.blick }) });
+    if (state.skottpeng > 0) conds.push({ id: "skottpeng", bild: "skottpeng", n: state.skottpeng, text: t(state.skottpeng === 1 ? "tecken_skottpeng_en" : "tecken_skottpeng", { n: state.skottpeng }) });
+    if (state.skinnet > 0) conds.push({ id: "skinnet", bild: "ormskinn", n: state.skinnet, text: t(state.skinnet === 1 ? "tecken_skinnet_en" : "tecken_skinnet", { n: state.skinnet }) });
+    if (state.slipad > 0) conds.push({ id: "slipad", bild: "bryne", n: state.slipad, text: t(state.slipad === 1 ? "tecken_slipad_en" : "tecken_slipad", { n: state.slipad }) });
   }
   renderPad(me);
 

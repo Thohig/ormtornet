@@ -8,8 +8,9 @@
 //   node verktyg/provsammanfattning.mjs provlogg.txt [fler loggar]
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const rot = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+const rot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const filer = process.argv.slice(2);
 if (!filer.length) {
   console.error("Ge loggfilerna från provspelarna.");
@@ -33,7 +34,7 @@ const raknare = () => new Map();
 const oka = (m, k, n = 1) => m.set(k, (m.get(k) || 0) + n);
 const kort = raknare(), tillstand = raknare(), sedda = raknare(), utfall = raknare(), lynnen = raknare();
 const gjorde = raknare();
-let vandringar = 0, kammaren = 0, vaknade = 0, misstankta = 0;
+let vandringar = 0, kammaren = 0, vaknade = 0, misstankta = 0, avbrutna = 0;
 const RADER = ["FELSTEG", "STILLA", "BORTA", "TILLBAKA", "SPRÅK", "TILL SALEN", "SEN", "HANN INTE", "HÖR", "KLASSVAL"];
 
 for (const f of filer) {
@@ -42,6 +43,8 @@ for (const f of filer) {
     if (!m) continue;
     const text = m[1];
     if (text.includes("MISSTÄNKT")) misstankta++;
+    // En robot som tappade tornet innan den var klar (provspelare.mjs).
+    if (text.startsWith("AVBRUTEN ")) avbrutna++;
     if (text.startsWith("SÅG ")) {
       let s;
       try { s = JSON.parse(text.slice(4)); } catch { continue; }
@@ -72,6 +75,7 @@ console.log(`Vandringar: ${vandringar} (${lista(lynnen)})`);
 console.log(`Nådde kammaren: ${kammaren} (${procent(kammaren)} %), ormen vaknade: ${vaknade}`);
 console.log(`Utfall: ${lista(utfall)}`);
 console.log(`Misstänkta rader: ${misstankta}`);
+if (avbrutna) console.log(`AVBRUTNA robotar: ${avbrutna} (tornet stängde eller dog innan de var klara)`);
 console.log(`Som människor: ${lista(gjorde)}`);
 console.log(`Tillstånd: ${lista(tillstand)}`);
 console.log(`Spelkort: ${lista(kort)}`);

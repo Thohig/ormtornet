@@ -6,6 +6,24 @@ spelar.
 
 ## 2026-12-22
 
+### Fem fel ur verktygens buggjakt rättade
+
+Fynden står i
+[provspel/provspel-2026-12-22-2.md](provspel/provspel-2026-12-22-2.md).
+
+- **Tillståndskorten med en runda kvar** säger nu "i 1 runda till" och
+  "for 1 more round": ormens blick, det klingande guldet, skinnets värme
+  och den slipade eggen har fått en egen form för en runda
+  (`tecken_blick_en` med flera, på båda språken).
+- **En robot vars torn dör** skriver en rad som börjar med `AVBRUTEN` och
+  avslutar med kod 1. Sammanfattningen räknar raderna.
+- **Webbläsarprovet** trycker igen på introt om första trycket bara
+  frågade om molnet, så det stannar inte där när tornväktaren svarar
+  trögt.
+- **Textkontrollen** larmar inte längre på "Kraft +1 mot varelser": en
+  preposition mellan ettan och pluralordet hör inte till talet.
+- **Sammanfattningen** går också i en mapp med mellanslag i namnet.
+
 ### Den andra buggjakten: verktygen (rapport, inget ändrat)
 
 Inget i spelet är ändrat. Fem fynd i `verktyg/` är återskapade och står i

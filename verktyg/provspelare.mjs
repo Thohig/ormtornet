@@ -123,6 +123,15 @@ function koppla() {
   ws.onclose = () => {
     if (planerad) return;
     w("STÄNGD");
+    // Tornet stängde eller dog innan roboten var klar: det är inte ett
+    // prov utan fynd. Raden räknas av provsammanfattning.mjs.
+    if (played < games) {
+      w(`AVBRUTEN efter ${played} av ${games} vandringar: förbindelsen till tornet bröts`);
+      // Slutkoden sätts först när raden är skriven till loggen.
+      process.exitCode = 1;
+      out.write("", () => process.exit(1));
+      return;
+    }
     process.exit(0);
   };
   ws.onmessage = (ev) => tag(JSON.parse(ev.data));
