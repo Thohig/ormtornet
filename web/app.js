@@ -171,6 +171,9 @@ const Rumskort = (() => {
 // narrow är sant på en smal skärm, där mobilvyn gäller (docs/mobilvyn.md,
 // reglerna sist i style.css).
 const narrow = () => !!(window.matchMedia && matchMedia("(max-width: 700px)").matches);
+// touch är sant på en pekskärm, där man trycker med fingret och inte har
+// något tangentbord: texterna säger tryck i stället för en tangent.
+const touch = () => !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
 
 // Skivan: vandringspanelen i mobilvyn står längst ned, och knappen överst
 // på den drar upp den över kartan och fäller ned den igen.
@@ -202,10 +205,15 @@ function measureBars() {
   document.documentElement.style.setProperty("--topp", $("top").offsetHeight + "px");
   // --hudh är tecknens höjd, för det som står under dem i mobilvyn.
   document.documentElement.style.setProperty("--hudh", $("hud").offsetHeight + 6 + "px");
+  // --skivah är skivans höjd, för pekknapparna som står ovanför den.
+  // Motståndarkortet står över skivan till vänster och räknas inte med.
+  const knapp = $("skivknapp");
+  document.documentElement.style.setProperty("--skivah", $("side").offsetHeight - (knapp.offsetHeight ? knapp.offsetTop : 0) + "px");
 }
 if (window.ResizeObserver) {
   new ResizeObserver(measureBars).observe($("top"));
   new ResizeObserver(measureBars).observe($("hud"));
+  new ResizeObserver(measureBars).observe($("side"));
 }
 window.addEventListener("resize", measureBars);
 measureBars();
@@ -558,8 +566,12 @@ function padModes(me) {
 // renderPad visar bara de rader i styrningen som gäller nu.
 function renderPad(me) {
   const modes = padModes(me);
-  document.querySelectorAll("#help [data-lage]").forEach((el) => {
-    el.hidden = !el.dataset.lage.split(" ").some((m) => modes.has(m));
+  document.querySelectorAll("#help [data-lage], #help [data-pek]").forEach((el) => {
+    el.hidden = !!el.dataset.lage && !el.dataset.lage.split(" ").some((m) => modes.has(m));
+    // En pekskärm har knapparna i stället för tangenterna.
+    if (el.dataset.pek === (touch() ? "nej" : "bara")) el.hidden = true;
+    // Knapparna Karta och mer finns bara på en smal skärm.
+    if (el.hasAttribute("data-smal") && touch() && !narrow()) el.hidden = true;
     // Drick bara med en dryck i väskan.
     if (el.hasAttribute("data-dryck") && !(state.potions > 0)) el.hidden = true;
     // S bara i kammaren eller vid kistan med två lås.
@@ -570,6 +582,64 @@ function renderPad(me) {
     }
   });
 }
+
+// takeHere säger vad S gör i rummet där me står: ta en näve i kammaren,
+// bända kistan med två lås, tömma skålen eller gömma guld under den lösa
+// stenen (leken.go). Svaret är nyckeln till knappens text, eller "".
+function takeHere(me) {
+  if (!me || me.status !== "inne" || state.cellar > 0) return "";
+  if ((state.monsters || []).some((m) => m.x === me.x && m.y === me.y)) return "";
+  const here = (state.rooms || []).find((r) => r.x === me.x && r.y === me.y);
+  if (!here) return "";
+  if (here.k === "kammare") return "pek_ta";
+  if (here.kista) return "pek_kista";
+  if (here.skal) return "pek_skal";
+  if (here.gom) return here.gom === "ditt" ? "pek_gom_ditt" : "pek_gom";
+  return "";
+}
+
+// Pekknapparna (docs/mobilvyn.md): dragen som annars bara har en tangent,
+// nere till höger på kartan på en smal skärm eller en pekskärm. Vänta står
+// alltid där, Anfall i strid, Drick med en dryck, och det S och T gör där
+// det går. Varje knapp gör det tangenten gör (pressKey), och det valda
+// draget lyser.
+function renderTouch(me) {
+  const box = $("pekknappar");
+  const modes = padModes(me);
+  const list = [];
+  if (modes.has("fri") || modes.has("strid")) {
+    const fight = modes.has("strid");
+    if (state.dra) list.push({ key: "t", text: t("knapp_dra"), a: "dra" });
+    const take = takeHere(me);
+    if (take) list.push({ key: "s", text: t(take), a: "ta" });
+    if (state.potions > 0) list.push({ key: "d", text: t("pek_drick"), a: "drick" });
+    if (fight) list.push({ key: "a", text: t("pek_anfall"), a: "anfall", main: true });
+    list.push({ key: " ", text: t(fight ? "pek_garden" : "pek_vanta"), a: "vanta" });
+  }
+  const sig = list.map((b) => b.key + b.text).join("|");
+  if (box.dataset.sig !== sig) {
+    box.dataset.sig = sig;
+    box.innerHTML = "";
+    box.setAttribute("aria-label", t("pek_rad"));
+    for (const b of list) {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.dataset.key = b.key;
+      el.dataset.drag = b.a;
+      el.textContent = b.text;
+      if (b.main) el.classList.add("main");
+      box.appendChild(el);
+    }
+  }
+  box.hidden = !list.length;
+  box.querySelectorAll("button").forEach((el) => el.classList.toggle("vald", !!state.action && state.action === el.dataset.drag));
+}
+$("pekknappar").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-key]");
+  if (!b) return;
+  e.stopPropagation();
+  pressKey(b.dataset.key);
+});
 
 // Strid mot andra vandrare: tornet väljer vem (motstandare i läget).
 function foesHere() {
@@ -1558,6 +1628,7 @@ function renderNow(me) {
     if (cls) d.className = cls;
     box.appendChild(d);
   };
+  renderTouch(me);
   if (!me) {
     renderFoeCard(null);
     updatePanel();
@@ -1585,7 +1656,7 @@ function renderNow(me) {
       // Varelsen står på motståndarkortet ovanför panelen; Nu säger bara
       // hur man slåss.
       foeCard = { bild: foe.typ, rubrik: upperFirst(foe.name), liv: foe.hp, maxLiv: foe.maxHp, varelse: true };
-      line(top, t("nu_strid_tangenter"), "dimline");
+      if (!touch()) line(top, t("nu_strid_tangenter"), "dimline");
     }
     const others = foe || state.cellar > 0 ? [] : foesHere();
     if (others.length) {
@@ -1593,7 +1664,7 @@ function renderNow(me) {
       const f = currentFoe();
       if (state.pvp === "ja") {
         foeCard = { bild: f.klassId || "vandrare", rubrik: f.name, varelse: false };
-        line(top, t("nu_strid_tangenter"), "dimline");
+        if (!touch()) line(top, t("nu_strid_tangenter"), "dimline");
       } else {
         line(top, t("nu_har_star", { namn: names }), "dimline");
         if (state.pvp === "fredat") line(top, t("nu_fredad"), "dimline");
@@ -1605,17 +1676,17 @@ function renderNow(me) {
     if (state.cellar > 0) line(low, state.cellar === 1 ? t("nu_kallare_en") : t("nu_kallare", { n: state.cellar }), "cond");
     const here = (state.rooms || []).find((r) => r.x === me.x && r.y === me.y);
     if (!foe && state.cellar === 0 && here && here.k === "kammare" && play) {
-      line(low, t("nu_kammare", { tryck: pressWord("S") }), "dimline");
+      line(low, t("nu_kammare", { tryck: pressWord("S", "pek_ta") }), "dimline");
     }
     if (!foe && state.cellar === 0 && here && here.kista && play) {
-      line(low, t("nu_kista", { tryck: pressWord("S") }), "dimline");
+      line(low, t("nu_kista", { tryck: pressWord("S", "pek_kista") }), "dimline");
     }
     // Offerskålen och gömstället i rummens lek (leken.go).
     if (!foe && state.cellar === 0 && here && here.skal && play) {
-      line(low, t("nu_skal", { tryck: pressWord("S") }), "dimline");
+      line(low, t("nu_skal", { tryck: pressWord("S", "pek_skal") }), "dimline");
     }
     if (!foe && state.cellar === 0 && here && here.gom && play) {
-      line(low, t(here.gom === "ditt" ? "nu_gom_ditt" : "nu_gom", { tryck: pressWord("S") }), "dimline");
+      line(low, t(here.gom === "ditt" ? "nu_gom_ditt" : "nu_gom", { tryck: pressWord("S", here.gom === "ditt" ? "pek_gom_ditt" : "pek_gom") }), "dimline");
     }
     // Hur många kort som är kvar i rummens lek, men inte vilka (leken.go).
     if (play && state.lek >= 0) {
@@ -1632,7 +1703,7 @@ function renderNow(me) {
       const k = document.createElement("span");
       k.className = "key";
       k.textContent = "T";
-      b.appendChild(k);
+      if (!touch()) b.appendChild(k);
       b.addEventListener("click", () => send({ t: "act", a: "dra" }));
       low.appendChild(b);
     }
@@ -2185,8 +2256,10 @@ function firstHelp() {
   if (!seen) toggleHelp(true);
 }
 
-// pressWord säger vilken tangent man trycker på.
-function pressWord(key) {
+// pressWord säger vilken tangent man trycker på, och på en pekskärm vilken
+// av pekknapparna (button är nyckeln till knappens text).
+function pressWord(key, button) {
+  if (button && touch()) return t("tryck_knapp", { knapp: t(button) });
   return t("tryck_tangent", { tangent: key });
 }
 
@@ -3495,11 +3568,29 @@ document.addEventListener("click", (e) => {
   pressKey(s.dataset.key);
 }, true);
 
-// Spelet görs för en dator, och mobilvyn byggs i steg (docs/mobilvyn.md).
-// Till dess att det går att spela med fingret får den som öppnar det på
-// en telefon eller en annan pekskärm veta det på introt och i salen.
-if (window.matchMedia && matchMedia("(pointer: coarse)").matches) {
-  document.querySelectorAll(".telefonvarning").forEach((el) => (el.hidden = false));
+// Två fingrar zoomar kartan (docs/mobilvyn.md): när de dras isär går
+// kartan närmare, och när de nyps ihop längre ut, steglöst som hjulet.
+// En dubblering av avståndet är ungefär en och en halv nivå.
+{
+  let dist = 0;
+  const span = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  const box = $("mapbox");
+  box.addEventListener("touchstart", (e) => {
+    dist = e.touches.length === 2 && state && state.phase === "spel" && !e.target.closest("#side, #helpbox") ? span(e) : 0;
+  }, { passive: true });
+  box.addEventListener("touchmove", (e) => {
+    if (!dist || e.touches.length !== 2) return;
+    e.preventDefault(); // inte sidans egen zoom
+    const now = span(e);
+    if (now < 1) return;
+    const d = -Math.log(now / dist) / Math.log(1.6);
+    if (Math.abs(d) < 0.02) return;
+    MapView.zoomBy(Math.max(-0.5, Math.min(0.5, d)));
+    dist = now;
+  }, { passive: false });
+  const end = (e) => { if (e.touches.length < 2) dist = 0; };
+  box.addEventListener("touchend", end, { passive: true });
+  box.addEventListener("touchcancel", end, { passive: true });
 }
 
 // Säg till tornet då och då att sidan syns, så att det inte stänger av sig

@@ -284,9 +284,10 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
   under kartan, zoomen Rummet, den stora minikartan och telefonen i
   webbläsarprovet är borta. Sedan 2026-12-22 byggs en ny **mobilvy** i
   fem steg ([docs/mobilvyn.md](docs/mobilvyn.md)): steg 1 (introt, salen
-  och lobbyn) och steg 2 (spelskärmens layout) är byggda. Den som öppnar spelet på en pekskärm får en
-  varning på introt och i salen (`telefon_varning`) tills det går att
-  spela med fingret (steg 3). Bygg inte tillbaka de gamla delarna; följ
+  och lobbyn), steg 2 (spelskärmens layout) och steg 3 (pekstyrningen:
+  stora pilar vid dörrarna, **pekknapparna** `#pekknappar` nere till
+  höger och två fingrar som zoomar) är byggda, och varningen
+  `telefon_varning` är borta. Bygg inte tillbaka de gamla delarna; följ
   stegen i dokumentet.
 - **panelen Nu** som rad under kartan och **lådan** Din vandring,
   2026-12-13: allt står i vandringspanelen (docs/vandringspanelen.md).

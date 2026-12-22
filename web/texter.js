@@ -23,12 +23,16 @@ function t(key, vars) {
 
 // applyTexts fyller i texterna i HTML:en: data-t ger textinnehållet,
 // data-t-html innehåll med enkel HTML, och data-t-title, data-t-placeholder
-// och data-t-aria attributen title, placeholder och aria-label.
+// och data-t-aria attributen title, placeholder och aria-label. På en
+// pekskärm går data-t-pek före data-t och data-t-html: texten för den som
+// trycker med fingret i stället för på en tangent (docs/mobilvyn.md).
+const PEKSKARM = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
 function applyTexts(root) {
   root = root || document;
   document.documentElement.lang = UI.sprak;
-  root.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
-  root.querySelectorAll("[data-t-html]").forEach((el) => (el.innerHTML = t(el.dataset.tHtml)));
+  const pek = (el, key) => (PEKSKARM && el.dataset.tPek) || key;
+  root.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(pek(el, el.dataset.t))));
+  root.querySelectorAll("[data-t-html]").forEach((el) => (el.innerHTML = t(pek(el, el.dataset.tHtml))));
   root.querySelectorAll("[data-t-title]").forEach((el) => (el.title = t(el.dataset.tTitle)));
   root.querySelectorAll("[data-t-placeholder]").forEach((el) => (el.placeholder = t(el.dataset.tPlaceholder)));
   root.querySelectorAll("[data-t-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.tAria)));

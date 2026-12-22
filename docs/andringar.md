@@ -6,6 +6,44 @@ spelar.
 
 ## 2026-12-23
 
+### Mobilvyn, steg 3: pekstyrningen
+
+Det går att spela med fingret ([mobilvyn.md](mobilvyn.md)):
+
+- **Pilarna vid dörrarna** är stora nog för ett finger (44 punkter) på en
+  smal skärm och på en pekskärm, och flyttas isär i stället för att
+  krympa när rummet är litet på skärmen.
+- **Pekknapparna** står nere till höger på kartan, ovanför skivan: Vänta
+  (Håll garden i strid), Anfall i strid, Drick med en dryck, Ta skatt i
+  kammaren (och Bänd, Ta mynten, Göm guld och Ta fram guldet där det
+  går) och Dra tillbaka. Det valda draget lyser.
+- **Två fingrar** zoomar kartan steglöst.
+- **Styrningen** bakom frågetecknet säger vad man trycker på i stället
+  för tangenterna, och läget säger "Tryck på Ta skatt" i stället för
+  "Tryck S".
+- **Varningen** om att spelet fungerar bäst på en dator är borta från
+  introt och salen (`telefon_varning`).
+
+Nya texter på båda språken: `hjalp_*_pek` (nio rader), `tryck_knapp`,
+`pek_rad`, `pek_vanta`, `pek_garden`, `pek_anfall`, `pek_drick`,
+`pek_ta`, `pek_kista`, `pek_skal`, `pek_gom` och `pek_gom_ditt`. Datorn
+är oförändrad: reglerna gäller en skärm som är högst 700 punkter bred
+eller en pekskärm.
+
+Provat på en telefonstor pekskärm (390 × 844) på svenska och engelska:
+vandraren gick med tryck på pilarna, väntade och höll garden med
+knapparna, och två fingrar zoomade från Nära till Långt och tillbaka.
+En bred pekskärm (1024 × 768) och datorn (1440 × 900) är provade med
+bilder. Inte provat på en riktig telefon, och inte i kammaren, vid
+kistan eller med Dra tillbaka: de knapparna är bara lästa i koden.
+
+`go test ./...`, `-kontrollera` och salens prov går igenom.
+Webbläsarprovet på datorns två skärmar gick utan fynd tre gånger av
+fyra (en gång på engelska, tre på svenska). Den fjärde gav fyndet att
+raden med spelkort låg över en tangent vid en dörr; samma fynd kom i två
+körningar av två med koden före steget, så det hör inte till
+pekstyrningen och är inte rättat här.
+
 ### Mobilvyn, steg 2: spelskärmen
 
 Spelskärmen har en layout för en stående telefon

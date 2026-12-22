@@ -85,6 +85,7 @@ const BRICKA = 0.3; // brickans tjocklek
 const LUGN = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FART = 3.4; // så fort figurerna går, i världens enheter per sekund
 const FRAMFOR = 1.1; // figurerna går rakt genom dörrarna från så här långt in
+const STOR_TANGENT = 40; // från den här storleken är tangenterna vid dörrarna för ett finger
 const VAKEN_MS = 3500;
 
 // Svaga datorer: kartan ritar högst 60 bilder i sekunden, och går det för
@@ -1569,7 +1570,25 @@ float puls() {
     }
     const synlig = this.tangent.find((el) => !el.hidden);
     const storlek = synlig ? Math.max(synlig.offsetWidth, synlig.offsetHeight) + 4 : 0;
-    const skala = storlek && narmast < storlek ? Math.max(0.5, narmast / storlek) : 1;
+    // Tangenter stora nog för ett finger (en pekskärm, se .isotangenter i
+    // style.css) krymper inte: de flyttas ut från rummets mitt, åt sitt
+    // håll, tills de får plats bredvid varandra.
+    if (storlek >= STOR_TANGENT && narmast < storlek && narmast > 0 && r) {
+      const ut = Math.min(4, storlek / narmast);
+      v.set(r.x * S + S / 2, 0.1, r.y * S + S / 2).project(this.cam);
+      const cx = ((v.x + 1) / 2) * this.bredd, cy = ((1 - v.y) / 2) * this.hojd;
+      let i = 0;
+      this.tangent.forEach((el) => {
+        if (el.hidden) return;
+        const p = pos[i++];
+        p[0] = cx + (p[0] - cx) * ut;
+        p[1] = cy + (p[1] - cy) * ut;
+        el.style.left = p[0] + "px";
+        el.style.top = p[1] + "px";
+      });
+      narmast *= ut;
+    }
+    const skala = storlek && narmast < storlek - 0.5 ? Math.max(0.5, narmast / storlek) : 1;
     // En tangent utanför den del av kartan som syns (under översta raden,
     // bakom knapparna eller utanför kanten) flyttas in till kanten, åt
     // samma håll, så att den går att trycka på.

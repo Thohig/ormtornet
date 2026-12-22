@@ -2101,3 +2101,61 @@ body.trailer.visa-sol #top > :not(#solmatare) { visibility: hidden; }
   /* Spelkortet ett i taget uppe till höger, under tecknen. */
   #spelkort { top: calc(var(--hudh, 52px) + 6px); right: 6px; transform: none; }
 }
+
+/* Mobilvyn, steg 3: pekstyrningen (docs/mobilvyn.md). Pilarna vid dörrarna
+   är stora nog för ett finger, och dragen som annars bara har en tangent
+   står som knappar nere till höger på kartan (#pekknappar, renderTouch i
+   app.js): ovanför skivan på en smal skärm, och i hörnet ovanför zoomen
+   på en bred pekskärm. Två fingrar zoomar kartan, så webbläsarens egen
+   zoom gäller inte där. */
+#pekknappar { display: none; }
+@media (max-width: 700px), (pointer: coarse) {
+  .isotangenter span {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    line-height: 42px;
+    font-size: 20px;
+    border-radius: 8px;
+    background: rgba(21, 23, 26, 0.82);
+  }
+  #map, .isotangenter span { touch-action: none; }
+  #pekknappar:not([hidden]) {
+    position: absolute;
+    right: 10px;
+    bottom: 48px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  #pekknappar button {
+    min-width: 96px;
+    min-height: 48px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--fg);
+    background: rgba(21, 23, 26, 0.9);
+    border: 1px solid var(--chalkline);
+    border-bottom-width: 3px;
+    border-radius: 10px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  #pekknappar button.main { border-color: var(--chalk); color: var(--hi); }
+  #pekknappar button.vald { border-color: var(--hi); color: var(--hi); box-shadow: 0 0 10px var(--chalk); }
+  #pekknappar button:active { background: rgba(60, 62, 66, 0.95); }
+  body.dodvantan #pekknappar, body.trailer #pekknappar { display: none; }
+}
+@media (max-width: 700px) {
+  #pekknappar:not([hidden]) { right: 6px; bottom: calc(var(--skivah, 170px) + 8px); }
+  body.skivauppe #pekknappar, body.loggenoppen #pekknappar { display: none; }
+}
+/* Styrningen på en pekskärm: orden till vänster är längre än en tangent,
+   och förklaringen radbryts för sig bredvid dem. */
+@media (pointer: coarse) {
+  #help > div:not(.ljudval):not([hidden]) { display: flex; gap: 1ch; padding: 3px 0; }
+  #help b { flex: 0 0 12ch; width: auto; }
+}

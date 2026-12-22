@@ -18,10 +18,7 @@ Varje steg är en commit, och ägaren provar innan nästa.
 
 1. **Introt, salen och lobbyn.** Byggt 2026-12-22, se nedan.
 2. **Spelskärmens layout.** Byggt 2026-12-23, se nedan.
-3. **Pekstyrningen.** Större pilar vid dörrarna, tre knappar nere till
-   höger (Vänta, Anfall i strid, Drick med en dryck) och två fingrar som
-   zoomar. Varningen `telefon_varning` tas bort här, när det går att
-   spela med fingret.
+3. **Pekstyrningen.** Byggt 2026-12-23, se nedan.
 4. **Korten, boken och slutet.** Kortvisningen, boken, krönikan,
    guldboken och reprisen på en smal skärm.
 5. **Proven.** En telefon i webbläsarprovet, och texterna på båda
@@ -67,8 +64,37 @@ Varningen om att spelet fungerar bäst på en dator står kvar till steg 3.
 - **Styrningen** bakom frågetecknet öppnas inte av sig själv på en smal
   skärm, eftersom den räknar upp tangenterna.
 
-Kvar till steg 3: pilarna vid dörrarna är små, och vänta, anfall och
-drick går inte att välja utan tangentbord.
+## Steg 3: pekstyrningen
+
+Allt som går med tangentbordet går med fingret. Det som gäller ett finger
+frågar efter `pointer: coarse` (`touch()` i `web/app.js`, `PEKSKARM` i
+`web/texter.js`), så det gäller också en platta på tvären.
+
+- **Pilarna vid dörrarna** är 44 punkter på en smal skärm och på en
+  pekskärm (`.isotangenter span` i `web/style.css`). Så stora pilar
+  krymper inte när de står trångt: de flyttas ut från rummets mitt, åt
+  sitt håll, tills de får plats bredvid varandra (`STOR_TANGENT` och
+  `ritaTangenter` i `klient/src/karta.ts`).
+- **Pekknapparna** (`#pekknappar`, `renderTouch` i `web/app.js`) står
+  nere till höger på kartan, ovanför skivan (`--skivah`): Vänta (Håll
+  garden i strid), Anfall i strid, Drick med en dryck, det S gör där det
+  går (Ta skatt i kammaren, Bänd vid kistan, Ta mynten vid skålen, Göm
+  guld och Ta fram guldet vid den lösa stenen, `takeHere`) och Dra
+  tillbaka när porten viskar. Varje knapp gör det tangenten gör
+  (`pressKey`), och det valda draget lyser. Knapparna döljs när skivan
+  är uppe. På en bred pekskärm står de i hörnet ovanför zoomen.
+- **Två fingrar** zoomar kartan steglöst, som hjulet (`MapView.zoomBy`);
+  webbläsarens egen zoom gäller inte på kartan (`touch-action`).
+- **Styrningen** bakom frågetecknet har egna rader på en pekskärm
+  (`data-t-pek`, `data-pek` och `data-smal` i `web/index.html`,
+  `hjalp_*_pek`), och raderna i läget säger "Tryck på Ta skatt" i stället
+  för "Tryck S" (`pressWord`, `tryck_knapp`). Raden om A och mellanslag i
+  striden står inte där.
+- **Varningen** `telefon_varning` är borta från introt och salen.
+
+Kvar att veta: spelkortet uppe till höger kan ligga över en pil vid en
+dörr tills det glider undan eller man trycker bort det, och pekknapparna
+kan nå upp till ens rum när fyra står där samtidigt.
 
 ## Kostnaden
 
