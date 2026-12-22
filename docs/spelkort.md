@@ -42,6 +42,10 @@ i stället för tre:
   för varje kort till (`renderRow` i `web/app.js`). Ett varsel eller
   viskningen som kommer medan kortet står uppe läggs också där. Fler än
   tre kort, och alla utom det första på telefonen, står som minikort.
+  Sedan 2026-12-22 är raden kortare på en liten skärm: den får aldrig nå
+  ens rum mitt på kartan och tangenterna vid dörrarna (`rowSize` i
+  `web/app.js`). På 1024 × 700 står ett kort till vänster om spelkortet
+  och resten som minikort.
   Ordningen är döden, ormen, varelsen, fällan, föremålet och sist resten,
   och den står i `data/`.
 - **Kortet glider undan** när du väljer nästa drag, efter en stund eller

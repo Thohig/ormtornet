@@ -27,6 +27,22 @@ och kartbiten:
 - OBS-raderna om tangenten vid dörren på den lilla datorn (`#spelkort`
   låg över) kom i två av tre körningar. De undersöks för sig.
 
+### Raden med spelkort når inte ens rum på en liten skärm
+
+- **Raden med rundans kort** är kortare på en liten skärm. Förut låg
+  den med tre kort över ens rum och tangenterna vid dörrarna på en skärm
+  på 1024 × 700, i ungefär hälften av rundorna och i upp till 16
+  sekunder. Nu mäter den platsen till höger om tangenterna: där står
+  spelkortet och ett kort till, och resten som minikort på kortet. På
+  en stor skärm står tre kort som förut.
+- Det stora kortet mitt på kartan ligger kvar som förut, i fem sekunder.
+- Webbläsarprovet säger till om raden ligger över en tangent vid en
+  dörr. Med den gamla koden ger det fyndet på den lilla datorn.
+
+Mätt med en ensam vandrare: raden låg över en tangent i 0 av 20 rundor
+på 1024 × 700 (förut 19 av 35). Kvar, inte rört: styrningen bakom
+frågetecknet, som öppnas första gången, kan ligga över en tangent.
+
 ### Tre ändringar på sidan provade i en webbläsare
 
 Inget i spelet är ändrat. De tre ändringarna från buggjakten som bara

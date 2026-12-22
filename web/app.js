@@ -1609,7 +1609,7 @@ function updatePanel() {
 // solen) vänds upp mitt på kartan i stället.
 // På datorn står rundans kort i en rad, lika stora och alla med sin text:
 // det viktigaste längst till höger med rundans rader, och högst ROW till
-// till vänster om det. De vänds upp ett i taget och står längre ju fler de
+// till vänster om det, färre på en liten skärm (rowSize). De vänds upp ett i taget och står längre ju fler de
 // är. Fler kort står som minikort på kortet. Ett klick på något av korten låter raden glida undan.
 // Ett kort som kommer medan ett annat står uppe väntar i kön: ett
 // spelkort på de stora korten, och ett stort kort på ett annat stort. Ett
@@ -1618,9 +1618,32 @@ function updatePanel() {
 const CARD_MS = 8000;
 const CARD_MORE_MS = 4000; // för varje kort till i raden
 const ROW = 2;
+// rowSize är hur många kort som får plats i raden till vänster om
+// spelkortet utan att raden når ens rum mitt på kartan: högst ROW, och
+// färre på en liten skärm, där raden annars ligger över rummet och
+// tangenterna vid dörrarna. Den mäter mot tangenterna när de syns, och
+// annars mot kartans mitt.
+const ROW_GAP = 10; // mellan korten i raden (.ok-rad i style.css)
+function rowSize() {
+  const el = $("spelkort");
+  const box = el.parentElement.getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  const width = parseFloat(cs.width) || 165;
+  const right = box.right - (parseFloat(cs.right) || 0);
+  let edge = box.left + box.width / 2 + 90;
+  let keys = false;
+  document.querySelectorAll(".isotangenter span[data-key]").forEach((k) => {
+    const r = k.getBoundingClientRect();
+    if (!r.width) return;
+    edge = keys ? Math.max(edge, r.right) : r.right;
+    keys = true;
+  });
+  const free = right - (edge + 8) - width;
+  return Math.max(0, Math.min(ROW, Math.floor(free / (width + ROW_GAP))));
+}
 let shownMsg = null;
 // cardTime är hur länge raden står: längre ju fler kort den har.
-const cardTime = (cards) => CARD_MS + CARD_MORE_MS * Math.min(ROW, Math.max(0, cards.length - 1));
+const cardTime = (cards) => CARD_MS + CARD_MORE_MS * Math.min(rowSize(), Math.max(0, cards.length - 1));
 const BIG_MS = 5000;
 let cardTimer = null;
 let bigTimer = null;
@@ -1727,7 +1750,8 @@ function renderRoundCard(msg) {
 // minikort på framsidan. mini: korten som ska stå som minikort, för det
 // stora kortet.
 function renderRow(el, front, cards, from, mini) {
-  const row = cards.slice(1, 1 + ROW);
+  // Ett stort kort har ingen rad, och då mäts inget.
+  const row = cards.length > 1 ? cards.slice(1, 1 + rowSize()) : [];
   row.forEach((c, i) => {
     if (i + 1 < from) return;
     const b = document.createElement("div");

@@ -611,8 +611,10 @@ the round the most important one is turned up on the right of the map with
 a picture, a heading and the text of the event, and below it are the rows
 of the round. If several things happen in the same round, the next two
 stand to the left of it in a row, the same size and with their text, and
-the row stays longer the more cards it has. More cards than three are
-shown as small cards at the bottom of the card. The order, the most
+the row stays longer the more cards it has. On a small screen the row is
+shorter, so that it never reaches your room in the middle of the map and
+the keys at the doors (`rowSize` in `web/app.js`). The cards that do not
+fit are shown as small cards at the bottom of the card. The order, the most
 important first, is under `spelkort` in `data/texter.json`. A round
 without a card of its own has Round N as its heading and a torch as its
 picture.
@@ -1602,8 +1604,9 @@ looks for
   fetched,
 - broken texts on the page (the same rules as the robots),
 - a page that is wider than the screen,
-- keys at the doors that lie over each other, or that cannot be clicked
-  (with what lay over them, or why the click did not go through),
+- keys at the doors that lie over each other, that lie under the row of
+  game cards, or that cannot be clicked (with what lay over them, or why
+  the click did not go through),
 - a mini card that does not open the card view, and that space plays after
   the card view has been closed,
 - a reload in the middle of the wandering that does not tell the room

@@ -131,7 +131,8 @@ const lage = (s) => s.page.evaluate(() => {
 });
 
 // granska letar i det som syns efter trasiga texter, en sida som är
-// bredare än skärmen och tangenter vid dörrarna som ligger över varandra.
+// bredare än skärmen och tangenter vid dörrarna som ligger över varandra
+// eller under raden med spelkort.
 async function granska(s, fas) {
   const g = await s.page.evaluate(() => {
     const syns = (el) => {
@@ -142,7 +143,10 @@ async function granska(s, fas) {
     const tangenter = [...document.querySelectorAll(".isotangenter span[data-key]")]
       .filter(syns).map((el) => {
         const r = el.getBoundingClientRect();
-        return { k: el.dataset.key, x: r.x, y: r.y, w: r.width, h: r.height };
+        // Raden med spelkort får inte nå ens rum (rowSize i web/app.js).
+        const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        const kort = top && top.closest("#spelkort");
+        return { k: el.dataset.key, x: r.x, y: r.y, w: r.width, h: r.height, underRaden: !!kort && !kort.classList.contains("leaving") };
       });
     const kartan = document.getElementById("mapbox").getBoundingClientRect();
     const skrivs = [];
@@ -177,6 +181,9 @@ async function granska(s, fas) {
   if (g.bredd > g.skarm + 1) fynna(s.namn, `sidan är ${g.bredd} bildpunkter bred på en skärm på ${g.skarm} i ${fas}`);
   if (g.utanWebgl) fynna(s.namn, "kartan ritades inte (ingen WebGL i webbläsaren)");
   const t = g.tangenter;
+  for (const a of t) {
+    if (a.underRaden) fynna(s.namn, `raden med spelkort ligger över tangenten ${a.k} vid dörren i ${fas}`);
+  }
   for (let i = 0; i < t.length; i++) {
     for (let j = i + 1; j < t.length; j++) {
       const a = t[i], b = t[j];
