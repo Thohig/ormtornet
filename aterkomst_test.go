@@ -171,9 +171,11 @@ func TestReturnResolvesChosenRound(t *testing.T) {
 	}
 }
 
-// Också när AI:n hade tagit över och valt åt vandraren.
-func TestHandBackResolvesChosenRound(t *testing.T) {
-	g := walkinGame(t)
+// takenOverAndBack låter AI:n ta över Alva och välja åt alla under pausen,
+// och ger sedan Alva tillbaka vandraren. left är tiden rundan hade kvar
+// när pausen började.
+func takenOverAndBack(t *testing.T, g *Game, left time.Duration) (*Client, *Player, int) {
+	t.Helper()
 	a := testClient()
 	g.Join(a, "Alva")
 	g.Ready(a)
@@ -181,6 +183,9 @@ func TestHandBackResolvesChosenRound(t *testing.T) {
 	defer g.mu.Unlock()
 	round := g.round
 	alva := a.player
+	if left > 0 {
+		g.armTimer(left)
+	}
 	g.Leave(a)
 	alva.bot, alva.takenOver = &botBrain{}, true
 	for _, p := range g.players {
@@ -196,7 +201,79 @@ func TestHandBackResolvesChosenRound(t *testing.T) {
 	if again.player != alva || alva.bot != nil {
 		t.Fatal("Alva fick inte tillbaka sin vandrare")
 	}
+	return again, alva, round
+}
+
+// Den som kommer tillbaka efter att AI:n tog över får hinna byta drag:
+// rundan avgörs inte genast med AI:ns drag, fast alla har valt. Den
+// avgörs när hen själv väljer.
+func TestHandBackLetsHumanChange(t *testing.T) {
+	g := walkinGame(t)
+	again, alva, round := takenOverAndBack(t, g, 0)
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if g.paused {
+		t.Fatal("pausen hävdes inte")
+	}
+	if g.round != round {
+		t.Fatal("rundan avgjordes genast med AI:ns drag")
+	}
+	if alva.Action != actWait {
+		t.Fatalf("AI:ns drag ligger inte kvar: %q", alva.Action)
+	}
+	if left := time.Until(g.deadline); left <= 0 {
+		t.Fatalf("rundan fick ingen tid kvar: %v", left)
+	}
+	g.Act(again, actWait, 0)
 	if g.phase == phasePlay && g.round == round {
-		t.Fatal("alla har valt men rundan står kvar")
+		t.Fatal("rundan står kvar fast Alva har valt själv")
+	}
+}
+
+// Väljer hen inget avgörs rundan när tiden är ute, med AI:ns drag, och
+// hen räknas inte som stilla. Har rundan nästan ingen tid kvar får hen
+// minst returnGrace, eller hela turtiden om den är kortare.
+func TestHandBackResolvesAtDeadline(t *testing.T) {
+	g := walkinGame(t)
+	g.mu.Lock()
+	g.cfg.TurnTime = 150 * time.Millisecond
+	g.mu.Unlock()
+	_, alva, round := takenOverAndBack(t, g, time.Second)
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if g.round != round {
+		t.Fatal("rundan avgjordes genast med AI:ns drag")
+	}
+	// Pausen sparade den sekund rundan hade kvar, och den räcker för en
+	// turtid på 150 ms: fristen lägger inget till.
+	if left := time.Until(g.deadline); left <= 0 || left > time.Second {
+		t.Fatalf("rundan har %v kvar, väntade högst en sekund", left)
+	}
+	if g.paused || g.timer == nil {
+		t.Fatal("rundans klocka går inte")
+	}
+	g.resolve() // tiden går ut
+	if g.phase == phasePlay && g.round == round {
+		t.Fatal("rundan avgjordes inte när tiden var ute")
+	}
+	if alva.still != 0 {
+		t.Fatalf("Alva räknas som stilla (%d) fast AI:ns drag spelades", alva.still)
+	}
+}
+
+func TestHandBackGivesGrace(t *testing.T) {
+	g := walkinGame(t)
+	g.mu.Lock()
+	g.cfg.TurnTime = 30 * time.Second
+	g.mu.Unlock()
+	// Pausen sparar minst en sekund, och det räcker inte för att byta drag.
+	_, _, round := takenOverAndBack(t, g, 50*time.Millisecond)
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if g.round != round {
+		t.Fatal("rundan avgjordes genast")
+	}
+	if left := time.Until(g.deadline); left < returnGrace-time.Second || left > returnGrace {
+		t.Fatalf("rundan har %v kvar, väntade %v", left, returnGrace)
 	}
 }

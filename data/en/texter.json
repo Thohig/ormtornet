@@ -907,6 +907,9 @@
     "tillbaka": [
       "You are back. The tower has been waiting for you."
     ],
+    "tillbaka_drag": [
+      "You are back. The tower has chosen a move for you this round. Choose your own if you want to change it."
+    ],
     "stilla_tar_over": [
       "You have stood still for a long time. The tower guides your steps until you choose a move yourself."
     ],

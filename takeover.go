@@ -77,18 +77,56 @@ func (g *Game) reclaim(p *Player) {
 	g.broadcastState()
 }
 
-// handBack ger tillbaka vandraren till människan som kom tillbaka.
+// returnGrace är den tid den som kommer tillbaka efter AI:n minst får på
+// sig att byta drag, om rundan inte har mer kvar.
+const returnGrace = 8 * time.Second
+
+// handBack ger tillbaka vandraren till människan som kom tillbaka. Draget
+// som AI:n valde åt hen ligger kvar, men rundan avgörs inte för det: hen
+// får hinna byta. Den avgörs när hen själv väljer ett drag eller när tiden
+// är ute, och då spelas AI:ns drag om hen inte valde något annat.
 func (g *Game) handBack(p *Player, c *Client) {
 	p.bot = nil
 	p.takenOver = false
 	p.awayRound, p.still = 0, 0
 	p.client, c.player = c, p
 	g.checkAwait()
+	g.graceForReturn(p)
 	g.broadcastState()
-	g.nowCard(p, gameCard{Slag: "ai", Rubrik: g.data.Text("kort_ai_tillbaka"), Text: g.data.Text("tillbaka")})
+	text := "tillbaka"
+	if g.canChoose(p) && p.Action != "" {
+		text = "tillbaka_drag" // draget står i Nu, och går att byta
+	}
+	g.nowCard(p, gameCard{Slag: "ai", Rubrik: g.data.Text("kort_ai_tillbaka"), Text: g.data.Text(text)})
 	g.retellRoom(p)
 	g.noticeOthers(p, g.data.Text("atervander", "namn", p.Name), "info")
-	g.resolveIfChosen()
+	if !g.canChoose(p) {
+		// Den som inte kan välja (död, ute eller i källarvalven) håller
+		// inte rundan.
+		g.resolveIfChosen()
+	}
+}
+
+// canChoose är sant för den som väljer ett drag den här rundan.
+func (g *Game) canChoose(p *Player) bool {
+	return g.phase == phasePlay && p.Status == statusIn && p.Cellar == 0
+}
+
+// graceForReturn ser till att rundan har minst returnGrace kvar, eller
+// hela turtiden om den är kortare, när någon får tillbaka sin vandrare
+// från AI:n.
+func (g *Game) graceForReturn(p *Player) {
+	if g.paused || !g.canChoose(p) {
+		return
+	}
+	want := g.turn
+	if want == 0 {
+		want = g.turnTime()
+	}
+	want = min(want, returnGrace)
+	if time.Until(g.deadline) < want {
+		g.armTimer(want)
+	}
 }
 
 // releaseTakenOver körs när vandringen är slut: AI:n släpper de vandrare den

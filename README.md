@@ -99,7 +99,10 @@ If a player leaves in the middle of a wandering, an AI player takes over
 the wanderer after two rounds. The AI carries on with the wanderer's
 place, treasure and lives, and the others see the name marked "(AI)". If
 the player comes back in the same browser, they get their steps back at
-once. In the result, anyone the AI has played for is marked with "~".
+once. The move the AI chose for the round stays, but the round is not
+resolved just because they came back: they have the rest of the round, at
+least eight seconds, to choose another, and if they do not, the AI's move
+is played (`handBack` in `takeover.go`). In the result, anyone the AI has played for is marked with "~".
 Anyone who does not come back before the wandering is over is not in the
 next one.
 

@@ -27,6 +27,20 @@ och kartbiten:
 - OBS-raderna om tangenten vid dörren på den lilla datorn (`#spelkort`
   låg över) kom i två av tre körningar. De undersöks för sig.
 
+### Den som kommer tillbaka efter AI:n hinner byta drag
+
+- **Den som kommer tillbaka** efter att AI:n tog över får hinna byta
+  drag. Förut avgjordes rundan genast med AI:ns drag om alla andra hade
+  valt. Nu ligger AI:ns drag kvar som valt, och kortet Dina steg igen
+  säger att det går att byta. Rundan avgörs när hen själv väljer ett
+  drag eller när tiden är ute, och då spelas AI:ns drag om hen inte
+  valde något annat. Hen räknas inte som stilla för det.
+- Har rundan nästan ingen tid kvar får hen minst åtta sekunder, eller
+  hela turtiden om den är kortare. De andra väntar alltså som mest så
+  länge, en gång per återkomst.
+- Den som kommer tillbaka med ett drag hen själv valde innan hen gick
+  får rundan avgjord genast, som förut.
+
 ### Salen har en egen text när takten stoppar frågan om tornen
 
 - **Salen** säger "För många frågor från ditt nät just nu. Salen frågar
