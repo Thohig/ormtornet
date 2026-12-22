@@ -54,8 +54,8 @@ spelar.
   torn.
 - **H och ?** gäller bara på spelskärmen.
 
-Regelversionen är inte uppräknad. Kammaren, klockan och flöjten är de
-ändringar som märks i reglerna.
+Regelversionen är 5: kammaren, klockan och flöjten är de ändringar som
+märks i reglerna. Rekord från förut märks äldre regler i annalerna.
 
 ### De små felen (buggrättning, steg 4)
 

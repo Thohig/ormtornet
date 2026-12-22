@@ -6,12 +6,13 @@
     "sol_fortare_andel": 0.5,
     "sol_fortare_steg": 2,
     "kallare_upp_inom": 3,
-    "version": 4,
+    "version": 5,
     "versioner": [
       { "nr": 1, "fran": "2026-12-12" },
       { "nr": 2, "fran": "2026-12-13" },
       { "nr": 3, "fran": "2026-12-15" },
-      { "nr": 4, "fran": "2026-12-19" }
+      { "nr": 4, "fran": "2026-12-19" },
+      { "nr": 5, "fran": "2026-12-22" }
     ],
     "aldre_regler_dagar": 30
   },
