@@ -1295,6 +1295,8 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
   says what was never seen
 - `verktyg/textkontroll.mjs` the rules that flag broken texts, and
   `verktyg/textkontroll.prov.mjs` which tests them
+- `verktyg/salen.prov.mjs` tests that an error after Start a new tower
+  stays in the hall (also run by `go test` when node is installed)
 - `verktyg/webbprov.mjs` the browser test: a short wandering on two
   computers in Chromium (see The browser test)
 - `verktyg/kortbilder.html` shows all the pictures of the game cards and class cards

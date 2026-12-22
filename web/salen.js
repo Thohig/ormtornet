@@ -20,6 +20,10 @@ const Salen = (() => {
   let fetchedAt = 0;
   let failed = false;
   let busy = false;
+  // Felet efter Starta ett nytt torn: nyckeln till texten och hur länge
+  // den står kvar, så att nästa omritning inte tar bort den.
+  let fel = null;
+  const FEL_MS = 8000;
   let chosen = null; // koden för det markerade tornet
   let pollTimer = null;
   let tickTimer = null;
@@ -165,7 +169,8 @@ const Salen = (() => {
     const label = t(back(chosenTower()) ? "salen_tillbaka" : "intro_kliv_in");
     if (el("salenKlivIn").textContent !== label) el("salenKlivIn").textContent = label;
     if (!busy) {
-      el("salenNote").textContent = failed ? t("salen_svarar_inte") : !(room > 0) ? t("salen_fullt") : "";
+      if (fel && Date.now() >= fel.till) fel = null;
+      el("salenNote").textContent = fel ? t(fel.nyckel) : failed ? t("salen_svarar_inte") : !(room > 0) ? t("salen_fullt") : "";
     }
   }
 
@@ -252,13 +257,14 @@ const Salen = (() => {
 
   function fail(e, full, other) {
     busy = false;
+    fel = { nyckel: e.message === "full" ? full : e.message === "for_manga" ? "intro_moln_for_manga" : other, till: Date.now() + FEL_MS };
     render();
-    el("salenNote").textContent = t(e.message === "full" ? full : e.message === "for_manga" ? "intro_moln_for_manga" : other);
   }
 
   el("salenNytt").onclick = async () => {
     if (busy) return;
     busy = true;
+    fel = null;
     render();
     try {
       // Den som öppnar ett torn går in i det (docs/utan-spelledare.md).

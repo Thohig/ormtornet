@@ -42,7 +42,10 @@ och vem som helst kunde välja sin egen adress för alla gränserna.
   avkortad till sitt /64. Alla gränser per adress använder den.
 - **Högst två torn samtidigt per adress.** Tornet minns vilken adress som
   skapade det (`tower.ip`), och `create` svarar `for_manga` när adressen
-  redan har två öppna torn. Kliv in-tornen räknas inte, eftersom de delas.
+  redan har två öppna torn. Ett torn som `POST /ormtornet/kliv-in` öppnar
+  räknas på adressen som öppnade det, här och i de fem nya torn i timmen
+  (sedan 2026-12-22; förut räknades de inte, och en adress kunde fylla
+  servern den vägen). Att kliva in i ett torn som redan finns kostar inget.
   Två räcker för den som stänger ett torn och öppnar ett nytt innan det
   första har hunnit försvinna.
 - **Listorna rensas.** `tick` tar bort tider som är äldre än sitt fönster

@@ -72,7 +72,18 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 		vError(w, http.StatusServiceUnavailable, errFull)
 		return
 	}
+	// Ett torn som Kliv in öppnar räknas på adressen som ett den har
+	// startat själv (create); att kliva in i ett som finns kostar inget.
+	list, ok = recent(v.newByIP[ip], time.Hour, v.cfg.NewPerIPHour)
+	v.newByIP[ip] = list
+	if !ok || v.towersOf(ip) >= v.cfg.TowersPerIP {
+		v.mu.Unlock()
+		vError(w, http.StatusTooManyRequests, errTooMany)
+		return
+	}
 	v.starting++
+	v.startIP[ip]++
+	v.newByIP[ip] = append(v.newByIP[ip], time.Now())
 	opened := make(chan struct{})
 	v.walkOpen = opened
 	defer func() {
@@ -92,12 +103,16 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 	t, err := v.start(code, settings, true, nameNo)
 	var status []byte
 	if err == nil {
+		t.ip = ip
 		// Läget direkt, så att nästa kliv in kommer till samma torn.
 		status, _ = askTower(t, "/moln/lage")
 	}
 
 	v.mu.Lock()
 	v.starting--
+	if v.startIP[ip]--; v.startIP[ip] <= 0 {
+		delete(v.startIP, ip)
+	}
 	if err == nil {
 		v.towers[t.code] = t
 		var s towerStatus

@@ -583,8 +583,10 @@ func TestVaktareHall(t *testing.T) {
 		t.Errorf("utan Origin: %d", c)
 	}
 	// Kliv in fyller inte ett torn som någon har startat; det öppnar ett
-	// eget (docs/utan-spelledare.md).
-	if c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"en"}`}); c != 200 || m["kod"] == codeB || m["kod"] == codeA {
+	// eget (docs/utan-spelledare.md). Det räknas på adressen som kliver in,
+	// så hen kommer från en annan adress än den med de två tornen.
+	if c, m := do(t, srv, vReq{method: "POST", path: "/ormtornet/kliv-in", body: `{"sprak":"en"}`,
+		header: map[string]string{"X-Forwarded-For": "10.9.9.9"}}); c != 200 || m["kod"] == codeB || m["kod"] == codeA {
 		t.Errorf("kliv in: %d %v", c, m)
 	}
 	// Ett torn som vandrar står kvar men går inte att gå in i, och står sist.

@@ -75,7 +75,7 @@ type vaktareConfig struct {
 	StateDir      string        // mappen för utfallen och repriserna (vaktare_repris.go); tom för att inte spara
 	MaxTowers     int           // torn samtidigt
 	NewPerIPHour  int           // nya torn per IP-adress och timme
-	TowersPerIP   int           // torn samtidigt per IP-adress, utom kliv in-tornen
+	TowersPerIP   int           // torn samtidigt per IP-adress, också dem adressen öppnade med Kliv in
 	WalkinPerMin  int           // kliv in per IP-adress och minut
 	ConnsPerIP    int           // WebSocket-förbindelser per IP-adress
 	ConnsPerTower int           // WebSocket-förbindelser per torn
@@ -98,7 +98,7 @@ type vaktareConfig struct {
 type tower struct {
 	code      string
 	playerKey string
-	ip        string // adressen som skapade tornet (ipKey), tom för kliv in-torn
+	ip        string // adressen som öppnade tornet (ipKey), med Starta ett nytt torn eller Kliv in
 	sock      string
 	version   string
 	started   time.Time
@@ -220,6 +220,15 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
+	// Huvudet för sidan sätts före takten, så att sidan får läsa också ett
+	// 429 därifrån och inte tror att servern är borta.
+	origin := r.Header.Get("Origin")
+	allowed := slices.Contains(v.cfg.Origins, origin)
+	if allowed {
+		h := w.Header()
+		h.Set("Access-Control-Allow-Origin", origin)
+		h.Set("Vary", "Origin")
+	}
 	// Takten per adress (takt.go, docs/missbruk.md). En WebSocket räknas
 	// när den öppnas, eftersom varje ny vandrare i ett torn får alla andra
 	// där att få ett meddelande; sedan begränsar tornet det som skickas på
@@ -239,13 +248,6 @@ func (v *vaktare) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		cw := &countWriter{ResponseWriter: w}
 		defer func() { v.spendBytes(ip, cw.n) }()
 		w = cw
-	}
-	origin := r.Header.Get("Origin")
-	allowed := slices.Contains(v.cfg.Origins, origin)
-	if allowed {
-		h := w.Header()
-		h.Set("Access-Control-Allow-Origin", origin)
-		h.Set("Vary", "Origin")
 	}
 	if r.Method == http.MethodOptions {
 		if !allowed {
@@ -526,7 +528,7 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 }
 
 // towersOf är hur många torn adressen ip har öppna eller håller på att
-// öppna. Kliv in-tornen räknas inte, eftersom de delas. v.mu är låst.
+// öppna, också med Kliv in (vaktare_klivin.go). v.mu är låst.
 func (v *vaktare) towersOf(ip string) int {
 	n := v.startIP[ip]
 	for _, t := range v.towers {
