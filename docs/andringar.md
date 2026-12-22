@@ -6,6 +6,20 @@ spelar.
 
 ## 2026-12-22
 
+### Den andra buggjakten: deploy (rapport, inget ändrat)
+
+Inget är ändrat och servern är inte rörd. `deploy/` är läst, och
+utläggningsskriptet är kört mot en tillfällig mapp. Tre fynd står i
+[provspel/provspel-2026-12-22-3.md](provspel/provspel-2026-12-22-3.md):
+
+- Svarar tornväktaren trögt en enda gång när utläggningen frågar startas
+  den om i stället för att laddas om, och då stoppas alla torn.
+- Samma version igen startar inte en tornväktare som är nere.
+- Väntan på den nya versionen kan bli 50 sekunder, inte 15 som det står.
+
+Filerna i `deploy/` ändras bara efter ägarens klartecken. Buggjakten är
+därmed klar i alla tre delarna.
+
 ### Fem fel ur verktygens buggjakt rättade
 
 Fynden står i
