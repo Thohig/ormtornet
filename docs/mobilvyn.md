@@ -20,8 +20,7 @@ Varje steg är en commit, och ägaren provar innan nästa.
 2. **Spelskärmens layout.** Byggt 2026-12-23, se nedan.
 3. **Pekstyrningen.** Byggt 2026-12-23, se nedan.
 4. **Korten, boken och slutet.** Byggt 2026-12-23, se nedan.
-5. **Proven.** En telefon i webbläsarprovet, och texterna på båda
-   språken.
+5. **Proven.** Byggt 2026-12-23, se nedan.
 
 ## Steg 1: introt, salen och lobbyn
 
@@ -91,6 +90,10 @@ frågar efter `pointer: coarse` (`touch()` i `web/app.js`, `PEKSKARM` i
   striden står inte där.
 - **Varningen** `telefon_varning` är borta från introt och salen.
 
+Pilarna står över motståndarkortet på en smal skärm (`.isotangenter`
+har `z-index: 6` där), så att kortet inte täcker en dörr man vill fly
+genom, och döljs när skivan är uppdragen.
+
 Kvar att veta: spelkortet uppe till höger kan ligga över en pil vid en
 dörr tills det glider undan eller man trycker bort det, och pekknapparna
 kan nå upp till ens rum när fyra står där samtidigt.
@@ -123,6 +126,38 @@ Kvar att veta: Vandrarens bok säger i Grunder vilka tangenter man
 trycker på, också på en telefon; boken är likadan för alla. På datorn
 är rubriken under korten i Tidigare rundor ljus mot ljust och svår att
 läsa; det är inte ändrat, eftersom datorn inte skulle röras.
+
+## Steg 5: proven
+
+Webbläsarprovet (`verktyg/webbprov.mjs`) har en tredje webbläsare,
+**telefonen**: 390 × 844 med pekskärm (`isMobile` och `hasTouch`). Den
+går in i tornet från salen och spelar vandringen med tryck, aldrig med
+tangenter:
+
+- den trycker på Gå in, på tornet i salen, Kliv in, Önska och Redo,
+- den går med pilarna vid dörrarna, väntar med pekknappen var tredje
+  runda och anfaller med pekknappen i strid; ett spelkort som ligger
+  över pilen trycks bort först, och draget ska synas i tillståndet
+  (`spelaMedFingret`, `pekaPa`),
+- den öppnar styrningen, som inte får räkna upp tangenter, nyper med
+  två fingrar, som ska zooma kartan och inte sidan, och drar upp och
+  fäller ned skivan (`provaPekskarmen`),
+- den drar upp skivan för Tidigare rundor, och går igenom slutet som
+  datorerna: epilogen, guldboken, Runda för runda, Hela vandringen och
+  Till salen.
+
+Fynd som bara gäller telefonen: en pil vid en dörr eller en pekknapp
+som är mindre än 43 punkter, pekknappen Vänta som saknas, ett tryck
+som inte väljer något drag, varningen om telefonen som finns kvar, och
+(som för datorerna) en sida som är bredare än skärmen. Att spelkortet
+ligger över en pil är inget fynd på telefonen, där det står över halva
+kartan tills man trycker bort det.
+
+Alla nya texter i steg 1 till 4 står i både `data/spelarsidan.json` och
+`data/en/spelarsidan.json`; testet som kräver det går igenom.
+
+Inte provat: en riktig telefon och Safari. Provet kör Chromium som
+härmar en telefon.
 
 ## Kostnaden
 

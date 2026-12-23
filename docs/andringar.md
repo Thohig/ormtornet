@@ -6,6 +6,40 @@ spelar.
 
 ## 2026-12-23
 
+### Mobilvyn, steg 5: en telefon i webbläsarprovet
+
+Webbläsarprovet spelar vandringen i tre webbläsare: de två datorerna
+och en **telefon** (390 × 844, pekskärm), som går in från salen och
+spelar med tryck på pilarna vid dörrarna och på pekknapparna, aldrig
+med tangenter ([mobilvyn.md](mobilvyn.md), README "The browser test").
+Den provar också styrningen (som inte får räkna upp tangenter), två
+fingrar som zoomar kartan, skivan, Tidigare rundor och hela slutet till
+salen. Nya fynd på telefonen: en pil eller en pekknapp som är för liten
+för ett finger, ett tryck som inte väljer något drag, och en saknad
+Vänta.
+
+Därmed är mobilvyns fem steg byggda. Alla nya texter står på båda
+språken.
+
+Provet hittade en sak på spelarsidan, som är rättad: på telefonen kunde
+**motståndarkortet** ligga över pilen vid en dörr, så att man inte kunde
+gå ut ur en strid åt det hållet. Pilarna står nu över kortet på en smal
+skärm, och döljs när skivan är uppdragen. Den engelska raden om pilarna
+i styrningen heter "The arrows" (`hjalp_ga_pek`).
+
+Provat: webbläsarprovet med telefonen gick utan fynd fyra gånger, två
+på svenska och två på engelska, efter de sista ändringarna; telefonen
+valde två till fem drag med tryck per vandring. Tre körningar innan dess
+gav fynd som alla är åtgärdade: den engelska rubriken, och två ställen
+där provet självt inte tålde att vandringen tog slut mitt i telefonens
+kontroller. `go test ./...`, `-kontrollera` och salens prov går igenom.
+
+Inte belagt: att pilen syns och går att trycka på över motståndarkortet
+är inte sett på bild efter rättningen, bara att provet inte längre
+hindras. Knapparna Ta skatt, Bänd, Ta mynten, Göm guld och Dra tillbaka
+har inte kommit upp i någon provad vandring. Allt är provat i Chromium
+som härmar en telefon, inte på en riktig telefon, och inte i Safari.
+
 ### Mobilvyn, steg 4: korten, boken och slutet
 
 Det som ligger över och efter spelet passar en stående telefon

@@ -121,7 +121,7 @@ be tried in play.
   angle from above in `klient/`; rebuild `web/iso/iso.js` after a change),
   [utan-telefonen.md](utan-telefonen.md) (only the computer since
   2026-12-14), [mobilvyn.md](mobilvyn.md) (the new phone view, built in
-  five steps since 2026-12-22), [minikartan.md](minikartan.md), [lobbyn.md](lobbyn.md),
+  five steps 2026-12-22 to 2026-12-23), [minikartan.md](minikartan.md), [lobbyn.md](lobbyn.md),
   [utan-loggen.md](utan-loggen.md) (the room card, the entry card and the
   notices instead of the log),
   [vandringspanelen.md](vandringspanelen.md) (Now, the room card and Your

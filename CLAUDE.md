@@ -282,14 +282,19 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
 - **märket Mött** i boken, 2026-12-13.
 - **den gamla mobilversionen**, 2026-12-14: telefonens layout, knapparna
   under kartan, zoomen Rummet, den stora minikartan och telefonen i
-  webbläsarprovet är borta. Sedan 2026-12-22 byggs en ny **mobilvy** i
-  fem steg ([docs/mobilvyn.md](docs/mobilvyn.md)): steg 1 (introt, salen
-  och lobbyn), steg 2 (spelskärmens layout), steg 3 (pekstyrningen:
-  stora pilar vid dörrarna, **pekknapparna** `#pekknappar` nere till
-  höger och två fingrar som zoomar) och steg 4 (korten, boken, slutet
-  och reprisen på en smal skärm) är byggda, och varningen
-  `telefon_varning` är borta. Bygg inte tillbaka de gamla delarna; följ
-  stegen i dokumentet.
+  webbläsarprovet är borta. Sedan 2026-12-23 finns en ny **mobilvy**
+  för en stående telefon, byggd i fem steg
+  ([docs/mobilvyn.md](docs/mobilvyn.md)): introt, salen och lobbyn,
+  spelskärmens layout (tecknen som rad överst, vandringspanelen som
+  **skivan** längst ned), pekstyrningen (stora pilar vid dörrarna,
+  **pekknapparna** `#pekknappar` nere till höger och två fingrar som
+  zoomar), korten, boken, slutet och reprisen, och en telefon i
+  webbläsarprovet. Reglerna står sist i `web/style.css` under
+  `@media (max-width: 700px)`, och det som gäller ett finger frågar
+  efter `pointer: coarse` (`touch()` i `web/app.js`); datorn ska inte
+  ändras av dem. Varningen `telefon_varning` är borta. Bygg inte
+  tillbaka de gamla delarna, och prova en ändring på spelarsidan på både
+  datorn och telefonen.
 - **panelen Nu** som rad under kartan och **lådan** Din vandring,
   2026-12-13: allt står i vandringspanelen (docs/vandringspanelen.md).
 - **Bordet** (draget, rummet, läget och högen som kort i vandringspanelens
@@ -344,7 +349,8 @@ Det här styr arbetet:
   språken (`data/` och `data/en/`); ett test kräver att allt är översatt.
 - Proven: robotarna (`verktyg/provspelare.mjs`, med reglerna för trasiga
   texter i `verktyg/textkontroll.mjs`) och webbläsarprovet
-  (`verktyg/webbprov.mjs`), se README. Kör båda efter en ändring i
+  (`verktyg/webbprov.mjs`, två datorer och en telefon som spelar med
+  tryck), se README. Kör båda efter en ändring i
   texterna eller på spelarsidan. Provspelen skrivs i `docs/provspel/`.
 - Väntar på ägaren: förslaget i
   [docs/blender.md](docs/blender.md) och fällorna och varelserna vid

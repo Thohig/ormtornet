@@ -31,9 +31,9 @@ anything or be on the same wifi.
 
 1. Everyone opens <https://thohig.github.io/ormtornet/> in Chrome, Edge,
    Safari or Firefox, on a computer or a phone. The game is made for a
-   computer with a keyboard and a mouse. A phone view is being built in
-   five steps (`docs/mobilvyn.md`): the intro, the hall, the lobby and
-   the game fit a narrow screen, and the game can be played with a
+   computer with a keyboard and a mouse, and has a view for an upright
+   phone (`docs/mobilvyn.md`): the intro, the hall, the lobby and the
+   game fit a narrow screen, and the game can be played with a
    finger: tap the arrow at a door to walk, use the buttons at the bottom
    right to wait, attack and drink, and pinch with two fingers to zoom.
    The cards shown large, the Wanderer's Book, the end and the replay
@@ -1310,7 +1310,7 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
   the question about the towers (429) (a step of its own in Kontroll, and
   also run by `go test` when node is installed)
 - `verktyg/webbprov.mjs` the browser test: a short wandering on two
-  computers in Chromium (see The browser test)
+  computers and a phone in Chromium (see The browser test)
 - `verktyg/klientjakt.mjs` the edge cases on the player page in a browser
   that the browser test does not walk through (a lost connection, two
   tabs, a tower that closes, the language button, cards shown large). It
@@ -1609,12 +1609,16 @@ node verktyg/webbprov.mjs webbprov sv
 ```
 
 It builds and starts the tower keeper on your own computer (the sun 8
-rounds) and plays a wandering in two browsers at the same time, a large
-computer (1440 × 900) and a small one (1024 × 700). The large one starts a
-new tower in the hall and the small one goes into it from the hall; AI
-players fill up to four. The large one plays with the arrow keys and the
-small one clicks with the mouse on the keys at the doors. Along the way it
-looks for
+rounds) and plays a wandering in three browsers at the same time, a large
+computer (1440 × 900), a small one (1024 × 700) and a phone (390 × 844
+with a touch screen, `docs/mobilvyn.md`). The large one starts a new tower
+in the hall and the other two go into it from the hall; AI players fill up
+to four. The large one plays with the arrow keys, the small one clicks
+with the mouse on the keys at the doors, and the phone plays with taps
+only: the arrows at the doors and the touch buttons at the bottom right
+(wait, and attack in a fight). The phone also opens the controls, which
+must not list keys, pinches with two fingers, which must zoom the map and
+not the page, and pulls the sheet up and down. Along the way it looks for
 
 - errors in the scripts and in the console, and files that cannot be
   fetched,
@@ -1627,9 +1631,13 @@ looks for
   the card view has been closed,
 - a reload in the middle of the wandering that does not tell the room
   again,
+- on the phone: an arrow at a door or a touch button smaller than a
+  finger, a tap that does not choose a move, and a wait button that is
+  missing (a game card lying over an arrow is not a finding there; the
+  phone taps the card away first),
 - and wanderers that are missing from the result.
 
-It takes a picture of every phase in both browsers (the intro, the hall,
+It takes a picture of every phase in all three browsers (the intro, the hall,
 the lobby, the wandering, the card view, the reload and the end) and
 writes everything it found to `rapport.txt` in the folder (`webbprov/` if
 none is given; it is not checked in). If something cannot be clicked on

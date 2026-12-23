@@ -1,13 +1,15 @@
-// Webbläsarprovet: startar tornet och spelar en kort vandring i två
-// webbläsare, en stor och en liten dator, och letar efter det som robotarna
+// Webbläsarprovet: startar tornet och spelar en kort vandring i tre
+// webbläsare, en stor och en liten dator och en telefon (390 × 844,
+// pekskärm, docs/mobilvyn.md), och letar efter det som robotarna
 // inte ser: fel i skripten, texter på sidan som är trasiga, tangenterna vid
 // dörrarna som ligger över varandra, en sida som är bredare än skärmen,
 // minikort som inte går att öppna, mellanslag som inte spelar efter ett
 // minikort och en omladdning som inte berättar rummet igen. Det tar en
-// bild av varje fas i båda webbläsarna. Tornet är en tornväktare på den
+// bild av varje fas i alla webbläsarna. Tornet är en tornväktare på den
 // egna datorn med sidorna som på GitHub Pages (dev.go): datorn startar ett
-// nytt torn i salen och den lilla datorn går in i det från salen. Se README,
-// "The browser test".
+// nytt torn i salen och den lilla datorn och telefonen går in i det från
+// salen. Telefonen spelar med tryck: pilarna vid dörrarna och
+// pekknapparna, aldrig tangenter. Se README, "The browser test".
 //
 //   node verktyg/webbprov.mjs [mapp] [sv|en]
 //
@@ -91,9 +93,10 @@ const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=sw
 
 // En spelare: en sida i en egen webbläsare, med det den har sett.
 async function spelare(namn, opt) {
-  const ctx = await browser.newContext(opt);
+  const { musen, ...kontext } = opt;
+  const ctx = await browser.newContext(kontext);
   const page = await ctx.newPage();
-  const s = { namn, page, sett: new Set(), bilder: new Set(), musen: !!opt.musen };
+  const s = { namn, page, sett: new Set(), bilder: new Set(), musen: !!opt.musen, peken: !!opt.hasTouch };
   page.on("pageerror", (e) => fynna(namn, `skriptfel: ${e.message}${e.stack ? " (" + e.stack.split("\n").slice(1, 3).map((r) => r.trim()).join(" ") + ")" : ""}`));
   page.on("console", (m) => {
     if (m.type() === "error") fynna(namn, `konsolen: ${m.text()}`);
@@ -113,7 +116,12 @@ const dator = await spelare("datorn", { viewport: { width: 1440, height: 900 } }
 // Den lilla datorn spelar med musen: den klickar på knapparna och på
 // tangenterna vid dörrarna.
 const lilla = await spelare("lilla-datorn", { viewport: { width: 1024, height: 700 }, musen: true });
-const alla = [dator, lilla];
+// Telefonen spelar med fingret: den trycker på pilarna vid dörrarna och
+// på pekknapparna, och har inget tangentbord (docs/mobilvyn.md).
+const telefon = await spelare("telefonen", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, musen: true });
+const alla = [dator, lilla, telefon];
+// ror klickar med musen, eller trycker med fingret på telefonen.
+const ror = (s, loc, opt) => (s.peken ? loc.tap(opt) : loc.click(opt));
 
 // Läget i sidan: tillståndet från tornet och vad som syns.
 const lage = (s) => s.page.evaluate(() => {
@@ -182,7 +190,11 @@ async function granska(s, fas) {
   if (g.utanWebgl) fynna(s.namn, "kartan ritades inte (ingen WebGL i webbläsaren)");
   const t = g.tangenter;
   for (const a of t) {
-    if (a.underRaden) fynna(s.namn, `raden med spelkort ligger över tangenten ${a.k} vid dörren i ${fas}`);
+    // På telefonen står spelkortet över halva kartan tills man trycker
+    // bort det (spela gör det), så där är det inget fynd. Där ska pilarna
+    // i stället vara stora nog för ett finger.
+    if (a.underRaden && !s.peken) fynna(s.namn, `raden med spelkort ligger över tangenten ${a.k} vid dörren i ${fas}`);
+    if (s.peken && (a.w < 43 || a.h < 43)) fynna(s.namn, `pilen ${a.k} vid dörren är ${Math.round(a.w)} × ${Math.round(a.h)} punkter i ${fas}, för liten för ett finger`);
   }
   for (let i = 0; i < t.length; i++) {
     for (let j = i + 1; j < t.length; j++) {
@@ -206,7 +218,7 @@ async function bild(s, namn) {
 // i vägen (en iakttagelse, inget fynd), och svarar false.
 async function tryck(s, loc, vad) {
   try {
-    await loc.click({ timeout: 3000 });
+    await ror(s, loc, { timeout: 3000 });
     return true;
   } catch (e) {
     const rad = `OBS ${s.namn}: ${vad} gick inte att klicka på` + (await iVagen(loc, e));
@@ -237,7 +249,7 @@ async function iVagen(loc, e) {
 // sekunder blir det ett fynd som säger varför, och provet fortsätter.
 async function klicka(s, loc, vad) {
   try {
-    await loc.click({ timeout: 10000 });
+    await ror(s, loc, { timeout: 10000 });
     return true;
   } catch (e) {
     fynna(s.namn, `${vad} gick inte att klicka på` + (await iVagen(loc, e)));
@@ -290,7 +302,7 @@ async function gaIn(s) {
       for (let tryck = 0; tryck < 3 && !ute; tryck++) {
         // Har sidan hunnit lämna introt finns knappen inte kvar: då
         // väntar klicket inte på den.
-        if (s.musen) await s.page.click("#enter", { timeout: 3000 }).catch(() => {});
+        if (s.musen) await ror(s, s.page.locator("#enter"), { timeout: 3000 }).catch(() => {});
         else await s.page.keyboard.press("Enter");
         ute = await s.page.waitForFunction(() => joined || !document.getElementById("start").classList.contains("active"), null, { timeout: 6000 }).then(() => true, () => false);
       }
@@ -385,6 +397,7 @@ async function spela(s) {
     const oppna = rum ? pilar.filter((_, i) => rum.d[i]) : [];
     return oppna.length ? oppna[Math.floor(Math.random() * oppna.length)] : " ";
   });
+  if (s.peken) return spelaMedFingret(s, val);
   if (s.musen) {
     const vid = s.page.locator(`.isotangenter span[data-key="${val}"]`);
     if (await vid.count() && await vid.first().isVisible()) {
@@ -393,6 +406,131 @@ async function spela(s) {
     }
   }
   await s.page.keyboard.press(val);
+}
+
+// pekaPa trycker med fingret mitt på något, som en människa gör: där det
+// står, utan att vänta på att kartan står stilla. Ligger något annat över
+// svarar den vad.
+async function pekaPa(s, loc) {
+  const p = await loc.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const x = r.x + r.width / 2, y = r.y + r.height / 2;
+    const top = document.elementFromPoint(x, y);
+    const over = !top || el.contains(top) ? "" : (top.closest("[id]") ? "#" + top.closest("[id]").id : top.tagName.toLowerCase());
+    return { x, y, over };
+  }).catch(() => null);
+  if (!p) return "borta";
+  if (p.over) return p.over;
+  await s.page.touchscreen.tap(p.x, p.y);
+  return "";
+}
+
+// spelaMedFingret är telefonens drag (docs/mobilvyn.md): ett tryck på
+// pilen vid en dörr, i strid ibland Anfall, och var tredje runda Vänta
+// (Håll garden i strid) med pekknapparna. Ett spelkort som ligger över
+// pilen trycks bort först, som man gör med fingret. Draget ska synas i
+// tillståndet; annars är det ett fynd. Telefonen har inga tangenter.
+async function spelaMedFingret(s, val) {
+  // kan säger om vandraren kan välja ett drag just nu: vandringen pågår,
+  // hen är inne och inte i källarvalven.
+  const kan = () => s.page.evaluate(() => {
+    const me = myPlayer();
+    return state.phase === "spel" && !!me && me.status === "inne" && !(state.cellar > 0);
+  });
+  if (!(await kan())) return;
+  const l = await s.page.evaluate(() => ({
+    runda: state.round,
+    knappar: [...document.querySelectorAll("#pekknappar button")].filter((b) => b.offsetHeight).map((b) => b.dataset.drag),
+    sma: [...document.querySelectorAll("#pekknappar button")].filter((b) => b.offsetHeight && (b.offsetHeight < 44 || b.offsetWidth < 44)).length,
+    varning: !!document.querySelector(".telefonvarning"),
+    hjalp: document.getElementById("help").innerText,
+  }));
+  if (!l.knappar.includes("vanta")) {
+    if (await kan()) fynna(s.namn, `pekknappen Vänta syns inte i runda ${l.runda}`);
+    return;
+  }
+  if (l.sma) fynna(s.namn, `${l.sma} pekknappar är mindre än 44 punkter`);
+  if (l.varning) fynna(s.namn, "varningen om telefonen finns kvar på sidan");
+  const strid = l.knappar.includes("anfall");
+  let vantat = { ArrowUp: "N", ArrowRight: "E", ArrowDown: "S", ArrowLeft: "W", " ": "vanta" }[val];
+  let mal = s.page.locator(`.isotangenter span[data-key="${val}"]`);
+  if (strid && l.runda % 2) { vantat = "anfall"; mal = s.page.locator('#pekknappar button[data-drag="anfall"]'); }
+  else if (val === " " || l.runda % 3 === 0 || !(await mal.count()) || !(await mal.first().isVisible())) {
+    vantat = "vanta";
+    mal = s.page.locator('#pekknappar button[data-drag="vanta"]');
+  }
+  let over = await pekaPa(s, mal.first());
+  if (over === "#spelkort" || over === "#storkort") {
+    // Kortet läggs undan med ett tryck, och sedan pilen.
+    await pekaPa(s, s.page.locator(over));
+    await vanta(700);
+    over = await pekaPa(s, mal.first());
+  }
+  if (over) {
+    logga(`OBS ${s.namn}: ${vantat} gick inte att trycka på i runda ${l.runda}; ${over} låg över`);
+    // Vänta står alltid fritt nere till höger.
+    vantat = "vanta";
+    over = await pekaPa(s, s.page.locator('#pekknappar button[data-drag="vanta"]').first());
+    if (over && !(await kan())) return; // vandringen tog slut under tiden
+    if (over) return fynna(s.namn, `pekknappen Vänta gick inte att trycka på i runda ${l.runda}; ${over} låg över`);
+  }
+  // Draget syns, eller så var det det sista som behövdes och rundan gick
+  // vidare.
+  const valt = await s.page.waitForFunction(([r0, a]) => state.action === a || state.round > r0 || state.phase !== "spel", [l.runda, vantat], { timeout: 4000 }).then(() => true, () => false);
+  if (!valt) {
+    fynna(s.namn, `ett tryck valde inte draget ${vantat} i runda ${l.runda} (draget är "${await s.page.evaluate(() => state.action)}")`);
+    await bild(s, "fel-trycket");
+  } else s.tryckta = (s.tryckta || 0) + 1;
+}
+
+// provaPekskarmen provar det som bara finns på telefonen: styrningen
+// bakom frågetecknet ska säga vad man trycker på och inte räkna upp
+// tangenter, två fingrar ska zooma kartan, och skivan ska gå att dra upp
+// och fälla ned.
+async function provaPekskarmen(s) {
+  const p = s.page;
+  await pekaPa(s, p.locator("#spelkort")).catch(() => {});
+  await vanta(500);
+  await p.evaluate(() => toggleHelp(false));
+  if (!(await tryck(s, p.locator("#helpBtn"), "frågetecknet"))) return;
+  const rader = await p.evaluate(() => [...document.querySelectorAll("#help > div")].filter((e) => e.offsetHeight && !e.id).map((e) => e.querySelector("b") ? e.querySelector("b").textContent : ""));
+  const tangenter = rader.filter((r) => /^(Pilar|Arrows|Mellanslag|Space|Esc|Enter|Hjulet|Wheel|[A-Z]|\? H)$/.test(r));
+  if (tangenter.length) fynna(s.namn, `styrningen räknar upp tangenter på en pekskärm: ${tangenter.join(", ")}`);
+  if (rader.length < 4) fynna(s.namn, `styrningen har bara ${rader.length} rader på en pekskärm`);
+  await granska(s, "styrningen");
+  await bild(s, "4-styrningen");
+  await tryck(s, p.locator("#helpbox h2"), "styrningen");
+  if (await p.locator("#helpbox").isVisible()) fynna(s.namn, "ett tryck på styrningen stängde den inte");
+  // Två fingrar nyps ihop: kartan går längre ut.
+  const kartan = await p.locator("#map").boundingBox();
+  if (kartan) {
+    const cdp = await p.context().newCDPSession(p);
+    const mx = kartan.x + kartan.width / 2, my = kartan.y + kartan.height * 0.3;
+    const fingrar = (d) => [{ x: mx - d, y: my, id: 1 }, { x: mx + d, y: my, id: 2 }];
+    const niva = () => p.evaluate(() => parseFloat(localStorage.getItem("ormtornet.zoom") || "0"));
+    const fore = await niva();
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingrar(120) });
+    for (let d = 110; d >= 60; d -= 10) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingrar(d) });
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await vanta(300);
+    const efter = await niva();
+    if (!(efter > fore)) fynna(s.namn, `två fingrar zoomade inte kartan (nivån ${fore} blev ${efter})`);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingrar(60) });
+    for (let d = 70; d <= 160; d += 10) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingrar(d) });
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await cdp.detach().catch(() => {});
+    await vanta(1300);
+    if (await p.evaluate(() => visualViewport.scale !== 1)) fynna(s.namn, "två fingrar zoomade hela sidan och inte kartan");
+  }
+  // Skivan: knappen drar upp den med läget, och ett tryck till fäller ned.
+  if (await tryck(s, p.locator("#skivknapp"), "skivans knapp")) {
+    if (!(await p.evaluate(() => document.body.classList.contains("skivauppe")))) fynna(s.namn, "skivans knapp drog inte upp skivan");
+    if (await p.locator("#pekknappar").isVisible()) fynna(s.namn, "pekknapparna syns över den uppdragna skivan");
+    await bild(s, "4-skivan-uppe");
+    await tryck(s, p.locator("#skivknapp"), "skivans knapp");
+    if (await p.evaluate(() => document.body.classList.contains("skivauppe"))) fynna(s.namn, "skivans knapp fällde inte ned skivan");
+  }
+  logga(`${s.namn} provade styrningen, två fingrar och skivan`);
 }
 
 // minikortet: ett klick på ett minikort (på spelkortet eller klasskortet
@@ -451,7 +589,8 @@ try {
   // Datorn först, så att tornet står i salen när den lilla kommer dit.
   await gaIn(dator);
   await gaIn(lilla);
-  logga("båda är inne i tornet");
+  await gaIn(telefon);
+  logga("alla tre är inne i tornet");
   await utOchIn(lilla);
   const gjort = { minikort: false, omladdning: false };
   const runda = new Map();
@@ -475,7 +614,8 @@ try {
         }
         if (!s.redo) {
           s.redo = true;
-          if (s.musen) { if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo"))) await tangent(s, "Enter"); }
+          if (s.peken) await klicka(s, s.page.locator("#lobbyRedo"), "Redo");
+          else if (s.musen) { if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo"))) await tangent(s, "Enter"); }
           else await s.page.keyboard.press("Enter");
         }
       } else if (l.phase === "spel") {
@@ -502,10 +642,16 @@ try {
         }
         // Tidigare rundor i vandringspanelen: knappen fäller ut rundorna,
         // nuet står kvar överst, och knappen fäller ihop dem igen.
-        if (!gjort["rundor" + s.namn] && l.round >= 3) {
+        if (!gjort["rundor" + s.namn] && l.round >= (s.peken ? 5 : 3)) {
           gjort["rundor" + s.namn] = true;
+          // På telefonen står knappen i skivan, som dras upp först.
+          if (s.peken) {
+            await pekaPa(s, s.page.locator("#spelkort")).catch(() => {});
+            await vanta(600);
+            await tryck(s, s.page.locator("#skivknapp"), "skivans knapp");
+          }
           const knapp = s.page.locator("#logToggle");
-          if (await knapp.isVisible().catch(() => false) && (await klicka(s, knapp, "knappen Tidigare rundor"))) {
+          if ((await s.page.evaluate(() => state.phase === "spel")) && await knapp.isVisible().catch(() => false) && (await klicka(s, knapp, "knappen Tidigare rundor"))) {
             const rundor = await s.page.waitForFunction(() => document.querySelectorAll("#panel #logJourney .chronRound").length > 0, null, { timeout: 8000 }).then(() => true, () => false);
             if (!rundor) fynna(s.namn, "Tidigare rundor visar inga rundor");
             if (!(await s.page.locator("#panel #me").isVisible().catch(() => false))) fynna(s.namn, "nuet syns inte när rundorna är utfällda");
@@ -520,8 +666,18 @@ try {
             } else if (fel) {
               fynna(s.namn, "knappen Dölj rundorna gick inte att klicka på" + (await iVagen(dolj, fel)));
             } else if (await s.page.locator("#logJourney").isVisible().catch(() => false)) fynna(s.namn, "Dölj rundorna fäller inte ihop rundorna");
+            if (s.peken) await s.page.evaluate(() => setSheet(false));
             continue;
+          } else if (await s.page.evaluate(() => state.phase !== "spel")) {
+            logga(`${s.namn}: vandringen tog slut innan Tidigare rundor provades`);
           } else fynna(s.namn, "knappen Tidigare rundor syns inte");
+        }
+        // Telefonen spelar de tre första rundorna med tryck, och provar
+        // sedan det som bara finns på en pekskärm.
+        if (s.peken && !gjort.pekskarm && l.round >= 4) {
+          gjort.pekskarm = true;
+          await provaPekskarmen(s);
+          continue;
         }
         if (s === dator && !gjort.omladdning && l.round >= 4) {
           gjort.omladdning = true;
@@ -609,6 +765,11 @@ try {
   }
   if (!gjort.minikort) logga("minikorten provades inte: inget minikort syntes när rundan hade tid kvar");
   await tillSalen(lilla);
+  // Telefonen sist: då är den en av två människor kvar, och rösten ensam
+  // räcker inte för ett nytt torn, så hela vägen går att prova.
+  await tillSalen(telefon);
+  if (!telefon.tryckta) fynna(telefon.namn, "telefonen valde inget drag med ett tryck under vandringen");
+  else logga(`telefonen valde ${telefon.tryckta} drag med tryck`);
 } catch (e) {
   fynna("provet", `stannade: ${e.message.split("\n")[0]}`);
   for (const s of alla) await s.page.screenshot({ path: path.join(mapp, `${s.namn}-fel.png`) }).catch(() => {});

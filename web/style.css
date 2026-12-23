@@ -2152,6 +2152,10 @@ body.trailer.visa-sol #top > :not(#solmatare) { visibility: hidden; }
 @media (max-width: 700px) {
   #pekknappar:not([hidden]) { right: 6px; bottom: calc(var(--skivah, 170px) + 8px); }
   body.skivauppe #pekknappar, body.loggenoppen #pekknappar { display: none; }
+  /* Pilarna vid dörrarna står över motståndarkortet, som annars kan
+     täcka en dörr man vill fly genom, men inte över den uppdragna skivan. */
+  .isotangenter { z-index: 6; }
+  body.skivauppe .isotangenter, body.loggenoppen .isotangenter { display: none; }
 }
 /* Styrningen på en pekskärm: orden till vänster är längre än en tangent,
    och förklaringen radbryts för sig bredvid dem. */
