@@ -6,6 +6,52 @@ spelar.
 
 ## 2026-12-23
 
+### Raden med spelkort krymper när tangenterna hamnar under den
+
+Raden till vänster om spelkortet mättes bara när den ritades. Kartan
+flyttar sig efter draget, och nästa rum kan ha tangenterna vid dörrarna
+längre ut, så raden kunde ligga över en tangent ändå. Nu ser sidan efter
+fyra gånger i sekunden medan raden står uppe, och korten som inte längre
+ryms blir minikort (`trimRow` i `web/app.js`). Raden växer inte tillbaka.
+Felet fällde webbläsarprovet i Kontroll en gång (runda 8 på den stora
+datorn) och kom då och då här.
+
+### Molnprovet säger till när något gick fel
+
+Sex fynd i `verktyg/molnprov.mjs` ur buggjakten
+([provspel-2026-12-22-2.md](provspel/provspel-2026-12-22-2.md)) är
+rättade:
+
+- **Slutkoden** är 0 och sista raden `LYCKAT` bara när allt gick. Annars
+  står `MISSLYCKAT` med skälen och koden är 1: ett torn som inte
+  öppnades, en robot som bröts, en misstänkt rad, ett fel från tornet,
+  ett kliv in som misslyckades, en repris som inte gick att hämta, ingen
+  vandring klar eller tiden ute.
+- **Kliv in mot en full tornväktare** säger att det är fullt och vad man
+  ändrar, och räknas som ett skäl.
+- **Tornen**: provet kan inte stänga dem, men det väntar `--vanta`
+  sekunder (30) på att de stänger och säger hur många som står kvar.
+  Adresserna är nya för varje körning, så gränserna per adress slår inte
+  till i nästa. README och `docs/server.md` startar tornväktaren med
+  `-autostopp 15s`.
+- **Robotarna stoppas** när tiden tar slut eller provet avbryts.
+- **Vartannat torn spelas på engelska** också av roboten
+  (`ORMTORNET_SPRAK`).
+- **`--loggar`** med en mapp som har gamla loggar räknar bara den här
+  körningens.
+
+Den som kliver in väntar nu en stund på sällskap (`ORMTORNET_ANTAL`), och
+en som ändå kommer fram efter att vandringen har börjat räknas för sig
+("Kom för sent till sitt torn") och ger inte kod 1: det är en kapplöpning
+i provet.
+
+Provat mot en tornväktare på den egna datorn: fyra torn och tre som klev
+in gav `LYCKAT` och kod 0, med engelska rader i de engelska tornens
+loggar och alla torn stängda efteråt; en körning där tiden tog slut gav
+`MISSLYCKAT`, kod 1 och inga robotar kvar. Den första körningen gav
+`MISSLYCKAT` för en som kom för sent, vilket ledde till väntan på
+sällskap. Inte kört: kliv in mot en full tornväktare, och 20 torn.
+
 ### Tidigare rundor: rubriken under korten syns på datorn
 
 Rubriken under korten i **Tidigare rundor** i vandringspanelen är mörk

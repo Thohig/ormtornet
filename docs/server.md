@@ -382,7 +382,11 @@ node verktyg/molnprov.mjs --moln http://127.0.0.1:8790/ormtornet --torn 20
 ```
 
 - Bara lokalt tar tornväktaren emot `-torn-flaggor "-sol 12 -turtid 3s -min 1"`,
-  så att vandringarna går fort.
+  så att vandringarna går fort. Med `-autostopp 15s` stänger tornen strax
+  efter att robotarna har gått, så att provet går att köra tätt.
+- Provet slutar med `LYCKAT` och kod 0 bara när allt gick; annars
+  `MISSLYCKAT` med skälen och kod 1. Vartannat torn och dess robotar
+  spelar på engelska.
 - `verktyg/provspelare.mjs` tar hela adressen till websocketen i stället
   för porten, så att robotarna kan spela som människor i tornen samtidigt.
 - Skriptet läser `/ormtornet/halsa?detaljer` med minne (RSS) och processortid

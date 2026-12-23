@@ -1582,7 +1582,7 @@ computer, lets the robots play in them and measures the memory and the
 processor time per tower ([docs/server.md](docs/server.md)):
 
 ```bash
-go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000 -torn-flaggor "-turtid 3s -min 1"
+go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000 -autostopp 15s -torn-flaggor "-turtid 3s -min 1"
 ```
 
 ```bash
@@ -1593,7 +1593,16 @@ With `--robotar 8` eight robots play in every tower, and with
 `--klivin 8` eight more robots step in with Step in. Finally it tests that
 the tower keeper has saved the replays and that the annals answer. The
 robots' logs end up in a temporary folder (or `--loggar`), and at the end
-come the number of wanderings, suspect lines and a table of the memory. A
+come the number of wanderings, suspect lines and a table of the memory.
+Every other tower and its robots play in English. The test ends with
+`LYCKAT` and exit code 0 only when everything went well; otherwise
+`MISSLYCKAT` with the reasons (a tower that did not open, a robot that was
+cut off, a suspect line, an error from the tower, a failed Step in, a
+replay that could not be fetched, or the time running out) and exit code
+1. Robots still running when the time is out are stopped. The test cannot
+close the towers: they close by themselves when the robots have left
+(`-autostopp`), and the test waits `--vanta` seconds (30) for that and
+says how many are left. A
 robot can also connect to a tower in the cloud by itself, with the whole
 address instead of the port:
 `node verktyg/provspelare.mjs "ws://127.0.0.1:8790/ormtornet/<code>/ws?nyckel=<key>" Alva 1`.
