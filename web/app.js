@@ -1914,6 +1914,24 @@ function renderRow(el, front, cards, from, mini) {
   more.setAttribute("aria-label", rest.map((c) => c.rubrik).join(", "));
   front.appendChild(more);
 }
+// trimRow tar bort kort ur raden när den har hamnat över tangenterna vid
+// dörrarna: raden mäts när den ritas, men kartan flyttar sig efter draget
+// och nästa rum kan ha tangenterna längre ut. Korten som inte längre ryms
+// blir minikort. Raden växer aldrig tillbaka medan den står uppe.
+function trimRow() {
+  const el = $("spelkort");
+  if (el.hidden || el.classList.contains("leaving") || !shownMsg) return;
+  const rows = [...el.querySelectorAll(":scope > .ok-rad")];
+  if (!rows.length) return;
+  const n = rowSize();
+  if (n >= rows.length) return;
+  rows.slice(n).forEach((r) => r.remove());
+  rowShown = n;
+  const front = el.querySelector(":scope > .ok-inner > .ok-front");
+  const cards = shownMsg.kort || [];
+  renderRow(el, front, cards, cards.length + 1, cards.slice(1 + n));
+}
+setInterval(trimRow, 250);
 // fadeOut låter kortet glida undan och visar sedan nästa i kön.
 function fadeOut(el) {
   if (el.hidden || el.classList.contains("leaving")) return;
