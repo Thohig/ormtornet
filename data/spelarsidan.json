@@ -201,6 +201,8 @@
     "slut_ai": "~ AI spelade en del av vägen",
     "slut_nytt_torn": "Enter: tillbaka till lobbyn. När fler än hälften vill går ni dit tillsammans och röstar om nästa vandring.",
     "slut_till_salen": "Enter: till salen. När fler än hälften vill tillbaka bygger tornet ett nytt torn, och ni står i dess lobby.",
+    "slut_nytt_torn_pek": "Tryck på knappen för att gå tillbaka till lobbyn. När fler än hälften vill går ni dit tillsammans och röstar om nästa vandring.",
+    "slut_till_salen_pek": "Tryck på Till salen. När fler än hälften vill tillbaka bygger tornet ett nytt torn, och ni står i dess lobby.",
 
     "_panel": "Panelerna Vandrare och Nu.",
     "panel_nu": "Nu",

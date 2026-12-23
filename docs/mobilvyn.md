@@ -19,8 +19,7 @@ Varje steg är en commit, och ägaren provar innan nästa.
 1. **Introt, salen och lobbyn.** Byggt 2026-12-22, se nedan.
 2. **Spelskärmens layout.** Byggt 2026-12-23, se nedan.
 3. **Pekstyrningen.** Byggt 2026-12-23, se nedan.
-4. **Korten, boken och slutet.** Kortvisningen, boken, krönikan,
-   guldboken och reprisen på en smal skärm.
+4. **Korten, boken och slutet.** Byggt 2026-12-23, se nedan.
 5. **Proven.** En telefon i webbläsarprovet, och texterna på båda
    språken.
 
@@ -95,6 +94,35 @@ frågar efter `pointer: coarse` (`touch()` i `web/app.js`, `PEKSKARM` i
 Kvar att veta: spelkortet uppe till höger kan ligga över en pil vid en
 dörr tills det glider undan eller man trycker bort det, och pekknapparna
 kan nå upp till ens rum när fyra står där samtidigt.
+
+## Steg 4: korten, boken och slutet
+
+Allt ryms i bredd på 390 punkter, knapparna är minst 40 punkter höga
+(de flesta 44) och varje lager stängs med ett tryck eller en knapp.
+
+- **Kortvisningen** och **det stora kortet** är bredare (upp till 300
+  och 260 punkter) med större text, och stängs med ett tryck. Minikorten
+  på spelkortet är stora nog att träffa.
+- **Vandrarens bok** fyller hela skärmen. Flikarna står i en rad som
+  rullar i sidled, med den valda fliken framrullad (`ritaFlikar` i
+  `web/bok.js`), och korten står i en kolumn. Krysset är 44 punkter.
+- **Slutet:** knapparna i krönikan och guldboken (Runda för runda, Hela
+  vandringen, Visa allas vandring, Dela reprisen) är 44 punkter höga.
+  **Till salen** ligger kvar i nederkanten medan man rullar, med beskedet
+  över sig. På en pekskärm säger raden över knapparna "Tryck på Till
+  salen" i stället för "Enter" (`slut_till_salen_pek`,
+  `slut_nytt_torn_pek`).
+- **Reprisen** fyller hela skärmen, med rundan på en egen rad över
+  knapparna och reglaget. Sidan med en delad repris (`repris.html`) har
+  samma knappar.
+- **Spelskärmen:** frågetecknet, zoomen och skivans knapp är 40 punkter,
+  Tidigare rundor 44, och rubriken under korten i Tidigare rundor syns
+  mot kortet.
+
+Kvar att veta: Vandrarens bok säger i Grunder vilka tangenter man
+trycker på, också på en telefon; boken är likadan för alla. På datorn
+är rubriken under korten i Tidigare rundor ljus mot ljust och svår att
+läsa; det är inte ändrat, eftersom datorn inte skulle röras.
 
 ## Kostnaden
 

@@ -2159,3 +2159,82 @@ body.trailer.visa-sol #top > :not(#solmatare) { visibility: hidden; }
   #help > div:not(.ljudval):not([hidden]) { display: flex; gap: 1ch; padding: 3px 0; }
   #help b { flex: 0 0 12ch; width: auto; }
 }
+
+/* Mobilvyn, steg 4: korten, boken och slutet på en smal skärm
+   (docs/mobilvyn.md). Allt ryms i bredd, knapparna är stora nog för ett
+   finger och varje lager har en knapp eller ett tryck som stänger det. */
+@media (max-width: 700px) {
+  /* Spelskärmens små knappar. */
+  #helpBtn, #zoom button { min-width: 40px; min-height: 40px; height: 40px; }
+  #skivknapp { min-height: 40px; }
+  #logToggle, .chronBack { min-height: 44px; padding: 6px 14px; }
+  .drabtn .key { display: none; }
+  #hud .hudicon { min-height: 36px; display: inline-flex; align-items: center; }
+  /* Minikorten på spelkortet går att träffa med ett finger. */
+  #spelkort .ok-fler { gap: 6px; }
+  #spelkort .ok-fler .minikort { width: 28px; height: 38px; }
+  /* Ett kort visat stort fyller mer av bredden. */
+  #kortvisningKort { width: min(300px, 84vw); }
+  #kortvisningKort .ok-bild { width: 200px; height: 175px; }
+  #kortvisningKort .ok-text { font-size: 13px; line-height: 1.45; }
+  #kortvisningKort .ok-namn { font-size: 14px; }
+  #kortvisning[data-slag="epilog"] #kortvisningKort { width: min(380px, 92vw); max-height: 96vh; overflow-y: auto; }
+  #storkort { width: min(260px, 80vw); }
+  /* Tidigare rundor: rubriken under kortets bild syns mot kortet. */
+  #logJourney .kortlek figcaption {
+    font-size: 9.5px;
+    line-height: 1.25;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #2a1e12;
+    text-shadow: none;
+  }
+
+  /* Vandrarens bok: hela skärmen, flikarna i en rad som rullar i sidled. */
+  #bok .bok-panel { width: 100vw; height: 100vh; height: 100dvh; padding: 8px 10px 10px; border: 0; border-radius: 0; }
+  #bokStang { min-width: 44px; min-height: 44px; font-size: 16px; }
+  #bokFlikar { flex: 0 0 auto; flex-wrap: nowrap; overflow-x: auto; margin: 6px -10px 6px; padding: 0 10px 8px; scrollbar-width: none; }
+  #bokFlikar::-webkit-scrollbar { display: none; }
+  #bok .bok-flik { flex: 0 0 auto; min-height: 44px; padding: 6px 14px; }
+  #bokSida .bok-annalval .bok-flik { min-height: 44px; }
+  #bokSida .bok-lek { grid-template-columns: 1fr; gap: 12px; padding: 2px; }
+  #bokSida p { font-size: 15px; }
+
+  /* Slutet: placeringen, guldboken och knapparna. */
+  #chron { padding: 20px 10px 120px; }
+  #chron h1 { font-size: 20px; letter-spacing: 0.2em; }
+  #chronButtons { gap: 8px; }
+  #chronButtons button { min-height: 44px; padding: 8px 14px; }
+  #chronResults .gb-knapp { min-height: 44px; padding: 8px 14px; }
+  #chronResults #chronRest { margin: 14px 4px 0; }
+  #chronResults .gb-rader { gap: 4px 8px; font-size: 12.5px; }
+  /* Till salen står kvar i nederkanten medan man rullar; Enter finns inte
+     på en telefon. */
+  #chronscreen.active #chronNext:not([hidden]) {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    min-height: 52px;
+    background: rgba(10, 10, 12, 0.96);
+    border-color: var(--fg);
+  }
+  /* Beskedet står över knappen. */
+  body:has(#chronscreen.active) #besked { bottom: 72px; }
+
+  /* Reprisen: hela skärmen, större knappar och rundan på en egen rad. */
+  #repris .rp-panel { width: 100vw; height: 100vh; height: 100dvh; padding: 8px 10px 12px; border: 0; border-radius: 0; }
+  #repris button { min-width: 44px; min-height: 44px; }
+  #repris .rp-styr { flex-wrap: wrap; gap: 6px 10px; }
+  #repris .rp-runda { order: -1; flex: 1 1 100%; min-width: 0; text-align: left; }
+  #repris .rp-styr input { height: 36px; min-width: 0; }
+  #repris .rp-vandrare { font-size: 13px; gap: 6px 16px; }
+
+  /* Sidan med en delad repris. */
+  #rsBox { width: calc(100% - 24px); margin: 24px auto 32px; }
+  #rsBox h1 { letter-spacing: 0.2em; }
+  #rsBox .salenKnappar button, #rsTill { min-height: 44px; }
+  #rsTill { display: inline-flex; align-items: center; }
+}

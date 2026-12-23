@@ -6,6 +6,43 @@ spelar.
 
 ## 2026-12-23
 
+### Mobilvyn, steg 4: korten, boken och slutet
+
+Det som ligger över och efter spelet passar en stående telefon
+([mobilvyn.md](mobilvyn.md)):
+
+- **Kortvisningen** och **det stora kortet** är bredare och har större
+  text, och minikorten på spelkortet går att träffa med ett finger.
+- **Vandrarens bok** fyller skärmen, med flikarna i en rad som rullar i
+  sidled och korten i en kolumn.
+- **Slutet:** knapparna i krönikan och guldboken är stora nog för ett
+  finger, och **Till salen** ligger kvar i nederkanten medan man rullar.
+- **Reprisen** och sidan med en delad repris fyller skärmen och har
+  större knappar.
+- På spelskärmen är frågetecknet, zoomen, skivans knapp och Tidigare
+  rundor större, och rubrikerna under korten i Tidigare rundor syns.
+
+Nya texter på båda språken: `slut_till_salen_pek` och
+`slut_nytt_torn_pek`, som säger "Tryck på Till salen" i stället för
+"Enter" på en pekskärm. Datorn är oförändrad.
+
+Provat på en telefonstor pekskärm (390 × 844) på svenska och engelska
+med ett eget skript som öppnade boken och alla dess flikar i salen och
+under vandringen, klasskortet, ett minikort i kortvisningen, Tidigare
+rundor, epilogen, placeringen, guldboken, Runda för runda, Hela
+vandringen, reprisen, en delad repris på `repris.html` och Till salen.
+Ingen sida var bredare än skärmen, varje lager gick att stänga med ett
+tryck, och inga skriptfel kom. Samma väg på datorn (1440 × 900) gav
+samma bilder som förut. Uppvaknandet som stort kort kom inte upp i de
+korta vandringarna och är inte sett på telefonen; kortet delar stil med
+de stora kort som är sedda.
+
+`go test ./...`, `-kontrollera`, salens prov och webbläsarprovet på
+datorns två skärmar gick utan fynd, på svenska och engelska.
+
+Sett på vägen, inte rättat: på datorn är rubriken under korten i
+Tidigare rundor ljus mot ljust och svår att läsa.
+
 ### Mobilvyn, steg 3: pekstyrningen
 
 Det går att spela med fingret ([mobilvyn.md](mobilvyn.md)):

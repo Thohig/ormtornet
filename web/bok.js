@@ -100,6 +100,10 @@ window.Bok = (() => {
       });
       rad.appendChild(b);
     }
+    // På en smal skärm står flikarna i en rad som rullar i sidled: raden
+    // byggs om vid varje val, så den valda fliken rullas fram igen.
+    const vald = rad.querySelector('[aria-selected="true"]');
+    if (vald && rad.scrollWidth > rad.clientWidth) rad.scrollLeft = vald.offsetLeft - (rad.clientWidth - vald.offsetWidth) / 2;
   }
 
   function ritaGrunder(sida) {

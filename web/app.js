@@ -907,7 +907,7 @@ function renderChron() {
   v.rundor.forEach((r) => box.appendChild(journeyRound(r)));
   $("chronStats").textContent = end ? "" : v.siffror;
   if (!end && v.kort && v.kort.length) $("chronStats").appendChild(cardRow(v.kort));
-  $("chronWait").textContent = end ? t(salenFinns() ? "slut_till_salen" : "slut_nytt_torn") : t("vandring_vantar");
+  $("chronWait").textContent = end ? t((salenFinns() ? "slut_till_salen" : "slut_nytt_torn") + (touch() ? "_pek" : "")) : t("vandring_vantar");
 }
 // journeyRound bygger en runda i Din vandring: rubriken, rundans kort,
 // rummet och rundans rader. Den används i krönikan och i lådan under
@@ -2926,7 +2926,7 @@ function renderOverlay() {
     lines.push({ text: row, cls: r.winner ? "win" : r.status !== "ute" ? "lost" : "" });
   });
   if (state.results.some((r) => r.ai)) lines.push({ text: "" }, { text: t("slut_ai") });
-  lines.push({ text: "" }, { text: t(salenFinns() ? "slut_till_salen" : "slut_nytt_torn") });
+  lines.push({ text: "" }, { text: t((salenFinns() ? "slut_till_salen" : "slut_nytt_torn") + (touch() ? "_pek" : "")) });
   el.innerHTML = "";
   frame(lines, 32).forEach((l) => {
     const d = document.createElement("div");

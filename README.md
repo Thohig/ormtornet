@@ -36,8 +36,8 @@ anything or be on the same wifi.
    the game fit a narrow screen, and the game can be played with a
    finger: tap the arrow at a door to walk, use the buttons at the bottom
    right to wait, attack and drink, and pinch with two fingers to zoom.
-   The cards shown large, the book and the end are not yet fitted to a
-   phone.
+   The cards shown large, the Wanderer's Book, the end and the replay
+   fit the narrow screen too.
 2. The intro leads to **the hall** (salen), with all the towers that are
    open right now, their names and their state. The towers are called
    Tower 1, Tower 2 … in the order they were started during the day (Torn 1
