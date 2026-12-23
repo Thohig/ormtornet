@@ -16,6 +16,11 @@ ryms blir minikort (`trimRow` i `web/app.js`). Raden växer inte tillbaka.
 Felet fällde webbläsarprovet i Kontroll en gång (runda 8 på den stora
 datorn) och kom då och då här.
 
+Webbläsarprovet på telefonen gav fyndet "skivans knapp fällde inte ned
+skivan" i Kontroll när vandringen tog slut mitt i kontrollen och ett kort
+låg över knappen. Det är nu en OBS-rad och inget fynd, som provets andra
+tryck som inte går fram.
+
 ### Molnprovet säger till när något gick fel
 
 Sex fynd i `verktyg/molnprov.mjs` ur buggjakten

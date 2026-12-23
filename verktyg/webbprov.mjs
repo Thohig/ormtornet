@@ -527,8 +527,13 @@ async function provaPekskarmen(s) {
     if (!(await p.evaluate(() => document.body.classList.contains("skivauppe")))) fynna(s.namn, "skivans knapp drog inte upp skivan");
     if (await p.locator("#pekknappar").isVisible()) fynna(s.namn, "pekknapparna syns över den uppdragna skivan");
     await bild(s, "4-skivan-uppe");
-    await tryck(s, p.locator("#skivknapp"), "skivans knapp");
-    if (await p.evaluate(() => document.body.classList.contains("skivauppe"))) fynna(s.namn, "skivans knapp fällde inte ned skivan");
+    // Går knappen inte att trycka på andra gången (vandringen tog slut och
+    // ett kort ligger över) säger tryck det som en OBS-rad; det är inget
+    // fynd om skivan.
+    if (await tryck(s, p.locator("#skivknapp"), "skivans knapp")
+      && await p.evaluate(() => document.body.classList.contains("skivauppe"))) {
+      fynna(s.namn, "skivans knapp fällde inte ned skivan");
+    }
   }
   logga(`${s.namn} provade styrningen, två fingrar och skivan`);
 }
