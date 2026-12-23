@@ -514,13 +514,21 @@ async function provaPekskarmen(s) {
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await vanta(300);
     const efter = await niva();
-    if (!(efter > fore)) fynna(s.namn, `två fingrar zoomade inte kartan (nivån ${fore} blev ${efter})`);
+    const gar = () => p.evaluate(() => state.phase === "spel");
+    if (!(efter > fore) && await gar()) fynna(s.namn, `två fingrar zoomade inte kartan (nivån ${fore} blev ${efter})`);
     await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingrar(60) });
     for (let d = 70; d <= 160; d += 10) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingrar(d) });
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-    await cdp.detach().catch(() => {});
     await vanta(1300);
-    if (await p.evaluate(() => visualViewport.scale !== 1)) fynna(s.namn, "två fingrar zoomade hela sidan och inte kartan");
+    if (await p.evaluate(() => visualViewport.scale !== 1)) {
+      // Tog vandringen slut mitt i låg slutets kort över kartan, och då är
+      // det rätt att sidan zoomas. Zoomen nollställs i båda fallen, annars
+      // missar provets följande tryck.
+      if (await gar()) fynna(s.namn, "två fingrar zoomade hela sidan och inte kartan");
+      else logga(`OBS ${s.namn}: vandringen tog slut medan två fingrar zoomade`);
+      await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
+    }
+    await cdp.detach().catch(() => {});
   }
   // Skivan: knappen drar upp den med läget, och ett tryck till fäller ned.
   if (await tryck(s, p.locator("#skivknapp"), "skivans knapp")) {

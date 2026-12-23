@@ -28,6 +28,12 @@ skivan" i Kontroll när vandringen tog slut mitt i kontrollen och ett kort
 låg över knappen. Det är nu en OBS-rad och inget fynd, som provets andra
 tryck som inte går fram.
 
+Provet med två fingrar bedömer bara zoomen medan vandringen pågår. Tar
+den slut mitt i ligger slutets kort över kartan och hela sidan zoomas;
+det blir en OBS-rad, och sidans zoom nollställs så att provets följande
+tryck träffar. Förut stod sidan kvar inzoomad, och provet gav fem fynd på
+telefonen i Kontroll.
+
 ### Molnprovet säger till när något gick fel
 
 Sex fynd i `verktyg/molnprov.mjs` ur buggjakten
