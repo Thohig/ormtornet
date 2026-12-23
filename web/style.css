@@ -1604,7 +1604,7 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 }
 #chron .kortlek figure:hover, #logJourney .kortlek figure:hover { transform: translateY(-2px); }
 #chron .kortlek .minikort, #logJourney .kortlek .minikort { width: 88px; height: 76px; margin: 0; border: 0; background: none; }
-#chron .kortlek figcaption {
+#chron .kortlek figcaption, #logJourney .kortlek figcaption {
   font-size: 9.5px;
   line-height: 1.25;
   letter-spacing: 0.08em;
@@ -2184,17 +2184,6 @@ body.trailer.visa-sol #top > :not(#solmatare) { visibility: hidden; }
   #kortvisningKort .ok-namn { font-size: 14px; }
   #kortvisning[data-slag="epilog"] #kortvisningKort { width: min(380px, 92vw); max-height: 96vh; overflow-y: auto; }
   #storkort { width: min(260px, 80vw); }
-  /* Tidigare rundor: rubriken under kortets bild syns mot kortet. */
-  #logJourney .kortlek figcaption {
-    font-size: 9.5px;
-    line-height: 1.25;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-align: center;
-    color: #2a1e12;
-    text-shadow: none;
-  }
-
   /* Vandrarens bok: hela skärmen, flikarna i en rad som rullar i sidled. */
   #bok .bok-panel { width: 100vw; height: 100vh; height: 100dvh; padding: 8px 10px 10px; border: 0; border-radius: 0; }
   #bokStang { min-width: 44px; min-height: 44px; font-size: 16px; }

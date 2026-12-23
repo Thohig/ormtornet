@@ -123,9 +123,9 @@ Allt ryms i bredd på 390 punkter, knapparna är minst 40 punkter höga
   mot kortet.
 
 Kvar att veta: Vandrarens bok säger i Grunder vilka tangenter man
-trycker på, också på en telefon; boken är likadan för alla. På datorn
-är rubriken under korten i Tidigare rundor ljus mot ljust och svår att
-läsa; det är inte ändrat, eftersom datorn inte skulle röras.
+trycker på, också på en telefon; boken är likadan för alla. Rubriken
+under korten i Tidigare rundor var ljus mot ljust också på datorn; det
+rättades för sig samma dag, med en regel för både datorn och telefonen.
 
 ## Steg 5: proven
 

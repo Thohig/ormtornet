@@ -6,6 +6,16 @@ spelar.
 
 ## 2026-12-23
 
+### Tidigare rundor: rubriken under korten syns på datorn
+
+Rubriken under korten i **Tidigare rundor** i vandringspanelen är mörk
+mot det ljusa kortet, som i krönikan; förut ärvde den panelens ljusa
+färg på datorn och var svår att läsa. Regeln för krönikans bildtext
+gäller nu båda (`#chron .kortlek figcaption, #logJourney .kortlek
+figcaption` i `web/style.css`), och mobilvyns egen kopia är borta.
+Sett på bild på datorn (1440 × 900, webbläsarprovet) och på en
+telefonstor skärm (390 × 844); krönikans regel är oförändrad.
+
 ### Mobilvyn, steg 5: en telefon i webbläsarprovet
 
 Webbläsarprovet spelar vandringen i tre webbläsare: de två datorerna
