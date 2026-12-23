@@ -89,10 +89,60 @@ Justerat efter mätningen:
   13–18 % med sex AI-spelare, och Pilgrimen är sist. Är hen för svag
   med människor också?
 
+### Kvar efter buggjakten och mobilvyn
+
+Samlat 2026-12-23, när buggjakten
+([provspel-2026-12-22.md](provspel/provspel-2026-12-22.md), del
+[2](provspel/provspel-2026-12-22-2.md) och
+[3](provspel/provspel-2026-12-22-3.md)) och mobilvyn
+([mobilvyn.md](mobilvyn.md)) var klara och låg på main.
+
+Inte provat:
+
+- **Mobilvyn på en riktig telefon och i Safari.** Allt är kört i
+  Chromium som härmar en telefon.
+- **Pekknapparna** Ta skatt, Bänd, Ta mynten, Göm guld och Dra
+  tillbaka kom aldrig upp i en provad vandring.
+- **Raden med spelkort som krymper** (`trimRow` i `web/app.js`) är inte
+  sedd i en webbläsare för sig. Den vilar på två gröna körningar i
+  Kontroll, och felet kom bara ibland.
+- **Molnprovet** med 20 torn, och med kliv in mot en full tornväktare.
+- **Firefox.** Två saker hänger på webbläsaren: Enter på en knapp med
+  fokus, och mellanslag efter ett musklick på en knapp.
+
+Kända småsaker i mobilvyn:
+
+- Vandrarens bok nämner tangenter i Grunder även på telefonen.
+- Spelkortet kan ligga över en pil vid en dörr tills man trycker bort
+  det.
+
+Två frågor om hur det ska vara:
+
+- Kortet Dina steg igen visas aldrig i ett torn där alla andra är
+  AI-spelare.
+- Klasskortet bland tecknen håller tillbaka rundans kort i tolv
+  sekunder när man har det stort.
+
+Aldrig belagt i buggjakten:
+
+- Guldljuset där kammaren låg.
+- Ljuden som hopar sig efter en omladdning.
+- Att tornet verkligen ställer en varelse i rummet med kistan med två
+  lås (kartan ställer den bredvid kistan sedan 2026-12-22, provat med
+  ett påhittat läge).
+- Varför webbläsarprovets tidsberoende kontroller faller när datorn är
+  hårt belastad.
+
 ### Väntar på ägaren
 
 Inget från steg 9 i [smasakerna.md](smasakerna.md): repot har
 MIT-licensen sedan 2026-12-19 (`LICENSE`).
+
+- Se om miljön `tornvaktaren` på GitHub bara tillåter main. Jobbet går
+  att starta för hand från vilken gren som helst och lägger då ut den
+  grenens tornväktare; skyddet syns inte i repot.
+- Kopian av det gamla utläggningsskriptet ligger kvar på servern som
+  `/root/ormtornet-deploy.fore-2026-12-23` och kan tas bort.
 
 (De fem gamla grenarna `claude/...` finns inte längre på GitHub; bara
 `main` är kvar, kontrollerat 2026-12-19.)

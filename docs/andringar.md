@@ -6,6 +6,13 @@ spelar.
 
 ## 2026-12-23
 
+### Det som ligger öppet står i att-gora.md
+
+Det som inte är provat, mobilvyns kända småsaker, två frågor om hur det
+ska vara och det som aldrig blev belagt i buggjakten står under "Kvar
+efter buggjakten och mobilvyn" i [att-gora.md](att-gora.md). Inget där
+är bestämt.
+
 ### Raden med spelkort krymper när tangenterna hamnar under den
 
 Raden till vänster om spelkortet mättes bara när den ritades. Kartan
