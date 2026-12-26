@@ -290,3 +290,29 @@ func TestMutualFightKeepsBothFoes(t *testing.T) {
 		}
 	}
 }
+
+// I mörkret ser man inte de andra i rummet, och läget säger då inte heller
+// att det går att strida eller vem tornet skulle välja. En AI i mörkret
+// ger sig inte på den hon inte ser.
+func TestDarkHidesTheFoe(t *testing.T) {
+	g, a, b := fightReady(t)
+	alva, bo := a.player, b.player
+	if st := g.stateFor(alva); st.PvP != pvpYes || st.Motstandare != bo.Name {
+		t.Fatalf("i ljuset: pvp %q motståndare %q", st.PvP, st.Motstandare)
+	}
+	alva.Dark = 2
+	if st := g.stateFor(alva); st.PvP != pvpNone || st.Motstandare != "" {
+		t.Fatalf("i mörkret: pvp %q motståndare %q", st.PvP, st.Motstandare)
+	}
+	if st := g.stateFor(bo); st.PvP != pvpYes || st.Motstandare != alva.Name {
+		t.Fatalf("Bo, som ser: pvp %q motståndare %q", st.PvP, st.Motstandare)
+	}
+	alva.bot = &botBrain{}
+	if f := g.botFoe(alva); f != nil {
+		t.Fatalf("AI:n i mörkret väljer %s", f.Name)
+	}
+	alva.Dark = 0
+	if f := g.botFoe(alva); f != bo {
+		t.Fatalf("AI:n i ljuset väljer %v", f)
+	}
+}

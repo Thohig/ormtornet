@@ -6,6 +6,23 @@ spelar.
 
 ## 2026-12-26
 
+### I mörkret får man inte veta vem som står i rummet
+
+Den som stod i mörkret såg inte de andra på kartan, men läget som tornet
+skickade sa ändå att det gick att strida och vem tornet skulle välja,
+med namn. En AI-vandrare i mörkret anföll också den hon inte såg.
+
+- Läget till den som är i mörkret säger inte längre att någon står där
+  eller vem (`stateFor` i `game.go`), som rumskortet redan teg om
+  (`meetIfNew`).
+- AI:n väljer ingen motståndare i mörkret (`botFoe` i `pvp.go`, `botHunt`
+  i `ai_blick.go`).
+- Reglerna är som förut: den som slår i mörkret (A) träffar den tornet
+  väljer, om någon står där, och den som ser kan slå den som inte ser.
+
+Ett nytt test, `TestDarkHidesTheFoe`. Texterna och spelarsidan är inte
+ändrade, så robotarna och webbläsarprovet är inte körda.
+
 ### Solen räknas rätt när den slutar sjunka fortare
 
 Solen sjunker två handsbredder när minst hälften är ute eller döda. När

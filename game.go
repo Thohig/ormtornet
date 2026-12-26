@@ -1250,7 +1250,9 @@ func (g *Game) stateFor(me *Player) stateMsg {
 		st.Monsters = g.monsterViews(me, blind)
 		st.Fallen = g.fallenViews(me, blind)
 	}
-	if g.phase == phasePlay {
+	// I mörkret ser man inte de andra, och får då inte heller veta att
+	// någon står där eller vem tornet skulle välja (meetIfNew tiger också).
+	if g.phase == phasePlay && !blind {
 		st.PvP = g.pvpStatus(me)
 		if st.PvP == pvpYes && g.monsterAt(me.X, me.Y) == nil {
 			if f := g.pickFoe(me, 0); f != nil {

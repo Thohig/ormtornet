@@ -59,6 +59,9 @@ func (g *Game) botFoe(p *Player) *Player {
 	if g.pvpStatus(p) != pvpYes || g.is(p, "pilgrim") {
 		return nil // pilgrimen slår aldrig en vandrare
 	}
+	if p.Dark > 0 {
+		return nil // i mörkret ser AI:n inte vem som står där
+	}
 	humans := false
 	for _, o := range g.players {
 		if o != nil && o.bot == nil {

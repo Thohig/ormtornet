@@ -75,7 +75,7 @@ func (g *Game) botHunt(p *Player, bm *botMap) (string, int, bool) {
 	if h == nil || h.Status != statusIn {
 		return "", 0, false
 	}
-	if g.pvpStatus(p) == pvpYes {
+	if g.pvpStatus(p) == pvpYes && p.Dark == 0 { // i mörkret syns ingen
 		for _, o := range g.foesHere(p) {
 			if o == h {
 				return actAttack, -h.ID, true
