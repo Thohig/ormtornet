@@ -6,6 +6,22 @@ spelar.
 
 ## 2026-12-26
 
+### Spelskärmen låser sig inte när tornet försvinner
+
+Försvann tornet mitt i vandringen utan att hinna säga att det stängde,
+som när det dog eller när telefonen sov förbi stängningen, stod
+spelskärmen kvar med "förbindelsen bröts, försöker igen" för alltid,
+utan väg till salen. Bara en omladdning hjälpte.
+
+- När tornväktaren svarar att tornet inte finns längre slutar sidan
+  försöka (`towerSeen` i `web/natet.js`, `ws.onclose` i `web/app.js`)
+  och gör som när tornet stänger: under vandringen skärmen "Tornet har
+  stängt. Vandringen är över." med Tillbaka till salen, och i lobbyn
+  salen med ett besked. Tornets dunk tystnar.
+
+Provat genom att döda ett torn i runda 1: skärmen med Tillbaka stod där
+inom tre sekunder. Webbläsarprovet gav inga fynd.
+
 ### Bara man själv får tillbaka sin vandrare
 
 Den som tappade förbindelsen under vandringen kunde bli av med sin

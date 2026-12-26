@@ -345,8 +345,13 @@ function connect() {
       show("namescreen");
       return;
     }
-    if (towerClosed) {
+    // Tornet kan vara borta utan att ha sagt det (stangt): det dog, eller
+    // sidan sov när det stängde. Då svarar tornväktaren att det inte finns
+    // (towerSeen i web/natet.js), och det är ingen idé att försöka igen.
+    if (towerClosed || (window.Natet && window.Natet.towerSeen && !window.Natet.towerSeen())) {
+      towerClosed = true;
       $("conn").textContent = t("anslutning_stangt");
+      Sound.stop();
       closedMidWalk();
       return;
     }
