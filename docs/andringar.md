@@ -6,6 +6,29 @@ spelar.
 
 ## 2026-12-26
 
+### Ljudet, zoomen och fyra småsaker i kartan
+
+- **Ljudet:** medan webbläsaren spärrar ljudet, innan någon har tryckt,
+  lades tornets dunk och andra ljud på hög och spelades alla på en gång
+  vid första trycket. Nu hoppas de över så länge (`awake` och
+  `heartbeat` i `web/audio.js`).
+- **Zoomen:** långsam rullning på en styrplatta fastnade på de hela
+  nivåerna Nära, Mellan och Långt, eftersom varje litet steg drogs
+  tillbaka till nivån. Stegen läggs nu ihop (`zoomBy` i `web/map.js`).
+- **Guldljuset** blixtrade i kammarens gamla rum när ormen vaknade och
+  kammaren hade flyttat, och följde med till nästa torn. Det lyser nu
+  bara när kammaren står på ens karta.
+- **Kameran** gled in från förra tornets plats i den första bildrutan i
+  ett nytt torn. Nu börjar den på rätt plats.
+- **Skärpan** följer med när webbläsaren zoomas eller fönstret flyttas
+  till en annan skärm; förut behövdes en omladdning.
+- **Bildspärren** hoppade över varannan bildruta på skärmar med 70–75
+  Hz. Gränsen är vidare.
+
+De fyra sista är i `klient/src/karta.ts`, och `web/iso/iso.js` är byggd
+om. Webbläsarprovet gav inga fynd. Ljudet i en spärrad webbläsare,
+styrplattan och skärmar med annan takt går inte att prova här.
+
 ### Fyra småfel på spelarsidan
 
 - **Tidigare rundor** stod kvar öppna med förra tornets rundor i nästa

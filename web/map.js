@@ -80,7 +80,15 @@ const MapView = (() => {
 
   // zoomBy glider närmare (d < 0) eller längre ut (d > 0) en bit av en
   // nivå, för hjulet.
+  // Små steg, som från en styrplatta, läggs ihop tills de är större än
+  // avståndet där setLevel fäster vid en hel nivå: annars drogs varje
+  // litet steg tillbaka till nivån och zoomen kom aldrig förbi den.
+  let carry = 0;
   function zoomBy(d) {
+    carry += d;
+    if (Math.abs(carry) < 0.025) return;
+    d = carry;
+    carry = 0;
     setLevel(level + d, true);
   }
 

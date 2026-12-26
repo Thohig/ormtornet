@@ -226,14 +226,29 @@ const Sound = (() => {
     src.stop(t + 0.55);
   }
 
+  // awake säger om ljudet går att spela nu. Står klockan still försöker
+  // den väcka den, och ljudet hoppas över i stället för att läggas på hög
+  // (se heartbeat).
+  function awake() {
+    if (ctx.state === "running") return true;
+    const p = ctx.resume();
+    if (p && p.catch) p.catch(() => {});
+    return false;
+  }
+
   function heartbeat() {
     heartTimer = null;
     const h = HEART[heartLevel];
     if (!ctx || !h) return;
-    const t = ctx.currentTime + 0.02;
-    thump(t, h.gain);
-    if (h.double) thump(t + 0.22, h.gain * 0.7);
-    if (Math.random() < h.gurgle) setTimeout(gurgle, 400 + Math.random() * 300);
+    // Medan webbläsaren spärrar ljudet (ingen har tryckt än) står klockan
+    // still, och allt som läggs på den då spelas på en gång vid första
+    // trycket. Dunket hoppas över så länge, men fortsätter räkna.
+    if (ctx.state === "running") {
+      const t = ctx.currentTime + 0.02;
+      thump(t, h.gain);
+      if (h.double) thump(t + 0.22, h.gain * 0.7);
+      if (Math.random() < h.gurgle) setTimeout(gurgle, 400 + Math.random() * 300);
+    }
     heartTimer = setTimeout(heartbeat, h.gap * (0.95 + Math.random() * 0.1));
   }
 
@@ -763,13 +778,11 @@ const Sound = (() => {
     // heard spelar ljudet för ett kort med något man hör, dämpat och åt
     // det håll det kommer ifrån.
     heard(slag, mot) {
-      if (!ctx || !heardSounds[slag]) return;
-      if (ctx.state === "suspended") ctx.resume();
+      if (!ctx || !heardSounds[slag] || !awake()) return;
       distant(mot, heardSounds[slag]);
     },
     play(name) {
-      if (!ctx || !effects[name]) return;
-      if (ctx.state === "suspended") ctx.resume();
+      if (!ctx || !effects[name] || !awake()) return;
       effects[name]();
     },
   };

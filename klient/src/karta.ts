@@ -312,6 +312,7 @@ export class IsoKarta {
   private munnar: { upper: THREE.Group; lower: THREE.Group }[] = [];
   private ormar: M.Orm[] = []; // ormen i varje kammare
   private guldljus: THREE.PointLight | null = null;
+  private harKammare = false; // tornet som det är byggt nu har en kammare man känner till
   private revbenMat = new THREE.MeshBasicMaterial({ map: K.revben(), color: 0xa03a2c, transparent: true, opacity: 0, depthWrite: false });
   // Väggarnas shader läser de här värdena varje bildruta.
   private vaggar = {
@@ -415,12 +416,16 @@ export class IsoKarta {
   storlek(n: number): void {
     this.storleken = n;
     this.tornNyckel = "";
+    this.mitten = null; // kameran glider inte in från förra tornets plats
   }
 
   anpassa(): void {
     const box = this.canvas.parentElement!.getBoundingClientRect();
     this.bredd = Math.floor(box.width);
     this.hojd = Math.floor(box.height);
+    // Förhållandet mellan punkter och pixlar ändras när webbläsaren zoomas
+    // eller fönstret flyttas till en annan skärm.
+    if (!this.lag) this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     if (this.bredd > 0 && this.hojd > 0) this.renderer.setSize(this.bredd, this.hojd);
   }
 
@@ -567,6 +572,7 @@ export class IsoKarta {
       if (o instanceof THREE.Mesh && o.userData.egen) o.geometry.dispose();
     });
     this.torn.clear();
+    this.harKammare = false;
     this.ringar = [];
     this.munnar = [];
     this.ormar = [];
@@ -879,6 +885,7 @@ float puls() {
       this.scene.add(this.guldljus);
     }
     this.guldljus.position.set(cx, 1.6, cz);
+    this.harKammare = true;
 
     const hog = guldhog();
     hog.position.set(cx, 0, cz);
@@ -1421,7 +1428,9 @@ float puls() {
 
   private rita(t: number): void {
     if (!this.aktiv || !this.bredd || !this.hojd || this.canvas.offsetParent === null) return;
-    if (t - this.senasteRuta < 1000 / MAX_BILDER - 2) return;
+    // Tre fjärdedelar av rutans tid: på en skärm med 75 Hz kommer rutorna
+    // med 13 ms mellanrum, och en snävare gräns hoppade över varannan.
+    if (t - this.senasteRuta < (1000 / MAX_BILDER) * 0.75) return;
     this.matRuta(t - this.senasteRuta);
     this.senasteRuta = t;
     const n = this.storleken || 9;
@@ -1517,7 +1526,9 @@ float puls() {
     this.ringar.forEach((m) => m.color.set(vaken ? (blixt ? "#ff5a3a" : "#a8402c") : RING[this.niva()]));
     const sov = this.state && this.state.phase === "spel" ? this.state.sleep ?? -1 : -1;
     this.ormar.forEach((o) => o.steg(t, sov, t - this.vaknade));
-    if (this.guldljus) this.guldljus.intensity = vaken ? 30 * (0.7 + 0.3 * Math.sin(t / 60)) : 0;
+    // Ljuset står där kammaren byggdes senast: utan en kammare på kartan nu
+    // (den har flyttat, eller tornet är ett nytt) lyser det inte.
+    if (this.guldljus) this.guldljus.intensity = vaken && this.harKammare ? 30 * (0.7 + 0.3 * Math.sin(t / 60)) : 0;
     this.avslojande(t);
 
     [...this.ekon.children].forEach((o) => {
