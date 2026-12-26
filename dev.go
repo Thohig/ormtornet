@@ -55,6 +55,9 @@ func runDev(addr, dataPath, towerFlags string) {
 		// Den egna datorn: inga gränser per adress som stör den som provar.
 		NewPerIPHour: 1000, TowersPerIP: 1000, WalkinPerMin: 1000, ReqPerSec: 1000, ReqBurst: 1000,
 		WSPerSec: 1000, WSBurst: 1000, BytesPerSec: 1 << 30, BytesBurst: 1 << 30, BadPerIPMin: 1000,
+		// Sidorna skrevs till en tillfällig mapp, som inte ska bli kvar
+		// efter varje start.
+		OnClose: func() { os.RemoveAll(pages) },
 	}, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		files.ServeHTTP(w, r)

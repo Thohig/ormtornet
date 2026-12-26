@@ -6,6 +6,23 @@ spelar.
 
 ## 2026-12-26
 
+### Två småsaker i tornväktaren
+
+- En förfrågan till ett torn kunde ha en kropp av vilken storlek som
+  helst, som tornväktaren skickade vidare. Tornen läser inga kroppar, så
+  högst 4 kB går nu vidare (`maxTowerBody` i `vaktare.go`).
+- Utvecklingsläget (`go run .`) skrev sidorna till en ny tillfällig mapp
+  vid varje start och tog aldrig bort den. Den tas nu bort när
+  tornväktaren stängs med Ctrl+C (`OnClose` i `dev.go`).
+
+Det här var det sista i genomgången efter buggar. Kvar, i väntan på
+ägarens klartecken eftersom de rör utläggningen: att salen är tom i upp
+till fem sekunder efter ett versionsbyte (`adopt` i `vaktare_byte.go`),
+att `deploy/ormtornet-deploy` väntar kortare än versionsbytet får ta, och
+att `deploy/ormtornet.service` saknar `KillMode=mixed`. Regelversionen är
+inte uppräknad. Go-testerna, robotarna på båda språken och
+webbläsarprovet gick igenom med allt på plats.
+
 ### Tre småfel i tornet och tornväktaren
 
 - **Ormtjusaren**, som ormen inte skadar, fick läsa "Du får 0 sår" när

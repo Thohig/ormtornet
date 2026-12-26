@@ -83,6 +83,7 @@ type vaktareConfig struct {
 	WalkinPerMin  int           // kliv in per IP-adress och minut
 	ConnsPerIP    int           // WebSocket-förbindelser per IP-adress
 	ConnsPerTower int           // WebSocket-förbindelser per torn
+	OnClose       func()        // körs sist när tornväktaren stänger (utvecklingsläget städar)
 	BadPerIPMin   int           // okända koder och fel nycklar per IP-adress och minut
 	ReqPerSec     int           // förfrågningar per IP-adress och sekund, utom WebSocket (takt.go)
 	ReqBurst      int           // så många förfrågningar på en gång
@@ -723,8 +724,16 @@ func (v *vaktare) forward(w http.ResponseWriter, r *http.Request, code, path str
 			vError(w, http.StatusBadGateway, errUnknown)
 		},
 	}
+	// Tornen läser inga kroppar (de har bara frågor med GET), så en stor
+	// kropp skickas inte vidare till dem.
+	if !ws && r.Body != nil {
+		r.Body = http.MaxBytesReader(w, r.Body, maxTowerBody)
+	}
 	proxy.ServeHTTP(w, r)
 }
+
+// maxTowerBody är den största kropp som går vidare till ett torn.
+const maxTowerBody = 4 << 10
 
 // tick stänger torn som har levt längre än den hårda gränsen.
 func (v *vaktare) tick() {
@@ -883,6 +892,9 @@ func runVaktare(addr string, cfg vaktareConfig, pages http.Handler) {
 			log.Print("Tornväktaren stänger alla torn ...")
 			srv.Close()
 			v.Close()
+			if v.cfg.OnClose != nil {
+				v.cfg.OnClose()
+			}
 			os.Exit(0)
 		}
 	}()
