@@ -36,6 +36,22 @@ let joined = false;
 // känner igen sidan när den ansluter igen, också innan det har märkt att
 // den förra förbindelsen är död (oldSelf i game.go).
 const pageMark = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+// Webbläsarens hemliga märke, sparat bredvid namnet: namnen syns för alla,
+// så tornet ger bara tillbaka en vandrare till den som har samma märke som
+// när hen skapades (ownMark i game.go). Går det inte att spara gäller det
+// tills sidan laddas om.
+const MARK_KEY = "ormtornet-marke";
+const browserMark = (() => {
+  try {
+    const v = localStorage.getItem(MARK_KEY);
+    if (v && /^[0-9a-f]{32}$/.test(v)) return v;
+  } catch {}
+  const v = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+  try {
+    localStorage.setItem(MARK_KEY, v);
+  } catch {}
+  return v;
+})();
 let mapReady = false;
 let mapSize = 0; // tornets storlek när kartan ritades upp
 let towerClosed = false; // tornet har stängt
@@ -310,7 +326,7 @@ function connect() {
     // två gånger.
     $("lobbyRader").innerHTML = "";
     // Varje vandrare ser tornet på sitt språk (docs/utan-spelledare.md).
-    send({ t: "join", name: myName, sprak: PageLang.chosen(), sida: pageMark });
+    send({ t: "join", name: myName, sprak: PageLang.chosen(), sida: pageMark, marke: browserMark });
   };
   ws.onmessage = (ev) => {
     let msg;

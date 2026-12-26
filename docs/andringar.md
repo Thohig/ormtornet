@@ -6,6 +6,29 @@ spelar.
 
 ## 2026-12-26
 
+### Bara man själv får tillbaka sin vandrare
+
+Den som tappade förbindelsen under vandringen kunde bli av med sin
+vandrare: tornet gav tillbaka henne till den som skickade hennes namn,
+och namnen syns för alla i lobbyn och i slutet. Den riktiga spelaren
+fick sedan "Vandringen har redan börjat" och stod utanför.
+
+- Webbläsaren har nu ett eget hemligt märke, sparat bredvid namnet, som
+  följer med när sidan ansluter (`marke` i `join`, `browserMark` i
+  `web/app.js`). Vandraren minns märket hon skapades med, och bara
+  samma märke får henne tillbaka (`ownMark` i `game.go`). En annan som
+  skickar namnet får ett eget namn, och under vandringen nej.
+- För den som spelar är inget annorlunda: omladdning, ett nätavbrott och
+  att komma tillbaka från AI:n fungerar som förut i samma webbläsare.
+  Den som byter webbläsare eller rensar dess minne mitt i vandringen
+  kommer inte tillbaka till sin vandrare.
+- En klient som inte skickar något märke (robotarna) får som förut
+  tillbaka en vandrare som skapades utan märke.
+
+Felet hittades i en genomgång av koden efter buggar. Webbläsarprovet gav
+inga fynd, och avbrott, omladdning och flikar i `verktyg/klientjakt.mjs`
+gick som förut. Robotarna är inte körda; de skickar inget märke.
+
 ### Två boktexter och gamla kommentarer rättade
 
 - **Vandrarens bok** sa om serpentkortet där ormen rör sig att alla i

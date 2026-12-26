@@ -1,6 +1,7 @@
 package main
 
 import (
+	"crypto/subtle"
 	"encoding/json"
 	"math"
 	"math/rand/v2"
@@ -342,6 +343,7 @@ type Player struct {
 	ID          int
 	Name        string
 	Slot        int
+	mark        string  // märket vandraren skapades med (ownMark)
 	Corner      int     // porten vandraren börjar vid; lottas när vandrarna inte ser varandra
 	classID     string  // vald klass, tom om ingen
 	classRandom bool    // tornet valde klassen åt vandraren, för inträdeskortet
@@ -439,6 +441,7 @@ type Client struct {
 	closed bool
 	lang   string // språket vandraren ser tornet på (tvasprak.go)
 	page   string // sidans eget märke, så att den känns igen när den ansluter igen (oldSelf)
+	mark   string // webbläsarens hemliga märke: bara den får vandraren tillbaka (ownMark)
 }
 
 type Game struct {
@@ -1411,6 +1414,16 @@ func oldSelf(p *Player, c *Client) bool {
 	return p.client != nil && c.page != "" && p.client.page == c.page
 }
 
+// ownMark är sant när förbindelsen har samma hemliga märke som den som
+// vandraren skapades med. Namnen syns för alla, så namnet räcker inte för
+// att ta tillbaka en vandrare: webbläsaren sparar ett eget märke och
+// skickar det med join (`marke`). En vandrare utan märke, från en klient
+// som inte skickar något (robotarna), ges tillbaka till den som inte
+// heller har något.
+func ownMark(p *Player, c *Client) bool {
+	return subtle.ConstantTimeCompare([]byte(p.mark), []byte(c.mark)) == 1
+}
+
 // dropOld skiljer vandraren från sin gamla förbindelse och stänger den.
 // Leave för den gamla rör sedan inte vandraren.
 func (g *Game) dropOld(p *Player) {
@@ -1432,11 +1445,15 @@ func (g *Game) Join(c *Client, rawName string) {
 	if name == "" {
 		name = g.randomName()
 	}
-	// Återanslutning: samma namn tar tillbaka sin vandrare. Är namnet redan
-	// upptaget, som när två flikar i samma webbläsare öppnar tornet, får den
-	// nya ett eget namn.
+	// Återanslutning: samma namn och samma märke tar tillbaka sin vandrare.
+	// Är namnet redan upptaget, som när två flikar i samma webbläsare
+	// öppnar tornet, eller är märket någon annans, får den nya ett eget namn.
 	for _, p := range g.players {
 		if p != nil && sameName(p.Name, name) {
+			if !ownMark(p, c) {
+				name = g.randomName()
+				break
+			}
 			if oldSelf(p, c) {
 				g.dropOld(p)
 			}
@@ -1493,7 +1510,7 @@ func (g *Game) Join(c *Client, rawName string) {
 		return
 	}
 	g.nextID++
-	p := &Player{ID: g.nextID, Name: name, Slot: slot, client: c, lastDone: time.Now()}
+	p := &Player{ID: g.nextID, Name: name, Slot: slot, client: c, mark: c.mark, lastDone: time.Now()}
 	g.players[slot] = p
 	c.player = p
 	g.fitTower(p)
@@ -2358,6 +2375,7 @@ type clientMsg struct {
 	M     int    `json:"m"`
 	Sprak string `json:"sprak"` // med join och sprak: vandrarens språk
 	Sida  string `json:"sida"`  // med join: sidans eget märke (oldSelf)
+	Marke string `json:"marke"` // med join: webbläsarens hemliga märke (ownMark)
 }
 
 // serve sköter en websocket-anslutning tills den stängs.
@@ -2416,6 +2434,7 @@ func (g *Game) serve(conn msgConn) {
 				c.lang = langOrDefault(m.Sprak)
 			}
 			c.page = m.Sida
+			c.mark = m.Marke
 			g.Join(c, m.Name)
 		case "sprak":
 			g.setLang(c, m.Sprak)
