@@ -6,6 +6,30 @@ spelar.
 
 ## 2026-12-26
 
+### Tomma förbindelser låser inte ett torn
+
+Tornväktaren släpper in högst 30 förbindelser i ett torn, och räknade
+också dem som aldrig gick in. Den som bara öppnade förbindelser från ett
+par adresser kunde fylla tornet, och då fick alla andra nej, också den
+som behövde ansluta igen mitt i vandringen.
+
+- Tornet stänger nu en förbindelse som inte har någon vandrare efter 15
+  sekunder, och håller högst åtta sådana: kommer en till får den äldsta
+  ge plats (`admit`, `joinWait` och `maxWaiting` i `game.go`). Med åtta
+  vandrare blir det högst sexton förbindelser, så gränsen på 30 nås inte.
+- För den som spelar är inget annorlunda. Sidan går in genast när den
+  har anslutit, och stänger själv efter ett nej.
+- En robot som får nej av tornet blir nu frånkopplad efter 15 sekunder i
+  stället för att stå kvar för alltid.
+
+Provat mot en tornväktare på den egna datorn: av 30 tomma förbindelser
+stod åtta kvar och ingen efter 15 sekunder, och spelaren som laddade om
+sidan under tiden kom tillbaka till sin vandrare. Förut stod de kvar så
+länge de ville. Webbläsarprovet gav en gång två fynd, att raden med
+spelkort låg över tangenterna ArrowUp och ArrowRight vid dörren i runda
+8 på den lilla datorn, och inga fynd de två gånger det kördes om. Det
+rör inte förbindelserna och är inte undersökt. Robotarna är inte körda.
+
 ### Enter efter ett klick är Redo igen
 
 Klickade man på en knapp och tryckte sedan Enter eller mellanslag trycktes

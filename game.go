@@ -442,12 +442,62 @@ type Client struct {
 	lang   string // språket vandraren ser tornet på (tvasprak.go)
 	page   string // sidans eget märke, så att den känns igen när den ansluter igen (oldSelf)
 	mark   string // webbläsarens hemliga märke: bara den får vandraren tillbaka (ownMark)
+	gone   bool   // förbindelsen är slut eller stängd av tornet (admit)
+}
+
+// En förbindelse utan vandrare är en sida som just har öppnat tornet och
+// ännu inte har gått in, eller en som fick nej. Sidan går in genast och
+// stänger själv efter ett nej, så ingen står så länge. Den som bara öppnar
+// förbindelser kunde annars fylla tornväktarens gräns för tornet
+// (ConnsPerTower) och stänga ute alla, också den som behöver ansluta igen
+// mitt i vandringen. Tornet stänger därför den som inte har någon vandrare
+// efter joinWait, och håller högst maxWaiting sådana: kommer en till får
+// den äldsta ge plats.
+const (
+	joinWait   = 15 * time.Second
+	maxWaiting = 8
+)
+
+// admit tar emot en ny förbindelse bland dem som väntar på att gå in.
+func (g *Game) admit(c *Client) {
+	keep := g.waiting[:0]
+	for _, o := range g.waiting {
+		if o.player == nil && !o.gone {
+			keep = append(keep, o)
+		}
+	}
+	g.waiting = append(keep, c)
+	for len(g.waiting) > maxWaiting {
+		g.shut(g.waiting[0])
+		g.waiting = g.waiting[1:]
+	}
+	wait := joinWait
+	if g.joinWait > 0 {
+		wait = g.joinWait // proven väntar kortare
+	}
+	time.AfterFunc(wait, func() {
+		g.mu.Lock()
+		defer g.mu.Unlock()
+		if c.player == nil {
+			g.shut(c)
+		}
+	})
+}
+
+// shut stänger en förbindelse utan vandrare; serve märker det och slutar.
+func (g *Game) shut(c *Client) {
+	if !c.gone && c.conn != nil {
+		c.gone = true
+		c.conn.Close()
+	}
 }
 
 type Game struct {
-	slain   map[int]int // varelser som har fällts den här vandringen, och av vem (here.go)
-	hearing bool        // rundan avgörs, och ljuden samlas till rumsblocken (sounds.go)
-	atGate  bool        // det första rumsblocket: ljuden från portarna står i blocket (tellRoom)
+	waiting  []*Client     // förbindelser som ännu inte har någon vandrare, äldst först (admit)
+	joinWait time.Duration // i proven: en kortare väntan än joinWait
+	slain    map[int]int   // varelser som har fällts den här vandringen, och av vem (here.go)
+	hearing  bool          // rundan avgörs, och ljuden samlas till rumsblocken (sounds.go)
+	atGate   bool          // det första rumsblocket: ljuden från portarna står i blocket (tellRoom)
 	// resolving: rundan avgörs, och korten samlas till rundans
 	// sammanfattning. Utanför den kommer ett kort genast (lineCard).
 	resolving bool
@@ -2401,6 +2451,9 @@ func (g *Game) serve(conn msgConn) {
 			}
 		}
 	}()
+	g.mu.Lock()
+	g.admit(c)
+	g.mu.Unlock()
 	var limit msgLimit
 	for {
 		raw, err := conn.ReadMessage()
@@ -2455,6 +2508,7 @@ func (g *Game) serve(conn msgConn) {
 	}
 	g.mu.Lock()
 	g.Leave(c)
+	c.gone = true
 	g.mu.Unlock()
 	conn.Close()
 }

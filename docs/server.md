@@ -195,7 +195,7 @@ ligger på servern:
 | Nya torn per IP-adress | 5 per timme | |
 | Torn samtidigt per IP-adress | 2 | Ett torn som Kliv in öppnar räknas på adressen som öppnade det, här och i raden ovan; att kliva in i ett som finns kostar inget. En IPv6-adress räknas som sitt /64 i alla gränser per adress (docs/missbruk.md). |
 | Förbindelser per IP-adress | 20 | Åtta vandrare från samma wifi ryms. |
-| Förbindelser per torn | 30 | Åtta vandrare och flikar som laddas om. |
+| Förbindelser per torn | 30 | Åtta vandrare och flikar som laddas om. Tornet håller själv högst åtta förbindelser utan vandrare och stänger dem efter 15 sekunder (`admit` i `game.go`), så tomma förbindelser når inte gränsen. |
 | Okänd kod eller fel nyckel per IP-adress | 20 per minut | Gör det dyrt att gissa. |
 | Meddelandestorlek | 64 kB | Som `wsMaxMessage` idag. |
 | Förfrågningar per IP-adress | 20 i sekunden, 60 på en gång | Utom WebSocket (docs/missbruk.md). |
