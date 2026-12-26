@@ -1,7 +1,7 @@
 package main
 
 // Tornets annaler (docs/niva4.md, Annalerna): de bästa vandringarna i
-// molnet, mest guld den här veckan och någonsin, per svårighet. Bara
+// molnet, mest guld den här veckan och någonsin, i en lista var. Bara
 // människor som kom ut och spelade hela vandringen själva räknas. Annalerna
 // räknas fram ur utfall.jsonl när tornväktaren startar och hålls sedan i
 // minnet (vaktare_repris.go sparar utfallen). GET /ormtornet/annaler ger

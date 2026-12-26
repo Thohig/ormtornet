@@ -6,6 +6,26 @@ spelar.
 
 ## 2026-12-26
 
+### Två boktexter och gamla kommentarer rättade
+
+- **Vandrarens bok** sa om serpentkortet där ormen rör sig att alla i
+  tornet märker det. Det gör bara de som står i kammaren, och så står
+  det nu.
+- Boken sa om en varelse att ingen vandrar mer. Två andra vandrar
+  oftare; nu står att den vandrar ofta.
+- Händelserna mellan vandrarna är fem (kistan med två lås är ett kort i
+  rummens lek): rättat i CLAUDE.md och i kommentaren i
+  `vandrarhandelser.go`. Kommentaren i `data/handelser.json` nämner inte
+  längre guldet ur sprickan, kistan och källan som händelser.
+- Kommentaren i `pvp.go` beskrev parering och undanmanöver, och
+  annalerna stod som "per svårighet" i `vaktare_annaler.go` och
+  `docs/niva4.md`; det är en lista för veckan och en för alltid.
+
+Robotarna spelade fyra vandringar utan misstänkta rader. Webbläsarprovet
+gav första gången fyndet att ett tryck på telefonen inte valde draget W
+i runda 8 (draget var E), och inga fynd när det kördes om. Det rör inte
+texterna och är inte undersökt.
+
 ### Vänta står som mellanslag i texterna
 
 Den torra nischen och gillret sa att man väntar med (V), men tangenten

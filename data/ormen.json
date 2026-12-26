@@ -30,7 +30,7 @@
       {
         "id": "ror_sig",
         "namn": "Ormen rör sig",
-        "bok": "Du får en näve guld, och kortet tas ur leken. Alla i tornet märker att ormen rör sig.",
+        "bok": "Du får en näve guld, och kortet tas ur leken. De som står i kammaren märker att ormen rör sig.",
         "antal": 4,
         "vaknar": false,
         "texter": [

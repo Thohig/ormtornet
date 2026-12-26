@@ -91,8 +91,8 @@ annaler**.
   vandrare namnet tornet gav, klassen, guldet, hur det gick (ute, död,
   förlorad), titeln (den girigaste …) och placeringen, och om AI:n spelade
   en del. Inga IP-adresser, inga nycklar och ingen fri text.
-- **Listorna:** mest guld **den här veckan** och **någonsin**, per
-  svårighet. Bara människor som kom ut och spelade hela vandringen själva
+- **Listorna:** mest guld **den här veckan** och **någonsin**, en lista
+  var (alla torn är Normal sedan 2026-12-13). Bara människor som kom ut och spelade hela vandringen själva
   räknas; AI-spelare och den som AI:n tog över står inte med.
 - **Var:** en ny flik i Vandrarens bok, och en rad på slutskärmen ("Din
   vandring kom på plats 4 den här veckan").
@@ -350,7 +350,7 @@ Steg som ändrar servern läggs ut som vanligt med arbetsflödet; filerna i
    fliken Annalerna i `web/bok.js`, `annalLine` i `web/app.js`.
    Avvikelser och fynd:
    - Listorna har de tio bästa, mest guld först och den som kom först vid
-     lika, för varje svårighet, den här veckan och någonsin. Veckan börjar
+     lika, den här veckan och någonsin, en lista var. Veckan börjar
      på måndagen klockan noll i Sverige.
    - Raderna har namnet, guldet, klassen, titeln, "hörd av tornet" för
      den som blev invigd, tornets namn, datumet och en länk till

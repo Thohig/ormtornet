@@ -15,7 +15,7 @@
       {
         "id": "ror_sig",
         "namn": "The serpent stirs",
-        "bok": "You get a handful of gold, and the card is removed from the deck. Everyone in the tower notices that the serpent stirs.",
+        "bok": "You get a handful of gold, and the card is removed from the deck. Those who stand in the chamber notice that the serpent stirs.",
         "texter": [
           "You take {antal} gold. A coil slides aside and the floor beneath you sways. Then all is still again.",
           "{antal} gold. A vast breath draws through the hall, and the whole room seems to go with it. The serpent sleeps. For now."

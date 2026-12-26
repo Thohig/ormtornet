@@ -1,9 +1,10 @@
 package main
 
-// Strid mellan vandrare. Samma sten-sax-påse som mot varelserna: båda väljer
-// i hemlighet anfall, parering eller undanmanöver. Den som träffar rycker åt
-// sig en del av motståndarens guld, och den som dödar tar allt. Portrummen är
-// fredade, och varje runda med strid gör ormen lite oroligare.
+// Strid mellan vandrare. Som mot varelserna är anfall det enda valet
+// (docs/bara-anfall.md), och var och en träffar med sin egen chans. Den som
+// träffar rycker åt sig en del av motståndarens guld, och den som dödar tar
+// allt. Portrummen är fredade, och varje runda med strid gör ormen lite
+// oroligare.
 
 import (
 	"strconv"

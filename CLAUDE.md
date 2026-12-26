@@ -244,8 +244,9 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   bara de i kammaren ser vem som tar en näve (docs/bara-det-egna.md).
 - **händelserna**: tornets arton slumpade händelser, var och en med ett
   eget spelkort (`tornhandelser.go`, `data/handelser.json`,
-  docs/handelser.md). De sex **händelserna mellan vandrarna** står i
-  `vandrarhandelser.go`, bland dem **Tornet drar tillbaka**: den som ligger
+  docs/handelser.md). De fem **händelserna mellan vandrarna** står i
+  `vandrarhandelser.go` (kistan med två lås är ett kort i rummens lek),
+  bland dem **Tornet drar tillbaka**: den som ligger
   sist kan dra in den som gick ut med mest guld (T). Den som dras in
   hamnar tre rum in längs vägen hen gick ut (`pullSpot`), och den som
   drar får en fjärdedel av guldet som följer med in, och **ormens blick**

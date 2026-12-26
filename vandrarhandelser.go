@@ -1,9 +1,9 @@
 package main
 
 // Händelserna mellan vandrarna (docs/handelser.md, data/handelser.json):
-// tornet drar tillbaka den som har gått ut, ormens blick, skottpengen,
-// skatan, väggen som faller, kistan med två lås, spåren som glöder och
-// golvet som vrider sig. Som de andra händelserna gynnar de bara den som
+// tornet drar tillbaka den som har gått ut, ormens blick, det klingande
+// guldet (skottpeng), skatan och golvet som vrider sig. Kistan med två lås
+// är ett kort i rummens lek (leken.go); här står hur den öppnas. Som de andra händelserna gynnar de bara den som
 // drabbas eller hinner först; inget av dem belönar samarbete.
 
 import "strconv"
