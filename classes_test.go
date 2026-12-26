@@ -310,6 +310,43 @@ func TestOrmtjusareLessDamage(t *testing.T) {
 	}
 }
 
+// Den ormen inte skadar får inte läsa "Du får 0 sår": kortet säger att
+// hen är oskadd, på båda språken.
+func TestOrmtjusareWakeTextWithoutWounds(t *testing.T) {
+	g, pa, _ := withClass(t, "ormtjusare")
+	if g.data.Ormen.Skada-int(g.classVal(pa, "ormskada", 0)) > 0 {
+		t.Skip("ormen skadar ormtjusaren")
+	}
+	pa.X, pa.Y = g.center(), g.center()
+	g.reveal(g.center(), g.center())
+	pa.Treasure = 40
+	g.wakeSerpent()
+	found := false
+	for _, r := range pa.journal {
+		for _, c := range r.Cards {
+			for _, l := range languages {
+				text := render(c.Text, l)
+				if strings.Contains(text, "0 sår") || strings.Contains(text, "costs you 0") {
+					t.Fatalf("kortet säger noll sår (%s): %s", l, text)
+				}
+				found = found || strings.Contains(text, "oskadd") || strings.Contains(text, "skadar dig inte") || strings.Contains(text, "unharmed") || strings.Contains(text, "does not harm")
+			}
+		}
+	}
+	for _, c := range pa.roundCards {
+		for _, l := range languages {
+			text := render(c.Text, l)
+			if strings.Contains(text, "0 sår") || strings.Contains(text, "costs you 0") {
+				t.Fatalf("kortet säger noll sår (%s): %s", l, text)
+			}
+			found = found || strings.Contains(text, "oskadd") || strings.Contains(text, "skadar dig inte") || strings.Contains(text, "unharmed") || strings.Contains(text, "does not harm")
+		}
+	}
+	if !found {
+		t.Fatal("inget kort säger att ormen inte skadade hen")
+	}
+}
+
 // Nytt torn leder tillbaka till lobbyn, och nästa vandring får nya klasser.
 func TestNewTowerOffersNewClasses(t *testing.T) {
 	g, a, b := classGame(t)

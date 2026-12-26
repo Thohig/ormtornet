@@ -1920,13 +1920,18 @@ func (g *Game) armTimer(wait time.Duration) {
 	if g.timer != nil {
 		g.timer.Stop()
 	}
-	g.timer = time.AfterFunc(wait, func() {
+	// En tidtagare som redan har gått ut och väntar på låset när rundan får
+	// ny tid, som när någon kommer tillbaka från AI:n (graceForReturn), går
+	// inte att stoppa: den känner igen att den är ersatt och gör ingenting.
+	var tm *time.Timer
+	tm = time.AfterFunc(wait, func() {
 		g.mu.Lock()
 		defer g.mu.Unlock()
-		if g.phase == phasePlay && g.round == round && !g.paused {
+		if g.timer == tm && g.phase == phasePlay && g.round == round && !g.paused {
 			g.resolve()
 		}
 	})
+	g.timer = tm
 }
 
 // onlyCellar är sant om alla anslutna spelare i tornet ligger i källaren.

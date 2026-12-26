@@ -6,6 +6,22 @@ spelar.
 
 ## 2026-12-26
 
+### Tre småfel i tornet och tornväktaren
+
+- **Ormtjusaren**, som ormen inte skadar, fick läsa "Du får 0 sår" när
+  ormen vaknade. Kortet säger nu att hen är oskadd, med två nya texter
+  på svenska och engelska (`kastas_ut_oskadd` i `data/ormen.json`).
+- **Rundans tid:** kom någon tillbaka från AI:n i samma ögonblick som
+  rundans tid gick ut, avgjordes rundan genast med AI:ns drag fast hen
+  just hade fått åtta sekunder. En tidtagare som har ersatts gör nu
+  ingenting (`armTimer` i `game.go`).
+- **Tornens nummer:** ett torn som fortfarande startade när dagen byttes
+  kunde få samma nummer som nästa. Numret hålls nu upptaget medan tornet
+  startar (`pickName` och `nameStarted` i `vaktare_nummer.go`).
+
+Nya tester: `TestOrmtjusareWakeTextWithoutWounds` och tre rader i
+`TestVaktarePickName`.
+
 ### Proven är skarpare
 
 Tre av proven kunde gå igenom fast något var trasigt.

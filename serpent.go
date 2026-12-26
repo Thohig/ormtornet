@@ -305,7 +305,11 @@ func (g *Game) wakeSerpent() {
 		p.Treasure -= lost
 		g.goldNote(p, "ormen", -lost)
 		dmg := max(0, o.Skada-int(g.classVal(p, "ormskada", 0)))
-		text := p.withPreface(fill(pick(o.KastasUt), "forlust", strconv.Itoa(lost), "skada", strconv.Itoa(dmg)))
+		out := o.KastasUt
+		if dmg == 0 && len(o.KastasUtOskadd) > 0 {
+			out = o.KastasUtOskadd // inte "Du får 0 sår"
+		}
+		text := p.withPreface(fill(pick(out), "forlust", strconv.Itoa(lost), "skada", strconv.Itoa(dmg)))
 		g.wakeLine(p, name, text)
 		msgs[p] = wakeMsg{T: "vaknar", Namn: name, Text: text, Inne: true, Forlust: lost, Skada: dmg}
 		p.hurt("ormen", "")

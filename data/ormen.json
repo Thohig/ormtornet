@@ -63,6 +63,10 @@
       "Slingorna slår ut och du slungas genom salen och ut genom en öppning. Du tappar {forlust} guld och får {skada} sår.",
       "Något slår dig i bröstet och du flyger ut ur kammaren. {forlust} guld rinner ur väskan. Du får {skada} sår."
     ],
+    "kastas_ut_oskadd": [
+      "Slingorna slår ut och du slungas genom salen och ut genom en öppning. Du tappar {forlust} guld, men ormen skadar dig inte.",
+      "Något slår dig i bröstet och du flyger ut ur kammaren. {forlust} guld rinner ur väskan. Du reser dig oskadd."
+    ],
     "somnar_om": [
       "Väsandet ebbar ut. Andningen blir långsam igen, men den låter lättare väckt nu."
     ],

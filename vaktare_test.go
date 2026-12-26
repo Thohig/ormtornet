@@ -623,6 +623,22 @@ func TestVaktarePickName(t *testing.T) {
 	if n := v2.pickName(); n != 3 {
 		t.Fatalf("hoppade inte över ett nummer som används: %d", n)
 	}
+	// Ett torn som fortfarande startar när dagen byts håller sitt nummer:
+	// nästa får inte samma (nameStarted släpper det).
+	v3 := &vaktare{}
+	if n := v3.pickName(); n != 1 {
+		t.Fatalf("första tornet: %d", n)
+	}
+	v3.count.Dag = "2000-01-01"
+	if n := v3.pickName(); n != 2 {
+		t.Fatalf("ett torn startar med nummer 1, men nästa fick %d", n)
+	}
+	v3.nameStarted(1)
+	v3.nameStarted(2)
+	v3.count.Dag = "2000-01-02"
+	if n := v3.pickName(); n != 1 {
+		t.Fatalf("när inget startar längre: %d", n)
+	}
 	d, err := loadBilingual("data")
 	if err != nil {
 		t.Fatal(err)

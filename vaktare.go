@@ -121,23 +121,24 @@ type tower struct {
 type vaktare struct {
 	cfg vaktareConfig
 
-	mu        sync.Mutex
-	towers    map[string]*tower // på kod
-	starting  int               // torn som startar, räknas mot MaxTowers
-	startIP   map[string]int    // torn som startar, per adress
-	newByIP   map[string][]time.Time
-	walkByIP  map[string][]time.Time // kliv in per IP-adress (vaktare_klivin.go)
-	walkOpen  chan struct{}          // kliv in-tornet som startar, eller nil
-	count     towerCount             // tornens nummer under dagen (vaktare_nummer.go)
-	badByIP   map[string][]time.Time
-	connsIP   map[string]int
-	reqByIP   map[string]*bucket   // takten för förfrågningar (takt.go)
-	wsByIP    map[string]*bucket   // takten för nya WebSocket-förbindelser
-	bytesByIP map[string]*bucket   // byte i svaren
-	closedAt  map[string]time.Time // torn som har stängt, på kod
-	closed    bool
-	reloading bool // versionen byts; inga nya torn
-	stopTick  chan struct{}
+	mu         sync.Mutex
+	towers     map[string]*tower // på kod
+	starting   int               // torn som startar, räknas mot MaxTowers
+	startIP    map[string]int    // torn som startar, per adress
+	startNames map[int]bool      // numren på torn som startar (pickName)
+	newByIP    map[string][]time.Time
+	walkByIP   map[string][]time.Time // kliv in per IP-adress (vaktare_klivin.go)
+	walkOpen   chan struct{}          // kliv in-tornet som startar, eller nil
+	count      towerCount             // tornens nummer under dagen (vaktare_nummer.go)
+	badByIP    map[string][]time.Time
+	connsIP    map[string]int
+	reqByIP    map[string]*bucket   // takten för förfrågningar (takt.go)
+	wsByIP     map[string]*bucket   // takten för nya WebSocket-förbindelser
+	bytesByIP  map[string]*bucket   // byte i svaren
+	closedAt   map[string]time.Time // torn som har stängt, på kod
+	closed     bool
+	reloading  bool // versionen byts; inga nya torn
+	stopTick   chan struct{}
 
 	pollNow  chan struct{}         // fråga tornen nu (vaktare_utfall.go)
 	polling  int                   // frågor om utfall som pågår (pollTower)
@@ -516,6 +517,7 @@ func (v *vaktare) create(w http.ResponseWriter, r *http.Request) {
 
 	v.mu.Lock()
 	v.starting--
+	v.nameStarted(nameNo)
 	if v.startIP[ip]--; v.startIP[ip] <= 0 {
 		delete(v.startIP, ip)
 	}

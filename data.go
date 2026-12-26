@@ -94,6 +94,7 @@ type Serpent struct {
 	VaknarAndra        []string `json:"vaknar_andra"`
 	SovkortPerVandrare int      `json:"sovkort_per_vandrare_over_fyra"` // fler sovkort när fler än fyra vandrar
 	KastasUt           []string `json:"kastas_ut"`
+	KastasUtOskadd     []string `json:"kastas_ut_oskadd"` // när ormen inte skadar vandraren (ormtjusaren)
 	SomnarOm           []string `json:"somnar_om"`
 	Somn               []string `json:"somn"`
 	// Spridning är hur långt från mitten kammaren kan hamna, i rum åt varje

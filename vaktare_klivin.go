@@ -110,6 +110,7 @@ func (v *vaktare) walkIn(w http.ResponseWriter, r *http.Request) {
 
 	v.mu.Lock()
 	v.starting--
+	v.nameStarted(nameNo)
 	if v.startIP[ip]--; v.startIP[ip] <= 0 {
 		delete(v.startIP, ip)
 	}

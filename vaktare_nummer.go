@@ -71,6 +71,12 @@ func (v *vaktare) pickName() int {
 	for v.nameTaken(v.count.Nr) {
 		v.count.Nr++
 	}
+	// Numret är upptaget medan tornet startar (nameStarted), så att ett
+	// torn som skapas strax efter midnatt inte får samma.
+	if v.startNames == nil {
+		v.startNames = map[int]bool{}
+	}
+	v.startNames[v.count.Nr] = true
 	if v.cfg.StateDir != "" {
 		if b, err := json.Marshal(v.count); err == nil {
 			_ = os.MkdirAll(v.cfg.StateDir, 0o700)
@@ -80,12 +86,22 @@ func (v *vaktare) pickName() int {
 	return v.count.Nr
 }
 
-// nameTaken säger om ett torn som lever har nummer nr. v.mu är låst.
+// nameTaken säger om ett torn som lever eller håller på att starta har
+// nummer nr. v.mu är låst.
 func (v *vaktare) nameTaken(nr int) bool {
+	if v.startNames[nr] {
+		return true
+	}
 	for _, t := range v.towers {
 		if t.nameNo == nr {
 			return true
 		}
 	}
 	return false
+}
+
+// nameStarted släpper numret som pickName höll medan tornet startade: nu
+// står tornet bland de levande, eller så blev det inget. v.mu är låst.
+func (v *vaktare) nameStarted(nr int) {
+	delete(v.startNames, nr)
 }
