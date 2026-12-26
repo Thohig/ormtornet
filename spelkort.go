@@ -44,8 +44,10 @@ type gameCard struct {
 
 // addCard lägger ett kort till vandrarens runda.
 func (g *Game) addCard(p *Player, c gameCard) {
-	if p == nil || p.client == nil {
-		return // ingen skärm att visa kortet på
+	if p == nil || (p.client == nil && !p.human()) {
+		// En AI-vandrare har ingen skärm. En människa som är borta får
+		// korten i Din vandring, som hen läser när hen kommer tillbaka.
+		return
 	}
 	c.Rubrik = upperFirst(c.Rubrik)
 	c.Text = p.withPreface(c.Text)
@@ -167,7 +169,7 @@ func hornMot(fx, fy, tx, ty int) string {
 // journeyCard lägger ett kort som kom mellan rundorna (sendCard) i Din
 // vandring, i den runda som just har avgjorts.
 func (g *Game) journeyCard(p *Player, c gameCard) {
-	if p == nil || p.client == nil {
+	if p == nil || (p.client == nil && !p.human()) {
 		return
 	}
 	c.Rubrik = upperFirst(c.Rubrik)

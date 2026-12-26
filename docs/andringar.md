@@ -6,6 +6,24 @@ spelar.
 
 ## 2026-12-26
 
+### Din vandring har korten också från rundorna man var borta
+
+En människa som tappade förbindelsen, eller som AI:n tog över, fick
+rundorna i Din vandring med märket "tornet styrde" men utan korten:
+fällan, varelsen, föremålet och näven saknades. De två rundorna innan
+AI:n tar över saknades helt.
+
+- Tornet hoppade över korten för alla utan förbindelse. Det var tänkt
+  för AI-vandrarna, men träffade också människan som var borta. Nu
+  skiljer `human` i `game.go` på dem: en människas vandrare får sina
+  kort och rundor också när hon är borta (`addCard` och `journeyCard` i
+  `spelkort.go`, `snapshot` i `summary.go`).
+- Det syns när man kommer tillbaka, i Tidigare rundor, och i slutet
+  under Hela vandringen.
+
+Ett nytt test, `TestAbsentHumanKeepsCards`. Texterna och spelarsidan är
+inte ändrade, så robotarna och webbläsarprovet är inte körda.
+
 ### I mörkret får man inte veta vem som står i rummet
 
 Den som stod i mörkret såg inte de andra på kartan, men läget som tornet

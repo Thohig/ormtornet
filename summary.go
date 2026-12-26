@@ -43,9 +43,10 @@ type summaryMsg struct {
 func (g *Game) snapshot() map[*Player]before {
 	m := map[*Player]before{}
 	for _, p := range g.players {
-		// Den som tornet styr för en människa som är borta får också sina
-		// rundor i Din vandring, med märket tornet styrde.
-		if p == nil || (p.client == nil && !p.takenOver) || p.Status != statusIn {
+		// En människa som är borta får också sina rundor i Din vandring,
+		// de första innan tornet tar över och sedan med märket tornet
+		// styrde.
+		if p == nil || (p.client == nil && !p.human()) || p.Status != statusIn {
 			continue
 		}
 		g.snapOne(m, p)

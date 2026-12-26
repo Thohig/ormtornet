@@ -747,3 +747,36 @@ func TestCardOrderOwnRoom(t *testing.T) {
 		t.Fatalf("ordningen: %v", o)
 	}
 }
+
+// En människa som är borta får rundans kort i Din vandring, både innan
+// tornet tar över och medan det styr. En AI-vandrare får inga.
+func TestAbsentHumanKeepsCards(t *testing.T) {
+	g, a, b := twoPlaying(t, 0)
+	alva, bo := a.player, b.player
+	card := gameCard{Slag: "falla", Rubrik: "fällan", Text: "Golvet ger vika."}
+
+	alva.client = nil // borta, tornet har inte tagit över än
+	g.addCard(alva, card)
+	if len(alva.roundCards) != 1 {
+		t.Fatalf("den som är borta fick %d kort", len(alva.roundCards))
+	}
+	if _, ok := g.snapshot()[alva]; !ok {
+		t.Fatal("den som är borta står inte i rundans ögonblicksbild")
+	}
+	alva.bot, alva.takenOver = &botBrain{}, true // tornet styr
+	g.addCard(alva, card)
+	n := len(alva.journal)
+	g.journeyCard(alva, card)
+	if len(alva.roundCards) != 1 || len(alva.journal) != n+1 && len(alva.journal[len(alva.journal)-1].Cards) == 0 {
+		t.Fatalf("den tornet styr fick %d kort i rundan och %d rundor i vandringen", len(alva.roundCards), len(alva.journal))
+	}
+
+	bo.client, bo.bot = nil, &botBrain{} // en AI-vandrare
+	g.addCard(bo, card)
+	if len(bo.roundCards) != 0 {
+		t.Fatal("AI-vandraren fick ett kort")
+	}
+	if _, ok := g.snapshot()[bo]; ok {
+		t.Fatal("AI-vandraren står i rundans ögonblicksbild")
+	}
+}

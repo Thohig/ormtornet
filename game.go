@@ -434,6 +434,10 @@ type Player struct {
 // webbläsare, eller en datorspelare.
 func (p *Player) present() bool { return p.client != nil || p.bot != nil }
 
+// human är sant för en människas vandrare, också när människan är borta
+// och när tornet styr åt hen (takenOver): hen har en egen Din vandring.
+func (p *Player) human() bool { return p.bot == nil || p.takenOver }
+
 type Client struct {
 	conn   msgConn
 	send   chan []byte
