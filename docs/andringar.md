@@ -6,6 +6,23 @@ spelar.
 
 ## 2026-12-26
 
+### Båda håller sig till samma motståndare efter en ömsesidig strid
+
+När två vandrare slog mot varandra mindes tornet bara för den ena att
+hen hade blivit anfallen: den som råkade stå sist i rundans ordning.
+Stod en tredje vandrare i rummet kunde den andra nästa runda få hen som
+motståndare, på motståndarkortet och i sitt anfall, fast hen bara stod
+bredvid.
+
+- Nu räknas båda som anfallna (`resolveFights` i `pvp.go`), så tornet
+  håller båda vid varandra nästa runda. Pilgrimen, som aldrig slår,
+  räknas som förut inte som den som anföll.
+
+Ett nytt test, `TestMutualFightKeepsBothFoes`, går igenom båda
+ordningarna. Regeln gäller bara strider mellan vandrare med en tredje i
+rummet, och texterna och spelarsidan är inte ändrade, så robotarna och
+webbläsarprovet är inte körda.
+
 ### Tomma förbindelser låser inte ett torn
 
 Tornväktaren släpper in högst 30 förbindelser i ett torn, och räknade

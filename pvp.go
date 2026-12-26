@@ -130,6 +130,11 @@ func (g *Game) resolveFights(active []*Player) {
 		}
 		if mutual {
 			done[foe] = true
+			// Båda slog: också den som stod först i rundans ordning blev
+			// anfallen, och håller sig till samma motståndare nästa runda.
+			if !g.is(foe, "pilgrim") {
+				p.attackedBy, p.attackedRound = foe.ID, g.round
+			}
 			g.exchange(p, foe)
 		} else {
 			g.ambush(p, foe)

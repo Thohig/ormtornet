@@ -253,3 +253,40 @@ func TestDeadAttackerLeavesLoot(t *testing.T) {
 		t.Fatalf("b har %d, i rummet ligger %d", pb.Treasure, left)
 	}
 }
+
+// När två slår mot varandra har båda blivit anfallna, vem som än står
+// först i rundans ordning, och tornet håller båda vid samma motståndare
+// nästa runda fast en tredje med lägre nummer står i rummet.
+func TestMutualFightKeepsBothFoes(t *testing.T) {
+	for _, first := range []int{0, 1} {
+		g, a, b := fightReady(t)
+		alva, bo := a.player, b.player
+		ps := []*Player{alva, bo}
+		g.resolveFights(nil) // ingenting att avgöra än
+		alva.Action, alva.target = actAttack, bo.ID
+		bo.Action, bo.target = actAttack, alva.ID
+		g.resolveFights([]*Player{ps[first], ps[1-first]})
+		for i, p := range ps {
+			if o := ps[1-i]; p.attackedBy != o.ID || p.attackedRound != g.round {
+				t.Fatalf("ordning %d: %s har attackedBy %d runda %d, ville ha %d runda %d",
+					first, p.Name, p.attackedBy, p.attackedRound, o.ID, g.round)
+			}
+		}
+		// En tredje med lägst nummer kommer in i rummet.
+		cid := &Player{ID: 0, Name: "Cid", Status: statusIn, HP: 5, X: alva.X, Y: alva.Y}
+		for i, p := range g.players {
+			if p == nil {
+				cid.Slot = i
+				g.players[i] = cid
+				break
+			}
+		}
+		g.round++
+		if f := g.pickFoe(alva, 0); f != bo {
+			t.Fatalf("ordning %d: Alva får %v, inte Bo", first, f)
+		}
+		if f := g.pickFoe(bo, 0); f != alva {
+			t.Fatalf("ordning %d: Bo får %v, inte Alva", first, f)
+		}
+	}
+}
