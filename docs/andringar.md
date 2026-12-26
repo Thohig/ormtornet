@@ -6,6 +6,21 @@ spelar.
 
 ## 2026-12-26
 
+### Rumskortet börjar om när ljuset är tillbaka
+
+Den som stod kvar i ett rum medan det var mörkt, eller föll ned i
+källarvalven och kom tillbaka, fick rumskortet jämfört med det hen såg
+innan: "Bo har gått" stod som en ändring just nu, fast Bo gick för flera
+rundor sedan.
+
+- När hen ser rummet igen börjar rumskortet om och säger det som syns
+  nu (`stale` i `told`, `tellRoom` i `here.go`), som när man kommer in i
+  ett känt rum.
+
+Ett nytt test, `TestRoomBlockStartsOverAfterDark`. Texterna är inte
+ändrade, så robotarna och webbläsarprovet är inte körda för det här
+steget.
+
 ### Två texter som lovade för mycket
 
 - **Guldboken** öppnade ibland vinnarens bok med att hen bar ut "mer än

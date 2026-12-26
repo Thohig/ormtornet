@@ -566,3 +566,29 @@ func TestGoneIsNotAlwaysLeft(t *testing.T) {
 		t.Fatalf("Bo dog: %+v", got)
 	}
 }
+
+// Den som stod kvar medan det var mörkt får inte veta som en nyhet att
+// någon har gått, när hen gick för flera rundor sedan: när ljuset är
+// tillbaka står det som syns nu.
+func TestRoomBlockStartsOverAfterDark(t *testing.T) {
+	g, a, b := startTwo(t)
+	pa, pb := a.player, b.player
+	putInRoom(g, pa, 4, 4)
+	putInRoom(g, pb, 4, 4)
+	g.tellRoom(pa)
+	rooms(a)
+
+	pa.Dark = 2
+	pb.X = 5 // Bo går medan Alva inte ser
+	g.tellRoom(pa)
+	g.tellRoom(pa)
+	rooms(a)
+	pa.Dark = 0
+	g.tellRoom(pa)
+	left := g.data.Text("har_vandrare_borta", "namn", "Bo")
+	for _, m := range rooms(a) {
+		if strings.Contains(m.Har, left) || strings.Contains(m.Nu, left) || m.Kvar {
+			t.Fatalf("efter mörkret står att Bo har gått, som en ändring: %+v", m)
+		}
+	}
+}

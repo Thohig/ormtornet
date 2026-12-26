@@ -35,6 +35,7 @@ type told struct {
 	x, y  int
 	parts map[string]herePart // det som syntes, på nyckel
 	desc  bool                // beskrivningen står på kortet
+	stale bool                // hen har inte sett rummet sedan dess (mörkret, källarvalven)
 }
 
 // herePart är en sak man ser i rummet: en varelse, en vandrare eller
@@ -77,13 +78,21 @@ func (g *Game) tellRoom(p *Player) {
 		defer g.heardCard(p, heard)
 	}
 	if p.Status != statusIn || p.Cellar > 0 || !g.inBounds(p.X, p.Y) {
+		p.told.stale = p.told.ok
 		return
 	}
 	if p.Dark > 0 {
 		if p.told.ok && (p.told.x != p.X || p.told.y != p.Y) {
 			g.darkRoom(p) // annars stod förra rummet kvar på kortet
 		}
+		p.told.stale = p.told.ok
 		return
+	}
+	if p.told.stale {
+		// Hen har inte sett rummet på en stund (mörkret, källarvalven): det
+		// hen såg då är inte en ändring nu. Blocket börjar om, så att ingen
+		// "har gått" som gick för flera rundor sedan.
+		p.told = told{}
 	}
 	all := g.hereParts(p)
 	now := map[string]herePart{}
