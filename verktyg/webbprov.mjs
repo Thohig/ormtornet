@@ -74,7 +74,9 @@ let stanger = false;
 server.on("exit", (kod, signal) => {
   if (stanger) return;
   const sista = serverlogg.trim().split("\n").filter((l) => !l.includes("Vandringen börjar")).slice(-12).join("\n");
-  logga(`FYND tornet: avslutades (${kod ?? signal}) under provet:\n${sista}`);
+  // Ett fynd, inte bara en rad: annars slutade provet med "inga fynd" och
+  // kod 0 fast tornet hade dött.
+  fynna("tornet", `avslutades (${kod ?? signal}) under provet:\n${sista}`);
 });
 function stang(kod) {
   stanger = true;
@@ -83,7 +85,18 @@ function stang(kod) {
   fs.writeFileSync(path.join(mapp, "rapport.txt"), rapport.join("\n") + "\n");
   process.exit(kod);
 }
+// Dör provet av ett fel utanför vandringen, som när webbläsaren inte
+// startar, stängs tornet ändå och blir inte kvar på porten.
+for (const h of ["uncaughtException", "unhandledRejection"]) {
+  process.on(h, (e) => {
+    console.error(e);
+    stang(2);
+  });
+}
 for (let i = 0; ; i++) {
+  // Ett torn som dog i starten, till exempel för att porten var upptagen
+  // av ett kvarglömt torn: då skulle provet annars köras mot det gamla.
+  if (server.exitCode !== null || server.signalCode) { console.error(serverlogg); stang(2); }
   try { await fetch(bas + "/"); break; } catch {}
   if (i > 100) { console.error(serverlogg); stang(2); }
   await vanta(100);
@@ -398,14 +411,21 @@ async function spela(s) {
     return oppna.length ? oppna[Math.floor(Math.random() * oppna.length)] : " ";
   });
   if (s.peken) return spelaMedFingret(s, val);
-  if (s.musen) {
-    const vid = s.page.locator(`.isotangenter span[data-key="${val}"]`);
-    if (await vid.count() && await vid.first().isVisible()) {
-      if (!(await tryck(s, vid.first(), "tangenten vid dörren"))) await tangent(s, val);
-      return;
-    }
-  }
-  await s.page.keyboard.press(val);
+  const runda = await s.page.evaluate(() => state.round);
+  let vidDorren = false;
+  const vid = s.page.locator(`.isotangenter span[data-key="${val}"]`);
+  if (s.musen && await vid.count() && await vid.first().isVisible()) {
+    vidDorren = await tryck(s, vid.first(), "tangenten vid dörren");
+    if (!vidDorren) await tangent(s, val);
+  } else await s.page.keyboard.press(val);
+  // Draget syns i läget, eller så var det det sista som behövdes och
+  // rundan gick vidare: annars valde tangenten eller klicket ingenting.
+  const vantat = { ArrowUp: "N", ArrowRight: "E", ArrowDown: "S", ArrowLeft: "W", " ": "vanta" }[val];
+  const valt = await s.page.waitForFunction(([r0, a]) => state.action === a || state.round > r0 || state.phase !== "spel", [runda, vantat], { timeout: 4000 }).then(() => true, () => false);
+  if (!valt) {
+    fynna(s.namn, `${vidDorren ? "ett klick vid dörren" : "tangenten"} valde inte draget ${vantat} i runda ${runda} (draget är "${await s.page.evaluate(() => state.action)}")`);
+    await bild(s, "fel-draget");
+  } else if (vidDorren) s.vidDorren = (s.vidDorren || 0) + 1;
 }
 
 // pekaPa trycker med fingret mitt på något, som en människa gör: där det
@@ -480,7 +500,10 @@ async function spelaMedFingret(s, val) {
   if (!valt) {
     fynna(s.namn, `ett tryck valde inte draget ${vantat} i runda ${l.runda} (draget är "${await s.page.evaluate(() => state.action)}")`);
     await bild(s, "fel-trycket");
-  } else s.tryckta = (s.tryckta || 0) + 1;
+  } else {
+    s.tryckta = (s.tryckta || 0) + 1;
+    if ("NESW".includes(vantat)) s.vidDorren = (s.vidDorren || 0) + 1;
+  }
 }
 
 // provaPekskarmen provar det som bara finns på telefonen: styrningen
@@ -783,6 +806,12 @@ try {
   await tillSalen(telefon);
   if (!telefon.tryckta) fynna(telefon.namn, "telefonen valde inget drag med ett tryck under vandringen");
   else logga(`telefonen valde ${telefon.tryckta} drag med tryck`);
+  // Utan tangenterna vid dörrarna föll den lilla datorn tillbaka på
+  // tangentbordet och telefonen på Vänta, och provet gick igenom ändå.
+  for (const s of [lilla, telefon]) {
+    if (!s.vidDorren) fynna(s.namn, `valde inget drag med ${s.peken ? "ett tryck" : "ett klick"} på en tangent vid en dörr under vandringen`);
+    else logga(`${s.namn} valde ${s.vidDorren} drag vid dörrarna`);
+  }
 } catch (e) {
   fynna("provet", `stannade: ${e.message.split("\n")[0]}`);
   for (const s of alla) await s.page.screenshot({ path: path.join(mapp, `${s.namn}-fel.png`) }).catch(() => {});

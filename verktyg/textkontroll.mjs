@@ -38,7 +38,7 @@ const svPlural = new RegExp(
       "vandrare", "varelser", "rum", "dörrar", "portar", "delar",
       "sekunder", "minuter", "spelare", "liv", "guldmynt",
     ].join("|") + ")(?![\\p{L}])",
-  "u",
+  "gu",
 );
 // Ord i svPlural som har samma form i singular. Där blir regeln fel om de
 // inte har ett pluraladjektiv framför, så de kontrolleras bara med ett.
@@ -52,7 +52,7 @@ const svSammaForm = new Set([
 
 // Engelska: 1 följt av ett ord som slutar på s, med högst ett ord emellan
 // ("1 waking cards"). Undantagen är ord som slutar på s i singular.
-const enPlural = /(^|[^\d,.])[+−-]?1 (?:(\p{L}+) )?(\p{L}+s)\b/u;
+const enPlural = /(^|[^\d,.])[+−-]?1 (?:(\p{L}+) )?(\p{L}+s)\b/gu;
 const enSingularS = new Set([
   "is", "was", "has", "does", "goes", "this", "plus", "across", "less",
   "glass", "moss", "boss", "bonus", "status", "its", "his", "chess",
@@ -72,16 +72,15 @@ export function kontrollera(text, sprak = "sv") {
   for (const [re, namn] of allmanna) if (re.test(text)) fel.push(namn);
   if (dubbelOrd.test(text)) fel.push("samma ord två gånger");
   if (sprak === "en") {
-    const m = text.match(enPlural);
-    if (m && !enSingularS.has(m[3].toLowerCase())) fel.push("1 med plural");
+    // Varje etta i texten prövas, inte bara den första: ett undantag
+    // tidigt i texten gömde annars ett fel längre fram.
+    if ([...text.matchAll(enPlural)].some((m) => !enSingularS.has(m[3].toLowerCase()))) fel.push("1 med plural");
     if (enAre.test(text)) fel.push("1 med are");
     if (/[åäöÅÄÖ]/.test(text)) fel.push("svenska bokstäver");
     else if (svenskaOrd.test(text)) fel.push("svenskt ord");
   } else {
-    const m = text.match(svPlural);
-    if (m && !(m[2] && svMellan.has(m[2].trim().toLowerCase())) && (!svSammaForm.has(m[3]) || (m[2] && /a $/.test(m[2])))) {
-      fel.push("1 med plural");
-    }
+    const felaktig = (m) => !(m[2] && svMellan.has(m[2].trim().toLowerCase())) && (!svSammaForm.has(m[3]) || (m[2] && /a $/.test(m[2])));
+    if ([...text.matchAll(svPlural)].some(felaktig)) fel.push("1 med plural");
   }
   return fel;
 }
@@ -96,10 +95,11 @@ const inteText = new Set([
 ]);
 
 // texterI går igenom ett meddelande från tornet och ger alla texter för
-// spelarna i det, utan id:n och namn: bara strängar med ett mellanslag.
+// spelarna i det, utan id:n och namn: bara strängar med ett mellanslag,
+// och de utan som är en platshållare eller ett värde som saknas.
 export function texterI(msg, ut = []) {
   if (typeof msg === "string") {
-    if (msg.includes(" ")) ut.push(msg);
+    if (msg.includes(" ") || /[{}]|^(undefined|null|NaN|<nil>)$/.test(msg)) ut.push(msg);
   } else if (Array.isArray(msg)) {
     for (const v of msg) texterI(v, ut);
   } else if (msg && typeof msg === "object") {

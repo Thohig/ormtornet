@@ -25,6 +25,10 @@ const fel = [
   ["en", "The door is locked och dark."],
   ["en", "It comes several seconds apart. the snake stirs."],
   ["en", "In round 4 24 gold lay hidden in a room."],
+  // Felet står efter en etta som är rätt.
+  ["sv", "Kraft +1 mot varelser i 1 rundor."],
+  ["sv", "Du har 1 liv kvar och sitter fast i 1 rundor."],
+  ["en", "You have 1 class card and 1 lives left."],
 ];
 
 const ratt = [
@@ -72,6 +76,13 @@ const t = texterI({
 });
 if (t.join("|") !== "Du kliver in.|En rad här.") {
   console.log(`texterI gav: ${JSON.stringify(t)}`);
+  misslyckade++;
+}
+// En text som bara är en platshållare eller ett värde som saknas har
+// inget mellanslag men kontrolleras ändå.
+const utan = texterI({ rubrik: "{rubrik}", text: "undefined", id: "undefined", kort: "nyckel" });
+if (utan.join("|") !== "{rubrik}|undefined") {
+  console.log(`texterI gav: ${JSON.stringify(utan)}`);
   misslyckade++;
 }
 

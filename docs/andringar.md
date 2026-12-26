@@ -6,6 +6,34 @@ spelar.
 
 ## 2026-12-26
 
+### Proven är skarpare
+
+Tre av proven kunde gå igenom fast något var trasigt.
+
+- **Webbläsarprovet** (`verktyg/webbprov.mjs`):
+  - Ett torn som dog under provet skrevs bara som en rad, och provet
+    slutade med "inga fynd". Nu är det ett fynd. Dör tornet redan i
+    starten, som när porten är upptagen av ett kvarglömt torn, avbryts
+    provet i stället för att köras mot det gamla.
+  - Dör provet utanför vandringen, som när webbläsaren inte startar,
+    stängs tornet ändå.
+  - Datorns och den lilla datorns drag kontrolleras nu mot läget, som
+    telefonens: en tangent eller ett klick som inte väljer draget är ett
+    fynd.
+  - Den lilla datorn och telefonen måste ha valt minst ett drag på en
+    tangent vid en dörr. Förut föll de tyst tillbaka på tangentbordet
+    och Vänta om tangenterna inte syntes.
+- **Textkontrollen** (`verktyg/textkontroll.mjs`) prövade bara den första
+  ettan i en text, så "Kraft +1 mot varelser i 1 rundor" gick igenom. Nu
+  prövas varje. En text som bara är en platshållare eller ett värde som
+  saknas kontrolleras också, fast den inte har något mellanslag.
+- **Roboten** som fick nej av tornet hängde för alltid. Det löstes av att
+  tornet stänger förbindelser utan vandrare efter 15 sekunder.
+
+Webbläsarprovet gick igenom tre gånger på svenska och en på engelska
+utan fynd, textkontrollens eget prov har tre nya fel som den hittar, och
+robotarna spelade sex vandringar på varje språk utan misstänkta rader.
+
 ### Ljudet, zoomen och fyra småsaker i kartan
 
 - **Ljudet:** medan webbläsaren spärrar ljudet, innan någon har tryckt,
