@@ -4,6 +4,31 @@ Det som har ändrats i spelet, nyast först. README beskriver hur allt
 fungerar. Här står vad som är nytt och vad det betyder för den som
 spelar.
 
+## 2026-12-26
+
+### Den tekniska dokumentationen stämmer med koden
+
+README och innehållslistan är jämförda med filerna som finns. Inget i
+spelet är ändrat.
+
+- **Structure i README** har filerna som saknades: tornväktarens delar
+  (`vaktare.go`, salen, Kliv in, numren, utfallen, versionsbytet och
+  mätningen), tornet i molnläge (`moln.go`, `utfall.go`), takten,
+  versionen och regelversionen, lobbyn, önskan, namnen, fröet man röstar
+  om, händelserna, den dödes guld, gillret, `spelaom.go`, mappen
+  `deploy/`, molnprovet, trailerns verktyg, `modeller/`, figurerna i
+  `web/iso/modeller/`, `web/trailer.js` och resten av `klient/src/`.
+  `classes.go` har inte längre klassvalet, och `items.go` står en gång.
+- **Flaggorna**: `-tornnamn`, som tornväktaren ger tornen, och förvalet
+  för `-uttag`.
+- **Datafilerna**: `namn.json`.
+- **`docs/README.md`**: trailern står med, figurerna ur Blender och
+  vandrarnas grafik står som byggda (där stod "Nothing is built").
+- **`docs/server.md`** räknar upp salens, annalernas och reprisernas
+  vägar i tabellen över vad tornväktaren gör, och kommentaren överst i
+  `vaktare.go` likaså.
+- **`docs/trailer.md`** säger att alla fyra stegen är byggda.
+
 ## 2026-12-23
 
 ### Det som ligger öppet står i att-gora.md

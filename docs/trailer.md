@@ -1,7 +1,8 @@
 # Trailern
 
-Förslag 2026-12-15. Besluten under Beslut är tagna; stegen byggs ett i
-taget, med en commit och ett stopp efter varje.
+Förslag 2026-12-15. Besluten under Beslut är tagna, och alla fyra stegen
+är byggda samma dag. Filmen är bara en fil, i `trailer/`, som inte är
+incheckad.
 
 ## Idén
 

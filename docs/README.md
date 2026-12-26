@@ -48,18 +48,26 @@ root are in English. The list says what every document is about.
 - [figurer-ur-blender.md](figurer-ur-blender.md): the trial with the
   Sellsword from the sculpture in Blender to three.js
   (`modeller/figurer/`), and the proposal to bring the figures onto the
-  map. Nothing is built in the game.
+  map. Built 2026-12-16: the six classes and the eight creatures on the
+  map are the figures from Blender (`web/iso/modeller/`).
 - [vandrarnas-grafik.md](vandrarnas-grafik.md): the proposal to make the
   wanderers on the map easier to see and read: the light and the colour,
   the class in the silhouette, the movements, the conditions and the sack,
   and the movements of the creatures and the serpent, with an assessment
   of Blender and GIMP, and sketches in
   [skisser/vandrarnas-grafik.html](skisser/vandrarnas-grafik.html).
-  Nothing is built.
+  Built 2026-12-14, except the sack: figures of our own (way C), the
+  pool of light, the movements and the conditions. The classes of way C
+  were replaced 2026-12-16 by the figures from Blender.
 - [fria-modeller.md](fria-modeller.md): free models (KayKit, Quaternius,
   Kenney) for the wanderers and the creatures, the licences, what is
   missing and what Blender and GIMP can do to make them fit. Nothing is
   downloaded.
+- [trailer.md](trailer.md): the trailer of 60 seconds, with the outside
+  rendered in Blender and the inside filmed from the game in a trailer
+  mode, cut together in both languages. All four steps are built
+  (2026-12-15); the film is only a file, in `trailer/`, which is not
+  checked in.
 - [ledtradarna.md](ledtradarna.md): the clues after bara det egna: the
   explanations that were missing, a level of its own for the clues, and
   clues that belong to what you have been through. Built 2026-12-16.

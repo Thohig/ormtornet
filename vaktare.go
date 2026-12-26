@@ -8,6 +8,10 @@ package main
 //
 //	GET  /ormtornet/halsa      om servern går att använda, och versionen
 //	POST /ormtornet/nytt       skapa ett torn ({"sprak":"sv"})
+//	GET  /ormtornet/torn       salen: alla torn just nu (vaktare_salen.go)
+//	POST /ormtornet/kliv-in    en plats i ett torn i lobbyn (vaktare_klivin.go)
+//	GET  /ormtornet/annaler    tornets annaler (vaktare_annaler.go)
+//	GET  /ormtornet/repris/<id> en delad repris (vaktare_repris.go)
 //	     /ormtornet/<kod>/…    till tornet, med spelarnyckeln
 //
 // Felen är korta koder ({"fel":"full"}); sidan har texterna.

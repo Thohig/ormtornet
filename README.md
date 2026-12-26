@@ -1103,8 +1103,8 @@ above).
 - `-simulera 500` plays 500 wanderings with only AI players and writes how it went (see Simulating below), with `-ai 4`, `-svarighet normal` and `-sprak sv`
 - `-kontrollera` checks the data files and exits
 - `-sida folder` writes the pages for GitHub Pages to the folder and exits. Prefer `verktyg/bygg-sida.sh` (see The site for GitHub Pages below)
-- `-moln` runs a tower for the tower keeper ([docs/server.md](docs/server.md)): the language is read as JSON on stdin, and the tower writes a line `{"t":"redo",…}` when it is listening. Used with `-addr unix:/path`
-- `-vaktare` runs the tower keeper on the server, which starts the towers in cloud mode and passes `/ormtornet/<code>/` on to them ([docs/server.md](docs/server.md)). It has flags of its own: `-origins` (the sites that may use the towers, default `https://thohig.github.io`), `-uttag` (the folder for the towers' sockets), `-tillstand` (the folder for the outcomes and the replays, default `STATE_DIRECTORY` from systemd), `-max-torn 20` and `-livslangd 24h` (a tower is closed by then at the latest), and `-torn-flaggor` and the three `-autostopp` are passed on to the towers
+- `-moln` runs a tower for the tower keeper ([docs/server.md](docs/server.md)): the language is read as JSON on stdin, and the tower writes a line `{"t":"redo",…}` when it is listening. Used with `-addr unix:/path`. The tower keeper also gives it `-tornnamn`, the tower's number during the day, for its name in the hall
+- `-vaktare` runs the tower keeper on the server, which starts the towers in cloud mode and passes `/ormtornet/<code>/` on to them ([docs/server.md](docs/server.md)). It has flags of its own: `-origins` (the sites that may use the towers, default `https://thohig.github.io`), `-uttag` (the folder for the towers' sockets, default `RUNTIME_DIRECTORY` from systemd), `-tillstand` (the folder for the outcomes and the replays, default `STATE_DIRECTORY` from systemd), `-max-torn 20` and `-livslangd 24h` (a tower is closed by then at the latest), and `-torn-flaggor` and the three `-autostopp` are passed on to the towers
 - `-version` writes the tower's version (the start of the commit when it is built on GitHub, otherwise `utveckling`) and exits
 
 ## Changing the content
@@ -1155,6 +1155,7 @@ need no `bok`. See [docs/vandrarens-bok.md](docs/vandrarens-bok.md).
   [docs/handelser.md](docs/handelser.md))
 - `monster.json` the creatures (lives, damage, gold, Strength, Defence and temper, how often they wander, texts, and the colour and size of the model on the map) and the fights
 - `ai.json` the names, personalities and thinking time of the computer players
+- `namn.json` the names the tower gives the wanderers (a first name and a byname, at most 16 characters together) and the name of the towers in the hall (`tornnamn`)
 - `svarighet.json` the presets for difficulty (see below)
 - `klasser.json` the classes: name, advantage (on the class card), weakness, lives, potions, numbers and texts, and the colour and size of the figure on the map
 - `foremal.json` the items: mark in the bag, name, description, how often, how long and texts
@@ -1260,6 +1261,9 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
 - `dev.go` the tower keeper with the pages on your own computer, for development
 - `game.go` the tower, the rooms, the wanderers, the rounds and what each one sees
 - `seed.go` the seed: the seed of every wandering
+- `frovalet.go` the seed that the humans in the lobby vote on
+- `names.go` the names the tower gives the wanderers, from `data/namn.json`
+- `lobbyn.go` the lobby: what the player page shows about the tower before the wandering begins
 - `settings.go` the tower's settings and the AI players that fill up
 - `klivin.go` the towers' fixed settings and the AI players that make room
 - `rosterna.go` the votes: when the wandering begins and when another wandering begins
@@ -1267,6 +1271,10 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
 - `activity.go` the automatic shutdown of a forgotten tower
 - `takeover.go` the AI takes over an absent wanderer or one who stands still
 - `pvp.go` fights between wanderers
+- `vandrarhandelser.go` the events between the wanderers, among them the tower that pulls back whoever went out
+- `tornhandelser.go` the tower's random events, each with a game card
+- `guld.go` the gold of the dead and the loose gold, which stay in the room
+- `gillret.go` the snare: a trap that a wanderer sets
 - `events.go` traps and potions
 - `leken.go` the deck of rooms: the cards, how they are drawn and turned
 - `serpent.go` the treasure chamber and the serpent cards
@@ -1287,18 +1295,32 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
   `repriser/<id>.json.gz`, the clean-up and `GET /ormtornet/repris/<id>`
 - `replay.go` the replay: where everyone stood round by round, at the end
 - `difficulty.go` the presets for difficulty
-- `classes.go` the classes and the choice of class
-- `items.go` the items
+- `classes.go` the classes
+- `onskan.go` the wish: the class everyone wishes for in the lobby, and how the tower deals the classes out
+- `items.go` the items, and the hourglass's round when the sun has gone down (`portGrace`)
 - `bok.go` The Wanderer's Book: the contents of the book on `GET /bok`,
   and as `texter/bok.<language>.json` for the hall on Pages
-- `items.go` also the hourglass's round when the sun has gone down (`portGrace`)
 - `varme.go` the serpent's warmth in your own room, and how the AI searches for it
 - `lattare.go` the events that make the way to the chamber a little easier: the spring, the traps, the warm way, the passage and the creature that withdraws
 - `change.go` the tower that changes: the trap weights and the gates that close
-- `ai.go` computer-controlled wanderers, and `ai_lockelse.go` what they hear and go after
+- `ai.go` computer-controlled wanderers, `ai_lockelse.go` what they hear and go after, and `ai_blick.go` how they seek out the others to pass on the serpent's gaze or hunt a price
 - `data.go` reads the data files
 - `validate.go` checks the data files when the tower starts
 - `simulate.go` simulates wanderings with only AI players (`-simulera`)
+- `spelaom.go` writes down the moves of a wandering and plays it again (`-spara-drag`, `-spela-om`)
+- `regelversion.go` the version of the rules (`version` under `regler` in `data/fallor.json`), for the annals and the playback
+- `version.go` the tower's version (the commit it was built from) and the protocol number between the pages and the tower
+- `moln.go` a tower in cloud mode (`-moln`): the socket it listens on, the settings on stdin and the line that says it is ready
+- `utfall.go` the outcome: what a tower in the cloud tells the tower keeper about its state and its finished wanderings (`GET /moln/lage`, `GET /moln/utfall`, only through the socket)
+- `vaktare.go` the tower keeper (`-vaktare`): starts the towers, checks the keys, the Origin and the limits, and passes `/ormtornet/<code>/…` on to the tower's socket; also `GET /ormtornet/halsa` and `POST /ormtornet/nytt`
+- `vaktare_salen.go` the hall: all the towers right now, `GET /ormtornet/torn`
+- `vaktare_klivin.go` Step in: a place in the tower that has waited longest, or in a new one, `POST /ormtornet/kliv-in`
+- `vaktare_nummer.go` the towers' numbers, Tower 1, Tower 2 … in the order they are started during the day
+- `vaktare_utfall.go` asks the towers for their state and their outcomes
+- `vaktare_byte.go` the change of version without stopping the towers (`systemctl reload`, SIGHUP)
+- `vaktare_matt.go` the memory and processor time of every tower, for `/ormtornet/halsa?detaljer` and the cloud test
+- `takt.go` the rate limit: a token bucket per address in the tower keeper and per connection in the tower ([docs/missbruk.md](docs/missbruk.md))
+- `deploy/` the files for the server: `ormtornet.service` (systemd), `ormtornet-deploy` (the only command the deployment key may run: checks a new program, switches to it and switches back if it does not answer) and `installera.sh` (sets the server up, once) ([docs/server.md](docs/server.md), Utläggningen)
 - `verktyg/provspelare.mjs` a robot that play-tests as a human over the
   websocket and collects all the texts (see Play-testing with robots)
 - `verktyg/provsammanfattning.mjs` adds up what the play-testers saw and
@@ -1316,6 +1338,8 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
   tabs, a tower that closes, the language button, cards shown large). It
   prints observations to read by hand and is not part of Kontroll; the
   header lists the cases and the tower flags each one needs.
+- `verktyg/molnprov.mjs` the cloud test: many towers on a tower keeper on
+  your own computer (see The cloud test)
 - `verktyg/kortbilder.html` shows all the pictures of the game cards and class cards
 - `lang.go` the languages: the translations in `data/en/` are laid over the Swedish texts
 - `tvasprak.go` every wanderer their own language: the data with both languages as markers, and the language that is chosen when something is sent
@@ -1337,6 +1361,18 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
 - `verktyg/anpassa-kaykit.py` adapts KayKit Knight (CC0) to the style of
   the game in Blender, as a trial; the model is not in the repo
   (docs/fria-modeller.md)
+- `verktyg/rendera-trailer.py`, `verktyg/trailer.mjs`,
+  `verktyg/klipp-trailer.mjs` (with `klipp-trailer.py`) and
+  `verktyg/trailer.json` make the trailer: the outside rendered in
+  Blender, the inside filmed from a wandering in the trailer mode
+  (`web/trailer.js`), and the two cut together with the texts in both
+  languages and the game's own sound. Everything is read from and written
+  to `trailer/`, which is not checked in
+  ([docs/trailer.md](docs/trailer.md))
+- `modeller/` the sources in Blender: `intro/tornet.blend` (the tower in
+  the intro) and `figurer/` (the scripts that turn a sculpture into a
+  figure for the map, and the exported figures;
+  [docs/figurer-ur-blender.md](docs/figurer-ur-blender.md))
 - `.github/workflows/kontroll.yml` checks the formatting, the tests and
   the scripts at every push, and `sida.yml` publishes on GitHub Pages at
   every push to `main`
@@ -1368,13 +1404,24 @@ they fit. The descriptions of the rooms are under the levels `"1"` to
     SVG
   - `iso/iso.js` the map at an angle from above, built from `klient/` (do
     not touch it by hand). It reads the view from `map.js`
+  - `iso/modeller/` the figures from Blender, one `.glb` for each class
+    and creature, copied from `klient/public/modeller/` by the build. The
+    map fetches a figure the first time it is seen, and shows a plain
+    cloak with a hood until it has loaded
+  - `trailer.js` the trailer mode: only the map, with a camera that a
+    script steers (`?trailer` in the address). The players never see it
 - `klient/` the map at an angle from above in TypeScript with Three.js
   (see [docs/isometrisk.md](docs/isometrisk.md)), built with Vite. The map
-  is `src/karta.ts` (the tower, the light, the tiles and the serpent
+  is `src/main.ts` (what the pages reach, as the global `IsoKarta`),
+  `src/karta.ts` (the tower, the light, the tiles and the serpent
   deck), `src/modeller.ts` (the wanderers, the creatures, the bases and
-  the traps), `src/inredning.ts` (the furnishing of the rooms) and
-  `src/krita.ts` (the textures: stone, masonry, wood, chalk and the
-  cards). The built script `web/iso/iso.js` is checked in, so that the
+  the traps, and the figures from Blender), `src/rorelser.ts` (the
+  figures' movements for what they did during the round),
+  `src/inredning.ts` (the furnishing of the rooms), `src/krita.ts` (the
+  textures: stone, masonry, wood, chalk and the cards) and `src/typer.ts`
+  (the shape of the state the tower sends, `stateMsg` in `game.go`).
+  `skiss/` and `vite.skiss.config.ts` build the sketches in
+  `docs/skisser/` and are not part of the game. The built script `web/iso/iso.js` is checked in, so that the
   game builds without Node. After a change in `klient/src/`:
 
   ```bash
