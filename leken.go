@@ -511,7 +511,7 @@ func (g *Game) mapPiece(p *Player) {
 	g.lineCard(p, "handelse", "kartbit", g.data.DeckText("rubrik_kartbit"), g.data.DeckText("kartbit"), "syn", false)
 }
 
-// restInNiche: den som väntar (V) i den torra nischen hen själv hittade
+// restInNiche: den som väntar (mellanslag) i den torra nischen hen själv hittade
 // får ett liv, en gång, om ingen varelse står i rummet.
 func (g *Game) restInNiche(p *Player) {
 	r := &g.rooms[p.Y][p.X]

@@ -16,7 +16,7 @@ De står under `fasta` i `data/leken.json`, ett av varje.
 | --- | --- |
 | Kartbiten | Rummen runt dig, en ring ut (också snett), syns på din egen karta. Bara rummen och dörrarna, inte vad som ligger i dem: varelserna, kistan, offerskålen, gömstället, fällornas tecken och inredningen syns först när du själv har stått i rummet. Inte heller syns det att ett ritat rum är kammaren. |
 | Offerskålen | 25–35 guld i en stenskål. Tar du dem (S) läggs ett vakna-kort i ormens lek, och Ormtjusaren känner det. Lämnar du dem står skålen kvar för nästa. |
-| Den torra nischen | Väntar du (V) i rummet, utan varelse, får du ett liv, en gång. Bara den som vände kortet kan vila där. |
+| Den torra nischen | Väntar du (mellanslag) i rummet, utan varelse, får du ett liv, en gång. Bara den som vände kortet kan vila där. |
 | Brynstenen | Tillståndskortet Slipad: +1 Kraft i fem rundor. |
 | Gömstället | En lös sten. Den första som trycker S gömmer halva sitt guld där, och bara hen kan hämta det (S igen). Gömt guld tappar man inte när man dör och kan inte tas i strid. Dör hen tar nästa som kliver in guldet. Går hen ut utan att hämta det blir det kvar i tornet. |
 

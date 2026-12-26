@@ -6,6 +6,20 @@ spelar.
 
 ## 2026-12-26
 
+### Vänta står som mellanslag i texterna
+
+Den torra nischen och gillret sa att man väntar med (V), men tangenten
+är mellanslag och V gör ingenting. Nu står (mellanslag) och (space) på
+kortet för nischen, i rummets text, på rumskortet och i gillrets
+beskrivning, på båda språken.
+
+Robotarna spelade sexton vandringar, åtta på varje språk, utan misstänkta
+rader. Webbläsarprovet gav inga fynd på engelska. På svenska gav det
+första gången fyndet att raden med spelkort låg över en tangent vid
+dörren i runda 8 på den stora datorn, och inga fynd när det kördes om.
+Det är felet från 2026-12-23 som `trimRow` skulle ta bort; det kommer
+alltså fortfarande ibland.
+
 ### Den tekniska dokumentationen stämmer med koden
 
 README och innehållslistan är jämförda med filerna som finns. Inget i

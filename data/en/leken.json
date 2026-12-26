@@ -16,7 +16,7 @@
       "sten": {"rubrik": "The loose stone", "om": "From level 3: a waking card in the serpent's deck."},
       "kalla_guldet": {"rubrik": "The cold gold", "om": "From level 3: 40 gold, ringing out to everyone in the room."},
       "kartbit": {"rubrik": "The map scrap", "om": "The rooms around you, one ring out and diagonally too, appear on your map. Only the rooms and their doors, not what lies in them."},
-      "nisch": {"rubrik": "The dry niche", "om": "If you wait (V) there with no creature in the room, you gain a life, once. Only whoever found the niche can rest in it."},
+      "nisch": {"rubrik": "The dry niche", "om": "If you wait (space) there with no creature in the room, you gain a life, once. Only whoever found the niche can rest in it."},
       "bryne": {"rubrik": "The whetstone", "om": "Sharpened: +1 Strength for five rounds."},
       "skal": {"rubrik": "The offering bowl", "om": "25–35 gold in a stone bowl. If you take them (S), a waking card goes into the serpent's deck. If you leave them, the bowl stays for the next."},
       "gomstalle": {"rubrik": "The hiding place", "om": "A loose stone. The first to press S hides half their gold under it, and only they can take it out again (S). Hidden gold is not lost when you die, and no one can take it in a fight. If you die, the next to step in finds it; if you leave without it, it stays in the tower."},
@@ -111,7 +111,7 @@
         "The dry niche"
       ],
       "nisch": [
-        "In the wall is a dry niche, just big enough for a wanderer to sit in. Here you can rest a while (V)."
+        "In the wall is a dry niche, just big enough for a wanderer to sit in. Here you can rest a while (space)."
       ],
       "nisch_vila": [
         "You sit in the niche and close your eyes for a while. The stone is dry and cool, and you gain a life."

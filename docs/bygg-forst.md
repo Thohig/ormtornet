@@ -183,7 +183,7 @@ finns. Dokumentet med idéerna föreslog den först.
 **Hur, förslaget.**
 
 - **Gillret**, ett föremål man hittar när man söker. Det verkar av sig
-  själv som alla föremål: när man väntar (V) i ett rum utan varelse och
+  själv som alla föremål: när man väntar (mellanslag) i ett rum utan varelse och
   utan fälla gillras det där, och föremålet är förbrukat. Ingen ny tangent
   behövs.
 - Fällan är en av de vanliga, lottad ur fröet, och slår till på den som

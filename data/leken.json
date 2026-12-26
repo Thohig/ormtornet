@@ -25,7 +25,7 @@
       "sten": {"rubrik": "Den lösa stenen", "om": "Från nivå 3: ett vakna-kort i ormens lek.", "bild": "spricka"},
       "kalla_guldet": {"rubrik": "Det kalla guldet", "om": "Från nivå 3: 40 guld, som klingar för alla som står i rummet.", "bild": "guld"},
       "kartbit": {"rubrik": "Kartbiten", "om": "Rummen runt dig, en ring ut och också snett, syns på din karta. Bara rummen och dörrarna, inte det som ligger i dem.", "bild": "kartbit"},
-      "nisch": {"rubrik": "Den torra nischen", "om": "Väntar du (V) där, utan någon varelse i rummet, får du ett liv, en gång. Bara den som hittade nischen kan vila i den.", "bild": "nisch"},
+      "nisch": {"rubrik": "Den torra nischen", "om": "Väntar du (mellanslag) där, utan någon varelse i rummet, får du ett liv, en gång. Bara den som hittade nischen kan vila i den.", "bild": "nisch"},
       "bryne": {"rubrik": "Brynstenen", "om": "Slipad: +1 Kraft i fem rundor.", "bild": "bryne"},
       "skal": {"rubrik": "Offerskålen", "om": "25–35 guld i en stenskål. Tar du dem (S) läggs ett vakna-kort i ormens lek. Lämnar du dem står skålen kvar för nästa.", "bild": "skal"},
       "gomstalle": {"rubrik": "Gömstället", "om": "En lös sten. Den första som trycker S gömmer halva sitt guld under den, och bara hen kan ta fram det igen (S). Gömt guld tappar man inte när man dör, och ingen kan ta det i strid. Dör du hittar nästa som kliver in det; går du ut utan det blir det kvar i tornet.", "bild": "gomstalle"},
@@ -145,7 +145,7 @@
         "Den torra nischen"
       ],
       "nisch": [
-        "I väggen finns en torr nisch, lagom stor för en vandrare att sitta i. Här kan du vila en stund (V)."
+        "I väggen finns en torr nisch, lagom stor för en vandrare att sitta i. Här kan du vila en stund (mellanslag)."
       ],
       "nisch_vila": [
         "Du sitter i nischen och blundar en stund. Stenen är torr och sval, och du får ett liv."

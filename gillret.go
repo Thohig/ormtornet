@@ -1,7 +1,7 @@
 package main
 
 // Gillret: en fälla man lägger själv (docs/bygg-forst.md, punkt 6). Den
-// som bär gillret och väntar (V) i ett vanligt rum utan varelse, fälla
+// som bär gillret och väntar (mellanslag) i ett vanligt rum utan varelse, fälla
 // eller gillra gillrar det där, och föremålet är förbrukat, som alla
 // föremål av sig självt. Fällan är en av de vanliga, lottad ur fröet, och
 // slår till på den som går in i rummet härnäst, vem det än är, utom den som
