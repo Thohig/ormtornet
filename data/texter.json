@@ -632,7 +632,7 @@
       "Var kvar när solen gick ner."
     ],
     "gb_in_vinnare": [
-      "{namn} bar ut {guld} guld ur tornet, mer än någon annan.",
+      "{namn} bar ut {guld} guld ur tornet, och ingen bar ut mer.",
       "Ingen bar ut mer än {namn}: {guld} guld."
     ],
     "gb_in_ute": [
@@ -1503,7 +1503,7 @@
     "pvp_garden_hall": ["Du håller garden, och slaget från {namn} tar i den."],
     "pvp_byte": ["Du träffar {namn} och river åt dig {guld} guld."],
     "pvp_traff_tom": ["Du träffar {namn}, men packningen är tom."],
-    "pvp_dodar": ["{namn} faller. Du tar allt som fanns i packningen, {guld} guld."],
+    "pvp_dodar": ["{namn} faller. Du tar {guld} guld ur packningen."],
     "pvp_bytt": ["{namn} träffar dig och river åt sig {guld} guld ur din packning."],
     "pvp_traffad": ["{namn} träffar dig."],
     "pvp_dodad": ["{namn} hugger ned dig och tömmer din packning."],

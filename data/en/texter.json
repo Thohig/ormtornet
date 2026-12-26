@@ -577,7 +577,7 @@
       "Was still inside when the sun went down."
     ],
     "gb_in_vinnare": [
-      "{namn} carried {guld} gold out of the tower, more than anyone else.",
+      "{namn} carried {guld} gold out of the tower, and no one carried out more.",
       "No one carried out more than {namn}: {guld} gold."
     ],
     "gb_in_ute": [
@@ -1448,7 +1448,7 @@
     "pvp_garden_hall": ["You keep your guard up, and the blow from {namn} glances off it."],
     "pvp_byte": ["You strike {namn} and snatch {guld} gold."],
     "pvp_traff_tom": ["You strike {namn}, but their pack is empty."],
-    "pvp_dodar": ["{namn} falls. You take everything in their pack, {guld} gold."],
+    "pvp_dodar": ["{namn} falls. You take {guld} gold from their pack."],
     "pvp_bytt": ["{namn} strikes you and snatches {guld} gold from your pack."],
     "pvp_traffad": ["{namn} strikes you."],
     "pvp_dodad": ["{namn} cuts you down and empties your pack."],

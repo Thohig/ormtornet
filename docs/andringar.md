@@ -6,6 +6,22 @@ spelar.
 
 ## 2026-12-26
 
+### Två texter som lovade för mycket
+
+- **Guldboken** öppnade ibland vinnarens bok med att hen bar ut "mer än
+  någon annan". Med två vinnare på samma summa stod det i bådas böcker,
+  och stämde inte för någon. Nu står "och ingen bar ut mer", som stämmer
+  också vid oavgjort (`gb_in_vinnare`).
+- Den som fällde en annan vandrare fick läsa "Du tar allt som fanns i
+  packningen", också när den fallna bar väskan med dubbel botten och
+  hälften blev kvar i rummet. Nu står bara guldet man tar: "Du tar 20
+  guld ur packningen" (`pvp_dodar`).
+
+Båda är ändrade på svenska och engelska. Robotarna spelade fyra
+vandringar på varje språk utan misstänkta rader och utan avbrott, med
+alla rättningar från i dag. Webbläsarprovet är inte kört för de här två
+texterna.
+
 ### Din vandring har korten också från rundorna man var borta
 
 En människa som tappade förbindelsen, eller som AI:n tog över, fick
