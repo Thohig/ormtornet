@@ -29,6 +29,31 @@ spelet är ändrat.
   `vaktare.go` likaså.
 - **`docs/trailer.md`** säger att alla fyra stegen är byggda.
 
+### Resten av README jämförd med koden
+
+Avsnitten om spelet i README är lästa mot koden och `data/`, och det som
+inte längre stämde är rättat. Det mesta gällde det som ändrades med bara
+det egna och rummens lek.
+
+- **Det som händer i andra rum**: README sa att man hör porten gnissla,
+  skriket och var någon föll, att varelser hörs genom väggen och att
+  AI-spelarna hör ormen och mynten. Inget av det finns; AI:n går efter
+  värmen. Den döda ser ingenting av tornet medan hen väntar.
+- **Händelserna**: guldet ur sprickan och packningen är borta, och källan
+  och kistan med två lås är kort i rummens lek. Händelserna mellan
+  vandrarna är fem, och ormens blick är en egen händelse.
+- **Svårigheten**: andelen fällor är 25, 32, 36 och 43 %, inte 35 till
+  60. Ingen får veta svårigheten när vandringen börjar; den står i lobbyn.
+- **Liven**: ingen klass ger fler liv; Legoknekten har 7.
+- **Föremålen**: ormens skinn står bland de förbannade.
+- **Skärmen**: lobbyn står i salen och har ingen översta rad, rundans två
+  nästa kort står i raden, kortet ligger kvar längre med fler kort, och
+  tangenterna T, B och ? står i tabellen. Rummen vid portarna får varken
+  fälla eller varelse ur leken (`trygg_vid_porten` finns inte).
+- **Annalerna** har en lista för veckan och en för alltid, inte en per
+  svårighet.
+- **Licence**: figurerna är gjorda i Blender, inspirerade av KayKit.
+
 ## 2026-12-23
 
 ### Det som ligger öppet står i att-gora.md

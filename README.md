@@ -135,10 +135,10 @@ so that the sun does not go down while the AI plays alone.
    click under `intro_ljud`.
 2. The tower gives you a name, for example "Dagny Oakfoot", and the lobby
    says "The tower calls you Dagny Oakfoot." No one types a name.
-3. Press Enter, or Ready in the top row, when you are ready. Ready is a
+3. Press Enter, or Ready in the lobby, when you are ready. Ready is a
    vote: the wandering begins at once when everyone is ready, and ten
    seconds after more than half are, and those who were not ready come
-   along. The top row shows for example "2 of 3 ready · the wandering
+   along. The lobby shows for example "2 of 3 ready · the wandering
    begins in 8 s". The AI players have no votes, and anyone who has done
    nothing for two minutes is not counted when the majority is counted,
    but is needed for the wandering to begin at once. One human alone is a
@@ -148,8 +148,8 @@ so that the sun does not go down while the AI plays alone.
 ### What a player sees
 
 A player who connects from another computer sees only the player page
-(`/`), with two views in turn, and the chronicle screen for everyone at
-the end (see the end below, and Fights):
+(`/`), with the intro, the hall and the game in turn, and the chronicle
+screen for everyone at the end (see the end below, and Fights):
 
 1. **The intro**: the tower in the storm, the rumours and, after a while,
    "Enter the tower", which leads to the hall. The tower is rendered in
@@ -173,7 +173,8 @@ the end (see the end below, and Fights):
      empty hooks show the places up to four. The lobby shows the tower's
      name, the size, the difficulty and roughly how many rounds the sun
      lasts, the wanderers' names with what they wish for, the class cards
-     to wish for (see Classes), the state ("2 of 3 are ready", "the
+     to wish for (see Classes), the votes on the AI wanderers and the seed,
+     the state ("2 of 3 ready", "the
      wandering begins in 12 s") and a large Ready (Enter). Under Ready are
      the welcome and those who come and go, and after a wandering who won
      the last one. At the bottom is Leave the tower, which leaves the
@@ -187,13 +188,13 @@ the end (see the end below, and Fights):
      (docs/vandringspanelen.md). There is no log since 2026-12-13
      (docs/utan-loggen.md): everything that happens is on the game cards,
      in the journey panel or in a notice. The dot is filled when you have
-     chosen a move (in the lobby when you are ready), ✕ is dead and ◌ is
-     out; hold the mouse over it for name, class and state. During the
+     chosen a move, ✕ is dead and ◌ is out; hold the mouse over it for name, class and state. During the
      wandering only your own dot is shown, and the server does not send
      how things are going for those you cannot see
-     (docs/bara-det-egna.md). In the lobby and at the end everyone's dots
-     are shown with the name beside them, and the button Ready (To the
-     hall at the end) is on the right in the top row.
+     (docs/bara-det-egna.md). The lobby is in the hall and has no top row;
+     there the lanterns and the names show who is ready. At the end, for
+     whoever shows the map, everyone's dots are in the top row with the
+     name beside them, and the button To the hall on the right.
      When the wandering begins, **the entry card** (inträdeskortet) is
      turned up large in the middle of the map, with the picture of the
      class: your class and the others', the gate you step in through (only
@@ -215,9 +216,9 @@ the end (see the end below, and Fights):
      have been there. If you stay and something changes, it shows everything
      you see now, and the change for a while below, such as "The figure in
      scale armour is gone." A creature that someone else felled "lies
-     felled on the floor". In the darkness the card says that you cannot
+     slain on the floor". In the darkness the card says that you cannot
      see the room, and in the cellar vaults only The cellar vaults. Fresh
-     tracks in the room are on the game card The tracks, and the fistful
+     tracks in the room are on the game card Tracks, and the fistful
      and the scream in the room on cards of their own. What happens in
      another room is not heard: fights, traps, potions, gates and
      creatures are only noticed in the room where they are
@@ -246,8 +247,8 @@ the end (see the end below, and Fights):
      in the first wandering, until it ends. **The Wanderer's Book** (B,
      the row B in the controls, or the button in the hall and the lobby)
      says how the game works, with the tower that changes, and shows all
-     the classes, items, combinations, creatures, traps, events and the
-     serpent's cards, the same for everyone (`web/bok.js`, `bok.go`, `bok`
+     the classes, items, combinations, creatures, traps, the deck of rooms,
+     events and the serpent's cards, the same for everyone (`web/bok.js`, `bok.go`, `bok`
      in `data/monster.json`, `data/fallor.json`, `data/handelser.json` and
      `data/ormen.json`,
      [docs/vandrarens-bok.md](docs/vandrarens-bok.md)).
@@ -286,12 +287,15 @@ the end (see the end below, and Fights):
      picture and a heading for the most important event of the round, its
      text and below it the rows of the round, the dangerous first: lives
      and gold you won or lost, items you found, poison, darkness, who you
-     fought and whether the serpent woke. The rest of the round's cards
-     are shown as small cards at the bottom. Where you went is on the room
+     fought and whether the serpent woke. The next two cards of the round
+     stand just as large in a row to the left of it, and the rest are
+     shown as mini cards (fewer in the row on a small screen, `renderRow`
+     and `trimRow` in `web/app.js`). Where you went is on the room
      card and in the earlier rounds, and the sun is in the top row, so the
      card says it only when a step failed, or in the darkness. If nothing
      has changed you, no card comes. The card slides away when you choose
-     your next move, after eight seconds or at a click. The rows of the
+     your next move, after eight seconds (four more for every card in the
+     row) or at a click. The rows of the
      round are in `data/texter.json` under `sam_`,
    - **the end**: first the epilogue as a large card, and then a screen of
      its own with the placing, the wanderers as their class cards, where
@@ -325,13 +329,16 @@ a bump against the stone.
 |------------|-----------------------------------|
 | Arrows     | go that way                       |
 | Space      | wait (in a fight: keep your guard up) |
-| S          | take treasure in the treasure chamber, or prise open the chest with two locks |
+| S          | take treasure in the treasure chamber, prise open the chest with two locks, or empty the offering bowl |
 | D          | drink a potion                    |
 | A          | attack (in a fight)               |
 | Z          | change the zoom of the map: Near, Middle, Far, All |
 | K          | show and hide the minimap         |
 | L          | earlier rounds                    |
-| Enter      | ready / play again                |
+| T          | pull back whoever went out with the most gold, when the tower offers it |
+| B          | The Wanderer's Book               |
+| ? or H     | the controls                      |
+| Enter      | ready, and To the hall at the end |
 
 ### Weak computers
 
@@ -363,9 +370,9 @@ you want to leave empty-handed.
 The treasure and the chosen moves of others are not shown until the game
 is over.
 
-The rooms next to a gate never have a trap (`trygg_vid_porten` in
-`data/fallor.json`), so that no one loses lives on the first step in.
-Creatures can be there as before. Two rooms next to each other never have
+The rooms next to a gate never get a trap or a creature from the deck of
+rooms (`isDanger` and `nextToPort` in `leken.go`), so that no one loses
+lives on the first step in. Two rooms next to each other never have
 the same name, and the room types are used as evenly as possible, so that
 it is possible to tell the others which room you are in. No one gets shut
 in: the rooms are built when someone looks into them, and should a new
@@ -377,9 +384,8 @@ towards an unknown room (`keepWayOut` in `game.go`).
 You only see yourself and rooms you have walked through yourself on the
 map. It is the only mode of the game. The other wanderers are seen only
 when you stand in the same room, already in the lobby. Where you last saw
-someone there is a faint ring in their colour, and the list of wanderers
-says "seen round 12" or "not seen". The mark disappears when you see the
-wanderer again, or when they have gone out or died.
+someone there is a faint ring in their colour. The mark disappears when
+you see the wanderer again.
 
 The map looks like a game board in torchlight. The floors are hewn
 flagstones, the walls have copings, the doors are of wood and the gates
@@ -389,7 +395,7 @@ in is lit by a torch, the neighbouring rooms lie in gloom and the rooms
 further off almost in darkness. The wanderers and the creatures are
 miniatures on round bases, and a trap that has sprung is shown as what it
 is: a grating, a hole in the floor, a bell and so on. When you go into a
-room that no one has been in, it falls down like a tile and is laid in
+room that is new on your own map, it falls down like a tile and is laid in
 place.
 
 At first you only know the room you start in, and the map grows from
@@ -402,15 +408,15 @@ choose how close the map goes: Near (3 × 3 rooms), Middle (5 × 5), Far
 the bottom right of the map go one level closer or further out. The scroll
 wheel zooms gradually, so that you can stop between the levels, and a
 click on the name of the level switches between your level and All. The
-map starts at Middle, and the page remembers your choice on that device.
+map starts at Middle (Near on a phone), and the page remembers your choice on that device.
 If a gate or the chamber you know of, or a wanderer you see, lies outside
 the view, a small arrow at the edge points that way, with the same mark as
 on the map. The others' gates are unknown until you go into them yourself.
 Who starts at which gate is drawn by lot when the wandering begins, and
 everyone is told only their own. The order in the list and the colour say
 nothing about the gate, and when someone comes to the tower it does not
-say at which gate. If you stand in a room next to a gate when someone goes
-out, you hear the gate creak.
+say at which gate. Only whoever stands in the gate room sees someone go
+out through it.
 
 The minimap shows everything you have discovered, flat and turned like the
 map, so that north points up and to the right: the rooms, the doors (a
@@ -419,17 +425,17 @@ gates, the chamber once you have found it (and found it again, when it has moved
 frame shows what the map shows right now. It is at the top left of the
 map; a click switches between your zoom and All, and K hides and shows it.
 
-The tower still tells when someone falls down into the cellar or comes up,
-or when a trap springs, but only in which part of the tower and not who.
-The echo trap shows as before where the victim is.
-Everyone is told that someone goes out or dies. The scream when someone
-dies says in which part of the tower it was heard, or from which direction
-for anyone standing next to it, and if the dead carried gold the coins are
-heard rattling. The room then remembers who fell there, and whether
+What happens in another room is not told: not that someone falls into
+the cellar vaults or comes up, that a trap springs, or that someone goes
+out or dies (docs/bara-det-egna.md). The exception is the echo trap,
+which shows everyone where the victim is. Whoever stands in the room
+where someone dies sees it, and hears the coins rattle if the dead
+carried gold. The room then remembers who fell there, and whether
 someone has already taken the gold (`har_fall` and `har_guld_taget`).
 
 When the wandering is over, everyone is visible again. Anyone who has died
-sees no more than before.
+sees nothing of the tower while they wait for the end: the map and the
+minimap are hidden.
 
 Every wanderer has their own map. It shows only rooms you have walked
 through yourself, with the marks of the traps and the creatures in them.
@@ -510,7 +516,7 @@ every wandering in the cloud, shared or not.
 
 **The annals of the tower** are in The Wanderer's Book on GitHub Pages:
 the ten who carried the most gold out of the towers in the cloud, this
-week and ever, for every difficulty. Only someone who got out and played
+week and ever. Only someone who got out and played
 the whole wandering themselves counts, and your own rows are marked you.
 The end screen says where you came.
 
@@ -581,9 +587,9 @@ explanations of the dots they are shown as "(computer)".
 - They only see what a human would see: known rooms, creatures in known
   rooms and their own treasure. They do not see unknown rooms, the serpent
   cards or others' treasure.
-- They explore towards the middle until they have heard the serpent (the
-  breaths through the wall, the breaths on level 2 or someone taking a
-  fistful) and then in that direction, take
+- They explore towards the middle until they have felt the serpent's
+  warmth in a room they stood in, and then towards where it was warmest
+  (`botWarmHint` in `varme.go`), take
   treasure in the chamber as long as the serpent sleeps deeply enough, and
   head for the nearest gate when the sun is getting low, the bag is full
   or their lives are running out.
@@ -595,9 +601,8 @@ explanations of the dots they are shown as "(computer)".
   lives, so that a cautious wanderer with few lives on Nightmare does not
   turn back in the gate.
 - In a fight they attack, and flee when the next blow can kill them.
-- If they hear coins rattle when someone dies they sometimes go there, to
-  the room if they stood next to it and otherwise to the part of the tower
-  the scream came from, but only with at least half their lives left and
+- If they see someone die in their room, they sometimes go back there for
+  the gold, but only with at least half their lives left and
   plenty of time. How readily is `guldlust` in `data/ai.json`. They give
   up after ten rounds. On the way out they make a detour of at most two
   steps to a room they know the place of.
@@ -632,7 +637,8 @@ short description as the heading, never the name.
 
 - **The traps** each have a picture: the grating, the floor that gives
   way, the floor that turns, the arrows, the mist, the snake pit, the
-  skin, the bell, the gust of wind and the echo. If you stepped past a
+  skin, the bell, the gust of wind, the echo, the sour pool and the
+  teeth. If you stepped past a
   trap with the amulet you get the same card toned down.
 - **The creatures** each have a picture. The card comes when the creature
   appears, with the creature's own text, and in every round of the fight
@@ -680,13 +686,11 @@ short description as the heading, never the name.
 
 ### The tower's events
 
-From round 4 something can happen in the tower at the end of a round: gold
-pours out of a crack, light falls through the loopholes so that the
-darkness does not bite, a ceiling collapses, the dead one walks or a bell
-tolls. The bell can also stop, a heavy purse clink, a forgotten pack fall
-from the ceiling, a spawn crawl out of the wall or the serpent dream. A
-cold spring can well up near whoever has the fewest lives, the traps can
-fall asleep for a while or show themselves, so that everyone sees the next
+From round 4 something can happen in the tower at the end of a round:
+light falls through the loopholes so that the darkness does not bite, a
+ceiling collapses, the dead one walks or a bell tolls. The bell can also
+stop, a heavy purse clink, a spawn crawl out of the wall or the serpent
+dream. The traps can fall asleep for a while or show themselves, so that everyone sees the next
 trap in time and steps past it, the floor can turn warm so that the warmth
 is felt two rooms further away for a while, a new passage can open towards
 the chamber, or a creature can withdraw in the middle of a long fight.
@@ -696,7 +700,8 @@ new passage, is noticed only by whoever stands there
 (docs/bara-det-egna.md). The events and their texts are in
 `data/handelser.json` (see [docs/handelser.md](docs/handelser.md)).
 
-Six events let the wanderers affect each other (`vandrarhandelser.go`).
+Five events let the wanderers affect each other (`vandrarhandelser.go`),
+and so does the chest with two locks, a card in the deck of rooms.
 The gate can let whoever carries the least gold pull back the one who went
 out with the most (T, or the button Pull back), without saying who it is,
 with half the gold staying safe outside, but only when the sun lasts at
@@ -704,7 +709,8 @@ least six more rounds (`sol_minst_rundor` in `data/handelser.json`).
 Whoever is pulled in ends up three rooms in along the way they went out,
 and a quarter of the gold that comes back in goes to whoever pulls. The
 one who pulls also gets the serpent's gaze, which wakes the serpent more
-easily and passes on to whoever you meet. The tower can put a price on
+easily and passes on to whoever you meet; the serpent can also turn its
+gaze on a wanderer as an event of its own. The tower can put a price on
 whoever carries the most (only they and whoever meets them hear the gold
 clink), a magpie can move an item from one wanderer to another, a chest
 with two locks has a lock for each (alone you take half and the next takes
@@ -774,8 +780,8 @@ The names of the cards are under `namn` in `data/ormen.json`.
 
 ### Fights
 
-A new room can have a creature instead of a trap. It is shown on the map
-for everyone. If you stand in the same room as a creature you are in a
+A new room can have a creature instead of a trap. Everyone who knows the
+room sees it on their own map. If you stand in the same room as a creature you are in a
 fight. The only choice in a fight is to **attack** (A): then both you and
 the creature strike, and each hits with its own chance (see
 [docs/bara-anfall.md](docs/bara-anfall.md)).
@@ -818,8 +824,8 @@ creature can go through an open door to a neighbouring room, sometimes out
 into parts of the tower that no one has found yet. There it waits until
 someone goes in. A creature that is with a wanderer stays and fights, and
 none wanders in to a wanderer on its own. The creatures never go into the
-gate rooms or the chamber. If you stand next to one you can hear it move
-through the wall. How often they wander is `vandra_chans` in
+gate rooms or the chamber. Nothing is heard from another room, so no
+one hears it move. How often they wander is `vandra_chans` in
 `data/monster.json`, and a kind can have its own chance in `vandrar` (the
 Bone Keeper almost never moves, the Bile Ghast often, the Brooder never).
 
@@ -864,8 +870,7 @@ then shows everyone that something has happened there.
 | The Sour Pool        | a fifth of the gold is eaten away, no lives         |
 | The Teeth            | 1 damage and stuck for 1 round                      |
 
-You have 7 lives on the difficulty Normal, and the class can give more
-(the Sellsword has 8). Whoever reaches zero lives dies. Everyone starts
+You have 7 lives on the difficulty Normal, whatever the class. Whoever reaches zero lives dies. Everyone starts
 with one potion, and the Herbwife with two.
 
 **The deck of rooms** (rummens lek, `leken.go`, `data/leken.json`,
@@ -879,7 +884,7 @@ on 9 × 9 there are 15 creatures, 24 traps, 8 coins, 5 items, 4 potions and
 4 passages. The deck also has one of every fixed card (`fasta`): the
 spring, the chest with two locks, the loose scale, the piece of map (the
 rooms around you on your own map), the dry niche (one life for whoever
-found it and waits there, V), the whetstone (+1 Strength for five rounds),
+found it and waits there, space), the whetstone (+1 Strength for five rounds),
 the offering bowl (25–35 gold with S, and a wake card in the serpent's
 deck) and the hiding place (S hides half the gold under a loose stone,
 which only the one who hid it can take out; if they die, the next to step
@@ -929,7 +934,7 @@ do not come along to the next tower. The chronicle tells who found what.
 | Smoke powder | if you flee from a fight the creature has no time to strike (once) |
 | A mirror shard | if you step into a trap you see it in the shard in time and step past it, except in the darkness (three times) |
 | A throwing knife | if a creature appears in your room it takes one damage before the fight begins (once) |
-| The Snare | if you wait (V) in an ordinary room without a creature or a trap, with at least two doors, you set a trap there (once). It springs on the next to go in but not on you; you see it on the map and get a card with the direction when it snaps shut (`gillret.go`) |
+| The Snare | if you wait (space) in an ordinary room without a creature or a trap, with at least two doors, you set a trap there (once). It springs on the next to go in but not on you; you see it on the map and get a card with the direction when it snaps shut (`gillret.go`) |
 | An hourglass of bone | when the sun goes down the gate waits one more round for you (once) |
 
 Cursed items look valuable and are worth gold when you get out, but you
@@ -941,6 +946,7 @@ only notice the other side when you carry them:
 | The holed coin | 25 | the creatures attack more often |
 | The sword with the red hilt | 15 | Strength +2, but every round in a fight when you do not attack it takes a life |
 | The crown of rust | 30 | whoever stands in the neighbouring room sees you |
+| The serpent's skin | 30 | one fistful in four from the chamber draws a wake card |
 
 Some items have two sides: they **turn** when the sun has sunk a way, or
 when you have carried them long enough
@@ -994,7 +1000,8 @@ The players discover it gradually, in four levels that follow the sun:
 
 - Every room has descriptions for all four levels, and players standing in
   the same room can get different texts.
-- Every fourth round, and at every new step, every player gets a clue.
+- Every fourth round, and at every new step, every human player gets a
+  clue.
   Everyone draws from the same texts, each from their own deck, so that
   each one can understand the whole picture by themselves.
 - The clues are drawn from the tower's level, or from the wanderer's own
@@ -1008,7 +1015,7 @@ The players discover it gradually, in four levels that follow the sun:
   `reveal.go`).
 - Once on every level every player hears an **echo**, a voice from someone
   who walked in the tower before: on level 1 with the first clue and then
-  when the level changes (`ekon` and `eko_intro` in `avslojande.json`,
+  when the level changes (`ekon` in `avslojande.json`,
   `dealEchoes` in `reveal.go`). The echoes took over the texts of the
   letters 2026-12-13. The echo also comes as a game card, which is in Your
   journey: An echo on level 1, and The tower changes with the row about
@@ -1199,8 +1206,8 @@ their ids:
 { "klasser": [ { "id": "kartritare", "namn": "The Mapmaker" } ] }
 ```
 
-What is not translated is shown in Swedish. The tower refuses to start in
-English if the translation has a field that does not exist in Swedish, an
+What is not translated is shown in Swedish. The tower refuses to start if
+the translation has a field that does not exist in Swedish, an
 id that does not exist, a number, or a placeholder such as `{namn}` that
 the Swedish text does not have. `-kontrollera` writes how many texts in
 every file are translated, and a test requires that everything is
@@ -1238,21 +1245,20 @@ damage from all traps and creatures that do damage (none does less than
 every fistful from the treasure chamber. What is not in a preset is taken
 from the other data files. Normal is therefore empty, and then the files
 apply as they are. `standard` is the preset that applies when nothing else
-is chosen. When the wandering begins everyone is told the difficulty and
-how many lives they have.
+is chosen. The lobby shows the difficulty.
 
 | Preset    | Lives | Trap | Creature | Damage | Sun    | Sleep cards | Wake cards | Serpent damage | Loss | Fistful |
 |-----------|-------|------|----------|--------|--------|-------------|------------|----------------|------|---------|
-| Easy      | 8     | 35 % | 12 %     |        | × 1.25 | 17          | 2          | 1              | 35 % | 15–45   |
-| Normal    | 7     | 45 % | 20 %     |        |        | 13          | 2          | 2              | 50 % | 15–45   |
-| Hard      | 5     | 50 % | 24 %     |        |        | 11          | 2          | 2              | 60 % | 19–56   |
-| Nightmare | 6     | 60 % | 30 %     | +1     |        | 9           | 3          | 3              | 75 % | 23–68   |
+| Easy      | 8     | 25 % | 12 %     |        | × 1.25 | 17          | 2          | 1              | 35 % | 15–45   |
+| Normal    | 7     | 32 % | 20 %     |        |        | 13          | 2          | 2              | 50 % | 15–45   |
+| Hard      | 5     | 36 % | 24 %     |        |        | 11          | 2          | 2              | 60 % | 19–56   |
+| Nightmare | 6     | 43 % | 30 %     | +1     |        | 9           | 3          | 3              | 75 % | 23–68   |
 
 For every trap you can change the name, the weight (how often it turns
 up), the damage, the number of rounds, the mark on the map and the texts.
-What the trap does is governed by its `id` in `events.go`. In the texts
-you can use `{namn}`, `{horn}`, `{riktning}`, `{region}` and `{rum}` where
-they fit. The descriptions of the rooms are under the levels `"1"` to
+What the trap does is governed by its `id` in `events.go`. The trap
+texts have no placeholders; other texts have ones such as `{namn}`,
+`{horn}`, `{riktning}` and `{rum}`, which the tower fills in. The descriptions of the rooms are under the levels `"1"` to
 `"4"`.
 
 ## Structure
@@ -1724,5 +1730,7 @@ What comes from others has its own terms:
 
 - The map uses [three.js](https://threejs.org/) (MIT, Copyright ©
   2010–2026 three.js authors), which is built into `web/iso/iso.js`.
-- The figures are based on models from KayKit and Quaternius, which are
-  CC0 ([docs/fria-modeller.md](docs/fria-modeller.md)).
+- The figures on the map are made in Blender for the game
+  ([docs/figurer-ur-blender.md](docs/figurer-ur-blender.md)). They are
+  inspired by the style of KayKit, but no model from others is in the
+  repo ([docs/fria-modeller.md](docs/fria-modeller.md)).
