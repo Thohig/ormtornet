@@ -27,6 +27,47 @@ func sameName(given, name string) bool {
 	return false
 }
 
+// ownName gör om namnet som sidan skickar med join till ett som tornet
+// själv kunde ha gett. Sidan sparar sitt namn i tolv timmar och skickar
+// det till nästa torn, på sitt eget språk, och en ändrad sida kunde
+// skicka vad som helst:
+//
+//   - en vandrare med det namnet finns redan: namnet lämnas som det är,
+//     och Join avgör om hen får tillbaka den (ownMark);
+//   - det är ett av tornets namn och förnamnet är ledigt: namnet med
+//     tillnamnet på båda språken;
+//   - annars "", och Join lottar ett.
+func (g *Game) ownName(name string) string {
+	name = cleanName(name)
+	if name == "" {
+		return ""
+	}
+	used := map[string]bool{}
+	for _, p := range g.players {
+		if p != nil {
+			if sameName(p.Name, name) {
+				return name
+			}
+			used[firstName(p.Name)] = true
+		}
+	}
+	n := g.data.Vandrarnamn
+	for _, f := range n.Fornamn {
+		if used[strings.ToLower(f)] || firstName(name) != strings.ToLower(f) {
+			continue
+		}
+		if strings.EqualFold(f, name) {
+			return f
+		}
+		for _, t := range n.Tillnamn {
+			if full := f + " " + t; sameName(full, name) && nameLen(full) <= maxNameLen {
+				return full
+			}
+		}
+	}
+	return ""
+}
+
 // firstName är det första ordet i ett namn, i små bokstäver.
 func firstName(name string) string {
 	f, _, _ := strings.Cut(name, " ")

@@ -53,7 +53,18 @@
 // vandringen slutade. verktyg/provsammanfattning.mjs räknar ihop raderna
 // och säger vad som aldrig syntes.
 import fs from "node:fs";
-import { kontrollera, texterI } from "./textkontroll.mjs";
+import { kontrollera as kontrolleraText, texterI } from "./textkontroll.mjs";
+import { readFileSync } from "node:fs";
+
+// Förnamnen översätts inte (data/namn.json), så ett namn som Åsa står med
+// svenska bokstäver också i en engelsk text. Tornet ger roboten ett av
+// dem (ownName i names.go), och de räknas inte som svenska i texten.
+const svenskaFornamn = JSON.parse(readFileSync(new URL("../data/namn.json", import.meta.url), "utf8"))
+  .vandrarnamn.fornamn.filter((n) => /[åäö]/i.test(n));
+function kontrollera(text, sprak) {
+  if (sprak === "en") for (const n of svenskaFornamn) text = text.replaceAll(n, "X");
+  return kontrolleraText(text, sprak);
+}
 
 const [port, nameArg, gamesArg, logFile] = process.argv.slice(2);
 const [name, lynneArg] = String(nameArg || "Robot").split(":");
@@ -104,6 +115,10 @@ let dit = !lokal
   ? { url: port, origin: process.env.ORMTORNET_ORIGIN || "http://localhost:8000" }
   : sen > 0 ? await salen(port) : await walkIn(port);
 let ws = null;
+// mittNamn är namnet tornet gav roboten: tornet ger alla sina egna namn
+// (ownName i names.go), och roboten skickar det när den ansluter igen.
+// Raderna i loggen börjar som förut med robotens eget namn.
+let mittNamn = "";
 // planerad är sant när roboten själv stänger förbindelsen för att komma
 // tillbaka eller gå till salen.
 let planerad = false;
@@ -119,7 +134,7 @@ function koppla() {
       ...(process.env.ORMTORNET_XFF ? { "X-Forwarded-For": process.env.ORMTORNET_XFF } : {}),
     },
   });
-  ws.onopen = () => send({ t: "join", name, sprak });
+  ws.onopen = () => send({ t: "join", name: mittNamn, sprak });
   ws.onclose = () => {
     if (planerad) return;
     w("STÄNGD");
@@ -437,6 +452,8 @@ function tag(msg) {
   if (msg.t === "runda") (msg.kort || []).forEach(kort);
   if (msg.t === "state") {
     sprak = msg.sprak || sprak;
+    const jag = (msg.players || []).find((p) => p.id === msg.you);
+    if (jag && jag.name && jag.name !== mittNamn) w(`NAMN ${mittNamn = jag.name}`);
     if (tillbakaVantar) { tillbakaVantar = false; w(`TILLBAKA r${msg.round} i fasen ${msg.phase}`); }
   }
   if (msg.t === "rum") lyssna(msg.hor);
@@ -516,7 +533,7 @@ function tag(msg) {
     const res = (st.results || []).map((r) => `${r.name}:${r.treasure}:${r.status}`).join(" ");
     w(`RESULTAT ${res}`);
     w(`LYNNE ${lynne}`);
-    const jag = (st.results || []).find((r) => r.name === name);
+    const jag = (st.results || []).find((r) => r.name === mittNamn);
     w(`SÅG ${JSON.stringify({
       lynne, kort: [...sag.kort], tillstand: [...sag.tillstand], foremal: [...sag.foremal],
       kammaren: sag.kammaren, vaknade: sag.vaknade, utfall: jag ? jag.status : "?", guld: jag ? jag.treasure : 0,

@@ -6,6 +6,30 @@ spelar.
 
 ## 2026-12-26
 
+### Tornet tar bara emot sina egna namn
+
+Sidan sparar namnet tornet gav i tolv timmar och skickar det till nästa
+torn. Tornet tog namnet som det stod, och då kunde två vandrare få samma
+förnamn, en engelsk spelare se sitt svenska tillnamn (Vindögd i stället
+för Windeye), och en ändrad sida välja vilket namn som helst.
+
+- `ownName` i `names.go` gör om namnet från sidan: ett av tornets namn
+  med ledigt förnamn blir namnet med tillnamnet på båda språken, och
+  allt annat ger ett lottat namn. Den som redan har en vandrare med
+  namnet får som förut tillbaka den, med sitt märke.
+- Robotarna (`verktyg/provspelare.mjs`) får nu också namn av tornet. De
+  läser sitt namn ur läget, skriver det på en rad som börjar med `NAMN`
+  och skickar det när de ansluter igen. Raderna i loggen börjar som förut
+  med robotens eget namn. Förnamnen översätts inte, så roboten räknar
+  inte Åsa som svenska bokstäver i en engelsk text.
+
+Två nya tester, `TestOwnNameOnlyTowerNames` och
+`TestJoinKeepsBothLanguages`. Robotarna spelade sex vandringar på varje
+språk utan misstänkta rader och utan avbrott, och kom tillbaka till sina
+vandrare efter att ha varit borta. Webbläsarprovet gav inga fynd, och
+omladdning, flikar och avbrott i `verktyg/klientjakt.mjs` gick som
+förut.
+
 ### Rumskortet börjar om när ljuset är tillbaka
 
 Den som stod kvar i ett rum medan det var mörkt, eller föll ned i

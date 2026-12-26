@@ -1,7 +1,9 @@
 package main
 
 import (
+	"strings"
 	"testing"
+	"time"
 	"unicode/utf8"
 )
 
@@ -58,4 +60,62 @@ func TestJoinWithTakenNameGetsANewOne(t *testing.T) {
 	if c.player == nil || c.player.Name != name {
 		t.Fatal("namnet följde inte med tillbaka")
 	}
+}
+
+// Tornet tar bara emot namn det självt kunde ha gett: ett eget påhitt och
+// ett förnamn som redan är taget ger ett lottat namn, och ett av tornets
+// namn på engelska blir namnet på båda språken.
+func TestOwnNameOnlyTowerNames(t *testing.T) {
+	g := testGame(t)
+	n := g.data.Vandrarnamn
+	full := n.Fornamn[0] + " " + n.Tillnamn[0]
+	sv, en := render(full, "sv"), render(full, "en")
+	if sv == en {
+		t.Skip("tillnamnet är inte översatt")
+	}
+	for _, name := range []string{sv, en, strings.ToUpper(en)} {
+		if got := g.ownName(name); got != full {
+			t.Fatalf("ownName(%q) = %q, ville ha namnet på båda språken", name, got)
+		}
+	}
+	for _, name := range []string{"Kung Orm", n.Fornamn[0] + " Påhitt", "x"} {
+		if got := g.ownName(name); got != "" {
+			t.Fatalf("ownName(%q) = %q, ville ha inget", name, got)
+		}
+	}
+	// Förnamnet är taget av en annan: ett nytt lottas.
+	other := n.Fornamn[0] + " " + n.Tillnamn[1]
+	a := testClient()
+	g.Join(a, other)
+	if got := g.ownName(sv); got != "" {
+		t.Fatalf("förnamnet är taget, men ownName gav %q", got)
+	}
+	// Den som redan finns behåller sitt namn, för återanslutningen.
+	if got := g.ownName(render(other, "en")); !sameName(other, got) {
+		t.Fatalf("den som finns: ownName gav %q", got)
+	}
+}
+
+// Hela vägen genom serve: sidan skickar tornets namn på engelska, och
+// vandraren får namnet helt, med tillnamnet på båda språken.
+func TestJoinKeepsBothLanguages(t *testing.T) {
+	g := testGame(t)
+	n := g.data.Vandrarnamn
+	full := n.Fornamn[2] + " " + n.Tillnamn[2]
+	c := newShutConn()
+	defer c.Close()
+	go g.serve(c)
+	c.in <- []byte(`{"t":"join","name":"` + render(full, "en") + `","sprak":"en"}`)
+	for end := time.Now().Add(2 * time.Second); time.Now().Before(end); time.Sleep(time.Millisecond) {
+		g.mu.Lock()
+		p := g.players[0]
+		g.mu.Unlock()
+		if p != nil {
+			if p.Name != full || render(p.Name, "sv") != render(full, "sv") {
+				t.Fatalf("namnet blev %q (sv %q), ville ha %q", p.Name, render(p.Name, "sv"), full)
+			}
+			return
+		}
+	}
+	t.Fatal("ingen gick in")
 }

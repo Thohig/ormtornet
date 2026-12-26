@@ -1490,14 +1490,21 @@ func (g *Game) dropOld(p *Player) {
 	}
 }
 
+// Join släpper in förbindelsen med ett namn som det står, städat. Sidorna
+// går genom serve, som bara släpper fram tornets egna namn (ownName).
 func (g *Game) Join(c *Client, rawName string) {
+	g.join(c, cleanName(rawName))
+}
+
+// join släpper in förbindelsen med namnet name, som är städat eller ett
+// av tornets egna med tillnamnet på båda språken, eller tomt.
+func (g *Game) join(c *Client, name string) {
 	if c.player != nil {
 		return
 	}
 	defer g.warnNewcomer()
 	// Spelarsidan skickar namnet tornet gav den förra gången, eller inget.
 	// Utan namn lottar tornet ett (names.go).
-	name := cleanName(rawName)
 	if name == "" {
 		name = g.randomName()
 	}
@@ -2498,7 +2505,7 @@ func (g *Game) serve(conn msgConn) {
 			}
 			c.page = m.Sida
 			c.mark = m.Marke
-			g.Join(c, m.Name)
+			g.join(c, g.ownName(m.Name)) // bara namn som tornet ger (names.go)
 		case "sprak":
 			g.setLang(c, m.Sprak)
 		case "act":
