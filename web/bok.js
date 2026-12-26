@@ -338,6 +338,8 @@ window.Bok = (() => {
       return;
     }
     if (!skriver && (e.key === "b" || e.key === "B")) {
+      // Under reprisen gäller bara dess egna knappar (web/app.js).
+      if (typeof Repris !== "undefined" && Repris.oppen()) return;
       e.preventDefault();
       e.stopImmediatePropagation();
       // Ett kort som visas stort ligger över boken: det läggs undan först.

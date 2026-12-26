@@ -76,18 +76,22 @@ function paintNames(line, text) {
     return;
   }
   const esc = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const re = new RegExp("(?<![\\p{L}\\p{N}])(" + esc.join("|") + ")(?=s?(?![\\p{L}\\p{N}]))", "gu");
+  // Tecknet före namnet tas med i träffen i stället för att ses bakåt
+  // (lookbehind), som äldre Safari på iOS inte kan: uttrycket kastade där
+  // och ingenting skrevs.
+  const re = new RegExp("(^|[^\\p{L}\\p{N}])(" + esc.join("|") + ")(?=s?(?![\\p{L}\\p{N}]))", "gu");
   line.textContent = "";
   let at = 0;
   for (const m of text.matchAll(re)) {
-    if (m.index > at) line.appendChild(document.createTextNode(text.slice(at, m.index)));
-    const p = players.find((x) => x.name === m[1]);
+    const start = m.index + m[1].length;
+    if (start > at) line.appendChild(document.createTextNode(text.slice(at, start)));
+    const p = players.find((x) => x.name === m[2]);
     const s = document.createElement("span");
     s.className = "who";
-    s.textContent = m[1];
+    s.textContent = m[2];
     if (p) s.style.color = MapView.PLAYER_COLORS[p.slot];
     line.appendChild(s);
-    at = m.index + m[1].length;
+    at = start + m[2].length;
   }
   if (at < text.length) line.appendChild(document.createTextNode(text.slice(at)));
 }
@@ -2150,6 +2154,12 @@ document.addEventListener("keydown", (e) => {
   // Ett drag medan ett kort visas stort lägger undan kortet och väljs:
   // kortet ska inte svälja en pil utan att säga det.
   if (!$("kortvisning").hidden && state && state.phase === "spel" && e.key in KEYS && !e.metaKey && !e.ctrlKey && !e.altKey) hideCardPopup();
+  // De andra tangenterna (L, Z, K, T, ?) når inte spelet under ett kort
+  // som visas stort: de skulle ändra något man inte ser.
+  else if (!$("kortvisning").hidden && e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    e.stopPropagation();
+    return;
+  }
   if (e.key === "Escape" && Repris.close()) {
     e.preventDefault();
     e.stopPropagation();
@@ -2793,6 +2803,10 @@ function dropTower() {
   $("lobbyRader").innerHTML = "";
   $("lobbyFroText").value = "";
   document.body.classList.remove("loggenoppen", "minikarta");
+  // Tidigare rundor hör till tornet: fälls ihop och töms, så att de inte
+  // står öppna med förra tornets rundor i nästa.
+  toggleLog(false);
+  $("logJourney").innerHTML = "";
   delete document.body.dataset.niva; // tornets avslöjande hör till tornet
   Rumskort.clear();
   renderFoeCard(null);

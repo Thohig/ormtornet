@@ -6,6 +6,27 @@ spelar.
 
 ## 2026-12-26
 
+### Fyra småfel på spelarsidan
+
+- **Tidigare rundor** stod kvar öppna med förra tornets rundor i nästa
+  torn, när man lämnade mitt i vandringen (tornet stängde eller sa nej).
+  De fälls nu ihop och töms när man lämnar tornet (`dropTower` i
+  `web/app.js`).
+- **Tangenter under ett kort som visas stort:** L, Z, K, T och ? gick
+  igenom till spelet bakom kortet. Nu gör de ingenting medan kortet
+  visas; pilarna, mellanslag, S, D och A lägger som förut undan kortet
+  och väljs.
+- **B under reprisen** öppnade boken ovanpå den. Nu gäller bara
+  reprisens egna knappar (`web/bok.js`).
+- **Namnen i färg** (`paintNames`) använde ett uttryck som Safari på iOS
+  äldre än 16.4 inte kan, och där skrevs då varken rumskortet eller
+  beskeden. Uttrycket är omskrivet utan det.
+
+Provat i Chromium: efter att tornet stängde mitt i vandringen stod
+Tidigare rundor hopfällda och tomma i nästa torn. Webbläsarprovet gav
+inga fynd, och kortvisning och tangenter i `verktyg/klientjakt.mjs` gick
+som förut. Äldre Safari finns inte här och är inte provad.
+
 ### Tornet tar bara emot sina egna namn
 
 Sidan sparar namnet tornet gav i tolv timmar och skickar det till nästa
