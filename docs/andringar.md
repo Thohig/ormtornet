@@ -6,6 +6,29 @@ spelar.
 
 ## 2026-12-26
 
+### Enter efter ett klick är Redo igen
+
+Klickade man på en knapp och tryckte sedan Enter eller mellanslag trycktes
+knappen en gång till, i stället för att Enter betydde Redo eller Till
+salen: ett klick på Önska och sedan Enter tog bort önskan. Samma sak
+gällde − och + för AI-rösten, raderna i salen och knapparna i slutet.
+
+- Sidan tog reda på om knappen hade fått fokus med Tab genom att fråga
+  efter `:focus-visible`, men webbläsaren räknar fokus som synligt så
+  snart en tangent trycks. Nu minns sidan själv knappen som fick fokus av
+  ett klick eller ett tryck (`clickedButton` och `tabbedButton` i
+  `web/app.js`): den släpper fokus och trycks inte igen, och Enter är
+  Redo eller Till salen. Mellanslag gör som förut ingenting utanför
+  vandringen.
+- En knapp man har gått till med Tab trycks som förut av Enter och
+  mellanslag. Introt gör likadant med boken och språket.
+
+Provat i Chromium mot den gamla och den nya sidan: efter ett klick på
+Önska skickade Enter förut att önskan togs bort, och nu Redo.
+Webbläsarprovet gav inga fynd, och fallen enter och tangenter i
+`verktyg/klientjakt.mjs` gick som förut. Firefox och Safari är inte
+provade.
+
 ### Spelskärmen låser sig inte när tornet försvinner
 
 Försvann tornet mitt i vandringen utan att hinna säga att det stängde,

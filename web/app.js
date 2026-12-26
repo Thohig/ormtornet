@@ -3502,6 +3502,31 @@ $("zoomName").addEventListener("click", () => MapView.toggleWhole());
   }, { passive: false });
 }
 
+// En knapp man har klickat på behåller fokus, och Enter eller mellanslag
+// skulle trycka den igen. Webbläsaren räknar fokus som synligt
+// (:focus-visible) så snart en tangent trycks, så det skiljer inte
+// klicket från Tab. Sidan minns därför själv knappen som fick fokus av
+// ett klick eller ett tryck; fokus som kom av Tab eller av sidan själv
+// (som Tillbaka) är inte den.
+let clickedButton = null;
+document.addEventListener("pointerdown", (e) => {
+  clickedButton = e.target.closest ? e.target.closest("button, a, [role=button]") : null;
+}, true);
+document.addEventListener("focusin", (e) => {
+  if (e.target !== clickedButton) clickedButton = null;
+}, true);
+// tabbedButton ger knappen som Enter eller mellanslag ska trycka: den man
+// har gått till med Tab. En klickad knapp släpper fokus i stället, så att
+// tangenten inte trycker den en gång till.
+function tabbedButton(e) {
+  const knapp = e.target.closest && e.target.closest("button, a, [role=button]");
+  if (!knapp) return null;
+  if (knapp !== clickedButton) return knapp;
+  clickedButton = null;
+  knapp.blur();
+  return null;
+}
+
 $("enter").addEventListener("click", (e) => {
   e.stopPropagation();
   Intro.enter();
@@ -3514,8 +3539,8 @@ document.addEventListener("keydown", (e) => {
     Intro.poke();
   } else if (e.key === "Enter" || e.key === " ") {
     // Boken och språket, när man har gått till dem med Tab.
-    const knapp = e.target.closest && e.target.closest("button, a, [role=button]");
-    if (knapp && knapp.id !== "enter" && knapp.matches(":focus-visible")) return;
+    const knapp = tabbedButton(e);
+    if (knapp && knapp.id !== "enter") return;
     e.preventDefault();
     Intro.enter();
   }
@@ -3532,15 +3557,19 @@ document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   // Enter och mellanslag i ett fält, eller på en knapp man har gått till
   // med Tab, gör det fältet eller knappen gör, inte Redo. En knapp man har
-  // klickat på behåller fokus utan att synas (:focus-visible), och där
-  // betyder Enter som förut Redo och Till salen. Under vandringen är de
+  // klickat på behåller fokus utan att synas, och där betyder Enter som
+  // förut Redo och Till salen (tabbedButton). Under vandringen är de
   // dragen, var fokus än står.
+  let klickad = false;
   if ((e.key === "Enter" || e.key === " ") && e.target.closest) {
     if (e.target.closest("input, textarea, select")) return;
-    const knapp = e.target.closest("button, a, [role=button]");
-    if ((!state || state.phase !== "spel") && knapp && knapp.matches(":focus-visible")) return;
+    const fore = document.activeElement;
+    const knapp = tabbedButton(e);
+    if ((!state || state.phase !== "spel") && knapp) return;
+    klickad = fore !== document.activeElement;
   }
-  if (pressKey(e.key)) e.preventDefault();
+  // En klickad knapp trycks inte igen, också när tangenten inte gör något.
+  if (pressKey(e.key) || klickad) e.preventDefault();
 });
 
 // pressKey gör det en tangent gör. Pekknapparna använder samma väg och
