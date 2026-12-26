@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"net"
 	"net/http"
 	"os"
@@ -145,6 +146,19 @@ func TestVaktareReload(t *testing.T) {
 	}
 
 	hup("v2")
+	// Tornet står i salen genast efter bytet, inte först när nästa fråga
+	// till tornen har gått (adopt frågar efter läget).
+	hall, _ := http.NewRequest("GET", base+"/ormtornet/torn", nil)
+	hall.Header.Set("Origin", testOrigin)
+	if resp, err := http.DefaultClient.Do(hall); err != nil {
+		t.Fatal(err)
+	} else {
+		b, _ := io.ReadAll(resp.Body)
+		resp.Body.Close()
+		if !strings.Contains(string(b), kodA) {
+			t.Fatalf("salen direkt efter bytet saknar tornet A: %s", b)
+		}
+	}
 	// Förbindelsen genom den gamla tornväktaren bryts; sidan återansluter.
 	ws.conn.SetDeadline(time.Now().Add(5 * time.Second))
 	if _, err := ws.ReadMessage(); err == nil {

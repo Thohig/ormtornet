@@ -6,6 +6,36 @@ spelar.
 
 ## 2026-12-26
 
+### Tre fel kring utläggningen
+
+Rättade efter ägarens klartecken, eftersom de rör utläggningen.
+
+- **Salen efter ett versionsbyte:** den nya tornväktaren tog över tornen
+  utan att fråga efter deras läge, så salen var tom i upp till fem
+  sekunder, och ett Kliv in då öppnade ett nytt torn i stället för det
+  som redan väntade. Nu frågar den genast (`adopt` i `vaktare_byte.go`).
+- **Utläggningens väntan:** `deploy/ormtornet-deploy` väntade 15 sekunder
+  på den nya versionen, men versionsbytet får ta upp till 52 när torn
+  startar eller stängs just då. Då gav utläggningen upp och lade tillbaka
+  den förra versionen mitt i bytet. Väntan är nu 60 sekunder, och slutar
+  som förut så snart den nya versionen svarar.
+- **En andra omladdning mitt i bytet** kunde döda den nya tornväktaren
+  innan den hade börjat ta emot signaler, och med den alla torn. Den tar
+  nu emot signalerna från början (`runVaktare` i `vaktare.go`).
+- **`deploy/ormtornet.service`** har fått `KillMode=mixed`. Vid
+  `systemctl stop` och `restart` fick varje torn annars två SIGTERM, en
+  från systemd och en från tornväktaren, och den andra avslutar tornet
+  genast utan stängningstiden.
+
+Tornväktarens del följer med nästa utläggning. Skriptet och
+tjänstefilen ligger på servern och byts bara när ägaren installerar dem
+där (`deploy/installera.sh`, eller filerna för hand och `systemctl
+daemon-reload`).
+
+`TestVaktareReload` kontrollerar nu att tornet står i salen direkt efter
+bytet. Skriptet är bara kontrollerat med `sh -n`, och tjänstefilen är
+inte provad mot systemd; ingen av dem är körd på servern.
+
 ### Två småsaker i tornväktaren
 
 - En förfrågan till ett torn kunde ha en kropp av vilken storlek som

@@ -286,9 +286,11 @@ bygg -> tornvaktaren -> publicera
   `restrict,command="/usr/local/bin/ormtornet-deploy"`. Skriptet läser
   programmet från stdin (högst 40 MB), kör `-version` och `-kontrollera`
   på det, lägger det i en ny versionsmapp, byter länken `aktuell` och gör
-  `reload`. Svarar `/ormtornet/halsa` inte med den nya versionen inom 15
+  `reload`. Svarar `/ormtornet/halsa` inte med den nya versionen inom 60
   sekunder läggs länken tillbaka och tornväktaren laddas om igen, och
-  jobbet misslyckas. Är programmet oförändrat händer ingenting, om inte
+  jobbet misslyckas. Väntan är längre än versionsbytet får ta (upp till
+  52 sekunder när torn startar eller stängs just då) och slutar så snart
+  den nya versionen svarar. Är programmet oförändrat händer ingenting, om inte
   tornväktaren har stannat: då startas den. Skriptet
   gör `restart`, som stoppar tornen, bara när tjänsten inte går eller
   inte svarar på hälsan på tre försök.

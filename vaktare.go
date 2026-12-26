@@ -847,6 +847,12 @@ func (v *vaktare) Close() {
 // runVaktare kör tornväktaren på addr. pages visar sidorna på allt utanför
 // /ormtornet/, för utvecklingen (dev.go); på servern är den nil.
 func runVaktare(addr string, cfg vaktareConfig, pages http.Handler) {
+	// Signalerna tas emot från början. Efter ett versionsbyte kan en
+	// SIGHUP till komma medan tornen tas över (utläggningen som lägger
+	// tillbaka den förra versionen): utan det här dödade den processen, och
+	// med den alla torn. Nu väntar den i kön tills tornväktaren lyssnar.
+	sigs := make(chan os.Signal, 2)
+	signal.Notify(sigs, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	v, err := newVaktare(cfg)
 	if err != nil {
 		log.Fatalf("tornväktaren: %v", err)
@@ -878,8 +884,6 @@ func runVaktare(addr string, cfg vaktareConfig, pages http.Handler) {
 		handler = mux
 	}
 	srv := &http.Server{Handler: handler, ReadHeaderTimeout: 10 * time.Second}
-	sigs := make(chan os.Signal, 1)
-	signal.Notify(sigs, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	go func() {
 		for sig := range sigs {
 			if sig == syscall.SIGHUP {

@@ -185,6 +185,14 @@ func (v *vaktare) adopt() (int, error) {
 	for _, ts := range st.Torn {
 		wg.Go(func() {
 			t := v.adoptOne(ts)
+			if t != nil && !t.stopping {
+				// Läget direkt, som när ett torn skapas: annars står tornet
+				// utan läge tills nästa fråga, och så länge är salen tom
+				// och ett kliv in öppnar ett nytt torn i stället.
+				if b, ok := askTower(t, "/moln/lage"); ok {
+					t.status = b
+				}
+			}
 			mu.Lock()
 			defer mu.Unlock()
 			if t != nil {

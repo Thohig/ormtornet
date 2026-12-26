@@ -14,6 +14,11 @@ Restart=always
 RestartSec=2
 # Tornen får en stund att säga till spelarna innan de stängs.
 TimeoutStopSec=30
+# Bara tornväktaren får SIGTERM av systemd; den stänger själv tornen
+# (Close i vaktare.go). Med förvalet fick också varje torn signalen, och
+# tornväktarens egen blev då tornets andra, som avslutar det genast utan
+# stängningstiden (main.go). Det som är kvar efter TimeoutStopSec dödas.
+KillMode=mixed
 DynamicUser=yes
 # Tornens uttag och vaktare.json vid versionsbytet. Mappen står kvar vid
 # reload, eftersom processen är densamma.

@@ -2,7 +2,7 @@
 # Tvingat kommando för användaren ormtornet-deploy (se authorized_keys).
 # Läser ett nytt program från stdin, kontrollerar det, lägger det i en egen
 # versionsmapp, flyttar länken aktuell dit och laddar om tornväktaren.
-# Svarar den inte med den nya versionen inom 15 sekunder läggs länken
+# Svarar den inte med den nya versionen inom 60 sekunder läggs länken
 # tillbaka och tornväktaren laddas om igen. Versioner som inget torn kör
 # längre tas bort. Är programmet oförändrat händer ingenting, om inte
 # tornväktaren har stannat: då startas den. docs/server.md, Utläggningen.
@@ -15,7 +15,12 @@ HALSA="${ORMTORNET_HALSA:-http://127.0.0.1:8790/ormtornet/halsa}"
 SYSTEMCTL="${ORMTORNET_SYSTEMCTL:-sudo -n /usr/bin/systemctl}"
 # Frågan om tjänsten går kräver inte root.
 AKTIV="${ORMTORNET_AKTIV:-/usr/bin/systemctl is-active --quiet ormtornet}"
-VANTA="${ORMTORNET_VANTA:-15}"
+# Längre än versionsbytet får ta: tornväktaren väntar upp till 15 sekunder
+# på torn som startar, 22 på torn som stängs och 15 på frågor som pågår
+# innan den byter sig (writeState i vaktare_byte.go). Med en kortare väntan
+# gav utläggningen upp och lade tillbaka den förra versionen mitt i bytet.
+# Väntan slutar så snart den nya versionen svarar.
+VANTA="${ORMTORNET_VANTA:-60}"
 MAX=40000000
 
 umask 022
