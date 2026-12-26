@@ -20,7 +20,10 @@ utan väg till salen. Bara en omladdning hjälpte.
   salen med ett besked. Tornets dunk tystnar.
 
 Provat genom att döda ett torn i runda 1: skärmen med Tillbaka stod där
-inom tre sekunder. Webbläsarprovet gav inga fynd.
+inom tre sekunder. Webbläsarprovet gav första gången samma fynd som
+tidigare i dag, att ett tryck på telefonen inte valde draget W i runda 8
+(draget var E), och inga fynd när det kördes om. Det fyndet fanns före
+ändringen och är fortfarande inte undersökt.
 
 ### Bara man själv får tillbaka sin vandrare
 
