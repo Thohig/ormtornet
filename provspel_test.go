@@ -315,3 +315,27 @@ func TestSunFasterWhenHalfGone(t *testing.T) {
 		t.Fatalf("bara en AI-spelare ute: solen sjönk %d", n)
 	}
 }
+
+// Kommer någon in igen (Tornet drar tillbaka) sjunker solen ett steg igen,
+// och då räknar också sunRoundsLeft med ett steg. Blir hälften borta en
+// gång till får de som är inne veta det på nytt.
+func TestSunFasterEndsWhenSomeoneReturns(t *testing.T) {
+	g, a, b := startTwo(t)
+	g.sun = 10
+	a.player.Status = statusOut
+	if n := g.sunStep(); n != 2 || g.sunRoundsLeft() != 3+4 {
+		t.Fatalf("hälften ute: steg %d, solen räcker %d rundor", n, g.sunRoundsLeft())
+	}
+	a.player.Status = statusIn // dragen in igen
+	if n := g.sunStep(); n != 1 {
+		t.Fatalf("alla inne igen: solen sjönk %d", n)
+	}
+	if n := g.sunRoundsLeft(); n != 10 {
+		t.Fatalf("alla inne igen: solen räcker %d rundor, inte 10", n)
+	}
+	a.player.Status = statusOut
+	logs(b)
+	if n := g.sunStep(); n != 2 || !containsPart(logs(b), g.data.Text("sol_fortare")) {
+		t.Fatalf("hälften ute igen: steg %d, och kortet ska komma en gång till", n)
+	}
+}

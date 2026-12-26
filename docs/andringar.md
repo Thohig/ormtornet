@@ -6,6 +6,23 @@ spelar.
 
 ## 2026-12-26
 
+### Solen räknas rätt när den slutar sjunka fortare
+
+Solen sjunker två handsbredder när minst hälften är ute eller döda. När
+Tornet drar tillbaka förde in någon igen sjönk solen åter ett steg, men
+tornet räknade resten av vandringen som om den sjönk två: AI-vandrarna
+gick ut för tidigt, ett nytt Tornet drar tillbaka nekades för tidigt,
+och kortet om ljuset i rummens lek räknade fel.
+
+- `sunStep` i `game.go` släcker nu `sunFaster` när villkoret inte längre
+  gäller, så `sunRoundsLeft` räknar med ett steg igen.
+- Blir hälften borta en gång till får de som är inne kortet om solen på
+  nytt. Det finns ingen text som säger att solen har saktat in.
+
+Ett nytt test, `TestSunFasterEndsWhenSomeoneReturns`. Texterna och
+spelarsidan är inte ändrade, så robotarna och webbläsarprovet är inte
+körda.
+
 ### Båda håller sig till samma motståndare efter en ömsesidig strid
 
 När två vandrare slog mot varandra mindes tornet bara för den ena att

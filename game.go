@@ -2146,6 +2146,10 @@ func (g *Game) sunStep() int {
 		}
 	}
 	if !human || float64(gone) < r.SolFortareAndel*float64(all) {
+		// Solen sjunker inte fortare längre, som när Tornet drar tillbaka
+		// har fört in någon som var ute: sunRoundsLeft räknar då med ett
+		// steg igen, och kortet visas på nytt om det händer en gång till.
+		g.sunFaster = false
 		return 1
 	}
 	if !g.sunFaster {
