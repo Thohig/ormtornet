@@ -206,7 +206,7 @@ ligger på servern:
 | Processorn | `CPUQuota=150%` | I tjänstefilen; serverns två processorer delas med Kille och reläet. |
 | Tornets livslängd | `-autostopp 10m`, `-autostopp-max 12h` och `-autostopp-lobby 30m` | Tio minuter utan spelare, och i lobbyn och slutet 30 minuter utan att någon människa gör något (docs/missbruk.md). |
 | Hård gräns | 24 timmar från start | Om autostoppet aldrig slår till. |
-| Origin | `https://thohig.github.io` | `-origins`, lokalt `http://localhost:8000`. Förbindelser utan Origin avvisas. |
+| Origin | `https://thohig.github.io`, och `ssh://kodbox` för textklienten i Kodbox | `-origins`, lokalt `http://localhost:8000`. Förbindelser utan Origin avvisas. |
 
 Origin stoppar andra webbplatser men inte skript utanför en webbläsare.
 Gränserna per IP-adress är skyddet mot dem. Serverns adress står öppet i
@@ -311,7 +311,7 @@ bygg -> tornvaktaren -> publicera
 
 | Fil | Hamnar i | Gör |
 |---|---|---|
-| `ormtornet.service` | `/etc/systemd/system/` | Kör `/opt/ormtornet/aktuell/ormtornet -vaktare -addr 127.0.0.1:8790 -origins https://thohig.github.io` med `DynamicUser`, `StateDirectory=ormtornet`, `RuntimeDirectory=ormtornet` (700), `ExecReload=kill -HUP $MAINPID`, minnesgränserna ovan och samma skydd som Killes tjänst. Startar först när `aktuell` finns. |
+| `ormtornet.service` | `/etc/systemd/system/` | Kör `/opt/ormtornet/aktuell/ormtornet -vaktare -addr 127.0.0.1:8790 -origins https://thohig.github.io,ssh://kodbox` med `DynamicUser`, `StateDirectory=ormtornet`, `RuntimeDirectory=ormtornet` (700), `ExecReload=kill -HUP $MAINPID`, minnesgränserna ovan och samma skydd som Killes tjänst. Startar först när `aktuell` finns. |
 | `ormtornet-deploy` | `/usr/local/bin/` | Det enda utläggningsnyckeln får köra. |
 | `installera.sh` | körs en gång | Som Killes: användaren, mapparna, sudo-regeln och tjänsten. Rör inte Caddy, men säger till om Caddy inte skickar `/ormtornet` vidare. Går att köra igen. |
 

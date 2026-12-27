@@ -8,7 +8,7 @@ ConditionPathExists=/opt/ormtornet/aktuell/ormtornet
 # aktuell är en länk till versionsmappen (deploy/ormtornet-deploy). Vid
 # reload byter tornväktaren sig själv mot programmet som länken pekar på
 # nu, och tornen kör vidare på sin version.
-ExecStart=/opt/ormtornet/aktuell/ormtornet -vaktare -addr 127.0.0.1:8790 -origins https://thohig.github.io
+ExecStart=/opt/ormtornet/aktuell/ormtornet -vaktare -addr 127.0.0.1:8790 -origins https://thohig.github.io,ssh://kodbox
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=always
 RestartSec=2
