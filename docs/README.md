@@ -14,7 +14,8 @@ root are in English. The list says what every document is about.
 - [att-gora.md](att-gora.md): what is to be tried and adjusted, what
   remains of the proposals, and new ideas. Nothing there is decided.
 - [andringar.md](andringar.md): what is new, newest first, with November
-  2026 in [andringar/2026-11.md](andringar/2026-11.md).
+  2026 in [andringar/2026-11.md](andringar/2026-11.md) and December 2026 in
+  [andringar/2026-12.md](andringar/2026-12.md).
 - [ideer.md](ideer.md): ideas for future expansion, brainstormed
   2026-11-25. Nothing is decided.
 - [klasserna-efter-matningen.md](klasserna-efter-matningen.md): Strength 1
