@@ -6,16 +6,19 @@ spelar.
 
 ## 2027-01-01
 
-### Förslag: alla spelkort och tecknens ikoner i en ny stil
+### Nya bilder på alla spelkort, och nya ikoner
 
-Bara en skiss, inget i spelet är ändrat.
-
-- Alla 99 motiv och sex ikoner (liv, skatt, Kraft, Försvar, drycker och
-  döden) står bredvid dagens på
-  [skisser/spelkort-inkscape.html](skisser/spelkort-inkscape.html).
-- Motiven är `.svg`-filer i `docs/skisser/spelkort-inkscape/`, att ändra i
-  Inkscape. `rita.py` där ritade första utkastet och rör inte en fil som
-  finns. `verktyg/rensa-motiv.py` gör om filerna till kortens format.
+- Alla 99 motiv är omritade: samma saker som förut, men större och med
+  kraftigare kant, skugga och glans, så att de syns bättre, också som
+  minikort. Klasskorten och föremålskorten har samma bilder.
+- Ormen vaknar visar ormens huvud i mörkret i stället för bara två ögon.
+  Döden har en dödskalle bredvid den släckta facklan.
+- Ikonerna bland tecknen (liv, skatt, Kraft, Försvar och drycker) och
+  döden har grövre former. Skatten är ett stort mynt i stället för en
+  stapel.
+- Motiven är `.svg`-filer i `modeller/kort/`, att ändra i Inkscape.
+  `verktyg/rensa-motiv.py` gör `web/kortmotiv.js` av dem, och ett test
+  säger till om ett motiv saknas.
 
 ### Dokumentet om Blender stämmer
 

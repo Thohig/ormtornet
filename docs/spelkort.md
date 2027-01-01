@@ -73,9 +73,10 @@ i stället för tre:
 
 ## Korten
 
-91 motiv, uppdaterat 2026-12-15. De står i `cardImages` i
-`spelkort.go` och ritas i `web/kort.js`; alla syns i
-`verktyg/kortbilder.html`.
+99 motiv, alla omritade 2027-01-01. De står i `cardImages` i
+`spelkort.go`, och varje motiv är en fil i `modeller/kort/` som ändras i
+Inkscape. Efter en ändring görs `web/kortmotiv.js` om med
+`python3 verktyg/rensa-motiv.py`. Alla syns i `verktyg/kortbilder.html`.
 
 **Ormkorten (3).** Ormen sover, Ormen rör sig och Ormen vaknar (stort,
 för alla).

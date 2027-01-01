@@ -1356,7 +1356,9 @@ texts have no placeholders; other texts have ones such as `{namn}`,
   header lists the cases and the tower flags each one needs.
 - `verktyg/molnprov.mjs` the cloud test: many towers on a tower keeper on
   your own computer (see The cloud test)
-- `verktyg/kortbilder.html` shows all the pictures of the game cards and class cards
+- `verktyg/kortbilder.html` shows all the pictures of the game cards and class cards, and the icons
+- `verktyg/rensa-motiv.py` makes `web/kortmotiv.js` from the pictures in
+  `modeller/kort/`, which are changed in Inkscape
 - `lang.go` the languages: the translations in `data/en/` are laid over the Swedish texts
 - `tvasprak.go` every wanderer their own language: the data with both languages as markers, and the language that is chosen when something is sent
 - `web/texter.js` the texts of the pages: `t()`, `applyTexts()` and the change of language
@@ -1409,8 +1411,11 @@ texts have no placeholders; other texts have ones such as `{namn}`,
   - `audio.js` all the sound, made with the Web Audio API, including the
     storm in the intro, and the volume and the music that the player
     chooses
-  - `kort.js` the pictures of the game cards and class cards, drawn as
-    SVG, and the mini cards
+  - `kort.js` the game cards' and class cards' pictures as SVG, the icons
+    and the mini cards
+  - `kortmotiv.js` the pictures themselves, made by
+    `verktyg/rensa-motiv.py` from `modeller/kort/*.svg` (do not touch it by
+    hand)
   - `bilder/` the tower in the intro and behind the hall, rendered in
     Blender by `verktyg/rendera-introt.py` (do not touch them by hand)
   - `style.css` the look

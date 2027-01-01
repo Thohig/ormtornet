@@ -16,7 +16,7 @@ säger hur. Resten är inte byggt och inte bestämt.
 | Inredningen | Ritas i kod |
 | Fällorna och föremålen på figuren | Ritas i kod; föremålen sitter i figurernas fästpunkter |
 | Murar, golv, dörrar, portar | Ritas i kod, som förslaget säger |
-| Spelkortens bilder | SVG; provet med renderade motiv är inte gjort |
+| Spelkortens bilder | SVG, omritade 2027-01-01 (`modeller/kort/`); provet med renderade motiv är inte gjort |
 
 Skulpturen `modeller/figurer/ormtornet-skulptur.blend` (146 MB) och
 figurernas `.blend`-filer ligger utanför git. I repot finns skripten i
@@ -48,7 +48,7 @@ kartan eller spelkorten i repot.
 | Ormen och guldhögen | `modeller.ts` (`orm`), `karta.ts` (`guldhog`) | Ringar längs en bana, med andning och uppvaknande |
 | Fällorna som har slagit till | `modeller.ts` (`falla`) | Galler, hål och stenar |
 | Socklarna | `modeller.ts` (`miniatyr`) | En rund sockel av tenn med en kant i färgen |
-| Spelkortens bilder, 91 motiv | `web/kort.js` | Små SVG:er i jordfärger på pergament, utan text |
+| Spelkortens bilder, 99 motiv | `modeller/kort/` | Små SVG:er i jordfärger på pergament, utan text |
 | Tornet i lobbyn | `lobbyScene` i `web/app.js` | En SVG-siluett med lyktor |
 
 Några saker i hur koden är byggd avgör hur Blender kan passa in:
@@ -101,7 +101,7 @@ Blender kan rendera modellerna till bilder: ormen på guldhögen, en
 varelse i fackelsken, en dryck. Det skulle ge korten samma figurer som
 kartan. Men det finns skäl att vänta:
 
-- De 91 motiven i `web/kort.js` är små SVG:er i en egen stil, platta
+- De 99 motiven i `modeller/kort/` är små SVG:er i en egen stil, platta
   former i jordfärger på pergament. Renderade bilder skulle se ut som
   något annat, och alla måste göras om för att korten ska se ut som en
   lek.

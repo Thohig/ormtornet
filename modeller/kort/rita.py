@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Ritar första utkastet av spelkortens motiv som .svg, att ändra i Inkscape.
+"""Ritade första utkastet av spelkortens motiv som .svg, att ändra i Inkscape.
+Ett nytt motiv kan börja här, med delarna i delar.py.
 
-  python3 docs/skisser/spelkort-inkscape/rita.py            bara dem som saknas
-  python3 docs/skisser/spelkort-inkscape/rita.py svard sol  skriver över dem
+  python3 modeller/kort/rita.py            bara dem som saknas
+  python3 modeller/kort/rita.py svard sol  skriver över dem
 
 En fil som finns rörs inte utan att namnges, så att det som är ändrat för
 hand i Inkscape står kvar. Kör sedan verktyg/rensa-motiv.py."""

@@ -94,8 +94,8 @@ Byggt 2026-12-14 i två steg, som förslaget.
 - Livet är ett hjärta, och döden en dödskalle i stället för kortets
   släckta fackla, som inte gick att läsa i 18 punkter. Hjärtat blinkar
   när livet är lågt, utom för den som har valt mindre rörelse.
-- Guldet, svärdet, skölden och drycken har egna ikoner i `IKONER` i
-  `web/kort.js` med grova linjer; kortens bilder hade för tunna linjer.
+- Guldet, svärdet, skölden och drycken har egna ikoner
+  (`modeller/kort/ikon_*.svg`, omritade 2027-01-01) med grova linjer; kortens bilder hade för tunna linjer.
   Kompassen, pendeln och ögat ritas som på korten, utan ljuset bakom.
   Pendeln är svag i liten storlek.
 - Märket står under tecknet och glider nedåt, eftersom tecknen sitter

@@ -130,8 +130,8 @@ men tar tid att fälla och ger mycket guld.
   dör, `bok` och vikten.
 - En form i `klient/src/modeller.ts` (fältet `modell` kan låna en
   befintlig form tills en egen finns), och `web/iso/iso.js` byggs om.
-- En kortbild i `web/kort.js` och motivet i `cardImages` i
-  `spelkort.go`.
+- En kortbild i `modeller/kort/` (`verktyg/rensa-motiv.py`) och motivet i
+  `cardImages` i `spelkort.go`.
 - Simulering med 1000 vandringar före och efter: döda, guld per vandrare
   och hur ofta varje varelse fälls.
 

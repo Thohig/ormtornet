@@ -2,30 +2,55 @@ package main
 
 import (
 	"encoding/json"
-	"regexp"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
 )
 
-// web/kort.js ritar alla motiv servern känner (cardImages), och inga fler.
+// web/kortmotiv.js har alla motiv servern känner (cardImages), och inga
+// fler, och varje motiv och ikon har sin källa i modeller/kort/.
 func TestCardImagesDrawn(t *testing.T) {
-	raw, err := webFS.ReadFile("web/kort.js")
+	raw, err := webFS.ReadFile("web/kortmotiv.js")
 	if err != nil {
 		t.Fatal(err)
 	}
-	var drawn []string
-	for _, m := range regexp.MustCompile(`BILDER\.([a-z_]+) =`).FindAllStringSubmatch(string(raw), -1) {
-		drawn = append(drawn, m[1])
+	_, obj, _ := strings.Cut(string(raw), "const KortMotiv = ")
+	var motiv struct{ Bilder, Ikoner map[string]string }
+	if err := json.Unmarshal([]byte(strings.TrimSuffix(strings.TrimSpace(obj), ";")), &motiv); err != nil {
+		t.Fatal(err)
+	}
+	var drawn, want []string
+	for b, s := range motiv.Bilder {
+		if s == "" {
+			t.Errorf("motivet %q är tomt", b)
+		}
+		drawn = append(drawn, b)
+		want = append(want, b+".svg")
+	}
+	for b := range motiv.Ikoner {
+		want = append(want, "ikon_"+b+".svg")
+	}
+	files, err := filepath.Glob("modeller/kort/*.svg")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range files {
+		files[i] = filepath.Base(files[i])
+	}
+	slices.Sort(files)
+	slices.Sort(want)
+	if !slices.Equal(files, want) {
+		t.Error("web/kortmotiv.js stämmer inte med modeller/kort/: kör python3 verktyg/rensa-motiv.py")
 	}
 	for _, b := range cardImages {
 		if !slices.Contains(drawn, b) {
-			t.Errorf("web/kort.js ritar inte %q", b)
+			t.Errorf("web/kortmotiv.js har inte %q", b)
 		}
 	}
 	for _, b := range drawn {
 		if !slices.Contains(cardImages, b) {
-			t.Errorf("web/kort.js ritar %q, som inte står i cardImages", b)
+			t.Errorf("web/kortmotiv.js har %q, som inte står i cardImages", b)
 		}
 	}
 }

@@ -254,7 +254,7 @@ func (g *Game) roundCardsOf(p *Player) []gameCard {
 	return cards
 }
 
-// cardImages är motiven web/kort.js kan rita (BILDER i kort.js). Ett
+// cardImages är motiven web/kort.js kan rita (web/kortmotiv.js). Ett
 // motiv i data/ som inte finns här ritas som facklan; kontrollen av
 // datafilerna säger till (validate.go).
 var cardImages = []string{

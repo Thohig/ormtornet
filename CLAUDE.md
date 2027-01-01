@@ -77,7 +77,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
     nästa kort står lika stora till vänster om det, i
     **raden** (`renderRow` i `web/app.js`), och resten av rundans kort
     som **minikort** (`spelkort.go`,
-    `showRoundCard` i `web/app.js`, bilderna i `web/kort.js`, ordningen
+    `showRoundCard` i `web/app.js`, bilderna i `modeller/kort/`, som
+    `verktyg/rensa-motiv.py` gör `web/kortmotiv.js` av, ordningen
     under `spelkort` i `data/texter.json`). **Ormkortet** är spelkortet
     när du tar en näve,
   - **det stora kortet** mitt på kartan (`#storkort`): **uppvaknandet**,
