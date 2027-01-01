@@ -6,6 +6,16 @@ spelar.
 
 ## 2027-01-01
 
+### Skiss: figurernas storlek
+
+Bara en skiss, inget i spelet är ändrat.
+
+- [skisser/figurernas-storlek.html](skisser/figurernas-storlek.html) visar
+  vandrarna och varelserna i dagens storlek och 1,2, 1,35 och 1,5 gånger
+  större, ritade av spelets egen karta i samma skala som på datorn och
+  telefonen, i en strid, bland möbler, med åtta vandrare och i
+  skattkammaren.
+
 ### Utkast: ormens huvud ur Blender
 
 Bara en skiss, inget i spelet är ändrat.
