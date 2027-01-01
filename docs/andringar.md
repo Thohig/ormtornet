@@ -18,6 +18,8 @@ spelar.
   bredvid.
 - Den har ett eget spelkort, står i boken och i guldboken, och lånar
   ynglets figur på kartan, mörkare.
+- En fälld varelse "ligger på golvet och rör sig inte". Förut stod det
+  "ligger fälld", som blev fel för "det smala svarta".
 - Regelversionen är nu 6, så rekorden i annalerna från i går och förut
   märks äldre regler.
 

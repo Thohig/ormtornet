@@ -1003,7 +1003,7 @@
       "{varelse} är borta."
     ],
     "har_varelse_falld": [
-      "{varelse} ligger fälld på golvet."
+      "{varelse} ligger på golvet och rör sig inte."
     ],
     "har_vandrare": [
       "{namn} står i rummet och ser på dig."
