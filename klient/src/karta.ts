@@ -508,7 +508,9 @@ export class IsoKarta {
     // Ormens och guldhögens filer hämtas när vandringen börjar, så att de
     // finns när någon når kammaren. Kommer de senare byggs kammaren om.
     const orm = state.phase === "spel" || state.phase === "slut" ? M.ormNyckel() + M.rumsNyckel("guldhogen") : "";
-    const nyckel = this.storleken + "|" + (slutet ? 1 : 0) + "|" + morker + "|" + (rum.some((r) => r.k === "kammare") ? orm : "") + "|" +
+    // Möblerna ur Blender hämtas när ett rum har någon av dem.
+    const mobler = rum.some((r) => (r.in || []).some((n) => I.UR_BLENDER.has(n))) ? M.rumsNyckel("moblerna") : "";
+    const nyckel = this.storleken + "|" + mobler + "|" + (slutet ? 1 : 0) + "|" + morker + "|" + (rum.some((r) => r.k === "kammare") ? orm : "") + "|" +
       rum.map((r) => [r.x, r.y, r.d.map(Number).join(""), r.k, r.exit, r.stangd ? 1 : 0, (r.in || []).join("+"), r.kista ? 1 : 0, r.rasat ? 1 : 0].join(",")).join(";");
     if (nyckel !== this.tornNyckel) {
       this.tornNyckel = nyckel;
@@ -727,7 +729,7 @@ export class IsoKarta {
         }
       });
       if (r.k === "kammare") this.byggKammare(r);
-      (r.in || []).forEach((namn) => I.bygg(namn, inreda, r.x * S, r.y * S, S, r.x * 31 + r.y * 17 + 1));
+      (r.in || []).forEach((namn) => this.urBlender("moblerna", namn, r.x * S, r.y * S, 0x15130f) || I.bygg(namn, inreda, r.x * S, r.y * S, S, r.x * 31 + r.y * 17 + 1));
       // Kistan med två lås och ett ras syns på kartan (docs/smasakerna.md).
       if (r.kista) I.bygg("kista", inreda, r.x * S, r.y * S, S, r.x * 13 + r.y * 7 + 3);
       if (r.rasat) I.bygg("ras", inreda, r.x * S, r.y * S, S, r.x * 11 + r.y * 5 + 2);

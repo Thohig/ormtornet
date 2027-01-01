@@ -6,6 +6,12 @@ spelar.
 
 ## 2027-01-01
 
+### Brunnen, altaret, ässjan och trappan är byggda på nytt
+
+- De fyra möblerna är byggda i Blender av stenblock, med rep och hink på
+  brunnen, duk och ljus på altaret, glöd och kåpa på ässjan och ett räcke
+  på trappan. De står på samma platser som förut.
+
 ### Damm när en varelse dyker upp
 
 - Damm och grus yr upp kring en varelse som dyker upp, så att ögonblicket

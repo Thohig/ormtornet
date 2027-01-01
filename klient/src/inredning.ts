@@ -119,6 +119,10 @@ function lykta(v: Verktyg, x: number, z: number): void {
   v.lada("jarn", 0.22, 0.04, 0.22, x + 0.36, 1.17, z);
 }
 
+// Möblerna som finns i moblerna.glb (modeller/rummen/bygg.py), på samma
+// platser som här. Formerna nedan ritas tills filen har laddats.
+export const UR_BLENDER = new Set(["brunn", "altare", "trappa", "assja"]);
+
 // bygg lägger inredningen namn i rummet med hörnet (ox, oz).
 export function bygg(namn: string, lagg: Lagg, ox: number, oz: number, S: number, fro: number): void {
   const v = verktyg(lagg, ox, oz, fro);
