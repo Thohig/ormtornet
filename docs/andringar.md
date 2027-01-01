@@ -14,6 +14,15 @@ spelar.
   längre varelsen, ormens huvud eller de dragna korten i skattkammaren.
   Den sjätte har flyttat lite bakåt för att ge plats.
 
+### Skiss: gå utan pilar
+
+Bara en skiss, inget i spelet är ändrat.
+
+- [skisser/utan-pilar.html](skisser/utan-pilar.html) visar dagens pilar vid
+  dörrarna och tre andra sätt att välja väg, på spelets egen karta: dörren
+  lyser, rummet bakom lyser, eller ett styrkors i hörnet. Det går att
+  trycka i alla, på telefonen och datorn, med okända rum, strid och mörker.
+
 ### Skiss: fem ormar ur Blender
 
 Bara en skiss, inget i spelet är ändrat.
