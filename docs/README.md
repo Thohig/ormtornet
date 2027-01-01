@@ -22,10 +22,9 @@ root are in English. The list says what every document is about.
 - [ideerna-utvarderade.md](ideerna-utvarderade.md): every open idea tried
   against the code and the decisions, with what could be struck and what is
   worth considering (proposal 2027-01-01, not decided).
-- [fem-ideer.md](fem-ideer.md): a plan in nine steps for the five ideas worth
-  considering: symbols for the colour-blind, traces of earlier wanderings,
-  rooms that remember fights, the thieving snake and marks on the wall
-  (proposal 2027-01-01, not decided).
+- [fem-ideer.md](fem-ideer.md): symbols for the colour-blind and the
+  thieving snake, in four steps (chosen 2027-01-01). The other three ideas
+  in the original proposal were struck.
 - [ideer.md](ideer.md): ideas for future expansion, brainstormed
   2026-11-25. Nothing is decided.
 - [klasserna-efter-matningen.md](klasserna-efter-matningen.md): Strength 1

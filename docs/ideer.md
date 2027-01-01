@@ -16,6 +16,11 @@ redan finns eller går emot ett beslut) eller *inaktuell*. Idéer från
 Alla öppna idéer är utvärderade 2027-01-01, med förslag på vad som kan
 strykas: [ideerna-utvarderade.md](ideerna-utvarderade.md).
 
+Strukna av ägaren 2027-01-01: idé 2, rum som minns strider (rummet där
+någon dog minns det redan, docs/den-dodes-guld.md), 6, falska spår, och
+12, spår av tidigare vandringar. Skälen står under Valt bort i
+[att-gora.md](att-gora.md).
+
 Byggt: idé 5, fällor man lägger själv (gillret, 2026-12-15), 7, ett pris på huvudet (som en av händelserna mellan
 vandrarna, docs/handelser.md), 14, föremålen med två sidor
 (docs/tva-sidor.md), 15, kombinationerna (docs/kombinationer.md), och 17,
@@ -30,11 +35,6 @@ sedan 2026-12-13, när spelledaren, värdsidan och de invigda togs bort
 1. **Våningar.** En trappa leder ner till en mörkare våning med mer guld
    och farligare varelser. Det ger ett val mellan att gå djupare och att
    hinna ut. *Stort.* Källarvalven är redan en sorts våning under tornet.
-2. **Rum som minns.** *Delvis byggt: rummet där någon dog minns det
-   (docs/den-dodes-guld.md).* Ett rum där någon har slagits eller dött
-   ändrar sin beskrivning: blod på golvet, en trasig sköld. Man kan läsa
-   vad som hänt utan att någon berättar. Resten, striderna, kan läggas
-   till i rumskortet (`here.go`).
 3. **Tornets tema.** Ett frö med ett tema, som "det drunknade tornet"
    med vatten och rost eller "det brända" med aska och värme, ger andra
    rumsbeskrivningar, fällor och bilder. Det mesta skulle ligga i
@@ -52,11 +52,6 @@ sedan 2026-12-13, när spelledaren, värdsidan och de invigda togs bort
 
 ## Vandrarna mot varandra
 
-6. **Falska spår.** Ett föremål som lämnar spår åt fel håll. Spåren i
-   rummet finns kvar (kortet Spåren), så det går att bygga på dem.
-   Märken på väggen i [att-gora.md](att-gora.md) är ett annat sätt att
-   lura. Fällan Rösterna, ett falskt ljud från ett grannrum, hörde hit
-   men är *inaktuell*: inget hörs från andra rum längre.
 8. **Byteshandel.** När två möts kan de byta föremål eller guld. Det är
    ett utbyte, inte samarbete, och kan vara en lögn. Hit hör också att
    släppa ett föremål med flit
@@ -69,12 +64,6 @@ sedan 2026-12-13, när spelledaren, värdsidan och de invigda togs bort
 10. **Fler ormar.** Ormen är olika varje vandring, med olika lynnen och
     regler för näven: en som vaknar av ljud, en som vaknar av ljus, en som
     räknar guldet. *Stort:* mycket text och många regler.
-12. **Spår av tidigare vandringar.** Ekona (breven till 2026-12-13)
-    kommer från förra kvällens vandrare, med deras namn och vad de gjorde,
-    så att tornet minns mellan vandringarna. I dag är ekona fasta texter.
-    Lättare nu än när idén skrevs: tornväktaren sparar redan utfallen för
-    annalerna (`vaktare_annaler.go`).
-
 ## Kvällen och slutet
 
 16. **En kampanj.** Tre vandringar i rad i samma torn, där kartan, den

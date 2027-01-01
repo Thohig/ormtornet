@@ -121,8 +121,9 @@ står nu under idé 8, byteshandel, i [ideer.md](ideer.md).
 ## Nya idéer
 
 Utvärderade 2027-01-01, med förslag på vad som kan strykas:
-[ideerna-utvarderade.md](ideerna-utvarderade.md). Planen för de fem som är
-värda att överväga står i [fem-ideer.md](fem-ideer.md).
+[ideerna-utvarderade.md](ideerna-utvarderade.md). Av de fem som var värda
+att överväga byggs två, symbolerna och tjuvormen
+([fem-ideer.md](fem-ideer.md)); de andra tre är strukna.
 
 ### Spelet
 
@@ -141,12 +142,6 @@ porten) passar inte längre och står under Valt bort längst ned.
 
 Spelmekaniker (förslag 2026-11-22):
 
-- **Märken på väggen:** var och en kan rita ett av tre märken i rummet:
-  fara, skatt eller vägen ut. Den som kommer in efteråt ser det på
-  rumskortet och på kartan. I en individuell tävling mest ett sätt att
-  lura de andra. Hör ihop med idé 6, falska spår, i
-  [ideer.md](ideer.md). Passar bara det egna: man ser märket i rummet
-  man står i.
 - **Altaret:** offra guld för ett liv eller en handsbredd sol. Ju djupare
   in, desto bättre byte. *Tveksam* sedan 2026-12-19: rummens lek har
   redan källan och den torra nischen (ett liv), offerskålen (guld mot
@@ -212,6 +207,10 @@ Nytt föremål (förslag 2026-11-22):
   2026-11-22. Kartan är 3D snett ovanifrån
   ([isometrisk.md](isometrisk.md)).
 
+- **Rum som minns strider** (idé 2), **spår av tidigare vandringar**
+  (idé 12) och **märken på väggen** med **falska spår** (idé 6): strukna
+  av ägaren 2027-01-01, när de andra två i [fem-ideer.md](fem-ideer.md)
+  valdes att byggas.
 - **Det som hörs i andra rum** (2026-12-19): man vet bara det man ser
   själv sedan 2026-12-16 ([bara-det-egna.md](bara-det-egna.md)), och
   ljuden genom väggarna och varslen är borta. Därför passar de här inte

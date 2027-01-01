@@ -2,8 +2,9 @@
 
 Förslag 2027-01-01, på ägarens begäran. Alla 24 öppna idéer i
 [ideer.md](ideer.md) (med nummer) och [att-gora.md](att-gora.md) är
-prövade mot koden och besluten. **Inget är struket än**; det väntar på
-ägarens ja.
+prövade mot koden och besluten. Av de fem som var värda att
+överväga valde ägaren samma dag att bygga 1 och 4 och stryka 2, 3 och 5.
+**De elva under Kan strykas är inte strukna än**; de väntar på ägarens ja.
 
 Tre beslut avgör det mesta: man vet bara det man ser själv
 ([bara-det-egna.md](bara-det-egna.md)), spelet är en individuell tävling
@@ -23,7 +24,7 @@ I den ordning jag föreslår dem:
 | 4 | **Tjuvormen** | En varelse som tar guld i stället för liv. Ger en ny sorts strid, där man jagar i stället för att fly. Kräver en ny regel i `monster.go` och en mätning. | mellan |
 | 5 | **Märken på väggen**, med **falska spår** (6) | Ett sätt att lura de andra som syns bara i rummet. De två idéerna gör samma sak och bör bli en. Ger mest med flera människor i tornet. | mellan |
 
-Planen för alla fem står i [fem-ideer.md](fem-ideer.md).
+Planen för 1 och 4 står i [fem-ideer.md](fem-ideer.md).
 
 ## Kan strykas
 
@@ -58,5 +59,3 @@ Bra idéer, men inte nu:
 ## Att bestämma
 
 1. Ska de elva strykas? De flyttas då till Valt bort med skälet i en rad.
-2. Vilken av de fem ska få ett eget förslag först? Jag föreslår
-   symbolerna för färgblinda.
