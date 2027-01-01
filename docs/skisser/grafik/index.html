@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Skiss: fem förbättringar av grafiken</title>
+<!--
+  Skiss: fem förslag på kartans grafik bredvid dagens, ritade av spelets egen
+  karta. Inget här är med i spelet. Modellerna byggs av
+  modeller/forslag/bygg.py (Blender) och är inte incheckade. Kör den och node docs/skisser/grafik/bygg.mjs,
+  servera repots rot och öppna /docs/skisser/grafik/
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #0f0c09; color: #e8dcc4; font: 15px/1.35 Georgia, serif; }
+  body { display: flex; flex-direction: column; height: 100vh; }
+  header { padding: 10px 14px 8px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+  header div { display: flex; flex-wrap: wrap; gap: 5px; }
+  header p { margin: 0; flex-basis: 100%; }
+  button { font: inherit; padding: 5px 11px; background: #2c241b; color: #e8dcc4; border: 1px solid #5a4a36; border-radius: 4px; cursor: pointer; }
+  button.vald { background: #6a5232; border-color: #c8a060; }
+  main { flex: 1; min-height: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 6px; padding: 0 6px 6px; }
+  main.tva { grid-template: 1fr 1fr / 1fr; }
+  main.tva figure:nth-child(n+3) { display: none; }
+  figure { margin: 0; position: relative; overflow: hidden; border: 1px solid #3a2f22; min-width: 0; min-height: 0; }
+  .karta { position: absolute; inset: 0; }
+  canvas { display: block; }
+  figcaption { position: absolute; left: 12px; top: 9px; max-width: 46%; text-shadow: 0 0 4px #000, 0 0 4px #000; pointer-events: none; }
+  figcaption b { display: block; font-size: 18px; }
+  .isokompass, .isokant, .isoram, .isodorrar, .isobakom { display: none !important; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/klient/node_modules/three/build/three.module.js",
+  "three/examples/jsm/": "/klient/node_modules/three/examples/jsm/",
+  "three/addons/": "/klient/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header><div id="delar"></div><div id="val"></div><p id="om"></p></header>
+<main></main>
+<script type="module" src="skiss.js"></script>
+</body>
+</html>

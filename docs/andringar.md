@@ -6,6 +6,12 @@ spelar.
 
 ## 2027-01-01
 
+### Skiss: fem förslag på grafiken
+
+- `docs/skisser/grafik/` visar ljusare figurer, en egen tjuvorm, en ny
+  guldhög, möbler ur Blender och varelser som syns bättre när de dyker
+  upp, bredvid dagens. Inget av det är med i spelet.
+
 ### Större figurer på kartan
 
 - Vandrarna och varelserna är 1,35 gånger större, så att de syns bättre
