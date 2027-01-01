@@ -155,7 +155,7 @@ punkten stryks i att-gora.md. Ägaren provar innan nästa.
 | 4 | Webbläsarprovet i Firefox och WebKit (byggt 2027-01-01; Firefox inte kört, den startar inte på utvecklingsdatorn) | ja: Enter efter musikknappen |
 | 5 | Mobilvyn i simulatorn (byggt 2027-01-01), sedan ägarens telefon | ja: två fel i mobilvyn |
 | 6 | Molnprovet (byggt 2027-01-01) | nej |
-| 7 | Webbläsarprovet på en belastad dator | nej |
+| 7 | Webbläsarprovet på en belastad dator (byggt 2027-01-01) | nej |
 | 8 | Mätningen av klasserna | inte utan ett eget beslut |
 
 Ordningen är vald så att felen som spelare kan se kommer först, och så

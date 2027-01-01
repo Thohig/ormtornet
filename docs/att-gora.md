@@ -111,11 +111,6 @@ Inte provat:
   folder"). Enter på en knapp med fokus och mellanslag efter ett musklick
   är provade i Chromium och WebKit.
 
-Aldrig belagt i buggjakten:
-
-- Varför webbläsarprovets tidsberoende kontroller faller när datorn är
-  hårt belastad.
-
 ### Väntar på ägaren
 
 Inget från steg 9 i [smasakerna.md](smasakerna.md): repot har

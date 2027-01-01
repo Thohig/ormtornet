@@ -6,6 +6,29 @@ spelar.
 
 ## 2027-01-01
 
+### Webbläsarprovet klarar en belastad dator
+
+Bara provet är ändrat, inte spelet.
+
+- **Orsaken:** rundorna var åtta sekunder. Bromsas sidorna hinner de ta
+  slut innan provet har valt något, och vandringen är över mitt i en
+  kontroll. Med åtta gångers broms valde telefonen ett enda drag på hela
+  vandringen, och med sexton kom falska fynd.
+- Rundorna är nu 20 sekunder, men går vidare så fort alla har valt. Att
+  Redo eller nuet saknas räknas bara medan lobbyn eller vandringen pågår.
+  Provet ger upp när vandringen har stått stilla i två minuter, inte
+  efter fem minuter.
+- `BROMSA=8` framför kommandot gör sidorna åtta gånger långsammare. Provet
+  är grönt med 1, 8 och 16, och telefonen väljer åtta drag i alla tre.
+- De tre gamla fynden kom aldrig fram exakt som de stod. Att nuet saknades
+  och att fem minuter inte räckte kan de nya reglerna inte längre ge av
+  bara tröghet. Det tredje, kortvisningen som låg över en knapp, hade
+  redan en regel för att vandringen tar slut.
+- I WebKit på engelska klagade provet på språkknappen när den stod på samma
+  rad som ett besked. Det är rättat.
+
+Steg 7 i [att-gora-i-steg.md](att-gora-i-steg.md).
+
 ### Molnprovet med 20 torn, och när det är fullt
 
 Kört på den egna datorn, aldrig mot servern. Inget i spelet ändras.

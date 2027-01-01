@@ -1714,7 +1714,11 @@ does not count as a finding, and the test presses the key instead. A click
 that does not go through in ten seconds, for instance on a wanderer on the
 end screen, becomes a finding that says what lay over it or why. With `en`
 the wandering is played in English. It exits with 1 if something was found
-and takes a couple of minutes. It is also run at every push, as the job
+and takes a minute or two. It does not give up after a certain time but when
+the wandering has stood still for two minutes. With `BROMSA=8` in front of
+the command the pages run eight times slower (Chromium only), as on a
+computer with a lot to do; the test should find nothing then either. It is
+also run at every push, as the job
 `webbprov` in Kontroll (`.github/workflows/kontroll.yml`), and if it finds
 something the pictures are saved as the artifact `webbprov` for two weeks.
 

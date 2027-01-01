@@ -33,6 +33,9 @@ const rot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const mapp = path.resolve(process.argv[2] || "webbprov");
 const sprak = process.argv[3] || "sv";
 const motor = process.argv[4] || "chromium";
+// BROMSA=6 gör sidorna sex gånger långsammare, som på en belastad dator
+// (bara Chromium). Provet ska vara grönt då också.
+const broms = Number(process.env.BROMSA) || 1;
 const port = 8400 + Math.floor(Math.random() * 1000);
 const bas = `http://127.0.0.1:${port}`;
 
@@ -65,12 +68,14 @@ const vanta = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Tornväktaren: byggs till en tillfällig fil och startas på den egna
 // datorn med sidorna. Tornen får en kort vandring; AI-spelare fyller upp
-// till fyra vandrare som i molnet.
+// till fyra vandrare som i molnet. Rundan går vidare när alla har valt, så
+// den långa tiden märks bara på en dator som inte hinner med: med åtta
+// sekunder tog rundorna slut innan provet hade valt något.
 const bin = path.join(os.tmpdir(), `ormtornet-webbprov-${process.pid}`);
 logga(`bygger tornet …`);
 execFileSync("go", ["build", "-o", bin, "."], { cwd: rot, stdio: "inherit" });
 const server = spawn(bin, [
-  "-addr", `127.0.0.1:${port}`, "-torn-flaggor", "-sol 8 -turtid 8s -autostopp 0",
+  "-addr", `127.0.0.1:${port}`, "-torn-flaggor", "-sol 8 -turtid 20s -autostopp 0",
 ], { cwd: rot, stdio: ["ignore", "pipe", "pipe"] });
 let serverlogg = "";
 server.stdout.on("data", (d) => (serverlogg += d));
@@ -118,6 +123,7 @@ async function spelare(namn, opt) {
   const { musen, ...kontext } = opt;
   const ctx = await browser.newContext(kontext);
   const page = await ctx.newPage();
+  if (broms > 1 && motor === "chromium") await (await ctx.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: broms });
   const s = { namn, page, sett: new Set(), bilder: new Set(), musen: !!opt.musen, peken: !!opt.hasTouch };
   page.on("pageerror", (e) => fynna(namn, `skriptfel: ${e.message}${e.stack ? " (" + e.stack.split("\n").slice(1, 3).map((r) => r.trim()).join(" ") + ")" : ""}`));
   page.on("console", (m) => {
@@ -209,7 +215,9 @@ async function granska(s, fas, igen) {
     };
   });
   const skrivs = new Set(g.skrivs);
-  for (const rad of g.text.split("\n").map((r) => r.trim()).filter((r) => r.includes(" "))) {
+  // I WebKit kan språkvalet stå sist på samma rad som ett besked.
+  const utan = (r) => [...skrivs].filter((k) => k.includes(" ") && r !== k && r.endsWith(k)).reduce((u, k) => u.slice(0, -k.length).trim(), r);
+  for (const rad of g.text.split("\n").map((r) => utan(r.trim())).filter((r) => r.includes(" "))) {
     if (s.sett.has(rad) || skrivs.has(rad)) continue;
     s.sett.add(rad);
     const utanNamn = g.namn.filter(Boolean).reduce((r, n) => r.split(n).join("X"), rad);
@@ -443,7 +451,7 @@ async function spela(s) {
   // Draget syns i läget, eller så var det det sista som behövdes och
   // rundan gick vidare: annars valde tangenten eller klicket ingenting.
   const vantat = { ArrowUp: "N", ArrowRight: "E", ArrowDown: "S", ArrowLeft: "W", " ": "vanta" }[val];
-  const valt = await s.page.waitForFunction(([r0, a]) => state.action === a || state.round > r0 || state.phase !== "spel", [runda, vantat], { timeout: 4000 }).then(() => true, () => false);
+  const valt = await s.page.waitForFunction(([r0, a]) => state.action === a || state.round > r0 || state.phase !== "spel", [runda, vantat], { timeout: 15000 }).then(() => true, () => false);
   if (!valt) {
     fynna(s.namn, `${vidDorren ? "ett klick vid dörren" : "tangenten"} valde inte draget ${vantat} i runda ${runda} (draget är "${await s.page.evaluate(() => state.action)}")`);
     await bild(s, "fel-draget");
@@ -518,7 +526,7 @@ async function spelaMedFingret(s, val) {
   }
   // Draget syns, eller så var det det sista som behövdes och rundan gick
   // vidare.
-  const valt = await s.page.waitForFunction(([r0, a]) => state.action === a || state.round > r0 || state.phase !== "spel", [l.runda, vantat], { timeout: 4000 }).then(() => true, () => false);
+  const valt = await s.page.waitForFunction(([r0, a]) => state.action === a || state.round > r0 || state.phase !== "spel", [l.runda, vantat], { timeout: 15000 }).then(() => true, () => false);
   if (!valt) {
     fynna(s.namn, `ett tryck valde inte draget ${vantat} i runda ${l.runda} (draget är "${await s.page.evaluate(() => state.action)}")`);
     await bild(s, "fel-trycket");
@@ -645,7 +653,7 @@ async function provaMinikort(s) {
   try {
     // Draget syns, eller så var det det sista som behövdes och rundan
     // gick vidare.
-    await s.page.waitForFunction((r0) => state.action === "vanta" || state.round > r0 || state.phase !== "spel", runda0, { timeout: 4000 });
+    await s.page.waitForFunction((r0) => state.action === "vanta" || state.round > r0 || state.phase !== "spel", runda0, { timeout: 15000 });
   } catch {
     const l = await s.page.evaluate((fore) => {
       const a = document.activeElement;
@@ -666,10 +674,16 @@ async function provaMinikort(s) {
 }
 
 let klar = false;
-const slut = setTimeout(() => {
-  fynna("provet", "vandringen blev inte klar på fem minuter");
-  klar = true;
-}, 5 * 60 * 1000);
+// Provet ger upp när vandringen står stilla, inte efter en viss tid: på en
+// belastad dator tar den längre tid utan att något är fel.
+let senast = { steg: "", nar: Date.now() };
+function rorelse(steg) {
+  if (steg !== senast.steg) senast = { steg, nar: Date.now() };
+  else if (Date.now() - senast.nar > 2 * 60 * 1000) {
+    fynna("provet", `vandringen stod stilla i två minuter (${steg})`);
+    klar = true;
+  }
+}
 
 try {
   // Datorn först, så att tornet står i salen när den lilla kommer dit.
@@ -682,8 +696,10 @@ try {
   const runda = new Map();
   while (!klar) {
     let slutfas = 0;
+    const laget = [];
     for (const s of alla) {
       const l = await lage(s);
+      laget.push(`${s.namn} ${l.phase || "utanför"} ${l.round || 0}`);
       if (l.intro && !l.joined) { await gaIn(s); continue; }
       if (l.phase === "lobby") {
         await granska(s, "lobbyn");
@@ -701,8 +717,13 @@ try {
         if (!s.redo) {
           s.redo = true;
           if (s.peken) await provaBoken(s);
-          if (s.peken) await klicka(s, s.page.locator("#lobbyRedo"), "Redo");
-          else if (s.musen) { if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo"))) await tangent(s, "Enter"); }
+          if (s.peken) {
+            // Går det inte gäller det bara om lobbyn står kvar: de andra
+            // kan ha startat vandringen medan telefonen läste boken.
+            if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo")) && (await s.page.evaluate(() => state.phase === "lobby"))) {
+              await klicka(s, s.page.locator("#lobbyRedo"), "Redo");
+            }
+          } else if (s.musen) { if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo"))) await tangent(s, "Enter"); }
           else await s.page.keyboard.press("Enter");
         }
       } else if (l.phase === "spel") {
@@ -740,8 +761,11 @@ try {
           const knapp = s.page.locator("#logToggle");
           if ((await s.page.evaluate(() => state.phase === "spel")) && await knapp.isVisible().catch(() => false) && (await klicka(s, knapp, "knappen Tidigare rundor"))) {
             const rundor = await s.page.waitForFunction(() => document.querySelectorAll("#panel #logJourney .chronRound").length > 0, null, { timeout: 8000 }).then(() => true, () => false);
-            if (!rundor) fynna(s.namn, "Tidigare rundor visar inga rundor");
-            if (!(await s.page.locator("#panel #me").isVisible().catch(() => false))) fynna(s.namn, "nuet syns inte när rundorna är utfällda");
+            // Tog vandringen slut under tiden är panelen borta med den.
+            const nuet = await s.page.locator("#panel #me").isVisible().catch(() => false);
+            const pagar = await s.page.evaluate(() => state.phase === "spel");
+            if (!rundor && pagar) fynna(s.namn, "Tidigare rundor visar inga rundor");
+            if (!nuet && pagar) fynna(s.namn, "nuet syns inte när rundorna är utfällda");
             await granska(s, "tidigare rundor");
             await bild(s, "4-tidigare-rundor");
             // Tar vandringen slut just nu ligger epilogen över hela sidan,
@@ -754,6 +778,7 @@ try {
               fynna(s.namn, "knappen Dölj rundorna gick inte att klicka på" + (await iVagen(dolj, fel)));
             } else if (await s.page.locator("#logJourney").isVisible().catch(() => false)) fynna(s.namn, "Dölj rundorna fäller inte ihop rundorna");
             if (s.peken) await s.page.evaluate(() => setSheet(false));
+            runda.delete(s); // rundans drag är kvar att välja
             continue;
           } else if (await s.page.evaluate(() => state.phase !== "spel")) {
             logga(`${s.namn}: vandringen tog slut innan Tidigare rundor provades`);
@@ -764,6 +789,7 @@ try {
         if (s.peken && !gjort.pekskarm && l.round >= 4) {
           gjort.pekskarm = true;
           await provaPekskarmen(s);
+          runda.delete(s);
           continue;
         }
         if (s === dator && !gjort.omladdning && l.round >= 4) {
@@ -848,6 +874,7 @@ try {
       }
     }
     if (slutfas === alla.length) break;
+    rorelse(laget.join(", "));
     await vanta(300);
   }
   if (!gjort.minikort) logga("minikorten provades inte: inget minikort syntes när rundan hade tid kvar");
@@ -868,7 +895,6 @@ try {
   fynna("provet", `stannade: ${e.message.split("\n")[0]}`);
   for (const s of alla) await s.page.screenshot({ path: path.join(mapp, `${s.namn}-fel.png`) }).catch(() => {});
 }
-clearTimeout(slut);
 await browser.close();
 logga(fynd.length ? `${fynd.length} fynd. Bilderna står i ${mapp}` : `inga fynd. Bilderna står i ${mapp}`);
 stang(fynd.length ? 1 : 0);
