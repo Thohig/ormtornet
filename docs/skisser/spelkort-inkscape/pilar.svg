@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+<path d="M6 6h16v13h-16zM24 6h30v13h-30zM56 6h24v13h-24zM82 6h12v13h-12zM6 21h28v13h-28zM36 21h22v13h-22zM60 21h34v13h-34zM6 36h16v13h-16zM24 36h30v13h-30zM56 36h24v13h-24zM82 36h12v13h-12zM6 51h28v13h-28zM36 51h22v13h-22zM60 51h34v13h-34zM6 66h16v13h-16zM24 66h30v13h-30zM56 66h24v13h-24zM82 66h12v13h-12zM6 81h28v13h-28zM36 81h22v13h-22zM60 81h34v13h-34z" fill="#8a7f6e" opacity="0.3"/>
+<path d="M24 6h30v13h-30zM6 36h16v13h-16zM60 51h34v13h-34zM36 81h22v13h-22z" fill="#2a1e12" opacity="0.1"/>
+<ellipse cx="11" cy="24" rx="4.5" ry="4.5" fill="#140e09" stroke="#5f564a" stroke-width="2"/>
+<ellipse cx="11" cy="50" rx="4.5" ry="4.5" fill="#140e09" stroke="#5f564a" stroke-width="2"/>
+<ellipse cx="11" cy="76" rx="4.5" ry="4.5" fill="#140e09" stroke="#5f564a" stroke-width="2"/>
+<path d="M36 24H68" fill="none" stroke="#2a1e12" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M36 24H68" fill="none" stroke="#a8823a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M78 24l-13 -5.5l3 5.5l-3 5.5z" fill="#8f8b84" stroke="#2a1e12" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34 24l-5 -5h9l5 5l-5 5h-9z" fill="#8a2a18" stroke="#2a1e12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 50H84" fill="none" stroke="#2a1e12" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 50H84" fill="none" stroke="#a8823a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94 50l-13 -5.5l3 5.5l-3 5.5z" fill="#8f8b84" stroke="#2a1e12" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M50 50l-5 -5h9l5 5l-5 5h-9z" fill="#8a2a18" stroke="#2a1e12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M28 76H60" fill="none" stroke="#2a1e12" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M28 76H60" fill="none" stroke="#a8823a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 76l-13 -5.5l3 5.5l-3 5.5z" fill="#8f8b84" stroke="#2a1e12" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M26 76l-5 -5h9l5 5l-5 5h-9z" fill="#8a2a18" stroke="#2a1e12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M17 18h12M17 30h8M18 44h16M18 56h10M17 70h8M17 82h6" fill="none" stroke="#8a7f6e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+</svg>

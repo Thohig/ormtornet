@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+<path d="M6 6h16v13h-16zM24 6h30v13h-30zM56 6h24v13h-24zM82 6h12v13h-12zM6 21h28v13h-28zM36 21h22v13h-22zM60 21h34v13h-34zM6 36h16v13h-16zM24 36h30v13h-30zM56 36h24v13h-24zM82 36h12v13h-12zM6 51h28v13h-28zM36 51h22v13h-22zM60 51h34v13h-34zM6 66h16v13h-16zM24 66h30v13h-30zM56 66h24v13h-24zM82 66h12v13h-12zM6 81h28v13h-28zM36 81h22v13h-22zM60 81h34v13h-34z" fill="#8a7f6e" opacity="0.3"/>
+<path d="M24 6h30v13h-30zM6 36h16v13h-16zM60 51h34v13h-34zM36 81h22v13h-22z" fill="#2a1e12" opacity="0.1"/>
+<path d="M25 90V41a21 21 0 0 1 42 0V90Z" fill="#140e09"/>
+<path d="M25 90V41a21 21 0 0 1 42 0V90" fill="none" stroke="#2a1e12" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M25 90V41a21 21 0 0 1 42 0V90" fill="none" stroke="#8a7f6e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M25 90V41a21 21 0 0 1 42 0V90" fill="none" stroke="#2a1e12" stroke-width="6" stroke-dasharray="1 8.5"/>
+<path d="M76 30L90 20M80 46L95 44M78 62L92 70M16 30L6 22M14 46L5 45M16 62L6 69" fill="none" stroke="#8a2a18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 90L40 72C42 66 50 66 52 72L54 90Z" fill="#3a2a1e"/>
+<path d="M54 90v2a6 2.6 0 0 0 12 0v-2" fill="#a87a22" stroke="#6a4a12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="60" cy="90" rx="6" ry="2.6" fill="#d9a63a" stroke="#6a4a12" stroke-width="1"/>
+<path d="M56.7 89.3a3.6 1.5 0 0 1 4.8 -0.7" fill="none" stroke="#f4d684" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M68 92v2a6 2.6 0 0 0 12 0v-2" fill="#a87a22" stroke="#6a4a12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="74" cy="92" rx="6" ry="2.6" fill="#d9a63a" stroke="#6a4a12" stroke-width="1"/>
+<path d="M70.7 91.3a3.6 1.5 0 0 1 4.8 -0.7" fill="none" stroke="#f4d684" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 84v2a6 2.6 0 0 0 12 0v-2" fill="#a87a22" stroke="#6a4a12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="68" cy="84" rx="6" ry="2.6" fill="#d9a63a" stroke="#6a4a12" stroke-width="1"/>
+<path d="M64.7 83.3a3.6 1.5 0 0 1 4.8 -0.7" fill="none" stroke="#f4d684" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

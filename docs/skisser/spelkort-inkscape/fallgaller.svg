@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+<path d="M6 6h16v13h-16zM24 6h30v13h-30zM56 6h24v13h-24zM82 6h12v13h-12zM6 21h28v13h-28zM36 21h22v13h-22zM60 21h34v13h-34zM6 36h16v13h-16zM24 36h30v13h-30zM56 36h24v13h-24zM82 36h12v13h-12zM6 51h28v13h-28zM36 51h22v13h-22zM60 51h34v13h-34zM6 66h16v13h-16zM24 66h30v13h-30zM56 66h24v13h-24zM82 66h12v13h-12zM6 81h28v13h-28zM36 81h22v13h-22zM60 81h34v13h-34z" fill="#8a7f6e" opacity="0.3"/>
+<path d="M24 6h30v13h-30zM6 36h16v13h-16zM60 51h34v13h-34zM36 81h22v13h-22z" fill="#2a1e12" opacity="0.1"/>
+<path d="M22 92V40a28 28 0 0 1 56 0V92Z" fill="#140e09"/>
+<path d="M22 92V40a28 28 0 0 1 56 0V92" fill="none" stroke="#2a1e12" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M22 92V40a28 28 0 0 1 56 0V92" fill="none" stroke="#8a7f6e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M22 92V40a28 28 0 0 1 56 0V92" fill="none" stroke="#2a1e12" stroke-width="6" stroke-dasharray="1 8.5"/>
+<path d="M28 10H32V70L30 80L28 70Z" fill="#8f8b84" stroke="#2a1e12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 10H42V70L40 80L38 70Z" fill="#8f8b84" stroke="#2a1e12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 10H52V70L50 80L48 70Z" fill="#8f8b84" stroke="#2a1e12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 10H62V70L60 80L58 70Z" fill="#8f8b84" stroke="#2a1e12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M68 10H72V70L70 80L68 70Z" fill="#8f8b84" stroke="#2a1e12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M25 28H75" fill="none" stroke="#2a1e12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M25 28H75" fill="none" stroke="#8f8b84" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M25 50H75" fill="none" stroke="#2a1e12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M25 50H75" fill="none" stroke="#8f8b84" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M33 88l3 -4M50 90v-5M67 88l-3 -4" fill="none" stroke="#b3a78f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+<ellipse cx="50" cy="80" rx="44" ry="12" fill="#2a1e12" opacity="0.2"/>
+<path d="M8 74C8 62 24 58 38 60C50 54 74 56 84 64C96 70 92 84 76 86C62 92 30 92 18 86C10 84 8 80 8 74Z" fill="#5a6a2a" stroke="#2a1e12" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 74C18 66 30 64 42 65C56 60 74 62 82 70C84 76 70 80 56 80C38 84 18 82 16 74Z" fill="#9aaa3c"/>
+<path d="M48 72v2.6a8 3.5 0 0 0 16 0v-2.6" fill="#a87a22" stroke="#6a4a12" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="56" cy="72" rx="8" ry="3.5" fill="#d9a63a" stroke="#6a4a12" stroke-width="1"/>
+<path d="M51.6 71.1a4.8 1.9 0 0 1 6.4 -0.9" fill="none" stroke="#f4d684" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46 74Q56 80 66 74V80H46Z" fill="#9aaa3c"/>
+<ellipse cx="30" cy="70" rx="4" ry="4" fill="#c8d468" stroke="#2a1e12" stroke-width="1"/>
+<ellipse cx="28.8" cy="68.8" rx="1.2" ry="1.2" fill="#f4f8c0"/>
+<ellipse cx="40" cy="76" rx="3" ry="3" fill="#c8d468" stroke="#2a1e12" stroke-width="1"/>
+<ellipse cx="39.1" cy="75.1" rx="0.8999999999999999" ry="0.8999999999999999" fill="#f4f8c0"/>
+<ellipse cx="74" cy="72" rx="4.5" ry="4.5" fill="#c8d468" stroke="#2a1e12" stroke-width="1"/>
+<ellipse cx="72.65" cy="70.65" rx="1.3499999999999999" ry="1.3499999999999999" fill="#f4f8c0"/>
+<ellipse cx="24" cy="78" rx="2.5" ry="2.5" fill="#c8d468" stroke="#2a1e12" stroke-width="1"/>
+<ellipse cx="23.25" cy="77.25" rx="0.75" ry="0.75" fill="#f4f8c0"/>
+<ellipse cx="66" cy="80" rx="2.5" ry="2.5" fill="#c8d468" stroke="#2a1e12" stroke-width="1"/>
+<ellipse cx="65.25" cy="79.25" rx="0.75" ry="0.75" fill="#f4f8c0"/>
+<path d="M34 54C28 44 40 38 34 26M54 52C48 40 62 34 54 20M72 54C66 46 78 40 72 30" fill="none" stroke="#7a8a34" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.7"/>
+</svg>

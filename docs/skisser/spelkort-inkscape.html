@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skiss: spelkorten ur Inkscape</title>
 <!--
-  Ett prov: tre av spelkortens motiv omritade i Inkscape bredvid dagens.
+  Förslag: spelkortens alla motiv och tecknens ikoner i en ny stil, bredvid dagens.
   Korten byggs med spelets egna stilar (web/style.css) och bilder
   (web/kort.js). Inget här är med i spelet. Källorna ligger i
   spelkort-inkscape/*.svg; efter en ändring där körs
@@ -19,39 +19,53 @@
   html, body { height: auto; overflow: auto; }
   body { margin: 0; padding: 24px; background: #0b0c0e; color: #d8cfbf; font: 13px/1.5 Menlo, Monaco, monospace; }
   h1, h2 { font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #f0d890; margin: 0 0 6px; }
-  h2 { margin: 28px 0 10px; }
+  h2 { margin: 30px 0 10px; }
   p { max-width: 74ch; margin: 0 0 12px; color: #a89c88; }
-  .rad { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
-  .etikett { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #a89c88; margin: 0 0 8px; }
-  .okort { position: relative; width: 220px; }
-  .okort .ok-inner { transform: none; transition: none; }
-  .okort .ok-bild { width: 160px; height: 140px; }
-  .okort.liten { width: 165px; }
-  .okort.liten .ok-bild { width: 120px; height: 104px; }
-  .smatt { display: flex; gap: 10px; align-items: flex-end; }
-  .smatt .minikort { margin: 0; padding: 0; border: 1px solid #8a6a3a; background: radial-gradient(ellipse at 50% 40%, #f1e6c8, #d9c79c); overflow: hidden; }
-  .smatt .minikort svg { display: block; width: 100%; height: 100%; }
+  .rutor { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px 22px; }
+  figure { margin: 0; }
+  figcaption { margin-top: 4px; font-size: 11px; color: #a89c88; }
+  .par { display: grid; grid-template-columns: 1fr 1fr 30px; gap: 6px; align-items: end; }
+  .kort { aspect-ratio: 120 / 104; background: radial-gradient(ellipse at 50% 40%, #f1e6c8, #d9c79c); border: 2px solid #3a2414; border-radius: 6px; }
+  .kort svg, .mini svg, .hudicon .ikon svg { display: block; width: 100%; height: 100%; }
+  .forr { opacity: 0.8; }
+  .mini { width: 30px; height: 40px; border: 1px solid #8a6a3a; border-radius: 3px; background: #e9dcc0; overflow: hidden; }
+  .mini + .mini { margin-top: 4px; }
+  .ikoner { display: flex; flex-wrap: wrap; gap: 26px; }
+  .stor { display: inline-block; width: 84px; height: 84px; background: #1b1d21; border-radius: 6px; }
+  .stor svg { width: 100%; height: 100%; }
+  .tecken { display: flex; gap: 10px; margin: 0 0 10px; align-items: center; }
+  .tecken b { font-weight: normal; color: #a89c88; width: 6em; }
 </style>
 </head>
 <body>
-<h1>Spelkorten ur Inkscape</h1>
-<p>Tre motiv, dagens till vänster och det omritade till höger: stort kort, spelkortet på kartan, och minikorten i 88, 30, 26 och 16 punkter. Inget är ändrat i spelet.</p>
+<h1>Spelkorten i en ny stil</h1>
+<p>Dagens motiv till vänster och förslaget till höger, i spelkortets proportioner. Längst till höger i varje ruta står båda som minikort, dagens överst. Inget är ändrat i spelet.</p>
 <main></main>
 <script src="../../web/kort.js"></script>
 <script src="spelkort-inkscape/motiv.js"></script>
 <script>
-  const KORT = [
-    ["vaknar", "Ormen vaknar", true],
-    ["tjuvorm", "Tjuvormen", false],
-    ["guld", "Guld", false],
+  const IKONER = [["liv", "Liv", "7"], ["guld", "Skatt", "42"], ["svard", "Kraft", "3"], ["skold", "Försvar", "4"], ["dryck", "Drycker", "1"], ["dod", "Död", ""]];
+  const GRUPPER = [
+    ["Ormen", "sover ror_sig vaknar"],
+    ["Fällorna", "fallgaller rasande_golv roterande pilar dimma ormgrop sur_pol tander skinn klocka morker eko"],
+    ["Varelserna och vandrarna", "krypare yngel tjuvorm fjallvakt gallgast fladdrare fjallhund ruvare benvaktare vandrare"],
+    ["Klasserna", "legoknekt tjuv ortkvinna kartritare ormtjusare pilgrim"],
+    ["Föremålen", "guld dryck rep amulett veke skold vaska slagruta rokpulver spegel gillret kastkniv svard brynja tarst_svard flojt timglas svart_parla mynt_hal rostkrona pendel ljusspegel fjallmantel krona_parla ormens_oga agg kniv_minns glodmask"],
+    ["Tornets händelser", "andas ras spricka gluggar ormskinn doden klockslag klocka_stilla klirrar packning yngel_vagg drom tillbaka blick skottpeng skata kista vrider fallor_somnar fallor_visar varm_vag gang undan"],
+    ["Rummen och slutet", "fackla nave skrik spar kartbit nisch bryne skal gomstalle hand kalla kallare ut ai dod sol port"],
   ];
-  const svg = (s) => `<svg viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`;
-  const okort = (bild, rubrik, vaknar, liten) =>
-    `<div class="okort${liten ? " liten" : ""}"><div class="ok-inner"><div class="ok-front${vaknar ? " vaknar" : ""}"><div class="ok-namn">${rubrik}</div><div class="ok-bild">${bild}</div></div></div></div>`;
-  const mini = (bild, w, h) => `<span class="minikort" style="width:${w}px;height:${h}px">${bild}</span>`;
-  document.querySelector("main").innerHTML = KORT.map(([id, rubrik, v]) => `<h2>${rubrik}</h2><div class="rad">` +
-    [["I dag", Kort.bild(id)], ["Inkscape", svg(MOTIV[id])]].map(([e, b]) =>
-      `<div><p class="etikett">${e}</p><div class="rad">${okort(b, rubrik, v)}${okort(b, rubrik, v, true)}<div class="smatt">${mini(b, 88, 76)}${mini(b, 30, 40)}${mini(b, 26, 36)}${mini(b, 16, 22)}</div></div></div>`).join("") + "</div>").join("");
+  const visade = GRUPPER.flatMap((g) => g[1].split(" "));
+  const rest = Object.keys(Kort._.BILDER).filter((m) => !visade.includes(m));
+  if (rest.length) GRUPPER.push(["Övriga", rest.join(" ")]);
+  const svg = (s, v = "0 0 100 100") => `<svg viewBox="${v}" aria-hidden="true">${s || ""}</svg>`;
+  const ikon = (id) => svg(MOTIV["ikon_" + id], "4 4 92 92");
+  const rad = (namn, rita) => `<div class="tecken"><b>${namn}</b>${IKONER.slice(0, 5).map(([id, t, v]) => `<span class="hudicon" title="${t}"><span class="ikon">${rita(id)}</span>${v}</span>`).join("")}</div>`;
+  document.querySelector("main").innerHTML =
+    `<h2>Tecknens ikoner</h2>${rad("I dag", (id) => Kort.ikon(id))}${rad("Förslag", ikon)}<div class="ikoner">${IKONER.map(([id, t]) => `<figure><span class="stor forr">${Kort.ikon(id)}</span> <span class="stor">${ikon(id)}</span><figcaption>${t}</figcaption></figure>`).join("")}</div>` +
+    GRUPPER.map(([namn, m]) => `<h2>${namn}</h2><div class="rutor">${m.split(" ").map((id) => {
+      const a = Kort.bild(id), b = svg(MOTIV[id]);
+      return `<figure id="${id}"><div class="par"><div class="kort forr">${a}</div><div class="kort">${b}</div><div><div class="mini">${a}</div><div class="mini">${b}</div></div></div><figcaption>${id}${MOTIV[id] ? "" : " (saknas)"}</figcaption></figure>`;
+    }).join("")}</div>`).join("");
 </script>
 </body>
 </html>
