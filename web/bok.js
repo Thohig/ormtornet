@@ -106,10 +106,12 @@ window.Bok = (() => {
     if (vald && rad.scrollWidth > rad.clientWidth) rad.scrollLeft = vald.offsetLeft - (rad.clientWidth - vald.offsetWidth) / 2;
   }
 
+  // Rundan är det enda avsnittet som nämner tangenterna, och på en pekskärm
+  // står dess egen text (bok_rundan_pek) om pilarna och knapparna i stället.
   function ritaGrunder(sida) {
     for (const id of t("bok_grunder").split(/\s+/).filter(Boolean)) {
       const avsnitt = el("section", "bok-avsnitt");
-      avsnitt.append(el("h3", "", t("bok_" + id + "_rubrik")), el("p", "", t("bok_" + id)));
+      avsnitt.append(el("h3", "", t("bok_" + id + "_rubrik")), el("p", "", t("bok_" + id + (id === "rundan" && PEKSKARM ? "_pek" : ""))));
       sida.appendChild(avsnitt);
     }
   }

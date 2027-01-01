@@ -9,17 +9,17 @@
       "dryck": {"rubrik": "A potion", "om": "A potion for whoever goes in first."},
       "gang": {"rubrik": "A secret passage", "om": "Opens a wall to a neighbouring room, if it can."},
       "kallan": {"rubrik": "The spring", "om": "Gives whoever goes in first two lives, if they have lives to gain; otherwise it keeps welling."},
-      "kistan": {"rubrik": "The chest with two locks", "om": "30–60 gold behind two locks. Whoever prises (S) alone opens one of the locks and takes half, and the next wanderer to prise takes the rest. With two in the room both locks give way, and whoever prises takes it all."},
+      "kistan": {"rubrik": "The chest with two locks", "om": "30–60 gold behind two locks. Whoever prises alone opens one of the locks and takes half, and the next wanderer to prise takes the rest. With two in the room both locks give way, and whoever prises takes it all."},
       "fjall": {"rubrik": "The loose scale", "om": "One more sleep card in the serpent's deck."},
       "boet": {"rubrik": "The nest", "om": "From level 2: a creature crawls out of the wall and attacks the first round."},
       "fallucka": {"rubrik": "The trapdoor", "om": "From level 2: down into the cellar vaults."},
       "sten": {"rubrik": "The loose stone", "om": "From level 3: a waking card in the serpent's deck."},
       "kalla_guldet": {"rubrik": "The cold gold", "om": "From level 3: 40 gold, ringing out to everyone in the room."},
       "kartbit": {"rubrik": "The map scrap", "om": "The rooms around you, one ring out and diagonally too, appear on your map. Only the rooms and their doors, not what lies in them."},
-      "nisch": {"rubrik": "The dry niche", "om": "If you wait (space) there with no creature in the room, you gain a life, once. Only whoever found the niche can rest in it."},
+      "nisch": {"rubrik": "The dry niche", "om": "If you wait there with no creature in the room, you gain a life, once. Only whoever found the niche can rest in it."},
       "bryne": {"rubrik": "The whetstone", "om": "Sharpened: +1 Strength for five rounds."},
-      "skal": {"rubrik": "The offering bowl", "om": "25–35 gold in a stone bowl. If you take them (S), a waking card goes into the serpent's deck. If you leave them, the bowl stays for the next."},
-      "gomstalle": {"rubrik": "The hiding place", "om": "A loose stone. The first to press S hides half their gold under it, and only they can take it out again (S). Hidden gold is not lost when you die, and no one can take it in a fight. If you die, the next to step in finds it; if you leave without it, it stays in the tower."},
+      "skal": {"rubrik": "The offering bowl", "om": "25–35 gold in a stone bowl. If you take them, a waking card goes into the serpent's deck. If you leave them, the bowl stays for the next."},
+      "gomstalle": {"rubrik": "The hiding place", "om": "A loose stone. The first to hide gold here puts half their gold under the stone, and only they can take it out again. Hidden gold is not lost when you die, and no one can take it in a fight. If you die, the next to step in finds it; if you leave without it, it stays in the tower."},
       "handen": {"rubrik": "The hand in the wall", "om": "From level 2: a hand from the wall takes 10–20 gold from your bag. The gold ends up in the chamber, for whoever steps in there next."},
       "skinnet": {"rubrik": "The shed skin", "om": "From level 3: for three rounds you feel the warmth two rooms further out."},
       "ljuset": {"rubrik": "The sinking light", "om": "From level 3: the sun sinks one round for everyone, but never into the last four rounds."},
@@ -111,7 +111,7 @@
         "The dry niche"
       ],
       "nisch": [
-        "In the wall is a dry niche, just big enough for a wanderer to sit in. Here you can rest a while (space)."
+        "In the wall is a dry niche, just big enough for a wanderer to sit in. Here you can rest if you wait a while."
       ],
       "nisch_vila": [
         "You sit in the niche and close your eyes for a while. The stone is dry and cool, and you gain a life."

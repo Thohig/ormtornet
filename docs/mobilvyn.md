@@ -122,8 +122,8 @@ Allt ryms i bredd på 390 punkter, knapparna är minst 40 punkter höga
   Tidigare rundor 44, och rubriken under korten i Tidigare rundor syns
   mot kortet.
 
-Kvar att veta: Vandrarens bok säger i Grunder vilka tangenter man
-trycker på, också på en telefon; boken är likadan för alla. Rubriken
+Sedan 2027-01-01 nämner Vandrarens bok inga tangenter på en pekskärm
+([mobilvyns-smasaker.md](mobilvyns-smasaker.md)). Rubriken
 under korten i Tidigare rundor var ljus mot ljust också på datorn; det
 rättades för sig samma dag, med en regel för både datorn och telefonen.
 

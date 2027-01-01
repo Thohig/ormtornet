@@ -112,7 +112,6 @@ Inte provat:
 
 Kända småsaker i mobilvyn:
 
-- Vandrarens bok nämner tangenter i Grunder även på telefonen.
 - Spelkortet kan ligga över en pil vid en dörr tills man trycker bort
   det.
 

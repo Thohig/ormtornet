@@ -1,6 +1,7 @@
 # Mobilvyns småsaker
 
-Förslag 2027-01-01. Inget är byggt. Gäller de två kända småsakerna i
+Förslag 2027-01-01. Steg 1, boken, byggdes samma dag; steg 2 är inte
+byggt. Gäller de två kända småsakerna i
 [mobilvyn.md](mobilvyn.md): Vandrarens bok nämner tangenter på telefonen,
 och spelkortet och pilarna vid dörrarna hamnar på varandra.
 
@@ -90,14 +91,12 @@ Valdes bort:
 
 Varje steg är en commit, och ägaren provar innan nästa.
 
-1. **Boken:** texterna på båda språken, och i webbläsarprovet att boken
-   på telefonen inte nämner någon tangent.
+1. **Boken** (byggt 2027-01-01): texterna på båda språken, och i
+   webbläsarprovet att boken på telefonen inte nämner någon tangent.
 2. **Det liggande kortet:** stilen, och i webbläsarprovet att kortet och
    en pil inte ligger på varandra. [mobilvyn.md](mobilvyn.md) och
    [att-gora.md](att-gora.md) rättas om vad som ligger överst.
 
-## Frågor till ägaren
+## Fråga till ägaren
 
-- Är det rätt att texterna om striden, skatten och korten slutar nämna
-  tangenten också på datorn?
 - Får kortet täcka zoomen och knappen Karta medan det står uppe?

@@ -569,6 +569,34 @@ async function provaPekskarmen(s) {
   logga(`${s.namn} provade styrningen, två fingrar och skivan`);
 }
 
+// provaBoken bläddrar genom Vandrarens bok på telefonen: ingen flik får
+// nämna en tangent (docs/mobilvyns-smasaker.md), och Rundan ska säga vad
+// man trycker på.
+async function provaBoken(s) {
+  const p = s.page;
+  await p.evaluate(() => Bok.open());
+  const laddad = await p.waitForFunction(() => {
+    document.querySelectorAll("#bokFlikar .bok-flik")[1].click();
+    return document.querySelectorAll("#bokSida .bok-klass").length > 0;
+  }, null, { timeout: 8000, polling: 250 }).then(() => true, () => false);
+  if (!laddad) fynna(s.namn, "boken gick inte att hämta i lobbyn");
+  const flikar = await p.evaluate(() => [...document.querySelectorAll("#bokFlikar .bok-flik")].map((_, i) => {
+    const flik = document.querySelectorAll("#bokFlikar .bok-flik")[i];
+    flik.click();
+    return { namn: flik.textContent, text: document.getElementById("bokSida").textContent };
+  }));
+  for (const f of flikar) {
+    const m = f.text.match(/.{0,30}(?:[Mm]ellanslag|\(space\)|with space|\([A-Z]\)|(?:med|[Tt]rycker?|with|[Pp]ress(?:es)?) [A-Z]\b(?!['’])).{0,10}/);
+    if (m) fynna(s.namn, `boken nämner en tangent under ${f.namn}: "${m[0]}"`);
+  }
+  const pek = await p.evaluate(() => t("bok_rundan_pek"));
+  if (!flikar.length || !flikar[0].text.includes(pek)) fynna(s.namn, "boken säger inte vad man trycker på i Rundan");
+  await p.evaluate(() => document.querySelector("#bokFlikar .bok-flik").click());
+  await bild(s, "2-boken");
+  await p.evaluate(() => Bok.close());
+  logga(`${s.namn} bläddrade genom bokens ${flikar.length} flikar`);
+}
+
 // minikortet: ett klick på ett minikort (på spelkortet eller klasskortet
 // bland tecknen) ska öppna kortvisningen,
 // ett klick till stänga den, och sedan ska mellanslag spela (vänta).
@@ -650,6 +678,7 @@ try {
         }
         if (!s.redo) {
           s.redo = true;
+          if (s.peken) await provaBoken(s);
           if (s.peken) await klicka(s, s.page.locator("#lobbyRedo"), "Redo");
           else if (s.musen) { if (!(await tryck(s, s.page.locator("#lobbyRedo"), "Redo"))) await tangent(s, "Enter"); }
           else await s.page.keyboard.press("Enter");

@@ -132,7 +132,8 @@ be tried in play.
   2026-12-14), [mobilvyn.md](mobilvyn.md) (the new phone view, built in
   five steps 2026-12-22 to 2026-12-23),
   [mobilvyns-smasaker.md](mobilvyns-smasaker.md) (the proposal for the
-  book without keys and the game card lying down on a phone; not built),
+  book without keys, built 2027-01-01, and the game card lying down on a
+  phone, not built),
   [minikartan.md](minikartan.md), [lobbyn.md](lobbyn.md),
   [utan-loggen.md](utan-loggen.md) (the room card, the entry card and the
   notices instead of the log),
