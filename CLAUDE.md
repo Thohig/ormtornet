@@ -349,10 +349,11 @@ Det här styr arbetet:
 - [docs/engelska.md](docs/engelska.md): nya texter ska in på båda
   språken (`data/` och `data/en/`); ett test kräver att allt är översatt.
 - Proven: robotarna (`verktyg/provspelare.mjs`, med reglerna för trasiga
-  texter i `verktyg/textkontroll.mjs`) och webbläsarprovet
+  texter i `verktyg/textkontroll.mjs`), webbläsarprovet
   (`verktyg/webbprov.mjs`, två datorer och en telefon som spelar med
-  tryck), se README. Kör båda efter en ändring i
-  texterna eller på spelarsidan. Provspelen skrivs i `docs/provspel/`.
+  tryck) och lägesprovet (`verktyg/lagesprov.mjs`, påhittade lägen på
+  spelarsidan för det som sällan händer), se README. Kör dem efter en
+  ändring i texterna eller på spelarsidan. Provspelen skrivs i `docs/provspel/`.
 - Väntar på ägaren: förslaget i
   [docs/blender.md](docs/blender.md) och fällorna och varelserna vid
   porten i [docs/lattare-handelser.md](docs/lattare-handelser.md), som

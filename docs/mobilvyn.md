@@ -155,8 +155,10 @@ ligger över varandra.
 Alla nya texter i steg 1 till 4 står i både `data/spelarsidan.json` och
 `data/en/spelarsidan.json`; testet som kräver det går igenom.
 
-Inte provat: en riktig telefon och Safari. Provet kör Chromium som
-härmar en telefon.
+Provet kör Chromium eller WebKit som härmar en telefon. Mobilvyn är
+också spelad i riktiga Safari, i simulatorn för iPhone
+([provspel-2027-01-01.md](provspel/provspel-2027-01-01.md)). Inte provat:
+en riktig telefon.
 
 ## Kostnaden
 

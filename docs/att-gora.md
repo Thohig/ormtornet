@@ -94,7 +94,6 @@ Det här kan bara människor svara på:
   lagom?
 - Blir vandringar med AI-spelare fortfarande tama, nu när de når
   kammaren i var tredje vandring ([modigare-ai.md](modigare-ai.md))?
-
 - Är Pilgrimen för svag, och ska hen i så fall få Försvar 4 (se
   mätningen ovan)?
 
@@ -142,6 +141,9 @@ Att släppa ett föremål med flit eller byta med en annan vandrare
 står nu under idé 8, byteshandel, i [ideer.md](ideer.md).
 
 ## Nya idéer
+
+Utvärderade 2027-01-01, med förslag på vad som kan strykas:
+[ideerna-utvarderade.md](ideerna-utvarderade.md).
 
 ### Spelet
 

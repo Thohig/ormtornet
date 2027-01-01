@@ -13,6 +13,9 @@ kursiv: *stort* (behöver ett eget förslag), *tveksam* (liknar något som
 redan finns eller går emot ett beslut) eller *inaktuell*. Idéer från
 [att-gora.md](att-gora.md) som säger samma sak är ihopslagna här.
 
+Alla öppna idéer är utvärderade 2027-01-01, med förslag på vad som kan
+strykas: [ideerna-utvarderade.md](ideerna-utvarderade.md).
+
 Byggt: idé 5, fällor man lägger själv (gillret, 2026-12-15), 7, ett pris på huvudet (som en av händelserna mellan
 vandrarna, docs/handelser.md), 14, föremålen med två sidor
 (docs/tva-sidor.md), 15, kombinationerna (docs/kombinationer.md), och 17,

@@ -19,6 +19,9 @@ root are in English. The list says what every document is about.
 - [andringar.md](andringar.md): what is new, newest first, with November
   2026 in [andringar/2026-11.md](andringar/2026-11.md) and December 2026 in
   [andringar/2026-12.md](andringar/2026-12.md).
+- [ideerna-utvarderade.md](ideerna-utvarderade.md): every open idea tried
+  against the code and the decisions, with what could be struck and what is
+  worth considering (proposal 2027-01-01, not decided).
 - [ideer.md](ideer.md): ideas for future expansion, brainstormed
   2026-11-25. Nothing is decided.
 - [klasserna-efter-matningen.md](klasserna-efter-matningen.md): Strength 1
