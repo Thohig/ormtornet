@@ -121,9 +121,6 @@ Inte provat:
 Inget från steg 9 i [smasakerna.md](smasakerna.md): repot har
 MIT-licensen sedan 2026-12-19 (`LICENSE`).
 
-- Kopian av det gamla utläggningsskriptet ligger kvar på servern som
-  `/root/ormtornet-deploy.fore-2026-12-23` och kan tas bort.
-
 (Miljön `tornvaktaren` på GitHub tillåter bara main, avläst 2027-01-01.
 De fem gamla grenarna `claude/...` finns inte längre på GitHub; bara
 `main` är kvar, kontrollerat 2026-12-19.)

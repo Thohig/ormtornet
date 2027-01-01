@@ -6,6 +6,17 @@ spelar.
 
 ## 2027-01-01
 
+### Utläggningsskriptet på servern är uppdaterat
+
+- Skriptet på servern var från 2026-12-23 och väntade 15 sekunder på en ny
+  version. Nu är det samma som `deploy/ormtornet-deploy` och väntar 60.
+  Det gäller från nästa utläggning. Ingen omstart behövdes.
+- Tjänstefilen på servern var redan samma som i repot.
+- Den gamla kopian av skriptet på servern är borttagen. Samma version finns
+  i git (8e16d5a).
+
+Gjort efter ägarens klartecken.
+
 ### I källarvalven står inte "Välj ditt drag"
 
 - Den som har fallit ner i källarvalven kan inte välja något, men panelen

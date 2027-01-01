@@ -138,9 +138,8 @@ guldets skull och om AI-spelarna är tama kan bara människor svara på.
 
 ## Det som väntar på ägaren
 
-- **Kopian på servern**, `/root/ormtornet-deploy.fore-2026-12-23`: ägaren
-  tar bort den själv, eller säger till så görs det. Det kräver ett eget
-  klartecken, eftersom det är på servern.
+- **Kopian på servern**, `/root/ormtornet-deploy.fore-2026-12-23`:
+  borttagen 2027-01-01, efter ägarens klartecken.
 
 ## Stegen
 
