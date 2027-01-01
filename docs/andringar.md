@@ -14,16 +14,16 @@ spelar.
   längre varelsen, ormens huvud eller de dragna korten i skattkammaren.
   Den sjätte har flyttat lite bakåt för att ge plats.
 
-### Utkast: ormens huvud ur Blender
+### Skiss: fem ormar ur Blender
 
 Bara en skiss, inget i spelet är ändrat.
 
-- Huvudet har käke, tänder, kluven tunga, ögon och fjäll, och följer
-  ormens rörelser som de är i dag. Kroppen och halsen ritas fortfarande i
-  kod.
-- `modeller/ormhuvud/bygg.py` bygger det i Blender. Provsidan
-  `modeller/ormhuvud/index.html` visar det under dagens huvud när ormen
-  sover, är orolig och vaknar (`bygg-provet.mjs` körs först).
+- `modeller/ormhuvud/index.html` visar dagens orm och fem varianter med nytt
+  huvud, kropp och hals: den gröna, den gamla och ärrade med mossa och mynt
+  i fjällen, den benvita, den svarta med sicksack och den hornprydda. De
+  följer ormens rörelser som de är i dag.
+- `modeller/ormhuvud/bygg.py` bygger dem i Blender (`bygg-provet.mjs` körs
+  före sidan).
 
 ### Nya bilder på alla spelkort, och nya ikoner
 

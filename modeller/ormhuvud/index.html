@@ -2,15 +2,14 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<title>Ormens huvud: dagens och utkastet</title>
+<title>Skiss: ormens utseende</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0f0c09; color: #e8dcc4; font: 15px/1.4 Georgia, serif; overflow: hidden; }
   canvas { display: block; }
   #knappar { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
   button { font: inherit; padding: 6px 12px; background: #2c241b; color: #e8dcc4; border: 1px solid #5a4a36; border-radius: 4px; cursor: pointer; }
   button.vald { background: #6a5232; border-color: #c8a060; }
-  .rad { position: absolute; left: 10px; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); font-size: 20px; }
-  .rubrik { position: absolute; top: 16px; width: 33.33%; text-align: center; font-size: 20px; }
+  .rubrik { position: absolute; text-shadow: 0 0 5px #000; text-align: center; font-size: 20px; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -20,15 +19,10 @@
 </script>
 </head>
 <body>
-<div class="rubrik" style="left:0.00%">Sover</div>
-<div class="rubrik" style="left:33.33%">Orolig i sömnen</div>
-<div class="rubrik" style="left:66.66%">Vaknar</div>
-<div class="rad" style="top:25%">I dag</div>
-<div class="rad" style="top:75%">Utkastet</div>
 <div id="knappar"></div>
 <!--
-  Ormens huvud ur Blender (bygg.py) på spelets orm, under dagens i alla tre lägen, med
-  spelets kamera och ljus. Servera repots rot och gör först:
+  Skiss: fem varianter av ormen ur Blender (bygg.py) bredvid dagens, med
+  spelets rörelser, kamera och ljus. Servera repots rot och gör först:
   node modeller/ormhuvud/bygg-provet.mjs
 -->
 <script type="module" src="prov.js"></script>
