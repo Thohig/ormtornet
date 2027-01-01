@@ -6,6 +6,12 @@ spelar.
 
 ## 2027-01-01
 
+### Tjuvormen har en egen figur
+
+- Tjuvormen är rödbrun med sicksack på ryggen, har ett mynt i munnen, ett
+  halsband och en hög guld i ringarna. Den lånar inte längre ormynglets
+  figur. När den dör tappar den myntet.
+
 ### Brunnen, altaret, ässjan och trappan är byggda på nytt
 
 - De fyra möblerna är byggda i Blender av stenblock, med rep och hink på

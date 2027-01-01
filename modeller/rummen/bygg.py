@@ -1,9 +1,9 @@
-"""Guldhögen och möblerna på kartan, byggda i Blender.
+"""Guldhögen, möblerna och tjuvormen på kartan, byggda i Blender.
 
   Blender -b --factory-startup --python modeller/rummen/bygg.py
 
-Skriver guldhogen.glb och moblerna.glb i klient/public/modeller/. Bygg
-sedan om klienten. Måtten är kartans, y uppåt: högen har
+Skriver guldhogen.glb, moblerna.glb och tjuvormen.glb i
+klient/public/modeller/. Bygg sedan om klienten. Måtten är kartans, y uppåt: högen har
 mitten i origo, och möblerna står på sina platser i ett rum på 6 x 6 (se
 klient/src/inredning.ts). Det som heter _glod lyser.
 """
@@ -13,6 +13,7 @@ import pathlib
 import bmesh
 import bpy
 import numpy as np
+from mathutils import Quaternion, Vector
 
 HAR = pathlib.Path(__file__).resolve().parent
 # Ormens funktioner, utan att bygga den.
@@ -128,10 +129,12 @@ def skriv(namn, delar):
     bpy.ops.object.select_all(action="DESELECT")
     n = 0
     for o in delar:
+        o.select_set(True)
+        if o.type != "MESH":
+            continue
         o.data.calc_loop_triangles()
         n += len(o.data.loop_triangles)
-        o.select_set(True)
-    bpy.ops.export_scene.gltf(filepath=str(HAR.parents[1] / "klient/public/modeller" / (namn + ".glb")), export_format="GLB", export_yup=True, export_animations=False, use_selection=True)
+    bpy.ops.export_scene.gltf(filepath=str(HAR.parents[1] / "klient/public/modeller" / (namn + ".glb")), export_format="GLB", export_yup=True, export_animations=any(o.type == "ARMATURE" for o in delar), export_animation_mode="NLA_TRACKS", use_selection=True)
     print("RUM", namn, n, "trianglar")
     for o in delar:
         o.hide_set(True)
@@ -302,7 +305,210 @@ def guldhog(mat):
     return [klar(d, "hog", mat)]
 
 
+# ---- Tjuvormen: huvudet och skinnet är ormens, med eget skelett ----
+
+TJUV = dict(rygg=(0.40, 0.20, 0.09), sida=(0.56, 0.33, 0.14), monster="sicksack", morkt=(0.12, 0.06, 0.04), buk=(0.72, 0.56, 0.32), oga=(0.75, 1.0, 0.25), bredd=0.92, bryn=0.9, lock=(0.1, 0.1, 0.1))
+STORLEK = 1.6  # kartan skalar figurerna med 0,7 och tjuvormen med 0,85
+LEDER = (0.74, 0.81, 0.88, 0.95)  # halsens leder längs kroppen
+
+
+def bana():
+    """Kroppens mittlinje från svansen till nacken."""
+    p = []
+    for i in range(15):
+        u = i / 14
+        a = 2.6 + u * 2 * math.pi * 1.35
+        r = 0.33 - 0.10 * u
+        p.append((math.sin(a) * r, 0.05 + 0.075 * u * 1.6, math.cos(a) * r))
+    p += [(-0.02, 0.27, -0.16), (0.05, 0.42, -0.16), (0.07, 0.56, -0.04), (0.02, 0.70, 0.02), (0.0, 0.84, 0.0), (0.0, 0.93, 0.05)]
+    p = np.array(p)
+    q = np.concatenate([[2 * p[0] - p[1]], p, [2 * p[-1] - p[-2]]])
+    ut = []
+    for i in range(len(p) - 1):
+        a, b_, c, d = q[i:i + 4]
+        for t in np.linspace(0, 1, 9)[:-1]:
+            ut.append(0.5 * (2 * b_ + (c - a) * t + (2 * a - 5 * b_ + 4 * c - d) * t * t + (3 * b_ - a - 3 * c + d) * t ** 3))
+    ut.append(p[-1])
+    ut = np.array(ut)
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(ut, axis=0), axis=1))])
+    n = 110
+    return np.stack([np.interp(np.linspace(0, s[-1], n + 1), s, ut[:, k]) for k in range(3)], 1), s[-1]
+
+
+def vikt(o, namn, horn, v=1.0):
+    g = o.vertex_groups.get(namn) or o.vertex_groups.new(name=namn)
+    g.add(horn, v, "REPLACE")
+
+
+def halsvikt(o, horn, v):
+    """Hörnen följer halsens leder, med mjuka övergångar."""
+    steg = [1.0] + [float(np.clip((v - l + 0.03) / 0.06, 0, 1)) for l in LEDER] + [0.0]
+    for i, namn in enumerate(["rot"] + [f"hals{k}" for k in range(len(LEDER))]):
+        w = steg[i] - steg[i + 1] if i else 1 - steg[1]
+        if w > 0.001:
+            vikt(o, namn, horn, w)
+
+
+def tjuvorm():
+    global V
+    V = TJUV
+    huvudmat = material("Tjuvormen huvud", bild_huvud("tjuv_huvud"))
+    skinn = material("Tjuvormen kropp", bild_kropp("tjuv_kropp"))
+    ogonmat = material("Tjuvormen glod", bpy.data.images["tjuv_huvud"])
+    bsdf = next(n for n in ogonmat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Emission Color"].default_value = (0.30, 0.45, 0.06, 1)
+    bsdf.inputs["Emission Strength"].default_value = 1
+    linje, langd = bana()
+    n = len(linje) - 1
+    tang = np.gradient(linje, axis=0)
+    tang /= np.linalg.norm(tang, axis=1)[:, None]
+    # Ryggen är uppåt längs golvet och bakåt (-z) där kroppen reser sig.
+    ramar = []
+    for i in range(n + 1):
+        k = np.clip((linje[i][1] - 0.17) / 0.16, 0, 1)
+        sida = np.cross(tang[i], (1 - k) * np.array([0, 1.0, 0]) + k * np.array([0, 0, -1.0]))
+        sida /= np.linalg.norm(sida)
+        ramar.append((sida, np.cross(sida, tang[i])))
+    for _ in range(3):
+        ramar = [tuple(np.mean([ramar[max(0, min(n, i + k))][j] for k in (-2, -1, 0, 1, 2)], 0) for j in (0, 1)) for i in range(n + 1)]
+
+    def skinnet(u, v):
+        i = min(n, round(v * n))
+        sida, upp = ramar[i]
+        r = 0.068 * (0.12 + 0.88 * math.sin(min(1, v * 2.2) * math.pi / 2)) * (1 - 0.12 * v)
+        a = 2 * math.pi * u
+        return tuple(linje[i] + sida * math.sin(a) * r - upp * math.cos(a) * r)
+    d = Del()
+    rutnat(d, skinnet, lambda u, v: (u, v * 2 * langd * 1.2), 12, n, vand=True)
+    kroppen = klar(d, "kropp", skinn, True)
+    for j in range(n + 1):
+        halsvikt(kroppen, list(range(j * 13, j * 13 + 13)), j / n)
+
+    # Huvudet, med käken öppen kring myntet.
+    skala, lut = 0.60, 0.16
+    c, s = math.cos(lut), math.sin(lut)
+    plats = linje[-1] + np.array([0, 0.005, 0.02])
+
+    def satt(p):
+        return plats + skala * np.array([p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c])
+    huvudet = []
+    for o, ben in ((skalle(huvudmat), "huvud"), (kake(huvudmat), "kake"), (oga(ogonmat, -1), "huvud"), (oga(ogonmat, 1), "huvud")):
+        gang = np.array(o.location)
+        vinkel = 0.34 if ben == "kake" else 0
+        for h in o.data.vertices:
+            x, y, z = h.co[0], h.co[2], -h.co[1]  # till kartans mått
+            y, z = y * math.cos(vinkel) - z * math.sin(vinkel), y * math.sin(vinkel) + z * math.cos(vinkel)
+            x, y, z = satt((x + gang[0], y + gang[2], z - gang[1]))
+            h.co = (x, -z, y)
+        o.location = (0, 0, 0)
+        vikt(o, ben, list(range(len(o.data.vertices))))
+        huvudet.append(o)
+
+    # Bytet: myntet i munnen, högen i ringarna och halsbandet.
+    d = Del()
+    fram = plats + skala * np.array([0, -0.075 * c - 0.50 * s, 0.50 * c])
+    svarv(d, "guld", [(0.115, -0.015), (0.122, -0.015), (0.122, 0.015), (0.115, 0.015), (0.092, 0.016), (0.087, 0.009)], *fram, 16, lutning(np.array([0.25, 0.55, 0.80]) / np.linalg.norm([0.25, 0.55, 0.80])))
+    efter_mynt = len(d.p)
+    for _ in range(38):
+        r, a = 0.16 * math.sqrt(slump.random()), slump.uniform(0, 2 * math.pi)
+        mynt(d, math.cos(a) * r, 0.20 - r * 0.6 + slump.uniform(-0.01, 0.03), math.sin(a) * r + 0.03, 0.4, 0.05)
+    efter_hog = len(d.p)
+    for i in range(12):
+        a = i * math.pi / 6
+        m, (sida, upp) = linje[int(n * 0.84)], ramar[int(n * 0.84)]
+        klot(d, m + (sida * math.sin(a) - upp * math.cos(a)) * 0.078, (0.019,) * 3, yt("guld" if i % 3 else "rubin"), 6, 4)
+    bytet = klar(d, "byte", YTOR)
+    vikt(bytet, "mynt", list(range(efter_mynt)))
+    vikt(bytet, "rot", list(range(efter_mynt, efter_hog)))
+    halsvikt(bytet, list(range(efter_hog, len(d.p))), 0.84)
+
+    # Skelettet: roten, halsens leder, huvudet, käken och myntet.
+    led = [linje[round(l * n)] for l in LEDER] + [linje[-1]]
+    ben = {"rot": ((0, 0, 0), (0, 0.15, 0), None)}
+    for i in range(len(LEDER)):
+        ben[f"hals{i}"] = (led[i], led[i + 1], f"hals{i - 1}" if i else "rot")
+    ben["huvud"] = (linje[-1], satt((0, 0, 0.4)), f"hals{len(LEDER) - 1}")
+    ben["kake"] = (satt(GANG), satt((0, -0.1, 0.35)), "huvud")
+    ben["mynt"] = (fram, fram + np.array([0, 0.1, 0]), "huvud")
+    arm = bpy.data.objects.new("Tjuvormen skelett", bpy.data.armatures.new("skelett"))
+    bpy.context.scene.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    b = lambda p: [STORLEK * float(p[0]), -STORLEK * float(p[2]), STORLEK * float(p[1])]
+    for namn, (bas, spets, foralder) in ben.items():
+        e = arm.data.edit_bones.new(namn)
+        e.head, e.tail = b(bas), b(spets)
+        if foralder:
+            e.parent = arm.data.edit_bones[foralder]
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for o in [kroppen, bytet] + huvudet:
+        for h in o.data.vertices:
+            h.co *= STORLEK
+        o.parent = arm
+        o.modifiers.new("skelett", "ARMATURE").object = arm
+    golv = -STORLEK * fram[1]
+    rorelser(arm, golv)
+    return [arm, kroppen, bytet] + huvudet
+
+
+def rorelser(arm, golv):
+    """De sju klippen som kartan spelar (blenderFigur i modeller.ts).
+
+    En ställning är ben -> (nicka, vrid, luta), i radianer: nicka är framåt,
+    vrid åt sidan och luta mot sidan. flytta är myntets väg, och skala rotens.
+    """
+    fps = bpy.context.scene.render.fps
+    H = [f"hals{i}" for i in range(len(LEDER))]
+
+    def nyckel(t, st):
+        for pb in arm.pose.bones:
+            nicka, vrid, luta = st.get(pb.name, (0, 0, 0))
+            q = Quaternion((0, 0, 1), vrid) @ Quaternion((1, 0, 0), nicka) @ Quaternion((0, -1, 0), luta)
+            r = pb.bone.matrix_local.to_quaternion()
+            pb.rotation_mode = "QUATERNION"
+            pb.rotation_quaternion = r.inverted() @ q @ r
+            pb.location = r.inverted() @ Vector(st.get("flytta", (0, 0, 0))) if pb.name == "mynt" else (0, 0, 0)
+            pb.scale = (st.get("skala", 1),) * 3 if pb.name == "rot" else (1, 1, 1)
+            for k in ("rotation_quaternion", "location", "scale"):
+                pb.keyframe_insert(k, frame=round(t * fps))
+
+    def hals(nicka=(0, 0, 0, 0), vrid=(0, 0, 0, 0), luta=(0, 0, 0, 0), huvud=(0, 0, 0), kake=0.0, **annat):
+        st = {h: (nicka[i], vrid[i], luta[i]) for i, h in enumerate(H)}
+        return {**st, "huvud": huvud, "kake": (kake, 0, 0), **annat}
+
+    def vaj(f, m, kast=0.0):
+        """Halsen vajar som en våg, med huvudet kvar framåt."""
+        v = [m * math.sin(2 * math.pi * f - i * 0.7) for i in range(4)]
+        return hals(luta=v, vrid=[0.5 * x for x in v], huvud=(kast * math.sin(4 * math.pi * f), -0.5 * sum(v), -0.6 * sum(v)))
+
+    lagt = hals(nicka=(0.70, 0.50, 0.10, -0.15), huvud=(-0.60, 0, 0))
+    klipp = {
+        "vila": [(4.96 * i / 8, vaj(i / 8, 0.06, 0.05)) for i in range(9)],
+        "ga": [(0.667 * i / 8, {**vaj(i / 8, 0.13), "rot": (0, 0.10 * math.sin(math.pi * i / 4), 0)}) for i in range(9)],
+        "anfall": [(0, hals()), (0.20, hals(nicka=(-0.45, -0.30, 0.15, 0.25), huvud=(0.25, 0, 0))), (0.32, hals(nicka=(0.75, 0.45, 0.10, -0.25), huvud=(-0.65, 0, 0), kake=0.35)), (0.40, hals(nicka=(0.70, 0.40, 0.10, -0.20), huvud=(-0.45, 0, 0))), (0.583, hals())],
+        "traffad": [(0, hals()), (0.12, hals(nicka=(-0.40, -0.25, -0.10, 0), luta=(0.25, 0.15, 0.1, 0), huvud=(-0.25, 0.3, 0.2), kake=0.25)), (0.26, hals(nicka=(0.15, 0.1, 0, 0), luta=(-0.12, -0.06, 0, 0))), (0.458, hals())],
+        "garden": [(0, hals())] + [(t, hals(nicka=(-0.55, -0.15, 0.45, 0.45), luta=(s, s, -s, -s), huvud=(-0.10, 0, 0))) for t, s in ((0.3, 0), (0.8, 0.10), (1.4, -0.10), (2.0, 0))] + [(2.333, hals())],
+        "dod": [(0, hals()), (0.25, hals(nicka=(-0.35, -0.2, 0, 0), luta=(-0.2, 0, 0, 0), huvud=(-0.4, 0, 0), kake=0.4)),
+                (0.80, hals(nicka=(0.15, 0, 0, 0), luta=(1.10, 0.55, 0.40, 0.05), huvud=(0.1, 0, -0.3), kake=0.4, flytta=(0, -0.10, golv * 0.5))),
+                (1.0, hals(nicka=(0.15, 0, 0, 0), luta=(1.22, 0.60, 0.38, 0.0), huvud=(0.1, 0, -0.3), kake=0.3, flytta=(0, -0.10, golv * 0.5))),
+                (1.25, hals(nicka=(0.15, 0, 0, 0), luta=(1.18, 0.58, 0.38, 0.0), huvud=(0.1, 0, -0.3), kake=0.3, flytta=(0, -0.10, golv * 0.5)))],
+        "upp": [(0, {**lagt, "skala": 0.05}), (0.45, {**lagt, "skala": 1}), (0.95, hals(nicka=(-0.25, -0.15, 0, 0.1), huvud=(0.2, 0, 0))), (1.25, hals())],
+    }
+    arm.animation_data_create()
+    for namn, stallningar in klipp.items():
+        a = bpy.data.actions.new(namn)
+        arm.animation_data.action = a
+        for t, st in stallningar:
+            nyckel(t, st)
+        arm.animation_data.action = None
+        spar = arm.animation_data.nla_tracks.new()
+        spar.name = namn
+        spar.strips.new(namn, 0, a)
+        spar.mute = True
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 YTOR = material("ytor", ytbild())
 skriv("guldhogen", guldhog(YTOR))
 skriv("moblerna", [o for f in (brunn, assja, altare, trappa) for o in f(YTOR)])
+skriv("tjuvormen", tjuvorm())
