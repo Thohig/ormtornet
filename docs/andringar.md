@@ -6,6 +6,15 @@ spelar.
 
 ## 2027-01-01
 
+### Prov: tre spelkort ur Inkscape
+
+Bara en skiss, inget i spelet är ändrat.
+
+- Ormen vaknar, tjuvormen och guldet är omritade i Inkscape och står
+  bredvid dagens på [skisser/spelkort-inkscape.html](skisser/spelkort-inkscape.html),
+  i kortens alla storlekar. Källorna ligger i `docs/skisser/spelkort-inkscape/`.
+- `verktyg/rensa-motiv.py` gör om Inkscapes filer till kortens format.
+
 ### Dokumentet om Blender stämmer
 
 Bara dokumenten är ändrade, inte spelet.

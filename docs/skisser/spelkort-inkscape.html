@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skiss: spelkorten ur Inkscape</title>
+<!--
+  Ett prov: tre av spelkortens motiv omritade i Inkscape bredvid dagens.
+  Korten byggs med spelets egna stilar (web/style.css) och bilder
+  (web/kort.js). Inget här är med i spelet. Källorna ligger i
+  spelkort-inkscape/*.svg; efter en ändring där körs
+    python3 verktyg/rensa-motiv.py docs/skisser/spelkort-inkscape
+  Öppna från repots rot med en enkel webbserver (kortbilder i
+  .claude/launch.json):
+    http://localhost:8095/docs/skisser/spelkort-inkscape.html
+-->
+<link rel="stylesheet" href="../../web/style.css">
+<style>
+  html, body { height: auto; overflow: auto; }
+  body { margin: 0; padding: 24px; background: #0b0c0e; color: #d8cfbf; font: 13px/1.5 Menlo, Monaco, monospace; }
+  h1, h2 { font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #f0d890; margin: 0 0 6px; }
+  h2 { margin: 28px 0 10px; }
+  p { max-width: 74ch; margin: 0 0 12px; color: #a89c88; }
+  .rad { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
+  .etikett { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #a89c88; margin: 0 0 8px; }
+  .okort { position: relative; width: 220px; }
+  .okort .ok-inner { transform: none; transition: none; }
+  .okort .ok-bild { width: 160px; height: 140px; }
+  .okort.liten { width: 165px; }
+  .okort.liten .ok-bild { width: 120px; height: 104px; }
+  .smatt { display: flex; gap: 10px; align-items: flex-end; }
+  .smatt .minikort { margin: 0; padding: 0; border: 1px solid #8a6a3a; background: radial-gradient(ellipse at 50% 40%, #f1e6c8, #d9c79c); overflow: hidden; }
+  .smatt .minikort svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<h1>Spelkorten ur Inkscape</h1>
+<p>Tre motiv, dagens till vänster och det omritade till höger: stort kort, spelkortet på kartan, och minikorten i 88, 30, 26 och 16 punkter. Inget är ändrat i spelet.</p>
+<main></main>
+<script src="../../web/kort.js"></script>
+<script src="spelkort-inkscape/motiv.js"></script>
+<script>
+  const KORT = [
+    ["vaknar", "Ormen vaknar", true],
+    ["tjuvorm", "Tjuvormen", false],
+    ["guld", "Guld", false],
+  ];
+  const svg = (s) => `<svg viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`;
+  const okort = (bild, rubrik, vaknar, liten) =>
+    `<div class="okort${liten ? " liten" : ""}"><div class="ok-inner"><div class="ok-front${vaknar ? " vaknar" : ""}"><div class="ok-namn">${rubrik}</div><div class="ok-bild">${bild}</div></div></div></div>`;
+  const mini = (bild, w, h) => `<span class="minikort" style="width:${w}px;height:${h}px">${bild}</span>`;
+  document.querySelector("main").innerHTML = KORT.map(([id, rubrik, v]) => `<h2>${rubrik}</h2><div class="rad">` +
+    [["I dag", Kort.bild(id)], ["Inkscape", svg(MOTIV[id])]].map(([e, b]) =>
+      `<div><p class="etikett">${e}</p><div class="rad">${okort(b, rubrik, v)}${okort(b, rubrik, v, true)}<div class="smatt">${mini(b, 88, 76)}${mini(b, 30, 40)}${mini(b, 26, 36)}${mini(b, 16, 22)}</div></div></div>`).join("") + "</div>").join("");
+</script>
+</body>
+</html>
