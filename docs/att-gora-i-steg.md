@@ -153,7 +153,7 @@ punkten stryks i att-gora.md. Ägaren provar innan nästa.
 | 2 | Klasskortet och Dina steg igen (byggt 2027-01-01) | ja |
 | 3 | Proven för det som inte är belagt (byggt 2027-01-01) | ja: fyra pekknappar låg på en pil |
 | 4 | Webbläsarprovet i Firefox och WebKit (byggt 2027-01-01; Firefox inte kört, den startar inte på utvecklingsdatorn) | ja: Enter efter musikknappen |
-| 5 | Mobilvyn i simulatorn, sedan ägarens telefon | bara om det hittar fel |
+| 5 | Mobilvyn i simulatorn (byggt 2027-01-01), sedan ägarens telefon | ja: två fel i mobilvyn |
 | 6 | Molnprovet | nej |
 | 7 | Webbläsarprovet på en belastad dator | nej |
 | 8 | Mätningen av klasserna | inte utan ett eget beslut |

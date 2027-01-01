@@ -1967,6 +1967,8 @@ body.trailer.visa-sol #top > :not(#solmatare) { visibility: hidden; }
   #introBok { min-height: 44px; }
 
   /* Salen: en kolumn under raden med språket och ljudet. */
+  /* Det man rullar försvinner under raden, i stället för att synas bakom den. */
+  #salen { clip-path: inset(54px 0 0 0); }
   #salenYta { width: calc(100% - 24px); margin: 60px auto 32px; gap: 18px; }
   #salenBox h1 { letter-spacing: 0.3em; }
   #salenTorn { padding: 16px 12px 18px; }

@@ -197,7 +197,8 @@ the list for the play-test with humans),
 [2026-12-16 (2)](provspel/provspel-2026-12-16-2.md),
 [2026-12-22](provspel/provspel-2026-12-22.md),
 [2026-12-22 (2)](provspel/provspel-2026-12-22-2.md),
-[2026-12-22 (3)](provspel/provspel-2026-12-22-3.md).
+[2026-12-22 (3)](provspel/provspel-2026-12-22-3.md),
+[2027-01-01](provspel/provspel-2027-01-01.md).
 
 ## History
 

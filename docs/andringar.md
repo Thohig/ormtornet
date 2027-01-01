@@ -6,6 +6,18 @@ spelar.
 
 ## 2027-01-01
 
+### Mobilvyn provad i Safari
+
+- I lobbyn på telefonen låg texten man rullade bakom ljudet och
+  språkvalet överst. Nu försvinner den under raden.
+- Är skivan uppe räcker ett tryck på frågetecknet, eller någon annan knapp
+  utanför skivan. Förut fällde det första trycket bara ned skivan.
+- Båda hittades i riktiga Safari, i simulatorn för iPhone
+  ([provspel-2027-01-01.md](provspel/provspel-2027-01-01.md)). Resten av
+  vägen från introt till nästa lobby fungerade.
+
+Steg 5 i [att-gora-i-steg.md](att-gora-i-steg.md).
+
 ### Proven i Safaris motor, och Enter efter musikknappen
 
 - Hade man klickat på musikknappen i lobbyn slog Enter av eller på musiken

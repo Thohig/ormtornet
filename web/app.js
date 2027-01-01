@@ -298,8 +298,14 @@ $("logToggle").addEventListener("click", () => toggleLog());
 // Ett klick utanför panelen fäller ihop rundorna.
 document.addEventListener("pointerdown", (e) => {
   if (document.body.classList.contains("loggenoppen") && !e.target.closest("#side") && !e.target.closest("#kortvisning")) toggleLog(false);
-  // Skivan i mobilvyn fälls ned av ett tryck på kartan.
-  if (document.body.classList.contains("skivauppe") && !e.target.closest("#side") && !e.target.closest("#kortvisning")) setSheet(false);
+  // Skivan i mobilvyn fälls ned av ett tryck på kartan. Trycker man på en
+  // knapp, som frågetecknet, fälls den först med knappens klick: ändras
+  // sidan redan när fingret går ned tappar Safari på telefonen klicket.
+  if (document.body.classList.contains("skivauppe") && !e.target.closest("#side") && !e.target.closest("#kortvisning")) {
+    const knapp = e.target.closest("button");
+    if (knapp) knapp.addEventListener("click", () => setSheet(false), { once: true, capture: true });
+    else setSheet(false);
+  }
 });
 toggleLog(false);
 setSheet(false);

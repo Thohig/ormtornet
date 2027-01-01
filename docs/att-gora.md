@@ -102,8 +102,10 @@ Samlat 2026-12-23, när buggjakten
 
 Inte provat:
 
-- **Mobilvyn på en riktig telefon och i Safari.** Allt är kört i
-  Chromium som härmar en telefon.
+- **Mobilvyn på en riktig telefon.** Den är körd i Safari i simulatorn
+  ([provspel-2027-01-01.md](provspel/provspel-2027-01-01.md)). Kvar är
+  hur den känns under ett finger, hur fort kartan ritas och hur ljudet
+  låter.
 - **Molnprovet** med 20 torn, och med kliv in mot en full tornväktare.
 - **Firefox.** Proven kan köras där sedan 2027-01-01, men Playwrights
   Firefox startar inte på utvecklingsdatorn ("Could not find profile
