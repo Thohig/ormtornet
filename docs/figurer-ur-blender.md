@@ -7,7 +7,7 @@ Legoknekten har gått hela vägen från skulpturen i Blender till three.js,
 i ett prov utanför spelet (`modeller/figurer/`, uppdraget i
 `modeller/figurer/uppdrag-legoknekten.md`). Här står vad provet visade
 och hur figurerna skulle komma in på kartan, med det som skiljer sig
-från [blender.md](blender.md), som vilar.
+från [blender.md](blender.md), det äldre förslaget.
 
 ## Provet
 

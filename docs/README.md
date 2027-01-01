@@ -53,8 +53,10 @@ root are in English. The list says what every document is about.
 - [chanskort.md](chanskort.md): the proposal that a deck shared by the
   whole tower replaces the searching, with the classes and the fights.
   Nothing is built.
-- [blender.md](blender.md): the proposal to model the figures in Blender.
-  Nothing is built; it is on hold.
+- [blender.md](blender.md): the first proposal to model the game's parts in
+  Blender, with what is built and what is still drawn in code. The figures
+  are built (see the next line); the serpent, the furnishings and the card
+  pictures are not, and nothing about them is decided.
 - [figurer-ur-blender.md](figurer-ur-blender.md): the trial with the
   Sellsword from the sculpture in Blender to three.js
   (`modeller/figurer/`), and the proposal to bring the figures onto the

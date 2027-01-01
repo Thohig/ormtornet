@@ -6,6 +6,15 @@ spelar.
 
 ## 2027-01-01
 
+### Dokumentet om Blender stämmer
+
+Bara dokumenten är ändrade, inte spelet.
+
+- [blender.md](blender.md) sa att inget var byggt. Nu står överst vad som
+  kommer ur Blender (klasserna, varelserna, introt och trailern) och vad
+  som fortfarande ritas i kod (ormen, inredningen, fällorna och
+  spelkortens bilder).
+
 ### Pilgrimen har Försvar 4
 
 - Pilgrimen hade Försvar 3 och var den svagaste klassen. Med Försvar 4

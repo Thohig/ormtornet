@@ -355,7 +355,7 @@ Det här styr arbetet:
   tryck) och lägesprovet (`verktyg/lagesprov.mjs`, påhittade lägen på
   spelarsidan för det som sällan händer), se README. Kör dem efter en
   ändring i texterna eller på spelarsidan. Provspelen skrivs i `docs/provspel/`.
-- Väntar på ägaren: förslaget i
-  [docs/blender.md](docs/blender.md) och fällorna och varelserna vid
+- Väntar på ägaren: det som återstår i
+  [docs/blender.md](docs/blender.md) (figurerna är byggda) och fällorna och varelserna vid
   porten i [docs/lattare-handelser.md](docs/lattare-handelser.md), som
   bara är mätta. Fråga innan.

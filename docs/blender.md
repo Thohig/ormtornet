@@ -1,14 +1,37 @@
 # Blender
 
-Förslag 2026-12-13. Inget är byggt; förslagen under Att bestämma gäller
-inte förrän användaren har svarat.
+Förslag 2026-12-13. Figurerna är byggda sedan 2026-12-16, men på ett annat
+sätt än det här förslaget; [figurer-ur-blender.md](figurer-ur-blender.md)
+säger hur. Resten är inte byggt och inte bestämt.
+
+## Läget 2027-01-01
+
+| Del | Läge |
+|---|---|
+| Vandrarna, sex klasser | Byggda 2026-12-16 ([figurer-ur-blender.md](figurer-ur-blender.md)) |
+| Varelserna, åtta figurer | Byggda 2026-12-16. Tjuvormen (2027-01-01) lånar ormynglets figur, mörkare |
+| Tornet i introt och bakom salen | Byggt 2026-12-14 som renderade bilder ([introt-i-blender.md](introt-i-blender.md)) |
+| Trailerns utsida | Byggd 2026-12-15 ([trailer.md](trailer.md)) |
+| Ormen och guldhögen | Ritas i kod |
+| Inredningen | Ritas i kod |
+| Fällorna och föremålen på figuren | Ritas i kod; föremålen sitter i figurernas fästpunkter |
+| Murar, golv, dörrar, portar | Ritas i kod, som förslaget säger |
+| Spelkortens bilder | SVG; provet med renderade motiv är inte gjort |
+
+Skulpturen `modeller/figurer/ormtornet-skulptur.blend` (146 MB) och
+figurernas `.blend`-filer ligger utanför git. I repot finns skripten i
+`modeller/figurer/skript/` och de färdiga `.glb`-filerna.
+
+Resten av dokumentet är förslaget som det skrevs 2026-12-13. Det som står
+där om hur spelet ritas, om måtten och om arbetsflödet gäller inte längre
+för figurerna.
 
 Utredningen gäller hur Blender kan användas för att modellera spelets
 delar: vilka delar som skulle vinna på det, hur filerna skulle ta sig från
 Blender till kartan, vad Claude kan göra genom Blender-verktygen och vad
 som kräver en människa i Blender.
 
-## Så ritas spelet i dag
+## Så ritades spelet 2026-12-13
 
 Allt som syns ritas i kod. Det finns ingen 3D-fil och ingen bildfil för
 kartan eller spelkorten i repot.
@@ -209,6 +232,10 @@ Blender. Exporten och kontrollen är desamma hur figuren än kom till.
 
 ## Förslag i steg
 
+Steg 1, 2 och 4 är byggda 2026-12-16, enligt
+[figurer-ur-blender.md](figurer-ur-blender.md). Steg 3, 5 och 6 är inte
+byggda.
+
 1. **Laddningen och en varelse.** `GLTFLoader` i `klient/`, laddningen
    med formen från koden som reserv, materialen som byts efter namn,
    exportskriptet och mappen `modeller/`. En varelse, Blekkryparen, görs
@@ -229,7 +256,12 @@ Efter varje steg görs en commit, och användaren provar innan nästa steg.
 
 ## Att bestämma
 
-| Fråga | Förslag |
+För figurerna blev det så här: bakade bilder i stället för bara färger,
+rörelserna som klipp ur Blender i stället för i koden, `.blend`-filerna
+utanför git, och formerna i kod borttagna. Frågorna gäller bara det som
+återstår.
+
+| Fråga | Förslag 2026-12-13 |
 |---|---|
 | Ska figurerna modelleras i Blender alls? | Ja, med varelserna först |
 | Var ligger källfilerna? | `.blend` i `modeller/` i repots rot, incheckade |
