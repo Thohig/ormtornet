@@ -8,7 +8,7 @@ spelar.
 
 ### Tjuvormen har en egen figur
 
-- Tjuvormen är rödbrun med sicksack på ryggen, har ett mynt i munnen, ett
+- Tjuvormen är svart med roströd sicksack på ryggen, har ett mynt i munnen, ett
   halsband och en hög guld i ringarna. Den lånar inte längre ormynglets
   figur. När den dör tappar den myntet.
 

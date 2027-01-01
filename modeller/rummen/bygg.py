@@ -307,7 +307,8 @@ def guldhog(mat):
 
 # ---- Tjuvormen: huvudet och skinnet är ormens, med eget skelett ----
 
-TJUV = dict(rygg=(0.40, 0.20, 0.09), sida=(0.56, 0.33, 0.14), monster="sicksack", morkt=(0.12, 0.06, 0.04), buk=(0.72, 0.56, 0.32), oga=(0.75, 1.0, 0.25), bredd=0.92, bryn=0.9, lock=(0.1, 0.1, 0.1))
+# Svart, som i texterna och på spelkortet, med sicksack i rost.
+TJUV = dict(rygg=(0.085, 0.080, 0.095), sida=(0.15, 0.14, 0.16), monster="sicksack", morkt=(0.50, 0.20, 0.07), buk=(0.72, 0.56, 0.32), oga=(0.75, 1.0, 0.25), bredd=0.92, bryn=0.9, lock=(0.1, 0.1, 0.1))
 STORLEK = 1.6  # kartan skalar figurerna med 0,7 och tjuvormen med 0,85
 LEDER = (0.74, 0.81, 0.88, 0.95)  # halsens leder längs kroppen
 
