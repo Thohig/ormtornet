@@ -309,3 +309,22 @@ func TestPullNeedsRoundsOfSun(t *testing.T) {
 		t.Fatalf("Bo kan dras tillbaka med %d rundor sol", g.sunRoundsLeft())
 	}
 }
+
+// En varelse som vandrar kan gå in i rummet med kistan, och kistan står
+// kvar. Kartan ställer varelsen bredvid den (docs/att-gora-i-steg.md).
+func TestMonsterWalksIntoChestRoom(t *testing.T) {
+	g, a, b := startTwo(t)
+	openRoom(g, a.player, 3, 3) // och grannrummen, bland dem kistans
+	putInRoom(g, a.player, 0, 0)
+	putInRoom(g, b.player, 0, 1)
+	g.rooms[3][4].chest = 40
+	m := &Monster{ID: 1, Type: g.data.Monster.Typer[0].ID, X: 3, Y: 3, HP: 2}
+	g.monsters = []*Monster{m}
+	if !g.canMonsterGo(m, East) {
+		t.Fatal("varelsen kommer inte in i kistans rum")
+	}
+	g.stepMonster(m, East)
+	if g.monsterAt(4, 3) != m || g.rooms[3][4].chest != 40 {
+		t.Fatal("varelsen och kistan står inte i samma rum")
+	}
+}

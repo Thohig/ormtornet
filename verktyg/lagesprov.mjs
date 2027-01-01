@@ -58,7 +58,7 @@ for (let i = 0; ; i++) {
 // På en Mac ritar grafikkortet kartan; i programvara tar provet flera
 // minuter och hela datorn.
 const grafik = process.platform === "darwin" ? ["--use-angle=metal"] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
-const browser = await typ.launch(motor === "chromium" ? { args: grafik } : {});
+const browser = await typ.launch(motor === "chromium" ? { args: [...grafik, "--autoplay-policy=user-gesture-required"] } : {});
 
 // oppna ger en sida som står i en vandring och är loss från tornet.
 // window.prov.ut är det sidan har skickat sedan dess, och window.prov.grund
@@ -68,7 +68,27 @@ async function oppna(opt) {
   const page = await ctx.newPage();
   page.on("pageerror", (e) => kolla(page, false, `skriptfel: ${e.message}`));
   await page.addInitScript(() => { try { localStorage.setItem("ormtornet-sprak", "sv"); } catch {} });
+  // Det proven behöver se inifrån: kartan (window.provKartan), och varje
+  // ljud som startas och om ljudet var spärrat då (window.provLjud).
+  await page.addInitScript(() => {
+    window.provLjud = [];
+    window.provCtx = null;
+    for (const namn of ["AudioBufferSourceNode", "OscillatorNode"]) {
+      const P = window[namn] && window[namn].prototype;
+      if (!P) continue;
+      const start = P.start;
+      P.start = function (...a) {
+        window.provCtx = this.context;
+        window.provLjud.push(this.context.state);
+        return start.apply(this, a);
+      };
+    }
+  });
   await page.goto(bas + "/");
+  await page.evaluate(() => {
+    const k = window.IsoKarta;
+    window.IsoKarta = { stods: k.stods, skapa: (...a) => (window.provKartan = k.skapa(...a)) };
+  });
   await page.waitForFunction(() => !document.getElementById("enter").classList.contains("waiting"), null, { timeout: 20000 });
   await page.locator("#enter").click();
   await page.locator("#salenNytt:not([disabled])").click({ timeout: 20000 });
@@ -175,6 +195,120 @@ async function provaKlasskortet(page, vem) {
   await vanta(600);
 }
 
+// ---- Pekknapparna ----
+
+// Knapparna som bara kommer i vissa rum: var och en ska synas, vara stor
+// nog, gå att trycka på och skicka rätt drag.
+async function provaPekknapparna(page, vem) {
+  const fall = [
+    ["Ta skatt", { rummet: { k: "kammare" } }, "s", "ta"],
+    ["Bänd", { rummet: { kista: true } }, "s", "ta"],
+    ["Ta mynten", { rummet: { skal: true } }, "s", "ta"],
+    ["Göm guld", { rummet: { gom: "ledigt" } }, "s", "ta"],
+    ["Ta fram guldet", { rummet: { gom: "ditt" } }, "s", "ta"],
+    ["Dra tillbaka", { andra: { dra: 30 } }, "t", "dra"],
+    // Alla på en gång, så att raden är som högst.
+    ["Dra tillbaka (flest knappar)", { rummet: { kista: true }, andra: { dra: 30, potions: 2 } }, "t", "dra"],
+  ];
+  await page.evaluate(() => { for (let i = 0; i < 4; i++) MapView.zoom(-1); }); // Nära, som telefonen börjar
+  await vanta(1300);
+  for (const [namn, l, key, drag] of fall) {
+    await lage(page, l);
+    await page.evaluate(() => (window.prov.ut = []));
+    const knapp = page.locator(`#pekknappar button[data-key="${key}"]`);
+    const text = namn.replace(/ \(.*/, "");
+    const r = await knapp.evaluate((el) => {
+      const b = el.getBoundingClientRect();
+      const ligger = (x, y) => el.contains(document.elementFromPoint(x, y));
+      const over = [...document.querySelectorAll(".isotangenter span[data-key]")].map((p) => p.getBoundingClientRect())
+        .some((p) => p.width && p.x < b.right && b.x < p.right && p.y < b.bottom && b.y < p.bottom);
+      return { text: el.textContent, h: b.height, w: b.width, fri: [0.1, 0.5, 0.9].every((f) => ligger(b.x + b.width * f, b.y + b.height / 2)), inne: b.x >= 0 && b.right <= innerWidth && b.y >= 0 && b.bottom <= innerHeight, over };
+    }).catch(() => null);
+    if (!r) { await kolla(page, false, `${vem}: knappen ${namn} syns inte`); continue; }
+    await knapp.tap({ timeout: 2000 }).catch(() => {});
+    const ut = await page.evaluate(() => window.prov.ut);
+    const fynd = [r.text !== text && `säger "${r.text}"`, (r.h < 44 || r.w < 44) && `är ${r.w} × ${r.h}`, !r.fri && "är täckt", !r.inne && "står utanför skärmen", r.over && "ligger på en pil",
+      !(ut.length === 1 && ut[0].t === "act" && ut[0].a === drag) && `skickade ${JSON.stringify(ut)}`].filter(Boolean);
+    await kolla(page, !fynd.length, `${vem}: knappen ${namn}${fynd.length ? " " + fynd.join(", ") : ""}`);
+  }
+}
+
+// ---- Raden som krymper ----
+
+// Tre kort i raden, och sedan en karta där färre får plats (trimRow):
+// inget kort får försvinna eller stå två gånger.
+async function provaRaden(page, vem) {
+  const stor = page.viewportSize();
+  await lage(page);
+  const kort = ["Ett", "Två", "Tre"].map((rubrik) => ({ slag: "foremal", bild: "rep", rubrik, text: "Prov." }));
+  await page.evaluate((kort) => handle({ t: "runda", round: state.round, lines: [], kort }), kort);
+  const las = () => page.evaluate(() => {
+    const el = $("spelkort");
+    const rubriker = [...el.querySelectorAll(":scope > .ok-rad .ok-namn, :scope > .ok-inner > .ok-front > .ok-namn")].map((e) => e.textContent);
+    const mini = [...el.querySelectorAll(".ok-fler .minikort")].map((m) => JSON.parse(m.dataset.kort).rubrik);
+    return { rad: rubriker.length, alla: [...rubriker, ...mini].sort().join(" ") };
+  });
+  const fore = await las();
+  await page.setViewportSize({ width: 800, height: 700 });
+  await vanta(900);
+  const efter = await las();
+  await kolla(page, fore.rad === 3 && efter.rad < fore.rad, `${vem}: raden krymper från ${fore.rad} till ${efter.rad} kort på en mindre karta`);
+  await kolla(page, fore.alla === "Ett Tre Två" && efter.alla === fore.alla, `${vem}: inget kort försvinner (${fore.alla} / ${efter.alla})`);
+  await page.setViewportSize(stor);
+  await page.evaluate(() => hideRoundCard());
+  await vanta(600);
+}
+
+// ---- Guldljuset ----
+
+// När ormen vaknar lyser guldet i kammaren man känner till. Flyttar den
+// till ett rum man inte känner till får inget ljus stå kvar.
+async function provaGuldljuset(page, vem) {
+  const ljus = async (vill) => {
+    // Kartan bygger om tornet och ritar; ett nytt rum landar först som en
+    // bricka. Ormen är vaken i 3,5 sekunder, så varje läge väcker den igen.
+    await page.evaluate(() => MapView.wake());
+    await page.waitForFunction((vill) => { const l = window.provKartan.guldljus; return (l ? l.intensity > 0 : false) === vill; }, vill, { timeout: 2500 }).catch(() => {});
+    await vanta(100);
+    return page.evaluate(() => { const l = window.provKartan.guldljus; return l ? { styrka: l.intensity, x: l.position.x } : { styrka: 0, x: 0 }; });
+  };
+  await lage(page, { rum: [{ dx: 1, dy: 0, k: "kammare" }] });
+  const fore = await ljus(true);
+  await kolla(page, fore.styrka > 0, `${vem}: guldet lyser i kammaren när ormen vaknar`);
+  await lage(page, { rum: [{ dx: -1, dy: 0, k: "kammare" }] });
+  const flyttat = await ljus(true);
+  await kolla(page, flyttat.styrka > 0 && flyttat.x < fore.x, `${vem}: ljuset flyttar med kammaren (${JSON.stringify([fore, flyttat])})`);
+  await lage(page, { rum: [{ dx: 1, dy: 0 }] });
+  await kolla(page, (await ljus(false)).styrka === 0, `${vem}: inget ljus står kvar när kammaren är okänd`);
+}
+
+// ---- Ljuden efter en omladdning ----
+
+// Efter en omladdning spärrar webbläsaren ljudet tills man trycker. Det
+// som händer under tiden får inte läggas på hög och spelas då.
+async function provaLjuden(page, vem) {
+  await page.reload();
+  await page.waitForFunction(() => typeof state !== "undefined" && state && state.phase === "spel", null, { timeout: 20000 });
+  await vanta(500);
+  const fore = await page.evaluate(() => window.provLjud.length);
+  await page.evaluate(async () => {
+    for (let i = 0; i < 8; i++) {
+      handle({ t: "runda", round: state.round + i, lines: [], kort: [{ slag: "nave", bild: "nave", rubrik: "Prov", text: "Prov." }, { slag: "skrik", bild: "skrik", rubrik: "Prov", text: "Prov." }] });
+      for (const s of ["runda", "val", "vagg"]) handle({ t: "sound", s });
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  });
+  const under = await page.evaluate((n) => window.provLjud.slice(n).filter((s) => s !== "running").length, fore);
+  await kolla(page, under === 0, `${vem}: inga ljud läggs på hög medan ljudet är spärrat (${under})`);
+  // Ett tryck släpper fram ljudet, och bara det som händer sedan hörs.
+  await page.mouse.click(5, page.viewportSize().height / 2);
+  await vanta(700);
+  const klang = await page.evaluate(() => (window.provCtx ? window.provCtx.state : "inget ljud"));
+  await page.evaluate(() => handle({ t: "sound", s: "val" }));
+  const efter = await page.evaluate(() => window.provLjud.slice(-1)[0]);
+  await kolla(page, klang === "running" && efter === "running", `${vem}: ljudet hörs efter ett tryck (${klang})`);
+}
+
 const TELEFON = { viewport: { width: 390, height: 844 }, hasTouch: true, ...(motor === "firefox" ? {} : { isMobile: true }) };
 const DATOR = { viewport: { width: 1440, height: 900 } };
 
@@ -182,6 +316,10 @@ await Promise.all([[TELEFON, "telefonen"], [DATOR, "datorn"]].map(async ([opt, v
   const page = await oppna(opt);
   await provaPilarna(page, vem);
   await provaKlasskortet(page, vem);
+  if (opt.hasTouch) await provaPekknapparna(page, vem);
+  else await provaRaden(page, vem);
+  await provaGuldljuset(page, vem);
+  await provaLjuden(page, vem);
 }));
 
 await browser.close();

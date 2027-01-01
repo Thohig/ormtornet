@@ -151,7 +151,7 @@ punkten stryks i att-gora.md. Ägaren provar innan nästa.
 |---|---|---|
 | 1 | Pilarna (byggt 2027-01-01) | ja |
 | 2 | Klasskortet och Dina steg igen (byggt 2027-01-01) | ja |
-| 3 | Proven för det som inte är belagt | bara om de hittar fel |
+| 3 | Proven för det som inte är belagt (byggt 2027-01-01) | ja: fyra pekknappar låg på en pil |
 | 4 | Webbläsarprovet i Firefox och WebKit | bara om det hittar fel |
 | 5 | Mobilvyn i simulatorn, sedan ägarens telefon | bara om det hittar fel |
 | 6 | Molnprovet | nej |

@@ -6,6 +6,18 @@ spelar.
 
 ## 2027-01-01
 
+### Fyra pekknappar står två och två
+
+- När fyra pekknappar syns på telefonen samtidigt, som när man kan dra
+  tillbaka någon vid kistan med en dryck i väskan, låg den översta på en
+  pil vid en dörr. Nu står de två och två.
+- Hittat av lägesprovet, som nu också provar pekknapparna som bara kommer i
+  vissa rum, raden med spelkort som krymper, guldljuset när kammaren
+  flyttar och ljuden efter en omladdning. Resten fungerade. Ett nytt test
+  visar att en varelse kan gå in i kistans rum.
+
+Steg 3 i [att-gora-i-steg.md](att-gora-i-steg.md).
+
 ### Klasskortet läggs undan, och Dina steg igen syns
 
 - Klasskortet man öppnar bland tecknen läggs undan när man väljer ett

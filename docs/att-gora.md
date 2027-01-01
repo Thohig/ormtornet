@@ -104,22 +104,12 @@ Inte provat:
 
 - **Mobilvyn på en riktig telefon och i Safari.** Allt är kört i
   Chromium som härmar en telefon.
-- **Pekknapparna** Ta skatt, Bänd, Ta mynten, Göm guld och Dra
-  tillbaka kom aldrig upp i en provad vandring.
-- **Raden med spelkort som krymper** (`trimRow` i `web/app.js`) är inte
-  sedd i en webbläsare för sig. Den vilar på två gröna körningar i
-  Kontroll, och felet kom bara ibland.
 - **Molnprovet** med 20 torn, och med kliv in mot en full tornväktare.
 - **Firefox.** Två saker hänger på webbläsaren: Enter på en knapp med
   fokus, och mellanslag efter ett musklick på en knapp.
 
 Aldrig belagt i buggjakten:
 
-- Guldljuset där kammaren låg.
-- Ljuden som hopar sig efter en omladdning.
-- Att tornet verkligen ställer en varelse i rummet med kistan med två
-  lås (kartan ställer den bredvid kistan sedan 2026-12-22, provat med
-  ett påhittat läge).
 - Varför webbläsarprovets tidsberoende kontroller faller när datorn är
   hårt belastad.
 
