@@ -21,7 +21,7 @@ root are in English. The list says what every document is about.
   2026 in [andringar/2026-11.md](andringar/2026-11.md) and December 2026 in
   [andringar/2026-12.md](andringar/2026-12.md).
 - [ideerna-utvarderade.md](ideerna-utvarderade.md): every open idea tried
-  against the code and the decisions, with the reasons: two were built, fourteen
+  against the code and the decisions, with the reasons: two were built, fifteen
   struck and seven kept (2027-01-01).
 - [fem-ideer.md](fem-ideer.md): symbols for the colour-blind and the
   thieving snake, in four steps, with the measurement. Built 2027-01-01.
