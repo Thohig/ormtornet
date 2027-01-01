@@ -6,6 +6,11 @@ spelar.
 
 ## 2027-01-01
 
+### Figurerna är ljusare
+
+- Vandrarna och varelserna har ett svagt ljus från kamerans håll, så att
+  kläder och färger syns. Tornet är lika mörkt som förut.
+
 ### Skiss: fem förslag på grafiken
 
 - `docs/skisser/grafik/` visar ljusare figurer, en egen tjuvorm, en ny

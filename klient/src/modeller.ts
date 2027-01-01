@@ -369,7 +369,7 @@ function hamta(fil: string): void {
   laddare.load(
     bas + fil + ".glb",
     (g) => {
-      forbered(g);
+      forbered(g, !UTAN_FRAMLJUS.has(fil));
       glb.set(fil, g);
       vantar.forEach((f) => f());
     },
@@ -390,9 +390,32 @@ function nyckel(fil: string | undefined): string {
   return glb.has(fil) ? "glb" : "";
 }
 
+// framljus lägger ett svagt ljus från kamerans håll på materialet, starkast
+// där ytan vetter mot den som tittar, så att figurernas kläder och färger
+// syns fast tornet omkring är mörkt. En kopia av materialet tappar det och
+// måste få det igen (kopia).
+const FRAMLJUS = 0.7;
+const UTAN_FRAMLJUS = new Set(["ormen"]);
+function framljus(m: THREE.Material): void {
+  m.userData.framljus = true;
+  m.onBeforeCompile = (s) => {
+    s.fragmentShader = s.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      `outgoingLight += diffuseColor.rgb * ${FRAMLJUS.toFixed(2)} * (0.25 + 0.75 * clamp(normal.z, 0.0, 1.0));
+      #include <opaque_fragment>`,
+    );
+  };
+  m.customProgramCacheKey = () => "framljus";
+}
+function kopia<T extends THREE.Material>(m: T): T {
+  const n = m.clone() as T;
+  if (m.userData.framljus) framljus(n);
+  return n;
+}
+
 // forbered byter glTF-materialen mot Lambert med samma bilder, som kartans
 // andra figurer, och låter figuren kasta skugga (utom de genomskinliga delarna).
-function forbered(g: GLTF): void {
+function forbered(g: GLTF, ljus: boolean): void {
   const byten = new Map<THREE.Material, THREE.Material>();
   g.scene.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
@@ -414,6 +437,7 @@ function forbered(g: GLTF): void {
         opacity: m.opacity,
         depthWrite: m.depthWrite,
       });
+      if (ljus) framljus(n);
       byten.set(m, n);
     }
     o.material = n;
@@ -431,7 +455,7 @@ function blenderFigur(g: GLTF, farg: string, foremal: string[], skala = BLENDER_
   fastIFaste(rot, foremal);
   rot.traverse((o) => {
     if (o instanceof THREE.Mesh && o.material.name.endsWith(SPELARFARG)) {
-      const m = (o.material as THREE.MeshLambertMaterial).clone();
+      const m = kopia(o.material as THREE.MeshLambertMaterial);
       m.color.set(farg);
       o.material = m;
     }
@@ -464,7 +488,7 @@ function blenderFigur(g: GLTF, farg: string, foremal: string[], skala = BLENDER_
       bleka = [];
       rot.traverse((o) => {
         if (!(o instanceof THREE.Mesh)) return;
-        const m = (o.material as THREE.Material).clone();
+        const m = kopia(o.material as THREE.Material);
         bleka!.push([m, m.opacity]);
         m.transparent = true;
         o.material = m;
@@ -728,7 +752,7 @@ function morkna(o: THREE.Object3D, kvar: number): void {
     if (!(d instanceof THREE.Mesh) || Array.isArray(d.material)) return;
     let m = morkade.get(d.material);
     if (!m) {
-      m = (d.material as THREE.Material).clone();
+      m = kopia(d.material as THREE.Material);
       const farg = (m as THREE.MeshLambertMaterial).color;
       if (farg) farg.multiplyScalar(kvar);
       morkade.set(d.material, m);
