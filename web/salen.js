@@ -221,6 +221,7 @@ const Salen = (() => {
         d.setAttribute("role", "listitem");
         d.style.color = MapView.PLAYER_COLORS[p.slot];
         d.textContent = p.bot ? t("vandrare_namn_dator", { namn: p.name }) : p.name;
+        d.prepend(MapView.shapeEl(p.slot, p.ready ? "fylld" : "tom"));
         list.appendChild(d);
       }
       if (!folk.length && tw.oppen) {
@@ -257,6 +258,7 @@ const Salen = (() => {
         d.setAttribute("role", "listitem");
         d.style.color = MapView.PLAYER_COLORS[p.slot];
         d.textContent = p.bot ? t("vandrare_namn_dator", { namn: p.name }) : p.name;
+        d.prepend(MapView.shapeEl(p.slot, p.ready ? "fylld" : "tom"));
         list.appendChild(d);
       }
     }

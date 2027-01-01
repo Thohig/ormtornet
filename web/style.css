@@ -443,6 +443,15 @@ html:has(body.reprissida), body.reprissida { overflow-y: auto; }
 .meter.sun .seg.skara::before { content: ""; position: absolute; left: -2px; top: -4px; bottom: -4px; width: 2px; border-radius: 1px; background: var(--chalk); opacity: 0.45; }
 .meter.sun .seg.skara.tand::before { background: #ff9a5a; opacity: 1; box-shadow: 0 0 5px #ff9a5a; }
 #turn { color: var(--fg); min-width: 18ch; text-align: right; }
+/* Vandrarnas former vid sidan av färgen (shapeEl i map.js). */
+.form { width: 0.95em; height: 0.95em; vertical-align: -0.1em; overflow: visible; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.form.tom, .form.ute, .form.dod { fill: none; stroke-width: 2.8; }
+.form.ute { stroke-dasharray: 3.5 3.5; }
+.form.dod path:first-child { opacity: 0.5; }
+.form .kryss { stroke-width: 3.6; stroke-linecap: round; }
+.lobbyVandrare .form, #chronResults .vhuvud .who .form, #repris .rp-namn .form, #rsLista .form { margin-right: 0.4em; }
+#chronResults .vhuvud .who .form { fill: var(--farg, #8a6a3a); stroke: #2a1e12; stroke-width: 2; }
+.lobbyScen .lyktform { fill: currentColor; opacity: 0.85; }
 #crew { display: inline-flex; gap: 2px; align-self: center; }
 #crew .dot {
   padding: 0 3px;
@@ -1567,7 +1576,7 @@ button.hudicon.klass { font: inherit; color: inherit; cursor: pointer; }
 #repris .rp-port { stroke: var(--fg); stroke-width: 2; }
 #repris .rp-vag { stroke-width: 2.4; opacity: 0.75; }
 #repris .rp-vag.rp-ny { opacity: 1; stroke-width: 3; }
-#repris .rp-du { stroke: #000; stroke-width: 1.2; }
+#repris .rp-du { stroke: #000; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 #repris .rp-du.rp-ute { fill: none; stroke-width: 2.4; }
 #repris .rp-du.rp-svag { opacity: 0.4; }
 #repris .rp-dod { fill: none; stroke-width: 2.6; stroke-linecap: round; }

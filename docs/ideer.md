@@ -18,8 +18,7 @@ strykas: [ideerna-utvarderade.md](ideerna-utvarderade.md).
 
 Strukna av ägaren 2027-01-01: idé 2, rum som minns strider (rummet där
 någon dog minns det redan, docs/den-dodes-guld.md), 6, falska spår, och
-12, spår av tidigare vandringar. Skälen står under Valt bort i
-[att-gora.md](att-gora.md).
+12, spår av tidigare vandringar.
 
 Byggt: idé 5, fällor man lägger själv (gillret, 2026-12-15), 7, ett pris på huvudet (som en av händelserna mellan
 vandrarna, docs/handelser.md), 14, föremålen med två sidor
@@ -64,6 +63,7 @@ sedan 2026-12-13, när spelledaren, värdsidan och de invigda togs bort
 10. **Fler ormar.** Ormen är olika varje vandring, med olika lynnen och
     regler för näven: en som vaknar av ljud, en som vaknar av ljus, en som
     räknar guldet. *Stort:* mycket text och många regler.
+
 ## Kvällen och slutet
 
 16. **En kampanj.** Tre vandringar i rad i samma torn, där kartan, den

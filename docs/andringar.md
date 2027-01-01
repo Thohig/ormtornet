@@ -6,6 +6,21 @@ spelar.
 
 ## 2027-01-01
 
+### Varje vandrare har en egen form
+
+- Vandrarna skiljs åt med en form vid sidan av färgen: cirkel, triangel,
+  fyrkant, romb, stjärna, plus, halvmåne och timglas. Den som inte ser
+  skillnad på färgerna kan nu se vem som är vem.
+- Formen står vid namnet i salen och lobbyn, under lyktorna, i översta
+  raden, på placeringen i slutet och i reprisen. Den är fylld när man är
+  redo eller har valt drag, streckad när man är ute och överkryssad när
+  man är död.
+- På kartan ligger formen på golvet framför figuren.
+- Lägesprovet kräver att alla åtta går att skilja åt utan färg i
+  prickarnas storlek.
+
+Steg 1 och 2 i [fem-ideer.md](fem-ideer.md).
+
 ### Utläggningsskriptet på servern är uppdaterat
 
 - Skriptet på servern var från 2026-12-23 och väntade 15 sekunder på en ny

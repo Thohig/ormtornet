@@ -56,7 +56,8 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   `web/app.js`, `lobbyn.go`, docs/lobbyn.md, docs/salen-och-lobbyn.md);
   kartan visas först när vandringen börjar.
 - **spelskärmen**: vyn spelet på spelarsidan. Delarna heter:
-  - **översta raden**: solmätaren, **prickarna** (vandrarna i sin färg,
+  - **översta raden**: solmätaren, **prickarna** (vandrarna i sin färg och
+    med sin **form**, cirkel, triangel, fyrkant och så vidare,
     fyllda när de har valt drag eller är redo, med namn i lobbyn och
     slutet; under vandringen bara den egna), tiden och knappen Redo (Till salen i slutet),
   - **tecknen**: statusen uppe till höger på kartan (klass, liv, skatt,

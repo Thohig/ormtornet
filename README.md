@@ -168,8 +168,8 @@ screen for everyone at the end (see the end below, and Fights):
    - **the lobby**, at the foot of the tower: on the right in the hall and
      not a room in the tower (docs/lobbyn.md, docs/salen-och-lobbyn.md,
      `renderLobby` in `web/app.js`). Behind the hall stands the tower at
-     dusk with a lantern for every wanderer in their colour, which is lit
-     when the wanderer is ready; the AI players have smaller lanterns, and
+     dusk with a lantern for every wanderer in their colour, with their
+     shape below it, which is lit when the wanderer is ready; the AI players have smaller lanterns, and
      empty hooks show the places up to four. The lobby shows the tower's
      name, the size, the difficulty and roughly how many rounds the sun
      lasts, the wanderers' names with what they wish for, the class cards
@@ -188,7 +188,11 @@ screen for everyone at the end (see the end below, and Fights):
      (docs/vandringspanelen.md). There is no log since 2026-12-13
      (docs/utan-loggen.md): everything that happens is on the game cards,
      in the journey panel or in a notice. The dot is filled when you have
-     chosen a move, ✕ is dead and ◌ is out; hold the mouse over it for name, class and state. During the
+     chosen a move, crossed out when you are dead and dashed when you are
+     out. Every wanderer also has a shape of their own (circle, triangle,
+     square, diamond, star, plus, crescent and hourglass), by the name and
+     on the floor in front of the figure, for anyone who cannot tell the
+     colours apart (`PLAYER_SHAPES` in `web/map.js`); hold the mouse over it for name, class and state. During the
      wandering only your own dot is shown, and the server does not send
      how things are going for those you cannot see
      (docs/bara-det-egna.md). The lobby is in the hall and has no top row;
@@ -384,7 +388,7 @@ towards an unknown room (`keepWayOut` in `game.go`).
 You only see yourself and rooms you have walked through yourself on the
 map. It is the only mode of the game. The other wanderers are seen only
 when you stand in the same room, already in the lobby. Where you last saw
-someone there is a faint ring in their colour. The mark disappears when
+someone there is a faint ring with their shape, in their colour. The mark disappears when
 you see the wanderer again.
 
 The map looks like a game board in torchlight. The floors are hewn

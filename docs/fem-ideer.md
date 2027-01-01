@@ -11,15 +11,17 @@ Varje steg är en commit, med texter på båda språken, test och en rad i
 
 | Steg | | Läge |
 |---|---|---|
-| 1 | Symbolerna på sidan | |
-| 2 | Symbolerna på kartan | |
+| 1 | Symbolerna på sidan | byggt 2027-01-01 |
+| 2 | Symbolerna på kartan | byggt 2027-01-01 |
 | 3 | Tjuvormen: reglerna, texterna och bilden | |
 | 4 | Tjuvormen: mätningen | |
 
 ## 1. Symboler för färgblinda
 
 **För spelaren:** varje vandrare får en egen form vid sidan av färgen:
-cirkel, triangel, fyrkant, romb, stjärna, kors, halvmåne och sexhörning.
+cirkel, triangel, fyrkant, romb, stjärna, plus, halvmåne och timglas.
+(Sexhörningen i förslaget gick inte att skilja från cirkeln i prickarnas
+storlek.)
 Formen står alltid där; det finns inget läge att slå på, så alla kan säga
 "den med stjärnan" till varandra.
 

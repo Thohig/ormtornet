@@ -166,6 +166,59 @@ async function provaPilarna(page, vem) {
   await kolla(page, !fynd.length, `${vem}: pilarna ligger inte över varandra${fynd.length ? "\n       " + [...new Set(fynd)].join("\n       ") : ""}`);
 }
 
+// ---- Formerna ----
+
+// Vandrarnas åtta former går att skilja åt utan färg, också så små som
+// prickarna är, fyllda och tomma. Skillnaden är andelen av bläcket som
+// inte delas av två former.
+async function provaFormerna(page, vem) {
+  const r = await page.evaluate(() => {
+    const px = 30; // prickens 15 px på en skärm med dubbla punkter
+    const bild = (d, fylld) => {
+      const c = document.createElement("canvas");
+      c.width = c.height = px;
+      const x = c.getContext("2d");
+      x.scale(px / 26, px / 26);
+      x.translate(13, 13);
+      x.lineWidth = fylld ? 2 : 2.8;
+      if (fylld) x.fill(new Path2D(d));
+      x.stroke(new Path2D(d));
+      const a = x.getImageData(0, 0, px, px).data;
+      return Array.from({ length: px * px }, (_, i) => a[i * 4 + 3] / 255);
+    };
+    const ut = [];
+    for (const fylld of [true, false]) {
+      const b = MapView.PLAYER_SHAPES.map((d) => bild(d, fylld));
+      for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) {
+        let olika = 0, alla = 0;
+        b[i].forEach((v, k) => { olika += Math.abs(v - b[j][k]); alla += Math.max(v, b[j][k]); });
+        ut.push({ par: `${i}–${j}${fylld ? "" : " tomma"}`, skillnad: +(olika / alla).toFixed(2) });
+      }
+    }
+    return { antal: MapView.PLAYER_SHAPES.length, farger: MapView.PLAYER_COLORS.length, minst: ut.sort((a, b) => a.skillnad - b.skillnad).slice(0, 3) };
+  });
+  await kolla(page, r.antal === r.farger && r.minst[0].skillnad >= 0.25, `${vem}: vandrarnas former går att skilja åt utan färg (${JSON.stringify(r.minst)})`);
+  // Åtta vandrare i slutet: var och en har sin form i översta raden.
+  await lage(page);
+  const former = await page.evaluate(() => {
+    const fore = state;
+    const s = JSON.parse(JSON.stringify(state));
+    const me = s.players.find((p) => p.id === s.you);
+    const lagen = ["ute", "dod", "forlorad", "ute", "ute", "dod", "ute", "ute"];
+    s.players = lagen.map((status, slot) => ({ ...me, id: slot === me.slot ? me.id : 900 + slot, slot, name: "Prov " + slot, status }));
+    const rita = (phase) => {
+      state = { ...s, phase, receivedAt: fore.receivedAt }; // eslint-disable-line no-global-assign
+      renderCrew();
+      return [...document.querySelectorAll("#crew .dot svg.form path:first-child")].map((e) => e.getAttribute("d"));
+    };
+    const ut = { spel: rita("spel").length, slut: new Set(rita("slut")).size };
+    state = fore; // eslint-disable-line no-global-assign
+    renderCrew();
+    return ut;
+  });
+  await kolla(page, former.spel === 1 && former.slut === 8, `${vem}: prickarna har var sin form i slutet, och bara den egna syns under vandringen (${JSON.stringify(former)})`);
+}
+
 // ---- Klasskortet ----
 
 // Klasskortet läggs undan när man väljer ett drag och när rundans kort
@@ -364,6 +417,7 @@ const DATOR = { viewport: { width: 1440, height: 900 } };
 await Promise.all([[TELEFON, "telefonen"], [DATOR, "datorn"]].map(async ([opt, vem]) => {
   const page = await oppna(opt, vem);
   await provaPilarna(page, vem);
+  await provaFormerna(page, vem);
   await provaKlasskortet(page, vem);
   if (opt.hasTouch) await provaPekknapparna(page, vem);
   else {

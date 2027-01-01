@@ -234,12 +234,14 @@ const Repris = (() => {
       for (let k = at; k >= 0 && (last.v || last.x < 0); k--) last = data.rundor[k][i];
       if (last.x < 0) return;
       const [px, py] = P(...C(last));
-      const r = Math.max(3, a * 0.17);
+      const r = Math.max(4, a * 0.17);
+      const form = (cls) => el("path", { d: MapView.PLAYER_SHAPES[v.slot] || MapView.PLAYER_SHAPES[0], transform: `translate(${f(px)} ${f(py)}) scale(${(r / 9).toFixed(3)})`, class: cls }, svg);
       if (now.s === "dod") {
+        form("rp-du rp-ute rp-svag").style.stroke = color;
         const s = r * 0.9;
         el("path", { d: `M${f(px - s)} ${f(py - s)}L${f(px + s)} ${f(py + s)}M${f(px + s)} ${f(py - s)}L${f(px - s)} ${f(py + s)}`, class: "rp-dod" }, svg).style.stroke = color;
       } else {
-        const c = el("circle", { cx: f(px), cy: f(py), r: f(r), class: "rp-du" + (now.s === "ute" ? " rp-ute" : "") + (now.s === "forlorad" || now.v ? " rp-svag" : "") }, svg);
+        const c = form("rp-du" + (now.s === "ute" ? " rp-ute" : "") + (now.s === "forlorad" || now.v ? " rp-svag" : ""));
         if (now.s === "ute") c.style.stroke = color;
         else c.style.fill = color;
       }
@@ -257,6 +259,7 @@ const Repris = (() => {
       const name = document.createElement("b");
       name.textContent = v.namn;
       name.style.color = MapView.PLAYER_COLORS[v.slot] || "";
+      name.prepend(MapView.shapeEl(v.slot));
       const how = { ute: "repris_ute", dod: "repris_dod", forlorad: "repris_forlorad" }[s.s] || (s.v ? "repris_valven" : "");
       d.append(name, " " + t("repris_guld", { guld: s.g }) + (how ? " · " + t(how) : ""));
       legend.appendChild(d);

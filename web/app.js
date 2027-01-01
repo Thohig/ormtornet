@@ -1096,7 +1096,7 @@ function renderPeople(end) {
     head.appendChild(bild);
     // Namnet står mörkt på pergamentet, med vandrarens färg som en rand.
     head.style.setProperty("--farg", MapView.PLAYER_COLORS[r.slot] || "#8a6a3a");
-    add("who", r.name);
+    add("who", r.name).prepend(MapView.shapeEl(r.slot));
     if (person.titel) add("titel", person.titel);
     add("res", resultWord(r) + (isMine(r) ? " " + t("slut_du") : "") + (r.ai ? " ~" : ""));
     if (person.stund) add("stund", person.stund);
@@ -2446,6 +2446,7 @@ function renderLobby() {
     d.style.color = MapView.PLAYER_COLORS[p.slot];
     d.textContent = p.bot ? t("vandrare_namn_dator", { namn: p.name }) : p.name;
     d.setAttribute("aria-label", p.ready ? d.textContent + ", " + t("vandrare_redo") : d.textContent);
+    d.prepend(MapView.shapeEl(p.slot, p.ready ? "fylld" : "tom"));
     // Önskan står vid namnet, så att en krock syns i tid (onskan.go).
     const wish = p.onskan && (state.erbjudande || []).find((c) => c.id === p.onskan);
     if (wish) {
@@ -2677,6 +2678,8 @@ function lobbyScene(folk) {
     svgEl("path", { d: `M${lx - 4 * s} ${ly + 3 * s} h${8 * s} l-${1.5 * s} -${3 * s} h-${5 * s} Z`, class: "lock" }, lykta);
     svgEl("rect", { x: lx - 3.5 * s, y: ly + 3 * s, width: 7 * s, height: 11 * s, rx: 1, class: "glas" }, lykta);
     svgEl("rect", { x: lx - 4.5 * s, y: ly + 14 * s, width: 9 * s, height: 1.6 * s, class: "lock" }, lykta);
+    // Formen står under lyktan, i samma ordning som namnen.
+    svgEl("path", { d: MapView.PLAYER_SHAPES[p.slot], class: "lyktform", transform: `translate(${lx} 284) scale(0.42)` }, lykta);
   }
 }
 
@@ -2833,7 +2836,7 @@ function dropTower() {
   Sound.level(0);
 }
 
-// Vandrarna som prickar i sin färg i översta raden. Under vandringen är
+// Vandrarna som prickar i sin färg och form i översta raden. Under vandringen är
 // pricken fylld när vandraren har valt drag, i lobbyn när den är redo.
 // Förklaringen säger vem det är, klassen och läget.
 function renderCrew() {
@@ -2848,12 +2851,11 @@ function renderCrew() {
     d.className = "dot" + (p.id === state.you ? " me" : "") + (p.online ? "" : " off");
     d.dataset.slot = "p" + p.id;
     d.tabIndex = 0;
-    let glyph;
-    if (p.status === "dod") glyph = "✕";
-    else if (p.status === "ute") glyph = "◌";
-    else if (p.status === "forlorad") glyph = "✕";
-    else glyph = (state.phase === "spel" ? p.chosen : p.ready) ? "●" : "○";
-    d.textContent = glyph;
+    let form;
+    if (p.status === "dod" || p.status === "forlorad") form = "dod";
+    else if (p.status === "ute") form = "ute";
+    else form = (state.phase === "spel" ? p.chosen : p.ready) ? "fylld" : "tom";
+    d.appendChild(MapView.shapeEl(p.slot, form));
     d.style.color = MapView.PLAYER_COLORS[p.slot];
     // I lobbyn och slutet står namnet bredvid pricken.
     if (state.phase !== "spel") {

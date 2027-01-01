@@ -9,6 +9,38 @@ const MapView = (() => {
   // Åtta färger som skiljer sig i ljushet och ton, så att de går att skilja
   // åt även för den som har svårt att se skillnad på rött och grönt.
   const PLAYER_COLORS = ["#ffcc66", "#66e0ff", "#ff7a9a", "#9dff7a", "#c9a0ff", "#ff9a3c", "#3fd0b0", "#f2f2f2"];
+  // Vandrarnas former, en per plats som färgerna: cirkel, triangel, fyrkant,
+  // romb, stjärna, plus, halvmåne och timglas. De skiljer vandrarna åt för
+  // den som inte ser färgerna (docs/fem-ideer.md). Var och en är en bana i
+  // en ruta från −12 till 12, och används på sidan, i reprisen och på kartan.
+  const PLAYER_SHAPES = [
+    "M-8.5 0A8.5 8.5 0 1 0 8.5 0A8.5 8.5 0 1 0-8.5 0Z",
+    "M0-10L10.5 8.5H-10.5Z",
+    "M-9.3-9.3H9.3V9.3H-9.3Z",
+    "M0-11.5L7.5 0L0 11.5L-7.5 0Z",
+    "M0-11.5L2.9-4L10.9-3.5L4.7 1.5L6.8 9.3L0 5L-6.8 9.3L-4.7 1.5L-10.9-3.5L-2.9-4Z",
+    "M-3.6-10.5H3.6V-3.6H10.5V3.6H3.6V10.5H-3.6V3.6H-10.5V-3.6H-3.6Z",
+    "M5-10A11.2 11.2 0 1 0 5 10A11.6 11.6 0 0 1 5-10Z",
+    "M-9-10.5H9L-9 10.5H9Z",
+  ];
+  const SVG = "http://www.w3.org/2000/svg";
+  // shapeEl är vandrarens form som en liten bild i textens storlek och färg.
+  // lage är fylld, tom, ute (streckad) eller dod (tom med ett kryss).
+  function shapeEl(slot, lage = "fylld") {
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "-13 -13 26 26");
+    svg.setAttribute("class", "form " + lage);
+    svg.setAttribute("aria-hidden", "true");
+    const bana = (d, cls) => {
+      const e = document.createElementNS(SVG, "path");
+      e.setAttribute("d", d);
+      if (cls) e.setAttribute("class", cls);
+      svg.appendChild(e);
+    };
+    bana(PLAYER_SHAPES[slot] || PLAYER_SHAPES[0]);
+    if (lage === "dod") bana("M-11-11L11 11M11-11L-11 11", "kryss");
+    return svg;
+  }
 
   // ---- Utsnittet ----
 
@@ -274,7 +306,7 @@ const MapView = (() => {
     towerSize = size;
     target = null; // hoppa direkt till rätt utsnitt
     if (!iso && window.IsoKarta && IsoKarta.stods()) {
-      iso = IsoKarta.skapa(canvas, { utsnitt: () => viewAt(performance.now()), fokus: focusRoom, farger: PLAYER_COLORS, tackt: () => cover, tacktHoger: () => coverRight, fritt: freeBand, mitt: regiMitt, glid: () => (regi ? regi.tau : 160) });
+      iso = IsoKarta.skapa(canvas, { utsnitt: () => viewAt(performance.now()), fokus: focusRoom, farger: PLAYER_COLORS, former: PLAYER_SHAPES, tackt: () => cover, tacktHoger: () => coverRight, fritt: freeBand, mitt: regiMitt, glid: () => (regi ? regi.tau : 160) });
       iso.visa(true);
     }
     if (iso) iso.storlek(size);
@@ -362,5 +394,5 @@ const MapView = (() => {
     if (iso) iso.vakna();
   }
 
-  return { setup, draw, resize, ping, wake, zoom, zoomBy, cycle, toggleWhole, setZoomListener, regi: setRegi, PLAYER_COLORS };
+  return { setup, draw, resize, ping, wake, zoom, zoomBy, cycle, toggleWhole, setZoomListener, regi: setRegi, PLAYER_COLORS, PLAYER_SHAPES, shapeEl };
 })();

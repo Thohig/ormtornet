@@ -84,6 +84,7 @@
       const name = document.createElement("b");
       name.textContent = p.namn;
       name.style.color = MapView.PLAYER_COLORS[p.slot] || "";
+      name.prepend(MapView.shapeEl(p.slot));
       const how = { ute: "repris_ute", dod: "repris_dod", forlorad: "repris_forlorad" }[p.status];
       const rest = [t("repris_guld", { guld: p.guld })];
       if (how) rest.push(t(how));
