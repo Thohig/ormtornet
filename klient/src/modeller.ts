@@ -395,7 +395,7 @@ function nyckel(fil: string | undefined): string {
 // syns fast tornet omkring är mörkt. En kopia av materialet tappar det och
 // måste få det igen (kopia).
 const FRAMLJUS = 0.7;
-const UTAN_FRAMLJUS = new Set(["ormen"]);
+const UTAN_FRAMLJUS = new Set(["ormen", "guldhogen", "moblerna"]);
 function framljus(m: THREE.Material): void {
   m.userData.framljus = true;
   m.onBeforeCompile = (s) => {
@@ -778,6 +778,32 @@ export function varelse(typ: string): Figur | null {
   const f = blenderFigur(ur, "", [], BLENDER_SKALA, BLEKNAR.has(typ));
   if (MORKA[typ]) morkna(f.grupp, MORKA[typ]);
   return f;
+}
+
+// ---- Guldhögen och möblerna ----
+
+// rumsNyckel är en del av nyckeln för tornet, så att kartan bygger om det
+// när filen (guldhogen eller moblerna) har laddats. Den börjar också hämta
+// filen.
+export function rumsNyckel(fil: string): string {
+  return nyckel(fil);
+}
+
+// rumsdelar ger delarna som heter namn eller namn_glod i filen ur Blender
+// (modeller/rummen/bygg.py), eller null om den inte har laddats eller inte
+// har delen. Geometrin och bilden delas av alla rum.
+export interface Rumsdel {
+  geometri: THREE.BufferGeometry;
+  bild: THREE.Texture | null;
+  lyser: boolean;
+}
+export function rumsdelar(fil: string, namn: string): Rumsdel[] | null {
+  const ut: Rumsdel[] = [];
+  glb.get(fil)?.scene.traverse((o) => {
+    if (!(o instanceof THREE.Mesh) || (o.name !== namn && o.name !== namn + "_glod")) return;
+    ut.push({ geometri: o.geometry, bild: (o.material as THREE.MeshLambertMaterial).map, lyser: o.name !== namn });
+  });
+  return ut.length ? ut : null;
 }
 
 // ---- Ormen ----

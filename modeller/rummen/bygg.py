@@ -1,10 +1,11 @@
-"""Förslag till kartan, byggda i Blender: tjuvormen, guldhögen och möblerna.
+"""Guldhögen och möblerna på kartan, byggda i Blender.
 
-  Blender -b --factory-startup --python modeller/forslag/bygg.py
+  Blender -b --factory-startup --python modeller/rummen/bygg.py
 
-Skriver en .glb för varje förslag bredvid skriptet, för skissidan
-docs/skisser/grafik/. Inget av det är med i spelet. Huvudet och skinnet
-lånas av ormen (modeller/ormen/bygg.py). Måtten är kartans, y uppåt.
+Skriver guldhogen.glb och moblerna.glb i klient/public/modeller/. Bygg
+sedan om klienten. Måtten är kartans, y uppåt: högen har
+mitten i origo, och möblerna står på sina platser i ett rum på 6 x 6 (se
+klient/src/inredning.ts). Det som heter _glod lyser.
 """
 import math
 import pathlib
@@ -130,8 +131,8 @@ def skriv(namn, delar):
         o.data.calc_loop_triangles()
         n += len(o.data.loop_triangles)
         o.select_set(True)
-    bpy.ops.export_scene.gltf(filepath=str(HAR / (namn + ".glb")), export_format="GLB", export_yup=True, export_animations=False, use_selection=True)
-    print("FORSLAG", namn, n, "trianglar")
+    bpy.ops.export_scene.gltf(filepath=str(HAR.parents[1] / "klient/public/modeller" / (namn + ".glb")), export_format="GLB", export_yup=True, export_animations=False, use_selection=True)
+    print("RUM", namn, n, "trianglar")
     for o in delar:
         o.hide_set(True)
 
@@ -270,160 +271,38 @@ def adelsten(d, m, x, y, z, r):
     svarv(d, m, [(0.001, -r * 0.8), (r, 0), (r * 0.6, r * 0.45), (0.001, r * 0.46)], x, y, z, 6)
 
 
-def guldhog(mat, grad):
+def guldhog(mat):
     d = Del()
     svarv(d, "guld2", [(r, hogen(r) - 0.03) for r in (1.0, 0.92, 0.7, 0.45, 0.2, 0.03)], 0, 0, 0, 16)
     for _ in range(190):
         r, a = 0.98 * math.sqrt(slump.random()), slump.uniform(0, 2 * math.pi)
         mynt(d, math.cos(a) * r, hogen(r) + slump.uniform(-0.02, 0.015), math.sin(a) * r)
-    for _ in range(26 if grad < 2 else 60):  # mynten som har rullat ut på golvet
+    for _ in range(26):  # mynten som har rullat ut på golvet
         r, a = slump.uniform(1.0, 1.22), slump.uniform(0, 2 * math.pi)
         mynt(d, math.cos(a) * r, 0.012, math.sin(a) * r, 0.03)
-    if grad >= 1:
-        # Kronan högst upp i ringarnas mitt.
-        t = np.array([0.30, 1, 0.34])
-        b = lutning(t / np.linalg.norm(t))
-        m0 = np.array([0.02, 0.47, 0.0])
-        svarv(d, "guld", [(0.135, 0), (0.15, 0.0), (0.155, 0.075), (0.14, 0.075), (0.135, 0.002)], *m0, 16, b)
-        for i in range(8):
-            a = i * math.pi / 4
-            p = m0 + b @ np.array([math.cos(a) * 0.148, 0.07, math.sin(a) * 0.148])
-            q = m0 + b @ np.array([math.cos(a) * 0.168, 0.155 if i % 2 == 0 else 0.115, math.sin(a) * 0.168])
-            stav(d, "guld", p, q, 0.024, 5, 0.004)
-            klot(d, q, (0.014,) * 3, yt(["rubin", "safir"][i % 2]), 5, 3)
-        # Bägarna och stenarna.
-        for x, y, z, lut in ((-0.20, 0.33, 0.16, (0.9, 0.55, 0.3)), (1.02, 0.07, -0.42, (0.2, 1, 0.1)), (-0.96, 0.10, 0.52, (-0.8, 0.5, 0.8))):
-            t = np.array(lut) / np.linalg.norm(lut)
-            svarv(d, "guld", [(0.07, 0), (0.06, 0.015), (0.018, 0.035), (0.018, 0.10), (0.07, 0.13), (0.085, 0.22), (0.075, 0.22), (0.02, 0.14)], x, y, z, 10, lutning(t))
-        for i in range(16):
-            a = slump.uniform(0, 2 * math.pi)
-            r = slump.uniform(0.05, 0.34) if i < 7 else slump.uniform(0.98, 1.16)
-            adelsten(d, ["rubin", "smaragd", "safir"][i % 3], math.cos(a) * r, hogen(r) + 0.045, math.sin(a) * r, 0.045)
-    if grad >= 2:
-        # En öppen kista bakom högen, och ett svärd i den.
-        x, z = -0.05, -1.24
-        for s in (-1, 1):
-            lada(d, "tra", 0.62, 0.30, 0.04, x, 0.15, z + s * 0.17)
-            lada(d, "tra", 0.04, 0.30, 0.34, x + s * 0.30, 0.15, z)
-            lada(d, "jarn", 0.05, 0.31, 0.39, x + s * 0.20, 0.155, z)
-        lada(d, "morktra", 0.58, 0.20, 0.32, x, 0.11, z)
-        lada(d, "tra", 0.64, 0.32, 0.06, x, 0.44, z - 0.20)
-        for s in (-1, 1):
-            lada(d, "jarn", 0.05, 0.33, 0.075, x + s * 0.20, 0.44, z - 0.20)
-        for _ in range(26):
-            mynt(d, x + slump.uniform(-0.22, 0.22), 0.24 + slump.uniform(0, 0.07), z + slump.uniform(-0.1, 0.1))
-        stav(d, "jarn", (0.30, 0.30, -0.16), (0.44, 0.86, -0.30), 0.022, 4)
-        stav(d, "guld", (0.34, 0.90, -0.34), (0.55, 0.82, -0.27), 0.022, 6)
-        stav(d, "lader", (0.44, 0.86, -0.30), (0.475, 1.00, -0.335), 0.020, 6)
-        klot(d, (0.48, 1.02, -0.34), (0.034,) * 3, yt("rubin"), 7, 5)
+    # Kronan högst upp i ringarnas mitt.
+    t = np.array([0.30, 1, 0.34])
+    b = lutning(t / np.linalg.norm(t))
+    m0 = np.array([0.02, 0.47, 0.0])
+    svarv(d, "guld", [(0.135, 0), (0.15, 0.0), (0.155, 0.075), (0.14, 0.075), (0.135, 0.002)], *m0, 16, b)
+    for i in range(8):
+        a = i * math.pi / 4
+        p = m0 + b @ np.array([math.cos(a) * 0.148, 0.07, math.sin(a) * 0.148])
+        q = m0 + b @ np.array([math.cos(a) * 0.168, 0.155 if i % 2 == 0 else 0.115, math.sin(a) * 0.168])
+        stav(d, "guld", p, q, 0.024, 5, 0.004)
+        klot(d, q, (0.014,) * 3, yt(["rubin", "safir"][i % 2]), 5, 3)
+    # Bägarna och stenarna.
+    for x, y, z, lut in ((-0.20, 0.33, 0.16, (0.9, 0.55, 0.3)), (1.02, 0.07, -0.42, (0.2, 1, 0.1)), (-0.96, 0.10, 0.52, (-0.8, 0.5, 0.8))):
+        t = np.array(lut) / np.linalg.norm(lut)
+        svarv(d, "guld", [(0.07, 0), (0.06, 0.015), (0.018, 0.035), (0.018, 0.10), (0.07, 0.13), (0.085, 0.22), (0.075, 0.22), (0.02, 0.14)], x, y, z, 10, lutning(t))
+    for i in range(16):
+        a = slump.uniform(0, 2 * math.pi)
+        r = slump.uniform(0.05, 0.34) if i < 7 else slump.uniform(0.98, 1.16)
+        adelsten(d, ["rubin", "smaragd", "safir"][i % 3], math.cos(a) * r, hogen(r) + 0.045, math.sin(a) * r, 0.045)
     return [klar(d, "hog", mat)]
-
-
-# ---- Tjuvormen ----
-
-TJUVAR = {
-    "slank": dict(rygg=(0.10, 0.17, 0.20), sida=(0.17, 0.30, 0.32), monster="strimma", morkt=(0.85, 0.62, 0.18), buk=(0.66, 0.58, 0.36), oga=(1.0, 0.80, 0.16), bredd=0.86, bryn=0.7, lock=(0.1, 0.1, 0.1)),
-    "huva": dict(rygg=(0.20, 0.13, 0.24), sida=(0.36, 0.22, 0.34), monster="band", morkt=(0.08, 0.05, 0.11), buk=(0.80, 0.62, 0.30), oga=(1.0, 0.72, 0.12), bredd=0.90, bryn=0.9, lock=(0.1, 0.1, 0.1), huva=True),
-    "byte": dict(rygg=(0.40, 0.20, 0.09), sida=(0.56, 0.33, 0.14), monster="sicksack", morkt=(0.12, 0.06, 0.04), buk=(0.72, 0.56, 0.32), oga=(0.75, 1.0, 0.25), bredd=0.92, bryn=0.9, lock=(0.1, 0.1, 0.1), byte=True),
-}
-
-
-def bana(byte):
-    """Kroppens mittlinje från svansen till nacken."""
-    p = []
-    for i in range(15):
-        u = i / 14
-        a = 2.6 + u * 2 * math.pi * 1.35
-        r = (0.33 if byte else 0.30) - 0.10 * u
-        p.append((math.sin(a) * r, 0.05 + 0.075 * u * 1.6, math.cos(a) * r))
-    p += [(-0.02, 0.27, -0.16), (0.05, 0.42, -0.16), (0.07, 0.56, -0.04), (0.02, 0.70, 0.02), (0.0, 0.84, 0.0), (0.0, 0.93, 0.05)]
-    p = np.array(p)
-    q = np.concatenate([[2 * p[0] - p[1]], p, [2 * p[-1] - p[-2]]])
-    ut = []
-    for i in range(len(p) - 1):
-        a, b_, c, d = q[i:i + 4]
-        for t in np.linspace(0, 1, 9)[:-1]:
-            ut.append(0.5 * (2 * b_ + (c - a) * t + (2 * a - 5 * b_ + 4 * c - d) * t * t + (3 * b_ - a - 3 * c + d) * t ** 3))
-    ut.append(p[-1])
-    ut = np.array(ut)
-    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(ut, axis=0), axis=1))])
-    n = 110
-    return np.stack([np.interp(np.linspace(0, s[-1], n + 1), s, ut[:, k]) for k in range(3)], 1), s[-1]
-
-
-def tjuvorm(namn):
-    global V
-    V = TJUVAR[namn]
-    huvudmat = material(namn + " huvud", bild_huvud(namn + "_huvud"))
-    skinn = material(namn + " kropp", bild_kropp(namn + "_kropp"))
-    linje, langd = bana(V.get("byte"))
-    n = len(linje) - 1
-    tang = np.gradient(linje, axis=0)
-    tang /= np.linalg.norm(tang, axis=1)[:, None]
-    # Ryggen är uppåt längs golvet och bakåt (-z) där kroppen reser sig.
-    ramar = []
-    for i in range(n + 1):
-        k = np.clip((linje[i][1] - 0.17) / 0.16, 0, 1)
-        upp = (1 - k) * np.array([0, 1.0, 0]) + k * np.array([0, 0, -1.0])
-        sida = np.cross(tang[i], upp)
-        sida /= np.linalg.norm(sida)
-        ramar.append((sida, np.cross(sida, tang[i])))
-    for _ in range(3):
-        ramar = [tuple(np.mean([ramar[max(0, min(n, i + k))][j] for k in (-2, -1, 0, 1, 2)], 0) for j in (0, 1)) for i in range(n + 1)]
-    d = Del()
-
-    def skinnet(u, v):
-        i = min(n, round(v * n))
-        sida, upp = ramar[i]
-        r = 0.068 * (0.12 + 0.88 * math.sin(min(1, v * 2.2) * math.pi / 2)) * (1 - 0.12 * v)
-        a = 2 * math.pi * u
-        bredd = 1.0
-        if V.get("huva"):
-            bredd += 2.3 * math.exp(-((v - 0.90) / 0.055) ** 2)
-        return tuple(linje[i] + sida * math.sin(a) * r * bredd - upp * math.cos(a) * r * (1 if bredd < 1.2 else 0.75))
-    rutnat(d, skinnet, lambda u, v: (u, v * 2 * langd * 1.2), 12, n, vand=True)
-    delar = [klar(d, "kropp", skinn, True)]
-    # Huvudet, med käken öppen kring bytet.
-    skala, lut = 0.60, 0.16
-    c, s = math.cos(lut), math.sin(lut)
-    plats = linje[-1] + np.array([0, 0.005, 0.02])
-    for o in (skalle(huvudmat), kake(huvudmat), oga(huvudmat, -1), oga(huvudmat, 1)):
-        gang = np.array(o.location)
-        vinkel = 0.34 if o.name.startswith("kake") else 0
-        for h in o.data.vertices:
-            x, y, z = h.co[0], h.co[2], -h.co[1]  # till kartans mått
-            y, z = y * math.cos(vinkel) - z * math.sin(vinkel), y * math.sin(vinkel) + z * math.cos(vinkel)
-            x, y, z = x + gang[0], y + gang[2], z - gang[1]
-            y, z = y * c - z * s, y * s + z * c
-            x, y, z = plats + skala * np.array([x, y, z])
-            h.co = (x, -z, y)
-        o.location = (0, 0, 0)
-        o.data.update()
-        delar.append(o)
-    # Myntet i munnen, och det andra bytet.
-    d = Del()
-    fram = plats + skala * np.array([0, -0.075 * c - 0.50 * s, 0.50 * c])
-    svarv(d, "guld", [(0.115, -0.015), (0.122, -0.015), (0.122, 0.015), (0.115, 0.015), (0.092, 0.016), (0.087, 0.009)], *fram, 16, lutning(np.array([0.25, 0.55, 0.80]) / np.linalg.norm([0.25, 0.55, 0.80])))
-    if V.get("byte"):
-        for _ in range(38):
-            r, a = 0.16 * math.sqrt(slump.random()), slump.uniform(0, 2 * math.pi)
-            mynt(d, math.cos(a) * r, 0.20 - r * 0.6 + slump.uniform(-0.01, 0.03), math.sin(a) * r + 0.03, 0.4, 0.05)
-        for i in range(12):  # halsbandet
-            a = i * math.pi / 6
-            m, (sida, upp) = linje[int(n * 0.84)], ramar[int(n * 0.84)]
-            p = m + (sida * math.sin(a) - upp * math.cos(a)) * 0.078
-            klot(d, p, (0.019,) * 3, yt("guld" if i % 3 else "rubin"), 6, 4)
-    delar.append(klar(d, "byte", YTOR))
-    for o in delar:
-        o.name = namn + "_" + o.name.split(".")[0]
-    return delar
 
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 YTOR = material("ytor", ytbild())
-for f in (brunn, assja, altare, trappa):
-    skriv(f.__name__, f(YTOR))
-for grad, namn in enumerate(("mynt", "skatten", "overflod")):
-    skriv("hog-" + namn, guldhog(YTOR, grad))
-for namn in TJUVAR:
-    skriv("tjuvorm-" + namn, tjuvorm(namn))
+skriv("guldhogen", guldhog(YTOR))
+skriv("moblerna", [o for f in (brunn, assja, altare, trappa) for o in f(YTOR)])

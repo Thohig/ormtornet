@@ -6,6 +6,13 @@ spelar.
 
 ## 2027-01-01
 
+### En ny guldhög i skattkammaren
+
+- Högen har tunna mynt, en krona, bägare och ädelstenar, och mynt har
+  rullat ut på golvet. Den är byggd i Blender (`modeller/rummen/bygg.py`).
+- Formen för vandraren bakom högen ligger bredvid figuren i kammaren, så
+  att den inte ligger över ormen.
+
 ### Figurerna är ljusare
 
 - Vandrarna och varelserna har ett svagt ljus från kamerans håll, så att

@@ -23,6 +23,8 @@ const RH = 4;
 // Plats 4 och 6 står ut mot östra muren, så att den fjärde vandraren inte
 // skymmer varelsen eller ormens huvud.
 const SLOTS = [[2, 1], [5, 1], [2, 3], [6, 2.63], [1, 2], [6, 1.75], [3, 1], [4, 3]];
+// Platserna bakom guldhögen: åt vilket håll vandrarens form ligger i kammaren.
+const FORM_SIDA: Record<number, number> = { 0: -1, 6: 1 };
 // Varelsen står mellan cellerna, snett framför mitten. Kameran tittar längs
 // diagonalen, så i (4, 2) stod den precis framför vandraren i (2, 1) och
 // skymde henom helt. Härifrån står ingen vandrare rakt bakom den.
@@ -180,7 +182,8 @@ function skala(f: Figur, storlek?: number): Figur {
   return f;
 }
 
-// guldhog är kammarens hög av mynt, med mitten i origo.
+// guldhog är kammarens hög av mynt tills den ur Blender har laddats, med
+// mitten i origo.
 function guldhog(): THREE.Mesh {
   const mynt: THREE.BufferGeometry[] = [];
   let s = 3;
@@ -468,9 +471,9 @@ export class IsoKarta {
     const rum = state.rooms.filter((r) => !this.landar.has(r.x + "," + r.y));
     const jag = state.players.find((p) => p.id === state.you);
     const morker = (state.dark || 0) > 0 && !state.morkerDorrar && jag && state.phase === "spel" ? jag.x + "," + jag.y : "";
-    // Ormens fil hämtas när vandringen börjar, så att den finns när någon
-    // når kammaren. Kommer den senare byggs kammaren om.
-    const orm = state.phase === "spel" || state.phase === "slut" ? M.ormNyckel() : "";
+    // Ormens och guldhögens filer hämtas när vandringen börjar, så att de
+    // finns när någon når kammaren. Kommer de senare byggs kammaren om.
+    const orm = state.phase === "spel" || state.phase === "slut" ? M.ormNyckel() + M.rumsNyckel("guldhogen") : "";
     const nyckel = this.storleken + "|" + (slutet ? 1 : 0) + "|" + morker + "|" + (rum.some((r) => r.k === "kammare") ? orm : "") + "|" +
       rum.map((r) => [r.x, r.y, r.d.map(Number).join(""), r.k, r.exit, r.stangd ? 1 : 0, (r.in || []).join("+"), r.kista ? 1 : 0, r.rasat ? 1 : 0].join(",")).join(";");
     if (nyckel !== this.tornNyckel) {
@@ -895,6 +898,30 @@ float puls() {
     return m;
   }
 
+  // urBlender ställer delen namn ur filen fil i tornet vid (x, z), eller
+  // svarar nej om den inte har laddats. sken är hur mycket den lyser själv.
+  private urBlender(fil: string, namn: string, x: number, z: number, sken: number): boolean {
+    const delar = M.rumsdelar(fil, namn);
+    if (!delar) return false;
+    delar.forEach((d) => {
+      const nyckel = "blender" + fil + (d.lyser ? "glod" : "");
+      let mat = this.material.get(nyckel);
+      if (!mat) {
+        mat = d.lyser
+          ? new THREE.MeshBasicMaterial({ map: d.bild })
+          : new THREE.MeshLambertMaterial({ map: d.bild, emissiveMap: d.bild, emissive: sken });
+        mat.onBeforeCompile = (sh) => dunklaShader(sh, this.dunkel);
+        this.material.set(nyckel, mat);
+      }
+      const m = new THREE.Mesh(d.geometri, mat);
+      m.position.set(x, 0, z);
+      m.castShadow = !d.lyser;
+      m.receiveShadow = true;
+      this.torn.add(m);
+    });
+    return true;
+  }
+
   // Kammaren: en kritring kring en hög av guld, med ormen på.
   private byggKammare(r: Rum): void {
     const cx = r.x * S + S / 2, cz = r.y * S + S / 2;
@@ -918,6 +945,7 @@ float puls() {
     this.guldljus.position.set(cx, 1.6, cz);
     this.harKammare = true;
 
+    if (this.urBlender("guldhogen", "hog", cx, cz, 0x4a4030)) return;
     const hog = guldhog();
     hog.position.set(cx, 0, cz);
     hog.userData.egen = true;
@@ -1067,7 +1095,7 @@ float puls() {
       );
       a.dod = dod;
       a.tillstand = p.tillstand || [];
-      this.formen(a, p.slot, farg);
+      this.formen(a, p.slot, farg, !!state.rooms.find((r) => r.x === p.x && r.y === p.y && r.k === "kammare"));
       // I mörkret har man ingen ljuspöl: ens lykta har slocknat.
       this.egenRing(a, p.id === state.you && !dod && !a.tillstand.includes("morker") ? farg : "");
       sedda.add("v" + p.id);
@@ -1206,19 +1234,24 @@ float puls() {
   }
 
   // formen lägger vandrarens form på golvet framför figuren, mot kameran
-  // (docs/fem-ideer.md). Den vrider sig inte med figuren (rorFigurer).
-  private formen(a: Aktor, slot: number, farg: string): void {
+  // (docs/fem-ideer.md). Den vrider sig inte med figuren (rorFigurer). I
+  // kammaren ligger guldhögen framför två av platserna (FORM_SIDA), och där
+  // läggs formen bredvid figuren, så att den inte ligger över ormen.
+  private formen(a: Aktor, slot: number, farg: string, kammaren: boolean): void {
     const bana = this.val.former[slot] || this.val.former[0];
     const mat = this.kritMaterial(K.form(bana), farg, "form" + slot, 1);
     mat.depthTest = false; // den låga muren framför rummet döljer den inte
+    const fram = 0.78 * M.SOCKEL_SKALA, sida = (kammaren && FORM_SIDA[slot]) || 0;
+    const plats = (m: THREE.Object3D) => m.position.set(sida * fram, 0.022, sida ? 0.1 : fram);
     if (a.form) {
       (a.form.children[0] as THREE.Mesh).material = mat;
+      plats(a.form.children[0]);
       return;
     }
     const m = new THREE.Mesh(this.yta(0.5), mat);
     m.rotation.x = -Math.PI / 2;
     m.scale.y = 1.35; // kameran ser golvet snett och trycker ihop det
-    m.position.set(0, 0.022, 0.78 * M.SOCKEL_SKALA);
+    plats(m);
     m.renderOrder = 2;
     a.form = new THREE.Group();
     a.form.add(m);
