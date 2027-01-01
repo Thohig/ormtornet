@@ -118,7 +118,7 @@ export function tillstandEffekter(hall: THREE.Object3D, effekter: THREE.Group | 
       // Gnistor runt bältet som blinkar.
       const v = i * 1.26 + t / 900;
       const blink = Math.max(0, Math.sin(t / 160 + i * 2.1));
-      o.position.set(Math.sin(v) * 0.32, 0.8 + 0.08 * Math.sin(i * 3.1), Math.cos(v) * 0.32);
+      o.position.set(Math.sin(v) * 0.43, 1.05 + 0.1 * Math.sin(i * 3.1), Math.cos(v) * 0.43);
       o.scale.setScalar(0.08 + 0.18 * blink);
     }
   });

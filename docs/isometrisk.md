@@ -207,7 +207,9 @@ längre.
   bar (sedan figurerna ur Blender, 2026-12-16, är klassens färg bakad i
   figuren och `farg` används inte för klasserna). Formerna står i koden. Ändringar gäller efter Läs om innehållet,
   eftersom färgen och storleken följer med tillståndet. Kontrollen säger
-  till om en färg eller storlek är fel.
+  till om en färg eller storlek är fel. `storlek` är mot de andra figurerna:
+  kartan gör alla 1,35 gånger större och socklarna 1,15 (`FIGUR_SKALA` och
+  `SOCKEL_SKALA` i `modeller.ts`, 2027-01-01).
 
 ## Spelbrädet (2026-11-22)
 
@@ -245,7 +247,8 @@ fem steg. Allt ritas i koden, utan bilder.
    i rummet (`SLOTS` i `karta.ts`) och varelsen mellan cellerna, snett
    framför mitten (`VARELSE`), så att ingen vandrare står rakt bakom den
    sett från kameran (2026-11-24; förut skymde en hög varelse den första
-   vandraren).
+   vandraren). Plats 4 och 6 står ut mot östra muren, så att den fjärde
+   vandraren inte skymmer varelsen eller ormens huvud (2027-01-01).
 5. **Brickorna.** Ett nytt rum faller ner som en bricka, vänds i luften och
    landar, och byggs först då (`laggBricka` och `landa` i `karta.ts`). Ett
    nytt torn eller fler än tre rum på en gång läggs utan brickor, liksom

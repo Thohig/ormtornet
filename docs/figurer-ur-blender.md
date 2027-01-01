@@ -212,5 +212,5 @@ ms per bild.
 | Klassfärgen ur `data/klasser.json`? | Bakad tills vidare; en mask om den ska kunna ändras |
 | Rörelserna? | Klippen ersätter `gor` och `rorelse()` för figurer med klipp |
 | Var ligger filerna? | Källorna i `modeller/figurer/` (.blend utanför git), glb i `web/iso/modeller/` |
-| Storleken? | Skala 0,7 vid exporten |
+| Storleken? | Skala 0,7 (`BLENDER_SKALA`), och sedan 2027-01-01 alla figurer 1,35 gånger större på kartan (`FIGUR_SKALA`) |
 | Reserven i kod? | Står kvar tills alla sex klasserna finns |

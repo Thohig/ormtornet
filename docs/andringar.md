@@ -6,15 +6,13 @@ spelar.
 
 ## 2027-01-01
 
-### Skiss: figurernas storlek
+### Större figurer på kartan
 
-Bara en skiss, inget i spelet är ändrat.
-
-- [skisser/figurernas-storlek.html](skisser/figurernas-storlek.html) visar
-  vandrarna och varelserna i dagens storlek och 1,2, 1,35 och 1,5 gånger
-  större, ritade av spelets egen karta i samma skala som på datorn och
-  telefonen, i en strid, bland möbler, med åtta vandrare och i
-  skattkammaren.
+- Vandrarna och varelserna är 1,35 gånger större, så att de syns bättre
+  mot rummet, mest på telefonen. Socklarna är 1,15 gånger större.
+- Den fjärde vandraren står längre ut mot östra muren och skymmer inte
+  längre varelsen, ormens huvud eller de dragna korten i skattkammaren.
+  Den sjätte har flyttat lite bakåt för att ge plats.
 
 ### Utkast: ormens huvud ur Blender
 

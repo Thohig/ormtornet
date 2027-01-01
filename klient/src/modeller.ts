@@ -149,6 +149,12 @@ function del(g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): T
 
 // ---- Socklarna ----
 
+// Så mycket större står figurerna på kartan än de är byggda, så att de syns
+// bra mot rummet. Socklarna växer mindre, annars går de in i varandra och i
+// möblerna. modell.storlek i datafilerna är storleken mot de andra figurerna.
+export const FIGUR_SKALA = 1.35;
+export const SOCKEL_SKALA = 1.15;
+
 // miniatyr ställer figuren på en rund sockel av tenn, som en målad
 // spelfigur: en mörk fot, en kant målad i färgen kant och en jordfärgad
 // ovansida. Själva modellen ligger i grupp.userData.modell, så att kartan
@@ -160,11 +166,12 @@ export function miniatyr(f: Figur, kant: THREE.ColorRepresentation, storlek = 1)
   fot.add(del(geo("sockel", () => new THREE.CylinderGeometry(0.45, 0.5, 0.09, 24)), lam(0x3b3733), 0, 0.045, 0));
   fot.add(del(geo("sockelkant", () => new THREE.CylinderGeometry(0.505, 0.505, 0.035, 24)), lam(kant), 0, 0.03, 0));
   fot.add(del(geo("sockeltopp", () => new THREE.CylinderGeometry(0.44, 0.44, 0.012, 24)), lam(0x4a4034), 0, 0.093, 0));
-  fot.scale.setScalar(Math.max(0.85, Math.min(1.6, storlek)));
+  fot.scale.setScalar(Math.max(0.85, Math.min(1.6, storlek)) * SOCKEL_SKALA);
   fot.children.forEach((o) => (o.receiveShadow = true));
   const modell = new THREE.Group();
   modell.add(f.grupp);
   modell.position.y = SOCKEL;
+  modell.scale.setScalar(FIGUR_SKALA);
   g.add(fot, modell);
   g.userData.modell = modell;
   konturera(g);
@@ -172,7 +179,7 @@ export function miniatyr(f: Figur, kant: THREE.ColorRepresentation, storlek = 1)
 }
 
 // SOCKEL är sockelns höjd, där figuren står.
-export const SOCKEL = 0.1;
+export const SOCKEL = 0.1 * SOCKEL_SKALA;
 
 // ---- Vandrarna ----
 

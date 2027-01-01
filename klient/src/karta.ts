@@ -20,7 +20,9 @@ const LUCKA = 1.9; // dörrarnas bredd
 // platser i rummet. Cellerna kommer från den platta kartan som fanns förut.
 const RW = 7;
 const RH = 4;
-const SLOTS = [[2, 1], [5, 1], [2, 3], [5, 3], [1, 2], [6, 2], [3, 1], [4, 3]];
+// Plats 4 och 6 står ut mot östra muren, så att den fjärde vandraren inte
+// skymmer varelsen eller ormens huvud.
+const SLOTS = [[2, 1], [5, 1], [2, 3], [6, 2.63], [1, 2], [6, 1.75], [3, 1], [4, 3]];
 // Varelsen står mellan cellerna, snett framför mitten. Kameran tittar längs
 // diagonalen, så i (4, 2) stod den precis framför vandraren i (2, 1) och
 // skymde henom helt. Härifrån står ingen vandrare rakt bakom den.
@@ -1196,7 +1198,7 @@ float puls() {
     const m = new THREE.Mesh(this.yta(0.5), mat);
     m.rotation.x = -Math.PI / 2;
     m.scale.y = 1.35; // kameran ser golvet snett och trycker ihop det
-    m.position.set(0, 0.022, 0.78);
+    m.position.set(0, 0.022, 0.78 * M.SOCKEL_SKALA);
     m.renderOrder = 2;
     a.form = new THREE.Group();
     a.form.add(m);
@@ -1227,7 +1229,7 @@ float puls() {
     }
     if (a.pol) (a.pol.material as THREE.MeshBasicMaterial).color.setHex(POL[this.niva()]);
     if (!farg || a.ring) return;
-    a.ring = new THREE.Mesh(this.yta(1.05), this.kritMaterial(K.liten(), farg, "liten", 1));
+    a.ring = new THREE.Mesh(this.yta(1.05 * M.SOCKEL_SKALA), this.kritMaterial(K.liten(), farg, "liten", 1));
     a.ring.rotation.x = -Math.PI / 2;
     a.ring.position.y = 0.02;
     a.ring.renderOrder = 1;
@@ -1384,7 +1386,7 @@ float puls() {
   private blixtGeo: THREE.BufferGeometry | null = null;
   private blixt(a: Aktor, t: number): void {
     if (a.blixt) a.hall.remove(a.blixt);
-    const geo = this.blixtGeo || (this.blixtGeo = new THREE.RingGeometry(0.48, 0.62, 32));
+    const geo = this.blixtGeo || (this.blixtGeo = new THREE.RingGeometry(0.48 * M.SOCKEL_SKALA, 0.62 * M.SOCKEL_SKALA, 32));
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xd8382a, transparent: true, opacity: 0.85, depthWrite: false }));
     m.rotation.x = -Math.PI / 2;
     m.position.y = 0.03;
