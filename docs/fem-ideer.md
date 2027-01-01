@@ -13,8 +13,8 @@ Varje steg är en commit, med texter på båda språken, test och en rad i
 |---|---|---|
 | 1 | Symbolerna på sidan | byggt 2027-01-01 |
 | 2 | Symbolerna på kartan | byggt 2027-01-01 |
-| 3 | Tjuvormen: reglerna, texterna och bilden | |
-| 4 | Tjuvormen: mätningen | |
+| 3 | Tjuvormen: reglerna, texterna och bilden | byggt 2027-01-01 |
+| 4 | Tjuvormen: mätningen | klar 2027-01-01, värdena står kvar |
 
 ## 1. Symboler för färgblinda
 
@@ -60,6 +60,24 @@ har tagit, också från andra, och lite till.
 - **Risk:** störst av de fem för balansen. Den kan kännas orättvis om den
   tar guld precis vid porten, så den går aldrig in i portrummen, som andra
   varelser.
+
+### Mätningen
+
+Samma frön före och efter (20000, 40000 och 60000, 3000 vandringar var):
+
+| | 4 AI, före | 4 AI, efter | 6 AI, före | 6 AI, efter |
+|---|---|---|---|---|
+| Kom ut med skatt | 68,3 % | 68,3 % | 76,3 % | 76,7 % |
+| Dog | 17,0 % | 15,0 % | 14,7 % | 13,3 % |
+| Blev kvar i mörkret | 12,7 % | 14,7 % | 7,0 % | 8,0 % |
+| Skatt hos dem med skatt | 73,2 | 71,7 | 72,2 | 70,8 |
+| Pilgrimen vann | 21,3 % | 20,3 % | 14,0 % | 13,3 % |
+
+I 1000 vandringar med fyra AI-spelare fanns 648 tjuvormar. 394 av 4000
+vandrare blev bestulna, och 445 tjuvormar fälldes. Att färre dör beror på
+att den nya varelsen ibland står där en farlig annars hade stått.
+
+Om jakten känns rolig och stölden rättvis kan bara människor svara på.
 
 ## Besluten
 

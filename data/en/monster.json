@@ -120,6 +120,21 @@
         "dor": [
           "The large brooding thing slumps over the eggs. When you roll it aside there is gold in the nest."
         ]
+      },
+      {
+        "id": "tjuvorm",
+        "namn": "The Thieving Snake",
+        "kort": "something thin and black with gold in its mouth",
+        "kort_bestamd": "the thin black thing",
+        "kort_igen": "the black thing",
+        "bok": "It never wounds you. If it hits, it takes up to 15 gold from your bag and flees through a door. Whoever fells it gets everything it has taken, from others too. It leaves anyone without gold alone.",
+        "dyker_upp": [
+          "Something thin and black lies along the wall. A coin glints between its jaws, and it is looking at your bag.",
+          "A thin black snake glides across the stones. It has gold in its mouth and will not let go."
+        ],
+        "dor": [
+          "The thin black thing straightens out and lets go. The coins roll from its jaws."
+        ]
       }
     ],
     "texter": {
@@ -173,6 +188,16 @@
       ],
       "monster_kommer": [
         "{Monster} glides into the room."
+      ],
+      "stjal": [
+        "It gets hold of your bag, and {antal} gold vanishes into its jaws.",
+        "{antal} gold comes out of your bag as it snatches its head back."
+      ],
+      "flyr": [
+        "{Monster} slips out through the door to the {riktning}, with the gold in its mouth."
+      ],
+      "stulet_ater": [
+        "{antal} of it was stolen."
       ],
       "inget_monster_har": [
         "There is nothing here to fight."

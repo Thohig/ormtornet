@@ -37,6 +37,10 @@ type Monster struct {
 	// named är rundan då varje vandrare (på ID) först fick höra varelsen
 	// beskriven i striden. Rundorna efter räcker den korta formen.
 	named map[int]int
+	// loot är guldet den har stulit och flees att den flyr i slutet av
+	// rundan (tjuvorm.go).
+	loot  int
+	flees bool
 }
 
 type monsterView struct {
@@ -115,7 +119,11 @@ func (g *Game) fightOutlook(p *Player) *fightView {
 			return nil
 		}
 		w := g.weary(m, true)
-		return &fightView{Du: hitWord(g.hitChance(g.kraftMot(p), t.Forsvar, w)), Den: hitWord(g.hitChance(t.Kraft, g.forsvar(p), w)), Trott: w > 0}
+		den := hitWord(g.hitChance(t.Kraft, g.forsvar(p), w))
+		if t.Stjal > 0 && p.Treasure <= 0 {
+			den = "sallan"
+		}
+		return &fightView{Du: hitWord(g.hitChance(g.kraftMot(p), t.Forsvar, w)), Den: den, Trott: w > 0}
 	}
 	if g.pvpStatus(p) != pvpYes {
 		return nil
@@ -213,6 +221,9 @@ func (g *Game) lynne(m *Monster, p *Player) int {
 	t := g.data.monsterType(m.Type)
 	if t == nil {
 		return 50
+	}
+	if t.Stjal > 0 && p.Treasure <= 0 {
+		return 0 // tjuvormen bryr sig bara om guld
 	}
 	if m.rage == g.round {
 		return 100
@@ -330,6 +341,9 @@ func (g *Game) duel(p *Player, m *Monster) {
 	w := g.weary(m, false)
 	playerHits := g.roll(g.hitChance(g.kraftMot(p), t.Forsvar, w))
 	monsterHits := g.roll(g.hitChance(t.Kraft, g.forsvar(p), w))
+	if t.Stjal > 0 && p.Treasure <= 0 {
+		monsterHits = false
+	}
 	var result string // hur rundan gick, för spelkortet
 	switch {
 	case playerHits && monsterHits:
@@ -347,8 +361,11 @@ func (g *Game) duel(p *Player, m *Monster) {
 	// Rundans kort har hur det gick, och loggen kortraden. Fäller vandraren
 	// varelsen har kortet i stället att den föll, och då står hur det gick
 	// i loggen (docs/historik/kort-och-loggen.md).
+	if monsterHits && t.Stjal > 0 {
+		result += " " + g.steal(p, m, t)
+	}
 	card := gameCard{Slag: "varelse", Bild: cardImage(t.Bild, t.ID), Rubrik: g.fightName(m, p), Text: result}
-	if monsterHits {
+	if monsterHits && t.Stjal == 0 {
 		p.hurt("varelse", t.Kort)
 		g.shieldWear(p)
 		g.damage(p, t.Skada, false)
@@ -407,7 +424,13 @@ func (g *Game) freeAttack(p *Player, m *Monster, key string, mod int, always boo
 		g.prefaceCard(p, g.data.Text(key))
 	}
 	text := g.data.MonsterText(key+"_traff", g.monsterVars(m, p, "skada", strconv.Itoa(t.Skada))...)
+	if t.Stjal > 0 {
+		text += " " + g.steal(p, m, t)
+	}
 	g.monsterCard(p, t, g.fightName(m, p), text, false)
+	if t.Stjal > 0 {
+		return
+	}
 	p.hurt("varelse", t.Kort)
 	g.shieldWear(p)
 	g.damage(p, t.Skada, false)
@@ -423,12 +446,13 @@ func (g *Game) defeat(p *Player, m *Monster) {
 	if p.Status != statusIn {
 		// Båda träffade och vandraren föll: varelsen faller också, och dess
 		// guld hamnar bland den dödes guld i rummet.
-		g.addLeftGold(p, t.Guld)
+		g.addLeftGold(p, t.Guld+m.loot)
 		p.stats.kills++
 		return
 	}
-	p.Treasure += t.Guld
-	g.goldNote(p, "varelse", t.Guld, "varelse", t.Kort)
+	gold := t.Guld + m.loot
+	p.Treasure += gold
+	g.goldNote(p, "varelse", gold, "varelse", t.Kort)
 	p.stats.kills++
 	p.roundKill = t.KortBestamd
 	g.knifeRemembers(p)
@@ -436,7 +460,10 @@ func (g *Game) defeat(p *Player, m *Monster) {
 	g.soundTo(p, "monster_dor")
 	dor := pick(t.Dor)
 	seger := g.data.MonsterText("seger", g.monsterVars(m, p,
-		"guld", strconv.Itoa(t.Guld), "skatt", strconv.Itoa(p.Treasure))...)
+		"guld", strconv.Itoa(gold), "skatt", strconv.Itoa(p.Treasure))...)
+	if m.loot > 0 {
+		seger += " " + g.data.MonsterText("stulet_ater", "antal", strconv.Itoa(m.loot))
+	}
 	g.monsterCard(p, t, t.KortBestamd, strings.TrimSpace(dor+" "+seger), true)
 }
 

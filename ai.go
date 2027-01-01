@@ -335,7 +335,7 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	// Strid: slå tillbaka, eller fly om nästa slag kan döda.
 	if foe, ok := bm.monsters[here]; ok {
 		typ := g.data.monsterType(g.monsterTypeID(foe.ID))
-		if typ != nil && st.HP <= typ.Skada+pers.FlyMarginal && foe.HP > 1 {
+		if typ != nil && typ.Stjal == 0 && st.HP <= typ.Skada+pers.FlyMarginal && foe.HP > 1 {
 			if exitDist > 0 {
 				return g.botFlee(p, exitDir), 0
 			}
@@ -396,6 +396,9 @@ func (g *Game) botDecide(p *Player) (string, int) {
 	// Ormens blick och priset på någon (ai_blick.go).
 	if !mustLeave && !hurt {
 		if d, ok := g.botShedGaze(p, bm); ok {
+			return dirLetter[d], 0
+		}
+		if d, ok := g.botAfterThief(p, bm, room); ok && known {
 			return dirLetter[d], 0
 		}
 		if a, m, ok := g.botHunt(p, bm); ok {

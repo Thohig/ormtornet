@@ -833,10 +833,14 @@ one hears it move. How often they wander is `vandra_chans` in
 `data/monster.json`, and a kind can have its own chance in `vandrar` (the
 Bone Keeper almost never moves, the Bile Ghast often, the Brooder never).
 
-There are eight creatures. Three are easy: the Flutterers are hard to hit
+There are nine creatures. Three are easy: the Flutterers are hard to hit
 but only take one blow, the Scale Hound almost always attacks but takes
 little, and the Brooder never leaves its room and leaves you alone, but
-takes time to fell and carries a lot of gold. On the map the creatures are
+takes time to fell and carries a lot of gold. The Thieving Snake never
+wounds: a hit takes up to 15 gold (`stjal`) and then it flees through a
+door at the end of the round. Whoever fells it gets all it has taken, from
+others too, and it leaves anyone without gold alone (`tjuvorm.go`). On the
+map it borrows the Serpent Spawn's figure, darker. On the map the creatures are
 figures from Blender (docs/figurer-ur-blender.md); `modell.storlek` in
 `data/monster.json` makes one larger or smaller.
 

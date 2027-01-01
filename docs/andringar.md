@@ -6,6 +6,28 @@ spelar.
 
 ## 2027-01-01
 
+### En ny varelse: tjuvormen
+
+- Något smalt och svart med guld i munnen. Den skadar aldrig: träffar den
+  tar den upp till 15 guld ur väskan och flyr genom en dörr i slutet av
+  rundan. Den som står där får veta åt vilket håll.
+- Den som fäller den får allt den har tagit, också från andra, och 10 guld
+  till. Den som inte bär guld låter den vara.
+- Den går aldrig in i portrummen eller kammaren, som de andra varelserna.
+- AI-spelarna jagar den när de har blivit bestulna och ser den i rummet
+  bredvid.
+- Den har ett eget spelkort, står i boken och i guldboken, och lånar
+  ynglets figur på kartan, mörkare.
+- Regelversionen är nu 6, så rekorden i annalerna från i går och förut
+  märks äldre regler.
+
+Mätt på samma frön före och efter, tre gånger 3000 vandringar med fyra och
+sex AI-spelare. Andelen som kommer ut med skatt ändras högst en halv
+procentenhet, och ingen klass vinner mer än en enhet mer eller mindre. Var
+tionde vandrare blir bestulen. Något färre dör, 15 % mot 17 % med fyra.
+
+Steg 3 och 4 i [fem-ideer.md](fem-ideer.md).
+
 ### Varje vandrare har en egen form
 
 - Vandrarna skiljs åt med en form vid sidan av färgen: cirkel, triangel,

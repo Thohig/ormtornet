@@ -204,6 +204,31 @@
         "dor": [
           "Det stora ruvande sjunker ihop över äggen. När du rullar undan det ligger guld i boet."
         ]
+      },
+      {
+        "id": "tjuvorm",
+        "namn": "Tjuvormen",
+        "kort": "något smalt och svart med guld i munnen",
+        "kort_bestamd": "det smala svarta",
+        "kort_igen": "det svarta",
+        "bok": "Den skadar dig aldrig. Träffar den tar den upp till 15 guld ur din väska och flyr genom en dörr. Den som fäller den får allt den har tagit, också från andra. Den som inte bär guld låter den vara.",
+        "vikt": 2,
+        "liv": 3,
+        "skada": 0,
+        "stjal": 15,
+        "guld": 10,
+        "tecken": "j",
+        "bild": "tjuvorm",
+        "modell": { "storlek": 0.85 },
+        "vandrar": 0.3,
+        "kraft": 2, "forsvar": 2, "lynne": 75,
+        "dyker_upp": [
+          "Något smalt och svart ligger längs väggen. Mellan käkarna glimmar ett mynt, och det ser på din väska.",
+          "En smal, svart orm glider fram över stenarna. Den har guld i munnen och släpper det inte."
+        ],
+        "dor": [
+          "Det smala svarta rätar ut sig och släpper taget. Mynten rullar ur gapet."
+        ]
       }
     ],
 
@@ -258,6 +283,16 @@
       ],
       "monster_kommer": [
         "{Monster} glider in i rummet."
+      ],
+      "stjal": [
+        "Det får tag i din väska, och {antal} guld försvinner in i gapet.",
+        "{antal} guld följer med ur din väska när det rycker till sig huvudet."
+      ],
+      "flyr": [
+        "{Monster} slinker ut genom dörren åt {riktning}, med guldet i munnen."
+      ],
+      "stulet_ater": [
+        "{antal} av dem var stulna."
       ],
       "inget_monster_har": [
         "Det finns inget här att slåss mot."

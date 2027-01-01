@@ -98,6 +98,7 @@
       {"id": "fladdrare", "niva": 2, "text": "Det lilla fjällvingade var tunt som en flaga och föll sönder till damm när det slog i väggen."},
       {"id": "fjallhund", "niva": 2, "text": "Det låga på fyra ben nosade längs golvet åt samma håll som dammets strimmor, som om det följde ett spår."},
       {"id": "ruvare", "niva": 3, "text": "Äggen under det stora som ruvade var varma och genomskinliga. Inuti rörde sig något som liknade de väsande ormarna."},
+      {"id": "tjuvorm", "niva": 2, "text": "Det smala svarta åt inte mynten. Det höll dem varsamt i munnen, som om de skulle lämnas någonstans längre in."},
       {"id": "ormen", "niva": 4, "text": "När ormen vaknade drog hela kammaren ihop sig, golvet och väggarna och taket samtidigt. Det var inte den som rörde sig. Det var rummet."}
     ],
     "forklaringar": {
@@ -121,6 +122,7 @@
       "fladdrare": "De små fjällvingade var flagor av dess hud, som lossnar och fladdrar omkring tills de faller till damm.",
       "fjallhund": "Det låga som sprang på fyra ben var ett av dess spår, som den skickar ut för att nosa reda på det som rör sig inuti den.",
       "ruvare": "Det stora som låg på ägg ruvade på dess nästa kull. Äggen skulle kläckas där ni gick.",
+      "tjuvorm": "Det smala svarta som tog guld bar det till dess mage. Så har skatten blivit så stor.",
       "ormen": "Ormen som sov i kammaren var magens veck. När den vaknade var det magen som drog ihop sig."
     },
     "_om_ekon": "Ekona: en röst från någon som var här förut, en gång för varje nivå. Nivå 1 hörs vid första ledtråden, de andra när nivån byts. Ekot står på ett spelkort, och i loggen står kortraden. De får aldrig säga hemligheten rakt ut.",

@@ -273,6 +273,9 @@ func (d *Data) validate() []string {
 		if t.Lynne < 0 || t.Lynne > 100 {
 			bad("monster.json", "%s: lynne ska vara 0–100", t.ID)
 		}
+		if t.Stjal < 0 || (t.Stjal > 0 && t.Skada > 0) {
+			bad("monster.json", "%s: stjal ska vara minst 0, och en varelse som stjäl gör ingen skada", t.ID)
+		}
 		if t.Liv <= 0 {
 			bad("monster.json", "%s: liv ska vara minst 1", t.ID)
 		}

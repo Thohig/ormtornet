@@ -87,6 +87,7 @@
       {"id": "fladdrare", "text": "The small scale-winged thing was thin as a flake and crumbled to dust when it struck the wall."},
       {"id": "fjallhund", "text": "The low thing on four legs sniffed along the floor in the same direction as the streaks in the dust, as if it followed a trail."},
       {"id": "ruvare", "text": "The eggs under the great brooding thing were warm and translucent. Inside, something moved that looked like the hissing snakes."},
+      {"id": "tjuvorm", "text": "The thin black thing did not eat the coins. It held them gently in its mouth, as if they were to be delivered somewhere further in."},
       {"id": "ormen", "text": "When the serpent woke the whole chamber clenched, floor and walls and ceiling at once. It was not the serpent that moved. It was the room."}
     ],
     "forklaringar": {
@@ -110,6 +111,7 @@
       "fladdrare": "The small scale-winged things were flakes of its skin, which come loose and flutter about until they fall to dust.",
       "fjallhund": "The low thing that ran on four legs was one of its trackers, sent out to sniff out whatever moves inside it.",
       "ruvare": "The great thing lying on eggs was brooding its next clutch. The eggs would have hatched where you walked.",
+      "tjuvorm": "The thin black thing that took gold carried it to its stomach. That is how the treasure grew so great.",
       "ormen": "The serpent that slept in the chamber was a fold of the stomach. When it woke, it was the stomach that clenched."
     },
     "ekon": {

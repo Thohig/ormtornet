@@ -156,6 +156,7 @@ type MonsterType struct {
 	Kraft    int        `json:"kraft"`             // hur lätt varelsen träffar
 	Forsvar  int        `json:"forsvar"`           // hur svår den är att träffa
 	Lynne    int        `json:"lynne"`             // chansen i procent att den anfaller när vandraren inte gör det
+	Stjal    int        `json:"stjal,omitempty"`   // guldet den tar i stället för liv när den träffar; sedan flyr den (tjuvorm.go)
 	Vandrar  *float64   `json:"vandrar,omitempty"` // egen chans att vandra, annars vandra_chans
 	DykerUpp []string   `json:"dyker_upp"`
 	Bok      string     `json:"bok"` // hur den är, i ord, för Vandrarens bok

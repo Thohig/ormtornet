@@ -205,6 +205,16 @@ ${led.map(([x, y]) => `<ellipse cx="${f(x)}" cy="${f(y)}" rx="7.5" ry="6" fill="
 <path d="M80 30l8 -2M88 28l3 -3M88 28l3 2" stroke="${ROD}" stroke-width="1.1" stroke-linecap="round"/>
 <path d="M84 14q4 -2 6 2M86 8q6 -2 8 4" fill="none" stroke="${BRUN}" stroke-width="1.2" stroke-linecap="round"/>`;
 
+  // Något smalt och svart som slingrar sig bort med mynt i munnen.
+  BILDER.tjuvorm = () => `${golv(84)}
+<path d="M10 78q12 -14 24 -2t24 0t16 -18q-2 -14 -14 -14" fill="none" stroke="#6a6474" stroke-width="7" stroke-linecap="round"/>
+<path d="M10 78q12 -14 24 -2t24 0t16 -18q-2 -14 -14 -14" fill="none" stroke="#1a181f" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M62 38l-16 1 -7 4 7 2 -5 6 8 1 14 -3z" fill="#1a181f" stroke="#6a6474" stroke-width="1"/>
+<circle cx="54" cy="42" r="1.7" fill="#e8c040"/>
+<ellipse cx="38" cy="47" rx="6" ry="5" fill="#d9a93a" stroke="#6a4a08" stroke-width="1"/>
+<ellipse cx="32" cy="88" rx="5" ry="2.6" fill="#d9a93a" stroke="#6a4a08" stroke-width="0.9"/>
+<ellipse cx="22" cy="91" rx="4.4" ry="2.3" fill="#c9952e" stroke="#6a4a08" stroke-width="0.9"/>`;
+
   // En gestalt i fjällrustning, med spjut.
   BILDER.fjallvakt = () => `${vagg()}
 <path d="M72 8V92" stroke="${BRUN}" stroke-width="2.4"/><path d="M72 4l-4 10h8z" fill="${JARN}"/>

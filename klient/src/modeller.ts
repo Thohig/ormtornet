@@ -706,10 +706,29 @@ const BLENDER_VARELSER: Record<string, string> = {
   fladdrare: "fladdrarna",
   fjallhund: "fjallhunden",
   ruvare: "ruvaren",
+  tjuvorm: "ormynglet", // lånar ynglets figur, mörkare (MORKA)
 };
 
 // Varelserna som bleknar bort när de dör, i stället för att bli liggande.
 const BLEKNAR = new Set(["gallgast"]);
+
+// Varelserna som lånar en annans figur och är mörkare, så att de går att
+// skilja åt: hur mycket av färgen som är kvar.
+const MORKA: Record<string, number> = { tjuvorm: 0.28 };
+const morkade = new Map<THREE.Material, THREE.Material>();
+function morkna(o: THREE.Object3D, kvar: number): void {
+  o.traverse((d) => {
+    if (!(d instanceof THREE.Mesh) || Array.isArray(d.material)) return;
+    let m = morkade.get(d.material);
+    if (!m) {
+      m = (d.material as THREE.Material).clone();
+      const farg = (m as THREE.MeshLambertMaterial).color;
+      if (farg) farg.multiplyScalar(kvar);
+      morkade.set(d.material, m);
+    }
+    d.material = m;
+  });
+}
 
 // varelseNyckel är en del av nyckeln för en varelses figur, så att kartan
 // bygger om figuren när filen har laddats. Den börjar också hämta filen.
@@ -724,7 +743,10 @@ export function varelse(typ: string): Figur | null {
   if (!fil) return null;
   hamta(fil);
   const ur = glb.get(fil);
-  return ur ? blenderFigur(ur, "", [], BLENDER_SKALA, BLEKNAR.has(typ)) : null;
+  if (!ur) return null;
+  const f = blenderFigur(ur, "", [], BLENDER_SKALA, BLEKNAR.has(typ));
+  if (MORKA[typ]) morkna(f.grupp, MORKA[typ]);
+  return f;
 }
 
 // ---- Ormen ----

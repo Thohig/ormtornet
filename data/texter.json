@@ -1089,6 +1089,15 @@
     "gb_flera_hand": [
       "{nar} tog händer ur väggen guld ur hens väska {antal} gånger, {guld} i allt."
     ],
+    "gb_stulet": [
+      "{nar} tog {varelse} {guld} guld ur hens väska."
+    ],
+    "gb_flera_stulet": [
+      "{nar} blev hen bestulen {antal} gånger, på {guld} guld i allt."
+    ],
+    "gb_rad_stulet": [
+      "Blev bestulen av {varelse}."
+    ],
     "gb_rad_hand": [
       "En hand ur väggen tog guld i {rum}."
     ],

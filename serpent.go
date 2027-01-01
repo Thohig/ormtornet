@@ -453,6 +453,9 @@ func (g *Game) moveChamber() {
 	}
 	if m := g.monsterAt(n[0], n[1]); m != nil {
 		g.removeMonster(m) // varelsen flyr för ormen
+		if m.loot > 0 {
+			g.spillGold(n[0], n[1], m.loot, "hand_guld") // och släpper det den har stulit
+		}
 	}
 	for _, p := range g.players {
 		if p != nil && p.Status == statusIn && p.Cellar == 0 {

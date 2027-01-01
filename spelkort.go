@@ -260,7 +260,7 @@ func (g *Game) roundCardsOf(p *Player) []gameCard {
 var cardImages = []string{
 	"fackla", "sover", "ror_sig", "vaknar",
 	"fallgaller", "rasande_golv", "roterande", "pilar", "dimma", "ormgrop", "skinn", "klocka", "morker", "eko", "sur_pol", "tander",
-	"krypare", "yngel", "fjallvakt", "gallgast", "benvaktare", "fladdrare", "fjallhund", "ruvare", "vandrare",
+	"krypare", "yngel", "fjallvakt", "gallgast", "benvaktare", "fladdrare", "fjallhund", "ruvare", "tjuvorm", "vandrare",
 	"rep", "amulett", "veke", "skold", "vaska", "slagruta", "rokpulver", "spegel", "kastkniv",
 	"flojt", "timglas", "svart_parla", "mynt_hal", "rostkrona", "dryck", "guld",
 	"svard", "brynja", "tarst_svard", "pendel", "ljusspegel", "fjallmantel", "krona_parla",

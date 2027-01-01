@@ -400,6 +400,8 @@ type Player struct {
 	// sok, drick) och hit att hen blev skadad, för figuren på kartan.
 	did string
 	hit bool
+	// robbedBy är varelsen (ID) som senast tog guld av vandraren (tjuvorm.go).
+	robbedBy int
 	// thrown: ormen vaknade och kastade ut vandraren den här rundan. Draget
 	// gällde kammaren och görs inte i rummet hen hamnade i.
 	thrown bool
@@ -2094,6 +2096,7 @@ func (g *Game) resolve() {
 		g.pickUpGold(p)
 	}
 	g.openChests(active)
+	g.thievesFlee()
 	for _, p := range g.players {
 		if p != nil {
 			g.meetIfNew(p)
