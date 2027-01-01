@@ -148,9 +148,43 @@ interface Aktor {
   trott?: boolean; // varelsen är trött efter en lång strid och lutar sig fram
   tillstand?: string[]; // det som syns på figuren (gift, morker, blick, guld)
   effekter?: THREE.Group; // bubblorna, blicken och gnistorna
+  damm?: Damm; // dammet när en varelse dyker upp
 }
 
 const DOD_MS = 1300;
+
+// Dammet och gruset som yr upp kring en varelse som dyker upp. Kornen delar
+// geometri och material, och dammet bleknar tillsammans.
+interface Damm {
+  grupp: THREE.Group;
+  start: number;
+  moln: THREE.MeshLambertMaterial;
+}
+const DAMM_MS = 1500;
+const GRUS = new THREE.MeshLambertMaterial({ color: 0x6d665c, flatShading: true });
+const GRUS_GEO = new THREE.IcosahedronGeometry(0.055, 0);
+const MOLN_GEO = new THREE.IcosahedronGeometry(0.15, 1);
+function nyttDamm(t: number): Damm {
+  const grupp = new THREE.Group();
+  const moln = new THREE.MeshLambertMaterial({ color: 0x8a7c68, transparent: true, depthWrite: false });
+  for (let i = 0; i < 30; i++) {
+    const grus = i % 3 === 0;
+    const m = new THREE.Mesh(grus ? GRUS_GEO : MOLN_GEO, grus ? GRUS : moln);
+    m.userData = { vinkel: i * 2.4, fart: 0.5 + ((i * 7) % 10) / 14, grus };
+    grupp.add(m);
+  }
+  return { grupp, start: t, moln };
+}
+function yrDamm(d: Damm, f: number): void {
+  const bort = 1 - (1 - f) * (1 - f); // fort i början
+  d.moln.opacity = 0.5 * (1 - f);
+  d.grupp.children.forEach((m) => {
+    const { vinkel, fart, grus } = m.userData as { vinkel: number; fart: number; grus: boolean };
+    const ut = 0.35 + fart * bort;
+    m.position.set(Math.cos(vinkel) * ut, grus ? 0.05 + fart * 3.2 * f * (1 - f) : 0.1 + 0.45 * fart * f, Math.sin(vinkel) * ut);
+    if (!grus) m.scale.setScalar(0.6 + 1.5 * f);
+  });
+}
 
 // kompassSvg ritar ett N med en pil åt det håll norr ligger på skärmen,
 // räknat från kamerans vinkel.
@@ -1139,6 +1173,7 @@ float puls() {
       // (tillstandEffekter i rorelser.ts).
       if (a.pol) (a.pol.material as THREE.Material).dispose();
       if (a.blixt) (a.blixt.material as THREE.Material).dispose();
+      a.damm?.moln.dispose();
       this.aktorer.delete(id);
     });
 
@@ -1410,6 +1445,10 @@ float puls() {
       if (a.rorelseStart < 0) {
         a.rorelseStart = t;
         if (a.rorelser[0] === "traffad") this.blixt(a, t);
+        if (a.rorelser[0] === "upp" && !LUGN && !a.damm) {
+          a.damm = nyttDamm(t);
+          a.hall.add(a.damm.grupp);
+        }
       }
       const slag = a.rorelser[0];
       const f = (t - a.rorelseStart) / RORELSE_MS[slag];
@@ -1421,6 +1460,15 @@ float puls() {
       } else {
         if (!a.fig.klipp?.(slag)) rorelse(modell, slag, f, t);
         a.fig.gor?.(slag, f, t);
+      }
+    }
+    if (a.damm) {
+      const f = (t - a.damm.start) / DAMM_MS;
+      if (f < 1) yrDamm(a.damm, f);
+      else {
+        a.hall.remove(a.damm.grupp);
+        a.damm.moln.dispose();
+        a.damm = undefined;
       }
     }
     if (a.blixt && a.blixtStart !== undefined) {

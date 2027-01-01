@@ -6,6 +6,11 @@ spelar.
 
 ## 2027-01-01
 
+### Damm när en varelse dyker upp
+
+- Damm och grus yr upp kring en varelse som dyker upp, så att ögonblicket
+  syns. Den som har bett datorn om mindre rörelse slipper det.
+
 ### En ny guldhög i skattkammaren
 
 - Högen har tunna mynt, en krona, bägare och ädelstenar, och mynt har
