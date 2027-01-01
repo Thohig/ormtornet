@@ -6,6 +6,18 @@ spelar.
 
 ## 2027-01-01
 
+### Klasskortet läggs undan, och Dina steg igen syns
+
+- Klasskortet man öppnar bland tecknen läggs undan när man väljer ett
+  drag och när ett kort från tornet kommer. Förut höll det tillbaka
+  korten i upp till tolv sekunder. De stora korten från tornet, som en
+  port som stängs, står kvar sin tid.
+- Har tornet styrt ens steg för att man stod still står kortet Dina steg
+  igen nu bland rundans kort när man väljer ett drag. I ett torn med bara
+  AI-spelare syntes det aldrig.
+
+Steg 2 i [att-gora-i-steg.md](att-gora-i-steg.md).
+
 ### Pilarna vid dörrarna ligger inte över varandra
 
 - På telefonen kunde två pilar hamna en punkt över varandra i ett rum med

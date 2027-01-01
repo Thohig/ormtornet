@@ -1,6 +1,8 @@
 package main
 
 import (
+	"encoding/json"
+	"strings"
 	"testing"
 	"time"
 )
@@ -226,5 +228,50 @@ func TestNoTakeOverStandingStillWhenOff(t *testing.T) {
 	}
 	if b.player.takenOver {
 		t.Fatal("AI:n tog över fast inställningen var av")
+	}
+}
+
+// Den som stod still och väljer ett drag får kortet Dina steg igen bland
+// rundans kort, en gång. Skickades det för sig ersattes det av rundans kort
+// innan det syntes, när alla andra var AI-spelare.
+func TestStepsBackAmongRoundCards(t *testing.T) {
+	g, a, b := twoPlaying(t, 2)
+	bo := b.player
+	g.mu.Lock()
+	g.takeOver(bo)
+	g.mu.Unlock()
+	round := g.round
+	g.Act(a, actWait, 0)
+	drain(b)
+	g.Act(b, actWait, 0)
+	if bo.takenOver || g.round != round+1 {
+		t.Fatalf("Bo fick inte sina steg, eller rundan avgjordes inte (runda %d)", g.round)
+	}
+	rubrik := g.data.Text("kort_ai_tillbaka")
+	count := func() (alone, among int) {
+		for _, raw := range drain(b) {
+			var m struct {
+				T    string          `json:"t"`
+				Kort json.RawMessage `json:"kort"`
+			}
+			if json.Unmarshal(raw, &m) != nil || !strings.Contains(string(m.Kort), rubrik) {
+				continue
+			}
+			switch m.T {
+			case "kort":
+				alone++
+			case "runda":
+				among++
+			}
+		}
+		return
+	}
+	if alone, among := count(); alone != 0 || among != 1 {
+		t.Fatalf("Dina steg igen: %d för sig och %d bland rundans kort", alone, among)
+	}
+	g.Act(a, actWait, 0)
+	g.Act(b, actWait, 0)
+	if alone, among := count(); alone+among != 0 {
+		t.Fatal("kortet kom en gång till")
 	}
 }

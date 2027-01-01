@@ -150,7 +150,7 @@ punkten stryks i att-gora.md. Ägaren provar innan nästa.
 | Steg | Vad | Ändrar spelet |
 |---|---|---|
 | 1 | Pilarna (byggt 2027-01-01) | ja |
-| 2 | Klasskortet och Dina steg igen | ja |
+| 2 | Klasskortet och Dina steg igen (byggt 2027-01-01) | ja |
 | 3 | Proven för det som inte är belagt | bara om de hittar fel |
 | 4 | Webbläsarprovet i Firefox och WebKit | bara om det hittar fel |
 | 5 | Mobilvyn i simulatorn, sedan ägarens telefon | bara om det hittar fel |
@@ -162,6 +162,8 @@ Ordningen är vald så att felen som spelare kan se kommer först, och så
 att proven i steg 3 finns innan de körs i fler webbläsare i steg 4.
 
 ## Att bestämma
+
+Beslutat 2027-01-01 som föreslaget.
 
 1. Ska klasskortet läggas undan av både ett drag och rundans kort? Jag
    föreslår båda.

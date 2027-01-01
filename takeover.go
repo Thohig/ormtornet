@@ -22,6 +22,7 @@ func (g *Game) takeOver(p *Player) {
 	}
 	p.bot = &botBrain{pers: &pers[p.Slot%len(pers)]}
 	p.takenOver = true
+	p.stepsBack = false
 	p.aiPlayed = true
 	p.still = 0
 	if p.client != nil {
@@ -68,12 +69,14 @@ func (g *Game) standsStill(p *Player) bool {
 }
 
 // reclaim ger tillbaka vandraren till människan som stod still, när hen
-// själv väljer ett drag.
+// själv väljer ett drag. Kortet Dina steg igen kommer bland rundans kort
+// (snapOne i summary.go): är alla andra AI-spelare avgör draget rundan
+// genast, och ett kort för sig ersattes då av rundans innan det syntes.
 func (g *Game) reclaim(p *Player) {
 	p.bot = nil
 	p.takenOver = false
 	p.still = 0
-	g.nowCard(p, gameCard{Slag: "ai", Rubrik: g.data.Text("kort_ai_tillbaka"), Text: g.data.Text("stilla_tillbaka")})
+	p.stepsBack = true
 	g.broadcastState()
 }
 
@@ -89,6 +92,7 @@ func (g *Game) handBack(p *Player, c *Client) {
 	p.bot = nil
 	p.takenOver = false
 	p.awayRound, p.still = 0, 0
+	p.stepsBack = false
 	p.client, c.player = c, p
 	g.checkAwait()
 	g.graceForReturn(p)

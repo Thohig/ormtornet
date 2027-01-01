@@ -71,6 +71,10 @@ func (g *Game) snapOne(m map[*Player]before, p *Player) {
 	p.roundHurtKind, p.roundHurtWhat, p.roundKill = "", "", ""
 	p.roundCards = nil
 	p.preface = ""
+	if p.stepsBack {
+		p.stepsBack = false
+		g.addCard(p, gameCard{Slag: "ai", Bild: "ai", Rubrik: g.data.Text("kort_ai_tillbaka"), Text: g.data.Text("stilla_tillbaka")})
+	}
 }
 
 // foeName är namnet på vandraren som p:s stridsval riktas mot, eller tomt

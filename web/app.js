@@ -1822,6 +1822,7 @@ function canShow(msg) {
 // före kort som väntar i kön.
 function showRoundCard(msg, now) {
   if (!(msg.lines || []).length && !(msg.kort || []).length) return;
+  hideClassCard();
   if (now) {
     const spel = $("spelkort");
     clearTimeout(cardTimer);
@@ -1987,6 +1988,7 @@ function checkRoundCard() {
     cardQueue.length = 0;
     hideBigCard();
   }
+  if (state.action && state.action !== $("storkort").dataset.klasskort) hideClassCard();
   if ($("spelkort").hidden) return;
   if (state.phase !== "spel") {
     $("spelkort").hidden = true;
@@ -2026,6 +2028,7 @@ function cardRow(list) {
 // vändas: rubriken, bilden och texten, och extra längst ner. Den svarar
 // med framsidan, så att den som anropar kan lägga till mer.
 function buildCard(el, c, extra) {
+  delete el.dataset.klasskort;
   el.innerHTML = "";
   const inner = document.createElement("div");
   inner.className = "ok-inner";
@@ -2174,6 +2177,13 @@ document.addEventListener("keydown", (e) => {
   if ((e.key === "Enter" || e.key === " ") && openMini(e)) return;
 }, true);
 
+// hideClassCard lägger undan klasskortet när man väljer ett drag eller
+// rundans kort kommer. De andra stora korten har man inte bett om; de
+// står kvar sin tid.
+function hideClassCard() {
+  if (busy($("storkort")) && "klasskort" in $("storkort").dataset) hideBigCard();
+}
+
 // showClassCard visar det egna klasskortet stort mitt på kartan: bilden,
 // beskrivningen, styrkan och svagheten.
 const CLASS_CARD_MS = 12000;
@@ -2188,6 +2198,7 @@ function showClassCard(c) {
     extra.appendChild(d);
   });
   buildCard($("storkort"), { bild: c.bild, rubrik: c.namn, text: c.beskrivning }, extra);
+  $("storkort").dataset.klasskort = (state && state.action) || ""; // draget när det öppnades (hideClassCard)
   clearTimeout(bigTimer);
   bigTimer = setTimeout(hideBigCard, CLASS_CARD_MS);
 }

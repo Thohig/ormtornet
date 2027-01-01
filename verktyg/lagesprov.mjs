@@ -145,12 +145,43 @@ async function provaPilarna(page, vem) {
   await kolla(page, !fynd.length, `${vem}: pilarna ligger inte över varandra${fynd.length ? "\n       " + [...new Set(fynd)].join("\n       ") : ""}`);
 }
 
+// ---- Klasskortet ----
+
+// Klasskortet läggs undan när man väljer ett drag och när rundans kort
+// kommer, men ett stort kort från tornet står kvar.
+async function provaKlasskortet(page, vem) {
+  const uppe = () => page.evaluate(() => busy($("storkort")));
+  const oppna = async () => {
+    await lage(page);
+    await page.evaluate(() => { hideRoundCard(); showClassCard({ bild: "tjuv", namn: "Tjuven", beskrivning: "x", styrka: "x", svaghet: "x" }); });
+  };
+  const runda = () => page.evaluate(() => handle({ t: "runda", round: state.round, lines: [{ text: "Du väntar." }], kort: [{ slag: "ai", bild: "ai", rubrik: "Prov", text: "Prov." }] }));
+  await oppna();
+  await kolla(page, await uppe(), `${vem}: klasskortet syns`);
+  await lage(page);
+  await kolla(page, await uppe(), `${vem}: klasskortet står kvar när läget kommer utan ett drag`);
+  await lage(page, { andra: { action: "vanta" } });
+  await kolla(page, !(await uppe()), `${vem}: ett drag lägger undan klasskortet`);
+  await vanta(600);
+  await oppna();
+  await runda();
+  await kolla(page, !(await uppe()) && await page.evaluate(() => busy($("spelkort"))), `${vem}: rundans kort lägger undan klasskortet och syns genast`);
+  await vanta(600);
+  await page.evaluate(() => { hideRoundCard(); handle({ t: "storkort", kort: { stor: true, bild: "port", rubrik: "Prov", text: "Prov." } }); });
+  await runda();
+  await lage(page, { andra: { action: "vanta" } });
+  await kolla(page, await uppe(), `${vem}: ett stort kort från tornet står kvar`);
+  await page.evaluate(() => { cardQueue.length = 0; hideBigCard(); hideRoundCard(); });
+  await vanta(600);
+}
+
 const TELEFON = { viewport: { width: 390, height: 844 }, hasTouch: true, ...(motor === "firefox" ? {} : { isMobile: true }) };
 const DATOR = { viewport: { width: 1440, height: 900 } };
 
 await Promise.all([[TELEFON, "telefonen"], [DATOR, "datorn"]].map(async ([opt, vem]) => {
   const page = await oppna(opt);
   await provaPilarna(page, vem);
+  await provaKlasskortet(page, vem);
 }));
 
 await browser.close();

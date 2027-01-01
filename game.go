@@ -423,6 +423,7 @@ type Player struct {
 	// Din vandring (summary.go). Töms före varje runda.
 	roundHurtKind, roundHurtWhat, roundKill string
 	roundCards                              []gameCard   // spelkorten för rundan (spelkort.go)
+	stepsBack                               bool         // tog tillbaka stegen från AI:n med draget (takeover.go)
 	preface                                 string       // text först på nästa kort (prefaceCard i spelkort.go)
 	lastCard                                *gameCard    // vandringens sista kort: ute, död eller kvar när solen gick ner
 	goldTakenBy                             []int        // vandrarna som tog upp guldet den döda vandraren bar

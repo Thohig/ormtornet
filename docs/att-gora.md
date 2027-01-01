@@ -113,13 +113,6 @@ Inte provat:
 - **Firefox.** Två saker hänger på webbläsaren: Enter på en knapp med
   fokus, och mellanslag efter ett musklick på en knapp.
 
-Två frågor om hur det ska vara:
-
-- Kortet Dina steg igen visas aldrig i ett torn där alla andra är
-  AI-spelare.
-- Klasskortet bland tecknen håller tillbaka rundans kort i tolv
-  sekunder när man har det stort.
-
 Aldrig belagt i buggjakten:
 
 - Guldljuset där kammaren låg.

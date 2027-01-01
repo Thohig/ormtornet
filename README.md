@@ -1733,7 +1733,9 @@ node verktyg/lagesprov.mjs webbprov
 ```
 
 It tries a phone and a computer. Now it checks that the keys at the doors
-never lie over each other, in every kind of room at every zoom. Pictures of
+never lie over each other, in every kind of room at every zoom, and that
+the class card shown large gives way to a move and to the cards of the
+round. Pictures of
 what went wrong are saved in the folder, and the exit code is 1 if something
 was found. It takes well under a minute on a Mac and is not part of
 Kontroll.
