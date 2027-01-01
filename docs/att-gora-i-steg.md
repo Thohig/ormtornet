@@ -2,7 +2,7 @@
 
 Förslag 2027-01-01, beslutat samma dag. Tabellen Stegen säger vad som är
 byggt. Gäller allt under Att göra i
-[att-gora.md](att-gora.md): det som inte är provat, det kända felet, de två
+[att-gora.md](att-gora.md), som den såg ut före rensningen samma dag: det som inte är provat, det kända felet, de två
 frågorna, det som inte är belagt, balansen och det som väntar på ägaren.
 De nya idéerna är inte med; de behöver egna förslag.
 

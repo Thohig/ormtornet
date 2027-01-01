@@ -1,10 +1,10 @@
-# Förslag: vilka idéer som kan strykas, och vilka som är värda att överväga
+# Idéerna utvärderade
 
 Förslag 2027-01-01, på ägarens begäran. Alla 24 öppna idéer i
 [ideer.md](ideer.md) (med nummer) och [att-gora.md](att-gora.md) är
 prövade mot koden och besluten. Av de fem som var värda att
-överväga valde ägaren samma dag att bygga 1 och 4 och stryka 2, 3 och 5.
-**De elva under Kan strykas är inte strukna än**; de väntar på ägarens ja.
+överväga valde ägaren samma dag att bygga 1 och 4 och stryka 2, 3 och 5. De elva
+under Strukna ströks samma dag, när listorna rensades.
 
 Tre beslut avgör det mesta: man vet bara det man ser själv
 ([bara-det-egna.md](bara-det-egna.md)), spelet är en individuell tävling
@@ -26,7 +26,7 @@ I den ordning jag föreslår dem:
 
 Planen för 1 och 4 står i [fem-ideer.md](fem-ideer.md).
 
-## Kan strykas
+## Strukna
 
 | Idé | Varför |
 |---|---|
@@ -55,7 +55,3 @@ Bra idéer, men inte nu:
 | **Byteshandel** (8) | Kräver ett samtal mellan två vandrare mitt i en runda, och ger lite med AI-spelare. |
 | **Den täta dimman** | Den enda fällan som slår mot kartan, men det kan kännas orättvist att förlora den. Prova med människor först. |
 | **Varelsen som man minns den** (21) | En riktig men liten lucka i att man bara vet det man ser. Ta den nästa gång varelserna på kartan ändå ändras. |
-
-## Att bestämma
-
-1. Ska de elva strykas? De flyttas då till Valt bort med skälet i en rad.

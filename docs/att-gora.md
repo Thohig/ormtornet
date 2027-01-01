@@ -1,47 +1,44 @@
-# Att göra och idéer
+# Att göra
 
-Samlat 2026-11-18 och städat efter provspelen. Städat 2026-12-15, då
-frågorna att prova med människor ströks (ägaren bevakar dem själv),
-varje punkt utvärderades mot koden och besluten, det inaktuella ströks
-och dubbletterna slogs ihop med [ideer.md](ideer.md). Senast städat
-2026-12-19: det som har byggts sedan dess ströks, och det som inte går
-ihop med att man bara vet det man ser själv
-([bara-det-egna.md](bara-det-egna.md), 2026-12-16) står under Valt bort.
-Git-historiken har det som ströks. Spelet är en renodlat individuell tävling
-([individuell-tavling.md](individuell-tavling.md)). Inget här är
-bestämt. Användaren väljer vad som byggs, och förslag tas fram innan
-något byggs.
+Det som återstår och som bara ägaren eller människor som spelar kan
+avgöra, den senaste mätningen och det som är valt bort. De öppna idéerna
+står i [ideer.md](ideer.md). Inget här är bestämt: ägaren väljer vad som
+byggs, och förslag tas fram innan något byggs. Spelet är en renodlat
+individuell tävling ([individuell-tavling.md](individuell-tavling.md)).
 
-Omdömena står i kursiv efter punkterna: *stort* (behöver ett eget
-förslag) eller *tveksam* (liknar något som redan finns).
+Rensat 2027-01-01. Allt under den förra rubriken Att göra är byggt eller
+struket ([att-gora-i-steg.md](att-gora-i-steg.md)), och det som ströks
+tidigare står i git-historiken.
 
-## Bygg först
+## Frågor som bara människor kan svara på
 
-Alla sex punkterna från utvärderingen 2026-12-15 byggdes samma dag:
-ljudet, `-spela-om`, gillret, de tre lätta varelserna, de två mildare
-fällorna och webbläsarprovet i CI ([bygg-forst.md](bygg-forst.md)).
-Ingenting nytt står på tur; nästa väljs bland idéerna nedan.
+- Är 7 liv på Normal lagom, och går någon till kammaren för guldets
+  skull?
+- Rummen bredvid porterna är utan fällor sedan 2026-11-21. Känns början
+  lagom?
+- Är vandringar med AI-spelare fortfarande tama, nu när de når kammaren i
+  var tredje vandring ([modigare-ai.md](modigare-ai.md))?
+- Är det roligt att jaga tjuvormen, och känns det rättvist att bli
+  bestulen ([fem-ideer.md](fem-ideer.md))?
 
-## Att göra
+## Väntar på ägaren
 
-Ett förslag för allt under den här rubriken, i åtta steg, står i
-[att-gora-i-steg.md](att-gora-i-steg.md) (2027-01-01).
+- Ska Pilgrimen få Försvar 4 i stället för 3? Se mätningen nedan.
 
-### Mätningen 2027-01-01
+## Mätningen 2027-01-01
 
-Mätt med regelversionen som gäller, tre följder av frön (20000, 40000 och
-60000) med 3000 vandringar var. Talen är snittet av de tre. Kör om med
-`go run . -simulera 3000 -fro 20000` (och `-ai 6` för sex AI-spelare).
-Mätningen 2026-12-19, före Kartritarens och Örtkvinnans Kraft 1, står i
-git-historiken.
+Mätt med regelversion 6, med tjuvormen, tre följder av frön (20000, 40000
+och 60000) med 3000 vandringar var. Talen är snittet av de tre. Kör om
+med `go run . -simulera 3000 -fro 20000` (och `-ai 6` för sex
+AI-spelare). Före och efter tjuvormen står i [fem-ideer.md](fem-ideer.md).
 
 | | 4 AI-spelare | 6 AI-spelare |
 |---|---|---|
-| Kom ut med skatt | 68 % | 76 % |
-| Dog | 17 % | 15 % |
-| Blev kvar i mörkret | 13 % | 7 % |
-| Nådde kammaren | 28 % | 29 % |
-| Skatt hos dem med skatt | 73 | 72 |
+| Kom ut med skatt | 68 % | 77 % |
+| Dog | 15 % | 13 % |
+| Blev kvar i mörkret | 15 % | 8 % |
+| Nådde kammaren | 28 % | 30 % |
+| Skatt hos dem med skatt | 72 | 71 |
 | Rundor | 42 | 50 |
 | Ormen vaknade | 0,7 | 0,9 |
 
@@ -49,25 +46,15 @@ Klasserna, andel som vann (jämnt vore 25 % med fyra och 17 % med sex):
 
 | Klass | 4 AI-spelare | 6 AI-spelare | Dog (6) |
 |---|---|---|---|
-| Tjuven | 28 % | 19 % | 13 % |
-| Legoknekten | 27 % | 18 % | 12 % |
-| Kartritaren | 27 % | 18 % | 18 % |
-| Ormtjusaren | 25 % | 15 % | 13 % |
-| Örtkvinnan | 22 % | 18 % | 16 % |
-| Pilgrimen | 21 % | 14 % | 15 % |
+| Tjuven | 28 % | 19 % | 11 % |
+| Kartritaren | 28 % | 18 % | 17 % |
+| Legoknekten | 27 % | 18 % | 11 % |
+| Ormtjusaren | 25 % | 15 % | 12 % |
+| Örtkvinnan | 22 % | 17 % | 15 % |
+| Pilgrimen | 20 % | 13 % | 14 % |
 
-Det mätningen säger:
-
-- Vandringen i stort är som 2026-12-19.
-- Kraft 1 räckte för Kartritaren och Örtkvinnan. Pilgrimen är nu sist
-  med båda antalen, men avståndet är litet.
-- Den som startar närmast kammaren vinner fortfarande oftare än den som
-  startar längst bort: 33 % mot 18 % med fyra, 21 % mot 13 % med sex.
-- Den djärva AI-spelaren dör tre gånger så ofta som de andra (26 % mot 9
-  %) men vinner oftast med sex (22 % mot 14–15 %).
-
-**Pilgrimen, tre mildringar** på samma frön, en ändring i taget. Inget är
-ändrat i spelet; det väntar på ett beslut.
+**Pilgrimen, tre mildringar**, mätta samma dag före tjuvormen, en ändring
+i taget:
 
 | Variant | Vann (4 / 6) | Dog (4 / 6) | Guld per vandrare (4 / 6) |
 |---|---|---|---|
@@ -76,121 +63,15 @@ Det mätningen säger:
 | Två drycker i stället för en | 22 % / 14 % | 17 % / 15 % | 44 / 52 |
 | Kraft 1 i stället för 0 | 25 % / 17 % | 12 % / 12 % | 51 / 58 |
 
-- Försvar 4 och Kraft 1 gör båda Pilgrimen jämn med de andra. En dryck
-  till hjälper inte.
-- **Ska något ändras föreslås Försvar 4:** det förstärker det klassen
-  redan är, den som håller garden, medan Kraft 1 gör alla sex mer lika.
-  Priset är att Pilgrimen då dör minst av alla.
-- AI-spelarna använder garden på sitt sätt. Om Pilgrimen känns svag för en
-  människa säger mätningen inte.
-
-### Justera efter provet
-
-Det här kan bara människor svara på:
-
-- Är 7 liv på Normal lagom, och går någon till kammaren för guldets
-  skull?
-- Rummen bredvid porterna är utan fällor sedan 2026-11-21. Känns början
-  lagom?
-- Blir vandringar med AI-spelare fortfarande tama, nu när de når
-  kammaren i var tredje vandring ([modigare-ai.md](modigare-ai.md))?
-- Är Pilgrimen för svag, och ska hen i så fall få Försvar 4 (se
-  mätningen ovan)?
-
-### Väntar på ägaren
-
-Inget från steg 9 i [smasakerna.md](smasakerna.md): repot har
-MIT-licensen sedan 2026-12-19 (`LICENSE`).
-
-(Miljön `tornvaktaren` på GitHub tillåter bara main, avläst 2027-01-01.
-De fem gamla grenarna `claude/...` finns inte längre på GitHub; bara
-`main` är kvar, kontrollerat 2026-12-19.)
-
-## Kvar från förslagen
-
-Från [slumpade-namn.md](slumpade-namn.md):
-
-- Knappen Nytt namn i lobbyn, som lottar ett nytt namn (steg 3). Valdes
-  bort 2026-11-22; i stället glöms namnet efter 12 timmar. Kan tas upp
-  igen efter ett provspel. *Vilande.*
-
-Att släppa ett föremål med flit eller byta med en annan vandrare
-([historik/foremal-och-hemligheten.md](historik/foremal-och-hemligheten.md))
-står nu under idé 8, byteshandel, i [ideer.md](ideer.md).
-
-## Nya idéer
-
-Utvärderade 2027-01-01, med förslag på vad som kan strykas:
-[ideerna-utvarderade.md](ideerna-utvarderade.md). Av de fem som var värda
-att överväga byggs två, symbolerna och tjuvormen
-([fem-ideer.md](fem-ideer.md)); de andra tre är strukna.
-
-### Spelet
-
-Spelet är sedan 2026-11-24 en individuell tävling. Idéer som bygger på
-samarbete (lag, gå tillsammans, spakar och dörrar som samarbete, bonus vid
-porten) passar inte längre och står under Valt bort längst ned.
-
-- **Uppdrag:** varje vandrare får ett hemligt mål i lobbyn, till exempel
-  "kom ut med kronan" eller "se till att ormen vaknar två gånger", som ger
-  extra guld. Passar tävlingen och syns i slutet. *Stort:* mycket text,
-  och uppdraget måste synas under vandringen.
-- **Tornets vrede:** tornet reagerar på vandrarna. Mycket strid gör
-  väggarna "irriterade", med fler fällor och varelser som rör sig. (Hette
-  Tornets humör, som idé 3 i [ideer.md](ideer.md), som är något annat:
-  ett tema per frö.)
-
-Spelmekaniker (förslag 2026-11-22):
-
-- **Altaret:** offra guld för ett liv eller en handsbredd sol. Ju djupare
-  in, desto bättre byte. *Tveksam* sedan 2026-12-19: rummens lek har
-  redan källan och den torra nischen (ett liv), offerskålen (guld mot
-  ormens sömn) och det sjunkande ljuset (solen). Kvar av idén är att
-  betala med guld.
-
-Nya fällor (förslag 2026-11-22). Fällornas verkan styrs av id:t i
-`events.go`, så varje ny fälla behöver en rad kod, en kortbild och texter
-på båda språken. Den sura pölen och tänderna byggdes 2026-12-15:
-
-- **Den täta dimman** ("en vit dimma som suddar ut"): kartan glömmer de
-  två–tre senaste rummen. Den enda fällan som slår mot kartan.
-- **Svalget** ("ett golv som lutar inåt"): du glider ett rum närmare
-  skattkammaren. *Tveksam:* gör samma sak som händelsen Gången mot
-  kammaren.
-- **Hjärtslaget** ("ett dovt dunkande"): ormen sover lättare, sömnmätaren
-  sjunker ett steg. *Tveksam:* gör samma sak som händelsen Ormen drömmer
-  och som offerskålen.
-
-Nya varelser (förslag 2026-11-22). Fladdrarna, fjällhunden och ruvaren
-byggdes 2026-12-15. Kvar:
-
-- **Tungan** ("en kluven tunga ur väggen"): liv 3, skada 2, guld 20,
-  vandrar aldrig. Går att lägga till med bara data, en form i
-  `klient/src/modeller.ts` och en kortbild. *Tveksam:* för lik det långa
-  väsande.
-- **Tjuvormen** ("en smal, svart orm med guld i munnen"): stjäl 10–20
-  guld per träff i stället för liv och flyr; dödar man den får man
-  guldet tillbaka. Kräver en ny regel i `monster.go`, men passar ett
-  spel om guld. Handen i väggen i rummens lek (2026-12-19) tar också
-  guld, men är ett kort och ingen varelse.
-
-Nytt föremål (förslag 2026-11-22):
-
-- **Ormtanden** gör att dina träffar mot varelser tar två liv, tre
-  gånger. *Tveksam:* för lik Kniven som minns.
-
-(Chanskorten vid sökning blev rummens lek, som ersätter sökandet sedan
-2026-12-15 ([rummens-lek.md](rummens-lek.md),
-[fler-kort-i-leken.md](fler-kort-i-leken.md)), och slagrutan byggdes
-2026-12-19 i kompassens ställe.)
-
-### Tekniskt
-
-- **Färgblindhet:** ett läge där vandrarna skiljs åt med symboler, inte
-  bara färger. Socklarna kan få en initial eller en form. Figurerna
-  skiljs i dag bara åt med färg, för upp till åtta vandrare.
+Försvar 4 och Kraft 1 gör båda Pilgrimen jämn med de andra. **Förslaget
+är Försvar 4:** det förstärker det klassen redan är, den som håller
+garden, medan Kraft 1 gör alla sex mer lika. Priset är att Pilgrimen då
+dör minst av alla. Om klassen känns svag för en människa säger mätningen
+inte.
 
 ## Valt bort
+
+Föreslå inte det här igen utan att ägaren ber om det.
 
 - **Samarbete** (2026-11-24): lag, gå tillsammans, spakar och dörrar som
   kräver två, bonus vid porten när alla kommer ut, och förslaget att vänta
@@ -206,24 +87,15 @@ Nytt föremål (förslag 2026-11-22):
   kartritarens karta var stilar för den platta kartan, som togs bort
   2026-11-22. Kartan är 3D snett ovanifrån
   ([isometrisk.md](isometrisk.md)).
-
-- **Rum som minns strider** (idé 2), **spår av tidigare vandringar**
-  (idé 12) och **märken på väggen** med **falska spår** (idé 6): strukna
-  av ägaren 2027-01-01, när de andra två i [fem-ideer.md](fem-ideer.md)
-  valdes att byggas.
+- **Strukna av ägaren 2027-01-01**, med skälen i
+  [ideerna-utvarderade.md](ideerna-utvarderade.md): rum som minns strider
+  (idé 2), låsta dörrar (4), falska spår (6), lögnen (9), spår av
+  tidigare vandringar (12), en kampanj (16), åskådare (18), märken på
+  väggen, tornets vrede, altaret, fällorna svalget och hjärtslaget,
+  varelsen tungan, föremålet ormtanden och knappen Nytt namn i lobbyn.
 - **Det som hörs i andra rum** (2026-12-19): man vet bara det man ser
   själv sedan 2026-12-16 ([bara-det-egna.md](bara-det-egna.md)), och
   ljuden genom väggarna och varslen är borta. Därför passar de här inte
   längre: **Smyga eller springa** (att springa hördes i hela tornet, och
   måttet `strid_hors_rum` finns inte kvar), fällan **Rösterna** (ett
-  falskt ljud från ett grannrum) och **Lögnen**, idé 9 i
-  [ideer.md](ideer.md) (ett falskt varsel).
-
-Struket 2026-12-19: att AI-spelarna inte vet om ett ras förrän de har
-gått in i rummet. Ingen hör raset längre, så de vet lika mycket som en
-människa (`botBlocked` i `ai_lockelse.go`).
-
-Struket som inaktuellt 2026-12-15: att AI-spelarna inte går efter ormens
-skinn (händelsen Ömsat skinn finns inte längre) och att webbläsarprovet
-två gånger inte nådde sitt torn (2026-11-24, före salen och tornen i
-molnet; det har inte hänt sedan).
+  falskt ljud från ett grannrum) och **Lögnen** (idé 9, ett falskt varsel).

@@ -332,8 +332,8 @@ arbetet, tornen i molnet, spelet, provspelen och historiken
 Det här styr arbetet:
 
 - [docs/att-gora.md](docs/att-gora.md) och [docs/ideer.md](docs/ideer.md):
-  det som ska provas och justeras, det som återstår och nya idéer. Inget
-  där är bestämt; ta fram ett förslag och fråga innan du bygger något
+  frågorna som återstår, mätningen och det som är valt bort, och de idéer
+  som fortfarande är öppna. Inget där är bestämt; ta fram ett förslag och fråga innan du bygger något
   därifrån.
 - [docs/server.md](docs/server.md): tornet i molnet. Besluten är tagna
   (avsnittet Beslut); fråga inte om dem igen, och stanna efter varje

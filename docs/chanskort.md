@@ -439,7 +439,7 @@ blodigare, och det ska mätas.
 
 **Föremål för striden.** Det man drar ur leken verkar av sig själv som
 alla föremål. Ormtanden (dina träffar mot varelser tar två liv, tre
-gånger) är kvar i [att-gora.md](att-gora.md), men liknar Kniven som
+gånger) är struken i [att-gora.md](att-gora.md): den liknar Kniven som
 minns och behövs inte för leken.
 
 ## AI-spelarna

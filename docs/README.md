@@ -11,8 +11,9 @@ root are in English. The list says what every document is about.
 
 ## The work
 
-- [att-gora.md](att-gora.md): what is to be tried and adjusted, what
-  remains of the proposals, and new ideas. Nothing there is decided.
+- [att-gora.md](att-gora.md): what only people who play, or the owner,
+  can settle, the latest measurement of the balance and what has been
+  turned down. Cleared 2027-01-01.
 - [att-gora-i-steg.md](att-gora-i-steg.md): the proposal for everything
   under Att göra (to do) in att-gora.md, in eight steps, with what came of
   each (2027-01-01).
@@ -20,13 +21,12 @@ root are in English. The list says what every document is about.
   2026 in [andringar/2026-11.md](andringar/2026-11.md) and December 2026 in
   [andringar/2026-12.md](andringar/2026-12.md).
 - [ideerna-utvarderade.md](ideerna-utvarderade.md): every open idea tried
-  against the code and the decisions, with what could be struck and what is
-  worth considering (proposal 2027-01-01, not decided).
+  against the code and the decisions, with the reasons: two were built, fourteen
+  struck and seven kept (2027-01-01).
 - [fem-ideer.md](fem-ideer.md): symbols for the colour-blind and the
-  thieving snake, in four steps (chosen 2027-01-01). The other three ideas
-  in the original proposal were struck.
-- [ideer.md](ideer.md): ideas for future expansion, brainstormed
-  2026-11-25. Nothing is decided.
+  thieving snake, in four steps, with the measurement. Built 2027-01-01.
+- [ideer.md](ideer.md): the seven ideas that are still open. Nothing is
+  decided.
 - [klasserna-efter-matningen.md](klasserna-efter-matningen.md): Strength 1
   for the Mapmaker and the Herbwife, after the measurement. Built
   2026-12-19.
