@@ -185,8 +185,11 @@ Så här skiljer vi på sakerna när användaren ger instruktioner:
   ens torn till höger, med läget, Tillbaka till krönikan och Lämna
   tornet, tills nästa torns lobby står där (`tillSalen` i `web/app.js`,
   `renderSlut` i `web/salen.js`).
-- **tangenterna vid dörrarna**: piltangenterna som står vid dörrarna i ens
-  rum på kartan snett ovanifrån (`ritaTangenter` i `klient/src/karta.ts`).
+- **dörrarna som lyser**: dörrarna ur ens rum lyser på golvet på kartan,
+  och ett tryck på dörren eller på rummet bakom går dit, som piltangenterna
+  (`ritaDorrar` i `klient/src/karta.ts`). Den valda lyser i vandrarens
+  färg, och i mörkret lyser det svagt vid varje vägg. De ersatte
+  tangenterna vid dörrarna 2027-01-01.
 - **minikort**: ett litet spelkort på spelkortet och i krönikan (`Kort.mini` i `web/kort.js`). Ett klick
   visar det stort i **kortvisningen**, ett lager över hela sidan
   (`showCardPopup` i `web/app.js`). I Din vandring står rundans kort som
@@ -289,7 +292,7 @@ byggas tillbaka utan att användaren ber om det. Förslagen ligger i
   för en stående telefon, byggd i fem steg
   ([docs/mobilvyn.md](docs/mobilvyn.md)): introt, salen och lobbyn,
   spelskärmens layout (tecknen som rad överst, vandringspanelen som
-  **skivan** längst ned), pekstyrningen (stora pilar vid dörrarna,
+  **skivan** längst ned), pekstyrningen (dörrarna som lyser,
   **pekknapparna** `#pekknappar` nere till höger och två fingrar som
   zoomar), korten, boken, slutet och reprisen, och en telefon i
   webbläsarprovet. Reglerna står sist i `web/style.css` under

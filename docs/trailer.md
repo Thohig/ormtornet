@@ -96,7 +96,7 @@ exempel `http://localhost:8098/?trailer`, eller med `Trailer.pa()`.
 Spelarna ser det aldrig.
 
 - **Bara kartan**: översta raden, tecknen, vandringspanelen,
-  minikartan, zoomen, frågetecknet, beskeden, tangenterna vid dörrarna
+  minikartan, zoomen, frågetecknet, beskeden, dörrarna som lyser
   och muspekaren är borta, och kartan tar hela höjden. Spelkortet, det
   stora kortet och motståndarkortet är också borta tills skriptet tar
   fram dem.

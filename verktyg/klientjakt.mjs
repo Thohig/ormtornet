@@ -280,7 +280,7 @@ const fall = {
       await vanta(900);
       const g = await page.evaluate(() => {
         const r = (id) => { const e = document.getElementById(id); if (!e || e.hidden || !e.offsetParent) return null; const b = e.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.right), Math.round(b.bottom)]; };
-        const tang = [...document.querySelectorAll(".isotangenter span[data-key]")].map((e) => { const b = e.getBoundingClientRect(); const top = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); const med = top && !e.contains(top) ? top.closest("[id]") : null; return b.width ? `${e.dataset.key}@${Math.round(b.x)},${Math.round(b.y)}${med ? " under #" + med.id : ""}${b.x < 0 || b.y < 0 || b.right > innerWidth || b.bottom > innerHeight ? " UTANFÖR" : ""}` : ""; }).filter(Boolean);
+        const tang = [...document.querySelectorAll(".isodorrar [data-key]")].map((e) => { const b = e.getBoundingClientRect(); const top = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); const med = top && !e.contains(top) ? top.closest("[id]") : null; return b.width ? `${e.dataset.key}@${Math.round(b.x)},${Math.round(b.y)}${med ? " under #" + med.id : ""}${b.x < 0 || b.y < 0 || b.right > innerWidth || b.bottom > innerHeight ? " UTANFÖR" : ""}` : ""; }).filter(Boolean);
         const canvas = document.querySelector("#map canvas, #mapbox canvas");
         const cb = canvas ? canvas.getBoundingClientRect() : null;
         return { bredd: document.documentElement.scrollWidth, hojd: document.documentElement.scrollHeight, iw: innerWidth, ih: innerHeight, mapbox: r("mapbox"), panel: r("panel"), hud: r("hud"), minikarta: r("minikarta"), zoom: r("zoom"), canvas: cb ? [Math.round(cb.width), Math.round(cb.height), canvas.width, canvas.height] : null, tang };
@@ -299,7 +299,7 @@ const fall = {
     await vanta(7000);
     await page.keyboard.press("Escape");
     const las = () => page.evaluate(() => {
-      const t = [...document.querySelectorAll(".isotangenter span[data-key]")].filter((e) => e.getBoundingClientRect().width).map((e) => { const b = e.getBoundingClientRect(); return `${e.dataset.key.replace("Arrow", "")}@${Math.round(b.x)},${Math.round(b.y)}`; });
+      const t = [...document.querySelectorAll(".isodorrar [data-key]")].filter((e) => e.getBoundingClientRect().width).map((e) => { const b = e.getBoundingClientRect(); return `${e.dataset.key.replace("Arrow", "")}@${Math.round(b.x)},${Math.round(b.y)}`; });
       const c = document.querySelector("#mapbox canvas"); const cb = c.getBoundingClientRect();
       return `duk ${Math.round(cb.width)}×${Math.round(cb.height)} (${c.width}×${c.height}) mitt ${Math.round(cb.x + cb.width / 2)},${Math.round(cb.y + cb.height / 2)}: ${t.join(" ")}`;
     });

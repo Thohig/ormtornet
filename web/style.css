@@ -705,31 +705,26 @@ body.dodvantan #map, body.dodvantan #minikarta, body.dodvantan #zoom { visibilit
   border-bottom: 5px solid transparent;
 }
 .isokant .tecken { position: absolute; font: bold 13px Menlo, Monaco, monospace; }
-.isotangenter { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
-.isotangenter span {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  min-width: 18px;
-  padding: 1px 4px;
-  text-align: center;
-  font: bold 12px Menlo, Monaco, monospace;
-  color: var(--chalk);
-  background: rgba(21, 23, 26, 0.72);
-  border: 1px solid rgba(169, 166, 157, 0.55);
-  border-bottom-width: 2px;
-  border-radius: 4px;
+/* Dörrarna ur ens rum lyser på golvet (ritaDorrar i klient/src/karta.ts).
+   .isodorrar är kanten runt dem, och .isobakom rummen bakom dem: båda går
+   att trycka på. I mörkret är kanten streckad vid varje vägg, eftersom man
+   inte vet var dörrarna är. */
+.isodorrar, .isobakom { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+.isodorrar { z-index: 2; }
+.isobakom polygon { fill: transparent; pointer-events: all; cursor: pointer; }
+.isodorrar polygon {
+  fill: transparent;
+  stroke: #ffcf7a;
+  stroke-width: 1.5;
+  stroke-opacity: 0.45;
+  stroke-linejoin: round;
+  pointer-events: all;
+  cursor: pointer;
 }
-.isotangenter span::before { content: attr(data-pil); }
-
-/* Med musen går de att klicka på. */
-.isotangenter span { pointer-events: auto; cursor: pointer; }
-.isotangenter span:hover { color: var(--hi); border-color: var(--chalk); }
-
-.isotangenter span.vald { background: rgba(21, 23, 26, 0.9); box-shadow: 0 0 8px currentColor; }
-/* I mörkret står en tangent vid varje vägg, streckad, eftersom man inte vet
-   var dörrarna är. */
-.isotangenter span.trevar:not(.vald) { border-style: dashed; }
-.isokompass[hidden], .isokant[hidden], .isokant > div[hidden], .isotangenter[hidden], .isotangenter span[hidden] { display: none; }
+.isodorrar polygon.pekas { stroke-opacity: 1; }
+.isodorrar polygon.trevar { stroke-dasharray: 5 5; }
+.isodorrar polygon.vald { stroke: currentColor; stroke-width: 3; stroke-opacity: 1; }
+.isokompass[hidden], .isokant[hidden], .isokant > div[hidden], .isodorrar[hidden], .isobakom[hidden], .isodorrar [hidden], .isobakom [hidden] { display: none; }
 
 /* Minikartan: allt man har upptäckt, platt och vridet som kartan
    (web/minikarta.js), uppe till vänster på kartan med vandringspanelen under. */
@@ -1952,7 +1947,7 @@ body.loggenoppen #motstand { display: none; }
    muspekare. Trailer.visa() tar tillbaka en del i taget. */
 body.trailer, body.trailer * { cursor: none !important; }
 body.trailer #hud, body.trailer #helpbox, body.trailer #zoom, body.trailer #mapleft,
-body.trailer #minikarta, body.trailer #besked, body.trailer .isotangenter,
+body.trailer #minikarta, body.trailer #besked, body.trailer .isodorrar, body.trailer .isobakom,
 body.trailer .isokompass, body.trailer .isokant, body.trailer .isoram, body.trailer #tip,
 body.trailer #overlay, body.trailer #panel,
 body.trailer:not(.visa-spelkort) #spelkort, body.trailer:not(.visa-storkort) #storkort,
@@ -2125,24 +2120,15 @@ body.trailer.visa-sol #top > :not(#solmatare) { visibility: hidden; }
   #mapbox:has(#spelkort:not([hidden]):not(.leaving)) :is(#zoom, #minikarta) { visibility: hidden; }
 }
 
-/* Mobilvyn, steg 3: pekstyrningen (docs/mobilvyn.md). Pilarna vid dörrarna
-   är stora nog för ett finger, och dragen som annars bara har en tangent
+/* Mobilvyn, steg 3: pekstyrningen (docs/mobilvyn.md). Man trycker på
+   dörrarna, och dragen som annars bara har en tangent
    står som knappar nere till höger på kartan (#pekknappar, renderTouch i
    app.js): ovanför skivan på en smal skärm, och i hörnet ovanför zoomen
    på en bred pekskärm. Två fingrar zoomar kartan, så webbläsarens egen
    zoom gäller inte där. */
 #pekknappar { display: none; }
 @media (max-width: 700px), (pointer: coarse) {
-  .isotangenter span {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0;
-    line-height: 42px;
-    font-size: 20px;
-    border-radius: 8px;
-    background: rgba(21, 23, 26, 0.82);
-  }
-  #map, .isotangenter span { touch-action: none; }
+  #map, .isodorrar polygon, .isobakom polygon { touch-action: none; }
   #pekknappar:not([hidden]) {
     position: absolute;
     right: 10px;
@@ -2178,10 +2164,10 @@ body.trailer.visa-sol #top > :not(#solmatare) { visibility: hidden; }
      översta pilen vid dörren. Vänta står kvar nere till höger. */
   #pekknappar:not([hidden]):has(> button:nth-child(4)) { display: grid; grid-template-columns: auto auto; }
   body.skivauppe #pekknappar, body.loggenoppen #pekknappar { display: none; }
-  /* Pilarna vid dörrarna står över motståndarkortet, som annars kan
+  /* Dörrarna står över motståndarkortet, som annars kan
      täcka en dörr man vill fly genom, men inte över den uppdragna skivan. */
-  .isotangenter { z-index: 6; }
-  body.skivauppe .isotangenter, body.loggenoppen .isotangenter { display: none; }
+  .isodorrar { z-index: 6; }
+  body.skivauppe .isodorrar, body.loggenoppen .isodorrar { display: none; }
 }
 /* Styrningen på en pekskärm: orden till vänster är längre än en tangent,
    och förklaringen radbryts för sig bredvid dem. */

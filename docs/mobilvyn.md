@@ -58,8 +58,6 @@ Varningen om att spelet fungerar bäst på en dator står kvar till steg 3.
 - **Zoomen** står uppe till vänster under tecknen, med knappen Karta
   (`#miniBtn`) som visar och döljer **minikartan**. Den är dold från
   början på en smal skärm.
-- **Tangenterna vid dörrarna** hålls mellan tecknen och skivan
-  (`freeBand` i `web/map.js`).
 - **Styrningen** bakom frågetecknet öppnas inte av sig själv på en smal
   skärm, eftersom den räknar upp tangenterna.
 
@@ -69,11 +67,9 @@ Allt som går med tangentbordet går med fingret. Det som gäller ett finger
 frågar efter `pointer: coarse` (`touch()` i `web/app.js`, `PEKSKARM` i
 `web/texter.js`), så det gäller också en platta på tvären.
 
-- **Pilarna vid dörrarna** är 44 punkter på en smal skärm och på en
-  pekskärm (`.isotangenter span` i `web/style.css`). Så stora pilar
-  krymper inte när de står trångt: de flyttas ut från rummets mitt, åt
-  sitt håll, tills de får plats bredvid varandra (`STOR_TANGENT` och
-  `ritaTangenter` i `klient/src/karta.ts`).
+- **Dörrarna** i ens rum lyser, och ett tryck på dörren eller på rummet
+  bakom går dit (`ritaDorrar` i `klient/src/karta.ts`). De ersatte
+  pilarna vid dörrarna 2027-01-01, som täckte rummet.
 - **Pekknapparna** (`#pekknappar`, `renderTouch` i `web/app.js`) står
   nere till höger på kartan, ovanför skivan (`--skivah`): Vänta (Håll
   garden i strid), Anfall i strid, Drick med en dryck, det S gör där det
@@ -91,7 +87,7 @@ frågar efter `pointer: coarse` (`touch()` i `web/app.js`, `PEKSKARM` i
   striden står inte där.
 - **Varningen** `telefon_varning` är borta från introt och salen.
 
-Pilarna står över motståndarkortet på en smal skärm (`.isotangenter`
+Dörrarna står över motståndarkortet på en smal skärm (`.isodorrar`
 har `z-index: 6` där), så att kortet inte täcker en dörr man vill fly
 genom, och döljs när skivan är uppdragen.
 
@@ -134,7 +130,7 @@ går in i tornet från salen och spelar vandringen med tryck, aldrig med
 tangenter:
 
 - den trycker på Gå in, på tornet i salen, Kliv in, Önska och Redo,
-- den går med pilarna vid dörrarna, väntar med pekknappen var tredje
+- den går genom dörrarna som lyser, väntar med pekknappen var tredje
   runda och anfaller med pekknappen i strid; ett spelkort som ligger
   över pilen trycks bort först, och draget ska synas i tillståndet
   (`spelaMedFingret`, `pekaPa`),

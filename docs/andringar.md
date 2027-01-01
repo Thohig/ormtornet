@@ -14,14 +14,14 @@ spelar.
   längre varelsen, ormens huvud eller de dragna korten i skattkammaren.
   Den sjätte har flyttat lite bakåt för att ge plats.
 
-### Skiss: gå utan pilar
+### Dörrarna lyser i stället för pilarna
 
-Bara en skiss, inget i spelet är ändrat.
-
-- [skisser/utan-pilar.html](skisser/utan-pilar.html) visar dagens pilar vid
-  dörrarna och tre andra sätt att välja väg, på spelets egen karta: dörren
-  lyser, rummet bakom lyser, eller ett styrkors i hörnet. Det går att
-  trycka i alla, på telefonen och datorn, med okända rum, strid och mörker.
+- Pilarna vid dörrarna är borta. Dörrarna ur rummet lyser på golvet, och
+  man klickar eller trycker på dörren eller på rummet bakom för att gå.
+- Den valda dörren lyser i ens färg. I mörkret lyser det svagt vid varje
+  vägg.
+- Piltangenterna fungerar som förut. Frågetecknet säger vilken som går åt
+  vilket håll på kartan.
 
 ### Skiss: fem ormar ur Blender
 

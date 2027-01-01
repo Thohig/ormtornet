@@ -131,9 +131,9 @@ async function kolla(page, ok, vad) {
   await page.screenshot({ path: path.join(mapp, `lage-${motor}-${fel}.png`) }).catch(() => {});
 }
 
-// ---- Pilarna vid dörrarna ----
+// ---- Dörrarna som lyser ----
 
-// Pilarna får aldrig ligga över varandra, vilka dörrar rummet än har och
+// Dörrarna får aldrig ligga över varandra, vilka dörrar rummet än har och
 // hur långt ut kartan än är zoomad.
 async function provaPilarna(page, vem) {
   const fynd = [];
@@ -147,14 +147,14 @@ async function provaPilarna(page, vem) {
         await page.evaluate((z) => { for (let i = 0; i < 4; i++) MapView.zoom(-1); for (let i = 0; i < z; i++) MapView.zoom(1); }, zoom);
         await vanta(1500); // zoomen tar en dryg sekund
       }
-      // Kartan har ritat läget när rätt pilar syns; sedan en bildruta till.
+      // Kartan har ritat läget när rätt dörrar syns; sedan en bildruta till.
       await page.waitForFunction((d) => ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"]
-        .every((k, i) => !!document.querySelector(`.isotangenter span[data-key="${k}"]`).getBoundingClientRect().width === d[i]), d, { timeout: 5000 }).catch(() => {});
+        .every((k, i) => !!document.querySelector(`.isodorrar [data-key="${k}"]`).getBoundingClientRect().width === d[i]), d, { timeout: 5000 }).catch(() => {});
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-      const r = await page.evaluate(() => [...document.querySelectorAll(".isotangenter span[data-key]")]
+      const r = await page.evaluate(() => [...document.querySelectorAll(".isodorrar [data-key]")]
         .map((el) => ({ k: el.dataset.key, r: el.getBoundingClientRect() })).filter((e) => e.r.width)
         .map((e) => ({ k: e.k, x: e.r.x, y: e.r.y, w: e.r.width, h: e.r.height })));
-      if (r.length !== d.filter(Boolean).length) fynd.push(`zoom ${zoom}: ${r.length} pilar för ${d.filter(Boolean).length} dörrar`);
+      if (r.length !== d.filter(Boolean).length) fynd.push(`zoom ${zoom}: ${r.length} ytor för ${d.filter(Boolean).length} dörrar`);
       for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) {
         const a = r[i], b = r[j];
         if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) {
@@ -163,7 +163,7 @@ async function provaPilarna(page, vem) {
       }
     }
   }
-  await kolla(page, !fynd.length, `${vem}: pilarna ligger inte över varandra${fynd.length ? "\n       " + [...new Set(fynd)].join("\n       ") : ""}`);
+  await kolla(page, !fynd.length, `${vem}: dörrarna ligger inte över varandra${fynd.length ? "\n       " + [...new Set(fynd)].join("\n       ") : ""}`);
 }
 
 // ---- Formerna ----
@@ -274,14 +274,14 @@ async function provaPekknapparna(page, vem) {
     const r = await knapp.evaluate((el) => {
       const b = el.getBoundingClientRect();
       const ligger = (x, y) => el.contains(document.elementFromPoint(x, y));
-      const over = [...document.querySelectorAll(".isotangenter span[data-key]")].map((p) => p.getBoundingClientRect())
+      const over = [...document.querySelectorAll(".isodorrar [data-key]")].map((p) => p.getBoundingClientRect())
         .some((p) => p.width && p.x < b.right && b.x < p.right && p.y < b.bottom && b.y < p.bottom);
       return { text: el.textContent, h: b.height, w: b.width, fri: [0.1, 0.5, 0.9].every((f) => ligger(b.x + b.width * f, b.y + b.height / 2)), inne: b.x >= 0 && b.right <= innerWidth && b.y >= 0 && b.bottom <= innerHeight, over };
     }).catch(() => null);
     if (!r) { await kolla(page, false, `${vem}: knappen ${namn} syns inte`); continue; }
     await knapp.tap({ timeout: 2000 }).catch(() => {});
     const ut = await page.evaluate(() => window.prov.ut);
-    const fynd = [r.text !== text && `säger "${r.text}"`, (r.h < 44 || r.w < 44) && `är ${r.w} × ${r.h}`, !r.fri && "är täckt", !r.inne && "står utanför skärmen", r.over && "ligger på en pil",
+    const fynd = [r.text !== text && `säger "${r.text}"`, (r.h < 44 || r.w < 44) && `är ${r.w} × ${r.h}`, !r.fri && "är täckt", !r.inne && "står utanför skärmen", r.over && "ligger på en dörr",
       !(ut.length === 1 && ut[0].t === "act" && ut[0].a === drag) && `skickade ${JSON.stringify(ut)}`].filter(Boolean);
     await kolla(page, !fynd.length, `${vem}: knappen ${namn}${fynd.length ? " " + fynd.join(", ") : ""}`);
   }

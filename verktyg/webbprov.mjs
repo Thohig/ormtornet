@@ -8,7 +8,7 @@
 // bild av varje fas i alla webbläsarna. Tornet är en tornväktare på den
 // egna datorn med sidorna som på GitHub Pages (dev.go): datorn startar ett
 // nytt torn i salen och den lilla datorn och telefonen går in i det från
-// salen. Telefonen spelar med tryck: pilarna vid dörrarna och
+// salen. Telefonen spelar med tryck: dörrarna som lyser och
 // pekknapparna, aldrig tangenter. Se README, "The browser test".
 //
 //   node verktyg/webbprov.mjs [mapp] [sv|en] [chromium|firefox|webkit]
@@ -144,7 +144,7 @@ const dator = await spelare("datorn", { viewport: { width: 1440, height: 900 } }
 // Den lilla datorn spelar med musen: den klickar på knapparna och på
 // tangenterna vid dörrarna.
 const lilla = await spelare("lilla-datorn", { viewport: { width: 1024, height: 700 }, musen: true });
-// Telefonen spelar med fingret: den trycker på pilarna vid dörrarna och
+// Telefonen spelar med fingret: den trycker på dörrarna som lyser och
 // på pekknapparna, och har inget tangentbord (docs/mobilvyn.md).
 const telefon = motor === "firefox" ? null : await spelare("telefonen", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, musen: true });
 const alla = [dator, lilla, telefon].filter(Boolean);
@@ -180,18 +180,22 @@ async function granska(s, fas, igen) {
       const cs = getComputedStyle(el);
       return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none";
     };
-    const tangenter = [...document.querySelectorAll(".isotangenter span[data-key]")]
+    const tangenter = [...document.querySelectorAll(".isodorrar [data-key]")]
       .filter(syns).map((el) => {
         const r = el.getBoundingClientRect();
         // Raden med spelkort får inte nå ens rum (rowSize i web/app.js).
         const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
         const kort = top && top.closest("#spelkort");
-        // På telefonen ligger pilarna överst, så där jämförs ytorna.
+        // På telefonen ligger dörrarna överst, så där jämförs ytorna.
         const spel = document.getElementById("spelkort");
         const sr = spel.getBoundingClientRect();
         const pa = innerWidth <= 700 && !spel.hidden && !spel.classList.contains("leaving")
           && r.left < sr.right && sr.left < r.right && r.top < sr.bottom && sr.top < r.bottom;
-        return { k: el.dataset.key, x: r.x, y: r.y, w: r.width, h: r.height, underRaden: pa || (!!kort && !kort.classList.contains("leaving")) };
+        // Rummet bakom dörren går också att trycka på: ytan för ett finger är
+        // båda tillsammans.
+        const b = document.querySelector(`.isobakom [data-key="${el.dataset.key}"]`).getBoundingClientRect();
+        const yta = [Math.max(r.right, b.right) - Math.min(r.x, b.x), Math.max(r.bottom, b.bottom) - Math.min(r.y, b.y)];
+        return { k: el.dataset.key, x: r.x, y: r.y, w: r.width, h: r.height, yta, underRaden: pa || (!!kort && !kort.classList.contains("leaving")) };
       });
     const kartan = document.getElementById("mapbox").getBoundingClientRect();
     const skrivs = [];
@@ -230,10 +234,10 @@ async function granska(s, fas, igen) {
   const t = g.tangenter;
   for (const a of t) {
     // På telefonen ligger spelkortet ned under tecknen, och ska sluta
-    // ovanför pilarna (docs/mobilvyns-smasaker.md). Där ska pilarna också
+    // ovanför dörrarna (docs/mobilvyns-smasaker.md). Där ska dörrarna också
     // vara stora nog för ett finger.
     if (a.underRaden) dorrar.push(`spelkortet och tangenten ${a.k} vid dörren ligger över varandra i ${fas}`);
-    if (s.peken && (a.w < 43 || a.h < 43)) dorrar.push(`pilen ${a.k} vid dörren är ${Math.round(a.w)} × ${Math.round(a.h)} punkter i ${fas}, för liten för ett finger`);
+    if (s.peken && Math.min(...a.yta) < 43) dorrar.push(`dörren ${a.k} är ${a.yta.map(Math.round).join(" × ")} punkter i ${fas}, för liten för ett finger`);
   }
   for (let i = 0; i < t.length; i++) {
     for (let j = i + 1; j < t.length; j++) {
@@ -444,7 +448,7 @@ async function spela(s) {
   if (s.peken) return spelaMedFingret(s, val);
   const runda = await s.page.evaluate(() => state.round);
   let vidDorren = false;
-  const vid = s.page.locator(`.isotangenter span[data-key="${val}"]`);
+  const vid = s.page.locator(`.isodorrar [data-key="${val}"]`);
   if (s.musen && await vid.count() && await vid.first().isVisible()) {
     vidDorren = await tryck(s, vid.first(), "tangenten vid dörren");
     if (!vidDorren) await tangent(s, val);
@@ -477,9 +481,9 @@ async function pekaPa(s, loc) {
 }
 
 // spelaMedFingret är telefonens drag (docs/mobilvyn.md): ett tryck på
-// pilen vid en dörr, i strid ibland Anfall, och var tredje runda Vänta
+// en dörr som lyser, i strid ibland Anfall, och var tredje runda Vänta
 // (Håll garden i strid) med pekknapparna. Ett spelkort som ligger över
-// pilen trycks bort först, som man gör med fingret. Draget ska synas i
+// dörren trycks bort först, som man gör med fingret. Draget ska synas i
 // tillståndet; annars är det ett fynd. Telefonen har inga tangenter.
 async function spelaMedFingret(s, val) {
   // kan säger om vandraren kan välja ett drag just nu: vandringen pågår,
@@ -504,7 +508,7 @@ async function spelaMedFingret(s, val) {
   if (l.varning) fynna(s.namn, "varningen om telefonen finns kvar på sidan");
   const strid = l.knappar.includes("anfall");
   let vantat = { ArrowUp: "N", ArrowRight: "E", ArrowDown: "S", ArrowLeft: "W", " ": "vanta" }[val];
-  let mal = s.page.locator(`.isotangenter span[data-key="${val}"]`);
+  let mal = s.page.locator(`.isodorrar [data-key="${val}"]`);
   if (strid && l.runda % 2) { vantat = "anfall"; mal = s.page.locator('#pekknappar button[data-drag="anfall"]'); }
   else if (val === " " || l.runda % 3 === 0 || !(await mal.count()) || !(await mal.first().isVisible())) {
     vantat = "vanta";
@@ -512,7 +516,7 @@ async function spelaMedFingret(s, val) {
   }
   let over = await pekaPa(s, mal.first());
   if (over === "#spelkort" || over === "#storkort") {
-    // Kortet läggs undan med ett tryck, och sedan pilen.
+    // Kortet läggs undan med ett tryck, och sedan dörren.
     await pekaPa(s, s.page.locator(over));
     await vanta(700);
     over = await pekaPa(s, mal.first());

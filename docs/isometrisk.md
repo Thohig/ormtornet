@@ -179,12 +179,14 @@ längre.
 - Pilarna vid kanten: portarna och kammaren man känner till, och vandrarna
   man ser, får en pil vid kanten med sitt tecken när de ligger utanför
   bilden, bara när kartan följer någon.
-- Tangenterna vid dörrarna: i rummet vandraren står i står en tangent med
-  pilen vid varje öppen dörr och port, så att man ser vart piltangenterna
-  går. Det valda draget lyser på sin tangent i vandrarens färg, i stället
-  för den blinkande pilen på golvet. På pekskärmen visar knapparna sneda
-  pilar (↗ ↘ ↙ ↖) när kartan är snett ovanifrån, och tangenterna vid
-  dörrarna visar samma pilar och går att trycka på för att gå dit.
+- Dörrarna som lyser (2027-01-01): i rummet vandraren står i lyser varje
+  öppen dörr och port på golvet (`ritaDorrar` i `klient/src/karta.ts`).
+  Skenet ligger i kartan, så figurerna står framför det. Över det ligger
+  två lager att trycka på, dörren (`.isodorrar`) och rummet bakom
+  (`.isobakom`). Det valda draget lyser i vandrarens färg, och i mörkret
+  lyser det svagt och streckat vid varje vägg. Förut stod en tangent med
+  pilen vid varje dörr; den täckte rummet och pekade inte åt det håll man
+  går på skärmen. Vilken piltangent som går vart står i styrningen.
 - Föremålen på figuren: det vandraren bär syns på den egna figuren,
   vid bältet, på bröstet, på ryggen eller på huvudet (`fastPa` i
   `klient/src/modeller.ts`). Andras väskor är hemliga och syns inte, men

@@ -306,7 +306,7 @@ const MapView = (() => {
     towerSize = size;
     target = null; // hoppa direkt till rätt utsnitt
     if (!iso && window.IsoKarta && IsoKarta.stods()) {
-      iso = IsoKarta.skapa(canvas, { utsnitt: () => viewAt(performance.now()), fokus: focusRoom, farger: PLAYER_COLORS, former: PLAYER_SHAPES, tackt: () => cover, tacktHoger: () => coverRight, fritt: freeBand, mitt: regiMitt, glid: () => (regi ? regi.tau : 160) });
+      iso = IsoKarta.skapa(canvas, { utsnitt: () => viewAt(performance.now()), fokus: focusRoom, farger: PLAYER_COLORS, former: PLAYER_SHAPES, tackt: () => cover, tacktHoger: () => coverRight, mitt: regiMitt, glid: () => (regi ? regi.tau : 160) });
       iso.visa(true);
     }
     if (iso) iso.storlek(size);
@@ -359,26 +359,6 @@ const MapView = (() => {
       const w = parseFloat(cs.width) || 190;
       coverRight = Math.min(0.3, ((parseFloat(cs.right) || 0) + w + 8) / box.clientWidth);
     }
-  }
-
-  // freeBand är den del av fönstrets höjd där kartan syns: under översta
-  // raden. Tangenterna vid dörrarna hålls där.
-  function freeBand() {
-    const top = document.getElementById("top");
-    const band = { topp: top ? top.getBoundingClientRect().bottom : 0, botten: window.innerHeight };
-    // I mobilvyn står tecknen som en rad över kartans överkant och
-    // vandringspanelen som en skiva över nederkanten: tangenterna hålls
-    // mellan dem.
-    const box = document.getElementById("mapbox");
-    const wide = (e) => e && box && e.parentElement === box && e.offsetWidth >= box.clientWidth * 0.9;
-    const hud = document.getElementById("hud");
-    const side = document.getElementById("side");
-    if (wide(hud)) band.topp = Math.max(band.topp, hud.getBoundingClientRect().bottom);
-    if (wide(side) && !document.body.classList.contains("skivauppe") && !document.body.classList.contains("loggenoppen")) {
-      const panel = document.getElementById("skivknapp").getBoundingClientRect();
-      if (panel.height) band.botten = Math.min(band.botten, panel.top);
-    }
-    return band;
   }
 
   function resize() {

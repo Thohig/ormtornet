@@ -34,7 +34,7 @@ anything or be on the same wifi.
    computer with a keyboard and a mouse, and has a view for an upright
    phone (`docs/mobilvyn.md`): the intro, the hall, the lobby and the
    game fit a narrow screen, and the game can be played with a
-   finger: tap the arrow at a door to walk, use the buttons at the bottom
+   finger: tap a glowing door to walk, use the buttons at the bottom
    right to wait, attack and drink, and pinch with two fingers to zoom.
    The cards shown large, the Wanderer's Book, the end and the replay
    fit the narrow screen too.
@@ -326,12 +326,12 @@ moves are carried out at once. You can change your mind until then. Anyone
 who does not choose in time stays where they are. A step into a wall is
 rejected at once, so that a slip of the finger does not cost the round; in
 darkness the doors are not shown on the map and you have to feel your way:
-a dashed key is then shown at every wall, and a wall without a door gives
+a faint dashed glow is then shown at every wall, and a wall without a door gives
 a bump against the stone.
 
 | Key        | Move                              |
 |------------|-----------------------------------|
-| Arrows     | go that way                       |
+| Arrows     | go that way: ↑ is ↗ on the map, → is ↘, ↓ is ↙ and ← is ↖ |
 | Space      | wait (in a fight: keep your guard up) |
 | S          | take treasure in the treasure chamber, prise open the chest with two locks, or empty the offering bowl |
 | D          | drink a potion                    |
@@ -348,8 +348,8 @@ a bump against the stone.
 
 The map draws at most 60 frames a second, and if it runs slowly it turns
 off the shadows and draws at a lower resolution. `/?kvalitet=lag` in the
-address does that from the start. The arrows at the doors on the map can
-also be clicked with the mouse.
+address does that from the start. The glowing doors on the map, and the
+rooms behind them, can also be clicked with the mouse.
 
 The sun sinks one hand's breadth per round and is shown as a meter at the
 top. When half or more of the wanderers are out or dead, and at least one
@@ -1694,8 +1694,8 @@ computer (1440 × 900), a small one (1024 × 700) and a phone (390 × 844
 with a touch screen, `docs/mobilvyn.md`). The large one starts a new tower
 in the hall and the other two go into it from the hall; AI players fill up
 to four. The large one plays with the arrow keys, the small one clicks
-with the mouse on the keys at the doors, and the phone plays with taps
-only: the arrows at the doors and the touch buttons at the bottom right
+with the mouse on the glowing doors, and the phone plays with taps
+only: the glowing doors and the touch buttons at the bottom right
 (wait, and attack in a fight). The phone also opens the controls, which
 must not list keys, pinches with two fingers, which must zoom the map and
 not the page, and pulls the sheet up and down. Along the way it looks for
@@ -1704,16 +1704,16 @@ not the page, and pulls the sheet up and down. Along the way it looks for
   fetched,
 - broken texts on the page (the same rules as the robots),
 - a page that is wider than the screen,
-- keys at the doors that lie over each other, that lie under the row of
+- doors that lie over each other on the screen, that lie under the row of
   game cards, or that cannot be clicked (with what lay over them, or why
   the click did not go through),
 - a mini card that does not open the card view, and that space plays after
   the card view has been closed,
 - a reload in the middle of the wandering that does not tell the room
   again,
-- on the phone: an arrow at a door or a touch button smaller than a
+- on the phone: a door (with the room behind it) or a touch button smaller than a
   finger, a tap that does not choose a move, and a wait button that is
-  missing (a game card lying over an arrow is not a finding there; the
+  missing (a game card lying over a door is not a finding there; the
   phone taps the card away first),
 - and wanderers that are missing from the result.
 

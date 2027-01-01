@@ -1787,7 +1787,7 @@ const ROW = 2;
 // rowSize är hur många kort som får plats i raden till vänster om
 // spelkortet utan att raden når ens rum mitt på kartan: högst ROW, och
 // färre på en liten skärm, där raden annars ligger över rummet och
-// tangenterna vid dörrarna. Den mäter mot tangenterna när de syns, och
+// dörrarna. Den mäter mot dörrarna när de syns, och
 // annars mot kartans mitt.
 const ROW_GAP = 10; // mellan korten i raden (.ok-rad i style.css)
 function rowSize() {
@@ -1798,10 +1798,12 @@ function rowSize() {
   const right = box.right - (parseFloat(cs.right) || 0);
   let edge = box.left + box.width / 2 + 90;
   let keys = false;
-  document.querySelectorAll(".isotangenter span[data-key]").forEach((k) => {
+  document.querySelectorAll(".isodorrar [data-key]").forEach((k) => {
     const r = k.getBoundingClientRect();
     if (!r.width) return;
-    edge = keys ? Math.max(edge, r.right) : r.right;
+    // Raden får nå dörrens mitt: kortet täcker då bara kanten av skenet.
+    const mid = r.x + r.width / 2;
+    edge = keys ? Math.max(edge, mid) : mid;
     keys = true;
   });
   const free = right - (edge + 8) - width;
@@ -1948,9 +1950,9 @@ function renderRow(el, front, cards, from, mini) {
   more.setAttribute("aria-label", rest.map((c) => c.rubrik).join(", "));
   front.appendChild(more);
 }
-// trimRow tar bort kort ur raden när den har hamnat över tangenterna vid
-// dörrarna: raden mäts när den ritas, men kartan flyttar sig efter draget
-// och nästa rum kan ha tangenterna längre ut. Korten som inte längre ryms
+// trimRow tar bort kort ur raden när den har hamnat över dörrarna i ens
+// rum: raden mäts när den ritas, men kartan flyttar sig efter draget
+// och nästa rum kan ha dörrarna längre ut. Korten som inte längre ryms
 // blir minikort. Raden växer aldrig tillbaka medan den står uppe.
 function trimRow() {
   const el = $("spelkort");
@@ -3665,10 +3667,10 @@ function pressKey(key) {
   return true;
 }
 
-// Tecknen vid dörrarna på kartan snett ovanifrån går att klicka på med
-// musen (se .isotangenter i style.css).
+// Dörrarna som lyser på kartan, och rummen bakom dem, går att trycka på
+// (ritaDorrar i klient/src/karta.ts).
 document.addEventListener("click", (e) => {
-  const s = e.target.closest && e.target.closest(".isotangenter span[data-key]");
+  const s = e.target.closest && e.target.closest(".isodorrar [data-key], .isobakom [data-key]");
   if (!s) return;
   e.stopPropagation();
   pressKey(s.dataset.key);

@@ -87,7 +87,10 @@ const BRICKA = 0.3; // brickans tjocklek
 const LUGN = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FART = 3.4; // så fort figurerna går, i världens enheter per sekund
 const FRAMFOR = 1.1; // figurerna går rakt genom dörrarna från så här långt in
-const STOR_TANGENT = 40; // från den här storleken är tangenterna vid dörrarna för ett finger
+// Dörröppningen på golvet, och rummet bakom den, för dörren mot norr: punkter
+// från rummets hörn. De andra hållen är samma punkter vridna (vridDorr).
+const DORREN = [[2.05, -0.35], [3.95, -0.35], [3.95, 0.95], [2.05, 0.95]];
+const BAKOM = [[0, -6], [6, -6], [6, 0], [4.2, 0], [4.2, 1.4], [1.8, 1.4], [1.8, 0], [0, 0]];
 const VAKEN_MS = 3500;
 
 // Svaga datorer: kartan ritar högst 60 bilder i sekunden, och går det för
@@ -109,19 +112,10 @@ function plats(rx: number, ry: number, cx: number, cy: number): [number, number]
   return [rx * S + S * (0.1 + (0.8 * (cx - 0.5)) / (RW - 1)), ry * S + S * (0.1 + (0.8 * (cy - 0.5)) / (RH - 1))];
 }
 
-// isar ger hur långt två tangenter står från varandra, räknat som det
-// största av avståndet i sidled och på höjden: tangenterna är kvadrater,
-// och två som står snett kan ligga över varandra fast avståndet mellan
-// mittpunkterna är större än deras bredd.
-function isar(a: number[], b: number[]): number {
-  return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
-}
-
-// vidDorr ger en punkt innanför dörren åt hållet d (0–3) och vinkeln dit.
-function vidDorr(rx: number, ry: number, d: number): [number, number, number] {
-  const m = S / 2, in_ = 0.75;
-  const p = [[m, in_], [S - in_, m], [m, S - in_], [in_, m]][d];
-  return [rx * S + p[0], ry * S + p[1], [Math.PI / 2, 0, -Math.PI / 2, Math.PI][d]];
+// vridDorr vrider en punkt vid dörren mot norr till dörren åt hållet d (0–3).
+function vridDorr(d: number, x: number, z: number): [number, number] {
+  for (let i = 0; i < d; i++) [x, z] = [S - z, x];
+  return [x, z];
 }
 
 // En figur på kartan: en vandrare eller en varelse. Den står kvar mellan
@@ -347,11 +341,13 @@ export class IsoKarta {
   private kompass: HTMLDivElement; // N och en pil i hörnet nere till vänster
   private kant: HTMLDivElement; // pilarna vid kanten för det som ligger utanför
   private kantPilar: HTMLDivElement[] = [];
-  // Tangenterna vid dörrarna: pilen på tangentbordet som går åt varje håll
-  // ur rummet vandraren står i, och vilken av dem som är vald.
-  private tangenter: HTMLDivElement;
-  private tangent: HTMLSpanElement[] = [];
-  private tangentRum: { x: number; y: number; oppen: boolean[]; vald: number; farg: string; trevar: boolean } | null = null;
+  // Dörrarna ur rummet vandraren står i: skenet på golvet, och ytorna man
+  // trycker på för att gå dit, dörren och rummet bakom den.
+  private dorrar: { lager: SVGSVGElement; ytor: SVGPolygonElement[] };
+  private bakom: { lager: SVGSVGElement; ytor: SVGPolygonElement[] };
+  private sken: THREE.Mesh[] = [];
+  private pekas = -1; // hållet musen är över
+  private dorrRum: { x: number; y: number; oppen: boolean[]; vald: number; farg: string; trevar: boolean } | null = null;
 
   constructor(canvas: HTMLCanvasElement, val: Val) {
     this.canvas = canvas;
@@ -381,26 +377,21 @@ export class IsoKarta {
     this.kant.className = "isokant";
     this.kant.setAttribute("aria-hidden", "true");
     this.kant.hidden = true;
-    this.tangenter = document.createElement("div");
-    this.tangenter.className = "isotangenter";
-    this.tangenter.setAttribute("aria-hidden", "true"); // piltangenterna gör samma sak
-    this.tangenter.hidden = true;
-    // Pilen ritas av stilen (data-pil). data-key är tangenten, så att ett
-    // klick på tecknet går åt det hållet.
-    const tangent = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"];
-    ["↑", "→", "↓", "←"].forEach((pil, d) => {
-      const t = document.createElement("span");
-      t.dataset.pil = pil;
-      t.dataset.key = tangent[d];
-      t.hidden = true;
-      this.tangenter.appendChild(t);
-      this.tangent.push(t);
-    });
+    this.bakom = this.ytor("isobakom");
+    this.dorrar = this.ytor("isodorrar");
+    for (let d = 0; d < 4; d++) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), new THREE.MeshBasicMaterial({ map: K.sken(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      m.rotation.set(-Math.PI / 2, 0, (-d * Math.PI) / 2);
+      m.renderOrder = 2;
+      m.visible = false;
+      this.sken.push(m);
+      this.scene.add(m);
+    }
     this.ram = document.createElement("div");
     this.ram.className = "isoram";
     this.ram.setAttribute("aria-hidden", "true");
     this.ram.hidden = true;
-    canvas.after(this.ram, this.kompass, this.kant, this.tangenter);
+    canvas.after(this.ram, this.kompass, this.kant, this.bakom.lager, this.dorrar.lager);
 
     new ResizeObserver(() => this.anpassa()).observe(canvas.parentElement!);
     const nav = navigator as Navigator & { deviceMemory?: number };
@@ -420,7 +411,7 @@ export class IsoKarta {
     this.kompass.hidden = !pa;
     this.ram.hidden = !pa;
     this.kant.hidden = !pa;
-    this.tangenter.hidden = !pa;
+    for (const { lager } of [this.dorrar, this.bakom]) lager.toggleAttribute("hidden", !pa);
     if (pa) this.anpassa();
   }
 
@@ -542,6 +533,30 @@ export class IsoKarta {
   private niva(): number {
     const s = this.state;
     return s && s.reveal ? Math.min(4, Math.max(1, s.level || 1)) : 1;
+  }
+
+  // ytor ger ett lager över kartan med en yta att trycka på åt varje håll.
+  // data-key är tangenten som går dit, så att ett tryck gör samma sak.
+  private ytor(klass: string): { lager: SVGSVGElement; ytor: SVGPolygonElement[] } {
+    const ns = "http://www.w3.org/2000/svg";
+    const lager = document.createElementNS(ns, "svg");
+    lager.setAttribute("class", klass);
+    lager.setAttribute("aria-hidden", "true"); // piltangenterna gör samma sak
+    lager.toggleAttribute("hidden", true);
+    const ytor = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"].map((tangent, d) => {
+      const p = document.createElementNS(ns, "polygon");
+      p.dataset.key = tangent;
+      p.toggleAttribute("hidden", true);
+      p.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") this.pekas = d;
+      });
+      p.addEventListener("pointerleave", () => {
+        if (this.pekas === d) this.pekas = -1;
+      });
+      lager.appendChild(p);
+      return p;
+    });
+    return { lager, ytor };
   }
 
   // ---- Delade geometrier och material ----
@@ -1095,15 +1110,15 @@ float puls() {
     });
 
     const riktning: Record<string, number> = { N: 0, E: 1, S: 2, W: 3 };
-    // Det egna draget visas på tangenten vid dörren (ritaTangenter).
+    // Det egna draget visas på dörren (ritaDorrar).
     const d = state.action ? riktning[state.action] : undefined;
     const rum = jag && jag.status === "inne" && !jag.hidden && jag.x >= 0 && state.phase === "spel"
       ? state.rooms.find((r) => r.x === jag.x && r.y === jag.y)
       : undefined;
-    // I mörkret syns inga dörrar: då står en svag tangent vid varje vägg,
+    // I mörkret syns inga dörrar: då lyser det svagt vid varje vägg,
     // och man trevar sig fram (en vägg utan dörr ger en stöt i muren).
     const trevar = (state.dark || 0) > 0 && !state.morkerDorrar;
-    this.tangentRum = rum && jag
+    this.dorrRum = rum && jag
       ? {
           x: rum.x,
           y: rum.y,
@@ -1576,109 +1591,46 @@ float puls() {
 
     this.renderer.render(this.scene, this.cam);
     this.ritaKanten(!!f);
-    this.ritaTangenter();
+    this.ritaDorrar(t);
   }
 
-  // ritaTangenter sätter en tangent med pilen vid varje öppen dörr och port
-  // (i mörkret vid varje vägg) i rummet vandraren står i, så att man ser vart piltangenterna går när
-  // norr inte är uppåt. Den valda tangenten lyser i vandrarens färg.
-  private ritaTangenter(): void {
-    const r = this.tangentRum;
+  // ritaDorrar låter varje öppen dörr och port i rummet vandraren står i
+  // lysa på golvet (i mörkret svagt vid varje vägg), och lägger ytorna man
+  // trycker på över dörren och rummet bakom. Den valda dörren lyser i
+  // vandrarens färg.
+  private ritaDorrar(t: number): void {
+    const r = document.body.classList.contains("trailer") ? null : this.dorrRum;
     const v = new THREE.Vector3();
-    const pos: [number, number][] = [];
-    this.tangent.forEach((el, d) => {
-      if (!r || !r.oppen[d]) {
-        el.hidden = true;
-        return;
+    const andas = LUGN ? 0.5 : 0.5 + 0.5 * Math.sin(t / 480);
+    for (let d = 0; d < 4; d++) {
+      const oppen = !!r && r.oppen[d];
+      const dorr = this.dorrar.ytor[d], bakom = this.bakom.ytor[d], sken = this.sken[d];
+      dorr.toggleAttribute("hidden", !oppen);
+      bakom.toggleAttribute("hidden", !oppen);
+      sken.visible = oppen;
+      if (!r || !oppen) {
+        if (this.pekas === d) this.pekas = -1;
+        continue;
       }
-      const [x, z] = vidDorr(r.x, r.y, d);
-      // Lite längre in i rummet än pilen, så att tangenten inte täcker dörren.
-      const mx = r.x * S + S / 2, mz = r.y * S + S / 2;
-      v.set(x + (mx - x) * 0.25, 0.1, z + (mz - z) * 0.25).project(this.cam);
-      const tx = ((v.x + 1) / 2) * this.bredd, ty = ((1 - v.y) / 2) * this.hojd;
-      pos.push([tx, ty]);
-      el.hidden = false;
-      el.style.left = tx + "px";
-      el.style.top = ty + "px";
-      const vald = r.vald === d;
-      el.classList.toggle("vald", vald);
-      el.classList.toggle("trevar", r.trevar);
-      el.style.color = vald ? r.farg : "";
-      el.style.borderColor = vald ? r.farg : "";
-    });
-    // Är rummet litet på skärmen krymper tangenterna, så att de inte hamnar
-    // över varandra när kartan är utzoomad.
-    let narmast = Infinity;
-    for (let a = 0; a < pos.length; a++) {
-      for (let b = a + 1; b < pos.length; b++) {
-        narmast = Math.min(narmast, isar(pos[a], pos[b]));
-      }
+      const punkter = (form: number[][]) => form.map(([px, pz]) => {
+        const [x, z] = vridDorr(d, px, pz);
+        v.set(r.x * S + x, 0.05, r.y * S + z).project(this.cam);
+        return `${(((v.x + 1) / 2) * this.bredd).toFixed(1)},${(((1 - v.y) / 2) * this.hojd).toFixed(1)}`;
+      }).join(" ");
+      dorr.setAttribute("points", punkter(DORREN));
+      bakom.setAttribute("points", punkter(BAKOM));
+      const vald = r.vald === d, pekas = this.pekas === d;
+      dorr.classList.toggle("vald", vald);
+      dorr.classList.toggle("pekas", pekas);
+      dorr.classList.toggle("trevar", r.trevar);
+      dorr.style.color = vald ? r.farg : "";
+      const [x, z] = vridDorr(d, S / 2, 0.45);
+      sken.position.set(r.x * S + x, 0.035, r.y * S + z);
+      const mat = sken.material as THREE.MeshBasicMaterial;
+      mat.color.set(vald ? r.farg : "#ffb84a");
+      mat.opacity = vald ? 1 : pekas ? 0.85 : (0.38 + 0.2 * andas) * (r.trevar ? 0.5 : 1);
     }
-    const synlig = this.tangent.find((el) => !el.hidden);
-    const storlek = synlig ? Math.max(synlig.offsetWidth, synlig.offsetHeight) + 4 : 0;
-    // Tangenter stora nog för ett finger (en pekskärm, se .isotangenter i
-    // style.css) krymper inte: de flyttas ut från rummets mitt, åt sitt
-    // håll, tills de får plats bredvid varandra.
-    if (storlek >= STOR_TANGENT && narmast < storlek && narmast > 0 && r) {
-      const ut = Math.min(4, storlek / narmast);
-      v.set(r.x * S + S / 2, 0.1, r.y * S + S / 2).project(this.cam);
-      const cx = ((v.x + 1) / 2) * this.bredd, cy = ((1 - v.y) / 2) * this.hojd;
-      let i = 0;
-      this.tangent.forEach((el) => {
-        if (el.hidden) return;
-        const p = pos[i++];
-        p[0] = cx + (p[0] - cx) * ut;
-        p[1] = cy + (p[1] - cy) * ut;
-        el.style.left = p[0] + "px";
-        el.style.top = p[1] + "px";
-      });
-      narmast *= ut;
-    }
-    const skala = storlek && narmast < storlek - 0.5 ? Math.max(0.5, narmast / storlek) : 1;
-    // En tangent utanför den del av kartan som syns (under översta raden,
-    // bakom knapparna eller utanför kanten) flyttas in till kanten, åt
-    // samma håll, så att den går att trycka på.
-    if (synlig && pos.length) {
-      const halv = (storlek * skala) / 2;
-      const ruta = this.canvas.getBoundingClientRect();
-      const fri = this.val.fritt ? this.val.fritt() : { topp: -Infinity, botten: Infinity };
-      const x0 = halv, x1 = this.bredd - halv;
-      const y0 = Math.max(0, fri.topp - ruta.top) + halv, y1 = Math.min(this.hojd, fri.botten - ruta.top) - halv;
-      const klamp = (v: number, lo: number, hi: number) => (hi > lo ? Math.min(hi, Math.max(lo, v)) : v);
-      const nya = pos.map(([tx, ty]) => [klamp(tx, x0, x1), klamp(ty, y0, y1)]);
-      // Två tangenter som flyttats till samma kant får inte hamna över
-      // varandra: den andra flyttas längs kanten.
-      const avstand = storlek * skala;
-      for (let a = 0; a < nya.length; a++) {
-        for (let b = 0; b < a; b++) {
-          if (isar(nya[a], nya[b]) >= avstand) continue;
-          const vidKantY = nya[a][1] !== pos[a][1];
-          if (vidKantY) {
-            const hit = nya[a][0] >= nya[b][0] ? 1 : -1;
-            nya[a][0] = klamp(nya[b][0] + hit * avstand, x0, x1);
-            if (Math.abs(nya[a][0] - nya[b][0]) < avstand) nya[a][0] = klamp(nya[b][0] - hit * avstand, x0, x1);
-          } else {
-            const hit = nya[a][1] >= nya[b][1] ? 1 : -1;
-            nya[a][1] = klamp(nya[b][1] + hit * avstand, y0, y1);
-            if (Math.abs(nya[a][1] - nya[b][1]) < avstand) nya[a][1] = klamp(nya[b][1] - hit * avstand, y0, y1);
-          }
-        }
-      }
-      let i = 0;
-      this.tangent.forEach((el) => {
-        if (el.hidden) return;
-        const [nx, ny] = nya[i];
-        const [tx, ty] = pos[i++];
-        if (nx !== tx) el.style.left = nx + "px";
-        if (ny !== ty) el.style.top = ny + "px";
-      });
-    }
-    const flytt = skala < 1 ? `translate(-50%, -50%) scale(${skala.toFixed(2)})` : "";
-    this.tangent.forEach((el) => {
-      if (el.style.transform !== flytt) el.style.transform = flytt;
-    });
   }
-
 
   // ritaKanten sätter en liten pil vid kanten för det som ligger utanför
   // bilden, åt det håll det ligger, med samma tecken som i
