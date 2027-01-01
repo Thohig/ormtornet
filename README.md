@@ -1637,7 +1637,7 @@ computer, lets the robots play in them and measures the memory and the
 processor time per tower ([docs/server.md](docs/server.md)):
 
 ```bash
-go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000 -autostopp 15s -torn-flaggor "-turtid 3s -min 1"
+go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000 -autostopp 45s -torn-flaggor "-turtid 3s -min 1"
 ```
 
 ```bash
@@ -1656,8 +1656,11 @@ cut off, a suspect line, an error from the tower, a failed Step in, a
 replay that could not be fetched, or the time running out) and exit code
 1. Robots still running when the time is out are stopped. The test cannot
 close the towers: they close by themselves when the robots have left
-(`-autostopp`), and the test waits `--vanta` seconds (30) for that and
-says how many are left. A
+(`-autostopp`), and the test waits `--vanta` seconds (60) for that and
+says how many are left. A robot may pretend to be away for up to 30
+seconds, so a shorter `-autostopp` closes the tower on it. With `--fullt 1`
+and as many towers as `-max-torn`, every Step in must be told that it is
+full while the other wanderings go on. A
 robot can also connect to a tower in the cloud by itself, with the whole
 address instead of the port:
 `node verktyg/provspelare.mjs "ws://127.0.0.1:8790/ormtornet/<code>/ws?nyckel=<key>" Alva 1`.

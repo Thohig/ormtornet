@@ -6,7 +6,7 @@
 //   node verktyg/molnprov.mjs [--moln http://127.0.0.1:8790/ormtornet]
 //     [--torn 20] [--robotar 1] [--vandringar 1] [--minuter 20]
 //     [--klivin 0] [--origin http://localhost:8000] [--loggar mapp]
-//     [--vanta 30]
+//     [--vanta 60] [--fullt 0]
 //
 // Med --klivin N kliver N robotar dessutom in med Kliv in, var och en från
 // en egen adress och vartannat på engelska, medan spelledarnas torn
@@ -14,11 +14,16 @@
 // sparat vandringarna, att en repris går att hämta och att annalerna
 // svarar.
 //
+// Med --fullt 1 ska tornväktaren vara full (--torn lika med -max-torn): varje
+// kliv in ska då få svaret att det är fullt (503), och vandringarna i de
+// andra tornen ska bli klara som vanligt.
+//
 // Tornväktaren ska köra på samma dator, med snabba vandringar och torn
-// som stänger fort när robotarna har gått:
+// som stänger fort när robotarna har gått. En robot kan låtsas vara borta
+// i upp till 30 sekunder, så tornen får inte stänga tidigare än så:
 //
 //   go run . -vaktare -addr 127.0.0.1:8790 -origins http://localhost:8000 \
-//     -autostopp 15s -torn-flaggor "-sol 12 -turtid 3s -min 1"
+//     -autostopp 45s -torn-flaggor "-sol 12 -turtid 3s -min 1"
 //
 // Varje torn öppnas från en egen påhittad adress (X-Forwarded-For), ny för
 // varje körning, så att gränserna per adress inte slår till. Robotarnas
@@ -45,7 +50,8 @@ const opts = {
   origin: "http://localhost:8000",
   loggar: "",
   klivin: 0,
-  vanta: 30,
+  vanta: 60,
+  fullt: 0,
 };
 const args = process.argv.slice(2);
 for (let i = 0; i < args.length; i += 2) {
@@ -182,6 +188,10 @@ async function walkIn(w) {
     body: JSON.stringify({ sprak: w.sprak }),
   });
   const d = await r.json().catch(() => ({}));
+  if (r.status === 503 && opts.fullt) {
+    w.fullt = true;
+    return;
+  }
   if (!r.ok) {
     const full = r.status === 503 ? " (tornväktaren har fullt: kör med färre --torn eller högre -max-torn)" : "";
     throw new Error(`kliv in ${w.i}: ${r.status} ${d.fel || ""}${full}`);
@@ -208,6 +218,7 @@ const walked = [];
 for (const w of walkers) {
   try {
     await walkIn(w);
+    if (w.fullt) continue;
     w.robotar = 1;
     // Den som kliver in väntar en stund på sällskap innan hen är redo, så
     // att nästa hinner in i samma torn innan vandringen börjar.
@@ -222,6 +233,7 @@ for (const w of walkers) {
 if (walkers.length) {
   const kinds = new Set(walked.map((w) => w.kod));
   console.log(`${walked.length} av ${walkers.length} klev in, i ${kinds.size} torn`);
+  if (opts.fullt) console.log(`${walkers.filter((w) => w.fullt).length} av ${walkers.length} fick svaret att det är fullt`);
 }
 
 const timer = setInterval(sample, 2000);
@@ -323,7 +335,10 @@ if (failed.length) why.push(`${failed.length} torn öppnades inte`);
 if (how !== "klart") why.push("tiden tog slut");
 const brokenRobots = Math.max(brokenCount - late, aborted);
 if (brokenRobots > 0) why.push(`${brokenRobots} robotar bröts`);
-if (walked.length < walkers.length) why.push(`${walkers.length - walked.length} av ${walkers.length} klev inte in`);
+if (opts.fullt) {
+  const nekade = walkers.filter((w) => w.fullt).length;
+  if (!walkers.length || nekade < walkers.length) why.push(`bara ${nekade} av ${walkers.length} fick svaret att det är fullt (provet kräver --klivin och --torn lika med -max-torn)`);
+} else if (walked.length < walkers.length) why.push(`${walkers.length - walked.length} av ${walkers.length} klev inte in`);
 if (suspect) why.push(`${suspect} misstänkta rader`);
 if (errors) why.push(`${errors} fel från tornet`);
 if (!journeys.size) why.push("ingen vandring blev klar");

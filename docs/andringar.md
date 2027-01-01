@@ -6,6 +6,24 @@ spelar.
 
 ## 2027-01-01
 
+### Molnprovet med 20 torn, och när det är fullt
+
+Kört på den egna datorn, aldrig mot servern. Inget i spelet ändras.
+
+| Prov | Utfall |
+|---|---|
+| 20 torn | 20 vandringar klara, inga misstänkta rader, högst 410 MB |
+| 20 torn och 8 kliv in, plats för 30 | alla 8 kom in, 22 vandringar klara |
+| 20 torn och 8 kliv in, plats för 20 | alla 8 fick svaret att det är fullt, och de 20 vandringarna blev klara |
+
+- Molnprovet har valet `--fullt 1`, då varje kliv in ska få svaret att
+  det är fullt.
+- Två körningar bröts först, och det var provets fel: en robot låtsas
+  ibland vara borta i upp till 30 sekunder, och med `-autostopp 15s` hann
+  tornet stänga. Anvisningarna säger nu 45 sekunder.
+
+Steg 6 i [att-gora-i-steg.md](att-gora-i-steg.md).
+
 ### Mobilvyn provad i Safari
 
 - I lobbyn på telefonen låg texten man rullade bakom ljudet och
