@@ -6,6 +6,17 @@ spelar.
 
 ## 2027-01-01
 
+### Utkast: ormens huvud ur Blender
+
+Bara en skiss, inget i spelet är ändrat.
+
+- Huvudet har käke, tänder, kluven tunga, ögon och fjäll, och följer
+  ormens rörelser som de är i dag. Kroppen och halsen ritas fortfarande i
+  kod.
+- `modeller/ormhuvud/bygg.py` bygger det i Blender. Provsidan
+  `modeller/ormhuvud/index.html` visar det under dagens huvud när ormen
+  sover, är orolig och vaknar (`bygg-provet.mjs` körs först).
+
 ### Nya bilder på alla spelkort, och nya ikoner
 
 - Alla 99 motiv är omritade: samma saker som förut, men större och med
