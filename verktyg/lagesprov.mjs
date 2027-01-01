@@ -260,6 +260,18 @@ async function provaRaden(page, vem) {
   await vanta(600);
 }
 
+// I källarvalven går det inte att välja ett drag, och då ska panelen inte
+// be om det.
+async function provaKallarvalven(page, vem) {
+  await lage(page);
+  const ber = () => page.evaluate(() => $("panel").textContent.includes(t("nu_valj_ditt")));
+  const uppe = await ber();
+  await lage(page, { andra: { cellar: 2 } });
+  const nere = await ber();
+  await kolla(page, uppe && !nere, `${vem}: panelen ber om ett drag i tornet men inte i källarvalven (${uppe} / ${nere})`);
+  await lage(page);
+}
+
 // ---- Knapparna och tangenterna ----
 
 // Webbläsarna gör olika med en knapp som har fokus. En knapp man har
@@ -358,6 +370,7 @@ await Promise.all([[TELEFON, "telefonen"], [DATOR, "datorn"]].map(async ([opt, v
     await provaRaden(page, vem);
     await provaMellanslag(page, vem);
   }
+  await provaKallarvalven(page, vem);
   await provaGuldljuset(page, vem);
   await provaLjuden(page, vem);
 }));

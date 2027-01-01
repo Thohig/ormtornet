@@ -1669,6 +1669,8 @@ function renderNow(me) {
   // Draget först: det är det man ska göra.
   if (play && me.status === "inne" && me.ai) {
     line(top, t("nu_tornet_styr"), "plan");
+  } else if (play && me.status === "inne" && state.cellar > 0) {
+    // I källarvalven finns inget drag att välja; läget säger hur länge.
   } else if (play && me.status === "inne") {
     line(top, state.action ? t("nu_drag", { drag: actionWord(state.action) }) : t("nu_valj_ditt"), "plan");
   } else if (play && me.status === "ute") {

@@ -6,6 +6,13 @@ spelar.
 
 ## 2027-01-01
 
+### I källarvalven står inte "Välj ditt drag"
+
+- Den som har fallit ner i källarvalven kan inte välja något, men panelen
+  sa ändå "Välj ditt drag". Nu står bara hur länge man letar sig fram.
+- Hittat av webbläsarprovet, som själv försökte välja ett drag där på den
+  stora datorn och räknade det som fyra fel. Det väntar nu ut valven.
+
 ### Klasserna mätta igen
 
 - Nya tabeller i [att-gora.md](att-gora.md), efter Kartritarens och

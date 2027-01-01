@@ -161,7 +161,8 @@ const lage = (s) => s.page.evaluate(() => {
     phase: st ? st.phase : "",
     round: st ? st.round : -1,
     action: st ? st.action : "",
-    inne: !!me && me.status === "inne",
+    // I källarvalven går det inte att välja något drag.
+    inne: !!me && me.status === "inne" && !(st.cellar > 0),
     namn: st && st.players ? st.players.map((p) => p.name) : [],
   };
 });
