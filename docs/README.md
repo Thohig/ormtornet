@@ -14,8 +14,8 @@ root are in English. The list says what every document is about.
 - [att-gora.md](att-gora.md): what is to be tried and adjusted, what
   remains of the proposals, and new ideas. Nothing there is decided.
 - [att-gora-i-steg.md](att-gora-i-steg.md): the proposal for everything
-  under Att göra (to do) in att-gora.md, in eight steps. Nothing is built
-  (2027-01-01).
+  under Att göra (to do) in att-gora.md, in eight steps, with what came of
+  each (2027-01-01).
 - [andringar.md](andringar.md): what is new, newest first, with November
   2026 in [andringar/2026-11.md](andringar/2026-11.md) and December 2026 in
   [andringar/2026-12.md](andringar/2026-12.md).

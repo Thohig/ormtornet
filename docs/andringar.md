@@ -6,6 +6,17 @@ spelar.
 
 ## 2027-01-01
 
+### Pilarna vid dörrarna ligger inte över varandra
+
+- På telefonen kunde två pilar hamna en punkt över varandra i ett rum med
+  två dörrar mitt emot varandra, när kartan var utzoomad. De flyttas nu
+  isär tills det syns en springa mellan dem.
+- Nytt prov, `verktyg/lagesprov.mjs`: påhittade lägen på spelarsidan, som
+  sällan kommer i en vanlig vandring. Det första är pilarna i alla slags
+  rum på alla zoomnivåer.
+
+Steg 1 i [att-gora-i-steg.md](att-gora-i-steg.md).
+
 ### Liggande spelkort på telefonen
 
 - På en telefon ligger rundans spelkort ned under tecknen, över hela

@@ -1339,6 +1339,8 @@ texts have no placeholders; other texts have ones such as `{namn}`,
   also run by `go test` when node is installed)
 - `verktyg/webbprov.mjs` the browser test: a short wandering on two
   computers and a phone in Chromium (see The browser test)
+- `verktyg/lagesprov.mjs` the state test: made-up states on the player page
+  that seldom come up in the browser test (see The state test)
 - `verktyg/klientjakt.mjs` the edge cases on the player page in a browser
   that the browser test does not walk through (a lost connection, two
   tabs, a tower that closes, the language button, cards shown large). It
@@ -1719,6 +1721,22 @@ have Playwright:
 ```bash
 cd klient && npm install --no-save playwright && npx playwright install chromium
 ```
+
+### The state test
+
+Some things on the player page seldom happen in a short wandering. The
+state test starts a tower on your own computer, goes into it, cuts the page
+loose and hands it made-up states instead:
+
+```bash
+node verktyg/lagesprov.mjs webbprov
+```
+
+It tries a phone and a computer. Now it checks that the keys at the doors
+never lie over each other, in every kind of room at every zoom. Pictures of
+what went wrong are saved in the folder, and the exit code is 1 if something
+was found. It takes well under a minute on a Mac and is not part of
+Kontroll.
 
 ## Licence
 

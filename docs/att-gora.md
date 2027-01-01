@@ -113,11 +113,6 @@ Inte provat:
 - **Firefox.** Två saker hänger på webbläsaren: Enter på en knapp med
   fokus, och mellanslag efter ett musklick på en knapp.
 
-Kända småsaker i mobilvyn:
-
-- Två pilar vid dörrarna låg över varandra i en runda i webbläsarprovet
-  2027-01-01. Sett en gång, inte undersökt.
-
 Två frågor om hur det ska vara:
 
 - Kortet Dina steg igen visas aldrig i ett torn där alla andra är
@@ -140,13 +135,11 @@ Aldrig belagt i buggjakten:
 Inget från steg 9 i [smasakerna.md](smasakerna.md): repot har
 MIT-licensen sedan 2026-12-19 (`LICENSE`).
 
-- Se om miljön `tornvaktaren` på GitHub bara tillåter main. Jobbet går
-  att starta för hand från vilken gren som helst och lägger då ut den
-  grenens tornväktare; skyddet syns inte i repot.
 - Kopian av det gamla utläggningsskriptet ligger kvar på servern som
   `/root/ormtornet-deploy.fore-2026-12-23` och kan tas bort.
 
-(De fem gamla grenarna `claude/...` finns inte längre på GitHub; bara
+(Miljön `tornvaktaren` på GitHub tillåter bara main, avläst 2027-01-01.
+De fem gamla grenarna `claude/...` finns inte längre på GitHub; bara
 `main` är kvar, kontrollerat 2026-12-19.)
 
 ## Kvar från förslagen

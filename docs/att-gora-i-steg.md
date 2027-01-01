@@ -1,6 +1,7 @@
 # Förslag: att göra-listan i steg
 
-Förslag 2027-01-01. Inget är byggt. Gäller allt under Att göra i
+Förslag 2027-01-01, beslutat samma dag. Tabellen Stegen säger vad som är
+byggt. Gäller allt under Att göra i
 [att-gora.md](att-gora.md): det som inte är provat, det kända felet, de två
 frågorna, det som inte är belagt, balansen och det som väntar på ägaren.
 De nya idéerna är inte med; de behöver egna förslag.
@@ -24,7 +25,7 @@ behöver bara provas.
 
 ### 1. Pilarna som ligger över varandra
 
-**Trolig orsak, räknad men inte sedd:** på en pekskärm flyttas pilarna ut
+**Orsaken** (räknad, och sedan sedd i lägesprovet, `verktyg/lagesprov.mjs`): på en pekskärm flyttas pilarna ut
 från rummets mitt tills *avståndet* mellan dem är 48 punkter. Pilarna är
 kvadrater på 44 punkter. I ett rum med bara två dörrar mitt emot varandra
 ligger de snett, och då räcker inte avståndet: de skiljer 43 punkter i
@@ -35,8 +36,8 @@ att det bara har synts en gång.
 **Förslaget:** mät det största av avståndet i sidled och på höjden i
 stället, på alla tre ställena i `ritaTangenter` (utflyttningen,
 krympningen och kanten). I rummet ovan hamnar pilarna då ungefär fem
-punkter längre isär. Webbläsarprovet får ett påhittat rum med två dörrar
-mitt emot varandra, på den längsta zoomen, som ska falla före ändringen.
+punkter längre isär. Ett eget prov går genom alla slags rum på alla
+zoomnivåer, och ska falla före ändringen.
 
 ### 2. Klasskortet som håller tillbaka rundans kort
 
@@ -148,7 +149,7 @@ punkten stryks i att-gora.md. Ägaren provar innan nästa.
 
 | Steg | Vad | Ändrar spelet |
 |---|---|---|
-| 1 | Pilarna | ja |
+| 1 | Pilarna (byggt 2027-01-01) | ja |
 | 2 | Klasskortet och Dina steg igen | ja |
 | 3 | Proven för det som inte är belagt | bara om de hittar fel |
 | 4 | Webbläsarprovet i Firefox och WebKit | bara om det hittar fel |

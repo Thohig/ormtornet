@@ -107,6 +107,14 @@ function plats(rx: number, ry: number, cx: number, cy: number): [number, number]
   return [rx * S + S * (0.1 + (0.8 * (cx - 0.5)) / (RW - 1)), ry * S + S * (0.1 + (0.8 * (cy - 0.5)) / (RH - 1))];
 }
 
+// isar ger hur långt två tangenter står från varandra, räknat som det
+// största av avståndet i sidled och på höjden: tangenterna är kvadrater,
+// och två som står snett kan ligga över varandra fast avståndet mellan
+// mittpunkterna är större än deras bredd.
+function isar(a: number[], b: number[]): number {
+  return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
+}
+
 // vidDorr ger en punkt innanför dörren åt hållet d (0–3) och vinkeln dit.
 function vidDorr(rx: number, ry: number, d: number): [number, number, number] {
   const m = S / 2, in_ = 0.75;
@@ -1576,7 +1584,7 @@ float puls() {
     let narmast = Infinity;
     for (let a = 0; a < pos.length; a++) {
       for (let b = a + 1; b < pos.length; b++) {
-        narmast = Math.min(narmast, Math.hypot(pos[a][0] - pos[b][0], pos[a][1] - pos[b][1]));
+        narmast = Math.min(narmast, isar(pos[a], pos[b]));
       }
     }
     const synlig = this.tangent.find((el) => !el.hidden);
@@ -1616,7 +1624,7 @@ float puls() {
       const avstand = storlek * skala;
       for (let a = 0; a < nya.length; a++) {
         for (let b = 0; b < a; b++) {
-          if (Math.hypot(nya[a][0] - nya[b][0], nya[a][1] - nya[b][1]) >= avstand) continue;
+          if (isar(nya[a], nya[b]) >= avstand) continue;
           const vidKantY = nya[a][1] !== pos[a][1];
           if (vidKantY) {
             const hit = nya[a][0] >= nya[b][0] ? 1 : -1;
