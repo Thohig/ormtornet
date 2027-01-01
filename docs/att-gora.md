@@ -24,6 +24,9 @@ Ingenting nytt står på tur; nästa väljs bland idéerna nedan.
 
 ## Att göra
 
+Ett förslag för allt under den här rubriken, i åtta steg, står i
+[att-gora-i-steg.md](att-gora-i-steg.md) (2027-01-01).
+
 ### Mätningen 2026-12-19
 
 Mätt med regelversion 4, efter bara anfall, de modigare AI-spelarna,
