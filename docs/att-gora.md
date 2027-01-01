@@ -27,50 +27,62 @@ Ingenting nytt står på tur; nästa väljs bland idéerna nedan.
 Ett förslag för allt under den här rubriken, i åtta steg, står i
 [att-gora-i-steg.md](att-gora-i-steg.md) (2027-01-01).
 
-### Mätningen 2026-12-19
+### Mätningen 2027-01-01
 
-Mätt med regelversion 4, efter bara anfall, de modigare AI-spelarna,
-klassen i lobbyn, rummens lek, bara det egna och slagrutan. Kör om med
-`go run . -simulera 1000` (och `-ai 6` för sex AI-spelare).
+Mätt med regelversionen som gäller, tre följder av frön (20000, 40000 och
+60000) med 3000 vandringar var. Talen är snittet av de tre. Kör om med
+`go run . -simulera 3000 -fro 20000` (och `-ai 6` för sex AI-spelare).
+Mätningen 2026-12-19, före Kartritarens och Örtkvinnans Kraft 1, står i
+git-historiken.
 
-| | 4 AI-spelare, 1000 vandringar | 6 AI-spelare, 3000 vandringar |
+| | 4 AI-spelare | 6 AI-spelare |
 |---|---|---|
-| Kom ut med skatt | 69 % | 75 % |
-| Dog | 17 % | 16 % |
-| Blev kvar i mörkret | 12 % | 7 % |
-| Nådde kammaren | 29 % | 31 % |
-| Skatt hos dem med skatt | 72 | 72 |
+| Kom ut med skatt | 68 % | 76 % |
+| Dog | 17 % | 15 % |
+| Blev kvar i mörkret | 13 % | 7 % |
+| Nådde kammaren | 28 % | 29 % |
+| Skatt hos dem med skatt | 73 | 72 |
 | Rundor | 42 | 50 |
-| Ormen vaknade | 0,7 | 1,0 |
+| Ormen vaknade | 0,7 | 0,9 |
 
 Klasserna, andel som vann (jämnt vore 25 % med fyra och 17 % med sex):
 
 | Klass | 4 AI-spelare | 6 AI-spelare | Dog (6) |
 |---|---|---|---|
-| Legoknekten | 30 % | 20 % | 12 % |
-| Tjuven | 29 % | 18 % | 13 % |
-| Ormtjusaren | 26 % | 18 % | 13 % |
-| Pilgrimen | 23 % | 16 % | 14 % |
-| Kartritaren | 24 % | 14 % | 23 % |
-| Örtkvinnan | 18 % | 15 % | 19 % |
+| Tjuven | 28 % | 19 % | 13 % |
+| Legoknekten | 27 % | 18 % | 12 % |
+| Kartritaren | 27 % | 18 % | 18 % |
+| Ormtjusaren | 25 % | 15 % | 13 % |
+| Örtkvinnan | 22 % | 18 % | 16 % |
+| Pilgrimen | 21 % | 14 % | 15 % |
 
 Det mätningen säger:
 
-- Balansen på Normal är som 2026-11-23: 69 % kommer ut med skatt, och 17
-  % dör (14 % då). Med 7 liv dör de flesta av varelser; fällorna står för
-  några få procent av dödsfallen.
-- Nästan var tredje når kammaren, och guldet kommer lika mycket från
-  kammaren som från varelserna (31 % var), 20 % ur rummens lek.
-- Klasserna vinner 14–20 % med sex AI-spelare (13–21 % den 2026-11-24).
-  Legoknekten och Tjuven ligger överst, Kartritaren och Örtkvinnan
-  sist. Kartritaren dör oftast (23 %), nästan dubbelt så ofta som
-  Legoknekten.
-- Den som startar närmast kammaren vinner oftare än den som startar
-  längst bort: 32 % mot 20 % med fyra, 21 % mot 12 % med sex. Med sex
-  är det som när kammarens plats bestämdes (21 % mot 13 %,
-  [ormens-plats.md](ormens-plats.md)).
-- Den djärva AI-spelaren dör tre gånger så ofta som de andra (29 % mot 9
-  %) men vinner oftast med sex (22 % mot 14 %).
+- Vandringen i stort är som 2026-12-19.
+- Kraft 1 räckte för Kartritaren och Örtkvinnan. Pilgrimen är nu sist
+  med båda antalen, men avståndet är litet.
+- Den som startar närmast kammaren vinner fortfarande oftare än den som
+  startar längst bort: 33 % mot 18 % med fyra, 21 % mot 13 % med sex.
+- Den djärva AI-spelaren dör tre gånger så ofta som de andra (26 % mot 9
+  %) men vinner oftast med sex (22 % mot 14–15 %).
+
+**Pilgrimen, tre mildringar** på samma frön, en ändring i taget. Inget är
+ändrat i spelet; det väntar på ett beslut.
+
+| Variant | Vann (4 / 6) | Dog (4 / 6) | Guld per vandrare (4 / 6) |
+|---|---|---|---|
+| Som i dag | 21 % / 14 % | 17 % / 15 % | 43 / 50 |
+| Försvar 4 i stället för 3 | 25 % / 17 % | 10 % / 9 % | 49 / 57 |
+| Två drycker i stället för en | 22 % / 14 % | 17 % / 15 % | 44 / 52 |
+| Kraft 1 i stället för 0 | 25 % / 17 % | 12 % / 12 % | 51 / 58 |
+
+- Försvar 4 och Kraft 1 gör båda Pilgrimen jämn med de andra. En dryck
+  till hjälper inte.
+- **Ska något ändras föreslås Försvar 4:** det förstärker det klassen
+  redan är, den som håller garden, medan Kraft 1 gör alla sex mer lika.
+  Priset är att Pilgrimen då dör minst av alla.
+- AI-spelarna använder garden på sitt sätt. Om Pilgrimen känns svag för en
+  människa säger mätningen inte.
 
 ### Justera efter provet
 
@@ -83,14 +95,8 @@ Det här kan bara människor svara på:
 - Blir vandringar med AI-spelare fortfarande tama, nu när de når
   kammaren i var tredje vandring ([modigare-ai.md](modigare-ai.md))?
 
-Justerat efter mätningen:
-
-- **Kartritaren och Örtkvinnan** låg sist och dog oftast, och har Kraft
-  1 i stället för 0 sedan 2026-12-19
-  ([klasserna-efter-matningen.md](klasserna-efter-matningen.md)).
-  Tabellerna ovan är från före ändringen. Efter den vinner klasserna
-  13–18 % med sex AI-spelare, och Pilgrimen är sist. Är hen för svag
-  med människor också?
+- Är Pilgrimen för svag, och ska hen i så fall få Försvar 4 (se
+  mätningen ovan)?
 
 ### Kvar efter buggjakten och mobilvyn
 

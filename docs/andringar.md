@@ -6,6 +6,18 @@ spelar.
 
 ## 2027-01-01
 
+### Klasserna mätta igen
+
+- Nya tabeller i [att-gora.md](att-gora.md), efter Kartritarens och
+  Örtkvinnans Kraft 1: 9000 vandringar med fyra AI-spelare och 9000 med
+  sex. Klasserna vinner 21–28 % med fyra och 14–19 % med sex, och
+  Pilgrimen är sist.
+- Tre mildringar av Pilgrimen är mätta. Försvar 4 eller Kraft 1 gör hen
+  jämn med de andra; en dryck till hjälper inte. Inget är ändrat i
+  spelet.
+
+Steg 8 i [att-gora-i-steg.md](att-gora-i-steg.md).
+
 ### Webbläsarprovet klarar en belastad dator
 
 Bara provet är ändrat, inte spelet.

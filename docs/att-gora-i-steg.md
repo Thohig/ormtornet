@@ -156,7 +156,7 @@ punkten stryks i att-gora.md. Ägaren provar innan nästa.
 | 5 | Mobilvyn i simulatorn (byggt 2027-01-01), sedan ägarens telefon | ja: två fel i mobilvyn |
 | 6 | Molnprovet (byggt 2027-01-01) | nej |
 | 7 | Webbläsarprovet på en belastad dator (byggt 2027-01-01) | nej |
-| 8 | Mätningen av klasserna | inte utan ett eget beslut |
+| 8 | Mätningen av klasserna (gjord 2027-01-01) | inte utan ett eget beslut |
 
 Ordningen är vald så att felen som spelare kan se kommer först, och så
 att proven i steg 3 finns innan de körs i fler webbläsare i steg 4.
