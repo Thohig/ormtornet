@@ -35,12 +35,6 @@ spelar.
 - Vandrarna och varelserna har ett svagt ljus från kamerans håll, så att
   kläder och färger syns. Tornet är lika mörkt som förut.
 
-### Skiss: fem förslag på grafiken
-
-- `docs/skisser/grafik/` visar ljusare figurer, en egen tjuvorm, en ny
-  guldhög, möbler ur Blender och varelser som syns bättre när de dyker
-  upp, bredvid dagens. Inget av det är med i spelet.
-
 ### Större figurer på kartan
 
 - Vandrarna och varelserna är 1,35 gånger större, så att de syns bättre
@@ -110,8 +104,7 @@ Mätt på samma frön som tjuvormen; tabellerna står i
 - Den går aldrig in i portrummen eller kammaren, som de andra varelserna.
 - AI-spelarna jagar den när de har blivit bestulna och ser den i rummet
   bredvid.
-- Den har ett eget spelkort, står i boken och i guldboken, och lånar
-  ynglets figur på kartan, mörkare.
+- Den har ett eget spelkort och står i boken och i guldboken.
 - En fälld varelse "ligger på golvet och rör sig inte". Förut stod det
   "ligger fälld", som blev fel för "det smala svarta".
 - Regelversionen är nu 6, så rekorden i annalerna från i går och förut

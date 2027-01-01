@@ -1388,9 +1388,11 @@ texts have no placeholders; other texts have ones such as `{namn}`,
   to `trailer/`, which is not checked in
   ([docs/trailer.md](docs/trailer.md))
 - `modeller/` the sources in Blender: `intro/tornet.blend` (the tower in
-  the intro) and `figurer/` (the scripts that turn a sculpture into a
+  the intro), `figurer/` (the scripts that turn a sculpture into a
   figure for the map, and the exported figures;
-  [docs/figurer-ur-blender.md](docs/figurer-ur-blender.md))
+  [docs/figurer-ur-blender.md](docs/figurer-ur-blender.md)), and the
+  scripts that build a model from nothing: `ormen/bygg.py` (the serpent)
+  and `rummen/bygg.py` (the hoard, the furniture and the thief snake)
 - `.github/workflows/kontroll.yml` checks the formatting, the tests and
   the scripts at every push, and `sida.yml` publishes on GitHub Pages at
   every push to `main`
@@ -1426,7 +1428,7 @@ texts have no placeholders; other texts have ones such as `{namn}`,
   - `iso/iso.js` the map at an angle from above, built from `klient/` (do
     not touch it by hand). It reads the view from `map.js`
   - `iso/modeller/` the figures from Blender, one `.glb` for each class
-    and creature, copied from `klient/public/modeller/` by the build. The
+    and creature, and the serpent, the hoard and the furniture, copied from `klient/public/modeller/` by the build. The
     map fetches a figure the first time it is seen, and shows a plain
     cloak with a hood until it has loaded
   - `trailer.js` the trailer mode: only the map, with a camera that a

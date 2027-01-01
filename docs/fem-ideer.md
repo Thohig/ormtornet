@@ -82,5 +82,5 @@ Om jakten känns rolig och stölden rättvis kan bara människor svara på.
 ## Besluten
 
 - Formerna syns alltid; det finns inget val.
-- Tjuvormen lånar ynglets figur, mörkare, till att börja med. En egen
-  figur i Blender om varelsen blir kvar.
+- Tjuvormen lånade ynglets figur, mörkare, till att börja med. Den fick en
+  egen figur ur Blender samma dag (`modeller/rummen/bygg.py`).
