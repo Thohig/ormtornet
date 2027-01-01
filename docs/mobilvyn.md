@@ -52,8 +52,9 @@ Varningen om att spelet fungerar bäst på en dator står kvar till steg 3.
   (`#skivknapp`, `setSheet` i `web/app.js`, "mer" och "mindre") drar upp
   den med hela rumskortet, läget och Tidigare rundor, och ett tryck på
   kartan fäller ned den. Tidigare rundor fyller kartan under tecknen.
-- **Spelkortet** står uppe till höger under tecknen, ett i taget med
-  resten som minikort; raden med flera kort ryms inte.
+- **Spelkortet** ligger ned under tecknen, över hela bredden, sedan
+  2027-01-01 ([mobilvyns-smasaker.md](mobilvyns-smasaker.md)): ett i
+  taget med resten som minikort. Zoomen och minikartan göms så länge.
 - **Zoomen** står uppe till vänster under tecknen, med knappen Karta
   (`#miniBtn`) som visar och döljer **minikartan**. Den är dold från
   början på en smal skärm.
@@ -94,9 +95,7 @@ Pilarna står över motståndarkortet på en smal skärm (`.isotangenter`
 har `z-index: 6` där), så att kortet inte täcker en dörr man vill fly
 genom, och döljs när skivan är uppdragen.
 
-Kvar att veta: spelkortet uppe till höger kan ligga över en pil vid en
-dörr tills det glider undan eller man trycker bort det, och pekknapparna
-kan nå upp till ens rum när fyra står där samtidigt.
+Kvar att veta: pekknapparna kan nå upp till ens rum när fyra står där samtidigt.
 
 ## Steg 4: korten, boken och slutet
 
@@ -149,9 +148,9 @@ tangenter:
 Fynd som bara gäller telefonen: en pil vid en dörr eller en pekknapp
 som är mindre än 43 punkter, pekknappen Vänta som saknas, ett tryck
 som inte väljer något drag, varningen om telefonen som finns kvar, och
-(som för datorerna) en sida som är bredare än skärmen. Att spelkortet
-ligger över en pil är inget fynd på telefonen, där det står över halva
-kartan tills man trycker bort det.
+(som för datorerna) en sida som är bredare än skärmen. Sedan
+2027-01-01 är det också ett fynd på telefonen om spelkortet och en pil
+ligger över varandra.
 
 Alla nya texter i steg 1 till 4 står i både `data/spelarsidan.json` och
 `data/en/spelarsidan.json`; testet som kräver det går igenom.

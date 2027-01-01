@@ -6,6 +6,18 @@ spelar.
 
 ## 2027-01-01
 
+### Liggande spelkort på telefonen
+
+- På en telefon ligger rundans spelkort ned under tecknen, över hela
+  bredden: bilden och minikorten till vänster, texten till höger. Det
+  slutar ovanför pilarna vid dörrarna, som förut kunde täcka texten.
+- Zoomen, knappen Karta och minikartan göms medan kortet står uppe. Ett
+  tryck på kortet lägger undan det, som förut.
+- Datorn är inte ändrad. Webbläsarprovet säger till om kortet och en pil
+  ligger över varandra på telefonen.
+
+Steg 2 i [mobilvyns-smasaker.md](mobilvyns-smasaker.md).
+
 ### Vandrarens bok utan tangenter
 
 - Boken nämner inte längre tangenter på telefonen. Avsnittet Rundan säger

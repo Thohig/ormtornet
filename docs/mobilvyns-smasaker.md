@@ -1,7 +1,6 @@
 # Mobilvyns småsaker
 
-Förslag 2027-01-01. Steg 1, boken, byggdes samma dag; steg 2 är inte
-byggt. Gäller de två kända småsakerna i
+Förslag 2027-01-01. Båda stegen byggdes samma dag. Gäller de två kända småsakerna i
 [mobilvyn.md](mobilvyn.md): Vandrarens bok nämner tangenter på telefonen,
 och spelkortet och pilarna vid dörrarna hamnar på varandra.
 
@@ -93,10 +92,17 @@ Varje steg är en commit, och ägaren provar innan nästa.
 
 1. **Boken** (byggt 2027-01-01): texterna på båda språken, och i
    webbläsarprovet att boken på telefonen inte nämner någon tangent.
-2. **Det liggande kortet:** stilen, och i webbläsarprovet att kortet och
+2. **Det liggande kortet** (byggt 2027-01-01): stilen, och i webbläsarprovet att kortet och
    en pil inte ligger på varandra. [mobilvyn.md](mobilvyn.md) och
    [att-gora.md](att-gora.md) rättas om vad som ligger överst.
 
-## Fråga till ägaren
+## Så blev kortet
 
-- Får kortet täcka zoomen och knappen Karta medan det står uppe?
+- Minikorten står under bilden, två i bredd, så att de inte gör kortet
+  högre. Zoomen, knappen Karta och minikartan göms medan kortet står uppe.
+- Mätt i två vandringar med den härmade telefonen: korten var 86 till 200
+  punkter höga (de 200 före flytten av minikorten) och slutade minst 50
+  punkter ovanför den översta pilen. Ingen pil låg på ett kort.
+- Ett påhittat kort med 350 tecken, tre rader och tre minikort är 239
+  punkter högt och slutar också ovanför. Med 450 tecken når det 30 punkter
+  för långt; då ligger pilen överst och går att trycka på.

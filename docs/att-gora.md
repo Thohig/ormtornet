@@ -112,8 +112,8 @@ Inte provat:
 
 Kända småsaker i mobilvyn:
 
-- Spelkortet kan ligga över en pil vid en dörr tills man trycker bort
-  det.
+- Två pilar vid dörrarna låg över varandra i en runda i webbläsarprovet
+  2027-01-01. Sett en gång, inte undersökt.
 
 Två frågor om hur det ska vara:
 

@@ -2098,8 +2098,20 @@ body.trailer.visa-sol #top > :not(#solmatare) { visibility: hidden; }
   #logToggle .key { display: none; }
   #motstand { margin: 0 0 6px 6px; }
 
-  /* Spelkortet ett i taget uppe till höger, under tecknen. */
-  #spelkort { top: calc(var(--hudh, 52px) + 6px); right: 6px; transform: none; }
+  /* Spelkortet ligger ned under tecknen, över hela bredden: bilden till
+     vänster och texten till höger, så att det slutar ovanför pilarna vid
+     dörrarna (docs/mobilvyns-smasaker.md). Zoomen och minikartan, som
+     ligger där, göms medan det står uppe. */
+  #spelkort { top: calc(var(--hudh, 52px) + 6px); left: 6px; right: 6px; width: auto; transform: none; }
+  #spelkort > .ok-inner > .ok-front { display: block; min-height: 82px; padding: 9px 12px 9px 86px; }
+  #spelkort > .ok-inner > .ok-front > .ok-bild { position: absolute; left: 12px; top: 10px; width: 66px; height: 57px; margin: 0; }
+  #spelkort .ok-runda, #spelkort .ok-namn { text-align: left; }
+  #spelkort .ok-namn { margin-bottom: 4px; }
+  /* Minikorten står två i bredd under bilden, och kortet växer med dem. */
+  #spelkort > .ok-inner > .ok-front > .ok-fler { position: absolute; left: 12px; top: 74px; width: 66px; margin: 0; justify-content: flex-start; }
+  #spelkort > .ok-inner > .ok-front:has(> .ok-fler) { min-height: 126px; }
+  #spelkort > .ok-inner > .ok-front:has(> .ok-fler > :nth-child(3)) { min-height: 170px; }
+  #mapbox:has(#spelkort:not([hidden]):not(.leaving)) :is(#zoom, #minikarta) { visibility: hidden; }
 }
 
 /* Mobilvyn, steg 3: pekstyrningen (docs/mobilvyn.md). Pilarna vid dörrarna

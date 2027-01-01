@@ -167,7 +167,12 @@ async function granska(s, fas) {
         // Raden med spelkort får inte nå ens rum (rowSize i web/app.js).
         const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
         const kort = top && top.closest("#spelkort");
-        return { k: el.dataset.key, x: r.x, y: r.y, w: r.width, h: r.height, underRaden: !!kort && !kort.classList.contains("leaving") };
+        // På telefonen ligger pilarna överst, så där jämförs ytorna.
+        const spel = document.getElementById("spelkort");
+        const sr = spel.getBoundingClientRect();
+        const pa = innerWidth <= 700 && !spel.hidden && !spel.classList.contains("leaving")
+          && r.left < sr.right && sr.left < r.right && r.top < sr.bottom && sr.top < r.bottom;
+        return { k: el.dataset.key, x: r.x, y: r.y, w: r.width, h: r.height, underRaden: pa || (!!kort && !kort.classList.contains("leaving")) };
       });
     const kartan = document.getElementById("mapbox").getBoundingClientRect();
     const skrivs = [];
@@ -203,10 +208,10 @@ async function granska(s, fas) {
   if (g.utanWebgl) fynna(s.namn, "kartan ritades inte (ingen WebGL i webbläsaren)");
   const t = g.tangenter;
   for (const a of t) {
-    // På telefonen står spelkortet över halva kartan tills man trycker
-    // bort det (spela gör det), så där är det inget fynd. Där ska pilarna
-    // i stället vara stora nog för ett finger.
-    if (a.underRaden && !s.peken) fynna(s.namn, `raden med spelkort ligger över tangenten ${a.k} vid dörren i ${fas}`);
+    // På telefonen ligger spelkortet ned under tecknen, och ska sluta
+    // ovanför pilarna (docs/mobilvyns-smasaker.md). Där ska pilarna också
+    // vara stora nog för ett finger.
+    if (a.underRaden) fynna(s.namn, `spelkortet och tangenten ${a.k} vid dörren ligger över varandra i ${fas}`);
     if (s.peken && (a.w < 43 || a.h < 43)) fynna(s.namn, `pilen ${a.k} vid dörren är ${Math.round(a.w)} × ${Math.round(a.h)} punkter i ${fas}, för liten för ett finger`);
   }
   for (let i = 0; i < t.length; i++) {
