@@ -508,8 +508,9 @@ export class IsoKarta {
     // Ormens och guldhögens filer hämtas när vandringen börjar, så att de
     // finns när någon når kammaren. Kommer de senare byggs kammaren om.
     const orm = state.phase === "spel" || state.phase === "slut" ? M.ormNyckel() + M.rumsNyckel("guldhogen") : "";
-    // Möblerna ur Blender hämtas när ett rum har någon av dem.
-    const mobler = rum.some((r) => (r.in || []).some((n) => I.UR_BLENDER.has(n))) ? M.rumsNyckel("moblerna") : "";
+    // Möblerna likaså. Bara ett torn som har någon av dem byggs om.
+    const urBlender = state.phase === "spel" || state.phase === "slut" ? M.rumsNyckel("moblerna") : "";
+    const mobler = rum.some((r) => (r.in || []).some((n) => I.UR_BLENDER.has(n))) ? urBlender : "";
     const nyckel = this.storleken + "|" + mobler + "|" + (slutet ? 1 : 0) + "|" + morker + "|" + (rum.some((r) => r.k === "kammare") ? orm : "") + "|" +
       rum.map((r) => [r.x, r.y, r.d.map(Number).join(""), r.k, r.exit, r.stangd ? 1 : 0, (r.in || []).join("+"), r.kista ? 1 : 0, r.rasat ? 1 : 0].join(",")).join(";");
     if (nyckel !== this.tornNyckel) {
