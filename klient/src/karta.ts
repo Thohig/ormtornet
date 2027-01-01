@@ -365,7 +365,9 @@ export class IsoKarta {
     this.scene.add(this.sol, this.sol.target, this.torn, this.rorligt, this.ekon, this.figurer, this.brickor, this.leken);
     // Figurerna ur Blender: när en fil har laddats byggs figurerna om.
     M.laddaFigurer(() => {
-      if (this.state) this.byggRorligt(this.state);
+      if (!this.state) return;
+      this.byggOm();
+      this.byggRorligt(this.state);
     });
 
     this.kompass = document.createElement("div");
@@ -466,7 +468,10 @@ export class IsoKarta {
     const rum = state.rooms.filter((r) => !this.landar.has(r.x + "," + r.y));
     const jag = state.players.find((p) => p.id === state.you);
     const morker = (state.dark || 0) > 0 && !state.morkerDorrar && jag && state.phase === "spel" ? jag.x + "," + jag.y : "";
-    const nyckel = this.storleken + "|" + (slutet ? 1 : 0) + "|" + morker + "|" +
+    // Ormens fil hämtas när vandringen börjar, så att den finns när någon
+    // når kammaren. Kommer den senare byggs kammaren om.
+    const orm = state.phase === "spel" || state.phase === "slut" ? M.ormNyckel() : "";
+    const nyckel = this.storleken + "|" + (slutet ? 1 : 0) + "|" + morker + "|" + (rum.some((r) => r.k === "kammare") ? orm : "") + "|" +
       rum.map((r) => [r.x, r.y, r.d.map(Number).join(""), r.k, r.exit, r.stangd ? 1 : 0, (r.in || []).join("+"), r.kista ? 1 : 0, r.rasat ? 1 : 0].join(",")).join(";");
     if (nyckel !== this.tornNyckel) {
       this.tornNyckel = nyckel;

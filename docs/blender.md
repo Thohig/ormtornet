@@ -12,7 +12,8 @@ säger hur. Resten är inte byggt och inte bestämt.
 | Varelserna, åtta figurer | Byggda 2026-12-16. Tjuvormen (2027-01-01) lånar ormynglets figur, mörkare |
 | Tornet i introt och bakom salen | Byggt 2026-12-14 som renderade bilder ([introt-i-blender.md](introt-i-blender.md)) |
 | Trailerns utsida | Byggd 2026-12-15 ([trailer.md](trailer.md)) |
-| Ormen och guldhögen | Ritas i kod |
+| Ormen | Byggd 2027-01-01 med ett skript, `modeller/ormen/bygg.py`. Rörelserna är kvar i `orm()` i `modeller.ts` |
+| Guldhögen | Ritas i kod |
 | Inredningen | Ritas i kod |
 | Fällorna och föremålen på figuren | Ritas i kod; föremålen sitter i figurernas fästpunkter |
 | Murar, golv, dörrar, portar | Ritas i kod, som förslaget säger |

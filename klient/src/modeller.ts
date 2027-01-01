@@ -777,10 +777,55 @@ export interface Orm {
 const ANDNING: Record<number, [number, number]> = { 0: [4200, 0.018], 1: [3000, 0.03], 2: [1700, 0.05], [-1]: [3600, 0.022] };
 const VAKEN_MS = 3500;
 
+const SEENDE = 0; // ögat som glipar i sömnen: det andra är blint
+
+// ormDelar ger en egen uppsättning av ormens delar ur Blender, eller null
+// om filen inte har laddats.
+type OrmDel = "skalle" | "kake" | "tunga" | "oga0" | "oga1" | "lock0" | "lock1" | "kropp" | "pynt" | "hals";
+let ogonMat: THREE.Material | null = null;
+let halsMat: THREE.MeshLambertMaterial | null = null;
+function ormDelar(): Record<OrmDel, THREE.Mesh> | null {
+  const g = glb.get("ormen");
+  if (!g) return null;
+  const d = {} as Record<OrmDel, THREE.Mesh>;
+  g.scene.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    const namn = o.name.split("_").pop() as OrmDel;
+    const m = new THREE.Mesh(o.geometry, o.material);
+    m.castShadow = m.receiveShadow = true;
+    if (namn === "oga0" || namn === "oga1") {
+      // Ögonen lyser.
+      ogonMat ??= new THREE.MeshBasicMaterial({ map: (o.material as THREE.MeshLambertMaterial).map });
+      m.material = ogonMat;
+      m.castShadow = false;
+    }
+    if (namn === "hals") {
+      // Facklan står rakt ovanför, så halsens framsida får inget ljus när
+      // den reser sig: den lyser lite själv.
+      if (!halsMat) {
+        halsMat = (o.material as THREE.MeshLambertMaterial).clone();
+        halsMat.emissiveMap = halsMat.map;
+        halsMat.emissive.set(0x8a7a66);
+      }
+      m.material = halsMat;
+    }
+    d[namn] = m;
+  });
+  return d;
+}
+
+// ormNyckel säger om ormen ur Blender har laddats, så att kartan bygger om
+// kammaren när den är klar. Den börjar också hämta filen.
+export function ormNyckel(): string {
+  return nyckel("ormen");
+}
+
 // orm bygger ormen hoprullad uppe på guldhögen (guldhog i karta.ts), med
 // mitten i origo och huvudet överst, vänt mot kameran (+x, +z). Ringarna
 // följer högens sluttning från kanten och uppåt, så att leken och
-// vandrarnas platser runt högen hålls fria.
+// vandrarnas platser runt högen hålls fria. Formerna kommer ur Blender
+// (modeller/ormen/bygg.py); tills filen har laddats ritas de här.
+// Rörelserna är desamma för båda.
 export function orm(): Orm {
   const g = new THREE.Group();
   const fjall = lam(0x4a5e2e);
@@ -799,7 +844,8 @@ export function orm(): Orm {
   const tjock = (u: number) => 0.2 + 0.8 * Math.sin(Math.min(1, u * 1.6) * Math.PI * 0.5) - 0.15 * Math.max(0, u - 0.8) / 0.2;
   const ringar = new THREE.Group();
   g.add(ringar);
-  ringar.add(del(geo("ormkropp", () => {
+  const glbDelar = ormDelar();
+  if (!glbDelar) ringar.add(del(geo("ormkropp", () => {
     const segment = 180, sidor = 8;
     const t = new THREE.TubeGeometry(kurva, segment, 0.13, sidor);
     const p = t.attributes.position;
@@ -819,7 +865,7 @@ export function orm(): Orm {
     return t;
   }), fjall));
   // En kam av fjäll längs ryggen.
-  for (let i = 3; i < 34; i++) {
+  for (let i = 3; i < 34 && !glbDelar; i++) {
     const u = i / 38;
     const c = kurva.getPointAt(u);
     const k = del(geo("ormkam", () => new THREE.ConeGeometry(0.045, 0.09, 4)), buk, c.x, c.y + 0.1 * tjock(u), c.z);
@@ -836,7 +882,7 @@ export function orm(): Orm {
   huvud.position.copy(vila);
   huvud.rotation.y = Math.PI / 4;
   g.add(huvud);
-  const halsen = del(geo("ormhals", () => {
+  const halsen = glbDelar ? glbDelar.hals : del(geo("ormhals", () => {
     const c = new THREE.CylinderGeometry(0.1, 0.11, 1, 8);
     c.translate(0, 0.5, 0);
     return c;
@@ -844,41 +890,54 @@ export function orm(): Orm {
   halsen.position.copy(hals);
   g.add(halsen);
   const upp = new THREE.Vector3(0, 1, 0), riktning = new THREE.Vector3();
-  const skalle = del(geo("ormskalle", () => new THREE.SphereGeometry(0.2, 10, 7)), fjall, 0, 0.04, 0.16);
-  skalle.scale.set(1, 0.55, 1.45);
-  huvud.add(skalle);
   const kake = new THREE.Group();
   kake.position.set(0, -0.02, 0.02);
-  const underkake = del(geo("ormkäke", () => {
-    const b = new THREE.BoxGeometry(0.24, 0.05, 0.36);
-    b.translate(0, 0, 0.18);
-    return b;
-  }), buk);
-  kake.add(underkake);
   huvud.add(kake);
-  const tunga = del(geo("ormtunga", () => {
-    const b = new THREE.BoxGeometry(0.03, 0.012, 0.22);
-    b.translate(0, 0, 0.11);
-    return b;
-  }), lysande(0xb02a2a), 0, 0.01, 0.38);
-  tunga.visible = false;
-  huvud.add(tunga);
+  let tunga: THREE.Object3D;
   // Ögonen: slutna är de mörka springor, öppna lyser de.
   const slutna: THREE.Mesh[] = [], oppna: THREE.Mesh[] = [];
-  [-1, 1].forEach((s) => {
-    const x = s * 0.13, y = 0.1, z = 0.24;
-    const lock = del(geo("ormlock", () => new THREE.BoxGeometry(0.09, 0.02, 0.05)), lam(0x1d2614), x, y, z);
-    lock.rotation.y = s * 0.4;
-    slutna.push(lock);
-    const oga = new THREE.Mesh(geo("ormöga", () => new THREE.SphereGeometry(0.055, 8, 6)), lysande(0xffe14a));
-    oga.position.set(x, y + 0.01, z);
-    oga.scale.set(1, 0.7, 1);
-    oga.visible = false;
-    oppna.push(oga);
-    huvud.add(lock, oga);
-  });
-
-  konturera(g);
+  if (glbDelar) {
+    const d = glbDelar;
+    ringar.add(d.kropp, d.pynt);
+    huvud.add(d.skalle);
+    kake.add(d.kake);
+    konturera(g);
+    // Tungan, ögonen och ögonlocken är för små för en kontur.
+    tunga = new THREE.Group();
+    tunga.position.set(0, -0.002, 0.34);
+    tunga.add(d.tunga);
+    huvud.add(tunga, d.lock0, d.lock1, d.oga0, d.oga1);
+    slutna.push(d.lock0, d.lock1);
+    oppna.push(d.oga0, d.oga1);
+  } else {
+    const skalle = del(geo("ormskalle", () => new THREE.SphereGeometry(0.2, 10, 7)), fjall, 0, 0.04, 0.16);
+    skalle.scale.set(1, 0.55, 1.45);
+    huvud.add(skalle);
+    const underkake = del(geo("ormkäke", () => {
+      const b = new THREE.BoxGeometry(0.24, 0.05, 0.36);
+      b.translate(0, 0, 0.18);
+      return b;
+    }), buk);
+    kake.add(underkake);
+    tunga = del(geo("ormtunga", () => {
+      const b = new THREE.BoxGeometry(0.03, 0.012, 0.22);
+      b.translate(0, 0, 0.11);
+      return b;
+    }), lysande(0xb02a2a), 0, 0.01, 0.38);
+    huvud.add(tunga);
+    [-1, 1].forEach((s) => {
+      const x = s * 0.13, y = 0.1, z = 0.24;
+      const lock = del(geo("ormlock", () => new THREE.BoxGeometry(0.09, 0.02, 0.05)), lam(0x1d2614), x, y, z);
+      lock.rotation.y = s * 0.4;
+      slutna.push(lock);
+      const oga = new THREE.Mesh(geo("ormöga", () => new THREE.SphereGeometry(0.055, 8, 6)), lysande(0xffe14a));
+      oga.position.set(x, y + 0.01, z);
+      oga.scale.set(1, 0.7, 1);
+      oppna.push(oga);
+      huvud.add(lock, oga);
+    });
+    konturera(g);
+  }
 
   return {
     grupp: g,
@@ -910,10 +969,10 @@ export function orm(): Orm {
       tunga.scale.setScalar(smakar && lyft <= 0.5 ? 1.5 : 1);
       const ser = lyft > 0.15;
       const glipar = !ser && sov === 2 && t % 7300 < 900;
-      slutna.forEach((o, i) => (o.visible = !ser && !(glipar && i === 1)));
+      slutna.forEach((o, i) => (o.visible = !ser && !(glipar && i === SEENDE)));
       oppna.forEach((o, i) => {
-        o.visible = ser || (glipar && i === 1);
-        o.scale.set(1, glipar && !ser ? 0.35 : 0.7, 1);
+        o.visible = ser || (glipar && i === SEENDE);
+        if (!glbDelar) o.scale.set(1, glipar && !ser ? 0.35 : 0.7, 1);
       });
     },
   };

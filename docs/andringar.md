@@ -23,16 +23,13 @@ spelar.
 - Piltangenterna fungerar som förut. Frågetecknet säger vilken som går åt
   vilket håll på kartan.
 
-### Skiss: fem ormar ur Blender
+### Ormen i skattkammaren har fått en ny gestalt
 
-Bara en skiss, inget i spelet är ändrat.
-
-- `modeller/ormhuvud/index.html` visar dagens orm och fem varianter med nytt
-  huvud, kropp och hals: den gröna, den gamla och ärrade med mossa och mynt
-  i fjällen, den benvita, den svarta med sicksack och den hornprydda. De
-  följer ormens rörelser som de är i dag.
-- `modeller/ormhuvud/bygg.py` bygger dem i Blender (`bygg-provet.mjs` körs
-  före sidan).
+- Ormen på guldhögen är gammal och ärrad, med fjäll, mossa, mynt som har
+  fastnat i skinnet och ett blint öga. Den rör sig som förut, och glipar
+  nu med ögat som ser.
+- Den är byggd i Blender med `modeller/ormen/bygg.py`, som också har fyra
+  andra varianter (`VALD` väljer vilken som är med).
 
 ### Nya bilder på alla spelkort, och nya ikoner
 

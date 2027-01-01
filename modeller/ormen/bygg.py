@@ -1,12 +1,13 @@
-"""Förslag på ormen, byggda i Blender: huvudet, kroppen och halsen.
+"""Ormen på guldhögen, byggd i Blender: huvudet, kroppen och halsen.
 
-  Blender -b --factory-startup --python modeller/ormhuvud/bygg.py
+  Blender -b --factory-startup --python modeller/ormen/bygg.py
 
-Skriver orm.blend med alla varianter och en <id>.glb för var och en bredvid
-skriptet. Måtten är kartans (orm() i klient/src/modeller.ts): huvudets
-gångjärn i origo, nosen mot +z och y uppåt, och kroppens ringar som där.
-Delarna heter skalle, kake, tunga, ogon, lock, kropp, pynt och hals, så att
-koden kan röra dem som i dag.
+Skriver spelets orm (VALD) som klient/public/modeller/ormen.glb, och alla
+varianter i orm.blend bredvid skriptet. Bygg sedan om klienten. Måtten är
+kartans (orm() i klient/src/modeller.ts): huvudets gångjärn i origo, nosen
+mot +z och y uppåt, och kroppens ringar som där. Delarna heter skalle, kake,
+tunga, oga0, oga1, lock0, lock1, kropp, pynt och hals, så att koden kan röra
+dem.
 """
 import math
 import pathlib
@@ -27,7 +28,8 @@ VARIANTER = {
     "svart": dict(rygg=(0.30, 0.30, 0.31), sida=(0.17, 0.17, 0.19), monster="sicksack", morkt=(0.035, 0.035, 0.045), buk=(0.28, 0.27, 0.28), oga=(1.0, 0.24, 0.08), bredd=1.05, hojd=0.90, bryn=1.1),
     "horn": dict(rygg=(0.42, 0.19, 0.10), sida=(0.62, 0.40, 0.17), monster="band", morkt=(0.17, 0.07, 0.05), buk=(0.70, 0.52, 0.26), oga=(1.0, 0.84, 0.25), bredd=1.02, hojd=1.05, bryn=1.5, horn=True, taggar=True),
 }
-V = VARIANTER["gron"]  # varianten som byggs
+VALD = "gammal"  # varianten som är med i spelet
+V = VARIANTER[VALD]  # varianten som byggs
 
 
 def mjuk(x, xs, ys):
@@ -353,9 +355,9 @@ def oga_x():
     return OGA_X * V.get("bredd", 1)
 
 
-def ogon(mat):
+def oga(mat, s):
     d = Del()
-    for s in (-1, 1):
+    for s in (s,):
         blind = V.get("arr") and s > 0
         klot(d, (s * oga_x(), OGA_Y, OGA_Z), (0.040, 0.040, 0.044), ruta(BLIND if blind else OGA), 12, 8)
         if blind:
@@ -372,12 +374,12 @@ def ogon(mat):
             q = rikt + sida * 0.20 * math.cos(a) + upp * 0.80 * math.sin(a)
             kant.append(d.horn(*(c + q / np.linalg.norm(q) * 0.0455)))
         d.yta(kant, ruta(PUPILL))
-    return d.objekt("ogon", mat)
+    return d.objekt("oga1" if s > 0 else "oga0", mat)
 
 
-def lock(mat):
+def lock(mat, s):
     d = Del()
-    for s in (-1, 1):
+    for s in (s,):
         klot(d, (s * (oga_x() - 0.001), OGA_Y, OGA_Z), (0.042, 0.041, 0.046), (0.27, 0.66), 12, 8)
         # Den slutna springan
         for i in range(8):
@@ -388,7 +390,7 @@ def lock(mat):
             dj = lambda a: -0.30 + 0.20 * ((a - 0.2) / 1.1) ** 2
             h = [q(a0, dj(a0) - 0.07), q(a1, dj(a1) - 0.07), q(a1, dj(a1) + 0.07), q(a0, dj(a0) + 0.07)]
             d.yta(h if s < 0 else h[::-1], ruta(LOCK))
-    return d.objekt("lock", mat)
+    return d.objekt("lock1" if s > 0 else "lock0", mat)
 
 
 # ---- Kroppen: ringarna på guldhögen, som orm() i modeller.ts ----
@@ -498,7 +500,7 @@ def main():
         V = v
         huvud = material(id_ + " huvud", bild_huvud(id_ + "_huvud"))
         skinn = material(id_ + " kropp", bild_kropp(id_ + "_kropp"))
-        delar = [f(huvud) for f in (skalle, kake, tunga, ogon, lock, pynt)] + [f(skinn) for f in (kropp, hals)]
+        delar = [f(huvud) for f in (skalle, kake, tunga, pynt)] + [f(huvud, s) for f in (oga, lock) for s in (-1, 1)] + [f(skinn) for f in (kropp, hals)]
         delar = [o for o in delar if o]
         samling = bpy.data.collections.new(id_)
         bpy.context.scene.collection.children.link(samling)
@@ -509,7 +511,8 @@ def main():
             samling.objects.link(o)
             bpy.context.scene.collection.objects.unlink(o)
             o.select_set(True)
-        bpy.ops.export_scene.gltf(filepath=str(HAR / (id_ + ".glb")), export_format="GLB", export_yup=True, export_animations=False, use_selection=True)
+        if id_ == VALD:
+            bpy.ops.export_scene.gltf(filepath=str(HAR.parents[1] / "klient/public/modeller/ormen.glb"), export_format="GLB", export_yup=True, export_animations=False, use_selection=True)
         print("ORM", id_, sum(len(o.data.loop_triangles) for o in delar), "trianglar")
     bpy.ops.wm.save_as_mainfile(filepath=str(HAR / "orm.blend"))
 
