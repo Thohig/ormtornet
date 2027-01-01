@@ -63,7 +63,7 @@ const browser = await typ.launch(motor === "chromium" ? { args: [...grafik, "--a
 // oppna ger en sida som står i en vandring och är loss från tornet.
 // window.prov.ut är det sidan har skickat sedan dess, och window.prov.grund
 // läget den stod i.
-async function oppna(opt) {
+async function oppna(opt, vem) {
   const ctx = await browser.newContext(opt);
   const page = await ctx.newPage();
   page.on("pageerror", (e) => kolla(page, false, `skriptfel: ${e.message}`));
@@ -93,6 +93,7 @@ async function oppna(opt) {
   await page.locator("#enter").click();
   await page.locator("#salenNytt:not([disabled])").click({ timeout: 20000 });
   await page.waitForFunction(() => typeof state !== "undefined" && state && state.phase === "lobby", null, { timeout: 20000 });
+  if (!opt.hasTouch) await provaLobbyn(page, vem);
   await page.evaluate(() => send({ t: "ready" }));
   await page.waitForFunction(() => state.phase === "spel" && state.rooms.length, null, { timeout: 30000 });
   await vanta(500);
@@ -259,6 +260,42 @@ async function provaRaden(page, vem) {
   await vanta(600);
 }
 
+// ---- Knapparna och tangenterna ----
+
+// Webbläsarna gör olika med en knapp som har fokus. En knapp man har
+// klickat på med musen får inte ta tangenten: i lobbyn är Enter Redo, och
+// under vandringen väntar mellanslag. En knapp man har gått till med Tab
+// trycks däremot in av Enter i lobbyn (tabbedButton i web/app.js).
+async function provaLobbyn(page, vem) {
+  await page.evaluate(() => { window.provSend = send; window.provUt = []; send = (o) => window.provUt.push(o.t); }); // eslint-disable-line no-global-assign
+  const knapp = page.locator("#ljudVal .ljudval-musik");
+  const las = () => page.evaluate(() => ({ musik: localStorage.getItem("ormtornet.musik"), redo: window.provUt.filter((t) => t === "ready").length }));
+  await knapp.click();
+  const fore = await las();
+  await page.keyboard.press("Enter");
+  let l = await las();
+  await kolla(page, l.redo === 1 && l.musik === fore.musik, `${vem}: i lobbyn är Enter Redo efter ett musklick på en knapp (${JSON.stringify(l)})`);
+  // Tab går till knapparna; i Safaris motor är det Alt och Tab.
+  await page.evaluate(() => (window.provUt = []));
+  let framme = false;
+  for (let i = 0; i < 40 && !framme; i++) {
+    await page.keyboard.press(motor === "webkit" ? "Alt+Tab" : "Tab");
+    framme = await knapp.evaluate((el) => el === document.activeElement);
+  }
+  await page.keyboard.press("Enter");
+  l = await las();
+  await kolla(page, framme && l.redo === 0 && l.musik !== fore.musik, `${vem}: Enter trycker på knappen man har gått till med Tab (${JSON.stringify({ framme, ...l })})`);
+  await page.evaluate(() => { send = window.provSend; }); // eslint-disable-line no-global-assign
+}
+async function provaMellanslag(page, vem) {
+  await lage(page);
+  await page.evaluate(() => { for (let i = 0; i < 4; i++) MapView.zoom(-1); window.prov.ut = []; });
+  await page.locator("#zoomOut").click();
+  await page.keyboard.press(" ");
+  const l = await page.evaluate(() => ({ niva: parseFloat(localStorage.getItem("ormtornet.zoom")), ut: window.prov.ut.filter((m) => m.t !== "puls") }));
+  await kolla(page, l.niva === 1 && l.ut.length === 1 && l.ut[0].a === "vanta", `${vem}: mellanslag väntar efter ett musklick på en knapp (${JSON.stringify(l)})`);
+}
+
 // ---- Guldljuset ----
 
 // När ormen vaknar lyser guldet i kammaren man känner till. Flyttar den
@@ -313,11 +350,14 @@ const TELEFON = { viewport: { width: 390, height: 844 }, hasTouch: true, ...(mot
 const DATOR = { viewport: { width: 1440, height: 900 } };
 
 await Promise.all([[TELEFON, "telefonen"], [DATOR, "datorn"]].map(async ([opt, vem]) => {
-  const page = await oppna(opt);
+  const page = await oppna(opt, vem);
   await provaPilarna(page, vem);
   await provaKlasskortet(page, vem);
   if (opt.hasTouch) await provaPekknapparna(page, vem);
-  else await provaRaden(page, vem);
+  else {
+    await provaRaden(page, vem);
+    await provaMellanslag(page, vem);
+  }
   await provaGuldljuset(page, vem);
   await provaLjuden(page, vem);
 }));

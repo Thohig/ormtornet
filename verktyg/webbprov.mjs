@@ -11,7 +11,12 @@
 // salen. Telefonen spelar med tryck: pilarna vid dörrarna och
 // pekknapparna, aldrig tangenter. Se README, "The browser test".
 //
-//   node verktyg/webbprov.mjs [mapp] [sv|en]
+//   node verktyg/webbprov.mjs [mapp] [sv|en] [chromium|firefox|webkit]
+//
+// WebKit är Safaris motor. Firefox kan inte härma en telefon, så där
+// spelar bara de två datorerna; i WebKit provas inte zoomen med två
+// fingrar, som styrs genom Chromiums eget gränssnitt. Kontroll kör bara
+// Chromium.
 //
 // Mappen (förval webbprov/) får bilderna och rapport.txt. Provet slutar
 // med 1 om något hittades. Kräver Node 22, Go och Playwright med Chromium
@@ -27,7 +32,8 @@ import { kontrollera } from "./textkontroll.mjs";
 const rot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const mapp = path.resolve(process.argv[2] || "webbprov");
 const sprak = process.argv[3] || "sv";
-const port = 8190 + Math.floor(Math.random() * 100);
+const motor = process.argv[4] || "chromium";
+const port = 8400 + Math.floor(Math.random() * 1000);
 const bas = `http://127.0.0.1:${port}`;
 
 // Playwright hämtas där det finns: i klient/, globalt eller bredvid.
@@ -42,7 +48,8 @@ function hamtaPlaywright() {
   console.error("Hittar inte Playwright. Kör npm install playwright i klient/ eller globalt.");
   process.exit(2);
 }
-const { chromium } = hamtaPlaywright();
+const typ = hamtaPlaywright()[motor];
+if (!typ) { console.error(`okänd webbläsare: ${motor}`); process.exit(2); }
 
 fs.mkdirSync(mapp, { recursive: true });
 const rapport = [];
@@ -102,7 +109,9 @@ for (let i = 0; ; i++) {
   await vanta(100);
 }
 
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+// På en Mac ritar grafikkortet kartan; i programvara tar det hela datorn.
+const grafik = process.platform === "darwin" ? ["--use-angle=metal"] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+const browser = await typ.launch(motor === "chromium" ? { args: grafik } : {});
 
 // En spelare: en sida i en egen webbläsare, med det den har sett.
 async function spelare(namn, opt) {
@@ -131,8 +140,8 @@ const dator = await spelare("datorn", { viewport: { width: 1440, height: 900 } }
 const lilla = await spelare("lilla-datorn", { viewport: { width: 1024, height: 700 }, musen: true });
 // Telefonen spelar med fingret: den trycker på pilarna vid dörrarna och
 // på pekknapparna, och har inget tangentbord (docs/mobilvyn.md).
-const telefon = await spelare("telefonen", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, musen: true });
-const alla = [dator, lilla, telefon];
+const telefon = motor === "firefox" ? null : await spelare("telefonen", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, musen: true });
+const alla = [dator, lilla, telefon].filter(Boolean);
 // ror klickar med musen, eller trycker med fingret på telefonen.
 const ror = (s, loc, opt) => (s.peken ? loc.tap(opt) : loc.click(opt));
 
@@ -153,8 +162,11 @@ const lage = (s) => s.page.evaluate(() => {
 
 // granska letar i det som syns efter trasiga texter, en sida som är
 // bredare än skärmen och tangenter vid dörrarna som ligger över varandra
-// eller under raden med spelkort.
-async function granska(s, fas) {
+// eller under raden med spelkort. Kartan glider efter vandraren och raden
+// krymper först en stund efter (trimRow), så tangenterna är ett fynd bara
+// om de ligger likadant när de mäts en gång till.
+async function granska(s, fas, igen) {
+  const dorrar = [];
   const g = await s.page.evaluate(() => {
     const syns = (el) => {
       const r = el.getBoundingClientRect();
@@ -211,18 +223,23 @@ async function granska(s, fas) {
     // På telefonen ligger spelkortet ned under tecknen, och ska sluta
     // ovanför pilarna (docs/mobilvyns-smasaker.md). Där ska pilarna också
     // vara stora nog för ett finger.
-    if (a.underRaden) fynna(s.namn, `spelkortet och tangenten ${a.k} vid dörren ligger över varandra i ${fas}`);
-    if (s.peken && (a.w < 43 || a.h < 43)) fynna(s.namn, `pilen ${a.k} vid dörren är ${Math.round(a.w)} × ${Math.round(a.h)} punkter i ${fas}, för liten för ett finger`);
+    if (a.underRaden) dorrar.push(`spelkortet och tangenten ${a.k} vid dörren ligger över varandra i ${fas}`);
+    if (s.peken && (a.w < 43 || a.h < 43)) dorrar.push(`pilen ${a.k} vid dörren är ${Math.round(a.w)} × ${Math.round(a.h)} punkter i ${fas}, för liten för ett finger`);
   }
   for (let i = 0; i < t.length; i++) {
     for (let j = i + 1; j < t.length; j++) {
       const a = t[i], b = t[j];
       if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) {
-        fynna(s.namn, `tangenterna ${a.k} och ${b.k} ligger över varandra i ${fas}`);
+        dorrar.push(`tangenterna ${a.k} och ${b.k} ligger över varandra i ${fas}`);
       }
     }
   }
-  return g;
+  if (igen) return dorrar;
+  if (dorrar.length) {
+    await vanta(700);
+    const kvar = await granska(s, fas, true);
+    dorrar.filter((d) => kvar.includes(d)).forEach((d) => fynna(s.namn, d));
+  }
 }
 
 async function bild(s, namn) {
@@ -531,7 +548,7 @@ async function provaPekskarmen(s) {
   if (await p.locator("#helpbox").isVisible()) fynna(s.namn, "ett tryck på styrningen stängde den inte");
   // Två fingrar nyps ihop: kartan går längre ut.
   const kartan = await p.locator("#map").boundingBox();
-  if (kartan) {
+  if (kartan && motor === "chromium") {
     const cdp = await p.context().newCDPSession(p);
     const mx = kartan.x + kartan.width / 2, my = kartan.y + kartan.height * 0.3;
     const fingrar = (d) => [{ x: mx - d, y: my, id: 1 }, { x: mx + d, y: my, id: 2 }];
@@ -571,7 +588,7 @@ async function provaPekskarmen(s) {
       fynna(s.namn, "skivans knapp fällde inte ned skivan");
     }
   }
-  logga(`${s.namn} provade styrningen, två fingrar och skivan`);
+  logga(`${s.namn} provade styrningen, ${motor === "chromium" ? "två fingrar " : ""}och skivan`);
 }
 
 // provaBoken bläddrar genom Vandrarens bok på telefonen: ingen flik får
@@ -658,8 +675,8 @@ try {
   // Datorn först, så att tornet står i salen när den lilla kommer dit.
   await gaIn(dator);
   await gaIn(lilla);
-  await gaIn(telefon);
-  logga("alla tre är inne i tornet");
+  if (telefon) await gaIn(telefon);
+  logga(`alla ${alla.length} är inne i tornet (${motor})`);
   await utOchIn(lilla);
   const gjort = { minikort: false, omladdning: false };
   const runda = new Map();
@@ -837,12 +854,13 @@ try {
   await tillSalen(lilla);
   // Telefonen sist: då är den en av två människor kvar, och rösten ensam
   // räcker inte för ett nytt torn, så hela vägen går att prova.
-  await tillSalen(telefon);
-  if (!telefon.tryckta) fynna(telefon.namn, "telefonen valde inget drag med ett tryck under vandringen");
+  if (telefon) await tillSalen(telefon);
+  if (!telefon) logga("Firefox: telefonen provades inte");
+  else if (!telefon.tryckta) fynna(telefon.namn, "telefonen valde inget drag med ett tryck under vandringen");
   else logga(`telefonen valde ${telefon.tryckta} drag med tryck`);
   // Utan tangenterna vid dörrarna föll den lilla datorn tillbaka på
   // tangentbordet och telefonen på Vänta, och provet gick igenom ändå.
-  for (const s of [lilla, telefon]) {
+  for (const s of [lilla, telefon].filter(Boolean)) {
     if (!s.vidDorren) fynna(s.namn, `valde inget drag med ${s.peken ? "ett tryck" : "ett klick"} på en tangent vid en dörr under vandringen`);
     else logga(`${s.namn} valde ${s.vidDorren} drag vid dörrarna`);
   }

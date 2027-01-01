@@ -105,8 +105,10 @@ Inte provat:
 - **Mobilvyn på en riktig telefon och i Safari.** Allt är kört i
   Chromium som härmar en telefon.
 - **Molnprovet** med 20 torn, och med kliv in mot en full tornväktare.
-- **Firefox.** Två saker hänger på webbläsaren: Enter på en knapp med
-  fokus, och mellanslag efter ett musklick på en knapp.
+- **Firefox.** Proven kan köras där sedan 2027-01-01, men Playwrights
+  Firefox startar inte på utvecklingsdatorn ("Could not find profile
+  folder"). Enter på en knapp med fokus och mellanslag efter ett musklick
+  är provade i Chromium och WebKit.
 
 Aldrig belagt i buggjakten:
 

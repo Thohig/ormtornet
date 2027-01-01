@@ -6,6 +6,20 @@ spelar.
 
 ## 2027-01-01
 
+### Proven i Safaris motor, och Enter efter musikknappen
+
+- Hade man klickat på musikknappen i lobbyn slog Enter av eller på musiken
+  igen i stället för att vara Redo. Nu gäller samma sak som för andra
+  knappar. Hittat av lägesprovet i Chromium.
+- Webbläsarprovet och lägesprovet tar en webbläsare som sista val:
+  `chromium` (förval), `firefox` eller `webkit`, Safaris motor. Båda är
+  gröna i Chromium och WebKit. Firefox från Playwright startar inte på
+  utvecklingsdatorn, så där är inget kört.
+- Ligger spelkortet över en pil mäts det en gång till innan det räknas som
+  ett fynd: kartan glider efter draget, och raden krymper strax efter.
+
+Steg 4 i [att-gora-i-steg.md](att-gora-i-steg.md).
+
 ### Fyra pekknappar står två och två
 
 - När fyra pekknappar syns på telefonen samtidigt, som när man kan dra

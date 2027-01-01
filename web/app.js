@@ -3040,10 +3040,13 @@ const Ljudval = (() => {
       Sound.setMusic(!Sound.music());
       render();
     });
-    // Klick och tangenter här ska inte gå vidare till introt eller spelet.
+    // Klick här ska inte gå vidare till introt eller spelet, och inte
+    // reglagets tangenter. Musikknappens går vidare, som för andra knappar:
+    // annars slog Enter i lobbyn om musiken igen efter ett klick på den, i
+    // stället för att vara Redo (tabbedButton).
     ["click", "pointerdown", "keydown"].forEach((ev) =>
       el.addEventListener(ev, (e) => {
-        e.stopPropagation();
+        if (ev !== "keydown" || e.target === range) e.stopPropagation();
         if (ev === "keydown" && e.key === "Escape") e.target.blur();
       }),
     );
