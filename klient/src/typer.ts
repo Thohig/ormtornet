@@ -101,4 +101,7 @@ export interface Val {
   glid?: () => number;
 
   farger: string[]; // vandrarnas färger, en per plats
+  // Vandrarnas former, en per plats: SVG-banor i en ruta från −12 till 12
+  // (PLAYER_SHAPES i web/map.js).
+  former: string[];
 }

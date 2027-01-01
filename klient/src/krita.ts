@@ -109,6 +109,27 @@ export function liten(): THREE.Texture {
   });
 }
 
+// form är en vandrares form, ifylld, med en mörk kant så att den syns också
+// på ljust golv. Den är inte grov som kritan: den ska gå att känna igen när
+// den är liten.
+export function form(bana: string): THREE.Texture {
+  return spara("form" + bana, () => {
+    const [c, x] = duk(128, 128);
+    x.translate(64, 64);
+    x.scale(4.4, 4.4);
+    const p = new Path2D(bana);
+    x.lineJoin = "round";
+    x.strokeStyle = "#000";
+    x.lineWidth = 5;
+    x.stroke(p);
+    x.fillStyle = x.strokeStyle = "#fff";
+    x.lineWidth = 1;
+    x.fill(p);
+    x.stroke(p);
+    return textur(c);
+  });
+}
+
 export function prick(): THREE.Texture {
   return spara("prick", () => {
     const [c, x] = duk(64, 64);

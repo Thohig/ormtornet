@@ -145,6 +145,7 @@ interface Aktor {
   blixt?: THREE.Mesh; // den röda ringen när figuren blir träffad
   blixtStart?: number;
   ring?: THREE.Mesh; // den egna vandrarens ring
+  form?: THREE.Group; // vandrarens form på golvet framför figuren
   pol?: THREE.Mesh; // ljuspölen kring den egna vandraren
   trott?: boolean; // varelsen är trött efter en lång strid och lutar sig fram
   tillstand?: string[]; // det som syns på figuren (gift, morker, blick, guld)
@@ -1018,7 +1019,9 @@ float puls() {
       if (!sedd || !p.hidden) return;
       const [sx, sy] = SLOTS[sedd.slot] || SLOTS[0];
       const [x, z] = plats(sedd.x, sedd.y, sx, sy);
-      this.golvkrita(g, K.liten(), "liten", this.val.farger[sedd.slot] || "#ffffff", 0.8, x, z, 0, 0.016, 0.45);
+      const farg = this.val.farger[sedd.slot] || "#ffffff";
+      this.golvkrita(g, K.liten(), "liten", farg, 0.8, x, z, 0, 0.016, 0.45);
+      this.golvkrita(g, K.form(this.val.former[sedd.slot] || this.val.former[0]), "form" + sedd.slot, farg, 0.42, x, z, Math.PI / 4, 0.016, 0.45);
     });
 
     // Vandrarna och varelserna. De döda ligger kvar, med ett x i krita.
@@ -1042,6 +1045,7 @@ float puls() {
       );
       a.dod = dod;
       a.tillstand = p.tillstand || [];
+      this.formen(a, p.slot, farg);
       // I mörkret har man ingen ljuspöl: ens lykta har slocknat.
       this.egenRing(a, p.id === state.you && !dod && !a.tillstand.includes("morker") ? farg : "");
       sedda.add("v" + p.id);
@@ -1179,6 +1183,26 @@ float puls() {
     return !!((fran && fran.d[sida(rx - ox, ry - oy)]) || (till && till.d[sida(ox - rx, oy - ry)]));
   }
 
+  // formen lägger vandrarens form på golvet framför figuren, mot kameran
+  // (docs/fem-ideer.md). Den vrider sig inte med figuren (rorFigurer).
+  private formen(a: Aktor, slot: number, farg: string): void {
+    const bana = this.val.former[slot] || this.val.former[0];
+    const mat = this.kritMaterial(K.form(bana), farg, "form" + slot, 1);
+    mat.depthTest = false; // den låga muren framför rummet döljer den inte
+    if (a.form) {
+      (a.form.children[0] as THREE.Mesh).material = mat;
+      return;
+    }
+    const m = new THREE.Mesh(this.yta(0.5), mat);
+    m.rotation.x = -Math.PI / 2;
+    m.scale.y = 1.35; // kameran ser golvet snett och trycker ihop det
+    m.position.set(0, 0.022, 0.78);
+    m.renderOrder = 2;
+    a.form = new THREE.Group();
+    a.form.add(m);
+    a.hall.add(a.form);
+  }
+
   // egenRing ger den egna vandraren en ring i sin färg, eller tar bort den.
   private egenRing(a: Aktor, farg: string): void {
     if (a.ring && (!farg || (a.ring.material as THREE.MeshBasicMaterial).color.getStyle() !== new THREE.Color(farg).getStyle())) {
@@ -1275,6 +1299,7 @@ float puls() {
         }
       }
       if (a.ring) a.ring.scale.set(p, p, 1);
+      if (a.form) a.form.rotation.y = Math.PI / 4 - a.hall.rotation.y;
     });
   }
 
@@ -1658,7 +1683,7 @@ float puls() {
   // teckenförklaringen: portarna och kammaren man känner till, och
   // vandrarna man ser. Bara när kartan följer någon.
   private ritaKanten(foljer: boolean): void {
-    const mal: { x: number; z: number; tecken: string; farg: string }[] = [];
+    const mal: { x: number; z: number; tecken: string; farg: string; form?: string }[] = [];
     const s = this.state;
     if (foljer && s) {
       s.rooms.forEach((r) => {
@@ -1670,7 +1695,7 @@ float puls() {
       s.players.forEach((p) => {
         if (p.status !== "inne" || p.hidden || p.x < 0 || p.id === s.you) return;
         if (f && p.x === f.x && p.y === f.y) return;
-        mal.push({ x: p.x * S + S / 2, z: p.y * S + S / 2, tecken: "●", farg: this.val.farger[p.slot] || "#ffffff" });
+        mal.push({ x: p.x * S + S / 2, z: p.y * S + S / 2, tecken: "●", farg: this.val.farger[p.slot] || "#ffffff", form: this.val.former[p.slot] });
       });
     }
     // Pilarna står vid kanten av den del av kartan som syns mellan loggen
@@ -1704,7 +1729,8 @@ float puls() {
       el.style.color = q.farg;
       const spets = el.firstChild as HTMLElement, tecken = el.lastChild as HTMLElement;
       spets.style.transform = "translate(-50%, -50%) rotate(" + a + "rad)";
-      tecken.textContent = q.tecken;
+      if (q.form) tecken.innerHTML = `<svg viewBox="-13 -13 26 26" width="12" height="12"><path fill="currentColor" d="${q.form}"/></svg>`;
+      else tecken.textContent = q.tecken;
       tecken.style.transform = "translate(calc(-50% + " + -Math.cos(a) * 14 + "px), calc(-50% + " + -Math.sin(a) * 14 + "px))";
       n++;
     });
