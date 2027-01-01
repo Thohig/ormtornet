@@ -553,7 +553,7 @@ again.
 | The Herbwife | 1 / 2 | starts with two potions, a potion gives three lives, a potion she finds gives one life at once, resists poison | loses far more treasure when the serpent wakes |
 | The Mapmaker | 1 / 2 | sees what is hidden in their own room: the trap in time so that they step past it (except in darkness), a chance of their own (one in four) of a secret passage in a new room, on top of the deck of rooms, and the doors in darkness too | if they flee from a fight, the blow at their back always hits |
 | The Snake Charmer | 2 / 2 | feels the serpent's warmth one room further away than others, sees in the chamber how many wake cards are left, the serpent does not hurt them when it wakes | gets half the gold on a coin card in the deck of rooms |
-| The Pilgrim | 0 / 3 | stronger guard, a potion when the tower changes, recognises cursed items | never strikes other wanderers, can only defend themselves |
+| The Pilgrim | 0 / 4 | stronger guard, a potion when the tower changes, recognises cursed items | never strikes other wanderers, can only defend themselves |
 
 Strength (Kraft) is how easily the class hits in a fight and Defence
 (Försvar) how hard it is to hit (see Fights). Names, descriptions, texts

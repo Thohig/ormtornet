@@ -21,24 +21,20 @@ tidigare står i git-historiken.
 - Är det roligt att jaga tjuvormen, och känns det rättvist att bli
   bestulen ([fem-ideer.md](fem-ideer.md))?
 
-## Väntar på ägaren
-
-- Ska Pilgrimen få Försvar 4 i stället för 3? Se mätningen nedan.
-
 ## Mätningen 2027-01-01
 
-Mätt med regelversion 6, med tjuvormen, tre följder av frön (20000, 40000
+Mätt med regelversion 6, med tjuvormen och Pilgrimens Försvar 4, tre följder av frön (20000, 40000
 och 60000) med 3000 vandringar var. Talen är snittet av de tre. Kör om
 med `go run . -simulera 3000 -fro 20000` (och `-ai 6` för sex
 AI-spelare). Före och efter tjuvormen står i [fem-ideer.md](fem-ideer.md).
 
 | | 4 AI-spelare | 6 AI-spelare |
 |---|---|---|
-| Kom ut med skatt | 68 % | 77 % |
-| Dog | 15 % | 13 % |
+| Kom ut med skatt | 69 % | 77 % |
+| Dog | 14 % | 12 % |
 | Blev kvar i mörkret | 15 % | 8 % |
 | Nådde kammaren | 28 % | 30 % |
-| Skatt hos dem med skatt | 72 | 71 |
+| Skatt hos dem med skatt | 72 | 72 |
 | Rundor | 42 | 50 |
 | Ormen vaknade | 0,7 | 0,9 |
 
@@ -46,28 +42,16 @@ Klasserna, andel som vann (jämnt vore 25 % med fyra och 17 % med sex):
 
 | Klass | 4 AI-spelare | 6 AI-spelare | Dog (6) |
 |---|---|---|---|
-| Tjuven | 28 % | 19 % | 11 % |
-| Kartritaren | 28 % | 18 % | 17 % |
-| Legoknekten | 27 % | 18 % | 11 % |
-| Ormtjusaren | 25 % | 15 % | 12 % |
-| Örtkvinnan | 22 % | 17 % | 15 % |
-| Pilgrimen | 20 % | 13 % | 14 % |
+| Tjuven | 28 % | 18 % | 12 % |
+| Kartritaren | 27 % | 17 % | 17 % |
+| Legoknekten | 26 % | 18 % | 11 % |
+| Ormtjusaren | 24 % | 15 % | 12 % |
+| Pilgrimen | 23 % | 16 % | 8 % |
+| Örtkvinnan | 21 % | 16 % | 14 % |
 
-**Pilgrimen, tre mildringar**, mätta samma dag före tjuvormen, en ändring
-i taget:
-
-| Variant | Vann (4 / 6) | Dog (4 / 6) | Guld per vandrare (4 / 6) |
-|---|---|---|---|
-| Som i dag | 21 % / 14 % | 17 % / 15 % | 43 / 50 |
-| Försvar 4 i stället för 3 | 25 % / 17 % | 10 % / 9 % | 49 / 57 |
-| Två drycker i stället för en | 22 % / 14 % | 17 % / 15 % | 44 / 52 |
-| Kraft 1 i stället för 0 | 25 % / 17 % | 12 % / 12 % | 51 / 58 |
-
-Försvar 4 och Kraft 1 gör båda Pilgrimen jämn med de andra. **Förslaget
-är Försvar 4:** det förstärker det klassen redan är, den som håller
-garden, medan Kraft 1 gör alla sex mer lika. Priset är att Pilgrimen då
-dör minst av alla. Om klassen känns svag för en människa säger mätningen
-inte.
+Pilgrimen har Försvar 4 i stället för 3 sedan 2027-01-01, efter ägarens
+beslut. Hen vann 20 % och 13 % före och är inte längre sist, men dör
+minst av alla.
 
 ## Valt bort
 

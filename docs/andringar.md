@@ -6,6 +6,17 @@ spelar.
 
 ## 2027-01-01
 
+### Pilgrimen har Försvar 4
+
+- Pilgrimen hade Försvar 3 och var den svagaste klassen. Med Försvar 4
+  vinner hen 23 % med fyra AI-spelare (20 % förut) och 16 % med sex
+  (13 %), och ligger bland de andra.
+- Hen dör nu minst av alla, 8 % mot 15 % förut med fyra.
+- Regelversionen är fortfarande 6, som fick sin dag i dag med tjuvormen.
+
+Mätt på samma frön som tjuvormen; tabellerna står i
+[att-gora.md](att-gora.md).
+
 ### En ny varelse: tjuvormen
 
 - Något smalt och svart med guld i munnen. Den skadar aldrig: träffar den

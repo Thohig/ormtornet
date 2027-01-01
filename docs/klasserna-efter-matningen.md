@@ -101,5 +101,5 @@ snittet av de tre:
 |---|---|
 | Kraft 1 för både Kartritaren och Örtkvinnan? | Ja. Byggt 2026-12-19 |
 | Mäta om på andra frön först, för Ormtjusarens skull? | Gjort, se Ommätningen |
-| Göra något åt Pilgrimen? | Nej, vänta på ett provspel med människor |
+| Göra något åt Pilgrimen? | Nej, vänta på ett provspel med människor (Försvar 4 sedan 2027-01-01, [att-gora.md](att-gora.md)) |
 | Räkna upp regelversionen? | Nej, ändringen är liten |
