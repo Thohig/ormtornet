@@ -157,8 +157,7 @@ Alla nya texter i steg 1 till 4 står i både `data/spelarsidan.json` och
 
 Provet kör Chromium eller WebKit som härmar en telefon. Mobilvyn är
 också spelad i riktiga Safari, i simulatorn för iPhone
-([provspel-2027-01-01.md](provspel/provspel-2027-01-01.md)). Inte provat:
-en riktig telefon.
+([provspel-2027-01-01.md](provspel/provspel-2027-01-01.md)).
 
 ## Kostnaden
 

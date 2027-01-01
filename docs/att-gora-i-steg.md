@@ -151,8 +151,8 @@ punkten stryks i att-gora.md. Ägaren provar innan nästa.
 | 1 | Pilarna (byggt 2027-01-01) | ja |
 | 2 | Klasskortet och Dina steg igen (byggt 2027-01-01) | ja |
 | 3 | Proven för det som inte är belagt (byggt 2027-01-01) | ja: fyra pekknappar låg på en pil |
-| 4 | Webbläsarprovet i Firefox och WebKit (byggt 2027-01-01; Firefox inte kört, den startar inte på utvecklingsdatorn) | ja: Enter efter musikknappen |
-| 5 | Mobilvyn i simulatorn (byggt 2027-01-01), sedan ägarens telefon | ja: två fel i mobilvyn |
+| 4 | Webbläsarprovet i Firefox och WebKit (byggt 2027-01-01; Firefox startar inte på utvecklingsdatorn, och är struken av ägaren) | ja: Enter efter musikknappen |
+| 5 | Mobilvyn i simulatorn (byggt 2027-01-01); provet på ägarens telefon är struket av ägaren | ja: två fel i mobilvyn |
 | 6 | Molnprovet (byggt 2027-01-01) | nej |
 | 7 | Webbläsarprovet på en belastad dator (byggt 2027-01-01) | nej |
 | 8 | Mätningen av klasserna (gjord 2027-01-01) | inte utan ett eget beslut |

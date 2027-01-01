@@ -23,6 +23,8 @@ I den ordning jag föreslår dem:
 | 4 | **Tjuvormen** | En varelse som tar guld i stället för liv. Ger en ny sorts strid, där man jagar i stället för att fly. Kräver en ny regel i `monster.go` och en mätning. | mellan |
 | 5 | **Märken på väggen**, med **falska spår** (6) | Ett sätt att lura de andra som syns bara i rummet. De två idéerna gör samma sak och bör bli en. Ger mest med flera människor i tornet. | mellan |
 
+Planen för alla fem står i [fem-ideer.md](fem-ideer.md).
+
 ## Kan strykas
 
 | Idé | Varför |

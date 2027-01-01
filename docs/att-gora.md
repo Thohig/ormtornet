@@ -97,25 +97,6 @@ Det här kan bara människor svara på:
 - Är Pilgrimen för svag, och ska hen i så fall få Försvar 4 (se
   mätningen ovan)?
 
-### Kvar efter buggjakten och mobilvyn
-
-Samlat 2026-12-23, när buggjakten
-([provspel-2026-12-22.md](provspel/provspel-2026-12-22.md), del
-[2](provspel/provspel-2026-12-22-2.md) och
-[3](provspel/provspel-2026-12-22-3.md)) och mobilvyn
-([mobilvyn.md](mobilvyn.md)) var klara och låg på main.
-
-Inte provat:
-
-- **Mobilvyn på en riktig telefon.** Den är körd i Safari i simulatorn
-  ([provspel-2027-01-01.md](provspel/provspel-2027-01-01.md)). Kvar är
-  hur den känns under ett finger, hur fort kartan ritas och hur ljudet
-  låter.
-- **Firefox.** Proven kan köras där sedan 2027-01-01, men Playwrights
-  Firefox startar inte på utvecklingsdatorn ("Could not find profile
-  folder"). Enter på en knapp med fokus och mellanslag efter ett musklick
-  är provade i Chromium och WebKit.
-
 ### Väntar på ägaren
 
 Inget från steg 9 i [smasakerna.md](smasakerna.md): repot har
@@ -140,7 +121,8 @@ står nu under idé 8, byteshandel, i [ideer.md](ideer.md).
 ## Nya idéer
 
 Utvärderade 2027-01-01, med förslag på vad som kan strykas:
-[ideerna-utvarderade.md](ideerna-utvarderade.md).
+[ideerna-utvarderade.md](ideerna-utvarderade.md). Planen för de fem som är
+värda att överväga står i [fem-ideer.md](fem-ideer.md).
 
 ### Spelet
 
